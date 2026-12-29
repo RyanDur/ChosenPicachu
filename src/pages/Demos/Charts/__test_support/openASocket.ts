@@ -53,6 +53,7 @@ export const openASocket = {
     listening.disconnect();
     return [...replaced, region.textContent ?? ''];
   },
+  nextMessage: async (): Promise<HTMLElement> => connectionChoice.nextMessage(await theExhibit()),
   bringTheNextMessage: async (times = 1): Promise<void> =>
     connectionChoice.bringTheNextMessage(await theExhibit(), times),
   choose: async (connection: ConnectionPill): Promise<void> => userEvent.click(await radioNamed(connection)),

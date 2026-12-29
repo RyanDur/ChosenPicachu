@@ -1,5 +1,9 @@
 import {render} from '@testing-library/react';
+import {PageBuiltAheadOfTime} from '@__test_support/PageBuiltAheadOfTime';
 import {TestApp} from '@__test_support/TestApp';
+import {DemoTopics} from '@pages/Demos';
+import {PageWithParts} from '@pages/Demos/PageWithParts';
+import {ShownTopic} from '@pages/Demos/shownTopic';
 import {demoPage, demosAt, partsFold, partsIndex} from '@pages/Demos/__test_support';
 import {aggregations, tablesTab} from '@pages/Demos/Tables/__test_support';
 import {outOfReadingOrder} from '@__test_support/readingOrder';
@@ -96,6 +100,14 @@ describe('the tables parts panel', () => {
     render(<TestApp at={demosAt(theSlices)}/>);
 
     expect(await partsFold.offersHideParts()).toBeInTheDocument();
+  });
+
+  test('should not hide the parts before the page’s script runs', async () => {
+    render(<TestApp at={demosAt(theSlices)}>
+      <PageBuiltAheadOfTime><ShownTopic value={DemoTopics.tables}><PageWithParts/></ShownTopic></PageBuiltAheadOfTime>
+    </TestApp>);
+
+    expect(await partsFold.offersHideParts()).toBeDisabled();
   });
 
   test('should say Hide parts controls the panel that holds the parts', async () => {

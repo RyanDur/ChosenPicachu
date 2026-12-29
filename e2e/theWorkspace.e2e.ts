@@ -77,6 +77,17 @@ test('a reader reads the link to their desk, and it is the address they are on',
   await expect(chartsPage(page).linkToThisDesk).toHaveText(page.url());
 });
 
+test('before its script runs, the workspace says its feed is connecting and which changes leave an earlier desk', async ({page}) => {
+  const desk = 'demos/charts/the-workspace/';
+  await hydration(page).holdBack(desk);
+
+  await page.goto(desk);
+
+  await expect(chartsPage(page).feed).toHaveText('connecting to the live feed…');
+  await expect(chartsPage(page).backLine).toHaveText('Back: an add, a removal, a move with the arrow keys and a chosen '
+    + 'period each leave an earlier desk to go back to. A drag leaves none.');
+});
+
 test('a reader opens a desk saved with the old name for its charts, and its link shows the new name once the page is ready', {tag: '@serverRendered'}, async ({page}) => {
   const saved = 'demos/charts/the-workspace/?charts=candles,price';
   const script = hydration(page);

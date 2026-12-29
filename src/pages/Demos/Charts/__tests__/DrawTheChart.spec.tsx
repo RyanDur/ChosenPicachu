@@ -1,7 +1,11 @@
 import {render, waitFor} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
+import {PageBuiltAheadOfTime} from '@__test_support/PageBuiltAheadOfTime';
 import {chartPageAt, demosAt, pageFoot} from '@pages/Demos/__test_support';
+import {DrawTheChart} from '@pages/Demos/Charts/DrawTheChart';
+import {DemoTopics} from '@pages/Demos';
+import {ShownTopic} from '@pages/Demos/shownTopic';
 import {chartChooser, drawTheChart, theWorkspacePart} from '@pages/Demos/Charts/__test_support';
 import {repository} from '@navigation';
 
@@ -91,6 +95,15 @@ describe('drawing the chart', () => {
     render(<TestApp at={demosAt('charts', '?demos-buckets=3')}/>);
 
     expect(await drawTheChart.closingPrices()).toHaveTextContent(/^closing prices: 103, 101, 106, 104$/);
+  });
+
+  test('should offer neither the next bucket nor a fresh start before the page’s script runs', async () => {
+    render(<TestApp at={drawTheChartsPage}>
+      <PageBuiltAheadOfTime><ShownTopic value={DemoTopics.charts}><DrawTheChart/></ShownTopic></PageBuiltAheadOfTime>
+    </TestApp>);
+
+    expect(await drawTheChart.theNextBucket()).toBeDisabled();
+    expect(await drawTheChart.startsAgain()).toBeDisabled();
   });
 
   test('should stop offering the next bucket once the seventh is drawn', async () => {
