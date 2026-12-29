@@ -1,5 +1,6 @@
-import {nothing} from '@ryandur/sand';
-import {counted} from '@components/chess/clock';
+import {maybe, Maybe, nothing} from '@ryandur/sand';
+import {counted, WholeGame} from '@components/chess/clock';
+import {unions} from '@components/unions';
 import {fastestGame} from '../lichess';
 import {useNewGameClock} from './newGameClock';
 import {useAgainst} from './newGameFriend';
@@ -17,7 +18,10 @@ const shortestSaid = counted.of(fastestGame.shortest.amount, fastestGame.shortes
 export const useTooFastOnline = (): TooFastOnline => {
   const against = useAgainst();
   const {clock} = useNewGameClock();
-  const enough = against === 'someoneHere' ? nothing() : fastestGame.insteadOfTooFast(clock);
+  const enough = against === 'someoneHere' ? nothing() : maybe(clock).mBind(chosen => unions.caseOf(chosen, {
+    wholeGame: (whole): Maybe<WholeGame> => fastestGame.insteadOfTooFast(whole),
+    eachMove: (): Maybe<WholeGame> => nothing()
+  }));
   return {
     isTooFast: enough.map(() => true).orElse(false),
     tooFastSaid,

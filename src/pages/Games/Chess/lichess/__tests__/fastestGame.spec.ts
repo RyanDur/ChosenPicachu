@@ -10,12 +10,4 @@ describe('the fastest game Lichess takes', () => {
     expect(fastestGame.insteadOfTooFast({type: 'wholeGame', amount: 3, unit: 'minutes', secondsAdded: 0}).orNull())
       .toBeNull();
   });
-
-  test('should ask nothing of days for each move', () => {
-    expect(fastestGame.insteadOfTooFast({type: 'eachMove', days: 1}).orNull()).toBeNull();
-  });
-
-  test('should ask nothing of a game with no clock', () => {
-    expect(fastestGame.insteadOfTooFast().orNull()).toBeNull();
-  });
 });
