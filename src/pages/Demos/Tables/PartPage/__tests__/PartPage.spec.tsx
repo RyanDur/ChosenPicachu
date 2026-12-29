@@ -523,7 +523,7 @@ describe('the tables tab’s parts, each on its own page', () => {
         ['Tables/pressedNumber.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/pressedNumber.ts'],
         ['Tables/numberPressedMessage.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/numberPressedMessage.ts'],
         ['Tables/numberSaidMessage.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/numberSaidMessage.ts'],
-        ['Tables/FrameNumberProvider.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/FrameNumberProvider.tsx'],
+        ['Tables/FrameNumberNote.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/FrameNumberNote.tsx'],
         ['Tables/usePressedNumber.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/usePressedNumber.ts'],
         ['NumberNote/NumberNote.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/NumberNote/NumberNote.tsx'],
         ['Tables/wordsSaid.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/wordsSaid.ts'],
