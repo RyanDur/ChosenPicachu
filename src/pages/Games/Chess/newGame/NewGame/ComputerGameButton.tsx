@@ -1,10 +1,10 @@
 import {FC} from 'react';
 import {usePlayer} from '@components/lichess';
-import {useHeldFocus} from '../useHeldFocus';
-import {useNewGameClock} from './newGameClock';
+import {useHeldFocus} from '../../useHeldFocus';
+import {useNewGameClock} from '../newGameClock';
 import {SignInButton} from './SignInButton';
-import {starts, useComputerGame} from '../starting';
-import {useNewGame} from '../useNewGame';
+import {starts, useComputerGame} from '../../starting';
+import {useNewGame} from '../../useNewGame';
 import {useTooFastOnline} from './useTooFastOnline';
 
 export const ComputerGameButton: FC = () => {

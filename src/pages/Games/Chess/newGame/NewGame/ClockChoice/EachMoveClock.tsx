@@ -1,6 +1,6 @@
 import {FC, useId} from 'react';
 import {clockLimits} from '@components/lichess';
-import {useNewGameClock} from '../newGameClock';
+import {useNewGameClock} from '../../newGameClock';
 
 export const EachMoveClock: FC = () => {
   const {'games-days': daysChosen, chooses} = useNewGameClock();

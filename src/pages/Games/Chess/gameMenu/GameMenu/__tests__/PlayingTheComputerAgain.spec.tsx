@@ -5,7 +5,7 @@ import {appAddress} from '@__test_support/address';
 import {lichessGame} from '@components/lichess/__test_support';
 import {chessGame} from '../../../ChessGame/__test_support/chessGame';
 import {movesCardFold} from '../../../ChessClub/__test_support/movesCardFold';
-import {newGame} from '../../../newGame/__test_support/newGame';
+import {newGame} from '../../../newGame/NewGame/__test_support/newGame';
 import {gameStepper} from '../../../ChessGame/GameStepper/__test_support/gameStepper';
 import {KeptGame, keptGames} from '../../../keptGames';
 import {signIn} from '../../../seat/__test_support/signIn';

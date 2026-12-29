@@ -4,8 +4,8 @@ import {FreshBrowser} from '@__test_support/freshBrowser';
 import {heldClock} from '@__test_support/heldClock';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
 import {chessDashboard} from '../Chess/__test_support/chessDashboard';
-import {clockChoice} from '../Chess/newGame/ClockChoice/__test_support/clockChoice';
-import {newGame} from '../Chess/newGame/__test_support/newGame';
+import {clockChoice} from '../Chess/newGame/NewGame/ClockChoice/__test_support/clockChoice';
+import {newGame} from '../Chess/newGame/NewGame/__test_support/newGame';
 import {KeptGame, keptGames} from '../Chess/keptGames';
 import {signIn} from '../Chess/seat/__test_support/signIn';
 
