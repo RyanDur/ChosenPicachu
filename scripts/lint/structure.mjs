@@ -152,6 +152,8 @@ const readDirectly = new Set([
   // the plain-script tables read these two, and the components' index would bring React into their frames
   'src/components/modifiers.ts',
   'src/components/unions.ts',
+  // the stand-in users server reads it, and the components' index would bring React into its service worker
+  'src/components/fibs.ts',
   // a component, and the rail reads the navigation index on every page
   'src/navigation/RenamingAsWritten.tsx',
   // two pages read it, and every page reads the searchParams index
