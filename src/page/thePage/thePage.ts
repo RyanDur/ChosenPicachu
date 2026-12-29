@@ -16,9 +16,10 @@ export type Page = Pick<Window, 'dispatchEvent' | 'origin'> & {
   readonly addEventListener: Listening;
   readonly removeEventListener: Listening;
   readonly matchMedia: (query: string) => LayoutQuery;
-  readonly document: Pick<Document, 'activeElement' | 'visibilityState'>;
+  readonly document: Pick<Document, 'activeElement' | 'readyState' | 'visibilityState'>;
   readonly getComputedStyle: (element: Element) => Pick<CSSStyleDeclaration, 'getPropertyValue'>;
   readonly IntersectionObserver?: typeof IntersectionObserver;
+  readonly history: Pick<History, 'scrollRestoration'>;
   readonly location: Pick<Location, 'search' | 'assign'>;
   readonly localStorage: Pick<Storage, 'length' | 'key' | 'getItem' | 'setItem' | 'removeItem'>;
   readonly sessionStorage: Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;

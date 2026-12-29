@@ -192,6 +192,9 @@ export const freshBrowser = (origin = runnersOrigin): FreshBrowser => {
               ? maybe(heldWhileAway.state).mBind(held => maybe(held.isConnected ? held : undefined)).orElse(focused)
               : focused;
           },
+          get readyState() {
+            return window.document.readyState;
+          },
           get visibilityState() {
             return window.document.visibilityState;
           }
@@ -199,6 +202,7 @@ export const freshBrowser = (origin = runnersOrigin): FreshBrowser => {
         crypto: window.crypto,
         getComputedStyle: element => window.getComputedStyle(element),
         navigator: {},
+        history: {scrollRestoration: 'auto'},
         location: {
           get search() {
             return new URL(address.state, origin).search;

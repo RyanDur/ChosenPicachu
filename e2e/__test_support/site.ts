@@ -42,6 +42,18 @@ export const siteFrame = (page: Page) => {
         await route.continue();
       });
     },
+    // the load event waits for every picture, so a reader can act on a hydrated page that hasn't loaded
+    loadsOnceAsked: async (): Promise<() => void> => {
+      const {promise: asked, resolve: ask} = Promise.withResolvers<void>();
+      await page.route('**/late-picture.png', async route => {
+        await asked;
+        await route.abort();
+      });
+      await page.addInitScript(() => {
+        new Image().src = 'late-picture.png';
+      });
+      return ask;
+    },
     hydrated: (): Promise<void> => page.getByRole('dialog', {name: 'Feedback', includeHidden: true}).waitFor({state: 'attached'})
   };
 };
