@@ -1,6 +1,6 @@
 import {FC, useContext, useEffect} from 'react';
 import {Image, pictureSizes} from '@pages/Gallery/Image';
-import {useGallery} from '@pages/Gallery/Context';
+import {useGallery} from '@pages/Gallery/wall';
 import {GalleryLinks} from '@pages/Gallery/galleryLinks';
 import {empty, maybe} from '@ryandur/sand';
 import {bannerChange, useBannerDispatch} from '@banners';

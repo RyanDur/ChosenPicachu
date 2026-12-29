@@ -9,7 +9,7 @@ import {Museum} from '@pages/Gallery/museum';
 import {availability, MuseumsAvailability, useMuseumsAvailability} from '@pages/Gallery/museums/availability';
 import missingWall from '../../assets/icons/missing-wall.svg?url';
 import {opening} from '@pages/Gallery/opening';
-import {useGallery} from '@pages/Gallery/Context';
+import {useGallery} from '@pages/Gallery/wall';
 import './ArtGalleryPage.css';
 import './StandIn.css';
 
