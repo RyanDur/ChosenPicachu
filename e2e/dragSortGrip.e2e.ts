@@ -4,87 +4,82 @@ import {sortableList} from './__test_support';
 
 const keyboardReorderAddress = 'demos/drag-and-drop/the-same-moves-from-the-keyboard/';
 
-test('on the keyboard part, an item pressed on its letter, off its grip, and pulled across its neighbors stays where it was', async ({page}) => {
-  await page.goto(keyboardReorderAddress);
-  const list = sortableList(page);
-  await expect(list.grip('A')).toBeEnabled();
-
-  await list.pressOnItsLetterAndPullOnto('A', 'C');
-  await expect.poll(list.atRest).toBe(true);
-
-  await expect.poll(list.seats).toEqual(['A', 'B', 'C']);
-  await expect(list.heard).toHaveText('nothing yet');
-});
-
-test('on the keyboard part, an arrow key walks an item past its neighbor, and back', async ({page}) => {
+test('on the keyboard part, an item pulled by its letter stays, one let go on the list keeps its new place, one let go away from the list goes back, and one carried back is where it started', async ({page}) => {
   await page.goto(keyboardReorderAddress);
   const list = sortableList(page);
 
-  await list.stepByKey('A', 'ArrowRight');
-  await expect.poll(list.seats).toEqual(['B', 'A', 'C']);
-  await expect.poll(list.atRest).toBe(true);
+  await test.step('pulled by its letter, off its grip', async () => {
+    await expect(list.grip('A')).toBeEnabled();
 
-  await list.stepByKey('A', 'ArrowLeft');
+    await list.pressOnItsLetterAndPullOnto('A', 'C');
+    await expect.poll(list.atRest).toBe(true);
 
-  await expect.poll(list.seats).toEqual(['A', 'B', 'C']);
+    await expect.soft(list.items).toHaveText(['A', 'B', 'C']);
+    await expect.soft(list.heard).toHaveText('nothing yet');
+  });
+
+  await test.step('let go the moment it crosses', async () => {
+    await list.letGoTheMomentItCrosses('A', 'B');
+
+    await expect.soft(list.items).toHaveText(['B', 'A', 'C']);
+    await expect.soft(list.heard).toHaveText('A moved to 2 of 3');
+  });
+
+  await test.step('let go in the gap between two items', async () => {
+    await expect.poll(list.atRest).toBe(true);
+    const carried = await list.carry('B', 'A');
+    await expect.soft(list.items).toHaveText(['A', 'B', 'C']);
+    await expect.poll(list.atRest).toBe(true);
+
+    await carried.letGoInTheGap();
+
+    await expect.soft(list.items).toHaveText(['A', 'B', 'C']);
+    await expect.soft(list.heard).toHaveText('B moved to 2 of 3');
+  });
+
+  await test.step('let go away from the list', async () => {
+    await expect.poll(list.atRest).toBe(true);
+    const carried = await list.carry('A', 'C');
+    await expect.soft(list.items).toHaveText(['B', 'C', 'A']);
+
+    await carried.letGoAwayFromTheList();
+
+    await expect.soft(list.items).toHaveText(['A', 'B', 'C']);
+    await expect.soft(list.heard).toHaveText('A went back to 1 of 3');
+  });
+
+  await test.step('carried back to where it started, then let go away from the list', async () => {
+    await expect.poll(list.atRest).toBe(true);
+    const carried = await list.carry('A', 'B');
+    await expect.soft(list.heard).toHaveText('A moved to 2 of 3');
+    await expect.poll(list.atRest).toBe(true);
+    await carried.carryBackAcross('B');
+    await expect.soft(list.heard).toHaveText('A moved to 1 of 3');
+
+    await carried.letGoAwayFromTheList();
+
+    await expect.soft(list.items).toHaveText(['A', 'B', 'C']);
+    await expect.soft(list.heard).toHaveText('A moved to 1 of 3');
+  });
 });
 
-test('on the keyboard part, the list keeps the order it made for a carried item let go the moment it crosses', async ({page}) => {
-  await page.goto(keyboardReorderAddress);
-  const list = sortableList(page);
-
-  await list.letGoTheMomentItCrosses('A', 'B');
-
-  await expect.poll(list.seats).toEqual(['B', 'A', 'C']);
-  await expect(list.heard).toHaveText('A moved to 2 of 3');
-});
-
-test('on the keyboard part, the list keeps the order it made for a carried item let go in the gap between two items, and says where it landed', async ({page}) => {
-  await page.goto(keyboardReorderAddress);
-  const list = sortableList(page);
-  const carried = await list.carry('A', 'B');
-  await expect.poll(list.seats).toEqual(['B', 'A', 'C']);
-  await expect.poll(list.atRest).toBe(true);
-
-  await carried.letGoInTheGap();
-
-  await expect.poll(list.seats).toEqual(['B', 'A', 'C']);
-  await expect(list.heard).toHaveText('A moved to 2 of 3');
-});
-
-test('on the keyboard part, a drag let go away from the list puts the item back where it started, and says so', async ({page}) => {
-  await page.goto(keyboardReorderAddress);
-  const list = sortableList(page);
-  const carried = await list.carry('A', 'C');
-  await expect.poll(list.seats).toEqual(['B', 'C', 'A']);
-
-  await carried.letGoAwayFromTheList();
-
-  await expect.poll(list.seats).toEqual(['A', 'B', 'C']);
-  await expect(list.heard).toHaveText('A went back to 1 of 3');
-});
-
-test('on the keyboard part, a drag carried back to where it started and let go away from the list does not say the item went back', async ({page}) => {
-  await page.goto(keyboardReorderAddress);
-  const list = sortableList(page);
-  const carried = await list.carry('A', 'B');
-  await expect(list.heard).toHaveText('A moved to 2 of 3');
-  await expect.poll(list.atRest).toBe(true);
-  await carried.carryOnTo('B');
-  await expect(list.heard).toHaveText('A moved to 1 of 3');
-
-  await carried.letGoAwayFromTheList();
-
-  await expect.poll(list.seats).toEqual(['A', 'B', 'C']);
-  await expect(list.heard).toHaveText('A moved to 1 of 3');
-});
-
-test('on the keyboard part, a dragged item says where it landed', {tag: ['@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
+test('on the keyboard part, a dragged item says where it landed, and the arrow keys move it on from there with one focus on its grip', {tag: ['@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
   await page.goto(keyboardReorderAddress);
   const list = sortableList(page);
 
   await (await list.carry('A', 'C')).drop();
 
+  await expect.poll(list.seats).toEqual(['B', 'C', 'A']);
+  await expect(list.heard).toHaveText('A moved to 3 of 3');
+  await expect.poll(list.atRest).toBe(true);
+
+  await list.grip('A').focus();
+  await page.keyboard.press('ArrowLeft');
+  await expect.poll(list.seats).toEqual(['B', 'A', 'C']);
+  await expect(list.heard).toHaveText('A moved to 2 of 3');
+  await expect.poll(list.atRest).toBe(true);
+
+  await page.keyboard.press('ArrowRight');
   await expect.poll(list.seats).toEqual(['B', 'C', 'A']);
   await expect(list.heard).toHaveText('A moved to 3 of 3');
 });

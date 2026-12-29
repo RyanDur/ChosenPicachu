@@ -10,7 +10,6 @@ import type {Point} from './point';
 import {middleOf} from './middleOf';
 
 type HeldOver = {
-  readonly carryOnTo: (item: string) => Promise<void>;
   readonly carryBack: () => Promise<void>;
   readonly letGoBesideTheItems: () => Promise<void>;
   readonly letGo: () => Promise<void>;
@@ -41,11 +40,6 @@ export const threeItemsFigure = (page: Page, name: ExhibitName) => {
     await pointerCarry(page, from, to);
     let pointer = to;
     return {
-      carryOnTo: async (next: string): Promise<void> => {
-        const middle = await middleOfItem(itemNamed(next));
-        await page.mouse.move(middle.x, middle.y, {steps: 12});
-        pointer = middle;
-      },
       carryBack: async (): Promise<void> => {
         const {orderChanged, orderBefore, stoppedAt} =
           await stepUntilTheOrderChanges(page, pointer, from, () => items.allInnerTexts());
