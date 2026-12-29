@@ -1,5 +1,6 @@
 .chart-list {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--base-x-4);
 }
 
@@ -128,4 +129,17 @@
 
 .chart-place:hover .remove-chart {
   opacity: 1;
+}
+
+@media (hover: none) {
+  .remove-chart {
+    opacity: 1;
+  }
+}
+
+@media (pointer: coarse) {
+  .remove-chart {
+    min-width: var(--finger-reach);
+    min-height: var(--finger-reach);
+  }
 }
