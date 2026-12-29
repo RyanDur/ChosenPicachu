@@ -1,7 +1,7 @@
 import {failure, has, Maybe, maybe, not, nothing, Result, some} from '@ryandur/sand';
 import {ids} from '@components';
 import {store} from '@components/store';
-import type {Page} from '@page/thePage';
+import {storageNews, type Page} from '@page/thePage';
 import {game} from '../model';
 import {StorageRefusal} from '../storageRefusal';
 import {KeptGame, keptGames, PlayedGame, Shelf} from './keptGames';
@@ -40,9 +40,9 @@ export const keptShelf = (page: Page, signedInAs: () => Maybe<string>): KeptShel
   return {
     subscribe: changed => {
       const stopHearing = shelf.subscribe(() => changed());
-      page.addEventListener('storage', readAgain);
+      const stopHearingOfStorage = storageNews.heardOn(page, readAgain);
       return () => {
-        page.removeEventListener('storage', readAgain);
+        stopHearingOfStorage();
         stopHearing();
       };
     },
@@ -68,13 +68,8 @@ export const keptShelf = (page: Page, signedInAs: () => Maybe<string>): KeptShel
       readAgain();
       return removed;
     },
-    onPlayedElsewhere: (id, listener) => {
-      const hear = ({key}: StorageEvent): void => {
-        if (key !== keptGames.keyOf(id)) return;
-        keptOn(id).map(listener);
-      };
-      page.addEventListener('storage', hear);
-      return () => page.removeEventListener('storage', hear);
-    }
+    onPlayedElsewhere: (id, listener) => storageNews.heardOn(page, ({key}) => {
+      if (key === keptGames.keyOf(id)) keptOn(id).map(listener);
+    })
   };
 };
