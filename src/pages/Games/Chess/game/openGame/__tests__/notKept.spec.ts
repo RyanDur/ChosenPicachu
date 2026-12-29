@@ -1,5 +1,5 @@
 import {game} from '@components/chess';
-import {draws} from '../draws';
+import {draws} from '../../draws';
 import {notKept} from '../notKept';
 import {OpenGame} from '../openGame';
 
