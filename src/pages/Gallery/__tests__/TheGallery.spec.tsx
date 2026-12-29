@@ -35,7 +35,7 @@ import {artGalleryPage} from '../__test_support/artGalleryPage';
 import {site} from '@pages/__test_support';
 import {artPiece} from '@pages/Gallery/ArtPiece/__test_support';
 import {search} from '@pages/Gallery/Search/__test_support';
-import {artGallery} from '@pages/Gallery/Art/__test_support';
+import {artGallery} from '@pages/Gallery/ArtGallery/__test_support';
 
 const longerThanAReaderPauses = 2000;
 

@@ -3,7 +3,7 @@ import {GalleryProviders} from '@pages/Gallery/GalleryProviders';
 import {anyRequestFailsToConnect, requestsAnswered} from '@__test_support/server';
 import {environment} from '@transport';
 import {render, waitFor} from '@testing-library/react';
-import {ArtGallery} from '@pages/Gallery/Art';
+import {ArtGallery} from '@pages/Gallery/ArtGallery';
 import {Museum} from '@components/museums/museum';
 import {
   aicArtResponse,
@@ -13,7 +13,7 @@ import {
 import {test} from 'vitest';
 import {Paths} from '@navigation';
 import {site} from '@pages/__test_support';
-import {artGallery} from '@pages/Gallery/Art/__test_support';
+import {artGallery} from '@pages/Gallery/ArtGallery/__test_support';
 
 describe('The gallery.', () => {
   test('loads the wall exactly once on mount', async () => {

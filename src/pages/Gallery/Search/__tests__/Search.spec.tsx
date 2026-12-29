@@ -12,9 +12,9 @@ import {
   setupAICAllArtResponse,
   setupAICEveryPage
 } from '@components/museums/__test_support';
-import {artGallery} from '@pages/Gallery/Art/__test_support';
+import {artGallery} from '@pages/Gallery/ArtGallery/__test_support';
 import {limits} from '@pages/Gallery/limits';
-import {galleryNav} from '@pages/Gallery/Nav/__test_support';
+import {galleryNav} from '@pages/Gallery/GalleryNav/__test_support';
 import {search} from '@pages/Gallery/Search/__test_support';
 import {HTTPError} from '@transport';
 
