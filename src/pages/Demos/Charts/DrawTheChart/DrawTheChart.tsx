@@ -235,7 +235,7 @@ const DrawnByHand: FC = () => {
   </section>;
 };
 
-const keyboardPart = dragSortBook.theSameMovesFromTheKeyboard.address;
+const keyboardPart = dragSortBook.keyboardReorder.address;
 
 const HandDrawnCharts: FC<PropsWithChildren> = ({children}) => {
   const {drawing, candles, pressure, pie} = useBuckets();

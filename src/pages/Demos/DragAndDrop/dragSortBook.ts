@@ -61,7 +61,7 @@ const reorderAnimation: DragSortPart = {
   address: `${tabAddress}sliding-the-neighbors/`
 };
 
-const theSameMovesFromTheKeyboard: DragSortPart = {
+const keyboardReorder: DragSortPart = {
   group: 'The keyboard',
   name: 'The same moves from the keyboard',
   says: dragSortPartListings['the-same-moves-from-the-keyboard'].description,
@@ -70,7 +70,7 @@ const theSameMovesFromTheKeyboard: DragSortPart = {
 
 const all: readonly DragSortPart[] = [
   draggableItem, dropTarget, dropReorder, reorderTiming, dragSource, reorderAnimation,
-  theSameMovesFromTheKeyboard
+  keyboardReorder
 ];
 
 const pages: Record<DragSortPage, DragSortPart> = {
@@ -79,7 +79,7 @@ const pages: Record<DragSortPage, DragSortPart> = {
   'making-room': reorderTiming,
   'the-item-left-behind': dragSource,
   'sliding-the-neighbors': reorderAnimation,
-  'the-same-moves-from-the-keyboard': theSameMovesFromTheKeyboard
+  'the-same-moves-from-the-keyboard': keyboardReorder
 };
 
 const isPage = (name: string): name is DragSortPage => Object.keys(pages).includes(name);
@@ -102,5 +102,5 @@ const shownAt = (pathname: string): Maybe<DragSortPage> =>
 
 export const dragSortBook = {
   draggableItem, dropTarget, dropReorder, reorderTiming, dragSource, reorderAnimation,
-  theSameMovesFromTheKeyboard, all, pages, ordinalOf, previousOf, nextOf, placeOf, shownAt
+  keyboardReorder, all, pages, ordinalOf, previousOf, nextOf, placeOf, shownAt
 };

@@ -5,5 +5,5 @@ import {dragSortBook} from '../dragSortBook';
 
 export const FromTheKeyboard: FC = () =>
   <ResultNote label="From the keyboard:">nothing yet. Drag and drop has no keyboard events. <DemoLink
-    to={dragSortBook.theSameMovesFromTheKeyboard.address}>Part 7 gives the keyboard the same moves.</DemoLink>
+    to={dragSortBook.keyboardReorder.address}>Part 7 gives the keyboard the same moves.</DemoLink>
   </ResultNote>;

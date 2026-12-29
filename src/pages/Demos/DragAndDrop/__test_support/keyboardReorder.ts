@@ -18,7 +18,7 @@ const theExhibit = async (): Promise<HTMLElement> => screen.findByRole('region',
 const grip = async (item: string): Promise<HTMLElement> =>
   within(await theExhibit()).findByRole('button', {name: `grip for ${item}`});
 
-export const theSameMovesFromTheKeyboard = {
+export const keyboardReorder = {
   ...exhibit,
   grip,
   figureCaptioned: async (caption: string): Promise<HTMLElement> =>
