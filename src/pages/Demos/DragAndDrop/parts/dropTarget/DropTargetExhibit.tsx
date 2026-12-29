@@ -13,13 +13,13 @@ import {Told} from '../told';
 import dropTargetPath from '../../items/dropTarget.ts?path';
 import sortableListPath from '../../SortableList.tsx?path';
 
-const theItems = ['refuse', 'accept'] as const;
+const dropAcceptances = ['refuse', 'accept'] as const;
 
-type TheItems = typeof theItems[number];
+type DropAcceptance = typeof dropAcceptances[number];
 
-const behaviors: Record<TheItems, ThreeItemsBehavior> = {refuse: 'refuses the drop', accept: 'takes the drop'};
+const behaviors: Record<DropAcceptance, ThreeItemsBehavior> = {refuse: 'refuses the drop', accept: 'takes the drop'};
 
-const told: Record<TheItems, Told> = {
+const told: Record<DropAcceptance, Told> = {
   refuse: {
     words: 'refuse the drop',
     verdict: 'Let go, and the drag is called off: the item stays where it was, and no drop event arrives.',
@@ -34,9 +34,10 @@ const told: Record<TheItems, Told> = {
   }
 };
 
-const choices: Choice<TheItems>[] = theItems.map(items => ({words: told[items].words, value: items}));
+const choices: Choice<DropAcceptance>[] =
+  dropAcceptances.map(acceptance => ({words: told[acceptance].words, value: acceptance}));
 
-const scripts: Record<TheItems, Line[]> = {
+const scripts: Record<DropAcceptance, Line[]> = {
   refuse: [lines.plain('// none')],
   accept: lines.marked([
     lines.plain('item.ondragover = (event) => {'),
@@ -48,11 +49,11 @@ const scripts: Record<TheItems, Line[]> = {
   ])
 };
 
-const useTheItems = () => useExhibitStep('demos-the-items', choices, 'accept');
+const useDropAcceptance = () => useExhibitStep('demos-the-items', choices, 'accept');
 
 export const DropTargetExhibit: FC = () => {
-  const {step: items, choose} = useTheItems();
-  const {verdict, how} = told[items];
+  const {step: acceptance, choose} = useDropAcceptance();
+  const {verdict, how} = told[acceptance];
 
   return <Exhibit name="The list that takes a drop">
     <figure className="drag-exhibit code-beside-window field">
@@ -66,19 +67,19 @@ export const DropTargetExhibit: FC = () => {
         method that tells the browser not to do what it would by default.</p>
       <fieldset>
         <legend className="drawn-legend">The items</legend>
-        <PillGlider name="the-items" choices={choices} chosen={items} onChosen={choose}/>
+        <PillGlider name="the-items" choices={choices} chosen={acceptance} onChosen={choose}/>
       </fieldset>
-      <ThreeItemsBehavior.Provider value={behaviors[items]}>
+      <ThreeItemsBehavior.Provider value={behaviors[acceptance]}>
         <ThreeItemsContext><ThreeItemsFigure/></ThreeItemsContext>
       </ThreeItemsBehavior.Provider>
       <Snippet label="HTML" lines={threeItems.markup}/>
-      <Snippet label="TS" lines={scripts[items]} saysWritten/>
+      <Snippet label="TS" lines={scripts[acceptance]} saysWritten/>
       <WorkingCode paths={[dropTargetPath, sortableListPath]}/>
       <output className="paragraph bold" aria-label="what letting go does">{verdict}</output>
       <output aria-label="how the browser treats the drop" className="paragraph">{how}</output>
-      {items === 'accept' && <ResultNote label="The drop handler:">it calls preventDefault too. For a dropped link or
-        file the browser’s default is to open it as a page. This list accepts whatever is dragged over it, so the call
-        matters here: without it, a link or a file let go over an item would open in the tab.</ResultNote>}
+      {acceptance === 'accept' && <ResultNote label="The drop handler:">it calls preventDefault too. For a dropped
+        link or file the browser’s default is to open it as a page. This list accepts whatever is dragged over it, so
+        the call matters here: without it, a link or a file let go over an item would open in the tab.</ResultNote>}
       <KeyboardNote/>
     </figure>
     <p className="paragraph">

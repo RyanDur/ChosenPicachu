@@ -70,14 +70,14 @@ const reorderingOnTheDropIfLazy = (decoded: DecodedChoices): Maybe<Path> =>
 const jumpingThereIfStatic = (decoded: DecodedChoices): Maybe<Path> =>
   staticWasChosen(decoded) ? some(jumpingThere) : nothing();
 
-const dragSourceShown = (fading: DragSourceFading): Path => ({
+const dragSourceWith = (fading: DragSourceFading): Path => ({
   pathname: dragSortBook.dragSourcePart.address,
   search: addressQuery.fromChoices({[dragSourceSetting.key]: fading}),
   hash: ''
 });
 
 const dragSourceAsSaved = (decoded: DecodedChoices): Maybe<Path> =>
-  maybe(retiredOrigin.decode(decoded[originKey])).map(origin => dragSourceShown(dragSourceFadingFor[origin]));
+  maybe(retiredOrigin.decode(decoded[originKey])).map(origin => dragSourceWith(dragSourceFadingFor[origin]));
 
 const partThatTookIt = (hash: string): Maybe<Path> => maybe(partsThatTookThem.get(hash)).map(atTheTop);
 
