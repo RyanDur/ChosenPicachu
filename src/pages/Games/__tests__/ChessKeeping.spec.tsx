@@ -327,6 +327,7 @@ describe('a chess game the players come back to with Back', () => {
     await chessDashboard.starts();
     await chessGame.press('d2');
     await chessGame.press('d4');
+    await waitFor(async () => expect(await chessGame.nameOf('d4')).toBe('d4, white pawn'));
 
     await appAddress.back();
     await appAddress.back();

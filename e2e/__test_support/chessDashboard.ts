@@ -60,6 +60,9 @@ export const chessDashboard = {
   gamesTab: (page: Page, name: string): Locator =>
     page.getByRole('navigation', {name: 'Chess club'}).getByRole('link', {name}),
   boards,
+  offerToRemoveTheirGame: (page: Page): Locator =>
+    boards(page, 'Your boards').getByRole('button', {name: 'Remove'}),
+  asksLichessForTheirGames: (page: Page): Locator => page.getByText('Asking Lichess for your games.'),
   challengeButton: (page: Page): Locator => newGame(page).getByRole('button', {name: 'Challenge'}),
   friend: (page: Page): Locator => newGame(page).getByRole('combobox', {name: 'Friend'}),
   challenges: (page: Page): Promise<void> => chessDashboard.challengeButton(page).click(),
