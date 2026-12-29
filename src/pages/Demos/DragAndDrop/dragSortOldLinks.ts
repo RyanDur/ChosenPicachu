@@ -8,7 +8,7 @@ import type {Mover} from '../movers';
 import {dragSortBook} from './dragSortBook';
 import {draggableItemHeadingId} from './draggableItemHeading';
 import {ReorderTiming, reorderTimingSetting} from './parts/reorderTiming';
-import {ChangesPlace, changesPlaceSetting} from './parts/sliding-the-neighbors';
+import {ReorderAnimation, reorderAnimationSetting} from './parts/reorderAnimation';
 import {DragSourceLook, dragSourceSetting} from './parts/dragSource';
 
 const key = 'demos-pace';
@@ -43,11 +43,11 @@ const placesAtTheTop = [
 
 const staticMotion: schema.Output<typeof retiredMotion> = 'static';
 
-const jumps: ChangesPlace = 'jumps';
+const jumps: ReorderAnimation = 'jumps';
 
 const jumpingThere: Path = {
-  pathname: dragSortBook.slidingTheNeighbors.address,
-  search: addressQuery.fromChoices({[changesPlaceSetting.key]: jumps}),
+  pathname: dragSortBook.reorderAnimation.address,
+  search: addressQuery.fromChoices({[reorderAnimationSetting.key]: jumps}),
   hash: ''
 };
 
@@ -59,7 +59,7 @@ const reorderingOnTheDrop = (decoded: DecodedChoices): Path => ({
   pathname: dragSortBook.reorderTiming.address,
   search: addressQuery.fromChoices({
     [reorderTimingSetting.key]: onTheDrop,
-    [changesPlaceSetting.key]: staticWasChosen(decoded) ? jumps : undefined
+    [reorderAnimationSetting.key]: staticWasChosen(decoded) ? jumps : undefined
   }),
   hash: ''
 });

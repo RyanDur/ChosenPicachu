@@ -5,5 +5,5 @@ export {dropTarget} from './dropTarget';
 export {dropReorder} from './dropReorder';
 export {reorderTiming} from './reorderTiming';
 export {dragSource} from './dragSource';
-export {slidingTheNeighbors} from './slidingTheNeighbors';
+export {reorderAnimation} from './reorderAnimation';
 export {theSameMovesFromTheKeyboard} from './theSameMovesFromTheKeyboard';

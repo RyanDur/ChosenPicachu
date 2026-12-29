@@ -7,10 +7,10 @@ import {ThreeItemsContext} from '../threeItemsKept';
 import {ThreeItemsBehavior} from '../ThreeItemsBehavior';
 import {ReorderTiming, reorderTimingChoices, useReorderTiming} from '../reorderTiming';
 import {Told} from '../told';
-import {ChangesPlace, changesPlaceSetting} from './changesPlaceSetting';
+import {ReorderAnimation, reorderAnimationSetting} from './reorderAnimationSetting';
 import {FromTheKeyboard} from '../FromTheKeyboard';
 
-const behaviors: Record<ReorderTiming, Record<ChangesPlace, ThreeItemsBehavior>> = {
+const behaviors: Record<ReorderTiming, Record<ReorderAnimation, ThreeItemsBehavior>> = {
   hover: {
     jumps: 'makes room as we hover, the crossed neighbor jumping',
     slides: 'makes room as we hover, the crossed neighbor sliding'
@@ -24,9 +24,9 @@ const behaviors: Record<ReorderTiming, Record<ChangesPlace, ThreeItemsBehavior>>
 const sameAsBefore = 'The order changes and the list is redrawn. Nothing competes with the browser’s drag, and some ' +
   'readers ask for exactly this.';
 
-const changesPlaceWords: Record<ChangesPlace, string> = {jumps: 'jumps there', slides: 'slides there'};
+const reorderAnimationWords: Record<ReorderAnimation, string> = {jumps: 'jumps there', slides: 'slides there'};
 
-const told: Record<ReorderTiming, Record<ChangesPlace, Pick<Told, 'verdict' | 'how'>>> = {
+const told: Record<ReorderTiming, Record<ReorderAnimation, Pick<Told, 'verdict' | 'how'>>> = {
   drop: {
     jumps: {verdict: 'Drop an item on another: the new order is there on the next frame.', how: sameAsBefore},
     slides: {
@@ -51,12 +51,12 @@ const told: Record<ReorderTiming, Record<ChangesPlace, Pick<Told, 'verdict' | 'h
   }
 };
 
-const choices: Choice<ChangesPlace>[] =
-  changesPlaceSetting.choices.map(howItMoves => ({words: changesPlaceWords[howItMoves], value: howItMoves}));
+const choices: Choice<ReorderAnimation>[] =
+  reorderAnimationSetting.choices.map(howItMoves => ({words: reorderAnimationWords[howItMoves], value: howItMoves}));
 
 const theFade: Line[] = [lines.plain('.left-behind {'), lines.plain('  opacity: 0.1%;'), lines.plain('}')];
 
-const styles: Record<ChangesPlace, Line[]> = {
+const styles: Record<ReorderAnimation, Line[]> = {
   jumps: theFade,
   slides: [
     ...theFade,
@@ -88,7 +88,7 @@ const styles: Record<ChangesPlace, Line[]> = {
   ]
 };
 
-const scripts: Record<ReorderTiming, Record<ChangesPlace, Line[]>> = {
+const scripts: Record<ReorderTiming, Record<ReorderAnimation, Line[]>> = {
   drop: {
     jumps: [lines.plain('move(lifted, item.textContent);')],
     slides: [
@@ -136,13 +136,13 @@ const scripts: Record<ReorderTiming, Record<ChangesPlace, Line[]>> = {
   }
 };
 
-const useChangesPlace = () => useExhibitStep(changesPlaceSetting.key, choices, 'slides');
+const useReorderAnimation = () => useExhibitStep(reorderAnimationSetting.key, choices, 'slides');
 
 const theCodeBehind: string[] =
   ['src/pages/Demos/DragAndDrop/sortable-list.css', 'src/pages/Demos/DragAndDrop/slideStarts.ts'];
 
-export const TheNeighborThatSlides: FC = () => {
-  const {step: howItMoves, choose} = useChangesPlace();
+export const ReorderAnimationExhibit: FC = () => {
+  const {step: howItMoves, choose} = useReorderAnimation();
   const {step: room, choose: chooseRoom} = useReorderTiming();
   const {verdict, how} = told[room][howItMoves];
 
