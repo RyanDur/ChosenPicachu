@@ -3,8 +3,8 @@ import {onTestFinished} from 'vitest';
 import {render, screen} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {tradeHistoryKeepsQuiet} from '@__test_support/server';
-import {hangUpEveryFeed} from '@pages/Demos/__test_support/feed';
-import {Trading} from '@pages/Demos/Market/Trading';
+import {hangUpEveryFeed} from '@components/market/__test_support';
+import {Trading} from '@components/market/Trading';
 import {tableShape} from './tableShape';
 import {vanillaFrame} from './frame';
 

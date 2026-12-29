@@ -1,5 +1,5 @@
 import {maybe} from '@ryandur/sand';
-import {Candle, candles, Period, periods, Trade} from '@pages/Demos/Market';
+import {Candle, candles, Period, periods, Trade} from '@components/market';
 import {madeUpFeed} from '../OpenASocket';
 import {thePast} from '../JoinThePast';
 import {PressureBucket, pressureShapes} from '../Pressure';

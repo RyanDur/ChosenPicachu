@@ -406,7 +406,7 @@ describe('the shapes handed to the drawing gloss context', () => {
 });
 
 describe('the working code', () => {
-  const candles = ['Market/candles.ts', repository.file('src/pages/Demos/Market/candles.ts')];
+  const candles = ['components/market/candles.ts', repository.file('src/components/market/candles.ts')];
   const tally = ['Charts/tally.ts', repository.file('src/pages/Demos/Charts/tally.ts')];
   const shapes = ['Charts/shapes.ts', repository.file('src/pages/Demos/Charts/shapes.ts')];
   const bar = ['Charts/Bar.tsx', repository.file('src/pages/Demos/Charts/Bar.tsx')];

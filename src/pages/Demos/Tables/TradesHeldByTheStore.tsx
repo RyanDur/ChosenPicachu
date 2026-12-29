@@ -1,5 +1,5 @@
 import {FC, PropsWithChildren} from 'react';
-import {useMarketRead} from '@pages/Demos/Market/Trading';
+import {useMarketRead} from '@components/market/Trading';
 import {tradesHeld} from './tradesHeld';
 import {TheTradesHeld} from './theTradesHeld';
 

@@ -2,12 +2,12 @@ import {FC} from 'react';
 import {tableParts} from '@pages/Demos/Tables';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {AnnotatedListing, carve, InkedLines, lines, listingHeadings, PieceNote} from '../../Recipe';
-import marketSliceSource from '@pages/Demos/Market/marketSlice.ts?sample';
-import liveTradesSource from '@pages/Demos/Market/liveTrades.ts?sample';
-import frameBatchSource from '@pages/Demos/Market/frameBatch.ts?sample';
+import marketSliceSource from '@components/market/marketSlice.ts?sample';
+import liveTradesSource from '@components/market/liveTrades.ts?sample';
+import frameBatchSource from '@components/market/frameBatch.ts?sample';
 import {pieceRuns} from '../pieceRuns';
 import {heldTradesHeadingId} from './heldTradesHeadingId';
-import {capWritten} from '@pages/Demos/Market';
+import {capWritten} from '@components/market';
 
 const liveTableAt = tableParts.addressOf('the-live-table-and-the-store');
 

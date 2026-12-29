@@ -1,6 +1,5 @@
 export {chartPageAt, demosAt} from './demos';
-export {feedIsLive, feedIsSubscribed, feedStatus} from './subscription';
-export type {Feed} from './feed';
+export {feedIsLive, feedStatus} from './subscription';
 export {demoTabs} from './tabs';
 export {demoTabPager} from './tabPager';
 export {demoPage} from './page';

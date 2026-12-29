@@ -1,5 +1,5 @@
 import {some} from '@ryandur/sand';
-import type {Trade} from '@pages/Demos/Market';
+import type {Trade} from '@components/market';
 import {tradePathSaid} from '../tradePathSaid';
 
 const bought = (size: number): Trade => ({id: 1, price: 50000, tradedAt: 1700000000000, size, takerSide: 'buy'});

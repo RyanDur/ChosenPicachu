@@ -1,4 +1,4 @@
-import {Lookback, Measures} from '../../../Market';
+import {Lookback, Measures} from '@components/market';
 
 export const measuresFor = (lookback: Lookback, name: string, trades: number): Measures => ({
   lookback: {display: name, key: lookback},

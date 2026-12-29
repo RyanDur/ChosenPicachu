@@ -1,5 +1,5 @@
 import {Maybe, maybe, some} from '@ryandur/sand';
-import {tradeTotals} from '../Market';
+import {tradeTotals} from '@components/market';
 import {addressedOrder} from './addressedOrder';
 
 const rows: readonly string[] = tradeTotals.lookbacks.map(({lookback}) => lookback);

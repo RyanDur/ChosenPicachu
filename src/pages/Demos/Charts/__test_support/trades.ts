@@ -1,4 +1,4 @@
-import {Trade} from '../../Market';
+import {Trade} from '@components/market';
 
 export const aTrade = (overrides: Partial<Trade> = {}): Trade =>
   ({id: 1, price: 65000, tradedAt: 1700000000000, size: 1, takerSide: 'buy', ...overrides});

@@ -3,8 +3,8 @@ import {Body, Cell, Column, DraggableColumn, Headers, Row, SortMenu, Table} from
 import {RowHeader} from '@components/DragSortableTable/RowHeader';
 import {DragSortable, useDragSortable} from '@components/DragSortableTable/arranging';
 import {tableReports, tableReads} from '@components/DragSortableTable/model';
-import {cells, marketReads} from '../../../Market';
-import {useMarketRead} from '../../../Market/Trading';
+import {cells, marketReads} from '@components/market';
+import {useMarketRead} from '@components/market/Trading';
 import {DirectionWord} from '../../DirectionWord';
 import {useColumnsKept} from '../../useColumnsKept';
 import {useOrderingKept} from '../../useOrderingKept';

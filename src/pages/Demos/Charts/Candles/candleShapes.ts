@@ -1,5 +1,5 @@
 import {empty} from '@ryandur/sand';
-import {Candle} from '../../Market';
+import {Candle} from '@components/market';
 import {bucketPlaces} from '../bucketPlaces';
 
 export type CandleShape = {

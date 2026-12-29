@@ -1,7 +1,7 @@
 import {TestApp} from '@__test_support/TestApp';
 import {demoPage, demosAt} from '@pages/Demos/__test_support';
 import {aggregations} from '@pages/Demos/Tables/__test_support';
-import {recentTradesNewestFirst} from '@pages/Demos/__test_support/history';
+import {recentTradesNewestFirst} from '@components/market/__test_support';
 import {render, waitFor} from '@testing-library/react';
 import {tradeHistoryAnswers, tradeHistoryUnreachable} from '@__test_support/server';
 import {sortableTable} from '@components/DragSortableTable/__test_support';

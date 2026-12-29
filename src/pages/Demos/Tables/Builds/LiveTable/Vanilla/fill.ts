@@ -1,5 +1,5 @@
 import {maybe, Maybe, not} from '@ryandur/sand';
-import {cells, exchange, Exchange, marketActions, marketReads, MarketState, MarketStore, marketStore, Measures} from '../../../../Market';
+import {cells, exchange, Exchange, marketActions, marketReads, MarketState, MarketStore, marketStore, Measures} from '@components/market';
 import {marketTrouble} from '../../marketTrouble';
 import {numberCell} from '../../../Frame/Vanilla/table';
 import {tradesHeld} from '../../../tradesHeld';

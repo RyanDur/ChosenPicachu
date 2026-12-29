@@ -3,7 +3,7 @@ import {TestApp} from '@__test_support/TestApp';
 import {tradeHistoryKeepsQuiet} from '@__test_support/server';
 import {appAddress} from '@__test_support/address';
 import {demoPage, demosAt} from '@pages/Demos/__test_support';
-import {listeningFeed, broadcast, tradeFrame} from '@pages/Demos/__test_support/feed';
+import {listeningFeed, broadcast, tradeFrame} from '@components/market/__test_support';
 import {aggregations, storyBuilt} from '../__test_support';
 
 const moveAColumn = demosAt('tables/column', '?demos-world=react');

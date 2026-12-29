@@ -1,5 +1,5 @@
 import {empty, maybe} from '@ryandur/sand';
-import {candles, Trade} from '../../Market';
+import {candles, Trade} from '@components/market';
 import {bucketPlaces} from '../bucketPlaces';
 import {Place} from '../shapes';
 import {tally} from '../tally';

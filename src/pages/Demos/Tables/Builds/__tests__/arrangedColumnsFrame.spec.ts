@@ -1,6 +1,7 @@
 import {waitFor} from '@testing-library/react';
-import {feedIsSubscribed} from '@pages/Demos/__test_support';
-import {broadcast, hangUpEveryFeed, listeningFeed, tradeFrame} from '@pages/Demos/__test_support/feed';
+import {
+  feedIsSubscribed, broadcast, hangUpEveryFeed, listeningFeed, tradeFrame
+} from '@components/market/__test_support';
 import {vanillaFrame} from '../../Frame/__test_support';
 import arrangedColumnsHtml from '../ArrangedColumnsTable/Vanilla/arranged-columns-table.html?raw';
 import {arrangedColumnsBoot} from '../ArrangedColumnsTable/Vanilla/boot';

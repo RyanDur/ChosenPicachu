@@ -1,5 +1,5 @@
-import {marketReads} from '../../../Market';
-import {useMarketRead} from '../../../Market/Trading';
+import {marketReads} from '@components/market';
+import {useMarketRead} from '@components/market/Trading';
 import {marketSnapshot, Snapshot} from '../StillTable';
 
 export const useLiveSnapshot = (): Snapshot => {

@@ -1,6 +1,6 @@
 import {Maybe, maybe} from '@ryandur/sand';
 import {actions, reducers} from '@components/store';
-import {Measures} from '../../../../Market';
+import {Measures} from '@components/market';
 import {NumbersShown} from '../../../../ReaderSettings';
 import {pressedNumber, PressedNumber} from '../../../pressedNumber';
 import {numberSets} from '../numberSets';

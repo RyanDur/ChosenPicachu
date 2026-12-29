@@ -1,4 +1,4 @@
-import {marketReads, MarketState} from '../../Market';
+import {marketReads, MarketState} from '@components/market';
 import {marketRefusal} from './marketRefusal';
 
 const feedStopped = 'The feed stopped. Reload to try again.';

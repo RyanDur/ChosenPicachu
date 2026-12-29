@@ -2,7 +2,7 @@ import {useCallback, useEffect} from 'react';
 import {useLocation} from 'react-router';
 import {ColumnLanded, ColumnMoved} from '@components/DragSortableTable/arranging';
 import {arrangements} from '@components/DragSortableTable/model';
-import {useMarketDispatch} from '../Market/Trading';
+import {useMarketDispatch} from '@components/market/Trading';
 import {useColumnOrder} from './useColumnOrder';
 import {useOrderTraversed} from './useOrderTraversed';
 import {useReaderArrived} from './useReaderArrived';

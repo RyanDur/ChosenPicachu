@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import actionsSource from '@components/DragSortableTable/model/actions.ts?sample';
-import marketActionsSource from '@pages/Demos/Market/marketActions.ts?sample';
+import marketActionsSource from '@components/market/marketActions.ts?sample';
 import {carve, lines, Snippet} from '@pages/Demos/Recipe';
 
 const lifted = carve.between(actionsSource, "| {readonly type: 'lifted'", "| {readonly type: 'lifted'");

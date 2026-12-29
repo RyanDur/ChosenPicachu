@@ -1,6 +1,6 @@
 import * as schema from 'schemawax';
 import {Maybe, maybe, not, some} from '@ryandur/sand';
-import {cells, Lookback, Measures, NumberName, tradeTotals} from '../Market';
+import {cells, Lookback, Measures, NumberName, tradeTotals} from '@components/market';
 
 export type PressedNumber = {readonly lookback: Lookback; readonly measure: NumberName};
 

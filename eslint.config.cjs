@@ -412,7 +412,7 @@ module.exports = [
     rules: mutationFree.framework.markup
   },
   {
-    files: ['src/pages/Demos/Market/historyWithTypeScriptAlone.ts'],
+    files: ['src/components/market/historyWithTypeScriptAlone.ts'],
     rules: {
       'no-restricted-syntax': mutationFree.presence['no-restricted-syntax']
         .filter(rule => rule !== comparedToUndefined && rule !== aBarePromise)

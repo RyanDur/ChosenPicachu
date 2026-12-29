@@ -85,20 +85,20 @@ describe('the three checks, written with TypeScript alone', () => {
     render(<TestApp at={writtenAlone}/>);
 
     expect(await openASocket.workingCode()).toEqual([
-      ['Market/coinbase.ts',
-        'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/coinbase.ts'],
-      ['Market/coinbaseWithTypeScriptAlone.ts',
-        'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/coinbaseWithTypeScriptAlone.ts'],
-      ['Market/exchange.ts',
-        'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/exchange.ts'],
-      ['Market/frameBatch.ts',
-        'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/frameBatch.ts'],
-      ['Market/liveTrades.ts',
-        'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/liveTrades.ts'],
-      ['Market/marketSlice.ts',
-        'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/marketSlice.ts'],
-      ['Market/tracks.ts',
-        'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/tracks.ts']
+      ['components/market/coinbase.ts',
+        'https://github.com/RyanDur/ChosenPicachu/blob/main/src/components/market/coinbase.ts'],
+      ['components/market/coinbaseWithTypeScriptAlone.ts',
+        'https://github.com/RyanDur/ChosenPicachu/blob/main/src/components/market/coinbaseWithTypeScriptAlone.ts'],
+      ['components/market/exchange.ts',
+        'https://github.com/RyanDur/ChosenPicachu/blob/main/src/components/market/exchange.ts'],
+      ['components/market/frameBatch.ts',
+        'https://github.com/RyanDur/ChosenPicachu/blob/main/src/components/market/frameBatch.ts'],
+      ['components/market/liveTrades.ts',
+        'https://github.com/RyanDur/ChosenPicachu/blob/main/src/components/market/liveTrades.ts'],
+      ['components/market/marketSlice.ts',
+        'https://github.com/RyanDur/ChosenPicachu/blob/main/src/components/market/marketSlice.ts'],
+      ['components/market/tracks.ts',
+        'https://github.com/RyanDur/ChosenPicachu/blob/main/src/components/market/tracks.ts']
     ]);
   });
 

@@ -63,12 +63,12 @@ describe('the request, written', () => {
     render(<TestApp at={writtenAlone}/>);
 
     expect(await joinThePast.workingCode()).toEqual([
-      ['Market/coinbaseHistory.ts',
-        'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/coinbaseHistory.ts'],
-      ['Market/historyWithTypeScriptAlone.ts',
-        'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/historyWithTypeScriptAlone.ts'],
+      ['components/market/coinbaseHistory.ts',
+        'https://github.com/RyanDur/ChosenPicachu/blob/main/src/components/market/coinbaseHistory.ts'],
+      ['components/market/historyWithTypeScriptAlone.ts',
+        'https://github.com/RyanDur/ChosenPicachu/blob/main/src/components/market/historyWithTypeScriptAlone.ts'],
       ['transport/refusals.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/transport/refusals.ts'],
-      ['Market/periods.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Market/periods.ts']
+      ['components/market/periods.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/components/market/periods.ts']
     ]);
   });
 

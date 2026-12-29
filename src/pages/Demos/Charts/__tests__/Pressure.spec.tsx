@@ -1,12 +1,11 @@
 import {render, waitFor} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
-import {feedIsSubscribed} from '@pages/Demos/__test_support';
-import {broadcast, listeningFeed, tradeFrame} from '@pages/Demos/__test_support/feed';
-import {Trading} from '@pages/Demos/Market/Trading';
+import {feedIsSubscribed, broadcast, listeningFeed, tradeFrame} from '@components/market/__test_support';
+import {Trading} from '@components/market/Trading';
 import {format} from 'date-fns';
 import {pressureShapes} from '@pages/Demos/Charts/Pressure/pressureShapes';
 import {Pressure} from '@pages/Demos/Charts/Pressure';
-import {money} from '@pages/Demos/Market';
+import {money} from '@components/market';
 import {bought, chartsDesk, sold} from '@pages/Demos/Charts/__test_support';
 
 const now = 1700000000000;

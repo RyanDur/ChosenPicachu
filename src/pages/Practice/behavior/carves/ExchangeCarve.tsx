@@ -1,6 +1,6 @@
 import {FC} from 'react';
-import exchangeSource from '@pages/Demos/Market/exchange.ts?sample';
-import frameBatchSource from '@pages/Demos/Market/frameBatch.ts?sample';
+import exchangeSource from '@components/market/exchange.ts?sample';
+import frameBatchSource from '@components/market/frameBatch.ts?sample';
 import {carve, lines, Snippet} from '@pages/Demos/Recipe';
 
 const theTradesArrive = 'dispatch(marketActions.tradesArrived({trades}));';

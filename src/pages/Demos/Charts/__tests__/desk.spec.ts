@@ -1,5 +1,5 @@
 import {desk} from '@pages/Demos/Charts/desk';
-import {Period} from '@pages/Demos/Market';
+import {Period} from '@components/market';
 
 describe('the desk', () => {
   test('the desk deals one of each kind', () => {

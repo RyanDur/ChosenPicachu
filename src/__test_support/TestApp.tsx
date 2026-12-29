@@ -21,7 +21,7 @@ import {ThePage} from '@page/thePage';
 import {SiteProviders} from '../SiteProviders';
 import {Opener, RoomModule, roomsOpenedBy, siteHolding} from '../routes';
 import {Environment, environment} from '@transport';
-import {Feed} from '@pages/Demos/__test_support/feed';
+import {Feed} from '@components/market/__test_support';
 import {freshBrowser, Tab} from './freshBrowser';
 
 type Props = PropsWithChildren<{

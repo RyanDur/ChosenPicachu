@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {AnnotatedListing, carve, InkedLines, lines} from '../../Recipe';
-import historySource from '../../Market/coinbaseHistory.ts?sample';
-import aloneSource from '../../Market/historyWithTypeScriptAlone.ts?sample';
+import historySource from '@components/market/coinbaseHistory.ts?sample';
+import aloneSource from '@components/market/historyWithTypeScriptAlone.ts?sample';
 
 export const TypeScriptAlonePastListing: FC = () => <AnnotatedListing heading="Script · the steps, in order">
   <li className="piece muted-rule-above">

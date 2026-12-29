@@ -1,4 +1,4 @@
-import {Exchange} from '../../../../Market';
+import {Exchange} from '@components/market';
 import stillCss from '../../still-table.css?frame';
 import tickingCss from '../../../ticking.css?frame';
 import liveHtml from './live-table.html?raw';

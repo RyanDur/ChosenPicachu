@@ -1,8 +1,7 @@
 import {render, waitFor} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
-import {feedIsSubscribed} from '@pages/Demos/__test_support';
-import {broadcast, listeningFeed, tradeFrame} from '@pages/Demos/__test_support/feed';
-import {Trading} from '@pages/Demos/Market/Trading';
+import {feedIsSubscribed, broadcast, listeningFeed, tradeFrame} from '@components/market/__test_support';
+import {Trading} from '@components/market/Trading';
 import {pieShapes} from '@pages/Demos/Charts/Pie/pieShapes';
 import {Pie} from '@pages/Demos/Charts/Pie';
 import {bought, chartsDesk, sold} from '@pages/Demos/Charts/__test_support';

@@ -3,7 +3,7 @@ import {TestApp} from '@__test_support/TestApp';
 import {tradeHistoryKeepsQuiet} from '@__test_support/server';
 import {appAddress} from '@__test_support/address';
 import {demosAt} from '@pages/Demos/__test_support';
-import {broadcast, listeningFeed, tradeFrame} from '@pages/Demos/__test_support/feed';
+import {broadcast, listeningFeed, tradeFrame} from '@components/market/__test_support';
 import {aggregations} from '../__test_support';
 
 const widenAColumn = demosAt('tables/resize', '?demos-world=react');

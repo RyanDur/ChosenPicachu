@@ -1,4 +1,4 @@
-import {cells, Measure, Measures} from '@pages/Demos/Market/cells';
+import {cells, Measure, Measures} from '../cells';
 
 const counted = (value: number): Measure => ({display: `${value}`, value});
 

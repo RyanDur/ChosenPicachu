@@ -1,5 +1,5 @@
 import {empty, maybe} from '@ryandur/sand';
-import {Trade} from '../../Market';
+import {Trade} from '@components/market';
 import {SideTotals, tally} from '../tally';
 
 const sideTotals = (trades: readonly Trade[]): SideTotals =>

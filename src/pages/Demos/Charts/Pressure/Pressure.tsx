@@ -1,8 +1,8 @@
 import {Explainer} from '@pages/Demos/Explainer';
 import {FC, PropsWithChildren, useId} from 'react';
 import {notEmpty} from '@ryandur/sand';
-import {liveTrades, marketReads, money, periods} from '../../Market';
-import {useMarketRead} from '../../Market/Trading';
+import {liveTrades, marketReads, money, periods} from '@components/market';
+import {useMarketRead} from '@components/market/Trading';
 import {Axes, axisExtent, ChartAxes} from '../Axes';
 import {pressureShapes} from './pressureShapes';
 import {PressureBars} from './PressureBars';

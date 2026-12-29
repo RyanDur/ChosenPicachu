@@ -2,9 +2,10 @@ import {render, waitFor} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {tradeHistoryAnswers, tradeHistoryKeepsQuiet, tradeHistoryRefuses} from '@__test_support/server';
 import {appAddress} from '@__test_support/address';
-import {chartPageAt, demoPage, demosAt, dials, feedIsSubscribed} from '@pages/Demos/__test_support';
-import {recentTradesNewestFirst} from '@pages/Demos/__test_support/history';
-import {broadcast, listeningFeed, tradeFrame} from '@pages/Demos/__test_support/feed';
+import {chartPageAt, demoPage, demosAt, dials} from '@pages/Demos/__test_support';
+import {
+  feedIsSubscribed, recentTradesNewestFirst, broadcast, listeningFeed, tradeFrame
+} from '@components/market/__test_support';
 import {stillTable} from '../Builds/__test_support/stillTable';
 import {tradePath} from '../Builds/__test_support/tradePath';
 import {ticked} from '../__test_support/ticked';

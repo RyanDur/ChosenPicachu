@@ -4,10 +4,11 @@ import {render, waitFor} from '@testing-library/react';
 import {arrangements} from '@components/DragSortableTable/model';
 import {TestApp} from '@__test_support/TestApp';
 import {tradeHistoryAnswers, tradeHistoryKeepsQuiet, tradeHistoryRefuses} from '@__test_support/server';
-import {demoPage, feedIsSubscribed} from '@pages/Demos/__test_support';
-import {broadcast, hangUp, listeningFeed, tradeFrame} from '@pages/Demos/__test_support/feed';
-import {Trading, useMarketDispatch} from '@pages/Demos/Market/Trading';
-import {recentTradesNewestFirst} from '@pages/Demos/__test_support/history';
+import {demoPage} from '@pages/Demos/__test_support';
+import {
+  feedIsSubscribed, broadcast, hangUp, listeningFeed, tradeFrame, recentTradesNewestFirst
+} from '@components/market/__test_support';
+import {Trading, useMarketDispatch} from '@components/market/Trading';
 import {ticked} from '../../__test_support/ticked';
 import {LiveTable} from '../LiveTable';
 import {LiveTableInItsWorld} from '../../LiveTableInItsWorld';

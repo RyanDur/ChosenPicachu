@@ -3,9 +3,10 @@ import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {freshBrowser} from '@__test_support/freshBrowser';
 import {tradeHistoryAnswers} from '@__test_support/server';
-import {demosAt, feedIsSubscribed, pageFoot} from '@pages/Demos/__test_support';
-import {broadcast, listeningFeed, tradeFrame} from '@pages/Demos/__test_support/feed';
-import {recentTradesNewestFirst} from '@pages/Demos/__test_support/history';
+import {demosAt, pageFoot} from '@pages/Demos/__test_support';
+import {
+  feedIsSubscribed, broadcast, listeningFeed, tradeFrame, recentTradesNewestFirst
+} from '@components/market/__test_support';
 import {aggregations} from '../__test_support';
 
 const orderTheRows = demosAt('tables/menu', '?demos-world=react');

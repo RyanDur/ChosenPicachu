@@ -1,5 +1,5 @@
 import {not} from '@ryandur/sand';
-import {MarketStore} from '@pages/Demos/Market';
+import {MarketStore} from '@components/market';
 import {rowsTold} from '../../rowsTold';
 import {rowsToldMessage} from '../../rowsToldMessage';
 

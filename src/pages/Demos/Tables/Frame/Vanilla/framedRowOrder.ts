@@ -1,5 +1,5 @@
 import {arrangements} from '@components/DragSortableTable/model';
-import {MarketStore} from '@pages/Demos/Market';
+import {MarketStore} from '@components/market';
 import {chosenRows} from '../../chosenRows';
 import {rowOrder} from '../../rowOrder';
 import {rowsMovedMessage} from '../../rowsMovedMessage';

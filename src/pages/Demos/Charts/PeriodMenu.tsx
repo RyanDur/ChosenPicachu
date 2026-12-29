@@ -2,7 +2,7 @@ import {Menu} from '@components/Menu';
 import {FC} from 'react';
 import {not} from '@ryandur/sand';
 import {useHydrated} from '@components';
-import {Period} from '../Market';
+import {Period} from '@components/market';
 import {PeriodChartKind} from './chartKinds';
 import {useDesk} from './useDesk';
 

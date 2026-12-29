@@ -1,5 +1,5 @@
-import {marketSlice} from '../Market';
-import {useMarketRead} from '../Market/Trading';
+import {marketSlice} from '@components/market';
+import {useMarketRead} from '@components/market/Trading';
 import {frameHeard} from './Frame';
 import {RowsTold, rowsTold} from './rowsTold';
 import {useStoodFrame} from './useStoodFrame';

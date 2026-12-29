@@ -1,6 +1,6 @@
 import rowGripCss from '@components/DragSortableTable/RowHeader/RowGrip/RowGrip.css?frame';
 import menuCss from '@components/Menu/Menu.css?frame';
-import {Exchange} from '@pages/Demos/Market';
+import {Exchange} from '@components/market';
 import stillCss from '../../still-table.css?frame';
 import tickingCss from '../../../ticking.css?frame';
 import orderedRowsJs from './orderedRows.main.ts?frame';
