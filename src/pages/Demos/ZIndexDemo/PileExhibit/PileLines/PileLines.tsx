@@ -9,7 +9,6 @@ import {usePile} from '../usePile';
 import {pileSteps} from '../pileSteps';
 import {useFocusHandOff} from './useFocusHandOff';
 import {DemoButton} from '@pages/Demos/DemoButton';
-import '../../../Snippet.css';
 import './PileLines.css';
 
 type Arrow = `${Card} ${Way}`;
@@ -26,7 +25,7 @@ export const PileLines: FC = () => {
     moveLine(card, way);
   };
   return <figure className="sample">
-    <section className="snippet pile-lines listing rounded-corners">
+    <section className="pile-lines snippet listing rounded-corners">
       <span className="lang caption uppercase comment-ink" aria-hidden="true">
         HTML · Move a line up or down</span>
       <ol className="lines">
