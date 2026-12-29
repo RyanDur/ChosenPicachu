@@ -43,7 +43,6 @@ export const usersPage = (page: Page) => {
     await form.getByRole('checkbox', {name: 'Same as Home'}).check();
   };
   return {
-    homePostalLabel: home.getByText('Postal / Zip code'),
     sameAsHome: form.getByRole('checkbox', {name: 'Same as Home'}),
     people: page.getByRole('table'),
     names,

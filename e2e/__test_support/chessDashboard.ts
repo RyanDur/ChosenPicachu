@@ -39,7 +39,6 @@ export const chessDashboard = {
   },
   clockSetting,
   clockSetTo: (page: Page, time: string): Locator => page.getByRole('button', {name: `The clock: ${time}`}),
-  clockInWords: (page: Page): Locator => clockSetting(page).getByText(/minutes/),
   opensTheClockSetting: (page: Page): Promise<void> => clockSetting(page).click(),
   startingTime: (page: Page): Locator => page.getByRole('spinbutton', {name: 'Each player starts with'}),
   startingUnit: (page: Page): Locator => page.getByRole('combobox', {name: 'Unit'}),
