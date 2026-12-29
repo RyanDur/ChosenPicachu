@@ -104,7 +104,7 @@ describe('signing in with Lichess', () => {
     signIn.answers();
     const asked = signIn.accessAskedFor();
 
-    signIn.comesBack(signIn.leftBeforeThePublish(Paths.games), {code: 'given'});
+    signIn.comesBack(signIn.leftBeforeThePublish(openGame), {code: 'given'});
     await signIn.player('Ryan_D');
 
     expect(asked).toEqual([expect.objectContaining({
