@@ -1,2 +1,2 @@
 export {Feedback} from './Feedback';
-export {FeedbackProvider} from './FeedbackProvider';
+export {FeedbackDraftProvider} from './FeedbackDraftProvider';

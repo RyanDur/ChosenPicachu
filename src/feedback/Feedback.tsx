@@ -1,4 +1,4 @@
-import {FC, KeyboardEvent, ReactNode, SubmitEvent, useContext} from 'react';
+import {FC, KeyboardEvent, ReactNode, SubmitEvent} from 'react';
 import {useHref, useLocation, useMatch} from 'react-router';
 import * as schema from 'schemawax';
 import {empty, is, maybe, not} from '@ryandur/sand';
@@ -12,7 +12,7 @@ import {unions} from '@components/unions';
 import {github} from './github';
 import {feedbackChange} from './feedbackChange';
 import type {Sending} from './feedbackDraft';
-import {drafting} from './drafting';
+import {useFeedbackDraft} from './useFeedbackDraft';
 import {classes} from '@components';
 import {Modal, ModalOpener} from '@components/Modal';
 import './Feedback.css';
@@ -38,12 +38,12 @@ const refusalSaid = ({why}: Extract<Sending, {type: 'refused' | 'refusedBefore'}
   `${trouble.with('GitHub')(why)}. Your words are still here.`;
 
 const SentNoteLink: FC = () => {
-  const [{sentNote}] = useContext(drafting);
+  const [{sentNote}] = useFeedbackDraft();
   return sentNote.type !== 'none' && <>Sent. <a className="signpost" href={sentNote.url}>Read it on GitHub</a></>;
 };
 
 const NoteStatus: FC = () => {
-  const [{sending}] = useContext(drafting);
+  const [{sending}] = useFeedbackDraft();
   return unions.someCaseOf(sending, {
     sending: (): ReactNode => 'Sending the note to GitHub.',
     refused: refusalSaid,
@@ -65,7 +65,7 @@ export const Feedback: FC = () => {
   const onTheGallery = is(useMatch({path: Paths.artGallery, end: false}));
   const threadPath = is(useMatch({path: Paths.artGallery, end: true})) ? withItsSlash(pathname) : pathname;
   const pageName = usePageName();
-  const [draft, dispatch] = useContext(drafting);
+  const [draft, dispatch] = useFeedbackDraft();
   if (empty(feedbackToken)) {
     return null;
   }

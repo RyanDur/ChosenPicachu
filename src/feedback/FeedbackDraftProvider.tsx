@@ -1,10 +1,10 @@
 import {FC, PropsWithChildren, useReducer} from 'react';
 import {useLocation} from 'react-router';
-import {drafting} from './drafting';
 import {feedbackDraft} from './feedbackDraft';
+import {FeedbackDraftContext} from './feedbackDraftContext';
 
-export const FeedbackProvider: FC<PropsWithChildren> = ({children}) => {
+export const FeedbackDraftProvider: FC<PropsWithChildren> = ({children}) => {
   const {pathname} = useLocation();
   const kept = useReducer(feedbackDraft.reduce, pathname, feedbackDraft.initial);
-  return <drafting.Provider value={kept}>{children}</drafting.Provider>;
+  return <FeedbackDraftContext.Provider value={kept}>{children}</FeedbackDraftContext.Provider>;
 };

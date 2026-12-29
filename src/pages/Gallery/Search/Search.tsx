@@ -1,6 +1,6 @@
-import {FC, SubmitEvent, useContext, useId} from 'react';
+import {FC, SubmitEvent, useId} from 'react';
 import {has, maybe} from '@ryandur/sand';
-import {GalleryLinks} from '@pages/Gallery/galleryLinks';
+import {useGalleryLinks} from '@pages/Gallery/useGalleryLinks';
 import {classes, PropsWithClassName} from '@components';
 import {useGallery} from '@pages/Gallery/wall';
 import {useSuggestions} from './useSuggestions';
@@ -17,7 +17,7 @@ const wordsIn = (form: HTMLFormElement): string => {
 };
 
 export const Search: FC<PropsWithClassName> = ({className}) => {
-  const {gallery} = useContext(GalleryLinks);
+  const {gallery} = useGalleryLinks();
   const {'gallery-tab': museum, 'gallery-search': search, keep, without} = useGallery();
   const {suggestions, typed, cleared} = useSuggestions(museum);
   const searched = maybe(search).orElse('');
