@@ -2,7 +2,8 @@ import {maybe, Maybe, nothing, some} from '@ryandur/sand';
 import * as schema from 'schemawax';
 import {numberParam} from '@navigation/searchParams';
 import {unions} from '@components/unions';
-import {Clock, clockLimits, ClockUnit} from './clock';
+import {Clock, ClockUnit} from './clock';
+import {clockLimits} from './lichess';
 
 export type ClockKind = 'none' | 'whole' | 'move';
 
