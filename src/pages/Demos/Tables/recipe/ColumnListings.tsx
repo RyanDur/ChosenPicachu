@@ -24,7 +24,7 @@ import arrowsSource from '@components/DragSortableTable/model/arrows.ts?sample';
 import tableStatePath from '@components/DragSortableTable/model/tableState.ts?path';
 import reducerPath from '@components/DragSortableTable/model/reducer.ts?path';
 import tableNowPath from '@components/DragSortableTable/arranging/useTableNow.ts?path';
-import dragSortableSource from '@components/DragSortableTable/arranging/useDragSortable.ts?sample';
+import arrangedTableSource from '@components/DragSortableTable/arranging/useArrangedTable.ts?sample';
 import reportSource from '@components/DragSortableTable/model/report.ts?sample';
 import draggableColumnSource from '@components/DragSortableTable/DraggableColumn.tsx?sample';
 import rowSource from '@components/DragSortableTable/Row.tsx?sample';
@@ -198,7 +198,7 @@ const scriptPieces: Record<World, ReactNode> = {
     <CrossingPiece/>
     <li className="piece muted-rule-above">
       <pre className="snippet listing"><code><InkedLines label="TS" lines={[
-        ...carve.between(dragSortableSource, 'const [hand] = useState(', 'const [hand] = useState('), lines.blank,
+        ...carve.between(arrangedTableSource, 'const [hand] = useState(', 'const [hand] = useState('), lines.blank,
         ...carve.unit(draggableColumnSource, 'const lift = (grab'),
         ...carve.unit(draggableColumnSource, 'const moved = (held'),
         ...carve.unit(draggableColumnSource, 'const beside = (neighbor'),
@@ -412,7 +412,7 @@ const sharedCode = [arrangementSource, marketReadsSource, liftSource, surveySour
 
 const workingCode: Record<World, readonly string[]> = {
   react: [...[...sharedCode, tableSource, ownSizesSource, measuresSource, draggableColumnSource].map(({path}) => path),
-    selfMeasuresPath, selfMeasuredPath, tableMeasuresPath, tableNowPath, dragSortableSource.path,
+    selfMeasuresPath, selfMeasuredPath, tableMeasuresPath, tableNowPath, arrangedTableSource.path,
     tableStatePath, reducerPath, arrangedColumnsTableSource.path, tableBuildPath, columnsKeptSource.path,
     columnOrderHookPath, columnOrderPath, landedEntryPath, readerArrivedPath, orderTraversedSource.path,
     ...[rowSource, headersSource, placingSource, reportSource, sortableCss].map(({path}) => path),

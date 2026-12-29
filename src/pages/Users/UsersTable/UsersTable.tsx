@@ -5,7 +5,7 @@ import {FriendsList} from '../FriendsList';
 import {UserMenu} from './UserMenu';
 import {Body, Cell, Column, DraggableColumn, Headers, Row, SortMenu, Table} from '@components/DragSortableTable';
 import {RowHeader} from '@components/DragSortableTable/RowHeader';
-import {DragSortableProvider, useDragSortable} from '@components/DragSortableTable/arranging';
+import {DragSortableProvider, useArrangedTable} from '@components/DragSortableTable/arranging';
 import {ResizeHandle} from '@components/DragSortableTable/ResizeHandle';
 import {useUsersDispatch, useUsersSelector, usersSelectors, userColumns} from '../roster';
 import {arrangements, tableReports, tableReads} from '@components/DragSortableTable/model';
@@ -16,7 +16,7 @@ export const UsersTable: FC = () => {
   const users = useUsersSelector(usersSelectors.users);
   const columns = useUsersSelector(usersSelectors.columns);
 
-  const sortable = useDragSortable(columns, userColumns.seated(users));
+  const sortable = useArrangedTable(columns, userColumns.seated(users));
 
   return <DragSortableProvider value={sortable}>
     <Table id="users-table">
