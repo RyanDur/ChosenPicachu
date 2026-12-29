@@ -119,13 +119,4 @@ describe('a page loaded from two builds', () => {
     const base = loaded({build: 'base-asks', files});
     expect(pageFiles.compared(head, base).same).toBe(false);
   });
-
-  test('should name the files each load asked for, without their hashes', () => {
-    const head = loaded({build: 'head-named', files: {'tab-AAAAAAAA.js': 'x', 'part-BBBBBBBB.js': 'y'}});
-    const base = loaded({build: 'base-named', files: {'tab-CCCCCCCC.js': 'x'}});
-    expect(pageFiles.compared(head, base).files).toEqual({
-      head: ['/ChosenPicachu/assets/part.js', '/ChosenPicachu/assets/tab.js'],
-      base: ['/ChosenPicachu/assets/tab.js']
-    });
-  });
 });

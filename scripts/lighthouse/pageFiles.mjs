@@ -51,14 +51,12 @@ const named = addresses => addresses.map(address => new URL(address).pathname.re
 /**
  * @param {Loaded} head
  * @param {Loaded} base
- * @returns {{same: boolean, files: {head: string[], base: string[]}}}
+ * @returns {{same: boolean}}
  */
-const compared = (head, base) => {
-  const files = {head: named(head.addresses), base: named(base.addresses)};
-  const same = head.quiet && base.quiet
-    && files.head.join('\0') === files.base.join('\0')
-    && fingerprint(head.client, head.addresses) === fingerprint(base.client, base.addresses);
-  return {same, files};
-};
+const compared = (head, base) => ({
+  same: head.quiet && base.quiet
+    && named(head.addresses).join('\0') === named(base.addresses).join('\0')
+    && fingerprint(head.client, head.addresses) === fingerprint(base.client, base.addresses)
+});
 
 export const pageFiles = {sitePath, blanked, servedFor, compared};
