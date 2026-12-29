@@ -1,8 +1,7 @@
 import {FC} from 'react';
 import {has} from '@ryandur/sand';
-import {WaitingChallengeProvider} from './WaitingChallengeProvider';
 import {useWaiting} from '../useWaiting';
-import {WaitingChallenge} from './WaitingChallenge';
+import {WaitingChallenge, WaitingChallengeProvider} from './WaitingChallenge';
 import {waiting} from '../waiting';
 import './WaitingChallengeList.css';
 
