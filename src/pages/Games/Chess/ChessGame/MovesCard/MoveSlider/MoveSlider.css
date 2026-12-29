@@ -1,21 +1,21 @@
-.back-through-the-game {
+.move-slider {
   min-inline-size: 0;
   padding-block-start: var(--base-x-1_25);
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--base-x-0_75);
 
-  .back-through-move,
-  .move-slider { grid-column: 1 / -1; }
+  .move-slider-shown,
+  .move-slider-range { grid-column: 1 / -1; }
 
-  .back-through-who { display: block; }
+  .move-slider-who { display: block; }
 
-  .back-through-written {
+  .move-slider-written {
     display: block;
     min-block-size: 2lh;
   }
 
-  .move-slider {
+  .move-slider-range {
     inline-size: 100%;
     block-size: 1.8rem;
     margin: 0;

@@ -53,7 +53,7 @@ export const MoveList: FC = () => {
       });
     }
   });
-  return <section ref={list} className="moves-so-far club-outlined focus-ringed" aria-label="Moves so far"
+  return <section ref={list} className="move-list club-outlined focus-ringed" aria-label="Moves so far"
     tabIndex={has(moves) ? undefined : 0} onFocus={listOfMoves.focusCameIn}>
     <table className="moves-written paragraph">
       <thead>

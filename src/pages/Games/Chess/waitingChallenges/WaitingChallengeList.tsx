@@ -18,7 +18,7 @@ export const WaitingChallengeList: FC = () => {
     {held.isHeardInAnotherTab && <p className="paragraph muted-ink">{elsewhere}</p>}
     {not(empty(held.challenges)) && <section className="dashboard-part" aria-labelledby={headingId}>
       <h3 className="serif-heading" id={headingId}>Waiting for you</h3>
-      <ul className="board-cards waiting-challenges">
+      <ul className="board-cards waiting-challenge-list">
         {held.challenges.map(({id}) => <WaitingChallengeContext key={id} id={id}>
           <WaitingChallenge/>
         </WaitingChallengeContext>)}

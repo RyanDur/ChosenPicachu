@@ -32,7 +32,7 @@
     > * { overflow-wrap: anywhere; }
   }
 
-  .say-to-opponent {
+  .chat-form {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     column-gap: var(--base);

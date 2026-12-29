@@ -1,4 +1,4 @@
-.step-through-the-game {
+.game-stepper {
   display: none;
 
   @media not (--moves-beside-the-board) {

@@ -19,7 +19,7 @@
     row-gap: var(--base-x-1_5);
     align-content: stretch;
 
-    &:where(:has(> .game-chat):has(.back-through-the-game)) {
+    &:where(:has(> .game-chat):has(.move-slider)) {
       --moves-share: minmax(min-content, 2.4fr);
       --chat-share: minmax(min-content, 1fr);
     }

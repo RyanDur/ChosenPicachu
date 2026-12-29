@@ -27,17 +27,17 @@
     gap: var(--base);
   }
 
-  .moves-card-away & :is(.game-details, .step-through-the-game) { visibility: hidden; }
+  .moves-card-away & :is(.game-details, .game-stepper) { visibility: hidden; }
 
   .pushed-last & {
     transition: grid-template-columns var(--panel-push-duration) ease, grid-template-rows var(--panel-push-duration) ease;
 
     .game-details,
-    .step-through-the-game { transition: visibility var(--panel-push-duration); }
+    .game-stepper { transition: visibility var(--panel-push-duration); }
   }
 
   @media (--moves-under-the-board) {
-    .moves-card-away & :is(.game-details, .step-through-the-game) { visibility: visible; }
+    .moves-card-away & :is(.game-details, .game-stepper) { visibility: visible; }
 
     .card-stand-in { display: none; }
 
@@ -81,18 +81,18 @@
     row-gap: 0;
     align-content: start;
 
-    &:has(> .step-through-the-game) { --steps-row: calc(var(--above-each) + var(--club-step)); }
+    &:has(> .game-stepper) { --steps-row: calc(var(--above-each) + var(--club-step)); }
 
     &:has(.play-through) { --steps-row: calc(var(--above-each) + 2 * var(--club-step) + var(--base-x-0_75)); }
 
-    .step-through-the-game { grid-row: 4; }
+    .game-stepper { grid-row: 4; }
 
     > .card-stand-in { grid-row: 5; }
 
     .chess-note { grid-row: 6 / span 2; }
 
     .chess-board,
-    .step-through-the-game,
+    .game-stepper,
     .chess-note:not(:empty),
     > .card-stand-in,
     .game-details { margin-block-start: var(--above-each); }
