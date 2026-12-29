@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {PartLink as ZIndexPartLink} from '@pages/Demos/ZIndexDemo';
-import {useControls} from '../useControls';
+import {useControls} from '../readerSettings/useControls';
 import {Exhibit} from '../Exhibit';
 import {FoldType} from '../readerSettings';
 import {carve, Line, lines, Sample, Snippet} from '@components/samples';

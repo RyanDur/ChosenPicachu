@@ -7,7 +7,7 @@ import {DemoLink} from '@pages/Demos/DemoLink';
 import {candleDefinedAt} from './candleDefined';
 import {chartsBook} from '../chartsBook';
 import {chartsBookPlace} from '../placeInTheBook';
-import {useControls} from '../../useControls';
+import {useControls} from '../../readerSettings/useControls';
 import {ConnectionChoice, FeedAnnouncement, OpeningMessageCountContext} from '../tradeSocketPart';
 import {FeedProvider} from '../tradeSocketPart/FeedProvider';
 import {PastChoice} from './PastChoice';

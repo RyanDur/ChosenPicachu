@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {PillGlider} from '@components/PillGlider';
-import {useControls} from '../useControls';
+import {useControls} from '../readerSettings/useControls';
 import './DialRow.css';
 import {FoldMotion} from '../readerSettings';
 

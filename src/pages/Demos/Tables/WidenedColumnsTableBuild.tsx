@@ -1,6 +1,6 @@
 import {Explainer} from '@pages/Demos/Explainer';
 import {FC, PropsWithChildren, useEffect, useMemo} from 'react';
-import {useControls} from '../useControls';
+import {useControls} from '../readerSettings/useControls';
 import {worldBuild} from './world';
 import {WidenedColumnsTable} from './builds/WidenedColumnsTable';
 import {widenedColumnsFrame} from './builds/WidenedColumnsTable/vanilla';

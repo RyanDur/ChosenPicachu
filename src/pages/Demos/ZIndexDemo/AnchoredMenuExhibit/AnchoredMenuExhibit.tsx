@@ -4,7 +4,7 @@ import {classes} from '@components';
 import {usePage} from '@page/pageWindow';
 import {usePopoverClosing} from '@page/popoverClosing';
 import {DemoButton} from '@pages/Demos/DemoButton';
-import {useControls} from '../../useControls';
+import {useControls} from '../../readerSettings/useControls';
 import {sortList} from './sortList';
 import {carve, Line, lines, Snippet} from '@components/samples';
 import {Exhibit, ResultNote} from '../../Exhibit';

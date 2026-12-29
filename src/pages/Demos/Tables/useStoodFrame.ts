@@ -1,5 +1,5 @@
 import {Maybe, nothing, some} from '@ryandur/sand';
-import {useControls} from '../useControls';
+import {useControls} from '../readerSettings/useControls';
 import {FrameHeard, frameHeard, useFrameHeard} from './frame';
 
 export const useStoodFrame = (): Maybe<FrameHeard> => {

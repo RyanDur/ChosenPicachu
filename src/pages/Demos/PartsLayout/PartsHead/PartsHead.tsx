@@ -1,7 +1,7 @@
 import {FC, PropsWithChildren} from 'react';
 import {not} from '@ryandur/sand';
 import {classes, useHydration} from '@components';
-import {useControls} from '../../useControls';
+import {useControls} from '../../readerSettings/useControls';
 import {PartsCount} from './PartsCount';
 import {partsListId} from '../partsListId';
 import '../../PartsLayout.css';

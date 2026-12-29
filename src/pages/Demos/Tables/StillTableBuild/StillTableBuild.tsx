@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {useControls} from '../../useControls';
+import {useControls} from '../../readerSettings/useControls';
 import {numberSets, TableSnapshotContext, StillTable, useTableSnapshot} from '../builds/StillTable';
 import {marketRefusal} from '../builds';
 import {stillTableFrame} from '../builds/StillTable/vanilla';

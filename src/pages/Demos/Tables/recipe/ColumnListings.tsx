@@ -3,7 +3,7 @@ import {carve, Line, lines} from '@components/samples';
 import {InkedLines} from '@components/samples/InkedLines';
 import {WorkingCode} from '../../tutorial';
 import {AnnotatedListing, PieceNote, listingHeadings} from '../../tutorial/AnnotatedListing';
-import {useControls} from '../../useControls';
+import {useControls} from '../../readerSettings/useControls';
 import {World} from '../../readerSettings';
 import {PartTermLink} from '@pages/Demos/ZIndexDemo';
 import {DemoLink} from '@pages/Demos/DemoLink';

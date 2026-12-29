@@ -1,5 +1,5 @@
 import {FC, PropsWithChildren} from 'react';
-import {useControls} from '../useControls';
+import {useControls} from '../readerSettings/useControls';
 import {worldBuild} from './world';
 import {ArrangedColumnsTable} from './builds/ArrangedColumnsTable';
 import {arrangedColumnsFrame} from './builds/ArrangedColumnsTable/vanilla';

@@ -1,5 +1,5 @@
 import {FC, useId} from 'react';
-import {useControls} from '../../useControls';
+import {useControls} from '../../readerSettings/useControls';
 import {madeUpFeed} from './madeUpFeed';
 import {useFeed} from './useFeed';
 

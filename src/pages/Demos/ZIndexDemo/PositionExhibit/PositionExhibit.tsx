@@ -4,7 +4,7 @@ import {classes} from '@components';
 import {Tabs} from '@pages/Demos/tab';
 import {TabLink} from '@pages/Demos/TabLink';
 import {carve, Line, lines, Snippet} from '@components/samples';
-import {useControls} from '../../useControls';
+import {useControls} from '../../readerSettings/useControls';
 import sheet from './PositionExhibit.css?sample';
 import {PartTermLink} from '../PartTermLink';
 import {ClearfixTray} from './ClearfixTray';

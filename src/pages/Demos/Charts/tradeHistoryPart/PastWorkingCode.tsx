@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {WorkingCode} from '../../tutorial';
-import {useControls} from '../../useControls';
+import {useControls} from '../../readerSettings/useControls';
 import {RequestWritten} from '../../readerSettings';
 import candlesPath from '@components/market/candles.ts?path';
 import historyPath from '@components/market/coinbaseHistory.ts?path';

@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {useControls} from '../useControls';
+import {useControls} from '../readerSettings/useControls';
 import {carve, lines, Snippet} from '@components/samples';
 import {MdnLink} from '@components/MdnLink';
 import {dealtFolds} from './dealtFolds';
