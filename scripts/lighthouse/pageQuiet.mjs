@@ -3,10 +3,7 @@
 const quietMilliseconds = 2000;
 const mostQuietRounds = 10;
 
-/**
- * The page's own lists, which grow as it loads.
- * @typedef {{asked: readonly string[], answered: readonly string[]}} Load
- */
+/** @typedef {{asked: readonly string[], answered: readonly string[]}} Load */
 
 /**
  * @param {Load} load
