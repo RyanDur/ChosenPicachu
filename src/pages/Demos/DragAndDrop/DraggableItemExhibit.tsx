@@ -6,7 +6,7 @@ import '../LittleWindow.css';
 import './DragExhibit.css';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {dragSortBook} from './dragSortBook';
-import hideItemPath from './items/HideItem.tsx?path';
+import sortableItemPath from './items/SortableItem.tsx?path';
 
 const keyboardPart = dragSortBook.keyboardReorder;
 
@@ -74,7 +74,7 @@ export const DraggableItemExhibit: FC = () => {
       </figure>
       <Snippet label="HTML" lines={markup(kindOfItem)}/>
       <Snippet label="TS" lines={script} saysWritten/>
-      <WorkingCode paths={[hideItemPath]}/>
+      <WorkingCode paths={[sortableItemPath]}/>
       <output className="paragraph bold" aria-label="what pressing and pulling does">{verdict}</output>
       <output aria-label="how the browser treats the item" className="paragraph">{how}</output>
       {lifts && <>

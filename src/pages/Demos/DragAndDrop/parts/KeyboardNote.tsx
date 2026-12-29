@@ -3,7 +3,7 @@ import {ResultNote} from '@pages/Demos/Exhibit';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {dragSortBook} from '../dragSortBook';
 
-export const FromTheKeyboard: FC = () =>
+export const KeyboardNote: FC = () =>
   <ResultNote label="From the keyboard:">nothing yet. Drag and drop has no keyboard events. <DemoLink
     to={dragSortBook.keyboardReorder.address}>Part 7 gives the keyboard the same moves.</DemoLink>
   </ResultNote>;

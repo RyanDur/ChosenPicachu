@@ -8,10 +8,10 @@ import {useDragSortDispatch} from '../useDragSortDispatch';
 import {ItemProps} from './props';
 import {Grip} from './Grip';
 import {dropTarget} from './dropTarget';
-import '../Item.css';
+import './Item.css';
 import '../fading.css';
 
-export const HideItem: FC<ItemProps> = ({item, className, onDragOver, ...li}) => {
+export const SortableItem: FC<ItemProps> = ({item, className, onDragOver, ...li}) => {
   const {held, gripped} = useDragSort();
   const dispatch = useDragSortDispatch();
   const paints = usePagePaints();

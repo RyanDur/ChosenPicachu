@@ -13,7 +13,7 @@ import {payloadDuringTheDrag} from './payloadDuringTheDrag';
 import {ReorderTiming} from './reorderTimingSetting';
 import {reorderTimingChoices} from './reorderTimingChoices';
 import {useReorderTiming} from './useReorderTiming';
-import {FromTheKeyboard} from '../FromTheKeyboard';
+import {KeyboardNote} from '../KeyboardNote';
 
 const behaviors: Record<ReorderTiming, ThreeItemsBehavior> = {
   drop: 'moves on the drop, reading during the drag',
@@ -193,7 +193,7 @@ export const ReorderTimingExhibit: FC = () => {
           className="monospaced">dragenter</code> as well as <code className="monospaced">dragover</code>, or the
           browser can hand the drop to the page around it, so the list cancels both.</p>}
         <DragPayloadLine/>
-        <FromTheKeyboard/>
+        <KeyboardNote/>
       </ThreeItemsContext></ThreeItemsBehavior.Provider>
     </figure>
     <p className="paragraph">

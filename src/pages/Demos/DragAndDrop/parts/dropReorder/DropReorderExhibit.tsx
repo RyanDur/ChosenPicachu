@@ -11,7 +11,7 @@ import {ThreeItemsContext} from '../threeItemsKept';
 import {ThreeItemsBehavior} from '../ThreeItemsBehavior';
 import {threeItems} from '../threeItems';
 import {Told} from '../told';
-import {FromTheKeyboard} from '../FromTheKeyboard';
+import {KeyboardNote} from '../KeyboardNote';
 import dragSortPath from '../../dragSort.ts?path';
 
 const timingPart = dragSortBook.reorderTiming;
@@ -128,7 +128,7 @@ export const DropReorderExhibit: FC = () => {
         in state instead, since a hover can’t count on reading the payload. <DemoLink
         to={timingPart.address}>Part {dragSortBook.ordinalOf(timingPart)}</DemoLink> shows
         what <code className="monospaced">dragover</code> reads in your browser.</ResultNote>}
-      <FromTheKeyboard/>
+      <KeyboardNote/>
     </figure>
     <p className="paragraph">
       <strong className="bold">The drop that moves an item.</strong> A drop that is ignored, then a drop that moves

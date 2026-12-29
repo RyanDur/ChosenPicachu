@@ -1,3 +1,3 @@
 export {dropTarget} from './dropTarget';
-export {HideItem} from './HideItem';
+export {SortableItem} from './SortableItem';
 export {MoveReport} from './MoveReport';

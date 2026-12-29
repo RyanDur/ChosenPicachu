@@ -4,14 +4,14 @@ import {Line, lines, Snippet, useExhibitStep, WorkingCode} from '@pages/Demos/Re
 import {Exhibit, ResultNote} from '@pages/Demos/Exhibit';
 import {TabLink} from '@pages/Demos/TabLink';
 import {DemoTopics} from '@pages/Demos';
-import {FromTheKeyboard} from '../FromTheKeyboard';
+import {KeyboardNote} from '../KeyboardNote';
 import {ThreeItemsWindow} from '../ThreeItemsWindow';
 import {ThreeItemsContext} from '../threeItemsKept';
 import {ThreeItemsBehavior} from '../ThreeItemsBehavior';
 import {threeItems} from '../threeItems';
 import {Told} from '../told';
 import dropTargetPath from '../../items/dropTarget.ts?path';
-import hidingListPath from '../../HidingList.tsx?path';
+import sortableListPath from '../../SortableList.tsx?path';
 
 const theItems = ['refuse', 'accept'] as const;
 
@@ -73,13 +73,13 @@ export const DropTargetExhibit: FC = () => {
       </ThreeItemsBehavior.Provider>
       <Snippet label="HTML" lines={threeItems.markup}/>
       <Snippet label="TS" lines={scripts[items]} saysWritten/>
-      <WorkingCode paths={[dropTargetPath, hidingListPath]}/>
+      <WorkingCode paths={[dropTargetPath, sortableListPath]}/>
       <output className="paragraph bold" aria-label="what letting go does">{verdict}</output>
       <output aria-label="how the browser treats the drop" className="paragraph">{how}</output>
       {items === 'accept' && <ResultNote label="The drop handler:">it calls preventDefault too. For a dropped link or
         file the browser’s default is to open it as a page. This list accepts whatever is dragged over it, so the call
         matters here: without it, a link or a file let go over an item would open in the tab.</ResultNote>}
-      <FromTheKeyboard/>
+      <KeyboardNote/>
     </figure>
     <p className="paragraph">
       <strong className="bold">The list that takes a drop.</strong> Three draggable items that refuse a drop, then
