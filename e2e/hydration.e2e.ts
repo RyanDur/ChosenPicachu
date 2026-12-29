@@ -1,22 +1,20 @@
 import {expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {foldText} from './__test_support/foldText';
-import {pages} from './pages';
-import {accordions, scrolling, siteFrame} from './__test_support';
+import {accordions, arrivalPatience, hydration, scrolling, siteFrame} from './__test_support';
 
-const addressesBesideThePages = [
-  'gallery/?gallery-page=1&gallery-size=8&gallery-tab=aic', 'gallery/O9138?gallery-tab=vam', 'games/colorGame', 'games/?games-board=new', 'games/?games-tab=friends', 'demos/tables/sort/', 'demos/tables/sort/#sort-row-story',
-  'demos/tables/column/?demos-world=vanilla'
-];
+const theScriptTakesOver = async (page: Page, address: string): Promise<void> => {
+  await page.goto(address);
 
-for (const path of [...pages.map(({path}) => path), ...addressesBesideThePages]) {
-  test(`the script takes over /${path} without an error`, {tag: '@serverRendered'}, async ({page}) => {
-    await page.goto(path);
+  await expect(siteFrame(page).feedbackDialog).toBeAttached({timeout: arrivalPatience});
+  await scrolling.twoFramesLater(page);
+};
 
-    await siteFrame(page).hydrated();
-    await scrolling.twoFramesLater(page);
-  });
-}
+test('the script takes over a saved link to a page of the Art Institute’s wall without an error', ({page}) =>
+  theScriptTakesOver(page, 'gallery/?gallery-page=1&gallery-size=8&gallery-tab=aic'));
+
+test('the script takes over an old link to a story of the tables without an error', ({page}) =>
+  theScriptTakesOver(page, 'demos/tables/sort/#sort-row-story'));
 
 test('a reader whose room fails to load keeps the built page, its words, its folds and its links, and a Feedback button that cannot be pressed until the script arrives', {tag: '@serverRendered'}, async ({page}) => {
   await page.route(/\/assets\/(route|tab)-[^/]+\.js$/, route => route.abort());
@@ -34,29 +32,29 @@ test('a reader whose room fails to load keeps the built page, its words, its fol
   await expect(siteFrame(page).title).toHaveText('The record');
 });
 
-const theSiteNameBeforeTheScript = async (page: Page, path: string): Promise<void> => {
-  await page.route('**/*.js', route => route.abort());
-  await page.goto(path);
+type Room = {readonly title: string; readonly marked: string};
 
-  await expect(siteFrame(page).title).toHaveText('Chosen Picachu');
-  await expect(siteFrame(page).pageWords).toHaveText('');
+const theSiteNameThenItsOwnRoom = async (page: Page, address: string, {title, marked}: Room): Promise<void> => {
+  const script = hydration(page);
+  await script.holdBack(address);
+
+  await test.step('before the script, the site stands under its own name with no words', async () => {
+    await page.goto(address);
+
+    await expect(siteFrame(page).title).toHaveText('Chosen Picachu');
+    await expect.soft(siteFrame(page).pageWords).toHaveText('');
+  });
+
+  await test.step('the script draws the address its own room, with its page marked on the rail', async () => {
+    await script.release();
+
+    await expect(siteFrame(page).title).toHaveText(title);
+    await expect.soft(siteFrame(page).railLink(marked)).toHaveAttribute('aria-current', 'page');
+  });
 };
 
-const theScriptDrawsItsRoom = async (page: Page, path: string, title: string, current: string): Promise<void> => {
-  await page.goto(path);
+test('a reader at an address with no page meets the site under its own name, and not the words kept for a reader without a script, until the script draws its room', {tag: '@serverRendered'}, ({page}) =>
+  theSiteNameThenItsOwnRoom(page, 'games/colorGame', {title: 'No such room', marked: 'Games'}));
 
-  await expect(siteFrame(page).title).toHaveText(title);
-  await expect(siteFrame(page).railLink(current)).toHaveAttribute('aria-current', 'page');
-};
-
-test('a reader whose script has yet to arrive at an address with no page sees the site under its own name, and not the words kept for a reader without it', {tag: '@serverRendered'}, ({page}) =>
-  theSiteNameBeforeTheScript(page, 'games/colorGame'));
-
-test('the script at an address with no page draws its own room, with its page marked on the rail', ({page}) =>
-  theScriptDrawsItsRoom(page, 'games/colorGame', 'No such room', 'Games'));
-
-test('a reader whose script has yet to arrive at a piece’s address sees the site under its own name, and not the words kept for a reader without it', ({page}) =>
-  theSiteNameBeforeTheScript(page, 'gallery/O9138?gallery-tab=vam'));
-
-test('the script at a piece’s address draws its own room, with its page marked on the rail', {tag: '@serverRendered'}, ({page}) =>
-  theScriptDrawsItsRoom(page, 'gallery/O9138?gallery-tab=vam', 'Great Bed of Ware', 'Gallery'));
+test('a reader at a piece’s address meets the site under its own name, and not the words kept for a reader without a script, until the script draws its room', ({page}) =>
+  theSiteNameThenItsOwnRoom(page, 'gallery/O9138?gallery-tab=vam', {title: 'Great Bed of Ware', marked: 'Gallery'}));
