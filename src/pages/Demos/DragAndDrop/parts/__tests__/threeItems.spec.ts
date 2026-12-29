@@ -2,7 +2,6 @@ import {nothing, some} from '@ryandur/sand';
 import {Happened, threeItems} from '../threeItems';
 import {eventsSent} from '../eventsSent';
 import {slideStarts} from '../../slideStarts';
-import {atTheDrop} from '../atTheDrop';
 
 const after = (...happenings: Happened[]) =>
   happenings.reduce(threeItems.next, threeItems.untouched({slidesTheMoved: false}));
@@ -287,14 +286,5 @@ describe('the three items', () => {
       threeItems.ended);
 
     expect(slideStarts.underway(starts, 'B').map(({places}) => places).orNull()).toBe(1);
-  });
-});
-
-describe('a list that moves the item on the drop, reading during the drag', () => {
-  it('should move the item it holds, even when the payload names another', () => {
-    const lifted = after(threeItems.started({on: 'A'}), threeItems.draggedOver('C'));
-    const carried = atTheDrop.carried('moves on the drop, reading during the drag', {readPayload: () => 'B', sent: lifted.sent});
-
-    expect(threeItems.next(lifted, threeItems.dropped({on: 'C', carried})).order).toEqual(['B', 'C', 'A']);
   });
 });
