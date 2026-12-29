@@ -8,7 +8,7 @@ import {ThreeItemsBehavior} from '../ThreeItemsBehavior';
 import {ReorderTiming, reorderTimingChoices, useReorderTiming} from '../reorderTiming';
 import {Told} from '../told';
 import {ReorderAnimation, reorderAnimationSetting} from './reorderAnimationSetting';
-import {FromTheKeyboard} from '../FromTheKeyboard';
+import {KeyboardNote} from '../KeyboardNote';
 
 const behaviors: Record<ReorderTiming, Record<ReorderAnimation, ThreeItemsBehavior>> = {
   hover: {
@@ -178,7 +178,7 @@ export const ReorderAnimationExhibit: FC = () => {
           pointer reads as the item itself.</ResultNote>
         {howItMoves === 'slides' && <ResultNote label="For a reader who asks for less motion:">the site’s reset
           shortens every animation to almost nothing, so the item takes its new place at once.</ResultNote>}
-        <FromTheKeyboard/>
+        <KeyboardNote/>
       </ThreeItemsContext></ThreeItemsBehavior.Provider>
     </figure>
     <p className="paragraph">

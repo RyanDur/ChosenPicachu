@@ -1,7 +1,7 @@
 import {FC, useId} from 'react';
 import {lines, Snippet, WorkingCode} from '@pages/Demos/Recipe';
 import {Exhibit, ResultNote} from '@pages/Demos/Exhibit';
-import {HidingList} from '../../HidingList';
+import {SortableList} from '../../SortableList';
 import {MoveReport} from '../../items';
 import gripPath from '../../items/Grip.tsx?path';
 import moveReportPath from '../../items/MoveReport.tsx?path';
@@ -54,10 +54,10 @@ export const KeyboardReorderExhibit: FC = () => {
         <figcaption className="little-bar captioned-bar">
           The window · tab to a grip, then press ← or →</figcaption>
         <section className="little-view figures-sized-to-their-items">
-          <HidingList list={new Set(['A', 'B', 'C'])}>
+          <SortableList list={new Set(['A', 'B', 'C'])}>
             <p className="events-sent paragraph"><label className="caption uppercase" htmlFor={heard}>What a screen
               reader hears</label> <MoveReport className="monospaced" id={heard}>nothing yet</MoveReport></p>
-          </HidingList>
+          </SortableList>
         </section>
       </figure>
       <Snippet label="HTML" lines={markup}/>

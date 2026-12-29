@@ -148,7 +148,7 @@ describe('the list that takes a drop', () => {
 
     expect(await dropTarget.workingCode()).toEqual([
       ['DragAndDrop/items/dropTarget.ts', repository.file('src/pages/Demos/DragAndDrop/items/dropTarget.ts')],
-      ['DragAndDrop/HidingList.tsx', repository.file('src/pages/Demos/DragAndDrop/HidingList.tsx')]
+      ['DragAndDrop/SortableList.tsx', repository.file('src/pages/Demos/DragAndDrop/SortableList.tsx')]
     ]);
   });
 

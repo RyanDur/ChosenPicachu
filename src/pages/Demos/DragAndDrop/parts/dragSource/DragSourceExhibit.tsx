@@ -7,8 +7,8 @@ import {ThreeItemsWindow} from '../ThreeItemsWindow';
 import {ThreeItemsContext} from '../threeItemsKept';
 import {ThreeItemsBehavior} from '../ThreeItemsBehavior';
 import {Told} from '../told';
-import {FromTheKeyboard} from '../FromTheKeyboard';
-import hideItemPath from '../../items/HideItem.tsx?path';
+import {KeyboardNote} from '../KeyboardNote';
+import sortableItemPath from '../../items/SortableItem.tsx?path';
 import fadingPath from '../../fading.css?path';
 import {DragSourceLook, dragSourceSetting} from './dragSourceSetting';
 
@@ -71,7 +71,7 @@ const shownFor = <Answer,>(answers: Record<DragSourceLook, Maybe<Answer>>) =>
 
 const codeBehind = shownFor<readonly string[]>({
   stays: nothing(),
-  fades: some([hideItemPath, fadingPath])
+  fades: some([sortableItemPath, fadingPath])
 });
 
 const whyItFades = shownFor<string>({
@@ -103,7 +103,7 @@ export const DragSourceExhibit: FC = () => {
         <output className="paragraph bold" aria-label="what the lifted item does">{verdict}</output>
         <output aria-label="how the lifted item looks" className="paragraph">{how}</output>
         {whyItFades(whatItDoes).whenThere(why => <ResultNote label="Why it fades and does not go:">{why}</ResultNote>)}
-        <FromTheKeyboard/>
+        <KeyboardNote/>
       </ThreeItemsContext></ThreeItemsBehavior.Provider>
     </figure>
     <p className="paragraph">

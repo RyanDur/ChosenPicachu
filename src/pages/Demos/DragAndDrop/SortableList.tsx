@@ -5,14 +5,14 @@ import {dragSortChange} from './dragSortChange';
 import {dragSorting} from './dragSorting';
 import {crossing} from './crossing';
 import {itemSlide} from './itemSlide';
-import {dropTarget, HideItem} from './items';
+import {dropTarget, SortableItem} from './items';
 import './sortable-list.css';
 
 type Props = {
   list: Set<string>;
 };
 
-export const HidingList: FC<PropsWithChildren<Props>> = ({list, children}) => {
+export const SortableList: FC<PropsWithChildren<Props>> = ({list, children}) => {
   const [sort, dispatch] = useReducer(dragSort.reduce, {items: list}, dragSort.initial);
 
   return <dragSorting.Provider value={[sort, dispatch]}>
@@ -28,7 +28,7 @@ export const HidingList: FC<PropsWithChildren<Props>> = ({list, children}) => {
       className="sortable-list reorderable padded contained">{
         sort.order.map((item, index) => {
           const slide = itemSlide(sort.slideStarts, item);
-          return <HideItem key={item} item={item}
+          return <SortableItem key={item} item={item}
             className={classes.of('item', slide.className())}
             style={slide.startingPlace()}
             onAnimationEnd={() => dispatch(dragSortChange.slid({item}))}
