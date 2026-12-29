@@ -1,4 +1,4 @@
 import {useContext} from 'react';
-import {ThePlayer} from './thePlayer';
+import {LichessPlayer, PlayerContext} from './playerContext';
 
-export const usePlayer = (): ThePlayer => useContext(ThePlayer);
+export const usePlayer = (): LichessPlayer => useContext(PlayerContext);

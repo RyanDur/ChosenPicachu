@@ -1,3 +1,3 @@
 export {removals} from './removals';
-export {RemovalContext} from './RemovalContext';
+export {RemovalProvider} from './RemovalProvider';
 export {useRemoval} from './useRemoval';

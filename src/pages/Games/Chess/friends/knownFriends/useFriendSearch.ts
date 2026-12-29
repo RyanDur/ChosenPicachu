@@ -3,7 +3,7 @@ import {has, not} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {playersOnLichess, WhyNotFound} from '../../lichess';
 import {Following, friendsKnown, FriendsKnown, WhyNotAdded} from './friendsKnown';
-import {TheFriends} from './theFriends';
+import {FriendsContext} from './friendsContext';
 
 type FriendSearchField = {
   readonly typed: string;
@@ -74,7 +74,7 @@ const searchSaid = (known: FriendsKnown, search: string, isWritten: boolean): st
 };
 
 export const useFriendSearch = (): FriendSearchField => {
-  const {known, typed, search, isWritten, follow, types, leavesTheSearch} = useContext(TheFriends);
+  const {known, typed, search, isWritten, follow, types, leavesTheSearch} = useContext(FriendsContext);
   const {following, timesFollowed} = known;
   return {
     typed,

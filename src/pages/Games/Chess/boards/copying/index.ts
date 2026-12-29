@@ -1,3 +1,3 @@
 export {copyings} from './copyings';
-export {CopyingContext} from './CopyingContext';
+export {CopyingProvider} from './CopyingProvider';
 export {useCopying} from './useCopying';

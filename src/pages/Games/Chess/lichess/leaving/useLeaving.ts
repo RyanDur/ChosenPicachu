@@ -1,4 +1,4 @@
 import {useContext} from 'react';
-import {TheLeaving} from './theLeaving';
+import {LeavingContext} from './leavingContext';
 
-export const useLeaving = () => useContext(TheLeaving);
+export const useLeaving = () => useContext(LeavingContext);

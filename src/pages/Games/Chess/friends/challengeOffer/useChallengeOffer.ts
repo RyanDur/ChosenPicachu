@@ -1,4 +1,4 @@
 import {useContext} from 'react';
-import {TheChallengeOffer} from './theChallengeOffer';
+import {ChallengeOfferContext} from './challengeOfferContext';
 
-export const useChallengeOffer = () => useContext(TheChallengeOffer);
+export const useChallengeOffer = () => useContext(ChallengeOfferContext);

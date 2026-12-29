@@ -1,4 +1,4 @@
 import {useContext} from 'react';
-import {TheMenuChoice} from './theMenuChoice';
+import {MenuChoiceContext} from './menuChoiceContext';
 
-export const useMenuChoice = () => useContext(TheMenuChoice);
+export const useMenuChoice = () => useContext(MenuChoiceContext);

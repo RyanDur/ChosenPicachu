@@ -3,7 +3,7 @@ import {not} from '@ryandur/sand';
 import {useHydrated} from '@components';
 import {ModalOpener} from '@components/Modal';
 import {AccountMenu} from './AccountMenu';
-import {LeavingContext} from '../leaving';
+import {LeavingProvider} from '../leaving';
 import {SignInDialog} from './SignInDialog';
 import {signInDialogId} from '../signInDialogId';
 import {useHeldFocus} from '../../useHeldFocus';
@@ -21,7 +21,7 @@ export const PlayerSeat: FC = () => {
       <ModalOpener commandfor={hydrated ? signInDialogId : undefined}
         className="player-seat path field hairline-outline paragraph bold attentive reachable"
         autoFocus={justNow || held} inert={not(hydrated)} {...watched}>Sign in</ModalOpener>
-      {hydrated && <LeavingContext><SignInDialog id={signInDialogId} {...watched}/></LeavingContext>}
+      {hydrated && <LeavingProvider><SignInDialog id={signInDialogId} {...watched}/></LeavingProvider>}
     </>)}
   </>;
 };

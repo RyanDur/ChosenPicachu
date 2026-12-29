@@ -1,2 +1,2 @@
-export {StillGame} from './StillGame';
+export {StillGameProvider} from './StillGameProvider';
 export {useStillGame} from './useStillGame';

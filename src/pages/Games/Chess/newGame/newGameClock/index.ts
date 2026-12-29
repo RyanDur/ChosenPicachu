@@ -1,2 +1,2 @@
-export {NewGameClockContext} from './NewGameClockContext';
+export {NewGameClockProvider} from './NewGameClockProvider';
 export {useNewGameClock} from './useNewGameClock';

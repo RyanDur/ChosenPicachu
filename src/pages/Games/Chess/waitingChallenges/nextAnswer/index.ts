@@ -1,2 +1,2 @@
-export {NextAnswerContext} from './NextAnswerContext';
+export {NextAnswerProvider} from './NextAnswerProvider';
 export {useNextAnswer} from './useNextAnswer';

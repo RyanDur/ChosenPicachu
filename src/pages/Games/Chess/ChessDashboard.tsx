@@ -1,20 +1,20 @@
 import {FC} from 'react';
-import {ChallengeContext, useChallenge} from './challenging';
+import {ChallengeProvider, useChallenge} from './challenging';
 import {chessPlaces} from './chessPlaces';
 import {ClubTabs} from './ClubTabs';
-import {CopyingContext} from './boards/copying';
+import {CopyingProvider} from './boards/copying';
 import {Friends} from './friends';
-import {ChallengeOfferContext} from './friends/challengeOffer';
-import {FriendsContext, useFriendsAsked} from './friends/knownFriends';
+import {ChallengeOfferProvider} from './friends/challengeOffer';
+import {FriendsProvider, useFriendsAsked} from './friends/knownFriends';
 import {KeptBoards} from './boards';
 import {NewGame} from './newGame';
-import {NewGameClockContext} from './newGame/newGameClock';
-import {NewGameFriendContext} from './newGame/newGameFriend';
-import {OnlineGamesContext} from './onlineGames';
-import {RemovalContext} from './boards/removal';
-import {StartContext} from './starting';
+import {NewGameClockProvider} from './newGame/newGameClock';
+import {NewGameFriendProvider} from './newGame/newGameFriend';
+import {OnlineGamesProvider} from './onlineGames';
+import {RemovalProvider} from './boards/removal';
+import {StartProvider} from './starting';
 import {WaitingChallengeList} from './waitingChallenges';
-import {NextAnswerContext, useNextAnswer} from './waitingChallenges/nextAnswer';
+import {NextAnswerProvider, useNextAnswer} from './waitingChallenges/nextAnswer';
 import './ChessDashboard.css';
 
 const GamesTab: FC = () => {
@@ -23,24 +23,24 @@ const GamesTab: FC = () => {
     <WaitingChallengeList/>
     <section className="dashboard-part" aria-labelledby={chessPlaces.playHeading}>
       <h3 ref={keepsThePlayHeading} className="serif-heading" id={chessPlaces.playHeading} tabIndex={-1}>Play</h3>
-      <StartContext><NewGameClockContext><NewGameFriendContext>
+      <StartProvider><NewGameClockProvider><NewGameFriendProvider>
         <NewGame/>
-      </NewGameFriendContext></NewGameClockContext></StartContext>
+      </NewGameFriendProvider></NewGameClockProvider></StartProvider>
     </section>
-    <OnlineGamesContext>
-      <RemovalContext><CopyingContext><KeptBoards/></CopyingContext></RemovalContext>
-    </OnlineGamesContext>
+    <OnlineGamesProvider>
+      <RemovalProvider><CopyingProvider><KeptBoards/></CopyingProvider></RemovalProvider>
+    </OnlineGamesProvider>
   </section>;
 };
 
 const ShownTab: FC = () => {
   const {choosesAFriend} = useChallenge();
   return useFriendsAsked().isShown
-    ? <ChallengeOfferContext onChallenged={choosesAFriend}><Friends/></ChallengeOfferContext>
-    : <NextAnswerContext><GamesTab/></NextAnswerContext>;
+    ? <ChallengeOfferProvider onChallenged={choosesAFriend}><Friends/></ChallengeOfferProvider>
+    : <NextAnswerProvider><GamesTab/></NextAnswerProvider>;
 };
 
-export const ChessDashboard: FC = () => <FriendsContext>
+export const ChessDashboard: FC = () => <FriendsProvider>
   <ClubTabs/>
-  <ChallengeContext><ShownTab/></ChallengeContext>
-</FriendsContext>;
+  <ChallengeProvider><ShownTab/></ChallengeProvider>
+</FriendsProvider>;

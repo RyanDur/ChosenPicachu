@@ -1,3 +1,3 @@
-export {OnlineGamesContext} from './OnlineGamesContext';
+export {OnlineGamesProvider} from './OnlineGamesProvider';
 export {useOnlineGames} from './useOnlineGames';
-export {NoOnlineGamesContext} from './NoOnlineGamesContext';
+export {NoOnlineGamesProvider} from './NoOnlineGamesProvider';

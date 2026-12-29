@@ -1,4 +1,4 @@
 import {useContext} from 'react';
-import {TheWaiting} from './theWaiting';
+import {WaitingContext} from './waitingContext';
 
-export const useWaiting = () => useContext(TheWaiting);
+export const useWaiting = () => useContext(WaitingContext);

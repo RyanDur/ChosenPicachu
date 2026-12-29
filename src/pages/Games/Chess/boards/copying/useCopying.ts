@@ -1,4 +1,4 @@
 import {useContext} from 'react';
-import {TheCopying} from './theCopying';
+import {CopyingContext} from './copyingContext';
 
-export const useCopying = () => useContext(TheCopying);
+export const useCopying = () => useContext(CopyingContext);

@@ -4,7 +4,7 @@ import {unions} from '@components/unions';
 import {copyings, useCopying} from './copying';
 import {NotKept, useKeptGames} from '../keptGames';
 import {StorageRefusal} from '../storageRefusal';
-import {NoOnlineGamesContext} from '../onlineGames';
+import {NoOnlineGamesProvider} from '../onlineGames';
 import {removals, useRemoval} from './removal';
 import {AnonymousBoards} from './AnonymousBoards';
 import {OwnBoards} from './OwnBoards';
@@ -79,7 +79,7 @@ export const KeptBoards: FC = () => {
     <output className={blocked ? 'caption' : 'off-screen'}>{blocked && blockedSaid}</output>
     {not(blocked) && <>
       <OwnBoards/>
-      <NoOnlineGamesContext><AnonymousBoards/></NoOnlineGamesContext>
+      <NoOnlineGamesProvider><AnonymousBoards/></NoOnlineGamesProvider>
     </>}
     <output className="off-screen">{removals.said(removal)}</output>
   </section>);

@@ -1,2 +1,2 @@
-export {ChallengeContext} from './ChallengeContext';
+export {ChallengeProvider} from './ChallengeProvider';
 export {useChallenge} from './useChallenge';

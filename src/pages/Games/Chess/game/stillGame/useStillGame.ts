@@ -4,7 +4,7 @@ import {clocks, timeLeftWritten} from '../../clock';
 import {gameSetUp} from '../../gameSetUp';
 import {GameKind} from '../../keptGames';
 import {OnASquare, placement, Square} from '../../model';
-import {TheStillGame} from './theStillGame';
+import {StillGameContext} from './stillGameContext';
 
 type StillGameReading = {
   readonly id: string;
@@ -18,7 +18,9 @@ type StillGameReading = {
 };
 
 export const useStillGame = (): StillGameReading => {
-  const {id, kind, position: {placed, turn, movesPlayed}, ended, timeLeft, playersTimeLeft} = useContext(TheStillGame);
+  const {
+    id, kind, position: {placed, turn, movesPlayed}, ended, timeLeft, playersTimeLeft
+  } = useContext(StillGameContext);
   const endingSaid = ended.map(ending => gameSetUp.endingSaid(kind, ending)).orElse('');
   const hasEnded = has(endingSaid);
   // Lichess gives a game still going its time left, and never the clock it started with

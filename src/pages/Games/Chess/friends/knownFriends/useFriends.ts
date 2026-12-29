@@ -5,7 +5,7 @@ import {useIsPhone} from '@page/thePage';
 import {Friend, FriendsPermission, usePlayer} from '../../lichess';
 import {FriendPage, friendPages} from './friendPages';
 import {FriendsKnown, friendsKnown, LastPlayed, FriendsQuestion, Seen, WhyMissing, WhyUnanswered} from './friendsKnown';
-import {TheFriends} from './theFriends';
+import {FriendsContext} from './friendsContext';
 
 type RatingShown = {
   readonly rated: (rating: number) => ReactNode;
@@ -72,7 +72,7 @@ const listedSaid = ({friends, isWhole}: ReturnType<typeof friendsKnown.listedIn>
 };
 
 export const useFriends = (): FriendsShown => {
-  const {known, page, search} = useContext(TheFriends);
+  const {known, page, search} = useContext(FriendsContext);
   const {friendsPermission} = usePlayer();
   const isPhone = useIsPhone();
   const {listing, lastPlayed, whyStopped, seen, whyNotSeen} = known;
