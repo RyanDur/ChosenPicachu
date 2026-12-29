@@ -31,7 +31,7 @@ export const ThreeItemsWindow: FC = () => {
   return <figure className="little-window outlined-card">
     <figcaption className="little-bar captioned-bar">
       The window · {whatTheListDoes[behavior].instruction}</figcaption>
-    <section className="little-view">
+    <section className="little-view items-above-events">
       <ol className="three-items" onDragLeave={event => {
         const {currentTarget, relatedTarget} = event;
         if (not(relatedTarget instanceof Node && currentTarget.contains(relatedTarget))) {
@@ -45,7 +45,7 @@ export const ThreeItemsWindow: FC = () => {
       }}>
         {order.map((letter, drawnAt) => {
           const slide = itemSlide(slideStarts, letter);
-          return <li className={classes.of('little-box plan-blue hairline-outline rounded-corners',
+          return <li className={classes.of('item-tile claim plan-blue hairline-outline rounded-corners',
             whatTheListDoes[behavior].marksTheQuarters && 'quarter-marked',
             whatTheListDoes[behavior].fadesTheLifted && isLeftBehind(letter) && 'left-behind',
             slide.className())}
@@ -81,7 +81,7 @@ export const ThreeItemsWindow: FC = () => {
         })}
       </ol>
       <p className="events-sent paragraph"><span className="caption uppercase">Events the browser sent</span> <span
-        className="monospaced">{eventsSent.toldOf(sent)}</span></p>
+        className="events-told monospaced">{eventsSent.toldOf(sent)}</span></p>
     </section>
   </figure>;
 };

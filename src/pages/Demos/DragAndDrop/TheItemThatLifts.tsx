@@ -64,10 +64,10 @@ export const TheItemThatLifts: FC = () => {
       <figure className="little-window outlined-card">
         <figcaption className="little-bar captioned-bar">
           The window · press an item and pull</figcaption>
-        <section className="little-view">
+        <section className="little-view items-above-events">
           <ol className="three-items">
             {letters.map(letter =>
-              <li className="little-box plan-blue hairline-outline rounded-corners" key={letter}
+              <li className="item-tile claim plan-blue hairline-outline rounded-corners" key={letter}
                 draggable={lifts ? true : undefined}>{letter}</li>)}
           </ol>
         </section>
