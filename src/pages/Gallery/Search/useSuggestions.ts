@@ -2,6 +2,7 @@ import {Dispatch, useEffect, useReducer} from 'react';
 import {maybe} from '@ryandur/sand';
 import {art, SearchOptions} from '@pages/Gallery/museums';
 import {Museum} from '@pages/Gallery/museum';
+import {limits} from '@pages/Gallery/limits';
 import {actions, reducers} from '@components/store';
 
 const suggestionPause = 300;
@@ -22,7 +23,7 @@ const draftChange = {
 };
 
 const suggestionsFor = (typed: string, museum: Museum, dispatch: Dispatch<DraftChange>) =>
-  art.search({search: typed.toLowerCase(), museum})
+  art.search({search: typed.toLowerCase(), count: limits.search, museum})
     .onSuccess(found => dispatch(draftChange.suggested(found)))
     .onFailure(() => dispatch(draftChange.suggested([])));
 

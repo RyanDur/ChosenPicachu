@@ -25,9 +25,9 @@ export const art = {
   get: ({museum, id}: GetArt): Result.Async<Art, HTTPError> =>
     fromMuseum(museum, resource => resource.art(id)),
 
-  open: (museum: Museum): Result.Async<Availability, HTTPError> =>
-    fromMuseum(museum, resource => resource.open()),
+  open: (museum: Museum, size: number): Result.Async<Availability, HTTPError> =>
+    fromMuseum(museum, resource => resource.open(size)),
 
-  search: ({museum, search}: SearchArt): Result.Async<SearchOptions, HTTPError> =>
-    fromMuseum(museum, resource => resource.searchOptions(search))
+  search: ({museum, ...request}: SearchArt): Result.Async<SearchOptions, HTTPError> =>
+    fromMuseum(museum, resource => resource.searchOptions(request))
 };

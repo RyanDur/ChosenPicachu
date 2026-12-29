@@ -4,13 +4,12 @@ import {
   VAMSearchRecord,
   vamSchema
 } from '@pages/Gallery/museums/vam/types';
-import {limits} from '@pages/Gallery/limits';
 import {asyncSuccess, has, Maybe, maybe, nothing, some} from '@ryandur/sand';
 import {environment, queryString} from '@transport';
 import {AllArt, Art, Availability, SearchOptions} from '@pages/Gallery/museums/types';
 import {decoded} from '@transport';
 import {http} from '@transport';
-import {GetAllArtRequest} from '@pages/Gallery/museums/requests';
+import {GetAllArtRequest, SearchArtRequest} from '@pages/Gallery/museums/requests';
 import {artFields} from '@pages/Gallery/museums/artFields';
 
 const iiifImage = (base: string, size: number) => `${base}full/!${size},${size}/0/default.jpg`;
@@ -40,7 +39,7 @@ const vamRecordToArt = (record: VAMSearchRecord): Art => ({
 
 const tipuSultan = '2009BY1329';
 
-const worksFound = ({page, search, size = limits.record}: GetAllArtRequest) => http
+const worksFound = ({page, search, size}: GetAllArtRequest) => http
   .get(`${environment.vamDomain}/objects/search${queryString.from({
     q: search,
     page,
@@ -85,10 +84,10 @@ export const vam = {
       altText: nameOfPiece(record)
     })),
 
-  searchOptions: (search: string) => http
+  searchOptions: ({search, count}: SearchArtRequest) => http
     .get(`${environment.vamDomain}/objects/search${queryString.from({
       q: search,
-      page_size: limits.search,
+      page_size: count,
       images_exist: true
     })}`, {cache: 'force-cache'})
     .mBind(decoded.by(vamSchema.allArt))

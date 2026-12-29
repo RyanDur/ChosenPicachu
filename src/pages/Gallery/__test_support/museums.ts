@@ -173,9 +173,12 @@ export const setupVAMAllArtResponse = (
       ...(has(search) ? {q: search} : {})
     }) ? HttpResponse.json(response) : undefined));
 
-export const setupVAMOptionsResponse = (response: VAMAllArtResponse, search: string) =>
+export const setupVAMOptionsResponse = (
+  response: VAMAllArtResponse,
+  {search, count}: {search: string; count: number}
+) =>
   server.use(http.get(`${environment.vamDomain}/objects/search`, ({request}) =>
-    paramsMatch(request, {q: search, page_size: String(limits.search), images_exist: 'true'})
+    paramsMatch(request, {q: search, page_size: String(count), images_exist: 'true'})
       ? HttpResponse.json(response) : undefined));
 
 export const heldVAMAllArtResponse = (

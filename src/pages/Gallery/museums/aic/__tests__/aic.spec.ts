@@ -58,7 +58,7 @@ describe('art from AIC', () => {
     test("reads the suggestions out of AIC's autocomplete", async () => {
       anyRequestRespondsWith(JSON.stringify(aicArtOptions));
 
-      const actual = await art.search({search, museum: Museum.AIC}).orNull();
+      const actual = await art.search({search, count: options.length, museum: Museum.AIC}).orNull();
 
       expect(actual).toEqual(options);
     });
