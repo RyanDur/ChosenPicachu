@@ -1,4 +1,4 @@
 import {useContext} from 'react';
-import {OpenFolds} from '../openFolds';
+import {OpenFolds, OpenFoldsContext} from '../openFoldsContext';
 
-export const useOpenFolds = (): readonly string[] => useContext(OpenFolds);
+export const useOpenFolds = (): OpenFolds => useContext(OpenFoldsContext);

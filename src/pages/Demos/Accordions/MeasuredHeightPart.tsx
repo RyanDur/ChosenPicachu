@@ -22,7 +22,7 @@ import '../Runs.css';
 import './PartDepth.css';
 
 const sharedOpenFolds = (source: Sample): Line[] =>
-  lines.fromTheExhibit(carve.elided(carve.between(source, 'const [open, dispatch] = useReducer(', '</OpenFolds.Provider>;'), '<section', '</OpenFolds.Provider>;', '{/* …the folds */}'));
+  lines.fromTheExhibit(carve.elided(carve.between(source, 'const [open, dispatch] = useReducer(', '</OpenFoldsContext.Provider>;'), '<section', '</OpenFoldsContext.Provider>;', '{/* …the folds */}'));
 
 const measuredBuilds: Record<FoldType, AccordionBuild> = {
   inclusive: {Accordion: InclusiveMeasuredAccordion, sample: sharedOpenFolds(inclusiveMeasuredAccordionSource)},
