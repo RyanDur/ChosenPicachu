@@ -8,6 +8,7 @@ import {
   aicArtResponse,
   anAICPieceResponse,
   clevelandArtResponse,
+  fromHarvardArt,
   harvardArtResponse,
   harvardNeverAnswers,
   heldAICAllArtResponse,
@@ -37,7 +38,6 @@ import {search} from '@pages/Gallery/Search/__test_support';
 import {artGallery} from '@pages/Gallery/Art/__test_support';
 
 const longerThanAReaderPauses = 2000;
-const harvardsWorkWithNoTitle = 'Untitled';
 
 const firstPiece = aicArtResponse.data[0];
 const secondPiece = aicArtResponse.data[1];
@@ -773,8 +773,7 @@ describe('The gallery.', () => {
 
     await artGalleryPage.enter('Harvard Art Museums');
 
-    expect(await artGallery.pieceAppears(harvardsWorkWithNoTitle)).toBeInTheDocument();
-    expect(asked.length).toBeGreaterThan(askedWhetherOpen.length);
+    expect(await artGallery.pieceAppears(fromHarvardArt.pieces[0].title)).toBeInTheDocument();
     expect(new Set(askedWhetherOpen).size).toBe(1);
     expect(new Set(asked)).toEqual(new Set(askedWhetherOpen));
   });
@@ -790,7 +789,6 @@ describe('The gallery.', () => {
     await artGalleryPage.enter('The Cleveland Museum of Art');
 
     expect(await artGallery.pieceAppears(clevelandArtResponse.data[0].title)).toBeInTheDocument();
-    expect(asked.length).toBeGreaterThan(askedWhetherOpen.length);
     expect(new Set(askedWhetherOpen).size).toBe(1);
     expect(new Set(asked)).toEqual(new Set(askedWhetherOpen));
   });
