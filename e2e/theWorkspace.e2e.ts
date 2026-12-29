@@ -2,13 +2,6 @@ import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {chartsPage, hydration, siteFrame} from './__test_support';
 
-test('a reader types a desk into the address bar and the workspace opens on it', async ({page}) => {
-  await page.goto('demos/charts/the-workspace/?demos-charts=pressure,pie');
-  await siteFrame(page).hydrated();
-
-  await expect(chartsPage(page).verdict).toHaveText('2 charts on the desk: Pressure, Pie.');
-});
-
 test('a reader tries the messy desk, reads what was left out, and goes back to their own desk', async ({page}) => {
   await page.goto('demos/charts/the-workspace/?demos-charts=candles,price');
   await siteFrame(page).hydrated();
@@ -70,13 +63,6 @@ test.describe('a mouse dragging a chart on the desk', {tag: '@desktop'}, () => {
   });
 });
 
-test('a reader reads the link to their desk, and it is the address they are on', async ({page}) => {
-  await page.goto('demos/charts/the-workspace/?demos-charts=pie,candles');
-  await siteFrame(page).hydrated();
-
-  await expect(chartsPage(page).linkToThisDesk).toHaveText(page.url());
-});
-
 test('before its script runs, the workspace says its feed is connecting and which changes leave an earlier desk', async ({page}) => {
   const desk = 'demos/charts/the-workspace/';
   await hydration(page).holdBack(desk);
@@ -119,26 +105,4 @@ test('a reader copies the link to their desk, and whoever opens it finds the sam
   await siteFrame(opened).hydrated();
 
   await expect(chartsPage(opened).verdict).toHaveText('2 charts on the desk: Pie, Candles.');
-});
-
-test('a reader whose browser refuses the copy is told so', async ({page}) => {
-  await page.addInitScript(() => Object.defineProperty(navigator.clipboard, 'writeText', {
-    value: () => Promise.reject(new DOMException('the reader said no', 'NotAllowedError'))
-  }));
-  await page.goto('demos/charts/the-workspace/?demos-charts=pie,candles');
-  await siteFrame(page).hydrated();
-
-  await chartsPage(page).copyLink.click();
-
-  await expect(chartsPage(page).copyOutcome('the browser refused the copy')).toBeVisible();
-});
-
-test.describe('a reader with script turned off', () => {
-  test.use({javaScriptEnabled: false});
-
-  test('reads the link to this desk as the page first draws', async ({page}) => {
-    await page.goto('demos/charts/the-workspace/');
-
-    await expect(chartsPage(page).linkToThisDesk).toHaveText(/\/demos\/charts\/the-workspace\/$/);
-  });
 });

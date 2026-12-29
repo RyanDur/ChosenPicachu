@@ -179,6 +179,14 @@ describe('the group trades into buckets part', () => {
       .toBeInTheDocument();
   });
 
+  test('draws its buckets as candles once the reader chooses candles', async () => {
+    render(<TestApp at={theBucketsPage}/>);
+
+    await chartChooser.choose('candles');
+
+    expect(await groupTradesIntoBuckets.drawingSays(/^lowest: 96\. /)).toBeInTheDocument();
+  });
+
   test('stretches the candles’ wicks to the lowest price traded, below the lowest close', async () => {
     render(<TestApp at={chartPageAt('group-trades-into-buckets', '?demos-builds=candles')}/>);
 

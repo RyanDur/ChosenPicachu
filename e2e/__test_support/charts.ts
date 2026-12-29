@@ -22,17 +22,6 @@ const scriptedMarket = async (page: Page, prices: number[]): Promise<void> => {
   });
 };
 
-const feedStillConnecting = async (page: Page, prices: number[]): Promise<{opens: () => void}> => {
-  const {promise: opened, resolve: opens} = Promise.withResolvers<void>();
-  await page.route(/\/products\/.*\/candles/, route =>
-    route.fulfill({json: [], headers: {'access-control-allow-origin': '*'}}));
-  await page.routeWebSocket(/ws-feed/, async socket => {
-    await opened;
-    socket.onMessage(() => aMinuteApartEndingNow(prices).forEach(frame => socket.send(frame)));
-  });
-  return {opens};
-};
-
 export const chartsPage = (page: Page) => {
   const explainer = page.getByRole('group').filter({has: page.getByText('what am I looking at?', {exact: true})}).first();
   const linkToThisDesk = page.getByRole('paragraph').filter({hasText: 'The link to this desk:'}).getByRole('link');
@@ -75,12 +64,10 @@ export const chartsPage = (page: Page) => {
   };
   return {
     scriptedMarket: (prices: number[]): Promise<void> => scriptedMarket(page, prices),
-    feedStillConnecting: (prices: number[]): Promise<{opens: () => void}> => feedStillConnecting(page, prices),
     seat,
     inTheLastSeat: (region: string): Locator => page.getByRole('list', {name: 'charts', exact: true}).getByRole('listitem')
       .filter({has: page.getByRole('link', {name: /^Draw the .+ in part 1$/})}).last()
       .getByRole('region', {name: region, exact: true}),
-    feed: page.getByRole('status', {name: 'feed'}),
     drawingIn: (region: string): Locator => page.getByRole('region', {name: region, exact: true}).getByRole('figure'),
     drawingOfTheClosingPrices: page.getByRole('figure', {name: /^The drawing · /}),
     region: (name: string): Locator => page.getByRole('region', {name}),
@@ -106,6 +93,7 @@ export const chartsPage = (page: Page) => {
     period: (name: string): Locator => periodMenu.getByRole('button', {name}),
     adder: page.getByRole('button', {name: 'Add a chart', exact: true}),
     chartToAdd: (name: string): Locator => page.getByLabel('charts to add').getByRole('button', {name, exact: true}),
+    feed: page.getByRole('status', {name: 'feed'}),
     report,
     verdict: page.getByText(/^\d+ charts? on the desk: /),
     leftOut: page.getByRole('paragraph').filter({hasText: /^What the page left out:/}),
