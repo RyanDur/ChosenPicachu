@@ -6,6 +6,7 @@
 }
 
 .x-labels {
+  container: time-axis / inline-size;
   position: relative;
   height: var(--base-x-2);
   margin-top: var(--base-x-0_25);
@@ -38,6 +39,36 @@
   > .y-labels ~ :has(~ .x-labels),
   > .x-labels {
     grid-column: 2;
+  }
+}
+
+@container time-axis (11rem <= width < 26rem) {
+  .x-labels:has(> :nth-child(5)) > .tick:nth-child(even) {
+    opacity: 0;
+  }
+}
+
+@container time-axis (8rem <= width < 11rem) {
+  .x-labels:has(> :nth-child(5)) > .tick:not(:nth-child(3n + 1)) {
+    opacity: 0;
+  }
+}
+
+@container time-axis (width < 16rem) {
+  .x-labels:not(:has(> :nth-child(5))) > .tick:nth-child(even) {
+    opacity: 0;
+  }
+}
+
+@container time-axis (width < 8rem) {
+  .tick:not(:first-child) {
+    opacity: 0;
+  }
+}
+
+@container time-axis (width < 4rem) {
+  .tick {
+    opacity: 0;
   }
 }
 

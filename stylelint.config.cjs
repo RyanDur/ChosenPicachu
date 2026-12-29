@@ -38,7 +38,7 @@ const structure = [
 ];
 
 const ownBreakpoints = {
-  'src/pages/Demos/Charts/Axes/Axes.css': ['180px'],
+  'src/pages/Demos/Charts/Axes/Axes.css': ['40px', '80px', '110px', '160px', '180px', '260px'],
   'src/pages/Demos/Charts/ChartDesk/ChartDesk.css': ['180px', '870px'],
   'src/pages/Demos/Charts/WaysTable/WaysTable.css': ['17.9em'],
   'src/pages/Demos/Charts/workspacePart/WorkspacePart.css': ['180px'],
