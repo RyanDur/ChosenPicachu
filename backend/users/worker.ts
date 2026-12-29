@@ -1,6 +1,6 @@
 /// <reference lib="webworker" />
 import {maybe, not} from '@ryandur/sand';
-import {usersServer} from '@pages/Users/usersServer';
+import {usersServer} from '@pages/Users/server/usersServer';
 import {createRandomUsers, Roster} from './core';
 import {api, respond} from './respond';
 

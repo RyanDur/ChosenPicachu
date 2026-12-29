@@ -1,5 +1,5 @@
 import {unions} from '@components/unions';
-import {UsersAPI} from './usersApi';
+import {UsersAPI} from './server';
 import {HTTPError} from '@transport';
 import {profile} from './profile';
 import {UsersListener} from './usersStore';
