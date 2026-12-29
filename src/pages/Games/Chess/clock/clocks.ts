@@ -1,4 +1,4 @@
-import {maybe, Maybe, nothing, some} from '@ryandur/sand';
+import {maybe} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {counted} from './counted';
 
@@ -17,15 +17,7 @@ export type Clock = WholeGame | EachMove;
 
 const secondsIn: Readonly<Record<ClockUnit, number>> = {seconds: 1, minutes: 60, hours: 3600};
 
-const shortestOnlineInSeconds = 180;
-
-// Lichess counts the added seconds of forty moves toward the length of a game
-const movesCounted = 40;
-
 const startingSeconds = ({amount, unit}: WholeGame): number => amount * secondsIn[unit];
-
-const secondsShort = (clock: WholeGame): number =>
-  shortestOnlineInSeconds - startingSeconds(clock) - movesCounted * clock.secondsAdded;
 
 const saidOf = (clock: Clock): string => unions.caseOf(clock, {
   wholeGame: ({amount, unit, secondsAdded}): string =>
@@ -34,15 +26,6 @@ const saidOf = (clock: Clock): string => unions.caseOf(clock, {
 });
 
 const said = (clock?: Clock): string => maybe(clock).map(saidOf).orElse('no clock');
-
-const enoughOnline = (clock?: Clock): Maybe<string> => maybe(clock).mBind(chosen => unions.caseOf(chosen, {
-  wholeGame: (whole): Maybe<string> => {
-    if (secondsShort(whole) <= 0) return nothing();
-    const secondsNeeded = Math.ceil((shortestOnlineInSeconds - startingSeconds(whole)) / movesCounted);
-    return some(`${counted.of(whole.amount, whole.unit)} with ${secondsNeeded} or more seconds added after each move`);
-  },
-  eachMove: (): Maybe<string> => nothing()
-}));
 
 const largestUnitOf = (seconds: number): ClockUnit => {
   if (seconds === 0) return 'seconds';
@@ -55,4 +38,4 @@ const ofSeconds = (seconds: number, secondsAdded: number): Clock => {
   return {type: 'wholeGame', amount: seconds / secondsIn[unit], unit, secondsAdded};
 };
 
-export const clocks = {said, enoughOnline, startingSeconds, ofSeconds};
+export const clocks = {said, startingSeconds, ofSeconds};
