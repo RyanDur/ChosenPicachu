@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {Arrow, Diagram, LabeledBox} from '../../recipe/drawing';
+import {Arrow, Diagram, LabeledBox} from '../../tutorial/drawing';
 
 export const SiblingSelectorDiagram: FC = () =>
   <Diagram lead="The rule matches the box" height={110}

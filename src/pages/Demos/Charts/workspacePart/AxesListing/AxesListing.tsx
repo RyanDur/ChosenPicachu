@@ -7,7 +7,7 @@ import {Tabs} from '@pages/Demos/tab';
 import {carve, lines} from '@components/samples';
 import {InkedLines} from '@components/samples/InkedLines';
 import {MdnLink} from '@components/MdnLink';
-import {AnnotatedListing, listingHeadings, PieceNote} from '../../../recipe';
+import {AnnotatedListing, listingHeadings, PieceNote} from '../../../tutorial/AnnotatedListing';
 import {maybeTaughtAt} from '../../maybeTaught';
 import {pieceRuns} from '../../pieceRuns';
 import {pressureDefinedAt} from './pressureDefined';

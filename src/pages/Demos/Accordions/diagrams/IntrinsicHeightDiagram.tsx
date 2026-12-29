@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {Diagram, LabeledBox} from '../../recipe/drawing';
+import {Diagram, LabeledBox} from '../../tutorial/drawing';
 
 export const IntrinsicHeightDiagram: FC = () =>
   <Diagram lead="Sized to the text" height={146}

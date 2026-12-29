@@ -3,7 +3,7 @@ import {TestApp} from '@__test_support/TestApp';
 import {demosAt, partsPanel} from '@pages/Demos/__test_support';
 import {demoTabs} from '@pages/Demos/DemoTabs/__test_support/demoTabs';
 import {partFoot} from '@pages/Demos/part/PartFoot/__test_support/partFoot';
-import {explanation} from '@pages/Demos/recipe/__test_support';
+import {explanation} from '@pages/Demos/tutorial/__test_support';
 import {contextTriggersExhibit, zIndexTab} from '@pages/Demos/ZIndexDemo/__test_support';
 
 const whatElseForms = 'z-index/what-else-forms-a-stacking-context';

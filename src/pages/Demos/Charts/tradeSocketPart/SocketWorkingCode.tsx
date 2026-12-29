@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {WorkingCode} from '../../recipe';
+import {WorkingCode} from '../../tutorial';
 import {useControls} from '../../useControls';
 import {ChecksWritten} from '../../readerSettings';
 import exchangePath from '@components/market/exchange.ts?path';

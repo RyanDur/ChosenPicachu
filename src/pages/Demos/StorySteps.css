@@ -4,7 +4,7 @@
   gap: var(--base-x-3);
 
   .steps {
-    counter-reset: recipe-step;
+    counter-reset: tutorial-step;
     margin: 0;
     padding: 0;
     display: grid;
@@ -13,7 +13,7 @@
   }
 
   .step {
-    counter-increment: recipe-step;
+    counter-increment: tutorial-step;
     position: relative;
     padding-inline-start: calc(var(--base-x-4) + var(--base-x-2));
     display: flex;
@@ -22,7 +22,7 @@
     gap: var(--base-x-2) var(--base-x-3);
 
     &::before {
-      content: counter(recipe-step);
+      content: counter(tutorial-step);
       position: absolute;
       inset-block-start: 0;
       inset-inline-start: 0;
@@ -98,7 +98,7 @@
 
     &::before {
       content: "▸" / "";
-      transition: rotate var(--recipe-marker-turn-duration);
+      transition: rotate var(--tutorial-marker-turn-duration);
     }
   }
 

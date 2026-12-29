@@ -1,6 +1,6 @@
 import {FC, PropsWithChildren} from 'react';
 import {useStepHeadingId} from './useStepHeadingId';
-import '../story-steps.css';
+import '../StorySteps.css';
 
 type Props = PropsWithChildren<{
   title: string;

@@ -2,7 +2,7 @@ import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {chartPageAt, demosPage} from '@pages/Demos/__test_support';
-import {listings} from '@pages/Demos/recipe/__test_support';
+import {listings} from '@pages/Demos/tutorial/__test_support';
 import {tradeSocketPart} from '../__test_support/tradeSocketPart';
 
 const theSocketPage = chartPageAt('open-a-socket');

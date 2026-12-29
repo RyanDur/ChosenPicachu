@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {Arrow, Diagram} from '../../recipe/drawing';
+import {Arrow, Diagram} from '../../tutorial/drawing';
 
 export const FocusRingDiagram: FC = () =>
   <Diagram lead="Focus on the box, drawn on the bar" height={110}

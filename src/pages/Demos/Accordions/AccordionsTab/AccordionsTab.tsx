@@ -5,7 +5,7 @@ import {FoldType} from '../../readerSettings';
 import {carve, Line, lines, Sample} from '@components/samples';
 import {InkedLines} from '@components/samples/InkedLines';
 import {MdnLink} from '@components/MdnLink';
-import {NumberedListing, NumberedNote} from '../../recipe';
+import {NumberedListing, NumberedNote} from '../../tutorial/NumberedListing';
 import inclusiveDetailsSource from '../InclusiveDetails.tsx?sample';
 import exclusiveDetailsSource from '../ExclusiveDetails.tsx?sample';
 import {InclusiveDetails} from '../InclusiveDetails';

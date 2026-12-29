@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {WorkingCode} from '../../recipe';
+import {WorkingCode} from '../../tutorial';
 import {useControls} from '../../useControls';
 import {RequestWritten} from '../../readerSettings';
 import candlesPath from '@components/market/candles.ts?path';

@@ -1,4 +1,4 @@
-.recipe-figure {
+.tutorial-figure {
   --drawn-growth: tan(atan2(var(--root-font-size), 10px));
 
   margin: 0;
@@ -6,7 +6,7 @@
   gap: var(--base);
   container-type: inline-size;
 
-  .recipe-drawing {
+  .tutorial-drawing {
     --drawing-column: 100cqi;
 
     width: 100%;

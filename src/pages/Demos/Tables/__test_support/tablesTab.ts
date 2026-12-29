@@ -4,7 +4,7 @@ import {computeAccessibleName} from 'dom-accessibility-api';
 import {maybe, not} from '@ryandur/sand';
 import {untilTheTablesTabRenders} from './patience';
 import {inDocumentOrder} from '@__test_support/readingOrder';
-import {listingHeadings} from '@pages/Demos/recipe';
+import {listingHeadings} from '@pages/Demos/tutorial/AnnotatedListing';
 
 type Headers = {
   readonly columns: HTMLElement[];

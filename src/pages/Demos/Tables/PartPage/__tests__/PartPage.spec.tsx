@@ -8,8 +8,8 @@ import {demoTabs} from '@pages/Demos/DemoTabs/__test_support/demoTabs';
 import {partFoot} from '@pages/Demos/part/PartFoot/__test_support/partFoot';
 import {aggregations, tablesTab} from '@pages/Demos/Tables/__test_support';
 import {tablesStories} from '@pages/Demos/Tables/recipe/__test_support';
-import {listingHeadings} from '@pages/Demos/recipe';
-import {explanation, listings} from '@pages/Demos/recipe/__test_support';
+import {listingHeadings} from '@pages/Demos/tutorial/AnnotatedListing';
+import {explanation, listings} from '@pages/Demos/tutorial/__test_support';
 import {headingsOver} from '@__test_support/headingsOver';
 
 const theNeed = 'Start with the need';

@@ -1,5 +1,5 @@
 import {FC, PropsWithChildren, ReactNode} from 'react';
-import {DefinedTerm} from '@pages/Demos/recipe/DefinedTerm';
+import {DefinedTerm} from '@pages/Demos/tutorial/DefinedTerm';
 
 export type Word =
   | 'store' | 'slice' | 'action' | 'reducer' | 'read' | 'middleware'

@@ -5,7 +5,7 @@ import {PageBuiltAheadOfTime} from '@__test_support/PageBuiltAheadOfTime';
 import {TestApp} from '@__test_support/TestApp';
 import {demosPage, demosAt} from '@pages/Demos/__test_support';
 import {demoTabs} from '@pages/Demos/DemoTabs/__test_support/demoTabs';
-import {listings} from '@pages/Demos/recipe/__test_support';
+import {listings} from '@pages/Demos/tutorial/__test_support';
 import {PileExhibit} from '@pages/Demos/ZIndexDemo/PileExhibit';
 import {pileExhibit} from '@pages/Demos/ZIndexDemo/PileExhibit/__test_support/pileExhibit';
 

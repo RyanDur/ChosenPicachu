@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {carve, lines} from '@components/samples';
 import {InkedLines} from '@components/samples/InkedLines';
-import {AnnotatedListing} from '../../recipe';
+import {AnnotatedListing} from '../../tutorial/AnnotatedListing';
 import tracksSource from '@components/market/tracks.ts?sample';
 import coinbaseWithTypeScriptAloneSource from '@components/market/coinbaseWithTypeScriptAlone.ts?sample';
 import streamSource from '@components/market/streamWithTypeScriptAlone.ts?sample';

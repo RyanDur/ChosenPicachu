@@ -1,7 +1,7 @@
 import {computeAccessibleName} from 'dom-accessibility-api';
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import {listings} from '@pages/Demos/recipe/__test_support';
+import {listings} from '@pages/Demos/tutorial/__test_support';
 import {exhibitSamples, labeledLines} from '@pages/Demos/__test_support';
 
 type KindOfItemIs = 'a plain item' | 'draggable';

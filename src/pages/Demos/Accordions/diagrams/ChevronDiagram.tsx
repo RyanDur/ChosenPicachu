@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {Chevron, Diagram} from '../../recipe/drawing';
+import {Chevron, Diagram} from '../../tutorial/drawing';
 
 export const ChevronDiagram: FC = () =>
   <Diagram lead="Two borders, turned" height={100}

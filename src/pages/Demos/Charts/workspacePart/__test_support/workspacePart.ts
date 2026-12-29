@@ -1,8 +1,8 @@
 import {screen, waitFor, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type {SessionEntries} from '@transport';
-import {listings} from '@pages/Demos/recipe/__test_support';
-import {listingHeadings} from '@pages/Demos/recipe';
+import {listings} from '@pages/Demos/tutorial/__test_support';
+import {listingHeadings} from '@pages/Demos/tutorial/AnnotatedListing';
 
 const thePart = (): Promise<HTMLElement> => screen.findByRole('region', {name: 'The workspace'});
 

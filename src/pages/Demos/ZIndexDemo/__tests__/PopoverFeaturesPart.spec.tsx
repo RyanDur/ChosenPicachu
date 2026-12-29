@@ -10,7 +10,7 @@ import {TestApp} from '@__test_support/TestApp';
 import {demosPage, demosAt, partsPanel} from '@pages/Demos/__test_support';
 import {demoTabs} from '@pages/Demos/DemoTabs/__test_support/demoTabs';
 import {partFoot} from '@pages/Demos/part/PartFoot/__test_support/partFoot';
-import {explanation, recipeFolds, recipeSteps} from '@pages/Demos/recipe/__test_support';
+import {explanation, tutorialFolds, tutorialSteps} from '@pages/Demos/tutorial/__test_support';
 import {BannerButton} from '@pages/Demos/ZIndexDemo/BannerButton';
 import {bannerPlacementExhibit} from '@pages/Demos/ZIndexDemo/BannerPlacementExhibit/__test_support/bannerPlacementExhibit';
 import {siteBanners, zIndexTab} from '@pages/Demos/ZIndexDemo/__test_support';
@@ -124,7 +124,7 @@ describe('the site’s banners, raised from let’s build this feature', () => {
   test('should show after the reader chooses another side for them to come from', async () => {
     render(<TestApp at={demosAt(buildThisFeature)}/>);
     const stories = await zIndexTab.findFeatureStories();
-    const story = await recipeFolds.press(stories, 'The user can have multiple banners');
+    const story = await tutorialFolds.press(stories, 'The user can have multiple banners');
     await zIndexTab.choose(story, 'entrance', 'Left');
 
     await siteBanners.raise();
@@ -163,7 +163,7 @@ describe('the stories of let’s build this feature', () => {
 
     expect(outOfReadingOrder([
       await bannerPlacementExhibit.find(),
-      recipeFolds.fold(tutorial, 'The user sees the news over the page')
+      tutorialFolds.fold(tutorial, 'The user sees the news over the page')
     ])).toEqual([]);
   });
 
@@ -175,7 +175,7 @@ describe('the stories of let’s build this feature', () => {
 
   test('should link the first story up to Why 9999 still loses, Why a fixed banner still loses and What else forms a stacking context', async () => {
     render(<TestApp at={demosAt(buildThisFeature)}/>);
-    const news = recipeFolds.fold(await zIndexTab.findFeatureStories(), 'The user sees the news over the page');
+    const news = tutorialFolds.fold(await zIndexTab.findFeatureStories(), 'The user sees the news over the page');
 
     expect(explanation.linkNamed(news, 'Why 9999 still loses')).toHaveAttribute('href', demosAt('z-index/why-9999-still-loses'));
     expect(explanation.linkNamed(news, 'Why a fixed banner still loses')).toHaveAttribute('href', demosAt('z-index/why-a-fixed-banner-still-loses'));
@@ -184,17 +184,17 @@ describe('the stories of let’s build this feature', () => {
 
   test('should head each step of the first with what happens', async () => {
     render(<TestApp at={demosAt(buildThisFeature)}/>);
-    const news = await recipeFolds.press(await zIndexTab.findFeatureStories(), 'The user sees the news over the page');
+    const news = await tutorialFolds.press(await zIndexTab.findFeatureStories(), 'The user sees the news over the page');
 
-    expect(recipeFolds.stepTitles(news))
+    expect(tutorialFolds.stepTitles(news))
       .toEqual(['Make the panel a popover', 'Show it when there is news', 'Place the panel with two class names', 'Style each banner']);
   });
 
   test('should head each step of the second with what happens', async () => {
     render(<TestApp at={demosAt(buildThisFeature, '?demos-stack=left')}/>);
-    const many = await recipeFolds.press(await zIndexTab.findFeatureStories(), 'The user can have multiple banners');
+    const many = await tutorialFolds.press(await zIndexTab.findFeatureStories(), 'The user can have multiple banners');
 
-    expect(recipeFolds.stepTitles(many)).toEqual([
+    expect(tutorialFolds.stepTitles(many)).toEqual([
       'Skip a message that is already up',
       'Open a gap in the stack first',
       'Slide in from off screen',
@@ -206,7 +206,7 @@ describe('the stories of let’s build this feature', () => {
     render(<TestApp at={demosAt(buildThisFeature)}/>);
     const tutorial = await zIndexTab.findFeatureStories();
 
-    const many = recipeFolds.fold(tutorial, 'The user can have multiple banners');
+    const many = tutorialFolds.fold(tutorial, 'The user can have multiple banners');
     expect(many).toHaveTextContent('the stack grows downward, so the track is a row.');
 
     await zIndexTab.choose(tutorial, 'stack', 'Left');
@@ -218,7 +218,7 @@ describe('the stories of let’s build this feature', () => {
     render(<TestApp at={demosAt(buildThisFeature)} cameFrom={demosAt('z-index')}/>);
     const stories = await zIndexTab.findFeatureStories();
 
-    const story = await recipeFolds.press(stories, 'The user can have multiple banners');
+    const story = await tutorialFolds.press(stories, 'The user can have multiple banners');
 
     expect(story).toHaveAttribute('open');
     await partFoot.follow('Previous: 7. A modal with the dialog element');
@@ -232,7 +232,7 @@ describe('the stories of let’s build this feature', () => {
 
     const stories = await zIndexTab.findFeatureStories();
 
-    await waitFor(() => expect(recipeFolds.fold(stories, 'The user sees the news over the page')).toHaveAttribute('open'));
+    await waitFor(() => expect(tutorialFolds.fold(stories, 'The user sees the news over the page')).toHaveAttribute('open'));
   });
 });
 
@@ -250,7 +250,7 @@ describe('the gap step, on a term part one defines', () => {
   test('should link selector, with the stack growing downward, to part one’s page with the raised card carried', async () => {
     render(<TestApp at={demosAt(buildThisFeature, '?demos-raised=second&demos-stack=down')}/>);
 
-    const step = await recipeSteps.findWords('Open a gap in the stack first');
+    const step = await tutorialSteps.findWords('Open a gap in the stack first');
 
     expect(explanation.linkNamed(step, 'selector')).toHaveAttribute('href', demosAt('z-index/why-third-is-on-top', '?demos-raised=second&demos-stack=down'));
   });
@@ -258,7 +258,7 @@ describe('the gap step, on a term part one defines', () => {
   test('should link selector, with the stack growing leftward, to part one’s page with the raised card carried', async () => {
     render(<TestApp at={demosAt(buildThisFeature, '?demos-raised=second&demos-stack=left')}/>);
 
-    const step = await recipeSteps.findWords('Open a gap in the stack first');
+    const step = await tutorialSteps.findWords('Open a gap in the stack first');
 
     expect(explanation.linkNamed(step, 'selector')).toHaveAttribute('href', demosAt('z-index/why-third-is-on-top', '?demos-raised=second&demos-stack=left'));
   });
