@@ -65,6 +65,7 @@ export const useChartTravel = ({seats, charts, onMovedByKey, onCarried, onPlaced
     pushed[at] === 'down' && 'downward');
 
   const lift = (at: number, name: string) => (event: DragEvent<HTMLElement>) => {
+    if (event.target !== event.currentTarget) return;
     if (chartTravel.inMotion(carry, charts)) {
       event.preventDefault();
       return;

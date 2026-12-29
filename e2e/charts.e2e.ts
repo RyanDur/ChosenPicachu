@@ -236,6 +236,16 @@ test.describe('a mouse carrying a chart past its neighbor', {tag: '@desktop'}, (
     await expect.poll(charts.wordsDropped).toBe('Price line');
   });
 
+  test('a chart dragged by its drawing, off its grip, keeps its seat, and an arrow key still moves another chart', async ({page}) => {
+    await page.goto('demos/charts/the-workspace/?demos-charts=price,candles,pie');
+    const charts = chartsPage(page);
+
+    await charts.dragByTheDrawingOntoTheNext('Price line');
+    await charts.doorway('Pie').press('ArrowUp');
+
+    await expect(charts.verdict).toHaveText('3 charts on the desk: Price line, Pie, Candles.');
+  });
+
   test('a screen reader is told the seat each chart takes, the second one carried as well as the first', async ({page}) => {
     await page.goto('demos/charts/the-workspace/?demos-charts=price,pie');
     await siteFrame(page).hydrated();
