@@ -1,6 +1,6 @@
 import {ReactElement} from 'react';
-import {Tutorial} from './tutorialPages';
-import {useShownTutorial} from './useShownTutorial';
+import {Tutorial} from '../tutorialPages';
+import {useShownTutorial} from '../useShownTutorial';
 
 export type TutorialOnThePage = {
   whenShown: (show: (tutorial: Tutorial) => ReactElement) => ReactElement | null;

@@ -5,10 +5,10 @@ import {ThePart} from '@pages/Demos/thePart';
 import {PartOpening} from '@pages/Demos/PartOpening';
 import {PartFoot} from '@pages/Demos/PartFoot';
 import {DemoTopics, demoTab} from '@pages/Demos';
-import {ArrangedColumnsTableBuild} from './ArrangedColumnsTableBuild';
-import {ArrangedRowsTableBuild} from './ArrangedRowsTableBuild';
-import {OrderedRowsTableBuild} from './OrderedRowsTableBuild';
-import {Tutorial, tableTutorials} from './tutorialPages';
+import {ArrangedColumnsTableBuild} from '../ArrangedColumnsTableBuild';
+import {ArrangedRowsTableBuild} from '../ArrangedRowsTableBuild';
+import {OrderedRowsTableBuild} from '../OrderedRowsTableBuild';
+import {Tutorial, tableTutorials} from '../tutorialPages';
 import {
   ColumnListings,
   ColumnOpening,
@@ -19,21 +19,21 @@ import {
   RowListings,
   PartStory,
   TraderPreview
-} from './Recipe';
+} from '../Recipe';
 import {DemoLink} from '@pages/Demos/DemoLink';
-import {tableParts} from './partPages';
-import {tablesBook} from './tablesBook';
+import {tableParts} from '../partPages';
+import {tablesBook} from '../tablesBook';
 import {useTutorialOnThePage} from './useTutorialOnThePage';
-import {WorldDial} from './WorldDial';
-import {tablesBookNeighbors} from './partsBeside';
-import {Exhibit} from '../Exhibit';
-import {TableTold} from './TableTold';
-import {WidenedColumnsTableBuild} from './WidenedColumnsTableBuild';
-import {WidenedTableTold} from './WidenedTableTold';
-import {RowsTableTold} from './RowsTableTold';
-import {MovedRowsNotes} from './MovedRowsNotes';
-import {TableWindow} from './TableWindow';
-import '../Tutorials.css';
+import {WorldDial} from '../WorldDial';
+import {tablesBookNeighbors} from '../partsBeside';
+import {Exhibit} from '../../Exhibit';
+import {TableTold} from '../TableTold';
+import {WidenedColumnsTableBuild} from '../WidenedColumnsTableBuild';
+import {WidenedTableTold} from '../WidenedTableTold';
+import {RowsTableTold} from '../RowsTableTold';
+import {MovedRowsNotes} from '../MovedRowsNotes';
+import {TableWindow} from '../TableWindow';
+import '../../Tutorials.css';
 
 const recipes: Record<Tutorial, FC> = {
   column: ColumnListings,
