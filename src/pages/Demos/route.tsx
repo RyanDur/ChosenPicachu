@@ -5,7 +5,7 @@ import {Header, PageError} from '@page';
 import {Room as NoSuchRoom} from '@pages/NoRoom';
 import {DemosPage} from './DemosPage';
 import {ShownTabContext} from './tab';
-import {ListedPartsContext} from './listedPartsContext';
+import {ListedPartsContext} from './PartsLayout';
 import {LiveMarket} from './LiveMarket';
 import {Demo, demoPages} from './demoPages';
 import {RetiredAddressRedirect} from './RetiredAddressRedirect';

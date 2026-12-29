@@ -1,5 +1,6 @@
 import {has, maybe} from '@ryandur/sand';
-import type {Language} from './language';
+
+export type Language = 'HTML' | 'CSS' | 'JavaScript';
 
 export type PartsEntry = {
   readonly to: string;

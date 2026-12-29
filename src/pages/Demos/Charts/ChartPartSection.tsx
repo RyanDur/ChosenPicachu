@@ -3,8 +3,8 @@ import {not} from '@ryandur/sand';
 import {useControls} from '../useControls';
 import {ChartDial} from './ChartDial';
 import {ExhibitRankContext} from '../Exhibit';
-import {PartsHead} from '../PartsHead';
-import {PartsPanel} from '../PartsPanel';
+import {PartsHead} from '../PartsLayout/PartsHead';
+import {PartsPanel} from '../PartsLayout/PartsPanel';
 import '../PartsLayout.css';
 import '../PartPage.css';
 

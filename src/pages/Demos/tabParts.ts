@@ -1,5 +1,5 @@
 import {Tabs} from './tab';
-import {PartsGroup} from './partsListed';
+import {PartsGroup} from './PartsLayout';
 import {accordionsListed} from './Accordions/partPages';
 import {chartsListed} from './Charts/chartsListed';
 import {dragSortListed} from './DragAndDrop/dragSortListed';

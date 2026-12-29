@@ -1,4 +1,4 @@
-import {PartsGroup, PartsEntry} from '../partsListed';
+import {PartsGroup, PartsEntry} from '../PartsLayout';
 import {TablePart, tableParts} from './partPages';
 import {tableTutorials} from './tutorialPages';
 

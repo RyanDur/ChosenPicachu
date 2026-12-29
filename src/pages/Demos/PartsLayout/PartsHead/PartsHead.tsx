@@ -1,10 +1,10 @@
 import {FC, PropsWithChildren} from 'react';
 import {not} from '@ryandur/sand';
 import {classes, useHydration} from '@components';
-import {useControls} from './useControls';
+import {useControls} from '../../useControls';
 import {PartsCount} from './PartsCount';
-import {partsListId} from './partsListId';
-import './PartsLayout.css';
+import {partsListId} from '../partsListId';
+import '../../PartsLayout.css';
 
 export const PartsHead: FC<PropsWithChildren> = ({children}) => {
   const {parts, change} = useControls();

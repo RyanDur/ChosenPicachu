@@ -1,6 +1,6 @@
 import {FC} from 'react';
-import {useListedParts} from './useListedParts';
-import {partsListed} from './partsListed';
+import {useListedParts} from '../useListedParts';
+import {partsListed} from '../partsListed';
 
 export const PartsCount: FC = () => {
   const groups = useListedParts();
