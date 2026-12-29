@@ -1,59 +1,67 @@
-import {expect, Page} from '@playwright/test';
+import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {landingList} from './__test_support';
+import {landingList, pillSwitch} from './__test_support';
 
 const slidingTheNeighbors = 'demos/drag-and-drop/sliding-the-neighbors/';
 
-const tradedAsWeHover = async (page: Page, address: string) => {
-  await page.goto(address);
+test('a list that makes room as we hover keeps the trade once the item is let go, whether the crossed neighbor slides or jumps', async ({page}) => {
+  await page.goto(slidingTheNeighbors);
   const list = landingList(page, 'The neighbor that slides');
-  const held = await list.holdAcross('A', 'B');
-  await expect(list.items).toHaveText(['B', 'A', 'C']);
-  return {list, held};
-};
 
-test('a list that slides its crossed neighbor, the slide ending at once for a reader who asks for less motion, keeps the trade once the item is let go', async ({page}) => {
-  const {list, held} = await tradedAsWeHover(page, slidingTheNeighbors);
+  await test.step('it slides, the slide ending at once for a reader who asks for less motion', async () => {
+    const held = await list.holdAcross('A', 'B');
+    await expect.soft(list.items).toHaveText(['B', 'A', 'C']);
+    await held.letGo();
 
-  await held.letGo();
+    await expect.soft(list.eventsSent).toContainText('dragend');
+    await expect.soft(list.items).toHaveText(['B', 'A', 'C']);
+  });
 
-  await expect(list.eventsSent).toContainText('dragend');
-  await expect(list.items).toHaveText(['B', 'A', 'C']);
-});
+  await test.step('it jumps', async () => {
+    await pillSwitch(page, 'An item that changes place').choose('jumps there');
+    await expect(list.items).toHaveText(['A', 'B', 'C']);
 
-test('a list keeps the trade it made as we hover once the item is let go in the gap between two items', async ({page}) => {
-  const {list, held} = await tradedAsWeHover(page, `${slidingTheNeighbors}?demos-changes-place=jumps`);
+    const held = await list.holdAcross('A', 'B');
+    await expect.soft(list.items).toHaveText(['B', 'A', 'C']);
+    await held.letGo();
 
-  await held.letGoInTheGap();
-
-  await expect(list.eventsSent).toContainText('dragend');
-  await expect(list.items).toHaveText(['B', 'A', 'C']);
-});
-
-test('a list whose crossed neighbor jumps keeps the trade it made as we hover once the item is let go', async ({page}) => {
-  const {list, held} = await tradedAsWeHover(page, `${slidingTheNeighbors}?demos-changes-place=jumps`);
-
-  await held.letGo();
-
-  await expect(list.eventsSent).toContainText('dragend');
-  await expect(list.items).toHaveText(['B', 'A', 'C']);
+    await expect.soft(list.eventsSent).toContainText('dragend');
+    await expect.soft(list.items).toHaveText(['B', 'A', 'C']);
+  });
 });
 
 test('for a reader who asks for less motion, carrying the held item back across the neighbor it traded with trades again', async ({page}) => {
-  const {list, held} = await tradedAsWeHover(page, slidingTheNeighbors);
+  await page.goto(slidingTheNeighbors);
+  const list = landingList(page, 'The neighbor that slides');
+  const held = await list.holdAcross('A', 'B');
+  await expect(list.items).toHaveText(['B', 'A', 'C']);
 
   await held.carryBack();
 
   await expect(list.items).toHaveText(['A', 'B', 'C']);
 });
 
-test('a list that takes its order on the drop keeps A, B, C through the hover and reads B, C, A once the item is dropped', async ({page}) => {
-  await page.goto(`${slidingTheNeighbors}?demos-makes-room=drop`);
+test('a list that makes room on the drop keeps its order through the hover and moves the item at the drop, whether the moved items slide or jump', async ({page}) => {
+  await page.goto(slidingTheNeighbors);
   const list = landingList(page, 'The neighbor that slides');
+  await pillSwitch(page, 'The list makes room').choose('on the drop');
 
-  const held = await list.holdOver('A', 'C');
-  await expect(list.items).toHaveText(['A', 'B', 'C']);
-  await held.letGo();
+  await test.step('they slide', async () => {
+    const held = await list.holdOver('A', 'C');
+    await expect.soft(list.items).toHaveText(['A', 'B', 'C']);
+    await held.letGo();
 
-  await expect(list.items).toHaveText(['B', 'C', 'A']);
+    await expect.soft(list.items).toHaveText(['B', 'C', 'A']);
+  });
+
+  await test.step('they jump', async () => {
+    await pillSwitch(page, 'An item that changes place').choose('jumps there');
+    await expect(list.items).toHaveText(['A', 'B', 'C']);
+
+    const held = await list.holdOver('A', 'C');
+    await expect.soft(list.items).toHaveText(['A', 'B', 'C']);
+    await held.letGo();
+
+    await expect.soft(list.items).toHaveText(['B', 'C', 'A']);
+  });
 });

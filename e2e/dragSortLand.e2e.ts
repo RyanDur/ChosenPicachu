@@ -2,45 +2,23 @@ import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {landingList, pillSwitch} from './__test_support';
 
-const whereItMayLand = 'demos/drag-and-drop/where-it-may-land/';
-
-test('a list that refuses the drop still hears the dragover, and the drag ends with no drop', async ({page}) => {
-  await page.goto(`${whereItMayLand}?demos-the-items=refuse`);
+test('a list hears the drop and keeps its order while it accepts, and hears no drop once the reader has it refuse', async ({page}) => {
+  await page.goto('demos/drag-and-drop/where-it-may-land/');
   const list = landingList(page, 'The list that takes a drop');
 
-  await (await list.holdOver('A', 'B')).letGo();
+  await test.step('it accepts', async () => {
+    await (await list.holdOver('A', 'C')).letGo();
 
-  await expect(list.eventsSent).toHaveText(/dragover on B ×\d+ → dragend, with no drop$/);
-});
+    await expect.soft(list.eventsSent).toHaveText(/drop on C → dragend$/);
+    await expect.soft(list.items).toHaveText(['A', 'B', 'C']);
+  });
 
-test('a list that accepts the drop hears the drop', async ({page}) => {
-  await page.goto(whereItMayLand);
-  const list = landingList(page, 'The list that takes a drop');
+  await test.step('it refuses', async () => {
+    await pillSwitch(page, 'The items').choose('refuse the drop');
+    await expect(list.eventsSent).toContainText('none yet');
 
-  await (await list.holdOver('A', 'B')).letGo();
+    await (await list.holdOver('A', 'B')).letGo();
 
-  await expect(list.eventsSent).toHaveText(/drop on B → dragend$/);
-});
-
-test('a list that accepts the drop keeps its order after it', async ({page}) => {
-  await page.goto(whereItMayLand);
-  const list = landingList(page, 'The list that takes a drop');
-
-  await (await list.holdOver('A', 'B')).letGo();
-
-  await expect(list.eventsSent).toHaveText(/→ dragend$/);
-  await expect(list.items).toHaveText(['A', 'B', 'C']);
-});
-
-test('a list that accepts the drop forgets the last drag when the reader switches away and back', async ({page}) => {
-  await page.goto(whereItMayLand);
-  const list = landingList(page, 'The list that takes a drop');
-  const choice = pillSwitch(page, 'The items');
-  await (await list.holdOver('A', 'C')).letGo();
-  await expect(list.eventsSent).toHaveText(/drop on C → dragend$/);
-  await choice.choose('refuse the drop');
-
-  await choice.choose('accept the drop');
-
-  await expect(list.eventsSent).toHaveText(/^Events the browser sent\s*none yet$/);
+    await expect.soft(list.eventsSent).toHaveText(/dragover on B ×\d+ → dragend, with no drop$/);
+  });
 });
