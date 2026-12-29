@@ -42,6 +42,7 @@ export const chartsPage = (page: Page) => {
     ]);
     const x = grip.x + grip.width / 2;
     const pressedAt = grip.y + grip.height / 2;
+    await dragReads.drop.listenFor(chart);
     await page.mouse.move(x, pressedAt);
     await page.mouse.down();
     await page.mouse.move(x, pressedAt + 10, {steps: 5});
@@ -96,6 +97,7 @@ export const chartsPage = (page: Page) => {
       await seat(region).getByRole('button', {name: 'remove chart', exact: true}).click();
     },
     carryByTheGrip,
+    wordsDropped: (): Promise<unknown> => dragReads.drop.wordsDropped(report),
     fingerOnTheGrip,
     explainer,
     explainerBar: explainer.getByText('what am I looking at?', {exact: true}),

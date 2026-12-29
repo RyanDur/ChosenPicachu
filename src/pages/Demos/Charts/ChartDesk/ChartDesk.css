@@ -1,4 +1,5 @@
 .chart-list {
+  container: chart-list / inline-size;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--base-x-4);
@@ -112,6 +113,7 @@
   place-items: center;
   cursor: grab;
   position: absolute;
+  z-index: 2;
   top: 0;
   left: 50%;
   translate: -50% 0;
@@ -132,14 +134,26 @@
 }
 
 @media (hover: none) {
+  .chart-grip,
   .remove-chart {
     opacity: 1;
   }
 }
 
 @media (pointer: coarse) {
+  .chart-grip,
   .remove-chart {
     min-width: var(--finger-reach);
     min-height: var(--finger-reach);
+  }
+
+  .chart-grip {
+    padding: calc((var(--finger-reach) - var(--base-x-3)) / 2);
+  }
+
+  @container chart-list (width < 18rem) {
+    .chart-grip + .chart .chart-header {
+      padding-block-start: calc(var(--finger-reach) - var(--base-x-2));
+    }
   }
 }

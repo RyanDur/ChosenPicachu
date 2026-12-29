@@ -105,7 +105,7 @@ export const ChartDesk: FC = () => {
         className={classes.of('raised-card', dress(at))}
         onAnimationEnd={settled(at)}
         draggable={isArmed(at)}
-        onDragStart={lift(at)}
+        onDragStart={lift(at, nameAt(at))}
         onDragOver={travel}
         onDrop={event => event.preventDefault()}
         onDragEnd={release}>
