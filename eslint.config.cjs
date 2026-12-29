@@ -20,6 +20,7 @@ const looksRefused = ['getComputedStyle', 'computedStyleMap', 'toHaveCSS']
   .map(property => ({property, message: lookInAJourney}));
 const readsWithAReason = [
   'e2e/__test_support/anotherWindow.ts', 'e2e/__test_support/dragReads.ts', 'e2e/__test_support/dragoverHeard.ts',
+  'e2e/__test_support/fade.ts',
   'e2e/__test_support/focusRing.ts',
   'e2e/__test_support/frameOf.ts',
   'e2e/__test_support/hydration.ts',
@@ -482,6 +483,11 @@ module.exports = [
       'no-restricted-globals': ['error', {name: 'getComputedStyle', message: lookInAJourney}],
       'no-restricted-properties': ['error', ...looksRefused]
     }
+  },
+  {
+    // the page says in words that the lifted item fades, and only its opacity shows whether it did (journeys.md)
+    files: ['e2e/__test_support/fade.ts'],
+    rules: {'no-restricted-globals': 'off'}
   },
   {
     files: ['e2e/**/*.ts'],

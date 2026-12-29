@@ -80,6 +80,7 @@ export const landingList = (page: Page, name: ExhibitName) => {
     items,
     firstItem,
     lastItem,
+    item: itemNamed,
     holdAcross,
     holdOver: async (item: string, onto: string): Promise<HeldOver> => {
       const held = await holdAcross(item, onto);
