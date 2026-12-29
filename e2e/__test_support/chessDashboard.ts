@@ -46,6 +46,7 @@ export const chessDashboard = {
   closesTheClock: (page: Page): Promise<void> => page.getByRole('button', {name: 'Done'}).click(),
   theirBoards: (page: Page): Locator => page.getByRole('list', {name: 'Your boards'}),
   keptGames,
+  goesOnWithTheKeptGame: (page: Page): Promise<void> => keptGames(page).getByRole('link', {name: 'Continue'}).click(),
   goesOnWithTheirGame: (page: Page): Promise<void> =>
     boards(page, 'Your boards').getByRole('link', {name: 'Continue'}).click(),
   signsInWithAnAnonymousBoard: async (page: Page): Promise<void> => {
