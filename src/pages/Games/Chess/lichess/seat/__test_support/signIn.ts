@@ -10,6 +10,7 @@ import {server} from '@__test_support/server';
 import {storageRefused} from '@__test_support/storageRefused';
 import {TestApp} from '@__test_support/TestApp';
 import {site} from '@pages/__test_support';
+import {playersAccess} from '../../__test_support/playersAccess';
 
 type Trip = {readonly address: URL; readonly browser: FreshBrowser; readonly page: Tab};
 
@@ -202,15 +203,6 @@ const signsIn = async (keep = false) => {
   return visit;
 };
 
-const accessTaken = (): string[] => {
-  const taken: string[] = [];
-  server.use(http.delete(`${environment.lichessDomain}/api/token`, ({request}) => {
-    taken.push(String(request.headers.get('authorization')));
-    return new HttpResponse(null, {status: 204});
-  }));
-  return taken;
-};
-
 const keepsTheAccess = (): void =>
   server.use(http.delete(`${environment.lichessDomain}/api/token`, () => HttpResponse.error()));
 
@@ -219,12 +211,6 @@ const leavesTheAccessUnanswered = (): void =>
     await delay('infinite');
     return new HttpResponse(null);
   }));
-
-const keptByAnotherTab = (
-  {browser}: {readonly browser: FreshBrowser}, name: string, token: string, permissions?: readonly string[]
-): void => browser.tab().localStorage.setItem(
-  'lichess-sign-in', JSON.stringify({token, name, permissions, ends: Date.now() + 3600000})
-);
 
 const isKeptIn = (browser: FreshBrowser): boolean => has(browser.tab().localStorage.getItem('lichess-sign-in'));
 
@@ -251,7 +237,8 @@ export const signIn = {
   isOutOfReach, opener, openerIfAny, opens, dialog, keptBox, goesOn, leaves, leftBeforeThePublish,
   comesBack, comesBackAfter, goesTo, holdsItsAnswer,
   asksToBeKept, asksNotToBeKept, cancels, whatLichessWillAsk,
-  signsIn, accessTaken, keepsTheAccess, leavesTheAccessUnanswered, keptByAnotherTab, signsOutInAnotherTab, isKeptIn,
+  signsIn, accessTaken: playersAccess.taken, keepsTheAccess, leavesTheAccessUnanswered,
+  keptByAnotherTab: playersAccess.keptByAnotherTab, signsOutInAnotherTab, isKeptIn,
   opensTheAccount,
   signsOut: (): Promise<void> => chooses('Sign out'),
   signsOutOfBoth: (): Promise<void> => chooses('Sign out, then go to Lichess'),

@@ -7,8 +7,8 @@ import {lichessChat} from '../__test_support/lichessChat';
 import {lichessGame} from '../__test_support/lichessGame';
 import {followedPlayers} from '../__test_support/followedPlayers';
 import {lichessChallenge} from '../__test_support/lichessChallenge';
+import {playersAccess} from '../__test_support/playersAccess';
 import {sentChallenges} from '../__test_support/sentChallenges';
-import {signIn as seat} from '../seat/__test_support/signIn';
 import type {ChallengeNews} from '../challenge';
 import {GameNews} from '../gameStream';
 import {ChallengesHeard, PlayerSignIn, playerSignIn} from '../playerSignIn';
@@ -50,7 +50,7 @@ describe('saying a line in a game', () => {
 
   test('should sign the player out when Lichess no longer takes the sign-in', async () => {
     const browser = freshBrowser();
-    seat.keptByAnotherTab({browser}, 'Ryan_D', 'lio_old');
+    playersAccess.keptByAnotherTab({browser}, 'Ryan_D', 'lio_old');
     const signIn = playerSignIn(browser.tab());
     server.use(http.post(`${lichess}/api/board/game/:id/chat`, () => new HttpResponse(null, {status: 401})));
 
@@ -64,9 +64,9 @@ describe('saying a line in a game', () => {
 describe('listing games when Lichess refuses a sign-in and another tab has signed in since', () => {
   const listedAfterSigningInAs = async (name: string) => {
     const browser = freshBrowser();
-    seat.keptByAnotherTab({browser}, 'Ryan_D', 'lio_old');
+    playersAccess.keptByAnotherTab({browser}, 'Ryan_D', 'lio_old');
     const signIn = playerSignIn(browser.tab());
-    seat.keptByAnotherTab({browser}, name, 'lio_new');
+    playersAccess.keptByAnotherTab({browser}, name, 'lio_new');
     const sent: (string | null)[] = [];
     server.use(
       http.get(`${lichess}/api/account/playing`, ({request}) => {
@@ -98,9 +98,9 @@ const onlyTheNewSignIn = (answer: () => Response) => ({request}: {readonly reque
 
 const signedInAgainElsewhere = () => {
   const browser = freshBrowser();
-  seat.keptByAnotherTab({browser}, 'Ryan_D', 'lio_old', both);
+  playersAccess.keptByAnotherTab({browser}, 'Ryan_D', 'lio_old', both);
   const signIn = playerSignIn(browser.tab());
-  seat.keptByAnotherTab({browser}, 'Ryan_D', 'lio_new', both);
+  playersAccess.keptByAnotherTab({browser}, 'Ryan_D', 'lio_new', both);
   return signIn;
 };
 
@@ -142,7 +142,7 @@ describe('challenging a friend', () => {
 
   const isWaiting = async () => {
     const browser = freshBrowser();
-    seat.keptByAnotherTab({browser}, 'Ryan_D', 'lio_old');
+    playersAccess.keptByAnotherTab({browser}, 'Ryan_D', 'lio_old');
     const answer = lichessChallenge.answersAt(lichess);
     const challenged = challengesIn(browser);
     const body = await answer();
@@ -157,7 +157,7 @@ describe('challenging a friend', () => {
 
   test('should be sent as the player', async () => {
     const browser = freshBrowser();
-    seat.keptByAnotherTab({browser}, 'Ryan_D', 'lio_old');
+    playersAccess.keptByAnotherTab({browser}, 'Ryan_D', 'lio_old');
     const sent: (string | null)[] = [];
     server.use(http.post(`${lichess}/api/challenge/:name`, ({request}) => {
       sent.push(request.headers.get('authorization'));
@@ -171,7 +171,7 @@ describe('challenging a friend', () => {
 
   test('should sign the player out when Lichess refuses the sign-in', async () => {
     const browser = freshBrowser();
-    seat.keptByAnotherTab({browser}, 'Ryan_D', 'lio_old');
+    playersAccess.keptByAnotherTab({browser}, 'Ryan_D', 'lio_old');
     server.use(http.post(`${lichess}/api/challenge/:name`, () => new HttpResponse(null, {status: 401})));
 
     const {signIn, told} = challengesIn(browser);
@@ -182,7 +182,7 @@ describe('challenging a friend', () => {
 
   test('should be let go when the player signs out', async () => {
     const {signIn, body} = await isWaiting();
-    seat.accessTaken();
+    playersAccess.taken();
 
     signIn.signsOut(lichess);
 
@@ -192,14 +192,14 @@ describe('challenging a friend', () => {
   test('should be let go when another tab signs in as somebody else', async () => {
     const {browser, body} = await isWaiting();
 
-    seat.keptByAnotherTab({browser}, 'Grace', 'lio_new');
+    playersAccess.keptByAnotherTab({browser}, 'Grace', 'lio_new');
 
     await vi.waitFor(() => expect(body.isLetGo()).toBe(true));
   });
 
   test('should go on waiting when another tab signs in again as the player', async () => {
     const {browser, body, told} = await isWaiting();
-    seat.keptByAnotherTab({browser}, 'Ryan_D', 'lio_new');
+    playersAccess.keptByAnotherTab({browser}, 'Ryan_D', 'lio_new');
     await Promise.resolve();
 
     body.sends({done: 'accepted'});
@@ -226,7 +226,7 @@ describe('the chat of a game against a person', () => {
     const chat = lichessChat.askedAt(lichess);
     const streams = lichessGame.streamsAt(lichess);
     const browser = freshBrowser();
-    seat.keptByAnotherTab({browser}, 'Ryan_D', 'lio_old');
+    playersAccess.keptByAnotherTab({browser}, 'Ryan_D', 'lio_old');
     const news: GameNews[] = [];
     const told = (heard: GameNews): void => void news.push(heard);
     const opensInATab = async (time: number) => {
@@ -326,7 +326,7 @@ describe('the chat of a game another tab follows', () => {
     server.use(http.get(`${lichess}/api/account`, account));
     const chat = lichessChat.askedAt(lichess);
     const browser = freshBrowser();
-    seat.keptByAnotherTab({browser}, 'Ryan_D', 'lio_old');
+    playersAccess.keptByAnotherTab({browser}, 'Ryan_D', 'lio_old');
     const news: GameNews[] = [];
     const signIn = playerSignIn({...browser.tab(), navigator: {locks: heldLocks().locks}});
     const tell = (heard: GameNews): void => void news.push(heard);
@@ -395,9 +395,9 @@ describe('the chat of a game another tab follows', () => {
 describe('hearing challenges', () => {
   const hearsAfterSigningInElsewhereAs = (name: string) => {
     const browser = freshBrowser();
-    seat.keptByAnotherTab({browser}, 'Ryan_D', 'lio_old');
+    playersAccess.keptByAnotherTab({browser}, 'Ryan_D', 'lio_old');
     const signIn = playerSignIn(browser.tab());
-    seat.keptByAnotherTab({browser}, name, 'lio_new');
+    playersAccess.keptByAnotherTab({browser}, name, 'lio_new');
     const streams = sentChallenges.streamsAt(lichess);
     sentChallenges.refuses(lichess, 'lio_old');
     const heard: ChallengesHeard[] = [];
