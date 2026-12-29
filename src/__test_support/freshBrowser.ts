@@ -1,3 +1,4 @@
+import {waitFor} from '@testing-library/react';
 import {onTestFinished} from 'vitest';
 import {maybe, not} from '@ryandur/sand';
 import {store} from '@components/store';
@@ -14,6 +15,8 @@ export type Tab = Page & Readonly<Record<'sessionStorage', Page['localStorage']>
   readonly turnsInto: (layout: Layout) => void;
   readonly listenersFor: (type: string) => number;
   readonly losesTheReaderToAnotherWindow: () => void;
+  readonly isLeftForAnotherPage: () => Promise<void>;
+  readonly isBackAsItWasLeft: () => Promise<void>;
 };
 
 export type FreshBrowser = {
@@ -99,6 +102,7 @@ const hearsFocusEventsAgain = (): void =>
 export const freshBrowser = (origin = runnersOrigin): FreshBrowser => {
   const kept = nothingKept();
   const blocking = store<boolean, boolean>({slice: {initial: false, reduce: (_, next) => next}});
+  const away = store<readonly symbol[], readonly symbol[]>({slice: {initial: [], reduce: (_, next) => next}});
   const heard = store<readonly Hearing[], readonly Hearing[]>({slice: {initial: [], reduce: (_, next) => next}});
 
   const tellsTheTabs = (hears: (tab: symbol) => boolean, event: Event): void => heard.state
@@ -125,15 +129,20 @@ export const freshBrowser = (origin = runnersOrigin): FreshBrowser => {
         address.dispatch(at);
         trail.dispatch(at);
       };
-      const left = store<readonly string[], string>({slice: {initial: [], reduce: (gone, next) => [...gone, next]}});
+      const sentTo = store<readonly string[], string>({slice: {initial: [], reduce: (gone, next) => [...gone, next]}});
       const layout = store<Layout, Layout>({slice: {initial: 'desktop', reduce: (_, next) => next}});
-      const keptHere = storageOver(kept, written => queueMicrotask(() =>
-        tellsTheTabs(other => other !== tab, new StorageEvent('storage', written))));
+      // Safari and Firefox never tell a page of what was written while the reader was away from it
+      const keptHere = storageOver(kept, written => {
+        const missing = away.state;
+        queueMicrotask(() =>
+          tellsTheTabs(other => other !== tab && not(missing.includes(other)), new StorageEvent('storage', written)));
+      });
+      const tellsThisTab = (event: Event): void => queueMicrotask(() => tellsTheTabs(itself => itself === tab, event));
       const heldWhileAway = store<Element | null, Element | null>({slice: {initial: null, reduce: (_, next) => next}});
       return {
         turnsInto: next => {
           layout.dispatch(next);
-          queueMicrotask(() => tellsTheTabs(itself => itself === tab, new Event('change')));
+          tellsThisTab(new Event('change'));
         },
         matchMedia: query => ({
           get matches() {
@@ -145,10 +154,10 @@ export const freshBrowser = (origin = runnersOrigin): FreshBrowser => {
         listenersFor: asked => heard.state.filter(hearing => hearing.tab === tab && hearing.type === asked).length,
         arrivesAt: goesTo,
         cameThrough: () => trail.state,
-        wentTo: () => left.state,
+        wentTo: () => sentTo.state,
         goesThroughHistoryTo: at => {
           goesTo(at);
-          queueMicrotask(() => tellsTheTabs(itself => itself === tab, new PopStateEvent('popstate')));
+          tellsThisTab(new PopStateEvent('popstate'));
         },
         origin,
         // a browser blurs what holds focus when the reader goes to another window, and its document still names it;
@@ -161,6 +170,21 @@ export const freshBrowser = (origin = runnersOrigin): FreshBrowser => {
             hearsNoFocusEvents();
           });
           onTestFinished(hearsFocusEventsAgain);
+        },
+        // the wait keeps a spec from writing before the page has heard it was left
+        isLeftForAnotherPage: () => {
+          queueMicrotask(() => {
+            tellsTheTabs(itself => itself === tab, new PageTransitionEvent('pagehide', {persisted: true}));
+            away.dispatch([...away.state, tab]);
+          });
+          return waitFor(() => expect(away.state).toContain(tab));
+        },
+        isBackAsItWasLeft: () => {
+          queueMicrotask(() => {
+            away.dispatch(away.state.filter(other => other !== tab));
+            tellsTheTabs(itself => itself === tab, new PageTransitionEvent('pageshow', {persisted: true}));
+          });
+          return waitFor(() => expect(away.state).not.toContain(tab));
         },
         document: {
           get activeElement() {
@@ -180,7 +204,7 @@ export const freshBrowser = (origin = runnersOrigin): FreshBrowser => {
           get search() {
             return new URL(address.state, origin).search;
           },
-          assign: to => left.dispatch(String(to))
+          assign: to => sentTo.dispatch(String(to))
         },
         get localStorage() {
           if (blocking.state) throw new DOMException('The operation is insecure.', 'SecurityError');

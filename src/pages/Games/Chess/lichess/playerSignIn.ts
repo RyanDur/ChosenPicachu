@@ -1,7 +1,7 @@
 import {asyncFailure, asyncSuccess, has, maybe, Maybe, not, Result} from '@ryandur/sand';
 import {reducers, store} from '@components/store';
 import {unions} from '@components/unions';
-import type {Page} from '@page/thePage';
+import {storageNews, type Page} from '@page/thePage';
 import {Clock} from '../clock';
 import {Move} from '../model';
 import {StorageRefusal} from '../storageRefusal';
@@ -416,10 +416,10 @@ export const playerSignIn = (page: Page): PlayerSignIn => {
   return {
     subscribe: changed => {
       const stopHearing = player.subscribe(() => changed());
-      page.addEventListener('storage', readAgain);
+      const stopHearingOfStorage = storageNews.heardOn(page, readAgain);
       page.addEventListener(lichessAnswered, readAgain);
       return () => {
-        page.removeEventListener('storage', readAgain);
+        stopHearingOfStorage();
         page.removeEventListener(lichessAnswered, readAgain);
         stopHearing();
       };
