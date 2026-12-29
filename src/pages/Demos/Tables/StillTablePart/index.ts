@@ -1,0 +1,1 @@
+export {StillTablePart} from './StillTablePart';

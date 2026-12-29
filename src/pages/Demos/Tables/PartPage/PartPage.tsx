@@ -6,13 +6,13 @@ import {PartOpening} from '@pages/Demos/PartOpening';
 import {PartFoot} from '@pages/Demos/PartFoot';
 import {DemoTopics, demoTab} from '@pages/Demos';
 import {PartTermLink} from '@pages/Demos/ZIndexDemo';
-import {TablePart, tableParts} from './partPages';
-import {tablesBook} from './tablesBook';
-import {tablesBookNeighbors} from './partsBeside';
-import {StillTablePart} from './StillTablePart';
-import {LiveTablePart} from './LiveTablePart';
-import {DesignAsk, StartWithTheNeed, TablesStories} from './Recipe';
-import '../Tutorials.css';
+import {TablePart, tableParts} from '../partPages';
+import {tablesBook} from '../tablesBook';
+import {tablesBookNeighbors} from '../partsBeside';
+import {StillTablePart} from '../StillTablePart';
+import {LiveTablePart} from '../LiveTablePart';
+import {DesignAsk, StartWithTheNeed, TablesStories} from '../Recipe';
+import '../../Tutorials.css';
 import {useShownTablePart} from './useShownTablePart';
 
 const parts: Record<TablePart, FC> = {
