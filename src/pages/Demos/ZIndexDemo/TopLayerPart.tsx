@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {Snippet, lines, carve} from '@components/samples';
-import {Mdn} from '../recipe';
+import {MdnLink} from '@components/MdnLink';
 import {TopLayerExhibit} from './TopLayerExhibit';
 import exhibitSource from './TopLayerExhibit/TopLayerExhibit.tsx?sample';
 import menuCss from '@components/Menu/Menu.css?sample';
@@ -28,8 +28,8 @@ export const TopLayerPart: FC = () => <>
     </li>
     <li className="run">
       <p className="paragraph">The button names its list with popovertarget, and the list is
-        marked <Mdn path="Web/HTML/Global_attributes/popover">popover</Mdn>, both part of
-        the <Mdn path="Web/API/Popover_API">Popover API</Mdn>. With that, the browser opens and closes it with
+        marked <MdnLink path="Web/HTML/Global_attributes/popover">popover</MdnLink>, both part of
+        the <MdnLink path="Web/API/Popover_API">Popover API</MdnLink>. With that, the browser opens and closes it with
         no script, closes it on Escape or a click outside it, and gives focus back to the button when focus was in the
         list. Each choice is a button that closes the list with popovertargetaction set to hide.</p>
       <Snippet label="HTML" lines={carve.between(exhibitSource, '<button type="button"', '</ul>')}/>
@@ -48,7 +48,7 @@ export const TopLayerPart: FC = () => <>
     <li className="run">
       <p className="paragraph">The button that opens the list carries a tabIndex of 0, as its sample shows, and so
         does each choice in the list. That is the HTML
-        attribute <Mdn path="Web/HTML/Global_attributes/tabindex">tabindex</Mdn>, spelled the way
+        attribute <MdnLink path="Web/HTML/Global_attributes/tabindex">tabindex</MdnLink>, spelled the way
         React spells it. A tabindex of 0 asks the browser to stop on the element when
         Tab moves focus. A button stops Tab by itself in most browsers, but by default Safari moves Tab only to text
         fields and to elements that ask for it.</p>
@@ -69,8 +69,8 @@ export const TopLayerPart: FC = () => <>
     </li>
     <li className="run">
       <p className="paragraph">The site’s Menu component places a menu
-        with <Mdn path="Web/CSS/position-area">position-area</Mdn>, below the button that opened it or above it when
-        there is no room below. The names after <code className="monospaced">flip-block</code> in <code
+        with <MdnLink path="Web/CSS/position-area">position-area</MdnLink>, below the button that opened it or above it
+        when there is no room below. The names after <code className="monospaced">flip-block</code> in <code
         className="monospaced">position-try-fallbacks</code> are two more places to try, and
         the <code className="monospaced">@position-try</code> rules define them: the foot of the window, then the
         middle, no taller than the window. There <code className="monospaced">overflow: auto</code> lets the reader

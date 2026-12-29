@@ -3,7 +3,8 @@ import {maybe} from '@ryandur/sand';
 import {Choice, PillGlider} from '@components/PillGlider';
 import {DemoButton} from '@pages/Demos/DemoButton';
 import {Line, lines, Snippet} from '@components/samples';
-import {Mdn, useExhibitStep} from '../../recipe';
+import {MdnLink} from '@components/MdnLink';
+import {useExhibitStep} from '../../recipe';
 import {Exhibit, ResultLine} from '../../Exhibit';
 import {PartTermLink} from '../PartTermLink';
 import {zIndexParts} from '../partPages';
@@ -117,8 +118,8 @@ export const ModalDialogExhibit: FC = () => {
         card?” is the usual kind. HTML has an element for it, <code className="monospaced">&lt;dialog&gt;</code>, and
         we write it where the question belongs: here, inside card one, after the button that asks.</p>
       <p className="paragraph">We open a dialog one of two ways. A button can open it with no script, through two HTML
-        attributes from the <Mdn path="Web/API/Invoker_Commands_API">Invoker
-          Commands API</Mdn>: <code className="monospaced">commandfor</code> names the dialog by
+        attributes from the <MdnLink path="Web/API/Invoker_Commands_API">Invoker
+          Commands API</MdnLink>: <code className="monospaced">commandfor</code> names the dialog by
         its <code className="monospaced">id</code>, and <code className="monospaced">command</code> says what to do
         with it. With <code className="monospaced">command</code> set to <code className="monospaced">show-modal</code>,
         the button opens the dialog as a modal.</p>

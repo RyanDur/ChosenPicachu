@@ -156,6 +156,8 @@ const readDirectly = new Set([
   'src/components/museums/museum.ts',
   // the stand-in users server reads it, and the components' index would bring React into its service worker
   'src/components/fibs.ts',
+  // a component, and every page reads the components' index
+  'src/components/MdnLink.tsx',
   // a component, and the rail reads the navigation index on every page
   'src/navigation/RenamedAddressRedirect.tsx',
   // two pages read it, and every page reads the searchParams index

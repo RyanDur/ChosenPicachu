@@ -6,7 +6,7 @@ import {OpeningMessageCountContext} from './openingMessageCountContext';
 import {PartOpening} from '@pages/Demos/PartOpening';
 import {PartFoot} from '@pages/Demos/PartFoot';
 import {Exhibit} from '@pages/Demos/Exhibit';
-import {Mdn} from '../../recipe';
+import {MdnLink} from '@components/MdnLink';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {chartsBook} from '../chartsBook';
 import {chartsBookPlace} from '../placeInTheBook';
@@ -29,8 +29,8 @@ const chartDrawn = chartsBook.drawTheChart;
 
 const FeedSection: FC = () =>
   <section className="trade-socket-part">
-    <p className="paragraph">A page usually asks and the server answers, once. We open a <Mdn
-      path="Web/API/WebSocket"><code className="monospaced">WebSocket</code></Mdn> to the exchange, a connection the
+    <p className="paragraph">A page usually asks and the server answers, once. We open a <MdnLink
+      path="Web/API/WebSocket"><code className="monospaced">WebSocket</code></MdnLink> to the exchange, a connection the
       server can keep sending on, which <DemoLink
       to={chartsBook.address(chartDrawn)}>part {chartsBook.ordinalOf(chartDrawn)}</DemoLink> first names, and ask for
       one product’s matches. A match is one trade.</p>

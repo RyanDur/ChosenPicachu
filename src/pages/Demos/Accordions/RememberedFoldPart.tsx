@@ -9,7 +9,7 @@ import {useControls} from '../useControls';
 import {Exhibit} from '../Exhibit';
 import {FoldType} from '../readerSettings';
 import {carve, Line, lines, Snippet} from '@components/samples';
-import {Mdn} from '../recipe';
+import {MdnLink} from '@components/MdnLink';
 import {dealtFolds} from './dealtFolds';
 import {customPropertiesTaughtAt} from './partPages';
 import {ExclusiveAccordion} from './ExclusiveAccordion';
@@ -84,31 +84,31 @@ export const RememberedFoldPart: FC = () => {
       <li className="run">
         {foldType === 'inclusive'
           ? <p className="paragraph">To open and close a fold, something has to remember which way it is.
-            A <Mdn path="Web/HTML/Element/input/checkbox">checkbox</Mdn> remembers: it is either
+            A <MdnLink path="Web/HTML/Element/input/checkbox">checkbox</MdnLink> remembers: it is either
             checked or not, and pressing it switches between the two. So each fold is a list item
             holding three things, in this order: the checkbox, its label, and the text. An id is
             an <TabLink to={DemoTopics.accordions} heading={tabHeadings.exhibitSource}>attribute</TabLink> whose
             value is one no other element on the page shares. The
-            label’s <Mdn path="Web/HTML/Attributes/for">for</Mdn> attribute names the checkbox’s
+            label’s <MdnLink path="Web/HTML/Attributes/for">for</MdnLink> attribute names the checkbox’s
             id. That link makes a press anywhere on the label press the checkbox. Each id includes
             the fold’s place in the list, so no two checkboxes share one.</p>
           : <p className="paragraph">To open and close a fold, something has to remember which way it is.
-            A <Mdn path="Web/HTML/Element/input/radio">radio</Mdn> remembers: it is either checked or
+            A <MdnLink path="Web/HTML/Element/input/radio">radio</MdnLink> remembers: it is either checked or
             not. Radios that share a name form a group, and checking one unchecks the others. So each
             fold is a list item holding three things, in this order: the radio, its label, and the
             text. An id is
             an <TabLink to={DemoTopics.accordions} heading={tabHeadings.exhibitSource}>attribute</TabLink> whose
             value is one no other element on the page shares. The
-            label’s <Mdn path="Web/HTML/Attributes/for">for</Mdn> attribute names the radio’s id. That link makes
-            a press anywhere on the label press the radio. Each id includes the fold’s place in the list, so no two
-            radios share one.</p>}
+            label’s <MdnLink path="Web/HTML/Attributes/for">for</MdnLink> attribute names the radio’s id. That link
+            makes a press anywhere on the label press the radio. Each id includes the fold’s place in the list, so no
+            two radios share one.</p>}
         <Snippet label="HTML" lines={plainFolds[foldType]} saysWritten/>
       </li>
       <li className="run">
         <p className="paragraph">Now a rule has to match on whether the {input} is checked. A class is a name an
-          element wears so a rule can pick it out. <Mdn path="Web/CSS/:checked">:checked</Mdn> is a pseudo-class, a
-          selector that picks an element by its state: here, a checked {input}. The ~ is
-          a <Mdn path="Web/CSS/Subsequent-sibling_combinator">combinator</Mdn>, a symbol between two selectors
+          element wears so a rule can pick it out. <MdnLink path="Web/CSS/:checked">:checked</MdnLink> is a
+          pseudo-class, a selector that picks an element by its state: here, a checked {input}. The ~ is
+          a <MdnLink path="Web/CSS/Subsequent-sibling_combinator">combinator</MdnLink>, a symbol between two selectors
           that says how their elements relate; it picks the siblings that come after the element on its left, the
           elements with the same parent. That is why the order is fixed: the style sheet can only look forward from
           the {input}.

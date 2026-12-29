@@ -2,7 +2,7 @@ import {FC} from 'react';
 import {repository} from '@navigation';
 import {MomentLink, recordAddress} from '@pages/Record';
 import {PartLink} from '@pages/Demos/ZIndexDemo';
-import {Mdn} from '@pages/Demos/recipe';
+import {MdnLink} from '@components/MdnLink';
 import {LandmarkMap} from './LandmarkMap';
 import {AttachmentCarve, HeaderCellCarve} from './tableCarves';
 import {HeaderCellPairCarve} from './tableCarves/HeaderCellPairCarve';
@@ -99,18 +99,19 @@ export const StructurePractice: FC = () =>
       once
       what the thing is, so I choose it first and make a new one only for a behavior that has no element.</p>
     <p className="paragraph">The platform’s elements each bring a behavior the page then does not have to write.
-      A <Mdn path="Web/HTML/Element/details">details</Mdn> opens and shuts and reports its state with a <code
+      A <MdnLink path="Web/HTML/Element/details">details</MdnLink> opens and shuts and reports its state with a <code
       className="monospaced">toggle</code> event.
-      A modal <Mdn path="Web/HTML/Element/dialog">dialog</Mdn> holds focus, makes the rest of the page inert
-      behind its backdrop, and closes on Escape. A <Mdn path="Web/HTML/Global_attributes/popover">popover</Mdn> lives
-      in the top layer and closes on Escape or a click outside it.
-      A <Mdn path="Web/HTML/Element/form">form</Mdn> refuses an empty required field in the browser’s own words.
-      An <Mdn path="Web/HTML/Element/output">output</Mdn> is announced when its contents change.
-      A <Mdn path="Web/HTML/Element/fieldset">fieldset</Mdn> groups controls under
-      its <Mdn path="Web/HTML/Element/legend">legend</Mdn>. A th with <Mdn path="Web/HTML/Element/th#scope"><code
-      className="monospaced">scope</code></Mdn> tells a screen reader which header a cell belongs
-      to. <Mdn path="Web/API/Invoker_Commands_API">Invoker commands</Mdn> open a popover or a dialog with no script, as
-      the feedback dialog’s buttons do. I reach for one of these before any script.</p>
+      A modal <MdnLink path="Web/HTML/Element/dialog">dialog</MdnLink> holds focus, makes the rest of the page inert
+      behind its backdrop, and closes on Escape.
+      A <MdnLink path="Web/HTML/Global_attributes/popover">popover</MdnLink> lives in the top layer and closes on Escape
+      or a click outside it. A <MdnLink path="Web/HTML/Element/form">form</MdnLink> refuses an empty required field in
+      the browser’s own words. An <MdnLink path="Web/HTML/Element/output">output</MdnLink> is announced when its
+      contents change. A <MdnLink path="Web/HTML/Element/fieldset">fieldset</MdnLink> groups controls under
+      its <MdnLink path="Web/HTML/Element/legend">legend</MdnLink>. A th
+      with <MdnLink path="Web/HTML/Element/th#scope"><code
+      className="monospaced">scope</code></MdnLink> tells a screen reader which header a cell belongs
+      to. <MdnLink path="Web/API/Invoker_Commands_API">Invoker commands</MdnLink> open a popover or a dialog with no
+      script, as the feedback dialog’s buttons do. I reach for one of these before any script.</p>
     <p className="paragraph">Three attributes carry three jobs. A data attribute attaches a
       behavior: <code className="monospaced">data-row-grip</code> says a grip can be dragged, and the script finds grips
       by it. A class says how the element looks, in the vocabulary the Presentation tab describes. An id locates one

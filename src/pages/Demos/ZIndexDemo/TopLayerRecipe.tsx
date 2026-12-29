@@ -1,6 +1,7 @@
 import {FC} from 'react';
 import {carve, lines, Snippet} from '@components/samples';
-import {StepCode, Mdn, Step, StepHeading, StepWords} from '../recipe';
+import {MdnLink} from '@components/MdnLink';
+import {StepCode, Step, StepHeading, StepWords} from '../recipe';
 import {Story} from '../recipe/Story';
 import {PartLink} from './PartLink';
 import {PartTermLink} from './PartTermLink';
@@ -30,7 +31,7 @@ export const TopLayerRecipe: FC = () => <Story titleId="news-top-story"
         <p className="step-want paragraph quietly-said">A bigger number does not get the banner out of a stacking
           context. The banner has to sit above every context on the page, in the top layer.</p>
         <p className="step-says paragraph">The panel is a section written once, at the root of the site. Its role
-          is <Mdn path="Web/Accessibility/ARIA/Reference/Roles/alert_role">alert</Mdn>, so a screen reader
+          is <MdnLink path="Web/Accessibility/ARIA/Reference/Roles/alert_role">alert</MdnLink>, so a screen reader
           announces what arrives without being asked. Like the exhibit’s banner, it
           is <code className="monospaced">popover="manual"</code>, and showing it closes no other popover, so a menu
           the reader has open stays open.</p>

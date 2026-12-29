@@ -5,7 +5,7 @@ import {CurrentPartContext} from '@pages/Demos/currentPartContext';
 import {PartOpening} from '@pages/Demos/PartOpening';
 import {PartFoot} from '@pages/Demos/PartFoot';
 import {Exhibit} from '@pages/Demos/Exhibit';
-import {Mdn} from '../../recipe';
+import {MdnLink} from '@components/MdnLink';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {candleDefinedAt} from './candleDefined';
 import {chartsBook} from '../chartsBook';
@@ -33,8 +33,8 @@ const socketPart = chartsBook.openASocket;
 
 const PastSection: FC = () =>
   <section className="trade-history-part">
-    <p className="paragraph">The exchange also answers plain requests over <Mdn
-      path="Web/API/Fetch_API">HTTP</Mdn>. Trades are grouped into equal buckets of time, and each bucket becomes
+    <p className="paragraph">The exchange also answers plain requests over <MdnLink
+      path="Web/API/Fetch_API">HTTP</MdnLink>. Trades are grouped into equal buckets of time, and each bucket becomes
       one <DemoLink
       to={candleDefinedAt}>candle</DemoLink>, its open, high, low and close. The chart shows one period, <DemoLink
       to={chartsBook.address(chartsBook.joinThePast)}

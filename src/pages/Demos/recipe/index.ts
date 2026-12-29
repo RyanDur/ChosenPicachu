@@ -10,5 +10,4 @@ export {NumberedNote} from './NumberedNote';
 export {WorkingCode} from './WorkingCode';
 export {useExhibitStep} from './useExhibitStep';
 export {exhibitSteps} from './exhibitSteps';
-export {Mdn} from './Mdn';
 export {Figure} from './Figure';
