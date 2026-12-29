@@ -9,7 +9,7 @@ paths:
 ---
 # Modules and types
 
-What the types allow, how failure travels and what names say are in `scripts/review/design.md`. Read it before you shape a module, a type or a name. A file that breaks a rule here comes into line when a commit touches it. The only sweep is a lint's debt pass, as `.claude/rules/lints.md` runs it.
+What the types allow, how failure travels and what names say are in `scripts/review/design.md`. Read it before you shape a module, a type or a name. A file that breaks a rule here comes into line when a commit touches it. The only sweeps are a lint's debt pass, as `.claude/rules/lints.md` runs it, and the pass over the component names and directories from before 2026-12-28, which `.claude/rules/architecture.md` describes.
 
 ## Modules
 
@@ -61,6 +61,7 @@ What the types allow, how failure travels and what names say are in `scripts/rev
 ## Names
 
 - A name says what the thing is or does, and a value's name says what its values mean, so no one reads the body or the type to learn it. No generic names (`style`, `data`, `value`, `handle`), no abbreviations, and no word dropped when what is left stops naming the thing. Why: Ryan, 2026-11-08, "names are importnat".
+- A component's name finishes the sentence "This is a ___". It is the noun for what the component is, in the domain's or the platform's word, with its kind last where it has one: `NestedContextExhibit`, `PaintOrderDiagram`, `FixedBannerPart`. It has at most three words before its kind, and no article, question word or clause, so `WhyThePopoverWins` is refused. A heading, an exhibit's name and a page's address are written for readers, and a component is never named after them. The Record's moments are the exception: each is named for the event it tells, as `StructureArrives` is. The review holds this. Why: Ryan, 2026-12-28, "these are shitty names", of names such as `TheNeighborThatSlides`; the next component copies the names beside it.
 - A module's members never repeat its name or a word the name already says: `travel.eager`, not `travel.eagerTravel`. A module whose name would clash with a value already in use takes another name. Why: the namespace is read at every call.
 - A name never borrows a word HTML, CSS or JavaScript already defines, such as span, window, slice, event, layer, grid, table, content, element, node, document, range, selection or target, unless it means that very thing. Names come from the reader's trade: the Tables column is a lookback, a trader's word, not a window. An index may be named `at`, since that is the position `.at()` takes. Why: the site teaches those three languages.
 - A name spells American, except where it mirrors a platform name such as `aria-labelledby`. ESLint's `prose/american-spelling` refuses the British words it lists when one is a whole word of a name, so the reviewer catches one inside a longer word. The prose's spelling is the designer's read, since a quotation keeps its source's spelling.
