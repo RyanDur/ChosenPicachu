@@ -33,7 +33,7 @@ const demoTabs: Record<keyof typeof demoTabListings, string> = {
 };
 
 const dragSortParts: Record<keyof typeof dragSortPartListings, string> = {
-  'where-it-may-land': 'pages/Demos/DragAndDrop/parts/dropTarget/route.tsx',
+  'where-it-may-land': 'pages/Demos/DragAndDrop/parts/dropAcceptance/route.tsx',
   'the-order-changes': 'pages/Demos/DragAndDrop/parts/dropReorder/route.tsx',
   'making-room': 'pages/Demos/DragAndDrop/parts/reorderTiming/route.tsx',
   'the-item-left-behind': 'pages/Demos/DragAndDrop/parts/dragSource/route.tsx',
