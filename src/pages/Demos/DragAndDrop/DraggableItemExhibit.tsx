@@ -8,7 +8,7 @@ import {DemoLink} from '@pages/Demos/DemoLink';
 import {dragSortBook} from './dragSortBook';
 import sortableItemPath from './items/SortableItem.tsx?path';
 
-const keyboardPart = dragSortBook.keyboardReorder;
+const keyboardPart = dragSortBook.keyboardReorderPart;
 
 const kindsOfItem = ['plain', 'draggable'] as const;
 

@@ -18,7 +18,7 @@ export type DragSortPart = {
 
 const tabAddress = demoTab.address(DemoTopics.dragAndDrop);
 
-const draggableItem: DragSortPart = {
+const draggableItemPart: DragSortPart = {
   group: 'What the browser already does',
   name: 'A list item that drags',
   says: 'One attribute lets the browser lift an item. This part shows what the browser does with it before we write ' +
@@ -26,42 +26,42 @@ const draggableItem: DragSortPart = {
   address: tabAddress
 };
 
-const dropTarget: DragSortPart = {
+const dropTargetPart: DragSortPart = {
   group: 'What the browser already does',
   name: 'Where it may land',
   says: dragSortPartListings['where-it-may-land'].description,
   address: `${tabAddress}where-it-may-land/`
 };
 
-const dropReorder: DragSortPart = {
+const dropReorderPart: DragSortPart = {
   group: 'What the browser already does',
   name: 'The order changes',
   says: dragSortPartListings['the-order-changes'].description,
   address: `${tabAddress}the-order-changes/`
 };
 
-const reorderTiming: DragSortPart = {
+const reorderTimingPart: DragSortPart = {
   group: 'What we build on it',
   name: 'Making room: as we hover, or on the drop',
   says: dragSortPartListings['making-room'].description,
   address: `${tabAddress}making-room/`
 };
 
-const dragSource: DragSortPart = {
+const dragSourcePart: DragSortPart = {
   group: 'What we build on it',
   name: 'The item left behind: keep it or hide it',
   says: dragSortPartListings['the-item-left-behind'].description,
   address: `${tabAddress}the-item-left-behind/`
 };
 
-const reorderAnimation: DragSortPart = {
+const reorderAnimationPart: DragSortPart = {
   group: 'What we build on it',
   name: 'Sliding the neighbors',
   says: dragSortPartListings['sliding-the-neighbors'].description,
   address: `${tabAddress}sliding-the-neighbors/`
 };
 
-const keyboardReorder: DragSortPart = {
+const keyboardReorderPart: DragSortPart = {
   group: 'The keyboard',
   name: 'The same moves from the keyboard',
   says: dragSortPartListings['the-same-moves-from-the-keyboard'].description,
@@ -69,17 +69,17 @@ const keyboardReorder: DragSortPart = {
 };
 
 const all: readonly DragSortPart[] = [
-  draggableItem, dropTarget, dropReorder, reorderTiming, dragSource, reorderAnimation,
-  keyboardReorder
+  draggableItemPart, dropTargetPart, dropReorderPart, reorderTimingPart, dragSourcePart, reorderAnimationPart,
+  keyboardReorderPart
 ];
 
 const pages: Record<DragSortPage, DragSortPart> = {
-  'where-it-may-land': dropTarget,
-  'the-order-changes': dropReorder,
-  'making-room': reorderTiming,
-  'the-item-left-behind': dragSource,
-  'sliding-the-neighbors': reorderAnimation,
-  'the-same-moves-from-the-keyboard': keyboardReorder
+  'where-it-may-land': dropTargetPart,
+  'the-order-changes': dropReorderPart,
+  'making-room': reorderTimingPart,
+  'the-item-left-behind': dragSourcePart,
+  'sliding-the-neighbors': reorderAnimationPart,
+  'the-same-moves-from-the-keyboard': keyboardReorderPart
 };
 
 const isPage = (name: string): name is DragSortPage => Object.keys(pages).includes(name);
@@ -101,6 +101,6 @@ const shownAt = (pathname: string): Maybe<DragSortPage> =>
   maybe(Object.keys(pages).filter(isPage).find(page => pages[page].address === pathname));
 
 export const dragSortBook = {
-  draggableItem, dropTarget, dropReorder, reorderTiming, dragSource, reorderAnimation,
-  keyboardReorder, all, pages, ordinalOf, previousOf, nextOf, placeOf, shownAt
+  draggableItemPart, dropTargetPart, dropReorderPart, reorderTimingPart, dragSourcePart, reorderAnimationPart,
+  keyboardReorderPart, all, pages, ordinalOf, previousOf, nextOf, placeOf, shownAt
 };

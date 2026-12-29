@@ -7,7 +7,7 @@ import {dragSortBook} from './dragSortBook';
 export const DraggableItemPart: FC = () =>
   <PartItself>
     <PartOpening>
-      <p className="paragraph">{dragSortBook.draggableItem.says}</p>
+      <p className="paragraph">{dragSortBook.draggableItemPart.says}</p>
     </PartOpening>
     <DraggableItemExhibit/>
   </PartItself>;
