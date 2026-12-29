@@ -6,7 +6,7 @@ import * as schema from 'schemawax';
 import {renamedNames, useDecodedSearchParams} from '@navigation/searchParams';
 import {numberParam} from '../numberParam';
 import {CarriedLink} from '@navigation/carriedLink';
-import {RenamingAsWritten} from '@navigation/renaming';
+import {RenamingAsWritten} from '@navigation/RenamingAsWritten';
 import {StartedAgainOnceHydrated} from '@navigation/searchParams/__test_support/StartedAgainOnceHydrated';
 import {decodedParams} from '@navigation/searchParams/__test_support/decodedParams';
 import {useHydrated} from '@components';

@@ -1,5 +1,5 @@
 import * as schema from 'schemawax';
-import {numberParam} from '../numberParam';
+import {numberParam} from './numberParam';
 
 export const bounded = {
   addressNumber: (least: number, most: number): schema.Decoder<number> =>

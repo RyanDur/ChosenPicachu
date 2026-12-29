@@ -1,6 +1,6 @@
 import {FC, PropsWithChildren} from 'react';
 import {useLocation} from 'react-router';
-import {RenamingAsWritten} from '@navigation/renaming';
+import {RenamingAsWritten} from '@navigation/RenamingAsWritten';
 import {renamedNames} from '@navigation/searchParams';
 import {renamedOnThePage} from './renamedOnThePage';
 
