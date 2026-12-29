@@ -1,5 +1,5 @@
 import {Neighbor, NeighborOrEnd, PossibleNeighbor} from '@pages/Demos/PartFoot';
-import {bookEnds} from '@pages/Demos/bookEnds';
+import {neighbors} from '@pages/Demos/neighbors';
 import {demoTab, Tabs} from '@pages/Demos';
 import {CurrentPart} from '@pages/Demos/currentPartContext';
 import {ChartPart, chartsBook} from './chartsBook';
@@ -11,8 +11,8 @@ const asNeighbor = (part: ChartPart): Neighbor =>
 
 const of = (part: ChartPart): PlaceInTheBook => ({
   place: `${demoTab.names[Tabs.charts]} · part ${chartsBook.ordinalOf(part)} of ${chartsBook.all.length}`,
-  previous: bookEnds.behind(Tabs.charts, chartsBook.previous(part).map(asNeighbor)),
-  next: bookEnds.onward(Tabs.charts, chartsBook.next(part).map(asNeighbor))
+  previous: neighbors.before(Tabs.charts, chartsBook.previous(part).map(asNeighbor)),
+  next: neighbors.after(Tabs.charts, chartsBook.next(part).map(asNeighbor))
 });
 
 const partOf = (part: ChartPart): CurrentPart => ({heading: chartsBook.names[part], headingId: `${part}-heading`, ...of(part)});

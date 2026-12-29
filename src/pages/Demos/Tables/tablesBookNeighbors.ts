@@ -1,5 +1,5 @@
 import {Neighbor, NeighborOrEnd, PossibleNeighbor} from '@pages/Demos/PartFoot';
-import {bookEnds} from '@pages/Demos/bookEnds';
+import {neighbors} from '@pages/Demos/neighbors';
 import {Tabs} from '@pages/Demos';
 import {places} from '@navigation/searchParams';
 import {PartPlace} from './partPages';
@@ -11,7 +11,7 @@ const asNeighbor = (place: PartPlace): Neighbor => ({type: 'part', title: place.
 
 export const tablesBookNeighbors = {
   of: (part: BookPart): BookNeighbors => ({
-    previous: bookEnds.behind(Tabs.tables, tablesBook.previousOf(part).map(asNeighbor)),
-    next: bookEnds.onward(Tabs.tables, tablesBook.nextOf(part).map(asNeighbor))
+    previous: neighbors.before(Tabs.tables, tablesBook.previousOf(part).map(asNeighbor)),
+    next: neighbors.after(Tabs.tables, tablesBook.nextOf(part).map(asNeighbor))
   })
 };

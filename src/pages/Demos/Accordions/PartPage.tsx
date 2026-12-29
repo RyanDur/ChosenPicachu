@@ -4,7 +4,7 @@ import {PartBody} from '@pages/Demos/PartBody';
 import {CurrentPartContext} from '@pages/Demos/currentPartContext';
 import {PartOpening} from '@pages/Demos/PartOpening';
 import {Neighbor, PartFoot} from '@pages/Demos/PartFoot';
-import {bookEnds} from '@pages/Demos/bookEnds';
+import {neighbors} from '@pages/Demos/neighbors';
 import {places} from '@navigation/searchParams';
 import {demoTab, Tabs} from '@pages/Demos';
 import {useShownPart} from './useShownPart';
@@ -60,11 +60,11 @@ export const PartPage: FC = () => useShownPart().whenShown(part => {
   const asNeighbor = (neighbor: BookPart): Neighbor =>
     ({type: 'part', title: accordionParts.numbered(neighbor), address: places.address(accordionParts.whereIs(neighbor))});
   const {name, ordinal} = accordionParts.told(part);
-  const behind = bookEnds.behind(Tabs.accordions, accordionParts.previousOf(part).map(asNeighbor));
-  const onward = bookEnds.onward(Tabs.accordions, accordionParts.nextOf(part).map(asNeighbor));
+  const before = neighbors.before(Tabs.accordions, accordionParts.previousOf(part).map(asNeighbor));
+  const after = neighbors.after(Tabs.accordions, accordionParts.nextOf(part).map(asNeighbor));
   const place = `${demoTab.names[Tabs.accordions]} · part ${ordinal} of ${accordionParts.inTheBook}`;
   const {introduction, exhibitAndRuns, offersTheFoldDials} = partContents[part];
-  return <CurrentPartContext value={{heading: name, headingId: `${part}-heading`, place, previous: behind, next: onward}}>
+  return <CurrentPartContext value={{heading: name, headingId: `${part}-heading`, place, previous: before, next: after}}>
     <PartSection>
       <PartBody>
         <PartOpening>{introduction}</PartOpening>
