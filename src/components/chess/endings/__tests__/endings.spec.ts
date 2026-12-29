@@ -1,7 +1,7 @@
 import {endings} from '../endings';
-import {Piece} from '../pieces';
-import {Placement} from '../rules';
-import {Square} from '../squares';
+import {Piece} from '../../pieces';
+import {Placement} from '../../rules';
+import {Square} from '../../squares';
 
 const kings: readonly (readonly [Square, Piece])[] = [
   ['e1', {side: 'white', kind: 'king'}], ['e8', {side: 'black', kind: 'king'}]

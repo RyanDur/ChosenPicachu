@@ -1,6 +1,6 @@
 import {material} from '../material';
-import {Piece} from '../pieces';
-import {Square} from '../squares';
+import {Piece} from '../../pieces';
+import {Square} from '../../squares';
 
 type Standing = readonly [Square, Piece];
 

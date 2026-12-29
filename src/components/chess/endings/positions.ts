@@ -1,8 +1,8 @@
 import {maybe, Maybe} from '@ryandur/sand';
-import {Square} from './squares';
-import {pieces} from './pieces';
-import {Move} from './move';
-import {placement, castlingRights, passing, arbiter, Standing} from './rules';
+import {Square} from '../squares';
+import {pieces} from '../pieces';
+import {Move} from '../move';
+import {placement, castlingRights, passing, arbiter, Standing} from '../rules';
 
 type Seen = {readonly standing: Standing; readonly positions: readonly string[]};
 
