@@ -3,8 +3,7 @@ import {not} from '@ryandur/sand';
 import {useIsPhone} from '@page/thePage';
 import {NowCell} from './NowCell';
 import {RatingCell} from './RatingCell';
-import {useFriends} from './useFriends';
-import {useFriendSearch} from './useFriendSearch';
+import {useFriends, useFriendSearch} from './Context';
 
 export const FoundPlayers: FC = () => {
   const {found} = useFriends();

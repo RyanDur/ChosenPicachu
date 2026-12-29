@@ -2,7 +2,7 @@ import {ReactNode, useContext} from 'react';
 import {empty, has, maybe, not, nothing} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {useIsPhone} from '@page/thePage';
-import {Friend, FriendsPermission, usePlayer} from '../lichess';
+import {Friend, FriendsPermission, usePlayer} from '../../lichess';
 import {FriendPage, friendPages} from './friendPages';
 import {FriendsKnown, friendsKnown, LastPlayed, Question, Seen, WhyMissing, WhyUnanswered} from './friendsKnown';
 import {TheFriends} from './theFriends';

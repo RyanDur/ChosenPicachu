@@ -7,7 +7,7 @@ import {FoundPlayers} from './FoundPlayers';
 import {LastPlayedCell} from './LastPlayedCell';
 import {NowCell} from './NowCell';
 import {RatingCell} from './RatingCell';
-import {useFriends} from './useFriends';
+import {useFriends} from './Context';
 
 type FriendsTableProps = {readonly headedBy: string};
 

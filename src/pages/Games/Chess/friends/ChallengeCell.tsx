@@ -2,7 +2,7 @@ import {FC} from 'react';
 import {not} from '@ryandur/sand';
 import {CarriedLink, linkClick} from '@navigation/carried-link';
 import {chessPlaces} from '../chessPlaces';
-import {useFriendsChallenged} from './useFriendsChallenged';
+import {useFriendsChallenged} from './Context';
 
 type ChallengeCellProps = {readonly friend: string};
 

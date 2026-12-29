@@ -1,6 +1,6 @@
 import {FC, PropsWithChildren, ReactNode, useEffect, useReducer} from 'react';
 import {not} from '@ryandur/sand';
-import {useListedFriends} from '../friends';
+import {useListedFriends} from '../friends/Context';
 import {FriendAsked, usePlayer} from '../lichess';
 import {challenges} from './challenges';
 import {TheChallenge} from './theChallenge';
