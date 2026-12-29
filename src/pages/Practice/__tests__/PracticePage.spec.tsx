@@ -1,5 +1,6 @@
 import {render} from '@testing-library/react';
 import {appAddress} from '@__test_support/address';
+import {tabbing} from '@__test_support/tabbing';
 import {site} from '@pages/__test_support';
 import {TestApp} from '@__test_support/TestApp';
 import {Paths} from '@navigation';
@@ -93,6 +94,16 @@ describe('the practice page', () => {
     expect(await practicePage.arrivedOn('Structure')).toBeInTheDocument();
     expect(practicePage.currentTab()).toBe('Structure');
     expect(appAddress.shown()).toBe(practicePage.address('structure'));
+  });
+
+  test('should let the keyboard reach a link in how I organize it', async () => {
+    render(<TestApp at={Paths.practice}/>);
+    await practicePage.arrivedOn('Structure');
+    const progress = practicePage.link('progress');
+
+    await tabbing.to(progress);
+
+    expect(progress).toHaveFocus();
   });
 
   test('should link the Application Continuum, and the quotation from it, to the Continuum', async () => {

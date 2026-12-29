@@ -2,6 +2,7 @@ import {ReactNode} from 'react';
 import {render, waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
 import {TestApp} from '@__test_support/TestApp';
+import {tabbing} from '@__test_support/tabbing';
 import {UserInformation} from '../index';
 import {UsersProvider} from '../../roster';
 import {userInformation} from '../__test_support';
@@ -178,6 +179,14 @@ describe('a user form', () => {
           avatar,
           work: 'home'
         })]));
+      });
+
+      test('the keyboard reaches Same as Home', async () => {
+        render(added().form);
+
+        await tabbing.to(userInformation.sameAsHome());
+
+        expect(userInformation.sameAsHome()).toHaveFocus();
       });
 
       test('ticking Same as Home shows the home address in the work fields, disabled', async () => {

@@ -16,9 +16,12 @@ const entersOn = async (control: HTMLElement, tabsFromTheNote: number): Promise<
   await userEvent.keyboard('{Enter}');
 };
 
+const opener = (): Promise<HTMLElement> => screen.findByRole('button', {name: 'Feedback'});
+
 export const feedback = {
+  opener,
   offeredIfAny: (): HTMLElement | null => screen.queryByRole('button', {name: 'Feedback'}),
-  open: async (): Promise<void> => userEvent.click(await screen.findByRole('button', {name: 'Feedback'})),
+  open: async (): Promise<void> => userEvent.click(await opener()),
   dialog,
   dialogIfAny: (): HTMLElement | null => screen.queryByRole('dialog', {name: 'Feedback'}),
   says: (words: string): Promise<HTMLElement> => within(dialog()).findByText(words),
