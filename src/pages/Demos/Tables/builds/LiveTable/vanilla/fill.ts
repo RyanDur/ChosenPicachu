@@ -1,7 +1,7 @@
 import {maybe, Maybe, not} from '@ryandur/sand';
 import {cells, exchange, FeedSettings, marketActions, marketReads, MarketState, MarketStore, marketStore, Measures} from '@components/market';
 import {marketTrouble} from '../../marketTrouble';
-import {numberCell} from '../../../frame/vanilla/table';
+import {numberCell} from '../../../frame/vanilla/tableBehavior';
 import {tradesHeld} from '../../../tradesHeld';
 import {tradesHeldMessage} from '../../../tradesHeldMessage';
 import {tradesAskedMessage} from '../../../tradesAskedMessage';

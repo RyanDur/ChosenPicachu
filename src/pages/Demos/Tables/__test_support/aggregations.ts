@@ -5,7 +5,7 @@ import userEvent from '@testing-library/user-event';
 import {sortableTable} from '@components/DragSortableTable/__test_support';
 import {broadcast, Feed, feedIsSubscribed} from '@components/market/__test_support';
 import {Hand, hand} from './hand';
-import {sortMenu} from './sortMenu';
+import {sortMenu} from '@components/DragSortableTable/__test_support/sortMenu';
 import {ticked} from './ticked';
 import {untilTheTablesTabRenders} from './patience';
 

@@ -1,4 +1,4 @@
-import {tableEvents} from './table';
+import {tableEvents} from './tableBehavior';
 import {chosenShares} from '../../chosenShares';
 import {columnShares} from '../../columnShares';
 import {columnsResizedMessage} from '../../columnsResizedMessage';

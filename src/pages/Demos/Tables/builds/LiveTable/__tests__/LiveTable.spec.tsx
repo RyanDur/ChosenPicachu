@@ -88,12 +88,12 @@ describe('the live table', () => {
 
   test('keeps its lookbacks in their order when another table on the market moves a row', async () => {
     tradeHistoryAnswers([]);
-    const MovesTheSession: FC = () => {
+    const SessionMover: FC = () => {
       const dispatch = useMarketDispatch();
       useEffect(() => dispatch(arrangements.rowMoved({row: 'session', to: 0, standing: ['minute', 'five-minutes', 'fifteen-minutes', 'hour', 'session']})), [dispatch]);
       return null;
     };
-    render(<TestApp at="/"><LiveMarket><MovesTheSession/><LiveTableBuild/></LiveMarket></TestApp>);
+    render(<TestApp at="/"><LiveMarket><SessionMover/><LiveTableBuild/></LiveMarket></TestApp>);
     await waitFor(() => expect(stillTable.drawn()).toHaveAttribute('aria-busy', 'false'));
 
     expect(stillTable.rowNames()).toEqual(['this minute', 'last 5 minutes', 'last 15 minutes', 'this hour', 'session']);
