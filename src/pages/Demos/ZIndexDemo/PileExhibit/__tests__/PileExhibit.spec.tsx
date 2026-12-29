@@ -4,6 +4,7 @@ import {pageAheadOfTime} from '@__test_support/pageAheadOfTime';
 import {PageBuiltAheadOfTime} from '@__test_support/PageBuiltAheadOfTime';
 import {TestApp} from '@__test_support/TestApp';
 import {demoPage, demosAt} from '@pages/Demos/__test_support';
+import {demoTabs} from '@pages/Demos/DemoTabs/__test_support/demoTabs';
 import {listings} from '@pages/Demos/recipe/__test_support';
 import {PileExhibit} from '@pages/Demos/ZIndexDemo/PileExhibit';
 import {pileExhibit} from '@pages/Demos/ZIndexDemo/PileExhibit/__test_support/pileExhibit';
@@ -260,5 +261,28 @@ describe('the tab’s pile', () => {
     render(<TestApp at={demosAt('z-index', '?demos-pile=z-index&demos-raised=second')}/>);
 
     expect(pileExhibit.markedIn(await demoPage.findExhibit('The pile'))).not.toEqual([]);
+  });
+});
+
+describe('the pile, on the z-index tab', () => {
+  test('the pile starts on its block step', async () => {
+    render(<TestApp at={demosAt('accordions')}/>);
+    await demoTabs.open('Z-index');
+
+    expect(await pileExhibit.step('1 · Block')).toBeChecked();
+  });
+
+  test('the tab’s pile saved with the old name for its step opens at that step, and reads with the new name', async () => {
+    render(<TestApp at={demosAt('z-index', '?pile=overlap')}/>);
+
+    await waitFor(() => expect(appAddress.search()).toHaveTextContent(/^\?demos-pile=overlap$/));
+    expect(await pileExhibit.verdict()).toMatch(/^Third is on top\. It comes last in the code\.$/);
+  });
+
+  test('the tab’s pile saved with the old name for its lines opens with the lines in that order, and reads with the new name', async () => {
+    render(<TestApp at={demosAt('z-index', '?demos-pile=overlap&lines=third,first,second')}/>);
+
+    await waitFor(() => expect(appAddress.search()).toHaveTextContent(/^\?demos-pile=overlap&demos-lines=third,first,second$/));
+    expect(await pileExhibit.verdict()).toMatch(/^Second is on top\. It comes last in the code\.$/);
   });
 });

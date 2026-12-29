@@ -1,10 +1,13 @@
 import {render, waitFor} from '@testing-library/react';
 import {appAddress} from '@__test_support/address';
 import {freshBrowser} from '@__test_support/freshBrowser';
+import {Paths} from '@navigation';
+import {outOfReadingOrder} from '@__test_support/readingOrder';
+import {paragraphOpening} from '@__test_support/paragraph';
 import {pageAheadOfTime} from '@__test_support/pageAheadOfTime';
 import {PageBuiltAheadOfTime} from '@__test_support/PageBuiltAheadOfTime';
 import {TestApp} from '@__test_support/TestApp';
-import {demosAt, partsIndex} from '@pages/Demos/__test_support';
+import {demoPage, demosAt, partsIndex} from '@pages/Demos/__test_support';
 import {demoTabs} from '@pages/Demos/DemoTabs/__test_support/demoTabs';
 import {partFoot} from '@pages/Demos/PartFoot/__test_support/partFoot';
 import {explanation, recipeFolds, recipeSteps} from '@pages/Demos/recipe/__test_support';
@@ -81,6 +84,24 @@ describe('let’s build this feature, on its own page', () => {
 });
 
 describe('the site’s banners, raised from let’s build this feature', () => {
+  test('the user raises a banner from the demo', async () => {
+    render(<TestApp at={demosAt(buildThisFeature)}/>);
+
+    await siteBanners.raise();
+
+    expect(siteBanners.standingIn(await siteBanners.stack())).toHaveLength(1);
+  });
+
+  test('every press stacks another banner', async () => {
+    render(<TestApp at={demosAt(buildThisFeature)}/>);
+
+    await siteBanners.raise();
+    await siteBanners.raise();
+    await siteBanners.raise();
+
+    expect(siteBanners.standingIn(await siteBanners.stack())).toHaveLength(3);
+  });
+
   test('should wait for the page’s script', async () => {
     render(<TestApp at={demosAt(buildThisFeature)}>
       <PageBuiltAheadOfTime><BannerButton/></PageBuiltAheadOfTime>
@@ -129,6 +150,70 @@ describe('the site’s banners, raised from let’s build this feature', () => {
 });
 
 describe('the stories of let’s build this feature', () => {
+  test('should link the term user story where it is defined', async () => {
+    render(<TestApp at={demosAt(buildThisFeature)}/>);
+    await zIndexTab.findFeatureStories();
+
+    expect(explanation.linkNamed(paragraphOpening(/^A user story is a card, a conversation and a confirmation/), 'user story')).toHaveAttribute('href', 'https://initialcapacity.io/insights/user-story');
+  });
+
+  test('should put the banner’s exhibit before the first story', async () => {
+    render(<TestApp at={demosAt(buildThisFeature)}/>);
+    const tutorial = await zIndexTab.findFeatureStories();
+
+    expect(outOfReadingOrder([
+      await bannerPlacementExhibit.find(),
+      recipeFolds.fold(tutorial, 'The user sees the news over the page')
+    ])).toEqual([]);
+  });
+
+  test('should head a story The user can have multiple banners', async () => {
+    render(<TestApp at={demosAt(buildThisFeature)}/>);
+
+    expect(await demoPage.findTitle('The user can have multiple banners')).toBeVisible();
+  });
+
+  test('should link the first story up to Why 9999 still loses, Why a fixed banner still loses and What else forms a stacking context', async () => {
+    render(<TestApp at={demosAt(buildThisFeature)}/>);
+    const news = recipeFolds.fold(await zIndexTab.findFeatureStories(), 'The user sees the news over the page');
+
+    expect(explanation.linkNamed(news, 'Why 9999 still loses')).toHaveAttribute('href', demosAt('z-index/why-9999-still-loses'));
+    expect(explanation.linkNamed(news, 'Why a fixed banner still loses')).toHaveAttribute('href', demosAt('z-index/why-a-fixed-banner-still-loses'));
+    expect(explanation.linkNamed(news, 'What else forms a stacking context')).toHaveAttribute('href', demosAt('z-index/what-else-forms-a-stacking-context'));
+  });
+
+  test('should head each step of the first with what happens', async () => {
+    render(<TestApp at={demosAt(buildThisFeature)}/>);
+    const news = await recipeFolds.press(await zIndexTab.findFeatureStories(), 'The user sees the news over the page');
+
+    expect(recipeFolds.stepTitles(news))
+      .toEqual(['Make the panel a popover', 'Show it when there is news', 'Place the panel with two class names', 'Style each banner']);
+  });
+
+  test('should head each step of the second with what happens', async () => {
+    render(<TestApp at={demosAt(buildThisFeature, '?demos-stack=left')}/>);
+    const many = await recipeFolds.press(await zIndexTab.findFeatureStories(), 'The user can have multiple banners');
+
+    expect(recipeFolds.stepTitles(many)).toEqual([
+      'Skip a message that is already up',
+      'Open a gap in the stack first',
+      'Slide in from off screen',
+      'Slide out, then close the gap'
+    ]);
+  });
+
+  test('the tutorial follows its stack dial', async () => {
+    render(<TestApp at={demosAt(buildThisFeature)}/>);
+    const tutorial = await zIndexTab.findFeatureStories();
+
+    const many = recipeFolds.fold(tutorial, 'The user can have multiple banners');
+    expect(many).toHaveTextContent('the stack grows downward, so the track is a row.');
+
+    await zIndexTab.choose(tutorial, 'stack', 'Left');
+
+    expect(many).toHaveTextContent('the stack grows leftward, so the track is a column.');
+  });
+
   test('should leave the address as it was when the reader opens one', async () => {
     render(<TestApp at={demosAt(buildThisFeature)} cameFrom={demosAt('z-index')}/>);
     const stories = await zIndexTab.findFeatureStories();
@@ -176,5 +261,32 @@ describe('the gap step, on a term part one defines', () => {
     const step = await recipeSteps.findWords('Open a gap in the stack first');
 
     expect(explanation.linkNamed(step, 'selector')).toHaveAttribute('href', demosAt('z-index/why-third-is-on-top', '?demos-raised=second&demos-stack=left'));
+  });
+});
+
+describe('the links let’s build this feature gives to other tabs', () => {
+  test('should link, on let’s build this feature’s page, the dials it glosses to the tab that defines them', async () => {
+    render(<TestApp at={demosAt(buildThisFeature)}/>);
+
+    const tab = await demoTabs.arrivedOn('Z-index');
+
+    expect(demoPage.linksToTabsIn(tab)).toEqual([['dials', `${Paths.demos}accordions/`]]);
+  });
+
+  test('should link custom property, where the banner’s steps gloss it, to the accordions part that defines it', async () => {
+    render(<TestApp at={demosAt(buildThisFeature)}/>);
+
+    const tab = await demoTabs.arrivedOn('Z-index');
+
+    expect(demoPage.linksToPageIn(tab, demosAt('accordions/the-measured-height')))
+      .toContainEqual(['custom property', demosAt('accordions/the-measured-height')]);
+  });
+
+  test('should lead on, from let’s build this feature’s page, to the drag sort tab', async () => {
+    render(<TestApp at={demosAt(buildThisFeature)}/>);
+
+    await partFoot.follow('Next tab: Drag sort');
+
+    expect(appAddress.shown()).toBe(demosAt('drag-and-drop'));
   });
 });

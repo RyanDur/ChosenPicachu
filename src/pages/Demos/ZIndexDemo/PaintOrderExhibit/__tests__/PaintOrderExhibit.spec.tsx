@@ -128,3 +128,14 @@ describe('part one’s pile, reached from the tab', () => {
     expect(await paintOrderExhibit.findCollapse()).toBeVisible();
   });
 });
+
+describe('the button on the pile of why Third is on top', () => {
+  test('spreads the cards and offers to collapse them', async () => {
+    render(<TestApp at={demosAt('z-index/why-third-is-on-top')}/>);
+
+    await paintOrderExhibit.expandCards();
+
+    expect(paintOrderExhibit.collapseOnOffer()).toBeInTheDocument();
+    expect(paintOrderExhibit.expandOnOffer()).not.toBeInTheDocument();
+  });
+});
