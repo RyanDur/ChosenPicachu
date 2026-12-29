@@ -10,14 +10,14 @@ import {Told} from '../told';
 import {KeyboardNote} from '../KeyboardNote';
 import sortableItemPath from '../../items/SortableItem.tsx?path';
 import fadingPath from '../../fading.css?path';
-import {DragSourceLook, dragSourceSetting} from './dragSourceSetting';
+import {DragSourceFading, dragSourceSetting} from './dragSourceSetting';
 
-const behaviors: Record<DragSourceLook, ThreeItemsBehavior> = {
+const behaviors: Record<DragSourceFading, ThreeItemsBehavior> = {
   stays: 'makes room as we hover, leaving the lifted item as it is',
   fades: 'makes room as we hover, fading the lifted item'
 };
 
-const told: Record<DragSourceLook, Told> = {
+const told: Record<DragSourceFading, Told> = {
   stays: {
     words: 'stays',
     verdict: 'Lift an item: it stays where it was, and a second, fainter one follows the pointer.',
@@ -31,15 +31,15 @@ const told: Record<DragSourceLook, Told> = {
   }
 };
 
-const choices: Choice<DragSourceLook>[] =
+const choices: Choice<DragSourceFading>[] =
   dragSourceSetting.choices.map(whatItDoes => ({words: told[whatItDoes].words, value: whatItDoes}));
 
-const styles: Record<DragSourceLook, Line[]> = {
+const styles: Record<DragSourceFading, Line[]> = {
   stays: [lines.plain('/* none */')],
   fades: lines.marked([lines.plain('.left-behind {'), lines.plain('  opacity: 0.1%;'), lines.plain('}')])
 };
 
-const scripts: Record<DragSourceLook, Line[]> = {
+const scripts: Record<DragSourceFading, Line[]> = {
   stays: [lines.plain('// nothing new')],
   fades: [
     lines.plain('item.ondragstart = (event) => {'),
@@ -58,14 +58,14 @@ const scripts: Record<DragSourceLook, Line[]> = {
   ]
 };
 
-const useDragSourceLook = () => useExhibitStep(dragSourceSetting.key, choices, 'fades');
+const useDragSourceFading = () => useExhibitStep(dragSourceSetting.key, choices, 'fades');
 
 type Shown<Answer> = {
   whenThere: (shown: (answer: Answer) => ReactNode) => ReactNode;
 };
 
-const shownFor = <Answer,>(answers: Record<DragSourceLook, Maybe<Answer>>) =>
-  (whatItDoes: DragSourceLook): Shown<Answer> => ({
+const shownFor = <Answer,>(answers: Record<DragSourceFading, Maybe<Answer>>) =>
+  (whatItDoes: DragSourceFading): Shown<Answer> => ({
     whenThere: shown => answers[whatItDoes].map(shown).orElse(null)
   });
 
@@ -81,7 +81,7 @@ const whyItFades = shownFor<string>({
 });
 
 export const DragSourceExhibit: FC = () => {
-  const {step: whatItDoes, choose} = useDragSourceLook();
+  const {step: whatItDoes, choose} = useDragSourceFading();
   const {verdict, how} = told[whatItDoes];
 
   return <Exhibit name="The item we lifted">

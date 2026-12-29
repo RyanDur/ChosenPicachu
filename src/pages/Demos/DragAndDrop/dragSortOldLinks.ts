@@ -9,7 +9,7 @@ import {dragSortBook} from './dragSortBook';
 import {draggableItemHeadingId} from './draggableItemHeading';
 import {ReorderTiming, reorderTimingSetting} from './parts/reorderTiming';
 import {ReorderAnimation, reorderAnimationSetting} from './parts/reorderAnimation';
-import {DragSourceLook, dragSourceSetting} from './parts/dragSource';
+import {DragSourceFading, dragSourceSetting} from './parts/dragSource';
 
 const key = 'demos-pace';
 
@@ -25,7 +25,7 @@ const originKey = 'demos-origin';
 
 const retiredOrigin = schema.literalUnion('keep', 'hide');
 
-const dragSourceLookFor: Record<schema.Output<typeof retiredOrigin>, DragSourceLook> = {keep: 'stays', hide: 'fades'};
+const dragSourceFadingFor: Record<schema.Output<typeof retiredOrigin>, DragSourceFading> = {keep: 'stays', hide: 'fades'};
 
 const atTheTop = (pathname: string): Path => ({pathname, search: '', hash: ''});
 
@@ -70,14 +70,14 @@ const reorderingOnTheDropIfLazy = (decoded: DecodedChoices): Maybe<Path> =>
 const jumpingThereIfStatic = (decoded: DecodedChoices): Maybe<Path> =>
   staticWasChosen(decoded) ? some(jumpingThere) : nothing();
 
-const dragSourceShown = (look: DragSourceLook): Path => ({
+const dragSourceShown = (fading: DragSourceFading): Path => ({
   pathname: dragSortBook.dragSourcePart.address,
-  search: addressQuery.fromChoices({[dragSourceSetting.key]: look}),
+  search: addressQuery.fromChoices({[dragSourceSetting.key]: fading}),
   hash: ''
 });
 
 const dragSourceAsSaved = (decoded: DecodedChoices): Maybe<Path> =>
-  maybe(retiredOrigin.decode(decoded[originKey])).map(origin => dragSourceShown(dragSourceLookFor[origin]));
+  maybe(retiredOrigin.decode(decoded[originKey])).map(origin => dragSourceShown(dragSourceFadingFor[origin]));
 
 const partThatTookIt = (hash: string): Maybe<Path> => maybe(partsThatTookThem.get(hash)).map(atTheTop);
 
