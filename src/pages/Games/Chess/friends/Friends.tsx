@@ -4,7 +4,7 @@ import {ApprovalQuestion} from '../lichess/ApprovalQuestion';
 import {FriendPageLinks} from './FriendPageLinks';
 import {FriendSearch} from './FriendSearch';
 import {FriendsTable} from './FriendsTable';
-import {useFriends, useFriendSearch} from './Context';
+import {useFriends, useFriendSearch} from './known';
 import './Friends.css';
 
 export const Friends: FC = () => {

@@ -2,7 +2,7 @@ import {FC, SubmitEvent, useEffect, useEffectEvent, useId} from 'react';
 import {has, not} from '@ryandur/sand';
 import {useHydrated} from '@components';
 import {useChallenge} from '../challenging';
-import {useListedFriends} from '../friends/Context';
+import {useListedFriends} from '../friends/known';
 import {playersOnLichess, usePlayer} from '../lichess';
 import {useAgainst, useNewGameFriend} from './newGameFriend';
 import {useNewGame} from '../useNewGame';
