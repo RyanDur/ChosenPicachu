@@ -55,6 +55,7 @@ describe('the measured height, on its own page', () => {
     const above = accordionFolds.inside('checkbox', await accordionsTab.measuredByScript());
     const part = await explanation.part('The measured height');
     const below = accordionFolds.inside('checkbox', accordionsTab.buildIn(part, 'Accordion using checkboxes and a measured height'));
+    await accordionsTab.openFold(recipeFolds.fold(part, 'How this page builds it'));
 
     await below.pressFirst();
 

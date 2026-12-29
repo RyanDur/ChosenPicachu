@@ -6,9 +6,8 @@ import {accordions, type Fold} from './accordions';
 
 const listing = fileURLToPath(new URL('../../src/pages/Demos/Accordions/plainFoldScript.ts', import.meta.url));
 
-// Firefox reports the end of a transition for a height set with no slide too, after no time.
-const marksEachSlidesEnd = `document.addEventListener('transitionend', ({target, propertyName, elapsedTime}) => {
-  if (propertyName !== 'height' || elapsedTime === 0) return;
+const marksEachSlidesEnd = `document.addEventListener('transitionend', ({target, propertyName}) => {
+  if (propertyName !== 'height') return;
   target.dataset.slid = target.offsetHeight > 0 ? 'open' : 'shut';
 });`;
 
