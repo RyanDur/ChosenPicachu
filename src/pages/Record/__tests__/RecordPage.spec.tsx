@@ -644,6 +644,37 @@ describe('the record', () => {
     await waitFor(() => expect(itemHeadedBy('1996', 'The pages need to look the same')).toHaveFocus());
   });
 
+  test('should open the year again for the concert’s reader who closed it, and land on the 1996 moment', async () => {
+    const moment = itemHeadedBy('1996', 'The pages need to look the same');
+    await recordPage.followConcertLink('the 1996 moment');
+    await waitFor(() => expect(moment).toHaveFocus());
+    await recordPage.closeFullerStory('The pages need to look the same, and the style sheet needs a standard');
+    expect(moment).not.toBeVisible();
+
+    await recordPage.followConcertLink('the 1996 moment');
+
+    await waitFor(() => expect(moment).toHaveFocus());
+    expect(moment).toBeVisible();
+  });
+
+  test('should open the year for a reader who follows a line in Structure’s story to a moment inside it', async () => {
+    const moment = itemHeadedBy('1995', 'The browsers’ tags need a standard');
+    expect(moment).not.toBeVisible();
+
+    await recordPage.followStoryLine('Structure', '1995 The browsers’ tags need a standard');
+
+    await waitFor(() => expect(moment).toHaveFocus());
+    expect(moment).toBeVisible();
+  });
+
+  test('should send the reader of Presentation’s story to the Presentation tab on Practice', async () => {
+    await recordPage.followStoryLink('Presentation', 'The Practice page’s Presentation tab');
+
+    expect(await practicePage.arrivedOn('Presentation')).toBeVisible();
+    expect(appAddress.shown()).toBe('/practice/presentation/');
+    expect(appAddress.fragment()).toBe('');
+  });
+
   test('should read every shelved work as its title, a space, then where it comes from', () => {
     recordPage.shelvedReadings().forEach(({title, reads}) => {
       expect(reads.startsWith(`${title} `), `${title} runs into its provenance`).toBe(true);
@@ -699,6 +730,38 @@ describe('arriving at a moment on the record', () => {
     await recordPage.findMomentTitle('The browsers’ tags need a standard');
 
     await waitFor(() => expect(itemHeadedBy('1995', 'The browsers’ tags need a standard')).toHaveFocus());
+  });
+});
+
+describe('following a link to the record from Practice', () => {
+  test('should land the Structure tab’s reader on the concert’s paragraph about custom elements', async () => {
+    render(<TestApp at={practicePage.address('structure')}/>);
+    await practicePage.arrivedOn('Structure');
+
+    await practicePage.follow('concert');
+
+    await recordPage.arrived();
+    await waitFor(() => expect(recordPage.paragraphOpening(/^Script covered for structure too/)).toHaveFocus());
+  });
+
+  test('should land the Presentation tab’s reader on the concert’s paragraph about style in script', async () => {
+    render(<TestApp at={practicePage.address('presentation')}/>);
+    await practicePage.arrivedOn('Presentation');
+
+    await practicePage.follow('concert');
+
+    await recordPage.arrived();
+    await waitFor(() => expect(recordPage.paragraphOpening(/^Script covered for style twice/)).toHaveFocus());
+  });
+
+  test('should land the Structure tab’s reader on the moment it names', async () => {
+    render(<TestApp at={practicePage.address('structure')}/>);
+    await practicePage.arrivedOn('Structure');
+
+    await practicePage.follow('2016 moment');
+
+    await recordPage.arrived();
+    await waitFor(() => expect(itemHeadedBy('the timeline', 'The document needs to come first')).toHaveFocus());
   });
 });
 
