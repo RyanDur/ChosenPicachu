@@ -77,10 +77,46 @@ describe('what a pull request changes', () => {
     expect(decidedFor(['eslint.config.cjs', 'stylelint.config.cjs', 'scripts/lint/page.mjs', 'scripts/review/ask.mjs',
       '.githooks/pre-push', '.claude/session-start.sh', '.github/workflows/discuss.yml', '.oxlintrc.json', 'scripts/looks/before.mjs', 'scripts/rulesByFile.mjs']))
       .toEqual({site: 'true', browsed: 'false'}));
-  test('should walk the journeys for each file the site is made from outside src', () =>
-    expect(['public/favicon.svg', 'backend/users/core.ts', 'package-lock.json', 'vite.config.cjs', 'scripts/prerender.mjs',
-      '.github/workflows/checks.yml', 'scripts/aHelperTheBuildGained.mjs']
-      .filter(file => decidedFor([file, 'AGENTS.md']).browsed === 'false')).toEqual([]));
+  test('should walk the journeys when a file the site serves as it is changes', () =>
+    expect(decidedFor(['public/favicon.svg'])).toEqual({site: 'true', browsed: 'true'}));
+  test('should walk the journeys when the backend changes', () =>
+    expect(decidedFor(['backend/users/core.ts'])).toEqual({site: 'true', browsed: 'true'}));
+  test('should walk the journeys when a patch to a package changes', () =>
+    expect(decidedFor(['patches/msw+2.15.0.patch'])).toEqual({site: 'true', browsed: 'true'}));
+  test('should walk the journeys when the lockfile changes', () =>
+    expect(decidedFor(['package-lock.json'])).toEqual({site: 'true', browsed: 'true'}));
+  test('should walk the journeys when the list of packages changes', () =>
+    expect(decidedFor(['package.json'])).toEqual({site: 'true', browsed: 'true'}));
+  test('should walk the journeys when the TypeScript settings change', () =>
+    expect(decidedFor(['tsconfig.json'])).toEqual({site: 'true', browsed: 'true'}));
+  test('should walk the journeys when the site’s own TypeScript settings change', () =>
+    expect(decidedFor(['tsconfig.app.json'])).toEqual({site: 'true', browsed: 'true'}));
+  test('should walk the journeys when the build’s settings change', () =>
+    expect(decidedFor(['vite.config.cjs'])).toEqual({site: 'true', browsed: 'true'}));
+  test('should walk the journeys when the build’s environment changes', () =>
+    expect(decidedFor(['.env.test'])).toEqual({site: 'true', browsed: 'true'}));
+  test('should walk the journeys when the Node version changes', () =>
+    expect(decidedFor(['.nvmrc'])).toEqual({site: 'true', browsed: 'true'}));
+  test('should walk the journeys when npm’s settings change', () =>
+    expect(decidedFor(['.npmrc'])).toEqual({site: 'true', browsed: 'true'}));
+  test('should walk the journeys when a script the build runs changes', () =>
+    expect(decidedFor(['scripts/prerender.mjs'])).toEqual({site: 'true', browsed: 'true'}));
+  test('should walk the journeys when a helper the build has just gained changes', () =>
+    expect(decidedFor(['scripts/aHelperTheBuildGained.mjs'])).toEqual({site: 'true', browsed: 'true'}));
+  test('should walk the journeys when the loader the scripts share changes', () =>
+    expect(decidedFor(['scripts/node/importsLikeVite.mjs'])).toEqual({site: 'true', browsed: 'true'}));
+  test('should walk the journeys when the workflow that builds the site changes', () =>
+    expect(decidedFor(['.github/workflows/checks.yml'])).toEqual({site: 'true', browsed: 'true'}));
+  test('should walk the journeys when the stage changes', () =>
+    expect(decidedFor(['scripts/lighthouse/server.mjs'])).toEqual({site: 'true', browsed: 'true'}));
+  test('should walk the journeys when the audits’ budgets change', () =>
+    expect(decidedFor(['lighthouserc.json'])).toEqual({site: 'true', browsed: 'true'}));
+  test('should walk the journeys when the script that walks the journeys changes', () =>
+    expect(decidedFor(['scripts/playwright/walk.sh'])).toEqual({site: 'true', browsed: 'true'}));
+  test('should walk the journeys when the journeys’ settings change', () =>
+    expect(decidedFor(['playwright.config.cjs'])).toEqual({site: 'true', browsed: 'true'}));
+  test('should run the tests and no journey for the report of the pages that changed', () =>
+    expect(decidedFor(['scripts/pagesSummary.mjs'])).toEqual({site: 'true', browsed: 'false'}));
   test('should run the tests and no journey for the backend’s own spec', () =>
     expect(decidedFor(['backend/users/__tests__/users.spec.ts'])).toEqual({site: 'true', browsed: 'false'}));
   test('should walk the journeys once a file the site ships changes beside its spec', () =>
