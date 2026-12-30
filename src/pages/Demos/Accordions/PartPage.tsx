@@ -50,7 +50,7 @@ const partContents: Record<AccordionPart, PartContents> = {
 export const PartPage: FC = () => useShownPart().whenShown(part => {
   const asNeighbor = (neighbor: BookPart): Neighbor =>
     ({type: 'part', title: accordionParts.numbered(neighbor), address: places.address(accordionParts.whereIs(neighbor))});
-  const {name, ordinal} = accordionParts.told(part);
+  const {name, ordinal} = accordionParts.overviewOf(part);
   const before = neighbors.before(Tabs.accordions, accordionParts.previousOf(part).map(asNeighbor));
   const after = neighbors.after(Tabs.accordions, accordionParts.nextOf(part).map(asNeighbor));
   const place = `${demoTab.names[Tabs.accordions]} · part ${ordinal} of ${accordionParts.inTheBook}`;

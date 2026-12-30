@@ -29,7 +29,7 @@ const tabIn = (pathname: string): Maybe<Tabs> => segmentIn(pathname).mBind(demoT
 
 const shownAt = (pathname: string): Maybe<Demo> => tabIn(pathname).mBind(tab => matchTab(tab, {
   [Tabs.accordions]: (): Maybe<Demo> => accordionParts.shownAt(pathname).map(part =>
-    demoWithin(Tabs.accordions, accordionParts.told(part).name, accordionPartListings[part])),
+    demoWithin(Tabs.accordions, accordionParts.overviewOf(part).name, accordionPartListings[part])),
   [Tabs.zIndex]: (): Maybe<Demo> => zIndexParts.shownAt(pathname).map(part =>
     demoWithin(Tabs.zIndex, zIndexParts.told(part).name, zIndexPartListings[part])),
   [Tabs.dragAndDrop]: (): Maybe<Demo> => dragSortBook.shownAt(pathname).map(page =>

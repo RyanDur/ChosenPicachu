@@ -118,7 +118,7 @@ describe('the parts panel', () => {
 
     const entry = accordionsTab.entryOf(await accordionsTab.partsPanel(), htmlAlone);
 
-    expect(explanation.saying(entry, accordionParts.listed('html-alone-heading').says)).toBeInTheDocument();
+    expect(explanation.saying(entry, accordionParts.entryOf('html-alone-heading').says)).toBeInTheDocument();
   });
 
   test('should open the page of “A box remembers the fold, and a rule reads it” when a reader follows it, with the fold choices carried', async () => {
