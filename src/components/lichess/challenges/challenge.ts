@@ -35,7 +35,7 @@ type SentChallenge = {readonly id: Maybe<string>; readonly isAnswered: boolean; 
 const initial: SentChallenge = {id: nothing(), isAnswered: false, isOver: false};
 
 const reduce = reducers.from<SentChallenge, SentChallengeChange>({
-  sent: (sentChallenge, {id}): SentChallenge => ({...sentChallenge, id: some(id)}),
+  identified: (sentChallenge, {id}): SentChallenge => ({...sentChallenge, id: some(id)}),
   answered: (sentChallenge): SentChallenge => ({...sentChallenge, isAnswered: true}),
   ended: (sentChallenge): SentChallenge => ({...sentChallenge, isOver: true})
 });
@@ -92,7 +92,7 @@ const send = (
 
   const hears = (line: string): void => {
     jsonText.readBy(sent)(line).map(({id}) => {
-      sentChallenge.dispatch(sentChallengeChange.sent({id}));
+      sentChallenge.dispatch(sentChallengeChange.identified({id}));
       tell({type: 'waiting', id});
     });
     sentChallenge.state.id.and(jsonText.readBy(answered)(line))

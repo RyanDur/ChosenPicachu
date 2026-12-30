@@ -216,12 +216,12 @@ export const playerSignIn = (browser: Browser, hearsOfStorage: (tell: () => void
     initial: {phase: phaseFrom(read(), signedOut)},
     reduce: reducers.from<Player, SignInChange>({
       answered: (held, {search}): Player => ({...held, answered: search}),
-      signInStarted: (held): Player => ({...held, phase: signingIn}),
+      started: (held): Player => ({...held, phase: signingIn}),
       approvalStarted: (held): Player => ({...held, phase: approving(held.phase)}),
       settled: (held, {signIn}): Player => ({...held, phase: phaseFrom(signIn, signedOut)}),
       signedOut: (held): Player => ({...held, phase: left(held.phase)}),
       reread: (held, {signIn}): Player => ({...held, phase: reread(held.phase, signIn, signedOut)}),
-      signInEnded: (held, {signIn, refusedToken}): Player =>
+      ended: (held, {signIn, refusedToken}): Player =>
         ({...held, phase: reread(held.phase, signIn, signingIn), refusedToken})
     })
   }});
@@ -231,7 +231,7 @@ export const playerSignIn = (browser: Browser, hearsOfStorage: (tell: () => void
 
   const tokenRefused = (token: string): void => {
     keptSignIn.forgetTokenIn(browser, token);
-    player.dispatch(signInChange.signInEnded({signIn: read(), refusedToken: token}));
+    player.dispatch(signInChange.ended({signIn: read(), refusedToken: token}));
   };
 
   const signedInAgain = ({name, token}: KeptSignIn): Maybe<KeptSignIn> =>
@@ -393,7 +393,7 @@ export const playerSignIn = (browser: Browser, hearsOfStorage: (tell: () => void
   ): Result.Async<SignIn, Why | SignInFailure> =>
     unions.caseOf(answer, {
       approved: ({code, secret, keep, permissions: given}): Result.Async<SignIn, Why | SignInFailure> => {
-        player.dispatch(answer.wasSignedIn ? signInChange.approvalStarted() : signInChange.signInStarted());
+        player.dispatch(answer.wasSignedIn ? signInChange.approvalStarted() : signInChange.started());
         return account.signIn({lichess, code, secret, returnTo, permissions: given, now: Date.now()})
           .or(why => asyncFailure<Why | SignInFailure, SignIn>(unlessSignedOut(why)))
           .mBind((signIn): Result.Async<SignIn, Why | SignInFailure> => checks(lichess, signIn))
