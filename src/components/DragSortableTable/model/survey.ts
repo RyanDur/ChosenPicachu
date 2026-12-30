@@ -41,14 +41,14 @@ const laidFrom = <Identity>(
 const struckPast = <Identity>(
   measuredSeats: readonly MeasuredSeat<Identity>[],
   home: number,
-  pointer: number
+  pointerCoordinate: number
 ): Maybe<Identity> =>
-  maybe(measuredSeats.find(({end}) => pointer < end)).mBind(struck => {
+  maybe(measuredSeats.find(({end}) => pointerCoordinate < end)).mBind(struck => {
     if (struck.at === home) {
       return some(struck.holds);
     }
     const held = deadZone(struck.size, maybe(measuredSeats[home]).map(seat => seat.size).orElse(0));
-    return (struck.at < home ? pointer < struck.end - held : pointer > struck.start + held)
+    return (struck.at < home ? pointerCoordinate < struck.end - held : pointerCoordinate > struck.start + held)
       ? some(struck.holds)
       : nothing();
   });

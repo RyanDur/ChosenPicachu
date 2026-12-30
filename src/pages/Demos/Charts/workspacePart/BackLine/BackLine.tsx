@@ -1,5 +1,5 @@
 import {FC} from 'react';
 import {ResultNote} from '@pages/Demos/Exhibit';
-import {useBackCount} from './useBackCount';
+import {useBackWords} from './useBackWords';
 
-export const BackLine: FC = () => <ResultNote label="Back:">{useBackCount()}</ResultNote>;
+export const BackLine: FC = () => <ResultNote label="Back:">{useBackWords()}</ResultNote>;
