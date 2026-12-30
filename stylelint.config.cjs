@@ -1,7 +1,7 @@
 const {join} = require('node:path');
 const {namedBreakpointsPlugin} = require('./scripts/lint/media.mjs');
 const {motion} = require('./scripts/lint/motion.mjs');
-const {reducedMotionOnce} = require('./scripts/lint/reducedMotion.mjs');
+const {reducedMotionOnce} = require('./scripts/lint/reducedMotionOnce.mjs');
 const {sheetImported, sheetName} = require('./scripts/lint/sheets.mjs');
 const {durationToken, tokenRead} = require('./scripts/lint/tokens.mjs');
 

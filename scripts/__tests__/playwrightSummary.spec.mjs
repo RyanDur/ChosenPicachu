@@ -1,5 +1,5 @@
 import {countTable, failuresList, outcomesIn, summaryOf} from '../playwright/summary.mjs';
-import {outcome} from '../playwright/__test_support/results.mjs';
+import {outcome} from '../playwright/__test_support/outcome.mjs';
 
 const report = {
   suites: [{

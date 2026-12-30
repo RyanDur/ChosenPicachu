@@ -1,6 +1,6 @@
 import stylelint from 'stylelint';
 import {describe, expect, it} from 'vitest';
-import {reducedMotionOnce} from '../lint/reducedMotion.mjs';
+import {reducedMotionOnce} from '../lint/reducedMotionOnce.mjs';
 
 const warningsFor = async (code, codeFilename = 'src/components/a.css') => {
   const {results: [{warnings}]} = await stylelint.lint({
