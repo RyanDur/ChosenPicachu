@@ -62,14 +62,14 @@ export const ChessGameContext = createContext<HeldChessGame>({
   pieceSlid: () => undefined,
   focusInMoves: {
     sends: () => undefined,
-    cameIn: () => undefined, on: () => ({focusKey: () => 'move', takesTheFocus: () => false})
+    cameIn: () => undefined, on: () => ({focusKey: () => 'move', takesFocus: () => false})
   },
   focusOnBoard: {
-    on: square => ({focusKey: () => square, takesTheFocus: () => false}),
+    on: square => ({focusKey: () => square, takesFocus: () => false}),
     stepped: () => undefined, sends: () => undefined, cameIn: () => undefined
   },
-  region: {keeps: () => undefined, takesTheFocus: () => undefined},
-  chatHeading: {keeps: () => undefined, takesTheFocus: () => undefined},
+  region: {keeps: () => undefined, takesFocus: () => undefined},
+  chatHeading: {keeps: () => undefined, takesFocus: () => undefined},
   warned: '', isResigning: false, resigns: () => undefined,
   draw: {
     isOffered: false, mayOffer: false, said: '',

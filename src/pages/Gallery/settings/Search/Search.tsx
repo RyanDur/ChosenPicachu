@@ -22,12 +22,12 @@ export const Search: FC<PropsWithClassName> = ({className}) => {
   const searched = maybe(search).orElse('');
   const query = useId();
   const options = useId();
-  const onTheGallery = useGalleryPresence();
+  const isOnGallery = useGalleryPresence();
 
   const submitted = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
     const words = wordsIn(event.currentTarget);
-    if (words === searched && (onTheGallery || words === '')) return;
+    if (words === searched && (isOnGallery || words === '')) return;
     if (words === '') without(['gallery-search', 'gallery-page'], {to: gallery});
     else keep({'gallery-search': words, 'gallery-page': openingChoices.page}, {to: gallery});
   };

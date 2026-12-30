@@ -17,16 +17,16 @@ import {useGalleryAddress} from './useGalleryAddress';
 import './GallerySettingsPopover.css';
 
 // noinspection JSDeprecatedSymbols: WebKit ends a composition before Enter's keydown; only keyCode 229 marks it
-const confirmsAComposition = ({nativeEvent, keyCode}: KeyboardEvent<HTMLInputElement>): boolean =>
+const confirmsComposition = ({nativeEvent, keyCode}: KeyboardEvent<HTMLInputElement>): boolean =>
   nativeEvent.isComposing || keyCode === 229;
 
 const whenEntered = (send: (field: HTMLInputElement) => void) => (event: KeyboardEvent<HTMLInputElement>) => {
-  if (event.key === 'Enter' && not(confirmsAComposition(event))) send(event.currentTarget);
+  if (event.key === 'Enter' && not(confirmsComposition(event))) send(event.currentTarget);
 };
 
 // the rows share no form, so a send that moves the page writes the Page field through the popover's own list of fields:
 // react-dom leaves the default of a field the reader typed in as it was
-const showsThePage = (sentFrom: HTMLElement, page: number): void => {
+const showsPage = (sentFrom: HTMLElement, page: number): void => {
   maybe(sentFrom.closest('fieldset'))
     .mBind(({elements}) => maybe(elements.namedItem('gallery-page')))
     .mBind(field => field instanceof HTMLInputElement ? some(field) : nothing())
@@ -50,7 +50,7 @@ const MuseumRow: FC = () => {
   const chosen = ({currentTarget}: ChangeEvent<HTMLSelectElement>) =>
     maybe(museumDecoder.decode(currentTarget.value)).map(picked => {
       address.choose({'gallery-tab': picked, 'gallery-page': openingChoices.page});
-      showsThePage(currentTarget, openingChoices.page);
+      showsPage(currentTarget, openingChoices.page);
     });
   return <>
     <label className="settings-label museum-row field bold" htmlFor={choice}>Museum</label>
@@ -67,7 +67,7 @@ const SearchRow: FC = () => {
   const whenLeft = useFieldDeparture();
   const address = useGalleryAddress();
   const searched = maybe(search).orElse('');
-  const onTheGallery = useGalleryPresence();
+  const isOnGallery = useGalleryPresence();
   const {suggestions, typed: suggestFor} = useSuggestions(museum);
   const fieldId = useId();
   const options = useId();
@@ -75,11 +75,11 @@ const SearchRow: FC = () => {
   const sent = (input: HTMLInputElement) => {
     if (input.value === '') address.leaveOut(['gallery-search', 'gallery-page']);
     else address.choose({'gallery-search': input.value, 'gallery-page': openingChoices.page});
-    showsThePage(input, openingChoices.page);
+    showsPage(input, openingChoices.page);
   };
 
   const searchedFor = (input: HTMLInputElement) => {
-    if (input.value === searched && onTheGallery) return;
+    if (input.value === searched && isOnGallery) return;
     sent(input);
   };
 
@@ -118,7 +118,7 @@ const SizeRow: FC = () => {
     sendingNumber(size, perPage => {
       const pageSent = pages.withinEnd(page, perPage, pagination);
       address.choose({'gallery-size': perPage, 'gallery-page': pageSent}, scrollToTopOptions);
-      showsThePage(input, pageSent);
+      showsPage(input, pageSent);
     })(accepted)(input);
 
   return <>
@@ -151,15 +151,15 @@ const PageRow: FC = () => {
 export const GallerySettingsPopover: FC<{readonly id: string}> = ({id}) => {
   const [drawn, dispatch] = useReducer(settingsFields.reduce, settingsFields.initial);
   const closing = usePopoverClosing({
-    pastAPhone: true,
+    closesPastPhone: true,
     leavesBehind: () => dispatch(settingsFields.leftBehind())
   });
-  const fillsFromTheAddress = (event: ToggleEvent<HTMLElement>): void => {
+  const fillsFromAddress = (event: ToggleEvent<HTMLElement>): void => {
     closing.onBeforeToggle(event);
     if (event.newState === 'open') dispatch(settingsFields.opened());
   };
   return <fieldset id={id} ref={closing.ref} popover="auto"
-    className="gallery-settings-popover phone-popover backdrop veiled" onBeforeToggle={fillsFromTheAddress}>
+    className="gallery-settings-popover phone-popover backdrop veiled" onBeforeToggle={fillsFromAddress}>
     <legend className="off-screen">gallery settings</legend>
     <SettingsExitContext.Provider value={closing.isLeaving}>
       <Fragment key={drawn}>

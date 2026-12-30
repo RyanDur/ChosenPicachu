@@ -27,6 +27,6 @@ foldAll<void, void, Result.Async<void, RoomLoadFailure>>(
   loaded()
 ).onSuccess(() => {
   const router = createBrowserRouter([site], {basename, hydrationData: {}});
-  hydrateSite.overTheBuiltPage(router);
+  hydrateSite.overBuiltPage(router);
 })
   .onFailure(({address, thrown}) => console.error(`the room at ${address} did not load`, thrown));

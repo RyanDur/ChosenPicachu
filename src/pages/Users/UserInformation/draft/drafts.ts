@@ -10,7 +10,7 @@ export type Draft = {
   sameAsHome: boolean;
   typedWork?: Address;
   avatarsDrawn: number;
-  confirmedAddsWhenSent?: number;
+  confirmedAddsAtSending?: number;
 };
 
 type Drafts = {
@@ -54,7 +54,7 @@ const reduce = reducers.from<Draft, DraftAction>({
   avatarDrawn: (draft, {avatar}): Draft =>
     ({...draft, user: {...draft.user, avatar}, avatarsDrawn: draft.avatarsDrawn + 1}),
   sameAsHomeChosen: (draft, {sameAsHome}): Draft => ({...draft, sameAsHome}),
-  addSent: (draft, {confirmedAdds}): Draft => ({...draft, confirmedAddsWhenSent: confirmedAdds}),
+  addSent: (draft, {confirmedAdds}): Draft => ({...draft, confirmedAddsAtSending: confirmedAdds}),
   formReset: (_, {user: reset}): Draft => of(reset)
 });
 
@@ -67,7 +67,7 @@ export const drafts: Drafts = {
     maybe(name === 'home' || followsHome(draft, name) ? draft.user.homeAddress : draft.typedWork).orElse(unwritten),
   avatarReport: ({avatarsDrawn}) =>
     avatarsDrawn === 0 ? '' : `${avatarsDrawn} new avatar${avatarsDrawn === 1 ? '' : 's'} drawn.`,
-  sentAddConfirmed: ({confirmedAddsWhenSent}, confirmedAdds) =>
-    maybe(confirmedAddsWhenSent).map(addsAtSending => addsAtSending !== confirmedAdds).orElse(false),
+  sentAddConfirmed: ({confirmedAddsAtSending}, confirmedAdds) =>
+    maybe(confirmedAddsAtSending).map(addsAtSending => addsAtSending !== confirmedAdds).orElse(false),
   reduce
 };

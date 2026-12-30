@@ -3,14 +3,14 @@ import {maybe} from '@ryandur/sand';
 
 export type FocusPlace = {
   readonly keeps: RefCallback<HTMLElement>;
-  readonly takesTheFocus: () => void;
+  readonly takesFocus: () => void;
 };
 
 export const useFocusPlace = (how?: FocusOptions): FocusPlace => {
   const [place, keeps] = useState<HTMLElement | null>(null);
   return {
     keeps,
-    takesTheFocus: () => {
+    takesFocus: () => {
       maybe(place).map(drawn => drawn.focus(how));
     }
   };

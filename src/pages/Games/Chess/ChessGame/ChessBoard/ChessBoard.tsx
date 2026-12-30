@@ -49,7 +49,7 @@ export const ChessBoard: FC = () => {
       const asksWhatItBecomes = takesPress && squareReading.promotes();
       const slide = pieceSlide(squareReading.cameFrom(), square);
       const focus = focusOnBoard.on(square);
-      return <button type="button" key={focus.focusKey()} autoFocus={focus.takesTheFocus()}
+      return <button type="button" key={focus.focusKey()} autoFocus={focus.takesFocus()}
         className={classes.of('chess-square borderless wood-focus-ringed', squareLook.on(square),
           square === played.picked ? 'picked-ringed' : '', offerLook[squareReading.offer()],
           squareReading.isInCheck() ? 'king-in-check check-ringed' : '')}

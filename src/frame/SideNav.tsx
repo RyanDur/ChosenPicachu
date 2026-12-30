@@ -41,14 +41,14 @@ type TabbedPageLinkProps = PropsWithChildren<{
 
 const TabbedPageLink: FC<TabbedPageLinkProps> = ({id, page, to, children}) => {
   const pageUnknown = useUnknownPage();
-  const onThePage = is(useMatch({path: page, end: false})) && not(pageUnknown);
+  const isOnPage = is(useMatch({path: page, end: false})) && not(pageUnknown);
   const placeLeft = usePlaceLeftIn(page, addressIn[page]);
   return <CarriedLink id={id} className="path rail-path bold attentive field void-dot-before reachable"
-    to={onThePage ? to : placeLeft.orElse(to)} aria-current={onThePage ? 'page' : undefined}>{children}</CarriedLink>;
+    to={isOnPage ? to : placeLeft.orElse(to)} aria-current={isOnPage ? 'page' : undefined}>{children}</CarriedLink>;
 };
 
 export const SideNav: FC = () => {
-  const closing = usePopoverClosing({pastAPhone: true});
+  const closing = usePopoverClosing({closesPastPhone: true});
   return <nav id={siteNav.id} ref={closing.ref} popover="auto"
     className="side-nav phone-popover field backdrop-separated veiled" aria-label="site" onClick={linkClick.closesItsPopover}
     onBeforeToggle={closing.onBeforeToggle}>

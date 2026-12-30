@@ -19,7 +19,7 @@ import './Feedback.css';
 
 const feedbackDialogId = 'feedback';
 
-const sendsOnEnterInTheNote = (event: KeyboardEvent<HTMLFormElement>) => {
+const sendsOnEnterInNote = (event: KeyboardEvent<HTMLFormElement>) => {
   if (not(event.target instanceof HTMLTextAreaElement)) return;
   if (event.key === 'Enter' && not(event.shiftKey) && not(event.nativeEvent.isComposing)) {
     event.preventDefault();
@@ -62,7 +62,7 @@ export const Feedback: FC = () => {
   const {pathname} = location;
   const sentFrom = `${Paths.site}${useHref(location)}`;
   const {'gallery-tab': museum} = useDecodedSearchParams(museumParam);
-  const onTheGallery = is(useMatch({path: Paths.artGallery, end: false}));
+  const isOnGallery = is(useMatch({path: Paths.artGallery, end: false}));
   const threadPath = is(useMatch({path: Paths.artGallery, end: true})) ? withItsSlash(pathname) : pathname;
   const pageName = usePageName();
   const [draft, dispatch] = useFeedbackDraft();
@@ -71,7 +71,7 @@ export const Feedback: FC = () => {
   }
 
   // the discussions on GitHub are titled with each museum's address from before its name became gallery-tab
-  const pageThread = maybe(onTheGallery ? museum : undefined).map(museumShown => `${threadPath}?tab=${museumShown}`).orElse(pathname);
+  const pageThread = maybe(isOnGallery ? museum : undefined).map(museumShown => `${threadPath}?tab=${museumShown}`).orElse(pathname);
 
   const opening = () => {
     const here = {key: pageThread, name: pageName};
@@ -106,7 +106,7 @@ export const Feedback: FC = () => {
       <output className="feedback-sent caption"><SentNoteLink/></output>
     </p>
     {hydrated && <Modal key={pageThread} id={feedbackDialogId} aria-labelledby="feedback-title" className="feedback-dialog backdrop veiled ink">
-      <form className="feedback-form" onSubmit={send} onKeyDown={sendsOnEnterInTheNote}>
+      <form className="feedback-form" onSubmit={send} onKeyDown={sendsOnEnterInNote}>
         <hgroup className="feedback-heading field">
           <h2 id="feedback-title" className="sub-title bold">Feedback</h2>
           <p className="paragraph">About: {pageName}</p>
