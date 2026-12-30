@@ -10,7 +10,7 @@ import {Exhibit, ResultNote} from '../../Exhibit';
 import {chartsBook, chartsBookPlace} from '../partPages';
 import {useChosenChart} from '../chosenChart';
 import {ChartPartSection} from '../ChartPartSection';
-import {Drawing, handDrawnLine, PrintedPoint, ChartDrawingsContext} from './drawings';
+import {LineDrawing, handDrawnLine, PrintedPoint, ChartDrawingsContext} from './drawings';
 import {sideOf} from '../sides';
 import {useBuckets, BucketButtons} from './buckets';
 import {listingLines, listingNotes} from './listing';
@@ -37,17 +37,17 @@ const pointsLines = (points: readonly PrintedPoint[]): string[] => {
   ];
 };
 
-const verdictWordsOf: Record<Drawing['side'], {against: string; color: string}> = {
+const verdictWordsOf: Record<LineDrawing['side'], {against: string; color: string}> = {
   [sideOf.rising]: {against: 'at or above', color: 'green'},
   [sideOf.falling]: {against: 'below', color: 'orange'}
 };
 
-const resultOf = ({prices, newestPrice, side}: Drawing): string =>
+const resultOf = ({prices, newestPrice, side}: LineDrawing): string =>
   `${prices.length} closing prices, one line. The newest close is ${newestPrice}, ` +
   `${verdictWordsOf[side].against} the first, so the line is ${verdictWordsOf[side].color}.`;
 
 const HtmlListing: FC = () => {
-  const {first, points, side} = useBuckets().drawing;
+  const {first, points, side} = useBuckets().line;
   return <AnnotatedListing heading={listingHeadings.markup}>
     <li className="piece muted-rule-above">
       <pre className="snippet listing"><code><InkedLines label="HTML" lines={listingLines.plain([
@@ -105,7 +105,7 @@ const HtmlListing: FC = () => {
 };
 
 const CssListing: FC = () => {
-  const {newest} = useBuckets().drawing;
+  const {newest} = useBuckets().line;
   return <AnnotatedListing heading={listingHeadings.styleSheet}>
     <li className="piece muted-rule-above">
       <pre className="snippet listing"><code><InkedLines label="CSS" lines={listingLines.plain([
@@ -201,7 +201,7 @@ const CssListing: FC = () => {
 };
 
 const LineDrawingSection: FC = () => {
-  const {drawing} = useBuckets();
+  const {line} = useBuckets();
   return <section className="exhibit-telling">
     <p className="paragraph">An svg element is a drawing with its own coordinates. Its <code
       className="monospaced">viewBox</code> says how big the drawing is, here 240 across and 60 down, and the browser
@@ -209,7 +209,7 @@ const LineDrawingSection: FC = () => {
     <p className="paragraph">A dashed line marks the first close, so we can see at a glance whether the price has
       risen or fallen since. A dot marks the newest close, and it slides to its new place when a bucket is
       added.</p>
-    <BucketButtons><p className="caption monospaced">closing prices: {drawing.prices.join(', ')}</p></BucketButtons>
+    <BucketButtons><p className="caption monospaced">closing prices: {line.prices.join(', ')}</p></BucketButtons>
     <LineFigure/>
     <HtmlListing/>
     <CssListing/>
@@ -220,7 +220,7 @@ const LineDrawingSection: FC = () => {
       'src/pages/Demos/Charts/chartDrawingPart/drawings/printed.ts',
       'src/pages/Demos/Charts/PriceChart/sparkline.ts'
     ]}/>
-    <output className="paragraph bold">{resultOf(drawing)}</output>
+    <output className="paragraph bold">{resultOf(line)}</output>
     <p className="paragraph">A close becomes a point by proportion. Its time sets how far across the point is, with
       room left at the right for two more buckets. Its size between the lowest close and the highest sets how far
       down, counted from the top, because SVG counts down.</p>
@@ -232,8 +232,8 @@ const LineDrawingSection: FC = () => {
 const keyboardReorderAddress = dragSortBook.keyboardReorderPart.address;
 
 const HandDrawingsProvider: FC<PropsWithChildren> = ({children}) => {
-  const {drawing, candles, pressure, pie} = useBuckets();
-  return <ChartDrawingsContext.Provider value={{line: drawing, candles, pressure, pie}}>
+  const {line, candles, pressure, pie} = useBuckets();
+  return <ChartDrawingsContext.Provider value={{line, candles, pressure, pie}}>
     {children}
   </ChartDrawingsContext.Provider>;
 };

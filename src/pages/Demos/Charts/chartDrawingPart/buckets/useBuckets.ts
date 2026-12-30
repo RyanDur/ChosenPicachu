@@ -2,13 +2,13 @@ import {not} from '@ryandur/sand';
 import {useDecodedSearchParams} from '@navigation/searchParams';
 import {bounded} from '@navigation/searchParams/bounded';
 import {
-  Drawing, handDrawnLine, CandlesDrawing, handDrawnCandles, handDrawnPressure, PressureDrawing, handDrawnPie,
+  LineDrawing, handDrawnLine, CandlesDrawing, handDrawnCandles, handDrawnPressure, PressureDrawing, handDrawnPie,
   PieDrawing, MadeUpBucket, madeUpBuckets
 } from '../drawings';
 
 type Buckets = {
   buckets: readonly MadeUpBucket[];
-  drawing: Drawing;
+  line: LineDrawing;
   candles: CandlesDrawing;
   pressure: PressureDrawing;
   pie: PieDrawing;
@@ -24,7 +24,7 @@ export const useBuckets = (): Buckets => {
   const allDrawn = bucketsDrawn === handDrawnLine.most;
   return {
     buckets: madeUpBuckets.slice(0, bucketsDrawn),
-    drawing: handDrawnLine.ofBuckets(bucketsDrawn),
+    line: handDrawnLine.ofBuckets(bucketsDrawn),
     candles: handDrawnCandles.ofBuckets(bucketsDrawn),
     pressure: handDrawnPressure.ofBuckets(bucketsDrawn),
     pie: handDrawnPie.ofBuckets(bucketsDrawn),

@@ -16,7 +16,7 @@ export type PrintedPoint = {
   y: string;
 };
 
-export type Drawing = {
+export type LineDrawing = {
   prices: readonly number[];
   points: readonly PrintedPoint[];
   first: PrintedPoint;
@@ -27,7 +27,7 @@ export type Drawing = {
   side: typeof sideOf.rising | typeof sideOf.falling;
 };
 
-const ofCloses = (prices: readonly number[]): Drawing => {
+const ofCloses = (prices: readonly number[]): LineDrawing => {
   const points = sparkline.points(prices.map((price, at) => ({at, price})), width, height, bucketsOfHeadroom)
     .map(({x, y}) => ({x: printed.tenths(x), y: printed.tenths(y)}));
   const newestPrice = prices[prices.length - 1];
@@ -43,7 +43,7 @@ const ofCloses = (prices: readonly number[]): Drawing => {
   };
 };
 
-const ofBuckets = (buckets: number): Drawing => ofCloses(closes.slice(0, buckets));
+const ofBuckets = (buckets: number): LineDrawing => ofCloses(closes.slice(0, buckets));
 
 const pointsText = (points: readonly PrintedPoint[]): string => points.map(({x, y}) => `${x},${y}`).join(' ');
 
