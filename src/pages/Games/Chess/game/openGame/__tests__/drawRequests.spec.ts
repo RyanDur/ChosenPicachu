@@ -1,7 +1,7 @@
 import {asyncSuccess, success} from '@ryandur/sand';
 import {store} from '@components/store';
 import {game, gameChange} from '@components/chess/game';
-import {DrawRequest} from '../../draws';
+import {DrawRequest, draws} from '../../draws';
 import {openGameStore} from '../openGameStore';
 import {openGameChange} from '../openGameChange';
 import {playerChoice} from '../playerChoice';
@@ -43,5 +43,73 @@ describe('a draw the player offers on Lichess', () => {
     open.dispatch(openGameChange.drawNotTaken({asked: 'offering', why: 'silent'}));
 
     expect(open.state.played.lastHappening).toEqual({type: 'standingTold'});
+  });
+});
+
+describe('a decline Lichess did not answer', () => {
+  const kingsPawn = {from: 'e2', to: 'e4'} as const;
+  const knight = {from: 'g8', to: 'f6'} as const;
+  const offered = {by: 'white', isPlayers: false} as const;
+
+  const declinedInSilence = () => {
+    const open = openGameStore({
+      opened: game.start,
+      isKept: false,
+      keep: () => success(undefined),
+      plays: () => asyncSuccess(undefined)
+    });
+    open.dispatch(openGameChange.followed({record: {moves: [kingsPawn]}, offered}));
+    open.dispatch(playerChoice.drawAsked({asked: 'declining'}));
+    open.dispatch(openGameChange.drawNotTaken({asked: 'declining', why: 'silent'}));
+    return open;
+  };
+
+  const saidOf = ({state}: ReturnType<typeof openGameStore>) => draws.said(state.draws, state.played.moves, 'iris_mori');
+
+  test('should be the player’s when Lichess sends the game without the offer', () => {
+    const open = declinedInSilence();
+
+    open.dispatch(openGameChange.followed({record: {moves: [kingsPawn]}}));
+
+    expect(saidOf(open)).toBe('You declined the draw.');
+  });
+
+  test('should not be said of an offer the player’s move turned down', () => {
+    const open = declinedInSilence();
+
+    open.dispatch(openGameChange.followed({record: {moves: [kingsPawn, knight]}, offered}));
+
+    expect(saidOf(open)).toBe('');
+  });
+
+  test('should not be said when their move and the offer’s end arrive together', () => {
+    const open = declinedInSilence();
+
+    open.dispatch(openGameChange.followed({record: {moves: [kingsPawn, knight]}}));
+
+    expect(saidOf(open)).toBe('');
+  });
+
+  test('should not be said beside their next offer when a move is taken back', () => {
+    const open = declinedInSilence();
+    open.dispatch(playerChoice.drawAsked({asked: 'declining'}));
+    open.dispatch(openGameChange.drawTaken({asked: 'declining'}));
+    open.dispatch(openGameChange.followed({record: {moves: [kingsPawn, knight]}}));
+    open.dispatch(openGameChange.followed({record: {moves: [kingsPawn, knight]}, offered}));
+
+    open.dispatch(openGameChange.followed({record: {moves: [kingsPawn]}, offered}));
+
+    expect(saidOf(open)).toBe('');
+    expect(draws.isOffered(open.state.draws, open.state.played.moves)).toBe(true);
+  });
+
+  test('should still be said when Lichess sends the offer once more after taking the decline', () => {
+    const open = declinedInSilence();
+    open.dispatch(playerChoice.drawAsked({asked: 'declining'}));
+    open.dispatch(openGameChange.drawTaken({asked: 'declining'}));
+
+    open.dispatch(openGameChange.followed({record: {moves: [kingsPawn]}, offered}));
+
+    expect(saidOf(open)).toBe('You declined the draw.');
   });
 });

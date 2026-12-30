@@ -1,6 +1,6 @@
-import {failure, success} from '@ryandur/sand';
-import {store} from '@components/store';
+import {failure} from '@ryandur/sand';
 import {game, gameChange, GameRecord} from '@components/chess/game';
+import {keptRecords} from '../__test_support/keptRecords';
 import {GameClock} from '../gameClock';
 import {keepFailures} from '../keepFailures';
 import {openGameStore} from '../openGameStore';
@@ -34,21 +34,15 @@ describe('a game this browser has no room for', () => {
 });
 
 const keptFrom = (moves: GameRecord['moves'], clock?: GameClock) => {
-  const kept = store<readonly GameRecord[], GameRecord>({
-    slice: {initial: [], reduce: (all, record) => [...all, record]}
-  });
+  const kept = keptRecords();
   const open = openGameStore({
     opened: game.comeBackTo({moves}),
     isKept: false,
     clock,
     now: () => 0,
-    keep: ({moves: played, ending}) => {
-      const record: GameRecord = {moves: played, ending};
-      kept.dispatch(record);
-      return success(undefined);
-    }
+    keep: kept.keep
   });
-  return {open, kept: () => kept.state};
+  return {open, kept};
 };
 
 describe('a game that ends before its first move', () => {
@@ -58,7 +52,7 @@ describe('a game that ends before its first move', () => {
     open.dispatch(gameChange.resigned(open.state.played));
 
     expect(open.state.played.ending).toEqual({type: 'resigned', side: 'white'});
-    expect(kept()).toEqual([]);
+    expect(kept.moves()).toEqual([]);
   });
 });
 
@@ -69,7 +63,7 @@ describe('a game whose player runs out of time', () => {
 
     open.dispatch(openGameChange.timePassed({at: 1000}));
 
-    expect(kept()).toEqual([{moves, ending: {type: 'ranOutOfTime', side: 'white', isDrawn: false}}]);
+    expect(kept.games()).toEqual([{moves, ending: {type: 'ranOutOfTime', side: 'white', isDrawn: false}}]);
   });
 });
 
@@ -90,7 +84,7 @@ describe('a pawn that becomes another piece', () => {
   test('should be kept once the player has chosen the piece', () => {
     const {kept} = promoted();
 
-    expect(kept().map(({moves}) => moves)).toEqual([[...before, {from: 'b7', to: 'a8', becomes: 'knight'}]]);
+    expect(kept.moves()).toEqual([[...before, {from: 'b7', to: 'a8', becomes: 'knight'}]]);
   });
 
   test('should count as a move made here', () => {

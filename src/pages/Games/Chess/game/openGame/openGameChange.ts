@@ -12,7 +12,7 @@ export type Followed = {
   readonly type: 'followed'; readonly record: GameRecord; readonly offered?: DrawReport['offered'];
 };
 export type OutMove = {readonly move: Move; readonly after: readonly Move[]};
-type NotPlayed = {readonly type: 'notPlayed'; readonly out: OutMove; readonly why: GameActionFailure};
+export type NotPlayed = {readonly type: 'notPlayed'; readonly out: OutMove; readonly why: GameActionFailure};
 type NotResigned = {readonly type: 'notResigned'; readonly why: GameActionFailure};
 type DrawTaken = {readonly type: 'drawTaken'; readonly asked: DrawRequest};
 export type DrawNotTaken = {
