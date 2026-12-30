@@ -31,4 +31,4 @@ const dress = ({table, store, order}: Pick<MountedTable, 'table' | 'store' | 'or
   }, () => order().forEach(column => undressColumn(table, column)));
 };
 
-export const columnWidths = {dress};
+export const headerShares = {dress};

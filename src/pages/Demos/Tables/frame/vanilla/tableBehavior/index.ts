@@ -6,7 +6,7 @@ export {sortMenus} from './sortMenus';
 export {wireParts} from './wireParts';
 export {measuredTable} from './measuredTable';
 export {moveReport} from './moveReport';
-export {columnWidths} from './columnWidths';
+export {headerShares} from './headerShares';
 export {numberCell} from './numberCell';
 export {frameRows} from './rows';
 export {cellMotion} from './cellMotion';

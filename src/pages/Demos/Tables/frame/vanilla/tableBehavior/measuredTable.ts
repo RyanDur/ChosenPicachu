@@ -1,5 +1,5 @@
 import {Maybe, maybe, not, some} from '@ryandur/sand';
-import {Measures} from '@components/DragSortableTable/model';
+import {PartSizes} from '@components/DragSortableTable/model';
 import {ownSizes} from '@components/DragSortableTable/measurement';
 import {namedSizes} from './namedSizes';
 import {mountedTable} from './mountedTable';
@@ -7,7 +7,7 @@ import {mountedTable} from './mountedTable';
 const widthOf = (controls: readonly Element[]): number =>
   controls.reduce((sum, control) => sum + ownSizes.width(control), 0);
 
-const controls = (header: Element): Measures['controls'][string] => {
+const controls = (header: Element): PartSizes['controls'][string] => {
   const buttons = [...header.querySelectorAll(':scope > button')];
   return {
     sort: widthOf(buttons.filter(button => not(button.hasAttribute('data-resize-handle')))),
@@ -23,7 +23,7 @@ type GrippedCell = {readonly cell: HTMLTableCellElement; readonly grip: Element}
 const grippedCellUnder = (table: HTMLTableElement, header: HTMLTableCellElement): Maybe<GrippedCell> =>
   firstCellUnder(table, header).mBind(cell => maybe(cell.querySelector('[data-row-grip]')).map(grip => ({cell, grip})));
 
-const of = (table: HTMLTableElement, order: readonly string[]): Measures => {
+const of = (table: HTMLTableElement, order: readonly string[]): PartSizes => {
   const headers = mountedTable.columnHeaders(table);
   return {
     headers: namedSizes(order, headers, header => some(ownSizes.header(header))),
