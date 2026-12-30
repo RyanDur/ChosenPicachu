@@ -102,8 +102,7 @@
   border-radius: var(--radius);
   background: var(--club);
 
-  &,
-  &:visited { color: var(--white); }
+  color: var(--white);
 
   &:focus-visible {
     outline: var(--hairline-x-2) solid var(--ring);
