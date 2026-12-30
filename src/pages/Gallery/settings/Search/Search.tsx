@@ -5,10 +5,10 @@ import {classes, PropsWithClassName} from '@components';
 import {useGallery} from '@pages/Gallery/wall';
 import {useSuggestions} from './useSuggestions';
 import {opening} from '@pages/Gallery/opening';
-import {useFollowsTheAddress} from '@pages/Gallery/useFollowsTheAddress';
+import {useFollowsTheAddress} from '@pages/Gallery/settings/fieldValues';
 import './Search.css';
-import searchIcon from '../../../assets/icons/search.svg?url';
-import resetIcon from '../../../assets/icons/reset.svg?url';
+import searchIcon from '../../../../assets/icons/search.svg?url';
+import resetIcon from '../../../../assets/icons/reset.svg?url';
 
 const wordsIn = (form: HTMLFormElement): string => {
   const words = new FormData(form).get('gallery-search');

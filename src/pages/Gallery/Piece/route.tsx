@@ -4,7 +4,7 @@ import {Paths} from '@navigation';
 import {Header, Listing} from '@page';
 import {useEasel} from '@pages/Gallery/ArtPiece/easel';
 import {GalleryProviders} from '@pages/Gallery/GalleryProviders';
-import {Search} from '@pages/Gallery/Search';
+import {Search} from '@pages/Gallery/settings/Search';
 import {galleryListing} from '@pages/Gallery';
 import {ArtPiece} from '@pages/Gallery/ArtPiece';
 import {GalleryError} from '../GalleryError';

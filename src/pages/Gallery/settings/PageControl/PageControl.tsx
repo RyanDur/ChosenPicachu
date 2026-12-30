@@ -2,8 +2,7 @@ import {SubmitEvent, useId} from 'react';
 import {Maybe, maybe, not, nothing, some} from '@ryandur/sand';
 import {useGallery} from '@pages/Gallery/wall';
 import {pages} from '@pages/Gallery/pages';
-import {numberField} from '@pages/Gallery/numberField';
-import {useFollowsTheAddress} from '@pages/Gallery/useFollowsTheAddress';
+import {numberField, useFollowsTheAddress} from '@pages/Gallery/settings/fieldValues';
 import {limits} from '@pages/Gallery/limits';
 import './PageControl.css';
 

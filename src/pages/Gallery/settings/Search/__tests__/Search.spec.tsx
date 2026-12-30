@@ -15,7 +15,7 @@ import {
 import {artGallery} from '@pages/Gallery/ArtGallery/__test_support';
 import {limits} from '@pages/Gallery/limits';
 import {galleryNav} from '@pages/Gallery/GalleryNav/__test_support';
-import {search} from '@pages/Gallery/Search/__test_support';
+import {search} from '@pages/Gallery/settings/Search/__test_support';
 import {HTTPError} from '@transport';
 
 describe('search', () => {
