@@ -9,7 +9,7 @@ import {useChessGame} from '../../game';
 import {chessPlaces, useMovesCard} from '../../chessAddress';
 import {gameMenuCloseProps} from './gameMenuCloseProps';
 import {gameMenuId} from './gameMenuId';
-import {gameSetUp} from '../../gameSetUp';
+import {gameKind} from '../../gameKind';
 import {MenuPick, menuChoices, useMenuChoice} from '../menuChoice';
 import {useComputerGame} from '../../computerGameStart';
 import './GameMenu.css';
@@ -20,7 +20,7 @@ export const GameMenu: FC = () => {
   const {kind, played, reading, isResigning, resigns, draw, dispatch} = useChessGame();
   const {whenSignedIn} = usePlayer();
   const {shown} = useMovesCard();
-  const playedHere = gameSetUp.isPlayedHere(kind);
+  const playedHere = gameKind.isPlayedHere(kind);
   const {asksFor} = useComputerGame();
   const {choice, dispatch: dispatchChoice} = useMenuChoice();
   const chooses = (chose: MenuPick) => (): void => dispatchChoice(menuChoices.chosen({chose}));

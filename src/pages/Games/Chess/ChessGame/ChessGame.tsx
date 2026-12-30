@@ -1,9 +1,10 @@
 import {FC} from 'react';
-import {maybe} from '@ryandur/sand';
+import {maybe, not} from '@ryandur/sand';
 import {classes} from '@components';
 import {game, Game} from '@components/chess';
 import {useChessGame} from '../game';
-import {gameSetUp} from '../gameSetUp';
+import {gameKind} from '../gameKind';
+import {gameWords} from '../gameWords';
 import {ChessSides} from './ChessSides';
 import {MovesCardStandIn} from './MovesCardStandIn';
 import {ChessBoard} from './ChessBoard';
@@ -28,8 +29,9 @@ export const ChessGame: FC = () => {
       focusOnTheBoard.sends(from);
     });
   };
-  return <section ref={region.keeps} className={classes.of('chess-game', gameSetUp.namesAround(kind))}
-    id={chessPlaces.gameRegion} tabIndex={-1} aria-label={gameSetUp.regionName(kind)}>
+  return <section ref={region.keeps}
+    className={classes.of('chess-game', not(gameKind.isPlayedHere(kind)) && 'names-around-the-board')}
+    id={chessPlaces.gameRegion} tabIndex={-1} aria-label={gameWords.regionName(kind)}>
     <ChessSides/>
     <ChessBoard/>
     <GameStepper/>

@@ -6,7 +6,7 @@ import {Clock, TimeLeft, timeLeftText} from '@components/chess/clock';
 import {Side} from '@components/chess';
 import {useChessGame} from '../../game';
 import {gameClock} from '../../game/openGame';
-import {gameSetUp} from '../../gameSetUp';
+import {gameWords} from '../../gameWords';
 
 type Standing = 'waiting' | 'running' | 'low' | 'out';
 
@@ -30,7 +30,7 @@ export const SideClock: FC<{side: Side}> = ({side}) => {
     if (not(reading.isToMove(side) && gameClock.isRunning(played))) return 'waiting';
     return milliseconds <= lowInMilliseconds ? 'low' : 'running';
   };
-  return has(clock) && <span role="timer" aria-label={gameSetUp.clockNamed(kind, side)}
+  return has(clock) && <span role="timer" aria-label={gameWords.clockNamed(kind, side)}
     className={classes.of('side-clock rounded-corners steady-figures',
       clockLook[standing(millisecondsOn(clock, side, timeLeft))])}>{
       timeLeftText.onTheClock(clock, side, timeLeft)}</span>;

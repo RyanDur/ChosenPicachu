@@ -2,7 +2,7 @@ import {FC, PropsWithChildren, useEffect, useEffectEvent, useMemo, useReducer} f
 import {has, maybe, not} from '@ryandur/sand';
 import {lichessGameId, usePlayer} from '@components/lichess';
 import {GameNews} from '@components/lichess/followedGame';
-import {gameSetUp} from '../../gameSetUp';
+import {gameKind} from '../../gameKind';
 import {useKeptGames} from '../../keptGames';
 import {useBoardId} from '../../chessAddress';
 import {followedGameState} from './followedGameState';
@@ -20,7 +20,7 @@ export const FollowedGameProvider: FC<PropsWithChildren> = ({children}) => {
   const isOnLichess = not(isAnothers(id))
     && typeOf(id).map(type => type === 'online').orElse(lichessGameId.isWrittenLikeOne(id));
   const follows = isOnLichess && has(player);
-  const opponent = gameOn(id).mBind(gameSetUp.personAcross);
+  const opponent = gameOn(id).mBind(gameKind.personAcross);
   const [held, dispatch] = useReducer(followedGameState.reduce, followedGameState.initial);
   const hears = (news: GameNews): void => dispatch(followedGameState.told({asked: {id, player}, news}));
 
