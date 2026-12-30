@@ -5,7 +5,7 @@ import {worldBuild} from '../../world';
 import {WidenedColumnsTable} from './WidenedColumnsTable';
 import {widenedColumnsFrame} from './vanilla';
 import {
-  ReadyFrameGate, FrameStateProvider, FrameSourceContext, PendingFrameGate, ReaderChoicesContext, useAddressedChoices
+  ReadyFrameGate, FrameFactsProvider, FrameSourceContext, PendingFrameGate, ReaderChoicesContext, useAddressedChoices
 } from '../../frame';
 import {TableFrame} from '../../frame/TableFrame';
 import {columnSort} from '../../ordering';
@@ -25,12 +25,12 @@ export const WidenedColumnsTableBuild: FC<PropsWithChildren> = ({children}) => {
     {worldBuild.of(useControls().world, {
       react: () => <WidenedColumnsTable>{children}</WidenedColumnsTable>,
       vanilla: () => <ReaderChoicesContext value={choices}><FrameSourceContext value={widenedColumnsFrame}>
-        <FrameStateProvider>
+        <FrameFactsProvider>
           <TableFrame>
             <PendingFrameGate><WidenedColumnsTable>{children}</WidenedColumnsTable></PendingFrameGate>
             <ReadyFrameGate>{children}</ReadyFrameGate>
           </TableFrame>
-        </FrameStateProvider>
+        </FrameFactsProvider>
       </FrameSourceContext></ReaderChoicesContext>
     })}
     <Explainer>

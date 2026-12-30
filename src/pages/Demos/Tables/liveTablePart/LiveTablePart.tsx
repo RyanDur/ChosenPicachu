@@ -40,9 +40,9 @@ import tradesFactsPath from '../tradesFacts/tradesFacts.ts?path';
 import tradesHeldMessagePath from '../tradesFacts/tradesHeldMessage.ts?path';
 import tradesAskedMessagePath from '../tradesFacts/tradesAskedMessage.ts?path';
 import tableFramePath from '../frame/TableFrame/TableFrame.tsx?path';
-import frameStateProviderPath from '../frame/FrameStateProvider.tsx?path';
-import frameStateChangePath from '../frame/frameStateChange.ts?path';
-import frameStatePath from '../frame/frameState.ts?path';
+import frameFactsProviderPath from '../frame/FrameFactsProvider.tsx?path';
+import frameFactsChangePath from '../frame/frameFactsChange.ts?path';
+import frameFactsPath from '../frame/frameFacts.ts?path';
 import tableFigurePath from '../TableFigure/TableFigure.tsx?path';
 import tableFigureCssPath from '../TableFigure/TableFigure.css?path';
 import tradesHeldCountPath from '../builds/LiveTable/LiveTableBuild/TradesHeldCount.tsx?path';
@@ -282,7 +282,7 @@ const workingCode: Record<World, readonly string[]> = {
     stillSnapshotPath, ...marketCode, tableBuildCssPath, tableRoomCssPath, tickingCssPath, tableFigureCssPath,
     tradePathCssPath, surfaceCss.path],
   vanilla: [tableBuildPath, frameTradesProviderPath, ...tradesFactsCode, tradesHeldMessagePath, tradesAskedMessagePath,
-    tableFramePath, frameStateProviderPath, frameStateChangePath, frameStatePath, tableFigurePath, ...tradePathCode,
+    tableFramePath, frameFactsProviderPath, frameFactsChangePath, frameFactsPath, tableFigurePath, ...tradePathCode,
     tradesHeldCountPath, liveHtmlPath, liveScriptPath, fillSource.path, numberCellSource.path, ...marketCode,
     marketRefusalPath, marketTroublePath, tableBuildCssPath, tableRoomCssPath, tickingCssPath, tableFigureCssPath,
     tradePathCssPath, surfaceCss.path]
