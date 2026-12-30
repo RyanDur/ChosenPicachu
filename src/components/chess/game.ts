@@ -358,7 +358,7 @@ const read = (played: Game, replayPoint?: ReplayPoint): Reading => {
     isWonBy: asked => winner.map(won => won === asked).orElse(false),
     isDrawn: () => ending.map(endings.isDraw).orElse(false),
     said: () => said,
-    endingSaidOf: players => ending.map(reached => endings.saidOf(reached, players)),
+    endingSaidOf: players => ending.map(recorded => endings.saidOf(recorded, players)),
     heard: () => heardOf(shown, bySide(canClaimADraw ? `${said}. ${claimSaid}` : said)),
     heardIn: voice => heardOf(shown, voice),
     canClaimADraw: () => canClaimADraw,
