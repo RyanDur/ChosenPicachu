@@ -11,7 +11,7 @@ export type Minute = {
   kind: 'fetched' | 'live' | 'dropped';
 };
 
-type Joined = {
+type JoinedHistory = {
   minutes: readonly Minute[];
   fetchedCount: number;
   liveCount: number;
@@ -60,7 +60,7 @@ const joinWith: Record<RequestWritten, typeof candles.mergeLive> = {
   'typescript-alone': plainHistory.mergeLive
 };
 
-const joined = (past: Past, requestWritten: RequestWritten, arrived: number): Joined => {
+const joined = (past: Past, requestWritten: RequestWritten, arrived: number): JoinedHistory => {
   const seed = seeds[requestWritten][past];
   const liveCandles = liveCandlesFrom(arrived);
   const meetAt = maybe(liveCandles[0]).map(({openedAt}) => openedAt);
@@ -81,4 +81,4 @@ const joined = (past: Past, requestWritten: RequestWritten, arrived: number): Jo
 const clockTime = (openedAt: number): string =>
   new Date(openedAt).toLocaleTimeString('en-US', {hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'UTC'});
 
-export const thePast = {seeds, shown, joined, clockTime};
+export const tradeHistory = {seeds, shown, joined, clockTime};

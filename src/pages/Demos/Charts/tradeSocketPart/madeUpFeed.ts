@@ -4,15 +4,15 @@ import {coinbase, Trade} from '@components/market';
 import {plainCoinbase} from '@components/market/plainTypeScript';
 import {ChecksWritten} from '../../readerSettings';
 
-type WrongOnPurpose = 'notJson' | 'notAMatch' | 'noPrice' | 'priceNotANumber';
+type PlantedFault = 'notJson' | 'notAMatch' | 'noPrice' | 'priceNotANumber';
 
 export type MadeUpMessage = {
   at: number;
   text: string;
-  wrong?: WrongOnPurpose;
+  wrong?: PlantedFault;
 };
 
-const inTurn: readonly WrongOnPurpose[] = ['notJson', 'notAMatch', 'noPrice', 'priceNotANumber'];
+const inTurn: readonly PlantedFault[] = ['notJson', 'notAMatch', 'noPrice', 'priceNotANumber'];
 
 const theOpening = Date.UTC(2026, 11, 3, 9);
 
@@ -25,14 +25,14 @@ const aMatch = (at: number): Record<string, string | number> => ({
   time: new Date(theOpening + at * 20_000).toISOString()
 });
 
-const written: Record<WrongOnPurpose, (at: number) => string> = {
+const written: Record<PlantedFault, (at: number) => string> = {
   notJson: () => '<html lang="en">502 Bad Gateway</html>',
   notAMatch: () => JSON.stringify({type: 'subscriptions', channels: []}),
   noPrice: at => JSON.stringify({...aMatch(at), price: undefined}),
   priceNotANumber: at => JSON.stringify({...aMatch(at), price: 'n/a'})
 };
 
-const wrongAt = (at: number): Maybe<WrongOnPurpose> =>
+const wrongAt = (at: number): Maybe<PlantedFault> =>
   at % 5 === 4 ? maybe(inTurn[Math.floor(at / 5) % inTurn.length]) : nothing();
 
 const messageAt = (at: number): MadeUpMessage => wrongAt(at)
@@ -69,14 +69,14 @@ const passedWords = ['parsed as JSON', 'has a match’s fields', 'its numbers ar
 const passesEveryCheck = (text: string, checksWritten: ChecksWritten): boolean =>
   checksPassed(text, checksWritten) === passedWords.length;
 
-const stoppedWords: Record<WrongOnPurpose, string> = {
+const stoppedWords: Record<PlantedFault, string> = {
   notJson: 'did not parse as JSON',
   notAMatch: 'is not a match',
   noPrice: 'has no price',
   priceNotANumber: 'its price is not a number'
 };
 
-const reasons: Record<WrongOnPurpose, string> = {
+const reasons: Record<PlantedFault, string> = {
   notJson: 'dropped: it is not JSON',
   notAMatch: 'dropped: it is not a match',
   noPrice: 'dropped: it has no price',

@@ -1,2 +1,2 @@
 export {TradeHistoryPart} from './TradeHistoryPart';
-export {thePast} from './thePast';
+export {tradeHistory} from './tradeHistory';

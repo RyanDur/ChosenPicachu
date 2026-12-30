@@ -1,8 +1,8 @@
 import {unions} from '@components/unions';
 import {chartKinds} from '../../chartKinds';
-import {LeftOut} from '../../desk';
+import {DeskOmission} from '../../desk';
 
-const sentenceOf = (omission: LeftOut): string => unions.caseOf(omission, {
+const sentenceOf = (omission: DeskOmission): string => unions.caseOf(omission, {
   unknown: ({entry}): string => `“${entry}” isn’t a chart.`,
   repeat: ({kind}): string => `${chartKinds.names[kind]} was already on the desk.`,
   unknownPeriod: ({kind, period}): string =>
@@ -12,7 +12,7 @@ const sentenceOf = (omission: LeftOut): string => unions.caseOf(omission, {
 });
 
 type Omissions = {
-  said: (leftOut: readonly LeftOut[]) => string;
+  said: (leftOut: readonly DeskOmission[]) => string;
 };
 
 export const omissions: Omissions = {

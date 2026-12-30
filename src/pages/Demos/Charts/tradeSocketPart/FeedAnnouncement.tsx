@@ -4,8 +4,8 @@ import {feed} from './feed';
 import {useFeed} from './useFeed';
 
 export const FeedAnnouncement: FC = () => {
-  const [{announced}] = useFeed();
+  const [{announcement}] = useFeed();
   return <output className="off-screen" aria-label="what the feed kept">
-    {announced.mBind(snapshot => maybe(snapshot.counts).map(counts => feed.said(counts, snapshot.connection))).orElse('')}
+    {announcement.mBind(snapshot => maybe(snapshot.counts).map(counts => feed.said(counts, snapshot.connection))).orElse('')}
   </output>;
 };

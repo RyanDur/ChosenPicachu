@@ -2,7 +2,7 @@ import {has, Maybe, not, nothing, some} from '@ryandur/sand';
 import {reducers} from '@components/store';
 import {ChartTravelChange} from './chartTravelChange';
 
-type Pushed = Readonly<Record<number, 'up' | 'down'>>;
+type PushDirections = Readonly<Record<number, 'up' | 'down'>>;
 
 export type Seating = {readonly to: number; readonly count: number};
 
@@ -20,7 +20,7 @@ export type ChartTravelState = {
   readonly lift: Maybe<Lift>;
   readonly pointerYAtLastSeat: number;
   readonly heldHeight: number;
-  readonly pushed: Pushed;
+  readonly pushed: PushDirections;
   readonly seated: Maybe<Seating>;
   readonly placed: Maybe<Placing>;
   readonly landing: Maybe<Landing>;
@@ -31,7 +31,7 @@ const initial: ChartTravelState = {
   seated: nothing(), placed: nothing(), landing: nothing()
 };
 
-const atRest = (pushed: Pushed, at: number): boolean => not(has(pushed[at]));
+const atRest = (pushed: PushDirections, at: number): boolean => not(has(pushed[at]));
 
 const stillAt = (aloft: Maybe<number>, held: number): boolean => aloft.map(at => at === held).orElse(false);
 

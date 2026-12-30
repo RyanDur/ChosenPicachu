@@ -15,7 +15,7 @@ const pages: readonly ChartPage[] = [openASocket, joinThePast, groupTradesIntoBu
 
 const all: readonly ChartPart[] = [drawTheChart, ...pages];
 
-type Told = {
+type PartOverview = {
   says: string;
 };
 
@@ -27,7 +27,7 @@ const names: Record<ChartPart, string> = {
   [theWorkspace]: 'The workspace'
 };
 
-const told: Record<ChartPart, Told> = {
+const overviews: Record<ChartPart, PartOverview> = {
   [drawTheChart]: {says: 'A few closing prices become a line you read at a glance, with no charting library.'},
   [openASocket]: {
     says: 'A live chart starts with a connection to the exchange, and nothing it sends is trusted until it has been '
@@ -68,6 +68,6 @@ const address = (part: ChartPart): string => addresses[part];
 const shownAt = (pathname: string): Maybe<ChartPage> => maybe(pages.find(page => pathname === address(page)));
 
 export const chartsBook = {
-  drawTheChart, openASocket, joinThePast, groupTradesIntoBuckets, theWorkspace, all, names, told, address, shownAt,
+  drawTheChart, openASocket, joinThePast, groupTradesIntoBuckets, theWorkspace, all, names, overviews, address, shownAt,
   previous, next, ordinalOf, numbered
 };

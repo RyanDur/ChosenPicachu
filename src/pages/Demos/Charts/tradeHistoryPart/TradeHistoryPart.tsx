@@ -16,7 +16,7 @@ import {RequestChoice} from './RequestChoice';
 import {MinuteBoxes} from './MinuteBoxes';
 import {PastResult} from './PastResult';
 import {PastListing} from './PastListing';
-import {thePast} from './thePast';
+import {tradeHistory} from './tradeHistory';
 import {PeriodListing} from './PeriodListing';
 import {periodListingHeadingId} from './periodListingHeadingId';
 import '../../PartPage.css';
@@ -62,13 +62,13 @@ const PastFoot: FC = () => useControls().past === 'fetched'
   ? <p className="paragraph"><strong className="bold">{`${exhibitName}.`}</strong> Fetched candles on the left, live
     ones after them, and the fetched candles the join dropped at the end, dashed, while their minutes are drawn.</p>
   : <p className="paragraph"><strong className="bold">{`${exhibitName}.`}</strong> Only live candles, up to the
-    newest {thePast.shown}.</p>;
+    newest {tradeHistory.shown}.</p>;
 
 export const TradeHistoryPart: FC = () =>
   <OpeningMessageCountContext.Provider value={9}>
     <CurrentPartContext value={chartsBookPlace.partOf(chartsBook.joinThePast)}><PartSection>
       <PartBody>
-        <PartOpening><p className="paragraph">{chartsBook.told[chartsBook.joinThePast].says}</p></PartOpening>
+        <PartOpening><p className="paragraph">{chartsBook.overviews[chartsBook.joinThePast].says}</p></PartOpening>
         <section className="part-demo"><FeedProvider>
           <Exhibit name={exhibitName}>
             <PastSection/>

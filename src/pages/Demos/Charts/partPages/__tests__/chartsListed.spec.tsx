@@ -70,6 +70,6 @@ describe('the charts parts list', () => {
 
     const entry = partsPanel.entryOf(await partsPanel.find(), 'Group trades into buckets, and let the script set the numbers');
 
-    expect(explanation.saying(entry, chartsBook.told[chartsBook.groupTradesIntoBuckets].says)).toBeInTheDocument();
+    expect(explanation.saying(entry, chartsBook.overviews[chartsBook.groupTradesIntoBuckets].says)).toBeInTheDocument();
   });
 });

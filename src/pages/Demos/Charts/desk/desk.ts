@@ -11,7 +11,7 @@ type Omission =
   | {readonly type: 'unknownPeriod'; readonly kind: ChartKind; readonly period: string}
   | {readonly type: 'noPeriods'; readonly kind: ChartKind};
 
-export type LeftOut = Omission | {readonly type: 'noneSeated'};
+export type DeskOmission = Omission | {readonly type: 'noneSeated'};
 
 const periodNamed = (name?: string): Maybe<Period> => maybe(Object.values(Period).find(offered => offered === name));
 
@@ -65,7 +65,7 @@ const dealt = (charts: string): readonly Seat[] => {
   return has(seats) ? seats : [{kind: 'price', period: Period.hour}];
 };
 
-const leftOut = (charts: string): readonly LeftOut[] => {
+const leftOut = (charts: string): readonly DeskOmission[] => {
   const {seats, omitted} = reading(charts);
   return has(omitted) && not(has(seats)) ? [...omitted, {type: 'noneSeated'}] : omitted;
 };

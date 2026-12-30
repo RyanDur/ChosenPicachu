@@ -22,15 +22,15 @@ export const DeskListing: FC = () =>
       <pre className="snippet listing"><code><InkedLines label="TS" lines={[
         ...carve.unit(deskSource, 'export type Seat ='), lines.blank,
         ...carve.unit(deskSource, 'type Omission ='), lines.blank,
-        ...carve.unit(deskSource, 'export type LeftOut ='), lines.blank,
+        ...carve.unit(deskSource, 'export type DeskOmission ='), lines.blank,
         ...carve.unit(deskSource, 'type Seating ='), lines.blank,
         ...carve.unit(deskSource, 'type Reading =')
       ]}/></code></pre>
       <PieceNote when={pieceRuns.never}>The types. A
         seat is one chart on the desk: which chart it is, and how much time it covers. An omission is something in
         the link the page left out, and why: a name it doesn’t know, a chart named again, a period it doesn’t know,
-        or a period for a chart that has none. LeftOut adds one more reason: no chart was seated at all. A seating is
-        a seat and the omission its entry earned, if any. A reading is every seat with every omission.</PieceNote>
+        or a period for a chart that has none. DeskOmission adds one more reason: no chart was seated at all. A seating
+        is a seat and the omission its entry earned, if any. A reading is every seat with every omission.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
       <pre className="snippet listing"><code><InkedLines label="TS" lines={[

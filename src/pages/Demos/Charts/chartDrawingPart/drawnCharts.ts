@@ -13,7 +13,7 @@ const theSameBuckets = 'The same buckets of trades, drawn as the chart this tuto
 
 export const drawnCharts: Record<ChartKind, DrawnChart> = {
   price: {
-    opening: chartsBook.told[chartsBook.drawTheChart].says,
+    opening: chartsBook.overviews[chartsBook.drawTheChart].says,
     exhibitName: 'A line through the closing prices',
     foot: 'Each point is one bucket of trades, at its close.'
   },

@@ -8,7 +8,7 @@ import {pieMeasures, pieShapes, SideWedge} from '../../Pie';
 import {useBuckets, BucketButtons, BucketCountsCaption} from '../buckets';
 import {scriptInTenths, listingLines, listingNotes} from '../listing';
 import {customPropertiesTaughtAt} from '@pages/Demos/Accordions/partPages';
-import {printed} from '../drawings';
+import {printedNumber} from '../drawings';
 import {DemoLink} from '@pages/Demos/DemoLink';
 
 const {changesWithTheBucket, neverChanges} = listingNotes;
@@ -17,12 +17,12 @@ const {size, radius, depth, partingGap, lowering} = pieMeasures;
 
 const pushedOut = (wedge: SideWedge): string => {
   const {dx, dy} = pieShapes.explodedBy(wedge, partingGap);
-  return `style="--explode-x: ${printed.tenths(dx)}px; --explode-y: ${printed.tenths(dy)}px;">`;
+  return `style="--explode-x: ${printedNumber.tenths(dx)}px; --explode-y: ${printedNumber.tenths(dy)}px;">`;
 };
 
-const turnedTo = (wedge: SideWedge): string => printed.tenths(pieShapes.degrees(wedge.from));
+const turnedTo = (wedge: SideWedge): string => printedNumber.tenths(pieShapes.degrees(wedge.from));
 
-const sweep = (wedge: SideWedge): string => printed.tenths(pieShapes.degrees(wedge.to - wedge.from));
+const sweep = (wedge: SideWedge): string => printedNumber.tenths(pieShapes.degrees(wedge.to - wedge.from));
 
 const HtmlListing: FC = () => {
   const [bought, sold] = useBuckets().pie.cut;
@@ -76,7 +76,7 @@ const HtmlListing: FC = () => {
         `             viewBox="0 ${-radius} ${radius} ${2 * radius}">`,
         '          <path class="half"',
         `            d="M 0 0 L 0 ${-radius} A ${radius} ${radius} 0 0 1 0 ${radius} Z"`,
-        `            style="--swing: ${printed.tenths(opening)}deg;"/>`,
+        `            style="--swing: ${printedNumber.tenths(opening)}deg;"/>`,
         '        </svg>'
       ])}/></code></pre>
       <PieceNote when={changesWithTheBucket}>A drawing inside the drawing. It shows only what falls inside its box, so
@@ -89,7 +89,7 @@ const HtmlListing: FC = () => {
       <pre className="snippet listing"><code><InkedLines label="HTML" lines={listingLines.plain([
         `        <svg x="${-radius}" y="${-radius}" width="${radius}" height="${2 * radius}"`,
         `             viewBox="${-radius} ${-radius} ${radius} ${2 * radius}">`,
-        `          <path class="half" d="…" style="--swing: ${printed.tenths(closing)}deg;"/>`,
+        `          <path class="half" d="…" style="--swing: ${printedNumber.tenths(closing)}deg;"/>`,
         '        </svg>',
         '      </g>',
         '    </g>',
