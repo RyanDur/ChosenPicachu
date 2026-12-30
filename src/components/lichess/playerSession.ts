@@ -327,10 +327,10 @@ export const playerSession = (
   const readsChat = (
     {game: {id, lichess}, tell, leaving}: ChatFollower
   ): Result.Async<readonly NamedLine[], ChatReadFailure | 'withheld'> => isChildAccount(lichess)
-    .onSuccess(isWithheld => {
-      if (not(isWithheld || leaving.aborted)) tell({type: 'chatAskedFor'});
+    .onSuccess(isChild => {
+      if (not(isChild || leaving.aborted)) tell({type: 'chatAskedFor'});
     })
-    .mBind(isWithheld => isWithheld
+    .mBind(isChild => isChild
       ? asyncFailure<ChatReadFailure | 'withheld', readonly NamedLine[]>('withheld')
       : readsAsPlayer<readonly NamedLine[], ReadFailure>(({token}) =>
         gameChat.read({lichessRequests, lichess, token, id, leaving})));
