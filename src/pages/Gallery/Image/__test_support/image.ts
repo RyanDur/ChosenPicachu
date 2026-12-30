@@ -1,11 +1,11 @@
 import {screen} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
-type Shown = {title: string; alt: string};
+type ShownImage = {title: string; alt: string};
 
 const loading = {name: 'loading'};
 
-export const image = ({title, alt}: Shown) => ({
+export const image = ({title, alt}: ShownImage) => ({
   loading: (): HTMLElement => screen.getByRole('progressbar', loading),
   loadingIfAny: (): HTMLElement | null => screen.queryByRole('progressbar', loading),
   picture: (): HTMLElement => screen.getByAltText(alt),

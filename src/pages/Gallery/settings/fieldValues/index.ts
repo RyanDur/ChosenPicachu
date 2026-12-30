@@ -1,2 +1,2 @@
 export {numberField} from './numberField';
-export {useFollowsTheAddress} from './useFollowsTheAddress';
+export {useAddressFieldRef} from './useAddressFieldRef';

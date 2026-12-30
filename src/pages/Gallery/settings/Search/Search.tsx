@@ -1,11 +1,11 @@
 import {FC, SubmitEvent, useId} from 'react';
 import {has, maybe} from '@ryandur/sand';
-import {useGalleryLinks, useOnTheGallery} from '@pages/Gallery/galleryLinks';
+import {useGalleryLinks, useGalleryPresence} from '@pages/Gallery/galleryLinks';
 import {classes, PropsWithClassName} from '@components';
 import {useGallery} from '@pages/Gallery/wall';
 import {useSuggestions} from './useSuggestions';
 import {opening} from '@pages/Gallery/opening';
-import {useFollowsTheAddress} from '@pages/Gallery/settings/fieldValues';
+import {useAddressFieldRef} from '@pages/Gallery/settings/fieldValues';
 import './Search.css';
 import searchIcon from '../../../../assets/icons/search.svg?url';
 import resetIcon from '../../../../assets/icons/reset.svg?url';
@@ -22,7 +22,7 @@ export const Search: FC<PropsWithClassName> = ({className}) => {
   const searched = maybe(search).orElse('');
   const query = useId();
   const options = useId();
-  const onTheGallery = useOnTheGallery();
+  const onTheGallery = useGalleryPresence();
 
   const submitted = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -41,7 +41,7 @@ export const Search: FC<PropsWithClassName> = ({className}) => {
     <form className="search-form" onSubmit={submitted}>
       <label className="query-label field next-approached ellipsis bold" htmlFor={query}>Search</label>
       <input type="search" name="gallery-search" autoComplete="off" list={options} id={query}
-        ref={useFollowsTheAddress(searched)} defaultValue={searched}
+        ref={useAddressFieldRef(searched)} defaultValue={searched}
         className="query bare card borderless"
         onInput={event => typed(event.currentTarget.value)}/>
       <button className="reset-query button icon-button borderless field attentive reachable" type="reset"

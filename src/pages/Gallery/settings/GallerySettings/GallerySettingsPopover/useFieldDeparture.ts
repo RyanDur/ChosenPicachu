@@ -3,11 +3,11 @@ import {not} from '@ryandur/sand';
 import {usePageFocus} from '@page';
 import {useSettingsExit} from './useSettingsExit';
 
-type Sent = (send: (field: HTMLInputElement) => void) => (event: FocusEvent<HTMLInputElement>) => void;
+type FieldDeparture = (send: (field: HTMLInputElement) => void) => (event: FocusEvent<HTMLInputElement>) => void;
 
 // A browser blurs the focused field when the whole window loses focus, as when a phone reader switches apps, and when
 // the settings hide on Back or past a phone, which give the focus back to their button
-export const useLeftForThePage = (): Sent => {
+export const useFieldDeparture = (): FieldDeparture => {
   const pageHasFocus = usePageFocus();
   const leaving = useSettingsExit();
   return send => event => {

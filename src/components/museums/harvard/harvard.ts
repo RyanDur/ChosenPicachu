@@ -9,7 +9,7 @@ import {environment, queryString} from '@transport';
 import {AllArt, Art, Availability, SearchOptions} from '@components/museums/answers';
 import {decoded} from '@transport';
 import {http} from '@transport';
-import {GetAllArtRequest, SearchArtRequest} from '@components/museums/requests';
+import {AllArtQuery, SearchOptionsQuery} from '@components/museums/requests';
 import {artFields} from '@components/museums/artFields';
 
 const fields = ['id', 'title', 'people', 'primaryimageurl'].join();
@@ -19,7 +19,7 @@ const baseQueryString = {
 const withImages = (search?: string) =>
   [has(search) && `(${search})`, 'imagepermissionlevel:0', '_exists_:primaryimageurl'].filter(Boolean).join(' AND ');
 
-const searched = ({page, search, size}: GetAllArtRequest) => http
+const searched = ({page, search, size}: AllArtQuery) => http
   .get(`${environment.harvardDomain}${queryString.from({
     q: withImages(search),
     page,
@@ -28,7 +28,7 @@ const searched = ({page, search, size}: GetAllArtRequest) => http
   .mBind(decoded.by(harvardSchema.allArt));
 
 export const harvard = {
-  allArt: (request: GetAllArtRequest) => searched(request)
+  allArt: (query: AllArtQuery) => searched(query)
     .map(({info, records}: HarvardAllArtResponse): AllArt => ({
       pagination: {
         total: info.totalrecords,
@@ -45,7 +45,7 @@ export const harvard = {
     .mBind(decoded.by(harvardSchema.art))
     .map(harvardArtToArt),
 
-  searchOptions: ({search, count}: SearchArtRequest) => http
+  searchOptions: ({search, count}: SearchOptionsQuery) => http
     .get(`${environment.harvardDomain}${queryString.from({
       title: search,
       fields: 'title',

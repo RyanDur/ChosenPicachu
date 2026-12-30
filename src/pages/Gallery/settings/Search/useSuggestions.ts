@@ -35,13 +35,13 @@ const nextDraft = reducers.from<Draft, DraftChange>({
   cleared: (): Draft => blank
 });
 
-type Asked = {cancel: () => void};
+type CancelableCall = {cancel: () => void};
 
-const afterAPause = (ask: () => Asked): () => void => {
+const afterAPause = (ask: () => CancelableCall): () => void => {
   const movedOn = new AbortController();
   const pause = setTimeout(() => {
-    const asked = ask();
-    movedOn.signal.addEventListener('abort', () => asked.cancel());
+    const call = ask();
+    movedOn.signal.addEventListener('abort', () => call.cancel());
   }, suggestionPause);
   return () => {
     clearTimeout(pause);

@@ -9,7 +9,7 @@ import {
 } from './clevelandSchema';
 import {decoded, environment, http, queryString} from '@transport';
 import {AllArt, Art, Availability, SearchOptions} from '@components/museums/answers';
-import {GetAllArtRequest, SearchArtRequest} from '@components/museums/requests';
+import {AllArtQuery, SearchOptionsQuery} from '@components/museums/requests';
 import {artFields} from '@components/museums/artFields';
 
 const clevelandFields = ['id', 'title', 'creators', 'tombstone', 'images'].join();
@@ -35,7 +35,7 @@ const toPiece = (record: ClevelandRecord): Art => ({
   altText: record.title
 });
 
-const searched = ({page, search, size}: GetAllArtRequest) => http
+const searched = ({page, search, size}: AllArtQuery) => http
   .get(`${environment.clevelandDomain}/${queryString.from({
     q: search,
     skip: (page - 1) * size,
@@ -46,12 +46,12 @@ const searched = ({page, search, size}: GetAllArtRequest) => http
   .mBind(decoded.by(clevelandSchema.allArt));
 
 export const cleveland = {
-  allArt: (request: GetAllArtRequest) => searched(request)
+  allArt: (query: AllArtQuery) => searched(query)
     .map(({info, data}: ClevelandAllArtResponse): AllArt => ({
       pagination: {
         total: info.total,
-        limit: request.size,
-        totalPages: Math.ceil(info.total / request.size)
+        limit: query.size,
+        totalPages: Math.ceil(info.total / query.size)
       },
       pieces: data.map(toPiece)
     })),
@@ -63,7 +63,7 @@ export const cleveland = {
     .mBind(decoded.by(clevelandSchema.art))
     .map(({data}: ClevelandArtResponse): Art => toPiece(data)),
 
-  searchOptions: ({search, count}: SearchArtRequest) => http
+  searchOptions: ({search, count}: SearchOptionsQuery) => http
     .get(`${environment.clevelandDomain}/${queryString.from({
       q: search,
       limit: count,

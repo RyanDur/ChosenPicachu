@@ -8,11 +8,11 @@ import {useSuggestions} from '@pages/Gallery/settings/Search';
 import {opening} from '@pages/Gallery/opening';
 import {pages} from '@pages/Gallery/pages';
 import {numberField} from '@pages/Gallery/settings/fieldValues';
-import {useOnTheGallery} from '@pages/Gallery/galleryLinks';
+import {useGalleryPresence} from '@pages/Gallery/galleryLinks';
 import {limits} from '@pages/Gallery/limits';
 import {SettingsExitContext} from './settingsExitContext';
 import {settingsFields} from './settingsFields';
-import {useLeftForThePage} from './useLeftForThePage';
+import {useFieldDeparture} from './useFieldDeparture';
 import {useGalleryAddress} from './useGalleryAddress';
 import './GallerySettingsPopover.css';
 
@@ -64,10 +64,10 @@ const MuseumRow: FC = () => {
 
 const SearchRow: FC = () => {
   const {'gallery-tab': museum, 'gallery-search': search} = useGallery();
-  const leftForThePage = useLeftForThePage();
+  const whenLeft = useFieldDeparture();
   const address = useGalleryAddress();
   const searched = maybe(search).orElse('');
-  const onTheGallery = useOnTheGallery();
+  const onTheGallery = useGalleryPresence();
   const {suggestions, typed: suggestFor} = useSuggestions(museum);
   const fieldId = useId();
   const options = useId();
@@ -93,7 +93,7 @@ const SearchRow: FC = () => {
     <input type="search" id={fieldId} list={options} autoComplete="off" enterKeyHint="search"
       className="settings-field bare card borderless" defaultValue={searched}
       onInput={event => suggestFor(event.currentTarget.value)}
-      onKeyDown={whenEntered(searchedFor)} onBlur={leftForThePage(leave)}/>
+      onKeyDown={whenEntered(searchedFor)} onBlur={whenLeft(leave)}/>
     <datalist id={options}>
       {suggestions.map(suggestion => <option value={suggestion} key={suggestion}>{suggestion}</option>)}
     </datalist>
@@ -111,7 +111,7 @@ const sendingNumber = (current: number, send: (value: number) => void) =>
 
 const SizeRow: FC = () => {
   const {'gallery-page': page, 'gallery-size': size, pagination} = useGallery();
-  const leftForThePage = useLeftForThePage();
+  const whenLeft = useFieldDeparture();
   const address = useGalleryAddress();
   const fieldId = useId();
   const sending = (accepted: (field: HTMLInputElement) => boolean) => (input: HTMLInputElement): void =>
@@ -126,13 +126,13 @@ const SizeRow: FC = () => {
     <input type="number" id={fieldId} min={limits.fewestPerPage} max={limits.mostPerPage} required enterKeyHint="go"
       className="settings-field bare card borderless" defaultValue={size}
       onKeyDown={whenEntered(sending(refusedSaysWhy))}
-      onBlur={leftForThePage(sending(refusedGoesBackTo(size)))}/>
+      onBlur={whenLeft(sending(refusedGoesBackTo(size)))}/>
   </>;
 };
 
 const PageRow: FC = () => {
   const {'gallery-page': page, 'gallery-size': size, pagination} = useGallery();
-  const leftForThePage = useLeftForThePage();
+  const whenLeft = useFieldDeparture();
   const address = useGalleryAddress();
   const fieldId = useId();
   const shown = pages.withinTheEnd(page, size, pagination);
@@ -144,7 +144,7 @@ const PageRow: FC = () => {
       max={pages.lastFor(size, pagination)}
       required enterKeyHint="go" className="settings-field bare card borderless" defaultValue={shown}
       onKeyDown={whenEntered(sendingNumber(page, goTo)(refusedSaysWhy))}
-      onBlur={leftForThePage(sendingNumber(shown, goTo)(refusedGoesBackTo(shown)))}/>
+      onBlur={whenLeft(sendingNumber(shown, goTo)(refusedGoesBackTo(shown)))}/>
   </>;
 };
 

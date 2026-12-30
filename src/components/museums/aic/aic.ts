@@ -10,7 +10,7 @@ import {maybe, Maybe} from '@ryandur/sand';
 import {AllArt, Art, Availability, SearchOptions} from '@components/museums/answers';
 import {decoded} from '@transport';
 import {http} from '@transport';
-import {GetAllArtRequest, SearchArtRequest} from '@components/museums/requests';
+import {AllArtQuery, SearchOptionsQuery} from '@components/museums/requests';
 import {artFields} from '@components/museums/artFields';
 
 const fields = ['id', 'title', 'image_id', 'artist_display', 'term_titles', 'thumbnail'];
@@ -20,7 +20,7 @@ const iiif = (imageId: string) => `${environment.aicPictures}/${imageId}`;
 const aSundayOnLaGrandeJatte = '2d484387-2509-5e8e-2c43-22f9981972eb';
 
 export const aic = {
-  allArt: ({page, search, size}: GetAllArtRequest) => http
+  allArt: ({page, search, size}: AllArtQuery) => http
     .get(`${environment.aicDomain}/search${queryString.from({
       q: search,
       'query[exists][field]': 'image_id',
@@ -45,7 +45,7 @@ export const aic = {
     .mBind(decoded.by(aicSchema.art))
     .map(({data}: AICArtResponse): Art => aicToPiece(843)(data)),
 
-  searchOptions: ({search, count}: SearchArtRequest) => http
+  searchOptions: ({search, count}: SearchOptionsQuery) => http
     .get(`${environment.aicDomain}/search${queryString.from({
       'query[term][title]': search,
       fields: 'suggest_autocomplete_all',
