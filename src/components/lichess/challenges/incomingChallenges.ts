@@ -3,7 +3,7 @@ import {reducers, store} from '@components/store';
 import {HTTPError} from '@transport';
 import {challengeLines, IncomingChallenge, Sent} from './challengeLines';
 import {Rest} from '../requestQueue';
-import {Heard, openStream, WhyBehind} from '../openStream';
+import {LineVerdict, openStream, LagReason} from '../openStream';
 import {IncomingChallengeChange, incomingChallengeChange} from './incomingChallengeChange';
 
 type ChallengesListed = {
@@ -13,7 +13,7 @@ type ChallengesListed = {
   readonly started?: string;
 };
 
-type FellBehind = {readonly type: 'fellBehind'; readonly why: WhyBehind};
+type FellBehind = {readonly type: 'fellBehind'; readonly why: LagReason};
 
 type SignInEnded = {readonly type: 'signInEnded'};
 
@@ -73,7 +73,7 @@ const listen = ({lichess, token, player, rest}: Asked, tell: (news: ChallengesNe
     tells(news);
   };
 
-  const hears = (line: string): Heard => {
+  const hears = (line: string): LineVerdict => {
     if (challengeLines.isListWhole(line)) {
       if (waiting.state.listing === 'whole') return 'goes on';
       waiting.dispatch(incomingChallengeChange.listCompleted());

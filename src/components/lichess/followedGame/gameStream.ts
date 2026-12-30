@@ -9,7 +9,7 @@ import {FollowingChange, followingChange} from './followingChange';
 import {ChatLine, gameChat, Said} from './gameChat';
 import {gameLines, Standing} from './gameLines';
 import {Rest} from '../requestQueue';
-import {Heard, openStream, WhyBehind} from '../openStream';
+import {LineVerdict, openStream, LagReason} from '../openStream';
 import {Opponents} from '../opponents';
 import {WhyLinesMissing} from './whyLinesMissing';
 
@@ -19,7 +19,7 @@ type GameGone = {
   readonly type: 'signInEnded' | 'notFound' | 'tooFast' | 'notStandard' | 'unreadable';
 };
 
-type FellBehind = {readonly type: 'fellBehind'; readonly why: WhyBehind};
+type FellBehind = {readonly type: 'fellBehind'; readonly why: LagReason};
 
 type FollowedBy = {readonly type: 'followedBy'; readonly tab: 'this' | 'another'};
 
@@ -87,7 +87,7 @@ const listen = (
     stream.letsGo();
   };
 
-  const stands = (opponents: Opponents, standing: Standing): Heard => {
+  const stands = (opponents: Opponents, standing: Standing): LineVerdict => {
     const {moves, ending, timeLeft, drawOfferedBy} = standing;
     following.dispatch(followingChange.stood({standing}));
     // a game without a clock, or with days for a move, comes with times that say nothing
@@ -103,14 +103,14 @@ const listen = (
       .map(({moves}) => stands(opponents, {moves}));
   };
 
-  const hears = (line: string): Heard => {
+  const hears = (line: string): LineVerdict => {
     if (gameLines.isFirst(line)) return gameLines.firstIn(line, player).either(
-      ({side, opponent, clock, ...standing}): Heard => {
+      ({side, opponent, clock, ...standing}): LineVerdict => {
         following.dispatch(followingChange.opened({opponents: {side, opponent, clock}}));
         personAcross().map(opponent => chat.opened(gameChat.saidBy({player, opponent}, shown())));
         return stands({side, opponent, clock}, standing) === 'ends' ? 'ends' : 'settles';
       },
-      (): Heard => {
+      (): LineVerdict => {
         tell({type: gameLines.whyNotOpened(line, player)});
         return 'ends';
       }

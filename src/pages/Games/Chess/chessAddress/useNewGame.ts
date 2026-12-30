@@ -1,6 +1,6 @@
 import {has} from '@ryandur/sand';
 import {useDecodedSearchParams} from '@navigation/searchParams';
-import {ColorAsked} from '@components/lichess';
+import {ColorChoice} from '@components/lichess';
 import {chessPlaces} from './chessPlaces';
 
 export type PlayerCount = '1' | '2';
@@ -11,18 +11,18 @@ type NewGameForm = {
   readonly players: PlayerCount;
   readonly friend: string;
   readonly level: Level;
-  readonly color: ColorAsked;
+  readonly color: ColorChoice;
   readonly forPlayers: (players: PlayerCount) => void;
   readonly forFriend: (friend: string) => void;
   readonly atLevel: (level: Level) => void;
-  readonly playing: (color: ColorAsked) => void;
+  readonly playing: (color: ColorChoice) => void;
 };
 
 type Choices = {
   'games-players': PlayerCount;
   'games-friend': string;
   'games-level': Level;
-  'games-color': ColorAsked;
+  'games-color': ColorChoice;
 };
 
 const unchanged: Choices = {

@@ -5,7 +5,7 @@ import {bodyLines, decoded, http, HTTPError, jsonText, refusals} from '@transpor
 import {bearing} from '../bearing';
 import {lichessIds} from '../lichessIds';
 import {patience, Requests} from '../requestQueue';
-import {WhyNotKnown, whyNotKnown} from '../whyNotKnown';
+import {ReadFailure, readFailure} from '../readFailure';
 import {Friend, writtenPlayer} from './writtenPlayer';
 
 export type FriendsListed = {readonly friends: readonly Friend[]; readonly isWhole: boolean};
@@ -19,7 +19,7 @@ export type NowByName = ReadonlyMap<string, Now>;
 export type WhyNotFollowed =
   'signInEnded' | 'notPermitted' | 'busy' | 'tooManyLately' | 'listFull' | 'notAdded' | 'silent';
 
-export type WhyNotSeen = Exclude<WhyNotKnown, 'signInEnded'>;
+export type WhyNotSeen = Exclude<ReadFailure, 'signInEnded'>;
 
 type AskedByAnyone = {
   readonly lichessRequests: Requests;
@@ -37,7 +37,7 @@ const around = schema.array(schema.object({
 }));
 
 const whyNotSeen = (error: HTTPError): WhyNotSeen => {
-  const why = whyNotKnown.from(error);
+  const why = readFailure.from(error);
   return why === 'signInEnded' ? 'silent' : why;
 };
 
@@ -81,13 +81,13 @@ const list = (asked: Asked): Result.Async<FriendsListed, WhyNoFriends> =>
 
 const lastPlayedWith = (
   {name, friend, ...asked}: Asked & {readonly name: string; readonly friend: string}
-): Result.Async<Maybe<number>, WhyNotKnown> => {
+): Result.Async<Maybe<number>, ReadFailure> => {
   const newest = new URLSearchParams({vs: friend, max: '1', moves: 'false', tags: 'false'}).toString();
   return linesAt(`${asked.lichess}/api/games/user/${name}?${newest}`, asked)
-    .or(({error}) => asyncFailure<WhyNotKnown, readonly string[]>(whyNotKnown.from(error)))
+    .or(({error}) => asyncFailure<ReadFailure, readonly string[]>(readFailure.from(error)))
     .mBind(([game]) => not(has(game))
-      ? asyncSuccess<Maybe<number>, WhyNotKnown>(nothing())
-      : jsonText.readBy(played)(game).map(({lastMoveAt}) => asyncSuccess<Maybe<number>, WhyNotKnown>(some(lastMoveAt)))
+      ? asyncSuccess<Maybe<number>, ReadFailure>(nothing())
+      : jsonText.readBy(played)(game).map(({lastMoveAt}) => asyncSuccess<Maybe<number>, ReadFailure>(some(lastMoveAt)))
         .orElse(asyncFailure('unreadable')));
 };
 

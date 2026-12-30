@@ -7,7 +7,7 @@ import {Side} from '@components/chess';
 import {bearing} from '../bearing';
 import {ChallengedChange, challengedChange} from './challengedChange';
 import {lichessClock} from '../clocks';
-import {WhyNotStarted} from '../onlineGame';
+import {StartFailure} from '../onlineGame';
 import {patience, Requests} from '../requestQueue';
 
 type Waiting = {readonly type: 'waiting'; readonly id: string};
@@ -16,7 +16,7 @@ type Accepted = {readonly type: 'accepted'; readonly id: string};
 
 type Ended = {readonly type: 'declined' | 'canceled' | 'lost'};
 
-export type WhyNotSent = WhyNotStarted | 'noSuchPlayer';
+export type WhyNotSent = StartFailure | 'noSuchPlayer';
 
 type NotSent = {readonly type: 'notSent'; readonly why: WhyNotSent};
 

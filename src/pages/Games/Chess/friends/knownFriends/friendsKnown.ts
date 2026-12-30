@@ -1,14 +1,14 @@
 import {has, maybe, Maybe, not, nothing, some} from '@ryandur/sand';
 import {actions, reducers} from '@components/store';
 import {unions} from '@components/unions';
-import {lichessIds, type WhyNotKnown} from '@components/lichess';
+import {lichessIds, type ReadFailure} from '@components/lichess';
 import type {
   Friend, FriendsListed, Now, NowByName, RatedByName, WhyNoFriends, WhyNotFollowed, WhyNotFound, WhyNotSeen
 } from '@components/lichess/otherPlayers';
 
 export type WhyMissing = Exclude<WhyNoFriends, 'signInEnded'>;
 
-export type WhyStopped = Exclude<WhyNotKnown, 'unreadable' | 'signInEnded'>;
+export type WhyStopped = Exclude<ReadFailure, 'unreadable' | 'signInEnded'>;
 export type WhyUnanswered = WhyStopped | WhyNotSeen;
 
 type Listing =

@@ -1,7 +1,7 @@
 import {failure, has, maybe, Maybe, Result, success} from '@ryandur/sand';
 import {Move, Promoted, Square, squares} from '@components/chess';
 
-type Unreadable = 'unreadable';
+type MoveReadFailure = 'unreadable';
 
 const becoming: Readonly<Partial<Record<string, Move['becomes']>>> = {
   q: 'queen', r: 'rook', b: 'bishop', n: 'knight'
@@ -11,9 +11,9 @@ const letters: Readonly<Record<Promoted, string>> = {queen: 'q', rook: 'r', bish
 
 const squareNamed = (name: string): Maybe<Square> => maybe(squares.inOrder.find(square => square === name));
 
-const moveIn = (written: string): Result<Move, Unreadable> =>
+const moveIn = (written: string): Result<Move, MoveReadFailure> =>
   squareNamed(written.slice(0, 2)).and(squareNamed(written.slice(2, 4))).either(
-    ([from, to]): Result<Move, Unreadable> => success(
+    ([from, to]): Result<Move, MoveReadFailure> => success(
       maybe(becoming[written.slice(4)]).map((becomes): Move => ({from, to, becomes})).orElse({from, to})
     ),
     () => failure('unreadable')
@@ -21,7 +21,7 @@ const moveIn = (written: string): Result<Move, Unreadable> =>
 
 const readFrom = (written: string): Maybe<readonly Move[]> => Result.reduce.all(
   written.split(' ').filter(move => has(move)).map(moveIn),
-  (moves: readonly Move[], move): Result<readonly Move[], Unreadable> => success([...moves, move]),
+  (moves: readonly Move[], move): Result<readonly Move[], MoveReadFailure> => success([...moves, move]),
   success([])
 ).toMaybe();
 

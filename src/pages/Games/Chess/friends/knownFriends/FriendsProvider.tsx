@@ -2,7 +2,7 @@ import {FC, PropsWithChildren, useEffect, useEffectEvent, useReducer} from 'reac
 import {useLocation} from 'react-router';
 import {has, maybe, Maybe, not, nothing, some} from '@ryandur/sand';
 import {useHydration} from '@components';
-import {usePlayer, WhyNotKnown} from '@components/lichess';
+import {usePlayer, ReadFailure} from '@components/lichess';
 import {playersOnLichess, WhyNoFriends} from '@components/lichess/otherPlayers';
 import {useDecodedSearchParams} from '@navigation/searchParams';
 import {useSettledCheck} from '@navigation/settled';
@@ -25,7 +25,7 @@ const whyMissing: Record<WhyNoFriends | 'signedOut', WhyMissing> = {
   signedOut: 'silent'
 };
 
-const whenNotKnown: Record<WhyNotKnown | 'signedOut', (friend: string) => Maybe<Change>> = {
+const whenNotKnown: Record<ReadFailure | 'signedOut', (friend: string) => Maybe<Change>> = {
   unreadable: friend => some(friendsKnown.heard({friend, lastPlayed: {type: 'unreadable'}})),
   busy: () => some(friendsKnown.stoppedAsking({why: 'busy'})),
   silent: () => some(friendsKnown.stoppedAsking({why: 'silent'})),

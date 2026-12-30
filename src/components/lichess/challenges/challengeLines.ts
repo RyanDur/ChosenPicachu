@@ -4,14 +4,14 @@ import {jsonText} from '@transport';
 import {Clock} from '@components/chess/clock';
 import {pieces} from '@components/chess';
 import {lichessClock} from '../clocks';
-import {ColorAsked} from '../sideToPlay';
+import {ColorChoice} from '../sideToPlay';
 
 export type WhyNotPlayed = 'tooFast' | 'notStandard';
 
 export type IncomingChallenge = {
   readonly id: string;
   readonly challenger?: string;
-  readonly color: ColorAsked;
+  readonly color: ColorChoice;
   readonly clock?: Clock;
   readonly isRated: boolean;
   readonly whyNotPlayed?: WhyNotPlayed;

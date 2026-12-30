@@ -6,20 +6,20 @@ import {bearing} from './bearing';
 import {Rest, patience} from './requestQueue';
 import {OpenStreamChange, openStreamChange} from './openStreamChange';
 
-export type WhyBehind = 'busy' | 'silent';
+export type LagReason = 'busy' | 'silent';
 
-export type Heard = 'settles' | 'goes on' | 'ends';
+export type LineVerdict = 'settles' | 'goes on' | 'ends';
 
-type Asked<Refusal> = {
+type StreamRequest<Refusal> = {
   readonly address: string;
   readonly token: string;
   readonly rest: Rest;
   readonly refusals: Partial<Record<HTTPError, Refusal>>;
 };
 
-type Told<Refusal> = {
-  readonly hears: (line: string) => Heard;
-  readonly behind: (why: WhyBehind) => void;
+type StreamHandlers<Refusal> = {
+  readonly hears: (line: string) => LineVerdict;
+  readonly behind: (why: LagReason) => void;
   readonly refused: (refusal: Refusal) => void;
 };
 
@@ -53,7 +53,7 @@ const reduce = (connection: Connection, change: OpenStreamChange): Connection =>
 // Lichess sends an empty line about every seven seconds, "to prevent the client and proxies from closing the stream"
 const silenceInMilliseconds = 20_000;
 
-const changeAfter: Record<Heard, OpenStreamChange> = {
+const changeAfter: Record<LineVerdict, OpenStreamChange> = {
   settles: openStreamChange.settled(),
   'goes on': openStreamChange.lineHeard(),
   ends: openStreamChange.finished()
@@ -67,7 +67,7 @@ const millisecondsToWait = (drops: number): number =>
   Math.min(longestWaitInMilliseconds, firstWaitInMilliseconds * 2 ** (drops - 1));
 
 const listen = <Refusal>(
-  {address, token, rest, refusals}: Asked<Refusal>, {hears, behind, refused}: Told<Refusal>
+  {address, token, rest, refusals}: StreamRequest<Refusal>, {hears, behind, refused}: StreamHandlers<Refusal>
 ): OpenStream => {
   const connection = store<Connection, OpenStreamChange>({slice: {initial, reduce}});
   const lettingGo = new AbortController();

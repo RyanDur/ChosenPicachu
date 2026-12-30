@@ -20,11 +20,11 @@ const runsOutOnLeaving = (milliseconds: number, leaving: AbortSignal): AbortSign
   return waiting.signal;
 };
 
-type TakesLine = (line: string) => void;
+type LineHandler = (line: string) => void;
 
-type Listening = {readonly signal: AbortSignal; readonly whileListening: (takes: TakesLine) => TakesLine};
+type SilenceTimer = {readonly signal: AbortSignal; readonly whileListening: (takes: LineHandler) => LineHandler};
 
-const runsOutInSilence = (milliseconds: number, leaving: AbortSignal): Listening => {
+const runsOutInSilence = (milliseconds: number, leaving: AbortSignal): SilenceTimer => {
   const waiting = untilLeaving(leaving);
   const waitsBegun = store<number, number>({slice: {initial: 0, reduce: (begun, more) => begun + more}});
   const waits = (): void => {

@@ -1,4 +1,4 @@
-export type {WhyNotStarted, WhyNotTaken} from './onlineGame';
+export type {StartFailure, GameActionFailure} from './onlineGame';
 export {PlayerProvider} from './PlayerProvider';
 export type {
   ChallengesHeard, FriendAsked, FriendsPermission, GameAsked, TripFailed, WhyNotSignedIn, WhySignedOut
@@ -6,6 +6,6 @@ export type {
 export {lichessGameId} from './lichessGameId';
 export {lichessIds} from './lichessIds';
 export type {Opponent, Opponents} from './opponents';
-export type {ColorAsked} from './sideToPlay';
+export type {ColorChoice} from './sideToPlay';
 export {usePlayer} from './usePlayer';
-export type {WhyNotKnown} from './whyNotKnown';
+export type {ReadFailure} from './readFailure';
