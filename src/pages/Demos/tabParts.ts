@@ -4,7 +4,7 @@ import {accordionsListed} from './Accordions/partPages';
 import {chartsListed} from './Charts/partPages';
 import {dragSortListed} from './DragAndDrop/dragSortListed';
 import {tablesListed} from './Tables/partPages/tablesListed';
-import {zIndexListed} from './ZIndexDemo/partPages';
+import {zIndexListed} from './ZIndex/partPages';
 
 export const tabParts: Readonly<Record<Tabs, ListedParts>> = {
   [Tabs.accordions]: accordionsListed,

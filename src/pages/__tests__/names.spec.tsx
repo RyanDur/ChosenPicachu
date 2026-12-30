@@ -17,7 +17,7 @@ import {practiceTabListings} from '@pages/Practice';
 import {recordListing} from '@pages/Record';
 import {tablePartListings, tableTutorialListings} from '@pages/Demos/Tables/partPages';
 import {usersListing} from '@pages/Users';
-import {zIndexPartListings} from '@pages/Demos/ZIndexDemo/partPages';
+import {zIndexPartListings} from '@pages/Demos/ZIndex/partPages';
 import {recordPage} from '@pages/Record/__test_support/recordPage';
 import {practicePage} from '@pages/Practice/__test_support/practicePage';
 import {

@@ -5,7 +5,7 @@ import {WorkingCode} from '../../tutorial';
 import {AnnotatedListing, PieceNote, listingHeadings} from '../../tutorial/AnnotatedListing';
 import {useControls} from '../../readerSettings/useControls';
 import {World} from '../../readerSettings';
-import {PartTermLink} from '@pages/Demos/ZIndexDemo';
+import {PartTermLink} from '@pages/Demos/ZIndex';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {chartsBook, maybeTaughtAt} from '@pages/Demos/Charts/partPages';
 import {tableParts, tableTutorials} from '../partPages';
