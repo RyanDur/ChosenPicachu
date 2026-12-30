@@ -2,7 +2,7 @@ import {delay, http, HttpResponse} from 'msw';
 import {asyncSuccess} from '@ryandur/sand';
 import {heldClock} from '@__test_support/heldClock';
 import {server} from '@__test_support/server';
-import {FriendsListed, friendsOnLichess} from '../friendsOnLichess';
+import {FriendList, friendsOnLichess} from '../friendsOnLichess';
 import {minuteOfRest, requests} from '../../requestQueue';
 
 const lichess = 'https://lichess.test';
@@ -25,9 +25,9 @@ const refusesAt = (address: string, status: number): void =>
 const someone = (username: string, rapid?: {games: number; rating: number}) =>
   ({id: username.toLowerCase(), username, perfs: {blitz: {games: 3, rating: 1400}, rapid}});
 
-const listed = (): Promise<FriendsListed | null> => friendsOnLichess.list(asked()).orNull();
+const listed = (): Promise<FriendList | null> => friendsOnLichess.list(asked()).orNull();
 
-const whyNotListed = async (): Promise<string> =>
+const listFailure = async (): Promise<string> =>
   (await friendsOnLichess.list(asked()).value).either(() => 'listed', why => why);
 
 const lastPlayed = async (): Promise<number | string> =>
@@ -77,7 +77,7 @@ describe('the players someone follows on Lichess', () => {
       await delay('infinite');
       return new HttpResponse('');
     }));
-    const why = whyNotListed();
+    const why = listFailure();
 
     await heldClock.moves(10_000);
 
@@ -134,16 +134,16 @@ describe('the players someone follows on Lichess', () => {
 
   test('should tell a permission never given from a sign-in that has ended', async () => {
     refusesAt(following, 403);
-    const withoutPermission = await whyNotListed();
+    const withoutPermission = await listFailure();
     refusesAt(following, 401);
 
-    expect([withoutPermission, await whyNotListed()]).toEqual(['notPermitted', 'signInEnded']);
+    expect([withoutPermission, await listFailure()]).toEqual(['notPermitted', 'signInEnded']);
   });
 
   test('should say Lichess is busy', async () => {
     refusesAt(following, 429);
 
-    expect(await whyNotListed()).toBe('busy');
+    expect(await listFailure()).toBe('busy');
   });
 });
 

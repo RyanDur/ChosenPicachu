@@ -1,7 +1,7 @@
 import {delay, http, HttpResponse} from 'msw';
 import {heldClock} from '@__test_support/heldClock';
 import {server} from '@__test_support/server';
-import {gamesOnLichess, GamesListed} from '../gamesOnLichess';
+import {gamesOnLichess, GameList} from '../gamesOnLichess';
 import {minuteOfRest, requests} from '../../requestQueue';
 import {listedGames} from '../../__test_support/listedGames';
 
@@ -11,7 +11,7 @@ const playing = `${lichess}/api/account/playing`;
 const asked = (leaving = new AbortController()) =>
   ({lichessRequests: requests(minuteOfRest()), lichess, token: 'lio_madeUp', name: 'Ryan_D', leaving: leaving.signal});
 
-const listed = async (): Promise<GamesListed | null> => gamesOnLichess.list(asked()).orNull();
+const listed = async (): Promise<GameList | null> => gamesOnLichess.list(asked()).orNull();
 
 const whyNot = async (): Promise<string> =>
   (await gamesOnLichess.list(asked()).value).either(() => 'listed', why => why);

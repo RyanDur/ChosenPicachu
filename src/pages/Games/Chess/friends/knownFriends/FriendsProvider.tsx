@@ -3,7 +3,7 @@ import {useLocation} from 'react-router';
 import {has, maybe, Maybe, not, nothing, some} from '@ryandur/sand';
 import {useHydration} from '@components';
 import {usePlayer, ReadFailure} from '@components/lichess';
-import {playersOnLichess, WhyNoFriends} from '@components/lichess/otherPlayers';
+import {playersOnLichess, FriendListFailure} from '@components/lichess/otherPlayers';
 import {useDecodedSearchParams} from '@navigation/searchParams';
 import {useSettledCheck} from '@navigation/settled';
 import {useIsPhone} from '@page/pageWindow';
@@ -17,7 +17,7 @@ import {useFriendsAsked} from './useFriendsAsked';
 
 const searchNames = [...chessPlaces.friendsSearchNames, ...chessPlaces.friendsPageNames];
 
-const whyMissing: Record<WhyNoFriends | 'signedOut', WhyMissing> = {
+const whyMissing: Record<FriendListFailure | 'signedOut', WhyMissing> = {
   busy: 'busy',
   notPermitted: 'notPermitted',
   silent: 'silent',

@@ -1,17 +1,17 @@
 import {maybe} from '@ryandur/sand';
 import {actions, reducers} from '@components/store';
-import {GamesListed, WhyMissing} from '@components/lichess/listedGames';
+import {GameList, MissingGamesReason} from '@components/lichess/listedGames';
 
 export type OnlineGames = {readonly type: 'nobody'} | {readonly player: string} & (
   | {readonly type: 'asking'}
-  | {readonly type: 'listed'; readonly games: GamesListed; readonly askedAt: number}
-  | {readonly type: 'notListed'; readonly why: WhyMissing}
+  | {readonly type: 'listed'; readonly games: GameList; readonly askedAt: number}
+  | {readonly type: 'notListed'; readonly why: MissingGamesReason}
 );
 
 export type OnlineGamesChange = {readonly type: 'playerLeft'} | {readonly player: string} & (
   | {readonly type: 'asked'}
-  | {readonly type: 'listed'; readonly games: GamesListed; readonly askedAt: number}
-  | {readonly type: 'notListed'; readonly why: WhyMissing}
+  | {readonly type: 'listed'; readonly games: GameList; readonly askedAt: number}
+  | {readonly type: 'notListed'; readonly why: MissingGamesReason}
 );
 
 const nobody: OnlineGames = {type: 'nobody'};

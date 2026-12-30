@@ -1,3 +1,3 @@
-import {GamesListed} from './gamesOnLichess';
+import {GameList} from './gamesOnLichess';
 
-export const noneListed: GamesListed = {type: 'all', going: [], finished: [], hidden: []};
+export const noneListed: GameList = {type: 'all', going: [], finished: [], hidden: []};
