@@ -4,7 +4,7 @@ import '../../PartPage.css';
 
 export const TraderPreview: FC = () => {
   const headingId = useId();
-  return usePartStory().shownToTheTraderDrawn(shown =>
+  return usePartStory().traderViewDrawn(shown =>
     <section className="exhibit-telling" aria-labelledby={headingId}>
       <h3 id={headingId} className="kicker">What we put in front of the trader</h3>
       <p className="paragraph">{shown}</p>

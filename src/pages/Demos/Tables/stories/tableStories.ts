@@ -9,7 +9,7 @@ export type TableStory = {
   soThat: string;
   said: string;
   examples?: readonly Example[];
-  shownToTheTrader?: string;
+  traderView?: string;
 };
 
 export const tableStories = {
@@ -34,7 +34,7 @@ export const tableStories = {
         outcome: 'they hear its period and its measure with it.'
       }
     ],
-    shownToTheTrader: 'A table with their periods and their measures, holding numbers that do not move yet. We go '
+    traderView: 'A table with their periods and their measures, holding numbers that do not move yet. We go '
       + 'through the examples with them. We also ask two things the sketch chose for them: whether these are the '
       + 'measures they compare, and whether these are the periods they look back over. What they say confirms this '
       + 'story or changes it before we build the next.'
@@ -70,7 +70,7 @@ export const tableStories = {
         outcome: 'that number stays in its place.'
       }
     ],
-    shownToTheTrader: 'The same table, now moving. We go through the examples with them. We also ask '
+    traderView: 'The same table, now moving. We go through the examples with them. We also ask '
       + 'something the sketch left open: what it is like when a number changes while they are '
       + 'reading it. What they say confirms this story or changes it before we build the next.'
   },
@@ -105,7 +105,7 @@ export const tableStories = {
         outcome: 'it stays, so the table keeps its edges.'
       }
     ],
-    shownToTheTrader: 'The live table, with columns they can move. We go through the examples with them. We '
+    traderView: 'The live table, with columns they can move. We go through the examples with them. We '
       + 'also ask something the sketch left open: whether their arrangement should still be there the next time '
       + 'they open the page. What they say confirms this story or changes it before we build the next.'
   },
@@ -140,7 +140,7 @@ export const tableStories = {
         outcome: 'a screen reader says where it landed, such as “session moved to 1 of 5”.'
       }
     ],
-    shownToTheTrader: 'The live table, with rows they can move by the grip. We go through the five examples with '
+    traderView: 'The live table, with rows they can move by the grip. We go through the five examples with '
       + 'them, and we watch whether they find the grip without being told. We also ask whether the periods they put '
       + 'on top stay the same through the day. What they say confirms this story or changes it before we build the '
       + 'next.'
@@ -177,7 +177,7 @@ export const tableStories = {
         outcome: 'it says “volume sorted descending”, and the header says the column is sorted that way.'
       }
     ],
-    shownToTheTrader: 'The live table, with a menu on each measure. We go through the five examples with them. We '
+    traderView: 'The live table, with a menu on each measure. We go through the five examples with them. We '
       + 'watch what they do when a row they are reading changes places as the numbers change. We also ask which '
       + 'measures they order the rows by most. What they say confirms this story or changes it before we build the '
       + 'next.'
@@ -214,7 +214,7 @@ export const tableStories = {
         outcome: 'a screen reader says the new width, such as “vwap resized to 19%”.'
       }
     ],
-    shownToTheTrader: 'The finished table, at the trader’s own desk. We go through the five examples with them, and '
+    traderView: 'The finished table, at the trader’s own desk. We go through the five examples with them, and '
       + 'then the six stories in order. Last we go back to what they told us about the prices, and ask whether they '
       + 'can now read every price to the cent. What they say confirms the feature, or becomes the next story.'
   }

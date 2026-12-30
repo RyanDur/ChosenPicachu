@@ -12,7 +12,7 @@ import {listingLines, listingNotes, ShapeCssListing, scriptNote} from '../listin
 import {customPropertiesDefinitionAddress} from '@pages/Demos/Accordions/partPages';
 import {DemoLink} from '@pages/Demos/DemoLink';
 
-const {changesWithTheBucket, neverChanges} = listingNotes;
+const {bucketTiming, neverChanges} = listingNotes;
 
 const HtmlListing: FC = () => {
   const [first] = useBuckets().candles.bodies;
@@ -53,7 +53,7 @@ const HtmlListing: FC = () => {
         '        y="-1" width="1" height="1"',
         ...listingLines.styleAttribute('        ', barDepth.walled(body))
       ])}/></code></pre>
-      <PieceNote when={changesWithTheBucket}>The unit rect, one unit wide and one tall. <code
+      <PieceNote when={bucketTiming}>The unit rect, one unit wide and one tall. <code
         className="monospaced">y="-1"</code> puts its top one unit above zero, so its bottom left corner sits at 0,0.
         Its style attribute carries its place and size as four custom properties, values we name ourselves. <code
         className="monospaced">--shape-x</code> and <code className="monospaced">--shape-foot</code> say where its
@@ -68,7 +68,7 @@ const HtmlListing: FC = () => {
         '        y1="-1" y2="0"',
         ...listingLines.styleAttribute('        ', wick)
       ])}/></code></pre>
-      <PieceNote when={changesWithTheBucket}>The wick: a line one unit tall with its foot at 0,0, stood at the
+      <PieceNote when={bucketTiming}>The wick: a line one unit tall with its foot at 0,0, stood at the
         bucket’s lowest price and stretched to reach the highest.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
@@ -77,7 +77,7 @@ const HtmlListing: FC = () => {
         '        y="-1" width="1" height="1"',
         ...listingLines.styleAttribute('        ', body)
       ])}/></code></pre>
-      <PieceNote when={changesWithTheBucket}>The face: the same rect, at the body’s own place. It is drawn last, so it
+      <PieceNote when={bucketTiming}>The face: the same rect, at the body’s own place. It is drawn last, so it
         sits in front of the wall and the wick.</PieceNote>
     </li>
     <li className="piece muted-rule-above">

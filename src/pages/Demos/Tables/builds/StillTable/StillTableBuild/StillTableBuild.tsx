@@ -16,7 +16,7 @@ import {pressedNumber} from '../../../pressedNumber';
 import {TableFigure} from '../../../TableFigure';
 import {usePressedNumber} from '../usePressedNumber';
 
-const pressANumber = 'press a number to hear it as a screen reader says it';
+const pressInstruction = 'press a number to hear it as a screen reader says it';
 
 const Refusal: FC = () =>
   <output className="paragraph">
@@ -32,7 +32,7 @@ const PressedNumberNote: FC = () => {
 const ReactStillTable: FC = () => {
   const numbers = useReaderChoices().numbersOr('market');
   return <TableSnapshotContext value={numberSets.shown(numbers, useMarketSnapshot())}>
-    <TableFigure instruction={pressANumber}>
+    <TableFigure instruction={pressInstruction}>
       <StillTable/>
       <Refusal/>
       <PressedNumberNote/>
@@ -44,7 +44,7 @@ export const StillTableBuild: FC = () => worldBuild.of(useControls().world, {
   react: () => <ReactStillTable/>,
   vanilla: () => <FrameSourceContext value={stillTableFrame}>
     <FrameFactsProvider>
-      <TableFigure instruction={pressANumber}>
+      <TableFigure instruction={pressInstruction}>
         <TableFrame><PendingFrameGate><StillTable/></PendingFrameGate></TableFrame>
         <FrameNumberNote/>
       </TableFigure>

@@ -40,7 +40,7 @@ type ZIndexParts = {
   numbered: (part: ZIndexPart) => string;
   previousOf: (part: ZIndexPart) => Maybe<ZIndexPart>;
   nextOf: (part: ZIndexPart) => Maybe<ZIndexPart>;
-  inTheBook: number;
+  count: number;
   groups: readonly Group[];
 };
 
@@ -74,6 +74,6 @@ export const zIndexParts: ZIndexParts = {
   numbered: part => `${indexOf(part) + 1}. ${book[part].title}`,
   previousOf: part => neighborOf(part, -1),
   nextOf: part => neighborOf(part, 1),
-  inTheBook: bookOrder.length,
+  count: bookOrder.length,
   groups
 };

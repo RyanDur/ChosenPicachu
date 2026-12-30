@@ -26,7 +26,7 @@ import {
 import {historyTraversedMessage, HistoryTraversed} from '../historyTraversedMessage';
 import './TableFrame.css';
 
-const millisecondsTheFrameHasToApplyTheChoices = 1000;
+const choicesWaitMilliseconds = 1000;
 
 const bodyOf = (frame: HTMLIFrameElement): Maybe<HTMLElement> =>
   maybe(frame.contentDocument).mBind(({body}) => maybe(body));
@@ -61,7 +61,7 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
 
   useEffect(() => maybe(body).map(waitedOn => {
     const giveUp = setTimeout(() => dispatch(tableFrameChange.gaveUpWaiting({body: waitedOn})),
-      millisecondsTheFrameHasToApplyTheChoices);
+      choicesWaitMilliseconds);
     return () => clearTimeout(giveUp);
   }).orElse(() => undefined), [body]);
 

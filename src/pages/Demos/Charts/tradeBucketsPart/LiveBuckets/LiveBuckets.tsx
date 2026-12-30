@@ -30,7 +30,7 @@ const TradeCountLine: FC = () => {
 };
 
 const cssUnchanged = 'the rules from part 1, unchanged.';
-const cssOfThePriceLine = 'the rules from part 1, with the lines’ strokes moved to shared classes and the dot’s translate moved into its style attribute.';
+const priceLineCssNote = 'the rules from part 1, with the lines’ strokes moved to shared classes and the dot’s translate moved into its style attribute.';
 
 export const LiveBuckets: FC = () => {
   const chosenChart = useChosenChart();
@@ -56,7 +56,7 @@ export const LiveBuckets: FC = () => {
     <BucketsListing/>
     <TradeCountLine/>
     <ResultLine label="The CSS:">{chosenChart.pick({
-      price: () => cssOfThePriceLine,
+      price: () => priceLineCssNote,
       candles: () => cssUnchanged,
       pressure: () => cssUnchanged,
       pie: () => cssUnchanged

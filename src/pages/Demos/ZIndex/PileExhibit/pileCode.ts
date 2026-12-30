@@ -5,7 +5,7 @@ import {Step} from './usePile';
 
 const names: Record<RaisedCard, string> = {none: 'None', first: 'First', second: 'Second', third: 'Third'};
 
-const moreOfThePage: Record<Step, Line[]> = {
+const pageRemainderLines: Record<Step, Line[]> = {
   block: [],
   inline: [lines.aside('<!-- more of the page -->'), lines.aside('<!-- more of the page -->')],
   overlap: [],
@@ -15,7 +15,7 @@ const moreOfThePage: Record<Step, Line[]> = {
 type PileCode = {
   names: Record<RaisedCard, string>;
   lineOf: (step: Step, raised: RaisedCard, card: Card) => Line;
-  linesAfterTheCards: (step: Step) => Line[];
+  linesAfterCards: (step: Step) => Line[];
 };
 
 export const pileCode: PileCode = {
@@ -27,5 +27,5 @@ export const pileCode: PileCode = {
       ? {...lines.plain(`<p class="card raised">${names[card]}</p>`), marked: true}
       : lines.plain(`<p class="card">${names[card]}</p>`);
   },
-  linesAfterTheCards: step => moreOfThePage[step]
+  linesAfterCards: step => pageRemainderLines[step]
 };

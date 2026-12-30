@@ -11,14 +11,14 @@ import candlesSource from '@components/market/candles/candles.ts?sample';
 import httpSource from '@transport/http.ts?sample';
 import decodedSource from '@transport/decoded.ts?sample';
 
-const fetchingThePeriod = 'const fetching = coinbaseHistory.periodCandles';
-const stoppingThePeriod = carve.between(exchangeSource, fetchingThePeriod, 'return () => fetching.cancel();').slice(-1);
+const periodFetchCode = 'const fetching = coinbaseHistory.periodCandles';
+const fetchStopLines = carve.between(exchangeSource, periodFetchCode, 'return () => fetching.cancel();').slice(-1);
 
 export const AsyncResultPastListing: FC = () => <AnnotatedListing heading={listingHeadings.script}>
   <li className="piece muted-rule-above">
     <pre className="snippet listing"><code><InkedLines label="TS" lines={[
       ...carve.unit(historySource, 'const periodQuery'), lines.blank,
-      ...carve.between(exchangeSource, fetchingThePeriod, fetchingThePeriod)
+      ...carve.between(exchangeSource, periodFetchCode, periodFetchCode)
     ]}/></code></pre>
     <PieceNote when="Runs when the page’s script starts, and again each time the reader chooses a period.">Ask.
       Builds the question. <code className="monospaced">granularity</code> is the size of one candle in seconds. <code
@@ -112,7 +112,7 @@ export const AsyncResultPastListing: FC = () => <AnnotatedListing heading={listi
       why.</PieceNote>
   </li>
   <li className="piece muted-rule-above">
-    <pre className="snippet listing"><code><InkedLines label="TS" lines={stoppingThePeriod}/></code></pre>
+    <pre className="snippet listing"><code><InkedLines label="TS" lines={fetchStopLines}/></code></pre>
     <PieceNote when="Runs when the reader leaves, or asks for the same period again before the answer arrives.">Stop.
       Gives up on the request if the reader leaves, or asks for the same period again before its answer
       arrives.</PieceNote>

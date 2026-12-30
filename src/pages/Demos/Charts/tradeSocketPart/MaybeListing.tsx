@@ -9,8 +9,8 @@ import {chartsBook} from '../partPages';
 import {pieceTimings} from '../pieceTimings';
 import {heldTradesHeadingId} from './heldTradesHeadingId';
 
-const heldForThePage = '// … held for the page, which the section below explains';
-const handedToTheStore = '// … hands the trades still held to the store, which the section below explains';
+const pageNote = '// … held for the page, which the section below explains';
+const storeNote = '// … hands the trades still held to the store, which the section below explains';
 
 export const MaybeListing: FC = () => <AnnotatedListing heading={listingHeadings.script}>
   <li className="piece muted-rule-above">
@@ -32,7 +32,7 @@ export const MaybeListing: FC = () => <AnnotatedListing heading={listingHeadings
   <li className="piece muted-rule-above">
     <pre className="snippet listing"><code><InkedLines label="TS" lines={[
       ...carve.notedAfter(carve.between(exchangeSource, '.onMessage(event', '.map(arriving.hold))'),
-        '.map(arriving.hold))', heldForThePage)
+        '.map(arriving.hold))', pageNote)
     ]}/>
     </code></pre>
     <PieceNote when="Runs on every message.">Receive. <code
@@ -100,7 +100,7 @@ export const MaybeListing: FC = () => <AnnotatedListing heading={listingHeadings
   <li className="piece muted-rule-above">
     <pre className="snippet listing"><code><InkedLines label="TS" lines={[
       ...carve.elided(carve.between(exchangeSource, '.onClose(() => {', 'onTrouble(trouble);'), 'arriving.handOver()',
-        'dispatch(marketActions.feedFailed())', handedToTheStore), lines.plain('});')
+        'dispatch(marketActions.feedFailed())', storeNote), lines.plain('});')
     ]}/></code></pre>
     <PieceNote when="Runs if the exchange hangs up or refuses.">Fail. <code className="monospaced">onClose</code> runs
       when a connection that opened comes to an end. <code className="monospaced">onFailure</code> runs when it never

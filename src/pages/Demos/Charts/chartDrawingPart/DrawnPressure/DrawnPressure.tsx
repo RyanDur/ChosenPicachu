@@ -12,7 +12,7 @@ import {listingLines, listingNotes, ShapeCssListing, scriptNote} from '../listin
 import {customPropertiesDefinitionAddress} from '@pages/Demos/Accordions/partPages';
 import {DemoLink} from '@pages/Demos/DemoLink';
 
-const {changesWithTheBucket, neverChanges} = listingNotes;
+const {bucketTiming, neverChanges} = listingNotes;
 
 const HtmlListing: FC = () => {
   const [first] = useBuckets().pressure.bars;
@@ -49,7 +49,7 @@ const HtmlListing: FC = () => {
         '      y="-1" width="1" height="1"',
         ...listingLines.styleAttribute('      ', barDepth.walled(bought))
       ])}/></code></pre>
-      <PieceNote when={changesWithTheBucket}>The unit rect, one unit wide and one tall. <code
+      <PieceNote when={bucketTiming}>The unit rect, one unit wide and one tall. <code
         className="monospaced">y="-1"</code> puts its top one unit above zero, so its bottom left corner sits at 0,0.
         Its style attribute carries its place and size as four custom properties, values we name ourselves. <code
         className="monospaced">--shape-x</code> and <code className="monospaced">--shape-foot</code> say where its
@@ -65,7 +65,7 @@ const HtmlListing: FC = () => {
         ...listingLines.styleAttribute('      ', bought),
         '  </g>'
       ])}/></code></pre>
-      <PieceNote when={changesWithTheBucket}>The face: the same rect, drawn last so it sits in front of the wall. The
+      <PieceNote when={bucketTiming}>The face: the same rect, drawn last so it sits in front of the wall. The
         bar stands on the middle line, so its foot is {middle}.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
@@ -79,7 +79,7 @@ const HtmlListing: FC = () => {
         '  …',
         '</svg>'
       ])}/></code></pre>
-      <PieceNote when={changesWithTheBucket}>What was sold in the same bucket: the same rect, under the other side’s
+      <PieceNote when={bucketTiming}>What was sold in the same bucket: the same rect, under the other side’s
         class. The bar hangs from the middle line, so its foot is {middle} plus its own height. Two groups like these
         for each bucket.</PieceNote>
     </li>

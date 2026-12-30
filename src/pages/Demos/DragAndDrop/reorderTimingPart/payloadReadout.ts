@@ -8,7 +8,7 @@ const nothingBack = ({started}: SentEvents): string => maybe(started)
   .map(kept => `dragover read it and got nothing back.${kept}`)
   .orElse('dragover read it and got nothing back.');
 
-const told = ({readDuringTheDrag, sent}: ThreeItems): string => maybe(readDuringTheDrag)
+const told = ({dragOverText, sent}: ThreeItems): string => maybe(dragOverText)
   .map(text => text === '' ? nothingBack(sent) : `dragover read “${text}” from it.`)
   .orElse(beforeAnyDrag);
 

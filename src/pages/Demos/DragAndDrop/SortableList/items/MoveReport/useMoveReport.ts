@@ -4,7 +4,7 @@ import {Outcome, Report, useDragSort} from '../../../dragSort';
 const told: Record<Outcome, string> = {moved: 'moved to', stayed: 'stays at', 'went back': 'went back to'};
 
 type MoveSentence = {
-  toldOr: (beforeAMove: ReactNode) => ReactNode;
+  toldOr: (startingWords: ReactNode) => ReactNode;
 };
 
 export const useMoveReport = (): MoveSentence => {
@@ -12,6 +12,6 @@ export const useMoveReport = (): MoveSentence => {
   const sentence = ({item, landedAt, outcome}: Report): string =>
     `${item} ${told[outcome]} ${landedAt + 1} of ${order.length}`;
   return {
-    toldOr: beforeAMove => report.map(sentence).orElse(beforeAMove)
+    toldOr: startingWords => report.map(sentence).orElse(startingWords)
   };
 };

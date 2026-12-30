@@ -32,7 +32,7 @@ const stillAndPlain =
 const makingRoom =
   {accepts: true, moveSource: 'nothing', makesRoom: true, readsOnDragOver: true, slidesTheMoved: false} as const;
 
-const movingOnTheDrop = {...stillAndPlain, accepts: true, moveSource: 'the held item', fadesTheLifted: true} as const;
+const dropMoveTraits = {...stillAndPlain, accepts: true, moveSource: 'the held item', fadesTheLifted: true} as const;
 
 export const behaviorTraits: Record<ThreeItemsBehavior, BehaviorTraits> = {
   'refuses the drop': {...stillAndPlain, accepts: false, moveSource: 'nothing'},
@@ -60,7 +60,7 @@ export const behaviorTraits: Record<ThreeItemsBehavior, BehaviorTraits> = {
   'makes room as we hover, the crossed neighbor jumping':
     {...makingRoom, marksTheQuarters: false, fadesTheLifted: true, instruction: acrossItsNeighbor},
   'moves on the drop, every moved item sliding':
-    {...movingOnTheDrop, slidesTheMoved: true},
+    {...dropMoveTraits, slidesTheMoved: true},
   'moves on the drop, every moved item jumping':
-    {...movingOnTheDrop, slidesTheMoved: false}
+    {...dropMoveTraits, slidesTheMoved: false}
 };

@@ -17,21 +17,21 @@ const periodNamed = (name?: string): Maybe<Period> => maybe(Object.values(Period
 
 type Seating = {readonly seat: Seat; readonly told: Maybe<Omission>};
 
-const byTheHour = (kind: ChartKind, told: Maybe<Omission>): Seating => ({seat: {kind, period: Period.hour}, told});
+const hourlySeating = (kind: ChartKind, told: Maybe<Omission>): Seating => ({seat: {kind, period: Period.hour}, told});
 
 const seatedBy = (kind: ChartKind, name: string): Seating => {
-  if (not(name)) return byTheHour(kind, nothing());
-  if (not(chartKinds.hasPeriods(kind))) return byTheHour(kind, some<Omission>({type: 'noPeriods', kind}));
+  if (not(name)) return hourlySeating(kind, nothing());
+  if (not(chartKinds.hasPeriods(kind))) return hourlySeating(kind, some<Omission>({type: 'noPeriods', kind}));
   return periodNamed(name).either(
     (period): Seating => ({seat: {kind, period}, told: nothing()}),
-    () => byTheHour(kind, some<Omission>({type: 'unknownPeriod', kind, period: name}))
+    () => hourlySeating(kind, some<Omission>({type: 'unknownPeriod', kind, period: name}))
   );
 };
 
 const seatingOf = (entry: string): Maybe<Seating> => {
-  const [named, ...afterTheColon] = entry.split(':');
+  const [named, ...periodPieces] = entry.split(':');
   const kind = named.trim();
-  return chartKinds.is(kind) ? some(seatedBy(kind, afterTheColon.join(':').trim())) : nothing();
+  return chartKinds.is(kind) ? some(seatedBy(kind, periodPieces.join(':').trim())) : nothing();
 };
 
 const entryOf = ({kind, period}: Seat): string => period === Period.hour ? kind : `${kind}:${period}`;

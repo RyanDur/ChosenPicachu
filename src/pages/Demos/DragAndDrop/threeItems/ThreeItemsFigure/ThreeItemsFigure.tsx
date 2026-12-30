@@ -66,7 +66,7 @@ export const ThreeItemsFigure: FC = () => {
               hoveredNeighbor: behaviorTraits[behavior].makesRoom
                 ? hoveredNeighbor(event, drawnAt)
                 : undefined,
-              readDuringTheDrag: behaviorTraits[behavior].readsOnDragOver
+              dragOverText: behaviorTraits[behavior].readsOnDragOver
                 ? event.dataTransfer.getData('text/plain')
                 : undefined
             }));

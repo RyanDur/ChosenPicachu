@@ -5,8 +5,8 @@ import {numberCells, CellPress, pressedNumber} from '../../pressedNumber';
 import {usePressedNumber} from './usePressedNumber';
 
 export const useNumberCells = () => {
-  const {pressed, inTheAddress, press} = usePressedNumber();
-  const pressing = (): CellPress => ({pressed: inTheAddress(), press});
+  const {pressed, addressedNumber, press} = usePressedNumber();
+  const pressing = (): CellPress => ({pressed: addressedNumber(), press});
   const cellFor = ({lookback}: Measures, measure: NumberName) => {
     const number = {lookback: lookback.key, measure};
     return {

@@ -46,9 +46,9 @@ const givenFrom = (written: Maybe<string>): Maybe<ColumnWidths> => written.map(s
 const readFrom = (search: string): Maybe<ColumnWidths> =>
   givenFrom(maybe(new URLSearchParams(search).get(name)).mBind(written => maybe(decoder.decode(written))));
 
-const toAHundredth = (share: number): number => Math.round(share * 100) / 100;
+const roundedToHundredth = (share: number): number => Math.round(share * 100) / 100;
 
 const writtenFrom = (shares: ColumnWidths): string =>
-  columnOrder.columns.map(column => `${column}:${toAHundredth(shares[column])}`).join(',');
+  columnOrder.columns.map(column => `${column}:${roundedToHundredth(shares[column])}`).join(',');
 
 export const columnShares = {name, decoder, givenFrom, readFrom, writtenFrom};

@@ -26,11 +26,11 @@ import '../../PartPage.css';
 
 const {neverChanges} = listingNotes;
 
-const pointsShownOnTheFirstLine = 4;
+const firstLinePointCount = 4;
 
 const pointsLines = (points: readonly PrintedPoint[]): string[] => {
-  const shownFirst = points.slice(0, pointsShownOnTheFirstLine);
-  const rest = points.slice(pointsShownOnTheFirstLine);
+  const shownFirst = points.slice(0, firstLinePointCount);
+  const rest = points.slice(firstLinePointCount);
   return [
     `    points="${handDrawnLine.pointsText(shownFirst)}`,
     has(rest) ? `            ${handDrawnLine.pointsText(rest)}"/>` : '    "/>'

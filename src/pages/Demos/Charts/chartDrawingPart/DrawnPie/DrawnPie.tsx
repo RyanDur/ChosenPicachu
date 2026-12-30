@@ -11,7 +11,7 @@ import {customPropertiesDefinitionAddress} from '@pages/Demos/Accordions/partPag
 import {printedNumber} from '../drawings';
 import {DemoLink} from '@pages/Demos/DemoLink';
 
-const {changesWithTheBucket, neverChanges} = listingNotes;
+const {bucketTiming, neverChanges} = listingNotes;
 
 const {size, radius, depth, partingGap, lowering} = pieMeasures;
 
@@ -52,7 +52,7 @@ const HtmlListing: FC = () => {
         '  <g class="wedge buy-side"',
         `     ${pushedOut(bought)}`
       ])}/></code></pre>
-      <PieceNote when={changesWithTheBucket}>One wedge. Its side class sets its colors. Its style attribute carries
+      <PieceNote when={bucketTiming}>One wedge. Its side class sets its colors. Its style attribute carries
         the push that parts it from the other wedge, out from the center along its own middle, as
         two <DemoLink to={customPropertiesDefinitionAddress}>custom properties</DemoLink>.</PieceNote>
     </li>
@@ -79,7 +79,7 @@ const HtmlListing: FC = () => {
         `            style="--swing: ${printedNumber.tenths(opening)}deg;"/>`,
         '        </svg>'
       ])}/></code></pre>
-      <PieceNote when={changesWithTheBucket}>A drawing inside the drawing. It shows only what falls inside its box, so
+      <PieceNote when={bucketTiming}>A drawing inside the drawing. It shows only what falls inside its box, so
         it works as a window onto the right half of the circle. Behind it is a half disc: M moves to the center, L
         draws a line to the top, A draws an arc of radius {radius} round to the bottom, and Z closes the
         shape. <code className="monospaced">--swing</code> is how far the half disc has swung into its window: -180
@@ -95,7 +95,7 @@ const HtmlListing: FC = () => {
         '    </g>',
         '  </g>'
       ])}/></code></pre>
-      <PieceNote when={changesWithTheBucket}>A second window, onto the left half of the circle, with the same half
+      <PieceNote when={bucketTiming}>A second window, onto the left half of the circle, with the same half
         disc behind it. At 0 the half disc sits outside this window. Past half a turn, it swings in by the
         rest.</PieceNote>
     </li>
@@ -109,7 +109,7 @@ const HtmlListing: FC = () => {
         '  </g>',
         '</svg>'
       ])}/></code></pre>
-      <PieceNote when={changesWithTheBucket}>The sold wedge is built the same way. It starts where bought ends, so it
+      <PieceNote when={bucketTiming}>The sold wedge is built the same way. It starts where bought ends, so it
         turns {turnedTo(sold)} degrees.</PieceNote>
     </li>
   </AnnotatedListing>;
