@@ -249,7 +249,7 @@ const stateWithAReason = [
   // holds its button, handed over by a callback ref, to let go of a pointer the button has lost
   'src/components/DragSortableTable/ResizeHandle/ResizeHandle.tsx',
   // holds its popover, handed over by a callback ref
-  'src/components/useShownOnApproach.ts',
+  'src/components/useApproachPopover.ts',
   // the Tables tab shows this hook as the reader would first write it, before it teaches a reducer
   'src/pages/Demos/Tables/builds/StillTable/StillTableBuild/useMarketSnapshot.ts',
   // the element reports whether its image loaded or failed

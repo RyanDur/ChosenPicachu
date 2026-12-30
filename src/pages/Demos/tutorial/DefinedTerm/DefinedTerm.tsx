@@ -1,11 +1,11 @@
 import {FC, PropsWithChildren, ReactNode} from 'react';
-import {useShownOnApproach} from '@components';
+import {useApproachPopover} from '@components';
 import './DefinedTerm.css';
 
 type Props = PropsWithChildren<{term: string; definition: ReactNode}>;
 
 export const DefinedTerm: FC<Props> = ({term, definition, children}) => {
-  const {opener, shown} = useShownOnApproach();
+  const {opener, shown} = useApproachPopover();
   return <>
     <button {...opener}
       type="button"
