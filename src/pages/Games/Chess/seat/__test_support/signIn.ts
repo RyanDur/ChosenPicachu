@@ -155,7 +155,7 @@ const asksNotToBeKept = async (): Promise<void> => {
 const cancels = async (): Promise<void> =>
   userEvent.click(within(dialog()).getByRole('button', {name: 'Cancel'}));
 
-const whatLichessWillAsk = (): HTMLElement | null =>
+const accessNote = (): HTMLElement | null =>
   within(dialog()).queryByText(
     'Lichess will ask whether this site may play games for you, read who you follow, and follow players for you.'
   );
@@ -236,7 +236,7 @@ export const signIn = {
   answers, accessAskedFor, answersWith, keepsThePlayerWaiting, keepsTheNameBack,
   isOutOfReach, opener, openerIfAny, opens, dialog, keptBox, goesOn, leaves, leftBeforeThePublish,
   comesBack, comesBackAfter, goesTo, holdsItsAnswer,
-  asksToBeKept, asksNotToBeKept, cancels, whatLichessWillAsk,
+  asksToBeKept, asksNotToBeKept, cancels, accessNote,
   signsIn, accessTaken: playersAccess.taken, keepsTheAccess, leavesTheAccessUnanswered,
   keptByAnotherTab: playersAccess.keptByAnotherTab, signsOutInAnotherTab, isKeptIn,
   opensTheAccount,

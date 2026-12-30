@@ -13,30 +13,30 @@ type ExhibitNames = {
 export const dragExhibit = <Choice extends string, ResultLabel extends string>(
   {part, exhibit, verdict, how}: ExhibitNames
 ) => {
-  const thePart = (): Promise<HTMLElement> => screen.findByRole('region', {name: part});
-  const theExhibit = (): Promise<HTMLElement> => screen.findByRole('region', {name: exhibit});
-  const paragraphStarting = async (start: string): Promise<HTMLElement> => within(await theExhibit())
+  const partRegion = (): Promise<HTMLElement> => screen.findByRole('region', {name: part});
+  const exhibitRegion = (): Promise<HTMLElement> => screen.findByRole('region', {name: exhibit});
+  const paragraphStarting = async (start: string): Promise<HTMLElement> => within(await exhibitRegion())
     .getAllByRole('paragraph').filter(({textContent}) => (textContent ?? '').startsWith(start))[0];
 
   return {
-    place: async (): Promise<HTMLElement> => within(await thePart()).getByText(/^Drag sort · part \d+ of \d+$/),
-    inItsPart: async (): Promise<HTMLElement | null> => within(await thePart()).queryByRole('region', {name: exhibit}),
+    place: async (): Promise<HTMLElement> => within(await partRegion()).getByText(/^Drag sort · part \d+ of \d+$/),
+    inItsPart: async (): Promise<HTMLElement | null> => within(await partRegion()).queryByRole('region', {name: exhibit}),
     choose: async (choice: Choice): Promise<void> =>
-      userEvent.click(within(await theExhibit()).getByRole('radio', {name: choice})),
-    chosen: async (): Promise<HTMLElement> => within(await theExhibit()).getByRole('radio', {checked: true}),
-    verdict: async (): Promise<HTMLElement> => within(await theExhibit()).getByRole('status', {name: verdict}),
-    how: async (): Promise<HTMLElement> => within(await theExhibit()).getByRole('status', {name: how}),
+      userEvent.click(within(await exhibitRegion()).getByRole('radio', {name: choice})),
+    chosen: async (): Promise<HTMLElement> => within(await exhibitRegion()).getByRole('radio', {checked: true}),
+    verdict: async (): Promise<HTMLElement> => within(await exhibitRegion()).getByRole('status', {name: verdict}),
+    how: async (): Promise<HTMLElement> => within(await exhibitRegion()).getByRole('status', {name: how}),
     resultLine: async (label: ResultLabel): Promise<HTMLElement | null> =>
-      labeledLines.ifShown(await theExhibit(), label),
+      labeledLines.ifShown(await exhibitRegion(), label),
     eventsSent: (): Promise<HTMLElement> => paragraphStarting('Events the browser sent'),
     marksInTheScript: async (): Promise<HTMLElement[]> =>
-      exhibitSamples.marksIn(exhibitSamples.script(await theExhibit())),
-    workingCode: async (): Promise<(string | null)[][]> => listings.workingCode(await theExhibit()),
-    listingsRead: async (): Promise<string[]> => listings.readingOrder(await theExhibit()),
+      exhibitSamples.marksIn(exhibitSamples.script(await exhibitRegion())),
+    workingCode: async (): Promise<(string | null)[][]> => listings.workingCode(await exhibitRegion()),
+    listingsRead: async (): Promise<string[]> => listings.readingOrder(await exhibitRegion()),
     workingCodeNote: async (): Promise<HTMLElement | null> =>
-      within(await theExhibit()).queryByText(/^The working code on the site:/),
+      within(await exhibitRegion()).queryByText(/^The working code on the site:/),
     follow: async (name: string): Promise<void> =>
-      userEvent.click(within(await theExhibit()).getByRole('link', {name})),
+      userEvent.click(within(await exhibitRegion()).getByRole('link', {name})),
     foot: (): Promise<HTMLElement> => paragraphStarting(`${exhibit}.`)
   };
 };

@@ -808,14 +808,14 @@ describe('the tables tab’s parts, each on its own page', () => {
 
   test('going Back from the charts part it links to should bring the reader to the part Watch the market live',
     async () => {
-      const thePart = `${theLiveTablesPage}?demos-world=vanilla`;
-      render(<TestApp cameFrom="/" at={thePart}/>);
+      const vanillaLiveTablePage = `${theLiveTablesPage}?demos-world=vanilla`;
+      render(<TestApp cameFrom="/" at={vanillaLiveTablePage}/>);
       await tablesTab.follow('Charts part 2');
       await waitFor(() => expect(appAddress.shown()).toBe(`${chartPageAt('open-a-socket')}?demos-world=vanilla`));
 
       await appAddress.back();
 
-      await waitFor(() => expect(appAddress.shown()).toBe(thePart));
+      await waitFor(() => expect(appAddress.shown()).toBe(vanillaLiveTablePage));
       expect(await demosPage.findTitle(theLiveTable)).toBeVisible();
     });
 

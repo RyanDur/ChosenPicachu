@@ -25,7 +25,7 @@ const buildsOnName = {name: 'What this tab builds on'};
 const sizeLine = /^Nine parts$/;
 
 const traderToldUs = {name: 'What the trader told us'};
-const whatTheTraderTold = (): HTMLElement => screen.getByRole('region', traderToldUs);
+const traderNeed = (): HTMLElement => screen.getByRole('region', traderToldUs);
 
 const region = (name: string): Promise<HTMLElement> => screen.findByRole('region', {name}, tablesTabPatience);
 const sketch = async (exhibit: string): Promise<HTMLElement> => within(await region(exhibit)).getByRole('table');
@@ -90,9 +90,9 @@ export const tablesTab = {
   stillTable: (): Promise<HTMLElement> => region('the still table'),
   stillTableFramedBy: async (exhibit: string): Promise<HTMLElement> =>
     within(await region(exhibit)).getByRole('region', {name: 'the still table'}),
-  wordsQuoted: (): HTMLElement[] => within(whatTheTraderTold()).getAllByRole('term'),
-  traderSaid: (): HTMLElement => within(whatTheTraderTold()).getByRole('blockquote'),
-  needsStated: (): HTMLElement[] => within(whatTheTraderTold()).getAllByRole('definition'),
+  wordsQuoted: (): HTMLElement[] => within(traderNeed()).getAllByRole('term'),
+  traderSaid: (): HTMLElement => within(traderNeed()).getByRole('blockquote'),
+  needsStated: (): HTMLElement[] => within(traderNeed()).getAllByRole('definition'),
   whatTheTraderToldShown: (): HTMLElement | null => screen.queryByRole('region', traderToldUs),
   buildsOn: (): HTMLElement => screen.getByRole('region', buildsOnName),
   scriptShown: (part: string): HTMLElement | null => maybe(screen.queryByRole('region', {name: part}))

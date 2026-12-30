@@ -9,12 +9,12 @@ import {tradeBucketsPart} from '../__test_support/tradeBucketsPart';
 import {listings} from '@pages/Demos/tutorial/__test_support';
 import {listingHeadings} from '@pages/Demos/tutorial/AnnotatedListing';
 
-const thePart = 'Group trades into buckets, and let the script set the numbers';
+const partName = 'Group trades into buckets, and let the script set the numbers';
 const theListing = (): HTMLElement =>
-  listings.headed(demosPage.part(thePart), listingHeadings.script);
-const theScript = (): string[][] => listings.stepParts(theListing());
+  listings.headed(demosPage.part(partName), listingHeadings.script);
+const script = (): string[][] => listings.stepParts(theListing());
 const theHtml = (): string[][] =>
-  listings.stepParts(listings.headed(demosPage.part(thePart), 'HTML · since part 1'));
+  listings.stepParts(listings.headed(demosPage.part(partName), 'HTML · since part 1'));
 const theChartsSteps = (): string[] => listings.stepsRead(theListing()).slice(groupingSteps);
 const groupingSteps = 5;
 const noted = ['a note', 'when it runs'];
@@ -237,7 +237,7 @@ describe('the listing of the grouping', () => {
     render(<TestApp at={theBucketsPage}/>);
     await tradeBucketsPart.place();
 
-    expect(theScript()).toEqual(Array(7).fill(noted));
+    expect(script()).toEqual(Array(7).fill(noted));
   });
 
   test('with the candles chosen, groups the trades and places the candles, each step with a note and when it runs',
@@ -245,7 +245,7 @@ describe('the listing of the grouping', () => {
       render(<TestApp at={chartPageAt('group-trades-into-buckets', '?demos-builds=candles')}/>);
       await tradeBucketsPart.place();
 
-      expect(theScript()).toEqual(Array(10).fill(noted));
+      expect(script()).toEqual(Array(10).fill(noted));
     });
 
   test('with the pressure chosen, groups the trades and places the bars, each step with a note and when it runs',
@@ -253,7 +253,7 @@ describe('the listing of the grouping', () => {
       render(<TestApp at={chartPageAt('group-trades-into-buckets', '?demos-builds=pressure')}/>);
       await tradeBucketsPart.place();
 
-      expect(theScript()).toEqual(Array(12).fill(noted));
+      expect(script()).toEqual(Array(12).fill(noted));
     });
 
   test('with the pie chosen, groups the trades and swings the half discs, each step with a note and when it runs',
@@ -261,7 +261,7 @@ describe('the listing of the grouping', () => {
       render(<TestApp at={chartPageAt('group-trades-into-buckets', '?demos-builds=pie')}/>);
       await tradeBucketsPart.place();
 
-      expect(theScript()).toEqual(Array(8).fill(noted));
+      expect(script()).toEqual(Array(8).fill(noted));
     });
 
   test('choosing another chart changes the steps after the grouping', async () => {
@@ -280,7 +280,7 @@ describe('the HTML since part 1', () => {
     render(<TestApp at={theBucketsPage}/>);
     await tradeBucketsPart.place();
 
-    expect(listings.headings(demosPage.part(thePart))).toEqual([
+    expect(listings.headings(demosPage.part(partName))).toEqual([
       'The drawing · 240 across, 60 down',
       listingHeadings.script,
       'HTML · since part 1'

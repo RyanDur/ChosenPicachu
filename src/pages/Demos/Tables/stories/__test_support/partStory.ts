@@ -27,12 +27,12 @@ export const partStory = {
     within(await screen.findByRole('region', {name: part})).getAllByRole('heading').slice(0, 2).map(textOf),
   timesSaid: async (words: string): Promise<number> => (await screen.findAllByText(words)).length,
   firstUnderTheHead: async (part: string): Promise<string> => {
-    const thePart = await screen.findByRole('region', {name: part});
-    const partHead = within(thePart).getByRole('heading', {level: 2, name: part}).closest('header');
+    const partRegion = await screen.findByRole('region', {name: part});
+    const partHead = within(partRegion).getByRole('heading', {level: 2, name: part}).closest('header');
     const [first] = [
-      ...within(thePart).getAllByRole('region'),
-      ...within(thePart).getAllByRole('paragraph'),
-      ...within(thePart).getAllByRole('heading')
+      ...within(partRegion).getAllByRole('region'),
+      ...within(partRegion).getAllByRole('paragraph'),
+      ...within(partRegion).getAllByRole('heading')
     ].filter(shown => not(maybe(partHead).map(head => head.contains(shown)).orElse(false))).sort(readingOrder.compare);
     return maybe(computeAccessibleName(first), name => not(empty(name))).orElse(textOf(first));
   },

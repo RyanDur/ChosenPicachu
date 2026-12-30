@@ -4,13 +4,13 @@ import type {SessionEntries} from '@transport';
 import {listings} from '@pages/Demos/tutorial/__test_support';
 import {listingHeadings} from '@pages/Demos/tutorial/AnnotatedListing';
 
-const thePart = (): Promise<HTMLElement> => screen.findByRole('region', {name: 'The workspace'});
+const partRegion = (): Promise<HTMLElement> => screen.findByRole('region', {name: 'The workspace'});
 
 const says = (element: HTMLElement, words: string | RegExp): boolean =>
   typeof words === 'string' ? element.textContent === words : words.test(element.textContent ?? '');
 
 const saying = async (role: string, words: string | RegExp): Promise<HTMLElement> => {
-  const part = await thePart();
+  const part = await partRegion();
   return waitFor(() => {
     const found = within(part).getAllByRole(role).find(element => says(element, words));
     if (found) return found;
@@ -19,7 +19,7 @@ const saying = async (role: string, words: string | RegExp): Promise<HTMLElement
 };
 
 const lineLabeled = async (label: string): Promise<HTMLElement> => {
-  const part = await thePart();
+  const part = await partRegion();
   return waitFor(() => {
     const line = within(part).getByText(label).parentElement;
     if (line) return line;
@@ -28,47 +28,47 @@ const lineLabeled = async (label: string): Promise<HTMLElement> => {
 };
 
 const tryLink = async (): Promise<HTMLElement> =>
-  within(await thePart()).findByRole('link', {name: 'try pie,bogus,pie,candles:day'});
+  within(await partRegion()).findByRole('link', {name: 'try pie,bogus,pie,candles:day'});
 
 const copyButton = async (): Promise<HTMLElement> =>
-  within(await thePart()).findByRole('button', {name: 'copy the link to this desk'});
+  within(await partRegion()).findByRole('button', {name: 'copy the link to this desk'});
 
 const scriptListing = async (): Promise<HTMLElement> =>
-  listings.ownHeaded(await thePart(), listingHeadings.script);
+  listings.ownHeaded(await partRegion(), listingHeadings.script);
 
 const movesTelling = (): Promise<HTMLElement> => saying('paragraph', /Each chart moves by its grip/);
 
 const paragraphAfter = async (paragraph: HTMLElement): Promise<HTMLElement> => {
-  const paragraphs = within(await thePart()).getAllByRole('paragraph');
+  const paragraphs = within(await partRegion()).getAllByRole('paragraph');
   const place = paragraphs.indexOf(paragraph) + 1;
   const next = paragraphs.find((_, index) => index === place);
   if (next) return next;
   throw new Error(`no paragraph follows ${paragraph.textContent}`);
 };
 
-const theDeskLink = async (): Promise<HTMLElement> =>
+const deskLink = async (): Promise<HTMLElement> =>
   within(await lineLabeled('The link to this desk:')).getByRole('link');
 
 const followTheDeskLink = async (): Promise<string> => {
-  const link = await theDeskLink();
+  const link = await deskLink();
   const shown = link.textContent ?? '';
   await userEvent.click(link);
   return shown;
 };
 
-const theDeskFigure = async (): Promise<HTMLElement> => within(await thePart()).getByRole('figure', {
+const deskFigure = async (): Promise<HTMLElement> => within(await partRegion()).getByRole('figure', {
   name: 'The desk · press +, press ×, drag a grip, or focus a chart and press an arrow key'
 });
 
-const theAxesTelling = (): Promise<HTMLElement> => screen.findByRole('region', {name: 'Label the prices and the time'});
+const axesTelling = (): Promise<HTMLElement> => screen.findByRole('region', {name: 'Label the prices and the time'});
 
 export const workspacePart = {
   axesSteps: async (): Promise<string[][]> =>
-    listings.steps(listings.headed(await theAxesTelling(), listingHeadings.script)),
+    listings.steps(listings.headed(await axesTelling(), listingHeadings.script)),
   axesStyleSteps: async (): Promise<string[][]> =>
-    listings.steps(listings.headed(await theAxesTelling(), listingHeadings.styleSheet)),
+    listings.steps(listings.headed(await axesTelling(), listingHeadings.styleSheet)),
   scriptSteps: async (): Promise<string[][]> => listings.steps(await scriptListing()),
-  theDeskLink,
+  deskLink,
   followTheDeskLink,
   followInListing: async (link: string): Promise<void> =>
     userEvent.click(within(await scriptListing()).getByRole('link', {name: link})),
@@ -78,28 +78,28 @@ export const workspacePart = {
     userEvent.click(within(await movesTelling()).getByRole('link', {name: link})),
   movesTelling,
   afterTheMovesTelling: async (): Promise<HTMLElement> => paragraphAfter(await movesTelling()),
-  find: thePart,
-  opening: async (): Promise<HTMLElement> => within(await thePart()).getByText(/^The trader reads several charts /),
+  find: partRegion,
+  opening: async (): Promise<HTMLElement> => within(await partRegion()).getByText(/^The trader reads several charts /),
   verdict: (): Promise<HTMLElement> => saying('paragraph', / on the desk: /),
   lineLabeled,
   announcedAs: (name: string): HTMLElement | null => screen.queryByRole('status', {name}),
   tryLink,
   copyButton,
-  workingCode: async (): Promise<(string | null)[][]> => listings.workingCode(await thePart()),
+  workingCode: async (): Promise<(string | null)[][]> => listings.workingCode(await partRegion()),
   scriptListing,
   caption: (): Promise<HTMLElement> => saying('paragraph', /^A desk of charts, kept in the address\. Add, move and remove /),
   chartsOnTheDesk: async (): Promise<HTMLElement> =>
-    within(await theDeskFigure()).getByRole('list', {name: 'charts'}),
+    within(await deskFigure()).getByRole('list', {name: 'charts'}),
   statusesBesideTheFeedLamp: async (): Promise<HTMLElement[]> =>
-    within(await thePart()).getAllByRole('status', {name: name => name !== 'feed'}),
-  reportOnTheDesk: async (): Promise<HTMLElement> => within(await theDeskFigure())
+    within(await partRegion()).getAllByRole('status', {name: name => name !== 'feed'}),
+  reportOnTheDesk: async (): Promise<HTMLElement> => within(await deskFigure())
     .getByRole('status', {name: 'The desk report, which a screen reader announces:'}),
-  addButton: async (): Promise<HTMLElement> => within(await thePart()).findByRole('button', {name: 'Add a chart'}),
+  addButton: async (): Promise<HTMLElement> => within(await partRegion()).findByRole('button', {name: 'Add a chart'}),
   copiesTheLink: async (): Promise<void> => userEvent.click(await copyButton()),
   triesTheMessyDesk: async (): Promise<void> => userEvent.click(await tryLink()),
   copyOutcome: (words: string): Promise<HTMLElement> => saying('status', words),
   shownCopyOutcome: async (words: string): Promise<HTMLElement | undefined> =>
-    within(await thePart()).queryAllByRole('status').find(status => says(status, words)),
+    within(await partRegion()).queryAllByRole('status').find(status => says(status, words)),
   sessionEntries: (urls: readonly string[], current: number): SessionEntries => ({
     entries: () => urls.map((url, index) => ({url, index})),
     currentEntry: {url: urls[current], index: current}

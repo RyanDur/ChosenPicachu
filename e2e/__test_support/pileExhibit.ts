@@ -8,7 +8,7 @@ import {siteFrame} from './siteFrame';
 export type Step = '1 · Block' | '2 · Inline' | '3 · Overlap' | '4 · Z-index';
 type CardArrangement = 'down the page' | 'along a line' | 'overlapping' | 'neither';
 
-const howTheySit = (boxes: Box[]): CardArrangement => {
+const cardArrangement = (boxes: Box[]): CardArrangement => {
   if (boxes.some((box, at) => boxes.slice(at + 1).some(other => drawingOverlap.meet([box, other])))) return 'overlapping';
   if (boxes.every(({y}) => Math.round(y) === Math.round(boxes[0].y))) return 'along a line';
   if (boxes.slice(1).every(({y}, at) => y >= boxes[at].y + boxes[at].height)) return 'down the page';
@@ -24,7 +24,7 @@ export const pileExhibit = (page: Page) => {
       drawingOverlap.takesAPressWhereAllMeet(drawn(card), pileCards.map(drawn)),
     howTheCardsSit: async (): Promise<CardArrangement> => {
       const boxes = await drawingOverlap.boxesOnceAllDrawn(pileCards.map(drawn));
-      return boxes.length === 0 ? 'neither' : howTheySit(boxes);
+      return boxes.length === 0 ? 'neither' : cardArrangement(boxes);
     },
     stepsTo: (step: Step): Promise<void> => pillSwitch(page, 'Step').choose(step),
     step: (step: Step): Locator => pillSwitch(page, 'Step').pill(step),
