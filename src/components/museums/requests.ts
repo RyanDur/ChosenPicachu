@@ -1,28 +1,28 @@
 import {Museum} from '@components/museums/museum';
 
-export type SearchArt = {
+export type SearchOptionsRequest = {
   search: string;
   count: number;
   museum: Museum;
 };
 
-export type GetAllArt = {
+export type AllArtRequest = {
   search?: string;
   page: number;
   size: number;
   museum: Museum;
 };
 
-export type GetAllArtRequest = Omit<GetAllArt, 'museum'>;
+export type AllArtQuery = Omit<AllArtRequest, 'museum'>;
 
-export type SearchArtRequest = Omit<SearchArt, 'museum'>;
+export type SearchOptionsQuery = Omit<SearchOptionsRequest, 'museum'>;
 
-export type GetAvailability = {
+export type AvailabilityRequest = {
   museum: Museum;
   worksOnAWall: number;
 };
 
-export type GetArt = {
+export type ArtRequest = {
   id: string;
   museum: Museum;
 };

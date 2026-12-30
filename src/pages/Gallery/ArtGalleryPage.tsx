@@ -13,19 +13,19 @@ import {useGallery} from '@pages/Gallery/wall';
 import './ArtGalleryPage.css';
 import './StandIn.css';
 
-type Shown =
+type GalleryView =
   | {readonly type: 'wall'}
   | {readonly type: 'noMuseumOpen'}
   | {readonly type: 'movingToAnOpenMuseum'; readonly museum: Museum}
   | {readonly type: 'loading'};
 
-const shownFor = (known: MuseumsAvailability, museum?: Museum): Shown => {
+const viewFor = (known: MuseumsAvailability, museum?: Museum): GalleryView => {
   const open = availability.openMuseums(known);
   if (open.some(offered => offered.museum === museum)) return {type: 'wall'};
   if (not(availability.allAnswered(known))) return {type: 'loading'};
   return maybe(open[0])
-    .map((first): Shown => ({type: 'movingToAnOpenMuseum', museum: first.museum}))
-    .orElse<Shown>({type: 'noMuseumOpen'});
+    .map((first): GalleryView => ({type: 'movingToAnOpenMuseum', museum: first.museum}))
+    .orElse<GalleryView>({type: 'noMuseumOpen'});
 };
 
 export const ArtGalleryPage: FC = () => {
@@ -35,8 +35,8 @@ export const ArtGalleryPage: FC = () => {
   const hydrated = useHydration();
 
   const open = availability.openMuseums(known);
-  const shown = shownFor(known, museum);
-  const movingTo = shown.type === 'movingToAnOpenMuseum' ? shown.museum : undefined;
+  const view = viewFor(known, museum);
+  const movingTo = view.type === 'movingToAnOpenMuseum' ? view.museum : undefined;
 
   useEffect(() => {
     if (hydrated && has(movingTo)) keep({'gallery-tab': movingTo}, {replace: true});
@@ -54,7 +54,7 @@ export const ArtGalleryPage: FC = () => {
         </li>)}
       </ul>
     </nav>}
-    {unions.caseOf(shown, {
+    {unions.caseOf(view, {
       wall: (): ReactElement => <ArtGallery/>,
       noMuseumOpen: (): ReactElement => <img className="stand-in" src={missingWall} alt="no museum is open"/>,
       movingToAnOpenMuseum: (): ReactElement => <progress className="loading spinning-dots" aria-label="loading gallery"/>,

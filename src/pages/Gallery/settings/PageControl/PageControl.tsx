@@ -2,7 +2,7 @@ import {FC, SubmitEvent, useId} from 'react';
 import {Maybe, maybe, not, nothing, some} from '@ryandur/sand';
 import {useGallery} from '@pages/Gallery/wall';
 import {pages} from '@pages/Gallery/pages';
-import {numberField, useFollowsTheAddress} from '@pages/Gallery/settings/fieldValues';
+import {numberField, useAddressFieldRef} from '@pages/Gallery/settings/fieldValues';
 import {limits} from '@pages/Gallery/limits';
 import './PageControl.css';
 
@@ -34,7 +34,7 @@ export const PageControl: FC = () => {
     <label className="go-to-label control-label field next-approached bold" htmlFor={goTo}>Page</label>
     <input type="number"
       id={goTo}
-      ref={useFollowsTheAddress(String(pageShown))}
+      ref={useAddressFieldRef(String(pageShown))}
       defaultValue={pageShown}
       min={limits.firstPage}
       max={limits.largestExactPage}
@@ -42,7 +42,7 @@ export const PageControl: FC = () => {
       className="go-to control borderless focus-ringed"/>
     <label className="per-page-label control-label field next-approached bold" htmlFor={perPage}>Per page</label>
     <input type="number"
-      ref={useFollowsTheAddress(String(size))}
+      ref={useAddressFieldRef(String(size))}
       defaultValue={size}
       className="per-page control borderless focus-ringed"
       min={limits.fewestPerPage}

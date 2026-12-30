@@ -9,7 +9,7 @@ import {environment, queryString} from '@transport';
 import {AllArt, Art, Availability, SearchOptions} from '@components/museums/answers';
 import {decoded} from '@transport';
 import {http} from '@transport';
-import {GetAllArtRequest, SearchArtRequest} from '@components/museums/requests';
+import {AllArtQuery, SearchOptionsQuery} from '@components/museums/requests';
 import {artFields} from '@components/museums/artFields';
 
 const iiifImage = (base: string, size: number) => `${base}full/!${size},${size}/0/default.jpg`;
@@ -39,7 +39,7 @@ const vamRecordToArt = (record: VAMSearchRecord): Art => ({
 
 const tipuSultan = '2009BY1329';
 
-const worksFound = ({page, search, size}: GetAllArtRequest) => http
+const worksFound = ({page, search, size}: AllArtQuery) => http
   .get(`${environment.vamDomain}/objects/search${queryString.from({
     q: search,
     page,
@@ -52,14 +52,14 @@ const inQuotationMarks = (words: string): Maybe<string> =>
   words.includes('"') || words.trim() === '' ? nothing() : some(`"${words}"`);
 
 // the V&A counts no works for some of its own titles, such as "Charles Kemble as Romeo", outside quotation marks
-const askedInQuotationMarks = (request: GetAllArtRequest, noWorks: VAMAllArtResponse) => maybe(request.search)
+const askedInQuotationMarks = (query: AllArtQuery, noWorks: VAMAllArtResponse) => maybe(query.search)
   .mBind(inQuotationMarks)
-  .map(search => worksFound({...request, search}).or(() => asyncSuccess(noWorks)))
+  .map(search => worksFound({...query, search}).or(() => asyncSuccess(noWorks)))
   .orElse(asyncSuccess(noWorks));
 
 export const vam = {
-  allArt: (request: GetAllArtRequest) => worksFound(request)
-    .mBind(answer => answer.info.record_count === 0 ? askedInQuotationMarks(request, answer) : asyncSuccess(answer))
+  allArt: (query: AllArtQuery) => worksFound(query)
+    .mBind(answer => answer.info.record_count === 0 ? askedInQuotationMarks(query, answer) : asyncSuccess(answer))
     .map(({info, records}: VAMAllArtResponse): AllArt => ({
       pagination: {
         total: info.record_count,
@@ -84,7 +84,7 @@ export const vam = {
       altText: nameOfPiece(record)
     })),
 
-  searchOptions: ({search, count}: SearchArtRequest) => http
+  searchOptions: ({search, count}: SearchOptionsQuery) => http
     .get(`${environment.vamDomain}/objects/search${queryString.from({
       q: search,
       page_size: count,
