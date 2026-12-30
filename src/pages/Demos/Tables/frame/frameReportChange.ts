@@ -6,13 +6,13 @@ import {PressedNumber} from '../pressedNumber';
 type Stood = {readonly type: 'stood'};
 type TableTold = {readonly type: 'told'; readonly facts: TableFacts};
 type RowsTold = {readonly type: 'rowsTold'; readonly facts: RowsFacts};
-type TradesHeld = {readonly type: 'tradesHeld'; readonly trades: TradesReport};
+type TradesHeldChange = {readonly type: 'tradesHeld'; readonly trades: TradesReport};
 type NumberSaid = {readonly type: 'numberSaid'; readonly said?: string};
 type NumberHeld = {readonly type: 'numberHeld'; readonly held?: PressedNumber};
 type Loaded = {readonly type: 'loaded'; readonly framed: Window};
 
 export type FrameReportChange =
-  Stood | TableTold | RowsTold | TradesHeld | NumberSaid | NumberHeld | Loaded;
+  Stood | TableTold | RowsTold | TradesHeldChange | NumberSaid | NumberHeld | Loaded;
 
 const change = actions.creatorsOf<FrameReportChange>();
 
