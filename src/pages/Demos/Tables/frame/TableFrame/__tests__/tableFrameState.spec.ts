@@ -7,20 +7,20 @@ const nextBody = document.createElement('body');
 
 describe('the wait for a frame to apply the reader’s choices', () => {
   test('ends when the page gives up on the body it waited for', () => {
-    const {waitingForTheFrame} = [
+    const {waitingForFrame} = [
       tableFrameChange.loaded({frame, body: firstBody}), tableFrameChange.gaveUpWaiting({body: firstBody})
     ].reduce(tableFrameState.reduce, tableFrameState.initial);
 
-    expect(waitingForTheFrame).toBe(false);
+    expect(waitingForFrame).toBe(false);
   });
 
   test('goes on for a frame that loaded again, when the page gives up on the body before', () => {
-    const {waitingForTheFrame} = [
+    const {waitingForFrame} = [
       tableFrameChange.loaded({frame, body: firstBody}),
       tableFrameChange.loaded({frame, body: nextBody}),
       tableFrameChange.gaveUpWaiting({body: firstBody})
     ].reduce(tableFrameState.reduce, tableFrameState.initial);
 
-    expect(waitingForTheFrame).toBe(true);
+    expect(waitingForFrame).toBe(true);
   });
 });

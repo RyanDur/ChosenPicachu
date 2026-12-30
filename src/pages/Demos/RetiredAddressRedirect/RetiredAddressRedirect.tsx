@@ -19,8 +19,8 @@ export const RetiredAddressRedirect: FC = () => {
     .reduce((first: Maybe<string>, oldLinks) =>
       first.or(() => oldLinks.movedFrom(pathname, decoded, hash, namesAsWritten).map(createPath)), nothing())
     .map(place => carried.toward(place).address);
-  const asksARetiredName = allRetiredChoices.names.some(name => not(maybe(written[name]).isNothing));
-  const settling = hydrated && moved.isNothing && asksARetiredName;
+  const hasRetiredName = allRetiredChoices.names.some(name => not(maybe(written[name]).isNothing));
+  const settling = hydrated && moved.isNothing && hasRetiredName;
   const {correctedWithout} = decodedRetiredChoices;
   useEffect(() => {
     if (settling) correctedWithout(allRetiredChoices.names);

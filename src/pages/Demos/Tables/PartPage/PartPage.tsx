@@ -24,7 +24,7 @@ const introductions: Record<TablePart, ReactNode> = {
   'the-live-table-and-the-store': 'The second story, built all the way through.'
 };
 
-const opensTheTab = (part: TablePart): boolean => part === tableParts.inOrder[0];
+const opensTab = (part: TablePart): boolean => part === tableParts.inOrder[0];
 
 export const PartPage: FC = () => {
   const part = useShownTablePart();
@@ -33,9 +33,9 @@ export const PartPage: FC = () => {
   const place = `${demoTab.names[Tabs.tables]} · part ${ordinal} of ${tablesBook.partCount}`;
   const headingId = tableParts.headingIdOf(part);
   return <CurrentPartContext value={{heading: name, headingId, place, previous, next}}><PartSection>
-    {opensTheTab(part) && <p className="paragraph">This tab is about how a feature gets built. We talk with a trader
-      about their day, and they tell us what gets in their way. We find the needs in what they said, write a story from
-      those needs, and build the story in pieces. After each piece we put the table in front of the trader again.</p>}
+    {opensTab(part) && <p className="paragraph">This tab is about how a feature gets built. We talk with a trader about
+      their day, and they tell us what gets in their way. We find the needs in what they said, write a story from those
+      needs, and build the story in pieces. After each piece we put the table in front of the trader again.</p>}
     <PartBody>
       <PartOpening><p className="paragraph">{introductions[part]}</p></PartOpening>
       <section className="part-demo">

@@ -2,7 +2,7 @@ import {ThreeItemsChange, threeItems} from '../../threeItems';
 import {payloadReadout} from '../payloadReadout';
 
 const toldAfter = (...changes: ThreeItemsChange[]) =>
-  payloadReadout.told(changes.reduce(threeItems.next, threeItems.untouched({slidesTheMoved: false})));
+  payloadReadout.told(changes.reduce(threeItems.next, threeItems.untouched({slidesMovedItem: false})));
 
 describe('the payload during the drag', () => {
   it('invites a drag before one has happened', () => {

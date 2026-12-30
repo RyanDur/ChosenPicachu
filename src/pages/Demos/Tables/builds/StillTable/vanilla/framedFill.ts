@@ -19,7 +19,7 @@ const show = ({table, status}: FramedTable, {rows, busy, refused}: TableSnapshot
   status.textContent = refused ? marketRefusal : '';
 };
 
-const tellTheWords = ({framed}: FramedTable, shown: ShownNumbers): void =>
+const tellWords = ({framed}: FramedTable, shown: ShownNumbers): void =>
   framed.parent.postMessage(numberSaidMessage.telling(shownNumbers.saidOf(shown)), framed.origin);
 
 const pressing = ({framed}: FramedTable, shown: NumbersStore) => (): CellPress => ({
@@ -52,7 +52,7 @@ const stand = (framing: FramedTable, feedSettings: FeedSettings): void => {
   shown.subscribe((_, current) => {
     show(framing, shownNumbers.snapshotOf(current()));
     pressedCells.mark(framing.table, shownNumbers.pressedIn(current()));
-    tellTheWords(framing, current());
+    tellWords(framing, current());
   });
   pressedCells.listen(framing.table, pressing(framing, shown));
   framing.framed.addEventListener('message', hearing(framing, shown));

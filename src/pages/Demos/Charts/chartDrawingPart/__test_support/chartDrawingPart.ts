@@ -21,7 +21,7 @@ const startAgainButton = async (): Promise<HTMLElement> =>
 
 export const chartDrawingPart = {
   find: part,
-  addTheNextBucket: async (): Promise<void> => userEvent.click(await nextBucket()),
+  addNextBucket: async (): Promise<void> => userEvent.click(await nextBucket()),
   nextBucket,
   startAgainButton,
   startAgain: async (): Promise<void> => userEvent.click(await startAgainButton()),

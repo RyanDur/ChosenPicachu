@@ -13,7 +13,7 @@ type Buckets = {
   pressure: PressureDrawing;
   pie: PieDrawing;
   allDrawn: boolean;
-  addTheNextBucket: () => void;
+  addNextBucket: () => void;
   startAgain: () => void;
 };
 
@@ -29,7 +29,7 @@ export const useBuckets = (): Buckets => {
     pressure: handDrawnPressure.ofBuckets(bucketsDrawn),
     pie: handDrawnPie.ofBuckets(bucketsDrawn),
     allDrawn,
-    addTheNextBucket: () => {
+    addNextBucket: () => {
       if (not(allDrawn)) keep({'demos-buckets': bucketsDrawn + 1});
     },
     startAgain: () => without(['demos-buckets'])

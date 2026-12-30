@@ -228,13 +228,13 @@ const SharedPieces: FC = () => {
       <pre className="snippet listing"><code><InkedLines label="TS" lines={[
         ...carve.between(sharesSource, 'const step = 2;', 'const step = 2;'), lines.blank,
         ...carve.unit(sharesSource, 'const arrowTrades'), lines.blank,
-        ...carve.unit(modifierKeysSource, 'const leftToTheBrowser = '), lines.blank,
+        ...carve.unit(modifierKeysSource, 'const leftToBrowser = '), lines.blank,
         ...carve.unit(sharesSource, 'const resizeArrows = '), lines.blank,
         ...carve.unit(sharesSource, 'const resizeArrowLifted = ')
       ]}/></code></pre>
       <PieceNote when="Runs on each arrow key, and when it comes up.">The handle, by keyboard. The right arrow trades
         two shares toward the column and the left arrow two away. An arrow pressed with Alt, Control or Command is a
-        shortcut of the browser’s, so <code className="monospaced">leftToTheBrowser</code> leaves it alone. <code
+        shortcut of the browser’s, so <code className="monospaced">leftToBrowser</code> leaves it alone. <code
         className="monospaced">stopPropagation</code> keeps the key from reaching the header, where the same arrows
         move the column. <code className="monospaced">resizeArrowLifted</code> tells the table when the key comes up,
         which is when a keyed resize ends.</PieceNote>

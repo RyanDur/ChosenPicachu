@@ -121,7 +121,7 @@ const lift = (context: MountedTable, carry: Carry, grab: Grab): void => {
   context.store.dispatch(tableActions.lifted({carry, grab}));
 };
 
-const tellThePage = ({order, store, table}: MountedTable): void => {
+const tellPage = ({order, store, table}: MountedTable): void => {
   maybe(table.ownerDocument.defaultView).map(framed =>
     framed.parent.postMessage(tableFacts.telling(tableFacts.of(order(), store.state)), framed.origin));
 };
@@ -139,7 +139,7 @@ const dress = (context: MountedTable, previous: TableState, next: TableState): v
     context.report(maybe(next.report));
   }
   if (previous.report !== next.report || surveyOf(previous) !== surveyOf(next) || previous.widths !== next.widths) {
-    tellThePage(context);
+    tellPage(context);
   }
 };
 
@@ -168,7 +168,7 @@ const reconciled = (context: MountedTable, before: readonly TableColumn<ColumnLa
   carry.dress(context, context.store.state);
   sortMenus.announceChanged(context, before);
   if (before.map(({name}) => name).join() !== context.order().join()) {
-    tellThePage(context);
+    tellPage(context);
   }
 };
 

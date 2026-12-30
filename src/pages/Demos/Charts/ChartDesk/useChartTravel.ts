@@ -19,23 +19,23 @@ export const useChartTravel = ({seats, charts, onMovedByKey, onCarried, onPlaced
   const [carry, dispatch] = useReducer(chartTravel.reduce, chartTravel.initial);
   const {armed, pointerYAtLastSeat, heldHeight, pushed, seated, placed, landing} = carry;
   const seatings = seated.map(({count}) => count).orElse(0);
-  const tellsTheSeat = useEffectEvent(() =>
+  const tellsSeat = useEffectEvent(() =>
     seated.map(({to}) => chartTravel.liftedFrom(carry, charts).map(from => onCarried(from, to))));
   useLayoutEffect(() => {
-    tellsTheSeat();
+    tellsSeat();
   }, [seatings]);
   const placings = placed.map(({count}) => count).orElse(0);
-  const placesTheCarriedChart = useEffectEvent(() => placed.map(({from, to}) => onPlaced(from, to)));
+  const placesCarriedChart = useEffectEvent(() => placed.map(({from, to}) => onPlaced(from, to)));
   useLayoutEffect(() => {
-    placesTheCarriedChart();
+    placesCarriedChart();
   }, [placings]);
 
   const {key: visit} = useLocation();
-  const landsTheMove = useEffectEvent(() => {
+  const landsMove = useEffectEvent(() => {
     if (landing.map(() => true).orElse(false)) dispatch(chartTravelChange.landed());
   });
   useLayoutEffect(() => {
-    landsTheMove();
+    landsMove();
   }, [visit]);
 
   const arranged = <Item>(items: readonly Item[]): readonly Item[] => chartTravel.arranged(items, carry, charts);

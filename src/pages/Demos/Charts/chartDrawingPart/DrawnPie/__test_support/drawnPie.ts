@@ -13,7 +13,7 @@ export const drawnPie = {
   opening: async (): Promise<HTMLElement> =>
     within(await chartDrawingPart.find()).getByText(/^The trader can see who owns the session/),
   drawingCaption: async (): Promise<HTMLElement> => within(await exhibit()).getByText(/^The drawing · /),
-  addTheNextBucket: async (): Promise<void> =>
+  addNextBucket: async (): Promise<void> =>
     userEvent.click(within(await exhibit()).getByRole('button', {name: 'add the next bucket'})),
   listed: async (): Promise<HTMLElement> => within(await exhibit()).getByText(/^bought, sold: /),
   bought: async (): Promise<HTMLElement> => within(await exhibit()).getByText(/^\d+% bought, /),

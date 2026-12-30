@@ -78,8 +78,8 @@ const markup = (text: string): readonly Token[] => {
 
 const linesOf = (tokens: readonly Token[]): readonly (readonly Token[])[] => {
   const pieces = tokens.flatMap(({text, kind}) =>
-    text.split('\n').map((piece, at) => ({token: {text: piece, kind}, opensALine: at > 0})));
-  const edges = [0, ...pieces.flatMap(({opensALine}, at) => opensALine ? [at] : []), pieces.length];
+    text.split('\n').map((piece, at) => ({token: {text: piece, kind}, opensLine: at > 0})));
+  const edges = [0, ...pieces.flatMap(({opensLine}, at) => opensLine ? [at] : []), pieces.length];
   return edges.slice(0, -1).map((from, line) =>
     pieces.slice(from, edges[line + 1]).map(({token}) => token).filter(({text}) => has(text)));
 };

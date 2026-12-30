@@ -18,10 +18,10 @@ export const PileLines: FC = () => {
   const hydrated = useHydration();
   const arrows = useFocusHandOff<Arrow>();
   const last = cardLines.length - 1;
-  const reachesAnEnd = (at: number, way: Way): boolean => way === 'up' ? at === 1 : at === last - 1;
+  const reachesEnd = (at: number, way: Way): boolean => way === 'up' ? at === 1 : at === last - 1;
   const arrowOf = (card: Card, way: Way): Arrow => `${card} ${way}`;
   const moves = (card: Card, at: number, way: Way) => (): void => {
-    if (reachesAnEnd(at, way)) arrows.handTo(arrowOf(card, way === 'up' ? 'down' : 'up'));
+    if (reachesEnd(at, way)) arrows.handTo(arrowOf(card, way === 'up' ? 'down' : 'up'));
     moveLine(card, way);
   };
   return <figure className="sample">

@@ -4,7 +4,7 @@ import {coinbase, Trade} from '@components/market';
 import {plainCoinbase} from '@components/market/plainTypeScript';
 import {CheckWay} from '../../readerSettings';
 
-type PlantedFault = 'notJson' | 'notAMatch' | 'noPrice' | 'priceNotANumber';
+type PlantedFault = 'notJson' | 'otherMessage' | 'noPrice' | 'priceNotNumeric';
 
 export type MadeUpMessage = {
   at: number;
@@ -12,7 +12,7 @@ export type MadeUpMessage = {
   wrong?: PlantedFault;
 };
 
-const inTurn: readonly PlantedFault[] = ['notJson', 'notAMatch', 'noPrice', 'priceNotANumber'];
+const inTurn: readonly PlantedFault[] = ['notJson', 'otherMessage', 'noPrice', 'priceNotNumeric'];
 
 const openingMilliseconds = Date.UTC(2026, 11, 3, 9);
 
@@ -27,9 +27,9 @@ const matchMessage = (at: number): Record<string, string | number> => ({
 
 const written: Record<PlantedFault, (at: number) => string> = {
   notJson: () => '<html lang="en">502 Bad Gateway</html>',
-  notAMatch: () => JSON.stringify({type: 'subscriptions', channels: []}),
+  otherMessage: () => JSON.stringify({type: 'subscriptions', channels: []}),
   noPrice: at => JSON.stringify({...matchMessage(at), price: undefined}),
-  priceNotANumber: at => JSON.stringify({...matchMessage(at), price: 'n/a'})
+  priceNotNumeric: at => JSON.stringify({...matchMessage(at), price: 'n/a'})
 };
 
 const wrongAt = (at: number): Maybe<PlantedFault> =>
@@ -71,16 +71,16 @@ const passesEveryCheck = (text: string, checkWay: CheckWay): boolean =>
 
 const stoppedWords: Record<PlantedFault, string> = {
   notJson: 'did not parse as JSON',
-  notAMatch: 'is not a match',
+  otherMessage: 'is not a match',
   noPrice: 'has no price',
-  priceNotANumber: 'its price is not a number'
+  priceNotNumeric: 'its price is not a number'
 };
 
 const reasons: Record<PlantedFault, string> = {
   notJson: 'dropped: it is not JSON',
-  notAMatch: 'dropped: it is not a match',
+  otherMessage: 'dropped: it is not a match',
   noPrice: 'dropped: it has no price',
-  priceNotANumber: 'dropped: its price is not a number'
+  priceNotNumeric: 'dropped: its price is not a number'
 };
 
 const kept = ({text}: MadeUpMessage, checkWay: CheckWay): boolean => passesEveryCheck(text, checkWay);

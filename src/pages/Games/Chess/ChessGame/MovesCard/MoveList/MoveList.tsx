@@ -44,7 +44,7 @@ export const MoveList: FC = () => {
     'aria-current': moveShown === at + 1 ? 'step' : undefined,
     onClick: () => goTo(at + 1),
     onKeyDown: event => {
-      (modifierKeys.leftToTheBrowser(event) ? nothing() : maybe(destinations[event.key])).map(destination => {
+      (modifierKeys.leftToBrowser(event) ? nothing() : maybe(destinations[event.key])).map(destination => {
         event.preventDefault();
         const to = destination(at, newest);
         if (to !== at && to >= 0 && to <= newest) {

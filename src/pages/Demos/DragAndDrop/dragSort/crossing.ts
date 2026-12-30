@@ -6,7 +6,7 @@ type CrossingHandler = () => void;
 
 export type PointerPlacement = {readonly pointerX: number; readonly left: number; readonly width: number};
 
-const pastAQuarter = (neighborComesFirst: boolean, {pointerX, left, width}: PointerPlacement): boolean =>
+const pastQuarter = (neighborComesFirst: boolean, {pointerX, left, width}: PointerPlacement): boolean =>
   neighborComesFirst
     ? pointerX < left + width - width / 4
     : pointerX > left + width / 4;
@@ -20,16 +20,16 @@ const over = (held: Maybe<HeldItem>, order: readonly string[]) =>
         }
         const neighborComesFirst = index < order.indexOf(lifted);
         const {left, width} = event.currentTarget.getBoundingClientRect();
-        if (pastAQuarter(neighborComesFirst, {pointerX: event.clientX, left, width})) {
+        if (pastQuarter(neighborComesFirst, {pointerX: event.clientX, left, width})) {
           onCrossed();
         }
       });
     };
 
 type Crossing = {
-  pastAQuarter: (neighborComesFirst: boolean, pointer: PointerPlacement) => boolean;
+  pastQuarter: (neighborComesFirst: boolean, pointer: PointerPlacement) => boolean;
   over: (held: Maybe<HeldItem>, order: readonly string[]) =>
   (item: string, index: number, onCrossed: CrossingHandler) => (event: DragEvent<HTMLElement>) => void;
 };
 
-export const crossing: Crossing = {pastAQuarter, over};
+export const crossing: Crossing = {pastQuarter, over};

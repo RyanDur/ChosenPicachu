@@ -22,7 +22,7 @@ const clicked = ({number, cell}: PlacedNumber, {press}: CellPress): void => {
 };
 
 const keyed = (event: Key, {number, cell}: PlacedNumber, {pressed, press}: CellPress): void => {
-  const next = modifierKeys.leftToTheBrowser(event) ? nothing() : pressedNumber.keyed(event.key, number, pressed);
+  const next = modifierKeys.leftToBrowser(event) ? nothing() : pressedNumber.keyed(event.key, number, pressed);
   next.map(to => {
     event.preventDefault();
     press(to);
