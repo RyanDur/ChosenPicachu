@@ -35,7 +35,7 @@ export type SignInState =
 
 export type FriendsPermission = 'given' | 'notGiven' | 'beingGiven';
 
-type Player = {readonly phase: SignInState; readonly answered?: string; readonly refusedToken?: string};
+type Player = {readonly signInState: SignInState; readonly answered?: string; readonly refusedToken?: string};
 
 // a tab hears no `storage` event for what it wrote itself
 const lichessAnswered = 'lichess-answered';
@@ -43,14 +43,14 @@ const lichessAnswered = 'lichess-answered';
 const signedOut: SignInState = {type: 'signedOut'};
 const signingIn: SignInState = {type: 'signingIn'};
 
-const phaseFrom = (signIn: Maybe<KeptSignIn>, otherwise: SignInState): SignInState =>
+const signInStateFrom = (signIn: Maybe<KeptSignIn>, otherwise: SignInState): SignInState =>
   signIn.map((who): SignInState => ({type: 'signedIn', who, isApproving: false})).orElse(otherwise);
 
-const left = (phase: SignInState): SignInState => unions.someCaseOf(phase, {
+const left = (signInState: SignInState): SignInState => unions.someCaseOf(signInState, {
   signedIn: (): SignInState => ({type: 'justSignedOut'})
 }).orElse(signedOut);
 
-const approving = (phase: SignInState): SignInState => unions.someCaseOf(phase, {
+const approving = (signInState: SignInState): SignInState => unions.someCaseOf(signInState, {
   signedIn: (signedIn): SignInState => ({...signedIn, isApproving: true})
 }).orElse(signingIn);
 
@@ -63,13 +63,15 @@ const rereadSignedIn = (
 const reread = (
   held: SignInState, signIn: Maybe<KeptSignIn>, goneWhileApproving: SignInState
 ): SignInState => unions.caseOf(held, {
-  signingIn: (phase): SignInState => phase,
-  signedIn: (phase): SignInState => rereadSignedIn(phase, signIn, goneWhileApproving),
-  signedOut: (): SignInState => phaseFrom(signIn, signedOut),
-  justSignedOut: (): SignInState => phaseFrom(signIn, signedOut)
+  signingIn: (signInState): SignInState => signInState,
+  signedIn: (signInState): SignInState => rereadSignedIn(signInState, signIn, goneWhileApproving),
+  signedOut: (): SignInState => signInStateFrom(signIn, signedOut),
+  justSignedOut: (): SignInState => signInStateFrom(signIn, signedOut)
 });
 
-const permissionIn = (phase: SignInState, wanted: Permission): FriendsPermission => unions.someCaseOf(phase, {
+const permissionIn = (
+  signInState: SignInState, wanted: Permission
+): FriendsPermission => unions.someCaseOf(signInState, {
   signedIn: ({who, isApproving}): FriendsPermission => {
     if (isApproving) return 'beingGiven';
     return permissions.include(who.permissions, wanted) ? 'given' : 'notGiven';
@@ -213,16 +215,16 @@ export type PlayerSession = {
 export const playerSession = (browser: Browser, hearsOfStorage: (tell: () => void) => () => void): PlayerSession => {
   const read = (): Maybe<KeptSignIn> => keptSignIn.readFrom(browser, Date.now());
   const player = store<Player, SignInChange>({slice: {
-    initial: {phase: phaseFrom(read(), signedOut)},
+    initial: {signInState: signInStateFrom(read(), signedOut)},
     reduce: reducers.from<Player, SignInChange>({
       answered: (held, {search}): Player => ({...held, answered: search}),
-      started: (held): Player => ({...held, phase: signingIn}),
-      approvalStarted: (held): Player => ({...held, phase: approving(held.phase)}),
-      settled: (held, {signIn}): Player => ({...held, phase: phaseFrom(signIn, signedOut)}),
-      signedOut: (held): Player => ({...held, phase: left(held.phase)}),
-      reread: (held, {signIn}): Player => ({...held, phase: reread(held.phase, signIn, signedOut)}),
+      started: (held): Player => ({...held, signInState: signingIn}),
+      approvalStarted: (held): Player => ({...held, signInState: approving(held.signInState)}),
+      settled: (held, {signIn}): Player => ({...held, signInState: signInStateFrom(signIn, signedOut)}),
+      signedOut: (held): Player => ({...held, signInState: left(held.signInState)}),
+      reread: (held, {signIn}): Player => ({...held, signInState: reread(held.signInState, signIn, signedOut)}),
       ended: (held, {signIn, refusedToken}): Player =>
-        ({...held, phase: reread(held.phase, signIn, signingIn), refusedToken})
+        ({...held, signInState: reread(held.signInState, signIn, signingIn), refusedToken})
     })
   }});
   const rest = minuteOfRest();
@@ -235,7 +237,7 @@ export const playerSession = (browser: Browser, hearsOfStorage: (tell: () => voi
   };
 
   const signedInAgain = ({name, token}: KeptSignIn): Maybe<KeptSignIn> =>
-    unions.someCaseOf(player.state.phase, {signedIn: ({who}): KeptSignIn => who})
+    unions.someCaseOf(player.state.signInState, {signedIn: ({who}): KeptSignIn => who})
       .mBind(who => maybe(who.name === name && who.token !== token ? who : undefined));
 
   const followsAs = <News extends {readonly type: string}>(who: KeptSignIn, subscription: Subscription<News>): void => {
@@ -254,7 +256,7 @@ export const playerSession = (browser: Browser, hearsOfStorage: (tell: () => voi
 
   const followsInTurn = <News extends {readonly type: string}>(
     {turnOf, inTab, ...subscription}: QueuedSubscription<News>
-  ): () => void => unions.someCaseOf(player.state.phase, {
+  ): () => void => unions.someCaseOf(player.state.signInState, {
     signedIn: ({who}): () => void => oneTab.follows({locks: browser.navigator.locks, name: turnOf(who)}, {
       follow: noMoreComes => {
         const leaving = new AbortController();
@@ -268,7 +270,7 @@ export const playerSession = (browser: Browser, hearsOfStorage: (tell: () => voi
 
   const asThePlayer = <T, Why>(
     asks: (who: KeptSignIn) => Result.Async<T, Why | SignInLapse>
-  ): Result.Async<T, Why | SignInLapse> => unions.someCaseOf(player.state.phase, {
+  ): Result.Async<T, Why | SignInLapse> => unions.someCaseOf(player.state.signInState, {
     signedIn: ({who}): Result.Async<T, Why | SignInLapse> => asks(who).onFailure(why => {
       if (why === 'signInEnded') tokenRefused(who.token);
     })
@@ -285,7 +287,7 @@ export const playerSession = (browser: Browser, hearsOfStorage: (tell: () => voi
     return asThePlayer<T, Why>(readsAs);
   };
 
-  const isStillSignedIn = ({name}: KeptSignIn): boolean => unions.someCaseOf(player.state.phase, {
+  const isStillSignedIn = ({name}: KeptSignIn): boolean => unions.someCaseOf(player.state.signInState, {
     signedIn: ({who}): boolean => who.name === name
   }).orElse(false);
 
@@ -353,7 +355,7 @@ export const playerSession = (browser: Browser, hearsOfStorage: (tell: () => voi
   const unlessSignedOut = (why: AccountFailure): SignInFailure => {
     readAgain();
     if (has(keptSignIn.tokensIn(browser))) return why;
-    return unions.someCaseOf(player.state.phase, {
+    return unions.someCaseOf(player.state.signInState, {
       signedOut: (): SignInFailure => 'signedOutMeanwhile', justSignedOut: (): SignInFailure => 'signedOutMeanwhile'
     }).orElse(why);
   };
@@ -364,7 +366,7 @@ export const playerSession = (browser: Browser, hearsOfStorage: (tell: () => voi
       account.signOut(lichess, [signIn.token]);
       return asyncFailure('signedOutMeanwhile');
     };
-    return unions.caseOf(player.state.phase, {
+    return unions.caseOf(player.state.signInState, {
       signingIn: (): Result.Async<SignIn, SignInFailure> => asyncSuccess(signIn),
       signedIn: (): Result.Async<SignIn, SignInFailure> => asyncSuccess(signIn),
       signedOut: signedOutMeanwhile,
@@ -378,7 +380,7 @@ export const playerSession = (browser: Browser, hearsOfStorage: (tell: () => voi
       account.signOut(lichess, [signIn.token]);
       return asyncFailure(why);
     };
-    return unions.caseOf(player.state.phase, {
+    return unions.caseOf(player.state.signInState, {
       signingIn: (): Result.Async<SignIn, ApprovalFailure> => asyncSuccess(signIn),
       signedIn: ({who}): Result.Async<SignIn, ApprovalFailure> =>
         who.name === signIn.name ? asyncSuccess(signIn) : refused('anotherPlayer'),
@@ -426,19 +428,19 @@ export const playerSession = (browser: Browser, hearsOfStorage: (tell: () => voi
       };
     },
     onSignedOut: heard => player.subscribe((previous, current) => {
-      const {phase} = current();
-      if (phase !== previous.phase) unions.someCaseOf(phase, {justSignedOut: (): void => heard()});
+      const {signInState} = current();
+      if (signInState !== previous.signInState) unions.someCaseOf(signInState, {justSignedOut: (): void => heard()});
     }),
     onSignInEnded: heard => player.subscribe((previous, current) => {
-      const {phase, refusedToken} = current();
-      if (refusedToken !== previous.refusedToken) unions.someCaseOf(phase, {
+      const {signInState, refusedToken} = current();
+      if (refusedToken !== previous.refusedToken) unions.someCaseOf(signInState, {
         signedOut: (): void => heard(), justSignedOut: (): void => heard()
       });
     }),
-    now: () => player.state.phase,
+    now: () => player.state.signInState,
     leaves: trip => keptSignIn.hasRoomIn(browser, trip.keep).either(
       () => roundTrip.leavingFrom(browser, {
-        ...trip, player: unions.someCaseOf(player.state.phase, {signedIn: ({who}): string => who.name})
+        ...trip, player: unions.someCaseOf(player.state.signInState, {signedIn: ({who}): string => who.name})
       }),
       why => asyncFailure<DepartureFailure, string>(why)
     ),
@@ -478,7 +480,7 @@ export const playerSession = (browser: Browser, hearsOfStorage: (tell: () => voi
       isTheLast,
       tell
     }),
-    readsChatWhileWaiting: ({opponent, ...game}, tell) => unions.someCaseOf(player.state.phase, {
+    readsChatWhileWaiting: ({opponent, ...game}, tell) => unions.someCaseOf(player.state.signInState, {
       signedIn: ({who}): () => void => {
         const leaving = new AbortController();
         readsTheChatOnce({game, tell, leaving: leaving.signal}, {player: who.name, opponent});
@@ -496,7 +498,7 @@ export const playerSession = (browser: Browser, hearsOfStorage: (tell: () => voi
       challengeAnswers.accept({...reference, lichessRequests, token})),
     declinesChallenge: reference => asThePlayer<void, AnswerFailure>(({token}) =>
       challengeAnswers.decline({...reference, lichessRequests, token})),
-    challengesAFriend: (terms, tell) => unions.someCaseOf(player.state.phase, {
+    challengesAFriend: (terms, tell) => unions.someCaseOf(player.state.signInState, {
       signedIn: ({who}): () => void => challengesAs(who, terms, tell)
     }).either(letsGo => letsGo, () => {
       tell({type: 'notSent', why: 'signedOut'});
@@ -504,7 +506,7 @@ export const playerSession = (browser: Browser, hearsOfStorage: (tell: () => voi
     }),
     listsGames: asked => readsAsThePlayer<GameList, GameListFailure>(({token, name}) =>
       gamesOnLichess.list({...asked, lichessRequests, token, name})),
-    friendsPermission: wanted => permissionIn(player.state.phase, wanted),
+    friendsPermission: wanted => permissionIn(player.state.signInState, wanted),
     listsFriends: asked => readsAsThePlayer<FriendList, FriendListFailure>(({token}) =>
       friendsOnLichess.list({...asked, lichessRequests, token})),
     lastPlayedWith: asked => readsAsThePlayer<Maybe<number>, ReadFailure>(({token, name}) =>

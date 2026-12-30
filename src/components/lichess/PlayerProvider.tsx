@@ -20,7 +20,7 @@ type LichessNeeds = {
 
 type PlayerProviderProps = PropsWithChildren<{readonly needs: LichessNeeds}>;
 
-const signedInOnceSettled = (phase: SignInState): Maybe<boolean> => unions.someCaseOf(phase, {
+const signedInOnceSettled = (signInState: SignInState): Maybe<boolean> => unions.someCaseOf(signInState, {
   signedIn: (): boolean => true, signedOut: (): boolean => false, justSignedOut: (): boolean => false
 });
 
@@ -28,7 +28,7 @@ export const PlayerProvider: FC<PlayerProviderProps> = ({needs, children}) => {
   const {browser, lichess, returnTo, from, search} = needs;
   const hydrated = useHydration();
   const [session] = useState(() => playerSession(browser, needs.hearsOfStorage));
-  const phase = useSyncExternalStore(session.subscribe, session.now, session.now);
+  const signInState = useSyncExternalStore(session.subscribe, session.now, session.now);
   const signInEnded = useEffectEvent(() => needs.onSignInEnded());
 
   useEffect(() => session.onSignInEnded(() => signInEnded()), [session]);
@@ -49,13 +49,13 @@ export const PlayerProvider: FC<PlayerProviderProps> = ({needs, children}) => {
   const lichessPlayer = useMemo((): LichessPlayer => ({
     signedInAs: () => unions.someCaseOf(session.now(), {signedIn: ({who}): string => who.name}),
     onSignedOut: session.onSignedOut,
-    whenSignedIn: show => unions.someCaseOf(phase, {
+    whenSignedIn: show => unions.someCaseOf(signInState, {
       signedIn: ({who}): ReactNode => hydrated && show(who)
     }).orElse(null),
-    whenSigningIn: show => unions.someCaseOf(phase, {
+    whenSigningIn: show => unions.someCaseOf(signInState, {
       signingIn: (): ReactNode => show()
     }).orElse(null),
-    whenSignedOut: show => unions.caseOf(phase, {
+    whenSignedOut: show => unions.caseOf(signInState, {
       signedOut: (): ReactNode => show({justNow: false}),
       justSignedOut: (): ReactNode => show({justNow: true}),
       signingIn: (): ReactNode => null,
@@ -87,6 +87,6 @@ export const PlayerProvider: FC<PlayerProviderProps> = ({needs, children}) => {
     signsOutOfBoth: () => {
       session.signsOutToLeave(lichess).onComplete(() => browser.location.assign(`${lichess}/logout`));
     }
-  }), [browser, from, hydrated, lichess, returnTo, phase, session]);
+  }), [browser, from, hydrated, lichess, returnTo, signInState, session]);
   return <PlayerContext.Provider value={lichessPlayer}>{children}</PlayerContext.Provider>;
 };
