@@ -29,9 +29,9 @@ const lettersToSearch = 4;
 const shortestName = 2;
 const longestName = 30;
 
-const startOfAName = new RegExp(`^[a-z\\d][\\w-]{${shortestName - 1},${longestName - 1}}$`, 'i');
+const nameStartPattern = new RegExp(`^[a-z\\d][\\w-]{${shortestName - 1},${longestName - 1}}$`, 'i');
 
-const canBeSearchedFor = (term: string): boolean => startOfAName.test(term);
+const canBeSearchedFor = (term: string): boolean => nameStartPattern.test(term);
 
 const startingWith = (answer: unknown): Result.Async<readonly string[], HTTPError> =>
   decoded.by(matches)(answer).map(({result}): readonly string[] => result.map(({name}) => name));

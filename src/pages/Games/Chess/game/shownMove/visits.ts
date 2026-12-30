@@ -8,7 +8,7 @@ type Happening = Game['lastHappening'];
 
 type GameMoment = {readonly moves: Moves; readonly during: Happening};
 
-type Playback = {readonly moves: Moves; readonly millisecondsUntilTheNextMove: number};
+type Playback = {readonly moves: Moves; readonly nextMoveMilliseconds: number};
 
 type VisitReplayPoint = ReplayPoint & {
   readonly saidByTheSlider: boolean;
@@ -25,16 +25,16 @@ type VisitChange =
   | GameMoment & {readonly type: 'started' | 'playedOn' | 'stopped'}
   | {readonly type: 'slid'};
 
-const millisecondsUntilTheFirstMove = 500;
+const firstMoveMilliseconds = 500;
 
 const millisecondsBetweenMoves = 700;
 
 const moveShown = ({replayPoint}: Visit, moves: Moves): number =>
   maybe(replayPoint).map(({upTo}) => upTo).orElse(moves.length);
 
-const millisecondsUntilTheNextMove = ({replayPoint}: Visit, moves: Moves): Maybe<number> =>
+const nextMoveMilliseconds = ({replayPoint}: Visit, moves: Moves): Maybe<number> =>
   maybe(replayPoint).mBind(({playback}) => maybe(playback))
-    .mBind(playback => maybe(playback.moves === moves ? playback.millisecondsUntilTheNextMove : undefined));
+    .mBind(playback => maybe(playback.moves === moves ? playback.nextMoveMilliseconds : undefined));
 
 const stoppedAt = (visit: Visit, upTo: number, during: Happening): Visit => ({...visit, replayPoint: {
   upTo,
@@ -56,7 +56,7 @@ const reduce = reducers.from<Visit, VisitChange>({
       steppedForward: false,
       saidByTheSlider: false,
       during,
-      playback: {moves, millisecondsUntilTheNextMove: millisecondsUntilTheFirstMove}
+      playback: {moves, nextMoveMilliseconds: firstMoveMilliseconds}
     }};
   },
   playedOn: (visit, {moves, during}): Visit => {
@@ -66,7 +66,7 @@ const reduce = reducers.from<Visit, VisitChange>({
       steppedForward: true,
       saidByTheSlider: false,
       during,
-      playback: {moves, millisecondsUntilTheNextMove: millisecondsBetweenMoves}
+      playback: {moves, nextMoveMilliseconds: millisecondsBetweenMoves}
     }};
   },
   stopped: (visit, {moves, during}): Visit => stoppedAt(visit, moveShown(visit, moves), during),
@@ -85,5 +85,5 @@ const stopped = change('stopped');
 const slid = change('slid');
 
 export const visits = {
-  reduce, visited, readdressed, wentTo, started, playedOn, stopped, slid, moveShown, millisecondsUntilTheNextMove
+  reduce, visited, readdressed, wentTo, started, playedOn, stopped, slid, moveShown, nextMoveMilliseconds
 };

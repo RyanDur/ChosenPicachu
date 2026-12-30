@@ -47,7 +47,7 @@ const bySide: Players = {
   drawAgreed: 'The players agreed a draw.'
 };
 
-const reachedOnTheBoard = (standing: Standing): Maybe<Ending> => {
+const onBoard = (standing: Standing): Maybe<Ending> => {
   const {placed, moves, turn} = standing;
   if (not(arbiter.hasAMove(standing)))
     return some<Ending>(check.isOn(placed, turn) ? {type: 'checkmated', side: turn} : {type: 'stalemated'});
@@ -90,4 +90,4 @@ const isDraw = (ending: Ending): boolean => unions.someCaseOf(ending, {
   over: (): boolean => false
 }).orElse(winner(ending).map(() => false).orElse(true));
 
-export const endings = {reachedOnTheBoard, said, saidOf, winner, isDraw};
+export const endings = {onBoard, said, saidOf, winner, isDraw};

@@ -44,8 +44,8 @@ type HeldChessGame = {
   playing: boolean;
   playOrStop: () => void;
   pieceSlid: () => void;
-  focusInTheMoves: MovesFocusControls;
-  focusOnTheBoard: BoardFocusControls;
+  focusInMoves: MovesFocusControls;
+  focusOnBoard: BoardFocusControls;
   region: FocusPlace;
   chatHeading: FocusPlace;
   warned: string;
@@ -60,11 +60,11 @@ export const ChessGameContext = createContext<HeldChessGame>({
   reading: game.read(game.start), sheet: scoreSheet.of([]), moveShown: 0, heard: '',
   goTo: () => undefined, slideTo: () => undefined, playing: false, playOrStop: () => undefined,
   pieceSlid: () => undefined,
-  focusInTheMoves: {
+  focusInMoves: {
     sends: () => undefined,
     cameIn: () => undefined, on: () => ({focusKey: () => 'move', takesTheFocus: () => false})
   },
-  focusOnTheBoard: {
+  focusOnBoard: {
     on: square => ({focusKey: () => square, takesTheFocus: () => false}),
     stepped: () => undefined, sends: () => undefined, cameIn: () => undefined
   },

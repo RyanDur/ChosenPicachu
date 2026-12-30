@@ -27,6 +27,6 @@ describe('a visit to a finished game', () => {
   test('should not play on in a game whose moves have changed', () => {
     const playing = visits.reduce(atTheFirstMove, visits.started({moves, during: lastHappening}));
 
-    expect(visits.millisecondsUntilTheNextMove(playing, [...moves]).orNull()).toBeNull();
+    expect(visits.nextMoveMilliseconds(playing, [...moves]).orNull()).toBeNull();
   });
 });

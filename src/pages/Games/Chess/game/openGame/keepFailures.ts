@@ -8,13 +8,13 @@ const reasons: Readonly<Record<KeepFailure, string>> = {
   removed: ''
 };
 
-const reasonsFromTheStart: typeof reasons = {
+const neverKeptReasons: typeof reasons = {
   ...reasons,
   full: 'This browser has no more room, so this game is not kept. You can play on.'
 };
 
 const said = (open: OpenGame, keptSoFar: boolean): string =>
-  maybe(open.notKept).map(why => (keptSoFar ? reasons : reasonsFromTheStart)[why]).orElse('');
+  maybe(open.notKept).map(why => (keptSoFar ? reasons : neverKeptReasons)[why]).orElse('');
 
 export const keepFailures = {
   said,

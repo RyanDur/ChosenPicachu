@@ -39,7 +39,7 @@ const title = (kind: GameKind): string => unions.caseOf(kind, {
   online: ({opponent}): string => `You against ${namesOf(opponent).against}`
 });
 
-const tagsBesideTheClock = (kind: GameKind): readonly string[] => unions.caseOf(kind, {
+const tagsBesideClock = (kind: GameKind): readonly string[] => unions.caseOf(kind, {
   local: ({type}): readonly string[] => [type],
   online: ({opponent, side}): readonly string[] => [opponentTag(opponent), side]
 });
@@ -79,7 +79,7 @@ const seats = (kind: GameKind, player: string): readonly NamedSeat[] => unions.c
   }
 });
 
-const youAndTheOpponent = ({opponent, side: player}: Seat): Players => {
+const playersIn = ({opponent, side: player}: Seat): Players => {
   const {named, namedWithin} = namesOf(opponent);
   return {
     named: side => side === player ? 'You' : named,
@@ -89,25 +89,25 @@ const youAndTheOpponent = ({opponent, side: player}: Seat): Players => {
   };
 };
 
-const withTheDraw = (drawSaid: string, standing: string): string =>
+const standingWithDraw = (drawSaid: string, standing: string): string =>
   has(drawSaid) ? `${drawSaid} ${standing}` : standing;
 
 const standingOnline = (seat: Seat, reading: Reading, drawSaid: string): string => {
   const turn = reading.isToMove(seat.side) ? seat.side : pieces.otherSide(seat.side);
-  return withTheDraw(drawSaid, `${reading.isCheck() ? 'Check. ' : ''}${turnOnline(seat, turn)}.`);
+  return standingWithDraw(drawSaid, `${reading.isCheck() ? 'Check. ' : ''}${turnOnline(seat, turn)}.`);
 };
 
 const said = (kind: GameKind, reading: Reading, drawSaid: string): string => unions.someCaseOf(kind, {
-  online: (seat): string => reading.endingSaidOf(youAndTheOpponent(seat))
+  online: (seat): string => reading.endingSaidOf(playersIn(seat))
     .orElse(`${standingOnline(seat, reading, drawSaid)} You play ${seat.side}.`)
 }).orElse(reading.said());
 
 const endingSaid = (kind: GameKind, ending: Ending): string => unions.someCaseOf(kind, {
-  online: (seat): string => endings.saidOf(ending, youAndTheOpponent(seat))
+  online: (seat): string => endings.saidOf(ending, playersIn(seat))
 }).orElse(endings.said(ending));
 
 const voiceOnline = (seat: Seat, reading: Reading, drawSaid: string): Voice => {
-  const players = youAndTheOpponent(seat);
+  const players = playersIn(seat);
   return {
     mover: ({side, kind}) => `${players.named(side)}, ${kind}`,
     castler: side => side === seat.side ? 'You castle' : `${players.named(side)} castles`,
@@ -120,5 +120,5 @@ const heard = (kind: GameKind, reading: Reading, drawSaid: string): string => un
 }).orElse(reading.heard());
 
 export const gameWords = {
-  title, tagsBesideTheClock, toMove, clockNamed, removalAsked, regionName, seats, opponentNamed, said, endingSaid, heard
+  title, tagsBesideClock, toMove, clockNamed, removalAsked, regionName, seats, opponentNamed, said, endingSaid, heard
 };

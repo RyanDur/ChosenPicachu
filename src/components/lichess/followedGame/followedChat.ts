@@ -56,7 +56,7 @@ const matchedWith = (transcript: ChatTranscript, answer: readonly NamedLine[]): 
   {lines: [], unmatched: [...transcript.lines, ...transcript.heardWhileAsking], nextOrder: transcript.nextOrder}
 );
 
-const afterTheLast = (lines: readonly LearnedLine[], nextOrder: number): number =>
+const nextFreeOrder = (lines: readonly LearnedLine[], nextOrder: number): number =>
   Math.max(nextOrder, ...lines.map(({orderLearned}) => orderLearned + 1));
 
 const reduce = reducers.from<ChatTranscript, ChatChange>({
@@ -88,7 +88,7 @@ const reduce = reducers.from<ChatTranscript, ChatChange>({
   keptWhileWaiting: (transcript, {lines}): ChatTranscript =>
     is(transcript.lines.length || transcript.heardWhileAsking.length)
       ? transcript
-      : {...transcript, lines, nextOrder: afterTheLast(lines, transcript.nextOrder)}
+      : {...transcript, lines, nextOrder: nextFreeOrder(lines, transcript.nextOrder)}
 });
 
 export const followedChat = ({reads, tell, withheld, leaving}: ChatSubscription): FollowedChat => {

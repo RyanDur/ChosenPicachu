@@ -38,8 +38,8 @@ export const WaitingChallenge: FC = () => {
   const challengerNameId = useId();
   return <li className="board-card club-called-out rounded-corners card">
     {color === 'either'
-      ? <BoardDiagram atTheBottom="white"/>
-      : <BoardDiagram atTheBottom={color} aria-label={yourColorBelow}/>}
+      ? <BoardDiagram bottomSide="white"/>
+      : <BoardDiagram bottomSide={color} aria-label={yourColorBelow}/>}
     <h4 className="board-title paragraph bold" id={challengerNameId}>{challengeInbox.sentBy(challenge)}</h4>
     <ul className="board-tags" aria-label="The game they propose">
       <li className="board-tag club-tagged">online</li>

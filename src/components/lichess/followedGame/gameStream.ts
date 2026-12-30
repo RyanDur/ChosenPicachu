@@ -91,9 +91,9 @@ const listen = (
     const {moves, ending, timeLeft, drawOfferedBy} = standing;
     followed.dispatch(followedGameChange.stood({standing}));
     // a game without a clock, or with days for a move, comes with times that say nothing
-    const onTheClock = maybe(pairing.clock).and(maybe(timeLeft))
+    const clockTimeLeft = maybe(pairing.clock).and(maybe(timeLeft))
       .mBind(([clock, left]) => unions.someCaseOf(clock, {wholeGame: (): TimeLeft => left}));
-    tell({type: 'position', ...pairing, moves, ending, timeLeft: onTheClock.orElse(undefined), drawOfferedBy});
+    tell({type: 'position', ...pairing, moves, ending, timeLeft: clockTimeLeft.orElse(undefined), drawOfferedBy});
     return has(ending) ? 'ends' : 'goes on';
   };
 

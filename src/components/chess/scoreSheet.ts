@@ -177,16 +177,16 @@ const formalOf = (
   threatSaid(threat)
 ].join('');
 
-const asAPieceMoves = (reading: MoveReading): WrittenMove =>
+const writtenPieceMove = (reading: MoveReading): WrittenMove =>
   ({notation: notationOf(reading), words: wordsOf(reading), formal: formalOf(reading)});
 
 const written = (placed: Placement, move: Move): WrittenMove => placement.pieceOn(placed, move.from)
   .map(piece => placement.castleMadeBy(placed, move)
     .map(castle => castled(castle, threatAfter(placed, piece, move)))
-    .orElse(asAPieceMoves(readingOf(placed, piece, move))))
+    .orElse(writtenPieceMove(readingOf(placed, piece, move))))
   .orElse({notation: move.to, words: move.to, formal: move.to});
 
-const withTheMove = (sheet: Sheet, move: Move): Sheet => ({
+const sheetWithMove = (sheet: Sheet, move: Move): Sheet => ({
   placed: placement.moved(sheet.placed, move),
   written: [...sheet.written, written(sheet.placed, move)]
 });
@@ -201,19 +201,19 @@ const rowsFrom = (written: readonly WrittenMove[]): readonly Row[] => written
     whenBlackMoved: show => maybe(written[at * 2 + 1]).map(show).orNull()
   }));
 
-const beforeTheFirstMove: MoveAnnouncement = {
+const startingAnnouncement: MoveAnnouncement = {
   who: 'Before the first move', written: 'The starting position', said: 'The starting position'
 };
 
 const of = (moves: readonly Move[]): ScoreSheet => {
-  const sheet = moves.reduce(withTheMove, blank);
+  const sheet = moves.reduce(sheetWithMove, blank);
   return {
     rows: rowsFrom(sheet.written),
     after: moveCount => maybe(sheet.written[moveCount - 1]).map(({notation, words, formal}): MoveAnnouncement => ({
       who: `${pieces.sideNamed(moveCount % 2 === 0 ? 'black' : 'white')}, move ${Math.ceil(moveCount / 2)}`,
       written: `${formal} (${notation})`,
       said: `Move ${moveCount} of ${moves.length}, ${words}`
-    })).orElse(beforeTheFirstMove)
+    })).orElse(startingAnnouncement)
   };
 };
 

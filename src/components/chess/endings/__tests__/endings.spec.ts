@@ -9,7 +9,7 @@ const kings: readonly (readonly [Square, Piece])[] = [
 
 const endingWith = (...others: readonly (readonly [Square, Piece])[]): string => {
   const placed: Placement = new Map([...kings, ...others]);
-  return endings.reachedOnTheBoard({placed, moves: [], turn: 'white'}).map(endings.said).orElse('The game goes on');
+  return endings.onBoard({placed, moves: [], turn: 'white'}).map(endings.said).orElse('The game goes on');
 };
 
 const tooFewPieces = 'Neither side has the pieces to give checkmate. The game is a draw.';
@@ -64,7 +64,7 @@ describe('too few pieces to give checkmate', () => {
       ['a8', {side: 'black', kind: 'king'}], ['b6', {side: 'white', kind: 'king'}], ['e5', {side: 'white', kind: 'bishop'}]
     ]);
 
-    expect(endings.reachedOnTheBoard({placed, moves: [], turn: 'black'}).map(endings.said).orNull())
+    expect(endings.onBoard({placed, moves: [], turn: 'black'}).map(endings.said).orNull())
       .toBe('Stalemate. The game is a draw.');
   });
 });

@@ -64,7 +64,7 @@ const sentIn = (line: string, player: string): Maybe<ChallengeLine> => jsonText.
         id,
         challenger: challenger?.name,
         color: color === 'random' ? 'either' : pieces.otherSide(color),
-        clock: lichessClock.ofAChallenge(timeControl).orElse(undefined),
+        clock: lichessClock.ofChallenge(timeControl).orElse(undefined),
         isRated: rated,
         unplayableReason: unplayableReason(variant.key, speed)
       },

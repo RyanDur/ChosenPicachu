@@ -8,7 +8,7 @@ export type FriendPage = {
   readonly said: string;
 };
 
-const friendsToAPage = 8;
+const friendsPerPage = 8;
 
 const numbersShown = 3;
 
@@ -18,10 +18,10 @@ const numbersAround = (page: number, last: number): readonly number[] => {
 };
 
 const opened = ({friends, isWhole}: FriendList, asked: number, matchPhrase = ''): FriendPage => {
-  const last = Math.max(1, Math.ceil(friends.length / friendsToAPage));
+  const last = Math.max(1, Math.ceil(friends.length / friendsPerPage));
   const page = Math.min(last, Math.max(1, asked));
-  const before = (page - 1) * friendsToAPage;
-  const shown = friends.slice(before, before + friendsToAPage);
+  const before = (page - 1) * friendsPerPage;
+  const shown = friends.slice(before, before + friendsPerPage);
   const showing = `Showing ${before + 1} to ${before + shown.length}`;
   return {
     shown,

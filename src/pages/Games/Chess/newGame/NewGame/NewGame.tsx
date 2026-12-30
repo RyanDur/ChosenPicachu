@@ -54,7 +54,7 @@ export const NewGame: FC = () => {
   const colorShown = color === 'black' ? 'black' : 'white';
 
   return <section className="new-game card club-outlined club-choices rounded-corners" aria-label="New game">
-    <BoardDiagram atTheBottom={against === 'someoneHere' ? undefined : colorShown}/>
+    <BoardDiagram bottomSide={against === 'someoneHere' ? undefined : colorShown}/>
     <fieldset className="new-game-choice new-game-players">
       <legend className="new-game-caption caption">Players</legend>
       <PillGlider name="players"

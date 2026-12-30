@@ -28,7 +28,7 @@ export const KeptBoard: FC = () => {
   const movesPlayedId = useId();
   const gameInWords = `${standingId} ${movesPlayedId}`;
   return <li className={classes.of('board-card club-outlined rounded-corners', hasEnded ? 'club-settled' : 'card')}>
-    <BoardDiagram atTheBottom={gameKind.playersSide(kind).orElse(undefined)}/>
+    <BoardDiagram bottomSide={gameKind.playersSide(kind).orElse(undefined)}/>
     <h5 className="board-title paragraph bold">{gameWords.title(kind)}</h5>
     <ul className="board-tags" aria-label="How this game was set up">
       {tags.map(tag =>

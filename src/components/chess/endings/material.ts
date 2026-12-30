@@ -15,15 +15,15 @@ const isTooLittle = (placed: Placement): boolean =>
   [...placed.values()].every(({kind}) => tooWeakAlone.includes(kind))
     && (placed.size <= 3 || onlyBishopsOnOneShade(placed));
 
-const besideTheKing = (placed: Placement, side: Side): readonly Kind[] =>
+const kindsBesideKing = (placed: Placement, side: Side): readonly Kind[] =>
   [...placed.values()].filter(piece => piece.side === side && piece.kind !== 'king').map(({kind}) => kind);
 
 const isOneKnight = (kinds: readonly Kind[]): boolean => kinds.length === 1 && kinds[0] === 'knight';
 
 // a lone knight, or bishops on one shade, give checkmate only when a piece of the other side shuts its own king in
 const canGiveCheckmate = (placed: Placement, side: Side): boolean => {
-  const own = besideTheKing(placed, side);
-  const others = besideTheKing(placed, pieces.otherSide(side));
+  const own = kindsBesideKing(placed, side);
+  const others = kindsBesideKing(placed, pieces.otherSide(side));
   if (empty(own)) return false;
   if (isOneKnight(own)) return others.some(kind => kind !== 'queen');
   if (own.every(kind => kind === 'bishop'))
