@@ -1,6 +1,6 @@
 import {maybe, not} from '@ryandur/sand';
 import {grip} from '@components/DragSortableTable/model';
-import {cells, Measures} from '@components/market';
+import {cells, Measures} from '@components/market/lookbacks';
 import {numberCell} from './numberCell';
 import {MountedTable} from './tableState';
 import {orders} from './orders';

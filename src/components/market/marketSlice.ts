@@ -4,11 +4,9 @@ import {Arrangement, arrangements} from '@components/DragSortableTable/model';
 import {Trade} from './coinbase';
 import {LiveTradesState, liveTrades} from './liveTrades';
 import {Period, PeriodHistory, periodHistory} from './candles';
-import {Measures, cells} from './cells';
-import {Tally, tradeTotals} from './tradeTotals';
+import {Measures, Tally, cells, heldTrades, tradeTotals} from './lookbacks';
 import {recentTrades} from './recentTrades';
 import {MarketAction} from './marketActions';
-import {heldTrades} from './heldTrades';
 import {reducers} from '@components/store';
 
 export type HistoryStatus = 'waiting' | 'arrived' | 'refused' | 'unasked';

@@ -1,4 +1,4 @@
-import {Trade} from './coinbase';
+import {Trade} from '../coinbase';
 import {maybe, empty} from '@ryandur/sand';
 
 export type Traded = {

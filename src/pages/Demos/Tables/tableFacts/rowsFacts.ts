@@ -1,6 +1,7 @@
 import {maybe} from '@ryandur/sand';
 import {Arrangement} from '@components/DragSortableTable/model';
-import {MarketState, marketReads, Measures} from '@components/market';
+import {MarketState, marketReads} from '@components/market';
+import {Measures} from '@components/market/lookbacks';
 
 type OrderedBy = NonNullable<Arrangement['sort']>;
 

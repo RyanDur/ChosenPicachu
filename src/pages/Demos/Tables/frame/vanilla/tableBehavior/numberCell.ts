@@ -1,5 +1,5 @@
 import {maybe} from '@ryandur/sand';
-import {Measure, Tick} from '@components/market';
+import {Measure, Tick} from '@components/market/lookbacks';
 
 const directionWord = (cell: HTMLTableCellElement, direction: Tick): HTMLSpanElement => {
   const word = cell.ownerDocument.createElement('span');

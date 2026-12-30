@@ -89,8 +89,8 @@ describe('the code of the part Order the rows by a measure', () => {
     expect(listings.workingCode(demosPage.part(orderingTheRows))).toEqual([
       ['DragSortableTable/model/sorting.ts', `${onGitHub}/components/DragSortableTable/model/sorting.ts`],
       ['DragSortableTable/model/arrangement.ts', `${onGitHub}/components/DragSortableTable/model/arrangement.ts`],
-      ['components/market/cells.ts', `${onGitHub}/components/market/cells.ts`],
-      ['components/market/arrangedView.ts', `${onGitHub}/components/market/arrangedView.ts`],
+      ['market/lookbacks/cells.ts', `${onGitHub}/components/market/lookbacks/cells.ts`],
+      ['market/lookbacks/arrangedView.ts', `${onGitHub}/components/market/lookbacks/arrangedView.ts`],
       ['components/market/marketReads.ts', `${onGitHub}/components/market/marketReads.ts`],
       ['DragSortableTable/SortMenu.tsx', `${onGitHub}/components/DragSortableTable/SortMenu.tsx`],
       ['DragSortableTable/arranging/useSelfMeasured.ts', `${onGitHub}/components/DragSortableTable/arranging/useSelfMeasured.ts`],
@@ -118,8 +118,8 @@ describe('the code of the part Order the rows by a measure', () => {
     expect(listings.workingCode(demosPage.part(orderingTheRows))).toEqual([
       ['DragSortableTable/model/sorting.ts', `${onGitHub}/components/DragSortableTable/model/sorting.ts`],
       ['DragSortableTable/model/arrangement.ts', `${onGitHub}/components/DragSortableTable/model/arrangement.ts`],
-      ['components/market/cells.ts', `${onGitHub}/components/market/cells.ts`],
-      ['components/market/arrangedView.ts', `${onGitHub}/components/market/arrangedView.ts`],
+      ['market/lookbacks/cells.ts', `${onGitHub}/components/market/lookbacks/cells.ts`],
+      ['market/lookbacks/arrangedView.ts', `${onGitHub}/components/market/lookbacks/arrangedView.ts`],
       ['components/market/marketReads.ts', `${onGitHub}/components/market/marketReads.ts`],
       ['vanilla/tableBehavior/menus.ts', `${onGitHub}/pages/Demos/Tables/frame/vanilla/tableBehavior/menus.ts`],
       ['vanilla/ordering/orderingBoot.ts', `${onGitHub}/pages/Demos/Tables/frame/vanilla/ordering/orderingBoot.ts`],

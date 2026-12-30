@@ -1,4 +1,5 @@
-import {cells, counts, Delivery, MarketState, marketReads, type Trade} from '@components/market';
+import {counts, Delivery, MarketState, marketReads, type Trade} from '@components/market';
+import {cells} from '@components/market/lookbacks';
 
 export type Delivered = {
   readonly tradeCount: number;

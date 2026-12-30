@@ -1,5 +1,6 @@
 import {maybe, Maybe} from '@ryandur/sand';
-import {cells, counts, money, tradeTotals} from '@components/market';
+import {counts, money} from '@components/market';
+import {cells, tradeTotals} from '@components/market/lookbacks';
 import type {Delivered, TradesHeld} from '../../../../tradesHeld';
 
 const steps = {
