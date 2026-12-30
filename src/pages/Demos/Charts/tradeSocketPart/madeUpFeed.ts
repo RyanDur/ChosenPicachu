@@ -1,7 +1,7 @@
 import {attempt, Maybe, maybe, nothing} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {coinbase, Trade} from '@components/market';
-import {coinbaseWithTypeScriptAlone} from '@components/market/plainTypeScript';
+import {plainCoinbase} from '@components/market/plainTypeScript';
 import {ChecksWritten} from '../../readerSettings';
 
 type WrongOnPurpose = 'notJson' | 'notAMatch' | 'noPrice' | 'priceNotANumber';
@@ -45,12 +45,12 @@ const checksPassedWithMaybe = (text: string): number => attempt((): unknown => J
     .orElse(1))
   .orElse(0);
 
-const checksPassedWithTypeScriptAlone = (text: string): number =>
-  unions.caseOf(coinbaseWithTypeScriptAlone.parsed(text), {
+const checksPassedWithPlainCoinbase = (text: string): number =>
+  unions.caseOf(plainCoinbase.parsed(text), {
     failed: (): number => 0,
-    passed: ({held: json}): number => unions.caseOf(coinbaseWithTypeScriptAlone.matched(json), {
+    passed: ({held: json}): number => unions.caseOf(plainCoinbase.matched(json), {
       failed: (): number => 1,
-      passed: ({held: row}): number => unions.caseOf(coinbaseWithTypeScriptAlone.toTrade(row), {
+      passed: ({held: row}): number => unions.caseOf(plainCoinbase.toTrade(row), {
         failed: (): number => 2,
         passed: (): number => 3
       })
@@ -59,7 +59,7 @@ const checksPassedWithTypeScriptAlone = (text: string): number =>
 
 const checksPassedBy: Record<ChecksWritten, (text: string) => number> = {
   maybe: checksPassedWithMaybe,
-  'typescript-alone': checksPassedWithTypeScriptAlone
+  'typescript-alone': checksPassedWithPlainCoinbase
 };
 
 const checksPassed = (text: string, checksWritten: ChecksWritten): number => checksPassedBy[checksWritten](text);

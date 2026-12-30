@@ -4,18 +4,18 @@ import {HTTPError} from '@transport';
 import {Candle, Period} from '../../candles';
 import {FeedTrouble} from '../../exchange';
 import {MarketAction, marketActions} from '../../marketActions';
-import {historyWithTypeScriptAlone} from '../historyWithTypeScriptAlone';
+import {plainHistory} from '../plainHistory';
 
 const candlesAt = `${HISTORY}/products/BTC-USD/candles`;
 const historyAnswers = (answer: () => Response): void => {
   server.use(http.get(candlesAt, answer));
 };
 const fetchedFor = (signal = new AbortController().signal) =>
-  historyWithTypeScriptAlone.periodCandles(HISTORY, 'BTC-USD', 'granularity=60', signal);
+  plainHistory.periodCandles(HISTORY, 'BTC-USD', 'granularity=60', signal);
 const aRequestForTheHour = () => {
   const dispatched: MarketAction[] = [];
   const told: FeedTrouble[] = [];
-  const stop = historyWithTypeScriptAlone.candlesFor(
+  const stop = plainHistory.candlesFor(
     {base: HISTORY, product: 'BTC-USD'}, Period.hour, action => dispatched.push(action), trouble => told.push(trouble));
   return {dispatched, told, stop};
 };
@@ -74,14 +74,14 @@ describe('the history, with TypeScript alone', () => {
   test('with no live candles yet, keeps every fetched candle', () => {
     const fetched = [aCandle(0), aCandle(60_000)];
 
-    expect(historyWithTypeScriptAlone.mergeLive(fetched, [], Period.hour)).toEqual(fetched);
+    expect(plainHistory.mergeLive(fetched, [], Period.hour)).toEqual(fetched);
   });
 
   test('keeps the fetched candles from before the first live one, then the live ones', () => {
     const fetched = [aCandle(0), aCandle(60_000), aCandle(120_000)];
     const live = [aCandle(60_000), aCandle(120_000)];
 
-    expect(historyWithTypeScriptAlone.mergeLive(fetched, live, Period.hour)).toEqual([fetched[0], ...live]);
+    expect(plainHistory.mergeLive(fetched, live, Period.hour)).toEqual([fetched[0], ...live]);
   });
 
   test('hands the candles that arrive to the store', async () => {

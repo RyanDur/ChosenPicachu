@@ -1,2 +1,2 @@
-export {coinbaseWithTypeScriptAlone} from './coinbaseWithTypeScriptAlone';
-export {historyWithTypeScriptAlone} from './historyWithTypeScriptAlone';
+export {plainCoinbase} from './plainCoinbase';
+export {plainHistory} from './plainHistory';

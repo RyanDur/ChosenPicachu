@@ -71,6 +71,6 @@ const mergeLive = (seed: readonly Candle[], streamed: readonly Candle[], period:
   return periods.lastOf(period, [...seed.filter(candle => candle.openedAt < cut), ...streamed]);
 };
 
-export const historyWithTypeScriptAlone = {
+export const plainHistory = {
   succeeded, failed, bind, answered, body, rows, periodCandles, candlesFor, mergeLive
 };
