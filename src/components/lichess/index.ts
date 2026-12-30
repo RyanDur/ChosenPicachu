@@ -1,6 +1,6 @@
 export type {StartFailure, GameActionFailure} from './onlineGame';
 export {PlayerProvider} from './PlayerProvider';
-export type {ChallengeStreamNews, ChallengeTerms, FriendsPermission} from './playerSession';
+export type {FriendsPermission} from './playerSession';
 export type {ComputerGameTerms} from './gameActs';
 export {lichessGameId} from './lichessGameId';
 export {lichessIds} from './lichessIds';

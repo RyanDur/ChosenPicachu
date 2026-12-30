@@ -10,9 +10,9 @@ import {followedPlayers} from '../__test_support/followedPlayers';
 import {lichessChallenge} from '../__test_support/lichessChallenge';
 import {playersAccess} from '../__test_support/playersAccess';
 import {sentChallenges} from '../__test_support/sentChallenges';
-import type {ChallengeNews} from '../challenges';
+import type {ChallengeNews, ChallengeStreamNews} from '../challenges';
 import {GameNews} from '../followedGame';
-import {ChallengeStreamNews, PlayerSession} from '../playerSession';
+import {PlayerSession} from '../playerSession';
 
 const lichess = 'https://lichess.test';
 
