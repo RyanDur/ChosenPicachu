@@ -13,9 +13,9 @@ type News = typeof news[number];
 
 export type EdgeBanner = {readonly arrival: number; readonly news: News; readonly open: boolean};
 
-type NextFocused = {readonly type: 'dismissal'; readonly arrival: number} | {readonly type: 'save'};
+type NextFocus = {readonly type: 'dismissal'; readonly arrival: number} | {readonly type: 'save'};
 
-export type RaisedBanners = {readonly banners: readonly EdgeBanner[]; readonly nextFocused?: NextFocused};
+export type RaisedBanners = {readonly banners: readonly EdgeBanner[]; readonly nextFocus?: NextFocus};
 
 const isOpen = (banner: EdgeBanner): boolean => banner.open;
 
@@ -49,8 +49,8 @@ const nextOpen = (banners: readonly EdgeBanner[], closed: EdgeBanner): Maybe<Edg
   return maybe(banners.slice(at + 1).find(isOpen)).or(() => maybe(banners.slice(0, at).reverse().find(isOpen)));
 };
 
-const focusedAfter = (banners: readonly EdgeBanner[], closed: EdgeBanner): NextFocused =>
-  nextOpen(banners, closed).map(({arrival}): NextFocused => ({type: 'dismissal', arrival})).orElse({type: 'save'});
+const focusedAfter = (banners: readonly EdgeBanner[], closed: EdgeBanner): NextFocus =>
+  nextOpen(banners, closed).map(({arrival}): NextFocus => ({type: 'dismissal', arrival})).orElse({type: 'save'});
 
 const initial: RaisedBanners = {banners: []};
 
@@ -61,14 +61,14 @@ const reduce = reducers.from<RaisedBanners, EdgeBannerChange>({
     ...raised, banners: [...raised.banners, {arrival: nextArrival(raised.banners), news: news[0], open: true}]
   }),
   emptied: (): RaisedBanners => initial,
-  focusHandedOn: ({banners}, {from}): RaisedBanners => ({banners, nextFocused: focusedAfter(banners, from)}),
+  focusHandedOn: ({banners}, {from}): RaisedBanners => ({banners, nextFocus: focusedAfter(banners, from)}),
   focusGiven: ({banners}): RaisedBanners => ({banners})
 });
 
-const saveIsNext = ({nextFocused}: RaisedBanners): boolean => maybe(nextFocused)
+const saveIsNext = ({nextFocus}: RaisedBanners): boolean => maybe(nextFocus)
   .mBind(next => unions.someCaseOf(next, {save: (): boolean => true})).orElse(false);
 
-const dismissalIsNext = ({nextFocused}: RaisedBanners, banner: EdgeBanner): boolean => maybe(nextFocused)
+const dismissalIsNext = ({nextFocus}: RaisedBanners, banner: EdgeBanner): boolean => maybe(nextFocus)
   .mBind(next => unions.someCaseOf(next, {dismissal: ({arrival}): boolean => arrival === banner.arrival}))
   .orElse(false);
 

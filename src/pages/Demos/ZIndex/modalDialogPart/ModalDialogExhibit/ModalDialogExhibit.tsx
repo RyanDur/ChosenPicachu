@@ -16,20 +16,20 @@ import '@pages/Demos/LittleButton.css';
 
 type Way = 'modal' | 'show';
 
-const popoverPart = zIndexParts.told('why-the-popover-wins').ordinal;
-const firstStackingPart = zIndexParts.told('why-third-is-on-top').ordinal;
-const lastStackingPart = zIndexParts.told('what-else-forms-a-stacking-context').ordinal;
+const popoverPart = zIndexParts.overviewOf('why-the-popover-wins').ordinal;
+const firstStackingPart = zIndexParts.overviewOf('why-third-is-on-top').ordinal;
+const lastStackingPart = zIndexParts.overviewOf('what-else-forms-a-stacking-context').ordinal;
 
 const ways: Choice<Way>[] = [
   {words: 'show-modal', value: 'modal'},
   {words: 'show()', value: 'show'}
 ];
 
-type Told = {
+type WayExplanation = {
   verdict: string; whatTheWayDid: ReactNode; whereWeMeetIt: string; tabOrder: string; closing: string;
 };
 
-const told: Record<Way, Told> = {
+const explanations: Record<Way, WayExplanation> = {
   show: {
     verdict: 'The dialog opens under its button, centered across the page, and overlaps card two.',
     whatTheWayDid: <>show() opens the dialog where we wrote it. The browser’s own rule gives an open dialog position:
@@ -95,7 +95,7 @@ const showScript: Line[] = [lines.plain('// when we press Delete card'), ...line
 
 export const ModalDialogExhibit: FC = () => {
   const {step: way, choose} = useExhibitStep('demos-opens-with', ways, 'modal');
-  const {verdict, whatTheWayDid, whereWeMeetIt, tabOrder, closing} = told[way];
+  const {verdict, whatTheWayDid, whereWeMeetIt, tabOrder, closing} = explanations[way];
   const dialog = useRef<HTMLDialogElement>(null);
   const dialogId = useId();
   const questionId = useId();

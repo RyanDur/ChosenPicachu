@@ -7,9 +7,9 @@ import {useControls} from '../../readerSettings/useControls';
 import {inOrder, Worn} from '../../readerSettings';
 import '../ZIndex.css';
 
-type Wearing = {words: string; story: string; whereWeMeetIt: string; rule: string; wornAs: string};
+type TriggerExplanation = {words: string; story: string; whereWeMeetIt: string; rule: string; wornAs: string};
 
-const wearing: Record<Worn, Wearing> = {
+const explanations: Record<Worn, TriggerExplanation> = {
   nothing: {
     words: 'nothing',
     story: 'Card A wears nothing. It forms no stacking context, so the browser compares the list’s 9999 with card B’s 1 in the page’s context.',
@@ -47,7 +47,7 @@ const wearing: Record<Worn, Wearing> = {
   }
 };
 
-const choices: Choice<Worn>[] = inOrder.worn.map(worn => ({words: wearing[worn].words, value: worn}));
+const choices: Choice<Worn>[] = inOrder.worn.map(worn => ({words: explanations[worn].words, value: worn}));
 
 const markup: Line[] = [
   lines.plain('<section class="cards">'),
@@ -61,7 +61,7 @@ const markup: Line[] = [
 
 const rulesFor = (worn: Worn): Line[] => [
   lines.plain('.cards { display: grid; }'),
-  ...lines.marked([lines.plain(wearing[worn].rule)]),
+  ...lines.marked([lines.plain(explanations[worn].rule)]),
   lines.plain('.b { position: relative; z-index: 1; }'),
   lines.plain('.list { position: absolute; z-index: 9999; }')
 ];
@@ -69,7 +69,7 @@ const rulesFor = (worn: Worn): Line[] => [
 export const ContextTriggersExhibit: FC = () => {
   const {wears: worn, change} = useControls();
   const drawingName = useId();
-  const {story, whereWeMeetIt, wornAs} = wearing[worn];
+  const {story, whereWeMeetIt, wornAs} = explanations[worn];
   const formsAContext = worn !== 'nothing';
 
   return <Exhibit name="What card A wears">

@@ -21,7 +21,7 @@ const steps: Choice<Step>[] = [
   {words: 'A bigger number arrives', value: 'a-bigger-number-arrives'}
 ];
 
-type Told = {
+type StepExplanation = {
   story: ReactNode;
   whereWeMeetIt: string;
   verdict: string;
@@ -53,7 +53,7 @@ const theHelpButton: Line[] = lines.marked([lines.plain('<button class="help">He
 
 const theHelpRule: Line[] = lines.marked(lines.fromTheExhibit(carve.unit(sheet, '.help {\n        position: fixed')));
 
-const told: Record<Step, Told> = {
+const explanations: Record<Step, StepExplanation> = {
   'written-in-a-card': {
     story: <>For years we pinned a banner to the window with <code className="monospaced">position: fixed</code> and
       gave it a big z-index. Here it is written inside card one, the card that raised it. Card one forms a <TabLink
@@ -96,7 +96,7 @@ const fourTexts = ['first', 'second', 'third', 'fourth'];
 
 export const FixedBannerExhibit: FC = () => {
   const {step, numberedSteps, choose: chooseStep} = useExhibitStep('demos-banner', steps, 'written-in-a-card');
-  const {story, whereWeMeetIt, verdict, comparedWith, tabOrder, markup, rules} = told[step];
+  const {story, whereWeMeetIt, verdict, comparedWith, tabOrder, markup, rules} = explanations[step];
   const pinnedBanner = <p className="banner words-and-button wrapping-row plan-mint hairline-outline rounded-corners caption">
     <span>Banner · 9999</span>
     <DemoButton type="button" aria-label="Dismiss the banner" className="little-button button badged-pressable attentive">×</DemoButton>

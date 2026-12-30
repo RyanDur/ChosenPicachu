@@ -1,9 +1,9 @@
 import {FC, Fragment} from 'react';
 import {Arrow} from '../../tutorial/drawing';
 
-export type Card = {className: 'drawn-piece' | 'drawn-topmost'; says: string};
+export type DrawnCard = {className: 'drawn-piece' | 'drawn-topmost'; says: string};
 
-export const PileSideView: FC<{cards: [Card, Card, Card]; under: string}> = ({cards, under}) => <>
+export const PileSideView: FC<{cards: [DrawnCard, DrawnCard, DrawnCard]; under: string}> = ({cards, under}) => <>
   <text className="drawn-caption" x={60} y={14} textAnchor="middle">the reader</text>
   <Arrow through={[{x: 60, y: 22}, {x: 60, y: 50}]}/>
   {cards.map(({className, says}, at) => <Fragment key={says}>

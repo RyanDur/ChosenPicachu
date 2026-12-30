@@ -9,14 +9,14 @@ import sheet from './PositionExhibit.css?sample';
 import {PartTermLink} from '../../partLinks';
 import {ClearfixTray} from './ClearfixTray';
 import {ParentPosition, Position} from '../../../readerSettings';
-import {MeasuredFrom, secondPosition} from './secondPosition';
+import {MeasureOrigin, secondPosition} from './secondPosition';
 import {Exhibit, ResultLine} from '../../../Exhibit';
 import '../../ZIndex.css';
 import '../../../LittleWindow.css';
 import '../../LittlePage.css';
 import './PositionExhibit.css';
 
-type Words = {
+type PositionExplanation = {
   story: ReactNode;
   whereWeMeetIt: string;
   verdict: string;
@@ -37,7 +37,7 @@ const formsOneByItself = <>It forms a {stackingContextLink} by itself.</>;
 
 const whereWeMeetAnAbsoluteBox = 'A badge on a corner, a menu under its button, a close button in a dialog’s corner.';
 
-const wordsFor: Record<MeasuredFrom, Words> = {
+const explanations: Record<MeasureOrigin, PositionExplanation> = {
   nowhere: {
     story: <>Every box starts as <code className="monospaced">position: static</code>. The browser places it in the
       page’s {flowLink}, the run of boxes that make room for each other, and ignores <code
@@ -109,7 +109,7 @@ const parentPositionChoices: Choice<ParentPosition>[] = [
 const sixBoxes = Array.from({length: 6}, (_, at) => at);
 const fourBoxes = Array.from({length: 4}, (_, at) => at);
 
-const pageMarkup = (position: Position, measuredFrom: MeasuredFrom): string[] => [
+const pageMarkup = (position: Position, measuredFrom: MeasureOrigin): string[] => [
   '<p>the top of the page</p>',
   measuredFrom === 'parent' ? '<section class="parent positioned">' : '<section class="parent">',
   '  <p>First</p>',
@@ -122,13 +122,13 @@ const pageMarkup = (position: Position, measuredFrom: MeasuredFrom): string[] =>
 const insideTheTransformedView = (markup: string[]): string[] =>
   ['<section class="little-view transformed">', ...markup.map(line => `  ${line}`), '</section>'];
 
-const markupShown = (position: Position, measuredFrom: MeasuredFrom): Line[] => {
+const markupShown = (position: Position, measuredFrom: MeasureOrigin): Line[] => {
   const markup = pageMarkup(position, measuredFrom);
   return lines.markedAt((measuredFrom === 'view' ? insideTheTransformedView(markup) : markup).map(lines.plain),
     'class="second');
 };
 
-const rulesShown = (position: Position, measuredFrom: MeasuredFrom): Line[] => lines.fromTheExhibit([
+const rulesShown = (position: Position, measuredFrom: MeasureOrigin): Line[] => lines.fromTheExhibit([
   ...lines.markedAt(carve.unit(sheet, `.second.${position} {`), `position: ${position};`),
   ...measuredFrom === 'parent'
     ? [lines.blank, ...lines.markedAt(carve.unit(sheet, '.parent.positioned {'), 'position: relative;')]
@@ -139,7 +139,7 @@ const rulesShown = (position: Position, measuredFrom: MeasuredFrom): Line[] => l
 export const PositionExhibit: FC = () => {
   const {chosenPosition, chosenParentPosition, change} = useControls();
   const measuredFrom = secondPosition.measuredFrom(chosenPosition, chosenParentPosition);
-  const words = wordsFor[measuredFrom];
+  const explanation = explanations[measuredFrom];
 
   return <Exhibit name="Where Second goes">
     <figure className="where-second-goes code-beside-window field">
@@ -155,10 +155,10 @@ export const PositionExhibit: FC = () => {
             chosen={chosenParentPosition} onChosen={next => change({chosenParentPosition: next})}/>
         </fieldset>
       </>}
-      <p className="paragraph">{words.story}</p>
+      <p className="paragraph">{explanation.story}</p>
       <dl className="where-we-meet-it">
         <dt className="caption uppercase">Where we meet it</dt>
-        <dd className="paragraph">{words.whereWeMeetIt}</dd>
+        <dd className="paragraph">{explanation.whereWeMeetIt}</dd>
       </dl>
       <Snippet label="HTML" lines={markupShown(chosenPosition, measuredFrom)} saysWritten/>
       <Snippet label="CSS" lines={rulesShown(chosenPosition, measuredFrom)}/>
@@ -190,11 +190,11 @@ export const PositionExhibit: FC = () => {
           {measuredFrom === 'little-page' && <span className="page-ring alarm-ringed" aria-hidden="true"/>}
         </section>
       </section>
-      <output className="paragraph bold" aria-label="where Second went">{words.verdict}</output>
+      <output className="paragraph bold" aria-label="where Second went">{explanation.verdict}</output>
       <ResultLine className="keyed-to-the-dot badge-before alarm-badge-before" label="Measured from:">
-        {words.measuredFromWords}
+        {explanation.measuredFromWords}
       </ResultLine>
-      <p className="paragraph">{words.stackingContext} Scroll the little page to see fixed and sticky at work.</p>
+      <p className="paragraph">{explanation.stackingContext} Scroll the little page to see fixed and sticky at work.</p>
       {chosenPosition === 'absolute' && <ClearfixTray/>}
     </figure>
     <p className="paragraph">
