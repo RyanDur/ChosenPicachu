@@ -12,7 +12,7 @@ const asked = () => ({
   lichessRequests: requests(minuteOfRest()), lichess, token: 'lio_madeUp', level: 3, side: 'black'
 } as const);
 
-const failure = async (): Promise<string> =>
+const outcome = async (): Promise<string> =>
   (await onlineGame.startAgainstTheComputer(asked()).value).either(() => 'started', why => why);
 
 describe('starting a game against Lichess’s computer', () => {
@@ -46,19 +46,19 @@ describe('starting a game against Lichess’s computer', () => {
   test('should say the sign-in has ended when Lichess no longer takes the token', async () => {
     server.use(http.post(start, () => HttpResponse.json({error: 'No such token'}, {status: 401})));
 
-    expect(await failure()).toBe('signInEnded');
+    expect(await outcome()).toBe('signInEnded');
   });
 
   test('should say Lichess is busy when it asks for a wait', async () => {
     server.use(http.post(start, () => new HttpResponse(null, {status: 429})));
 
-    expect(await failure()).toBe('busy');
+    expect(await outcome()).toBe('busy');
   });
 
   test('should say Lichess is silent when it cannot be reached', async () => {
     server.use(http.post(start, () => HttpResponse.error()));
 
-    expect(await failure()).toBe('silent');
+    expect(await outcome()).toBe('silent');
   });
 
   test('should say Lichess is silent when it has not answered in ten seconds', async () => {
@@ -70,7 +70,7 @@ describe('starting a game against Lichess’s computer', () => {
     }));
     heldClock.hold();
 
-    const why = failure();
+    const why = outcome();
     await vi.waitFor(() => expect(heard).toEqual(['asked']));
     await heldClock.moves(10_000);
 
@@ -80,7 +80,7 @@ describe('starting a game against Lichess’s computer', () => {
   test('should say Lichess refused when it turns the game down', async () => {
     server.use(http.post(start, () => HttpResponse.json({error: 'no'}, {status: 400})));
 
-    expect(await failure()).toBe('refused');
+    expect(await outcome()).toBe('refused');
   });
 });
 
