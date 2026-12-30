@@ -115,10 +115,10 @@ export const tablesTab = {
   lastTitleIn: async (part: string): Promise<string | null> =>
     maybe(within(await screen.findByRole('region', {name: part}, untilTheTablesTabRenders)).getAllByRole('heading').pop())
       .mBind(heading => maybe(heading.textContent)).orNull(),
-  lastWordsIn: async (part: string): Promise<string | null> => {
+  lastParagraphIn: async (part: string): Promise<string | null> => {
     const region = within(await screen.findByRole('region', {name: part}, untilTheTablesTabRenders));
-    const blocks = [...region.getAllByRole('paragraph'), ...region.queryAllByRole('listitem')].sort(inDocumentOrder);
-    return maybe(blocks.pop()).mBind(block => maybe(block.textContent)).orNull();
+    const paragraphs = [...region.getAllByRole('paragraph'), ...region.queryAllByRole('listitem')].sort(inDocumentOrder);
+    return maybe(paragraphs.pop()).mBind(paragraph => maybe(paragraph.textContent)).orNull();
   },
   drawnSketch: (name: string): Promise<HTMLElement> => screen.findByRole('region', {name}, untilTheTablesTabRenders),
   sketchColumns: async (exhibit: string): Promise<string[]> =>
