@@ -299,7 +299,7 @@ describe('each page is named where a search shows it', () => {
 
     test('should carry the artwork’s title and its artist', async () => {
       standInMuseums.aic.answersAllArt(museumResponses.aic.allArt);
-      standInMuseums.aic.answersPiece(museumResponses.aic.aPiece(piece), piece.id);
+      standInMuseums.aic.answersPiece(museumResponses.aic.pieceAnswer(piece), piece.id);
       render(<TestApp at={Paths.artGallery}/>);
 
       await artGallery.openPiece(piece.title);
@@ -310,7 +310,7 @@ describe('each page is named where a search shows it', () => {
 
     test('should leave the artist out when the museum names none', async () => {
       standInMuseums.aic.answersAllArt(museumResponses.aic.allArt);
-      standInMuseums.aic.answersPiece(museumResponses.aic.aPiece({...piece, artist_display: ''}), piece.id);
+      standInMuseums.aic.answersPiece(museumResponses.aic.pieceAnswer({...piece, artist_display: ''}), piece.id);
       render(<TestApp at={Paths.artGallery}/>);
 
       await artGallery.openPiece(piece.title);
@@ -321,7 +321,7 @@ describe('each page is named where a search shows it', () => {
 
     test('should carry the gallery’s words until the museum answers', async () => {
       standInMuseums.aic.answersAllArt(museumResponses.aic.allArt);
-      const answer = standInMuseums.aic.holdsPiece(museumResponses.aic.aPiece(piece), piece.id);
+      const answer = standInMuseums.aic.holdsPiece(museumResponses.aic.pieceAnswer(piece), piece.id);
       render(<TestApp at={Paths.artGallery}/>);
 
       await artGallery.openPiece(piece.title);

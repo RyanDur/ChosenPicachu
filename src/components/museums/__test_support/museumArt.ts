@@ -4,15 +4,16 @@ import {AllArt, Art} from '@components/museums/answers';
 import {environment} from '@transport';
 import {museumResponses} from './museumResponses';
 
-const {aic, cleveland, harvard, vam} = museumResponses;
+// Cleveland's answer gives no page size, so its pages are counted by the size the specs ask for
+const clevelandPageSize = 8;
 
 const aicWall: AllArt = {
   pagination: {
-    total: aic.allArt.pagination.total,
-    limit: aic.allArt.pagination.limit,
-    totalPages: aic.allArt.pagination.total_pages
+    total: museumResponses.aic.allArt.pagination.total,
+    limit: museumResponses.aic.allArt.pagination.limit,
+    totalPages: museumResponses.aic.allArt.pagination.total_pages
   },
-  pieces: aic.allArt.data.map(piece => ({
+  pieces: museumResponses.aic.allArt.data.map(piece => ({
     id: String(piece.id),
     title: piece.title,
     picture: {
@@ -37,11 +38,11 @@ const aicPieceFrom = ({data}: AICArtResponse): Art => ({
 
 const clevelandWall: AllArt = {
   pagination: {
-    total: cleveland.allArt.info.total,
-    limit: cleveland.allArt.data.length,
-    totalPages: Math.ceil(cleveland.allArt.info.total / cleveland.allArt.data.length)
+    total: museumResponses.cleveland.allArt.info.total,
+    limit: clevelandPageSize,
+    totalPages: Math.ceil(museumResponses.cleveland.allArt.info.total / clevelandPageSize)
   },
-  pieces: cleveland.allArt.data.map(record => ({
+  pieces: museumResponses.cleveland.allArt.data.map(record => ({
     id: String(record.id),
     title: record.title,
     picture: {src: record.images.web.url, srcSet: `${record.images.web.url} 630w, ${record.images.print.url} 2398w`},
@@ -52,26 +53,26 @@ const clevelandWall: AllArt = {
 
 const clevelandPiece: Art = {
   id: '94979',
-  title: cleveland.piece.data.title,
-  picture: {src: cleveland.piece.data.images.web.url, srcSet: `${cleveland.piece.data.images.web.url} 600w`},
-  artistInfo: cleveland.piece.data.tombstone,
-  altText: cleveland.piece.data.title
+  title: museumResponses.cleveland.piece.data.title,
+  picture: {src: museumResponses.cleveland.piece.data.images.web.url, srcSet: `${museumResponses.cleveland.piece.data.images.web.url} 600w`},
+  artistInfo: museumResponses.cleveland.piece.data.tombstone,
+  altText: museumResponses.cleveland.piece.data.title
 };
 
 const clevelandPrintOnly: Art = {
   id: '94980',
-  title: cleveland.printOnly.data.title,
-  picture: {src: cleveland.printOnly.data.images.print.url, srcSet: `${cleveland.printOnly.data.images.print.url} 2398w`},
-  altText: cleveland.printOnly.data.title
+  title: museumResponses.cleveland.printOnly.data.title,
+  picture: {src: museumResponses.cleveland.printOnly.data.images.print.url, srcSet: `${museumResponses.cleveland.printOnly.data.images.print.url} 2398w`},
+  altText: museumResponses.cleveland.printOnly.data.title
 };
 
 const harvardWall: AllArt = {
   pagination: {
-    total: harvard.allArt.info.totalrecords,
-    limit: harvard.allArt.info.totalrecordsperquery,
-    totalPages: harvard.allArt.info.pages
+    total: museumResponses.harvard.allArt.info.totalrecords,
+    limit: museumResponses.harvard.allArt.info.totalrecordsperquery,
+    totalPages: museumResponses.harvard.allArt.info.pages
   },
-  pieces: harvard.allArt.records.map(piece => ({
+  pieces: museumResponses.harvard.allArt.records.map(piece => ({
     id: String(piece.id),
     title: maybe(piece.title).orElse('Untitled'),
     picture: {src: piece.primaryimageurl},
@@ -81,20 +82,20 @@ const harvardWall: AllArt = {
 };
 
 const harvardPiece: Art = {
-  id: String(harvard.piece.id),
-  title: maybe(harvard.piece.title).orElse('Untitled'),
-  picture: {src: harvard.piece.primaryimageurl},
-  altText: maybe(harvard.piece.title).orElse('Untitled'),
-  artistInfo: maybe(harvard.piece.people).mBind(people => maybe(people[0].displayname)).orElse('')
+  id: String(museumResponses.harvard.piece.id),
+  title: maybe(museumResponses.harvard.piece.title).orElse('Untitled'),
+  picture: {src: museumResponses.harvard.piece.primaryimageurl},
+  altText: maybe(museumResponses.harvard.piece.title).orElse('Untitled'),
+  artistInfo: maybe(museumResponses.harvard.piece.people).mBind(people => maybe(people[0].displayname)).orElse('')
 };
 
 const vamWall: AllArt = {
   pagination: {
-    total: vam.allArt.info.record_count,
-    limit: vam.allArt.info.page_size,
-    totalPages: vam.allArt.info.pages
+    total: museumResponses.vam.allArt.info.record_count,
+    limit: museumResponses.vam.allArt.info.page_size,
+    totalPages: museumResponses.vam.allArt.info.pages
   },
-  pieces: vam.allArt.records.map(record => ({
+  pieces: museumResponses.vam.allArt.records.map(record => ({
     id: record.systemNumber,
     title: record._primaryTitle || record.objectType,
     picture: {
@@ -107,11 +108,11 @@ const vamWall: AllArt = {
 };
 
 const vamPiece: Art = {
-  id: vam.piece.record.systemNumber,
-  title: vam.piece.record.titles[0].title,
-  picture: {src: `${environment.vamPictures}/${vam.piece.record.images[0]}/full/!2000,2000/0/default.jpg`},
-  artistInfo: vam.piece.record.artistMakerPerson[0].name.text,
-  altText: vam.piece.record.titles[0].title
+  id: museumResponses.vam.piece.record.systemNumber,
+  title: museumResponses.vam.piece.record.titles[0].title,
+  picture: {src: `${environment.vamPictures}/${museumResponses.vam.piece.record.images[0]}/full/!2000,2000/0/default.jpg`},
+  artistInfo: museumResponses.vam.piece.record.artistMakerPerson[0].name.text,
+  altText: museumResponses.vam.piece.record.titles[0].title
 };
 
 export const museumArt = {

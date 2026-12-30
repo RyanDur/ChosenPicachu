@@ -11,7 +11,7 @@ import {search} from '@pages/Gallery/settings/Search/__test_support';
 import {appAddress} from '@__test_support/appAddress';
 
 describe('viewing a piece', () => {
-  const pieceResponse = museumResponses.aic.aPiece();
+  const pieceResponse = museumResponses.aic.pieceAnswer();
 
   test('shows a loading sign and a placeholder title until the piece arrives', async () => {
     const pieceArrives = standInMuseums.aic.holdsPiece(pieceResponse, pieceResponse.data.id);

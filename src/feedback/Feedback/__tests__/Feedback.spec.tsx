@@ -354,7 +354,7 @@ describe('Feedback about the page', () => {
   });
 
   test('should find the thread a piece already has, under the piece’s address as it is', async () => {
-    const piece = museumResponses.aic.aPiece();
+    const piece = museumResponses.aic.pieceAnswer();
     standInMuseums.aic.answersPiece(piece, piece.data.id);
     standInGithub.hasAThread(`Feedback: A piece (/gallery/${piece.data.id}?tab=aic)`);
     render(<TestApp at={`${Paths.artGallery}${piece.data.id}?gallery-tab=aic`}/>);

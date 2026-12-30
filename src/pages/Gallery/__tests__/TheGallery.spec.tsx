@@ -21,7 +21,7 @@ const longerThanAReaderPauses = 2000;
 const firstPiece = museumResponses.aic.allArt.data[0];
 const secondPiece = museumResponses.aic.allArt.data[1];
 
-const aicArtPieceResponse = museumResponses.aic.aPiece(firstPiece);
+const aicArtPieceResponse = museumResponses.aic.pieceAnswer(firstPiece);
 
 type LoadingSigns = {whileAsked: number; onceHung: number; onceTheOtherMuseumAnswers: number};
 
@@ -84,7 +84,7 @@ describe('The gallery.', () => {
       standInMuseums.aic.answersPiece(aicArtPieceResponse, firstPiece.id);
       await artGallery.openPiece(firstPiece.title);
       await artGalleryPage.headerShows(firstPiece.title);
-      const secondArrives = standInMuseums.aic.holdsPiece(museumResponses.aic.aPiece(secondPiece), secondPiece.id);
+      const secondArrives = standInMuseums.aic.holdsPiece(museumResponses.aic.pieceAnswer(secondPiece), secondPiece.id);
 
       await site.followRail('Gallery');
       await artGallery.openPiece(secondPiece.title);

@@ -15,6 +15,15 @@ describe('art from Cleveland', () => {
       expect(actual).toEqual(museumArt.cleveland.wall);
     });
 
+    test('counts the pages by the works asked for when Cleveland sends fewer', async () => {
+      const {data, ...answer} = museumResponses.cleveland.allArt;
+      allRequests.answerWith(JSON.stringify({...answer, data: data.slice(0, 3)}));
+
+      const actual = await collections.pageOfWorks({page: 1, size: 8, museum: Museum.CLEVELAND}).orNull();
+
+      expect(actual).toHaveProperty('pagination', museumArt.cleveland.wall.pagination);
+    });
+
     test('asks Cleveland for the works after the first page', async () => {
       standInMuseums.cleveland.answersAllArt(museumResponses.cleveland.allArt, {limit: 8, page: 2});
 
