@@ -11,8 +11,8 @@ import {
 import {useMarketDispatch} from '@components/market/Trading';
 import {LiveMarket} from '@pages/Demos/LiveMarket';
 import {ticked} from '../../../__test_support/ticked';
-import {LiveTable} from '..';
-import {LiveTableBuild} from '../../../LiveTableBuild';
+import {LiveTable} from '../LiveTable';
+import {LiveTableBuild} from '../LiveTableBuild';
 import {stillTable} from '../../StillTable/__test_support/stillTable';
 import liveHtml from '../vanilla/live-table.html?raw';
 import {tableShape} from '../../../frame/__test_support';

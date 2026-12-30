@@ -7,7 +7,7 @@ import {
   feedIsSubscribed, recentTradesNewestFirst, broadcast, listeningFeed, tradeFrame
 } from '@components/market/__test_support';
 import {stillTable} from '../builds/StillTable/__test_support/stillTable';
-import {tradePath} from '../recipe/TradePath/__test_support/tradePath';
+import {tradePath} from '../builds/LiveTable/LiveTableBuild/TradePath/__test_support/tradePath';
 import {ticked} from '../__test_support/ticked';
 import {tablesTab} from '@pages/Demos/Tables/__test_support';
 import {partStory} from '@pages/Demos/Tables/recipe/__test_support';

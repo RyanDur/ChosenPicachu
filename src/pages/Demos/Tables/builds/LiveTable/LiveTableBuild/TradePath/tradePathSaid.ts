@@ -1,6 +1,6 @@
 import {maybe, Maybe} from '@ryandur/sand';
 import {cells, counts, money, tradeTotals} from '@components/market';
-import type {Delivered, TradesHeld} from '../../tradesHeld';
+import type {Delivered, TradesHeld} from '../../../../tradesHeld';
 
 const steps = {
   socket: '1 · the socket',
