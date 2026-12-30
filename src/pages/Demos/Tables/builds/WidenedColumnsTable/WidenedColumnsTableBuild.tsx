@@ -1,17 +1,17 @@
 import {Explainer} from '@pages/Demos/Explainer';
 import {FC, PropsWithChildren, useEffect, useMemo} from 'react';
-import {useControls} from '../readerSettings/useControls';
-import {worldBuild} from './world';
-import {WidenedColumnsTable} from './builds/WidenedColumnsTable';
-import {widenedColumnsFrame} from './builds/WidenedColumnsTable/vanilla';
+import {useControls} from '../../../readerSettings/useControls';
+import {worldBuild} from '../../world';
+import {WidenedColumnsTable} from './WidenedColumnsTable';
+import {widenedColumnsFrame} from './vanilla';
 import {
   ReadyFrameGate, FrameHeardProvider, FrameSourceContext, PendingFrameGate, ReaderChoicesContext, useAddressedChoices
-} from './frame';
-import {TableFrame} from './frame/TableFrame';
-import {orderedBy} from './ordering';
-import {rowOrder} from './rowOrder';
-import {useOrderedBy, useRowOrder, useColumnShares} from './keptArrangement';
-import {columnShares} from './columnShares';
+} from '../../frame';
+import {TableFrame} from '../../frame/TableFrame';
+import {orderedBy} from '../../ordering';
+import {rowOrder} from '../../rowOrder';
+import {useOrderedBy, useRowOrder, useColumnShares} from '../../keptArrangement';
+import {columnShares} from '../../columnShares';
 
 export const WidenedColumnsTableBuild: FC<PropsWithChildren> = ({children}) => {
   const rows = rowOrder.writtenFrom(useRowOrder().order);

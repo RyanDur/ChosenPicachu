@@ -8,7 +8,7 @@ import {partFoot} from '@pages/Demos/part/PartFoot/__test_support/partFoot';
 import {
   feedIsSubscribed, broadcast, listeningFeed, tradeFrame, recentTradesNewestFirst
 } from '@components/market/__test_support';
-import {aggregations} from '../__test_support';
+import {aggregations} from '../../../__test_support';
 
 const orderTheRows = demosAt('tables/menu', '?demos-world=react');
 const theTables = demosAt('tables', '?demos-world=react');

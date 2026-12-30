@@ -1,16 +1,16 @@
 import {Explainer} from '@pages/Demos/Explainer';
 import {FC, PropsWithChildren, useEffect, useMemo} from 'react';
-import {useControls} from '../readerSettings/useControls';
-import {worldBuild} from './world';
-import {OrderedRowsTable} from './builds/OrderedRowsTable';
-import {orderedRowsFrame} from './builds/OrderedRowsTable/vanilla';
+import {useControls} from '../../../readerSettings/useControls';
+import {worldBuild} from '../../world';
+import {OrderedRowsTable} from './OrderedRowsTable';
+import {orderedRowsFrame} from './vanilla';
 import {
   ReadyFrameGate, FrameHeardProvider, FrameSourceContext, PendingFrameGate, ReaderChoicesContext, useAddressedChoices
-} from './frame';
-import {TableFrame} from './frame/TableFrame';
-import {orderedBy} from './ordering';
-import {rowOrder} from './rowOrder';
-import {useOrderedBy, useRowOrder} from './keptArrangement';
+} from '../../frame';
+import {TableFrame} from '../../frame/TableFrame';
+import {orderedBy} from '../../ordering';
+import {rowOrder} from '../../rowOrder';
+import {useOrderedBy, useRowOrder} from '../../keptArrangement';
 
 export const OrderedRowsTableBuild: FC<PropsWithChildren> = ({children}) => {
   const rows = rowOrder.writtenFrom(useRowOrder().order);

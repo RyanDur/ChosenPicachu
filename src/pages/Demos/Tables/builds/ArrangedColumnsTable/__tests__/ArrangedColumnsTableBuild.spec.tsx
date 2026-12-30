@@ -4,7 +4,7 @@ import {tradeHistoryKeepsQuiet} from '@__test_support/server';
 import {appAddress} from '@__test_support/address';
 import {demosPage, demosAt} from '@pages/Demos/__test_support';
 import {listeningFeed, broadcast, tradeFrame} from '@components/market/__test_support';
-import {aggregations} from '../__test_support';
+import {aggregations} from '../../../__test_support';
 import {partStory} from '@pages/Demos/Tables/recipe/__test_support';
 
 const moveAColumn = demosAt('tables/column', '?demos-world=react');

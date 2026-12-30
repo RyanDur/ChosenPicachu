@@ -1,12 +1,12 @@
 import {FC, PropsWithChildren} from 'react';
-import {useControls} from '../readerSettings/useControls';
-import {worldBuild} from './world';
-import {ArrangedColumnsTable} from './builds/ArrangedColumnsTable';
-import {arrangedColumnsFrame} from './builds/ArrangedColumnsTable/vanilla';
+import {useControls} from '../../../readerSettings/useControls';
+import {worldBuild} from '../../world';
+import {ArrangedColumnsTable} from './ArrangedColumnsTable';
+import {arrangedColumnsFrame} from './vanilla';
 import {
   ReadyFrameGate, FrameHeardProvider, FrameSourceContext, PendingFrameGate, ReaderChoicesContext, useAddressedChoices
-} from './frame';
-import {TableFrame} from './frame/TableFrame';
+} from '../../frame';
+import {TableFrame} from '../../frame/TableFrame';
 
 export const ArrangedColumnsTableBuild: FC<PropsWithChildren> = ({children}) => {
   const choices = useAddressedChoices();

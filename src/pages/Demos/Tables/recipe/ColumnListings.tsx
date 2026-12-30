@@ -36,7 +36,7 @@ import marketReadsSource from '@components/market/marketReads.ts?sample';
 import arrangedColumnsTableSource from '../builds/ArrangedColumnsTable/ArrangedColumnsTable.tsx?sample';
 import columnsKeptSource from '../keptArrangement/useColumnsKept.ts?sample';
 import columnsTraversedSource from '../keptArrangement/useColumnsTraversed.ts?sample';
-import tableBuildPath from '../ArrangedColumnsTableBuild.tsx?path';
+import tableBuildPath from '../builds/ArrangedColumnsTable/ArrangedColumnsTableBuild.tsx?path';
 import columnOrderPath from '../columnOrder/columnOrder.ts?path';
 import columnOrderHookPath from '../keptArrangement/useColumnOrder.ts?path';
 import landedEntryPath from '../keptArrangement/landedEntry.ts?path';

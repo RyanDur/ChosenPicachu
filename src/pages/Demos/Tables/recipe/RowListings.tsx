@@ -32,7 +32,7 @@ import arrangedViewSource from '@components/market/arrangedView.ts?sample';
 import arrangedRowsTableSource from '../builds/ArrangedRowsTable/ArrangedRowsTable.tsx?sample';
 import bootSource from '../builds/ArrangedRowsTable/vanilla/boot.ts?sample';
 import frameHtml from '../builds/ArrangedRowsTable/vanilla/arranged-rows-table.html?sample';
-import tableBuildPath from '../ArrangedRowsTableBuild.tsx?path';
+import tableBuildPath from '../builds/ArrangedRowsTable/ArrangedRowsTableBuild.tsx?path';
 import rowsKeptSource from '../keptArrangement/useRowsKept.ts?sample';
 import rowsTraversedPath from '../keptArrangement/useRowsTraversed.ts?path';
 import rowOrderHookPath from '../keptArrangement/useRowOrder.ts?path';
