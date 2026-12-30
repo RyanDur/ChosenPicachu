@@ -66,7 +66,7 @@ const ruleLocation = ((): Drawing<'wide' | 'stacked'> => {
   const ownSheets = ['Table.css', 'ColumnHeader.css'] as const;
 
   type Column = {readonly x: number; readonly y: number; readonly width: number; readonly kind: Box['kind']};
-  type ArrowPoints = {readonly from: Point; readonly to: Point; readonly word: Point};
+  type Arrow = {readonly points: readonly Point[]; readonly word: Point};
 
   const row = (label: string, {x, y, width, kind}: Column, at: number): Box =>
     ({label, kind, x, y: y + at * 24, width, height: 18});
@@ -111,14 +111,15 @@ const ruleLocation = ((): Drawing<'wide' | 'stacked'> => {
   const styles = tree(6, 6);
   const wideComponent = component(252, 6, false);
   const wide: Box[] = [...styles.boxes, ...wideComponent.boxes];
-  const wideArrow: ArrowPoints = {
-    from: rightMiddle(styles.surface), to: leftMiddle(wideComponent.sortMenu),
+  const wideArrow: Arrow = {
+    points: [rightMiddle(styles.surface), leftMiddle(wideComponent.sortMenu)],
     word: {x: 218, y: 204}
   };
   const stackedComponent = component(6, 450, true);
   const stacked: Box[] = [...styles.boxes, ...stackedComponent.boxes];
-  const stackedArrow: ArrowPoints = {
-    from: rightMiddle(styles.surface), to: rightMiddle(stackedComponent.sortMenu),
+  const betweenTheColumns: Point = {x: 150, y: 474};
+  const stackedArrow: Arrow = {
+    points: [rightMiddle(styles.surface), betweenTheColumns, rightMiddle(stackedComponent.sortMenu)],
     word: {x: 168, y: 439}
   };
 
@@ -127,9 +128,9 @@ const ruleLocation = ((): Drawing<'wide' | 'stacked'> => {
     caption(box.label, {x: box.x + inset, y: box.y + inset}) +
     (box.label === styles.surface.label ? caption('raised-card', wordIn(box)) : '');
 
-  const frame = (boxes: Box[], {from, to, word}: ArrowPoints, siteStyle: string): string => framed('rule-location', sizeAround(boxes), siteStyle,
+  const frame = (boxes: Box[], {points, word}: Arrow, siteStyle: string): string => framed('rule-location', sizeAround(boxes), siteStyle,
     boxes.map(drawnBox).join('') +
-    `<line class="drawn drawn-line dashed-drawn" x1="${from.x}" y1="${from.y}" x2="${to.x}" y2="${to.y}"/>` +
+    `<polyline class="drawn drawn-line hollow dashed-drawn" points="${points.map(({x, y}) => `${x},${y}`).join(' ')}"/>` +
     caption('wears', word));
 
   return {
