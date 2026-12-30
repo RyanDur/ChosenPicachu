@@ -15,14 +15,14 @@ export const ComputerGameButton: FC = () => {
   const {clock} = useNewGameClock();
   const {isTooFast} = useSpeedWarning();
 
-  const asksTheComputer = (): void => {
+  const asksComputer = (): void => {
     if (isTooFast) return;
     asksFor({level: Number(level), color, clock});
   };
 
   return <>
     {whenSignedIn(() => <button type="button" className="new-game-go club-pressable smoked-while-disabled club-dimmable"
-      aria-disabled={isTooFast || starts.isAsking(start)} onClick={asksTheComputer} {...watched}>Start a game</button>)}
+      aria-disabled={isTooFast || starts.isAsking(start)} onClick={asksComputer} {...watched}>Start a game</button>)}
     <SignInButton held={held} watched={watched}/>
   </>;
 };

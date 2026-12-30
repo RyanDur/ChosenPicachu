@@ -16,7 +16,7 @@ export const FriendField: FC<FriendFieldProps> = ({form, onEntered}) => {
   const signInFirstId = useId();
   const {names} = useListedFriends();
   const {players} = useNewGame();
-  const {friend, types, leavesTheField} = useNewGameFriend();
+  const {friend, types, leavesField} = useNewGameFriend();
   const {choosesAnotherGame} = useChallenge();
   const {signedInAs} = usePlayer();
   const against = useOpponentChoice();
@@ -31,9 +31,9 @@ export const FriendField: FC<FriendFieldProps> = ({form, onEntered}) => {
     onEntered();
   };
   const isNamed = has(friend.trim());
-  const letsTheChallengeGo = useEffectEvent(choosesAnotherGame);
+  const letsChallengeGo = useEffectEvent(choosesAnotherGame);
   useEffect(() => {
-    if (not(isNamed)) letsTheChallengeGo();
+    if (not(isNamed)) letsChallengeGo();
   }, [isNamed]);
   const field = <>
     <label className="friend-label caption" htmlFor={id}>Friend</label>
@@ -47,7 +47,7 @@ export const FriendField: FC<FriendFieldProps> = ({form, onEntered}) => {
       form={isSendable ? form : undefined}
       aria-describedby={needsSigningIn ? signInFirstId : undefined}
       value={friend} onChange={event => types(event.currentTarget.value)}
-      onBlur={leavesTheField}/>
+      onBlur={leavesField}/>
     <datalist id={namesId}>{names.map(name => <option key={name} value={name}/>)}</datalist>
   </>;
   return <>

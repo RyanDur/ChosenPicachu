@@ -16,7 +16,7 @@ const typedIn = ({value, valueAsNumber}: HTMLInputElement): Maybe<number> =>
 export const WholeGameClock: FC = () => {
   const {
     'games-time': amount, 'games-unit': unitChosen, 'games-added': secondsAdded,
-    limitsSaid, chooses, typesTheTime, emptiesTheTime, typesWhatIsAdded, leavesTheField
+    limitsSaid, chooses, typesTime, emptiesTime, typesWhatIsAdded, leavesField
   } = useNewGameClock();
   const {enoughSaid} = useSpeedWarning();
   const unitId = useId();
@@ -24,7 +24,7 @@ export const WholeGameClock: FC = () => {
   const most = clockLimits.most[unitChosen];
 
   const startsWith = ({currentTarget}: ChangeEvent<HTMLInputElement>): void =>
-    typedIn(currentTarget).either(typesTheTime, emptiesTheTime);
+    typedIn(currentTarget).either(typesTime, emptiesTime);
   const adds = ({currentTarget}: ChangeEvent<HTMLInputElement>): void =>
     typesWhatIsAdded(typedIn(currentTarget).orElse(0));
   const picksSeconds = ({currentTarget}: ChangeEvent<HTMLSelectElement>): void =>
@@ -45,14 +45,14 @@ export const WholeGameClock: FC = () => {
           </select>
         </>
         : <AmountField label="Each player starts with" value={amount} min={1} max={most}
-          onChange={startsWith} onBlur={leavesTheField}/>}
+          onChange={startsWith} onBlur={leavesField}/>}
       <label className="off-screen" htmlFor={unitId}>Unit</label>
       <select id={unitId} className="clock-unit clock-field club-field" value={unitChosen}
         onChange={picksUnit}>
         {Object.keys(amountsAtFirst).map(offered => <option key={offered} value={offered}>{offered}</option>)}
       </select>
       <AmountField label="Added after each move" value={secondsAdded} min={0} max={clockLimits.mostSecondsAdded}
-        onChange={adds} onBlur={leavesTheField}/>
+        onChange={adds} onBlur={leavesField}/>
       <span className="clock-unit muted-ink">seconds</span>
     </section>
     <output className="caption refusal-ink">{maybe(limitsSaid, notEmpty).orElse(enoughSaid)}</output>

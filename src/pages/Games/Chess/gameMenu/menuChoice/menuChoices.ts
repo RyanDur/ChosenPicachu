@@ -1,10 +1,10 @@
 import {actions, reducers} from '@components/store';
 
 export type MenuPick =
-  | {readonly type: 'claimsADraw'}
-  | {readonly type: 'agreesADraw'}
+  | {readonly type: 'claimsDraw'}
+  | {readonly type: 'agreesDraw'}
   | {readonly type: 'resigns'}
-  | {readonly type: 'offersADraw'}
+  | {readonly type: 'offersDraw'}
   | {readonly type: 'resignsOnline'}
   | {readonly type: 'playsAgain'};
 

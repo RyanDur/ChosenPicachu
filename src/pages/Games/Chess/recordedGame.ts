@@ -5,7 +5,7 @@ import {GameKind} from './gameKind';
 
 const judgeOf = (kind: GameKind, record: GameRecord): Game['judge'] => unions.caseOf(kind, {
   local: (): Game['judge'] => undefined,
-  online: (): Game['judge'] => game.hasAMoveLeft(game.comeBackTo(record)) ? 'server' : undefined
+  online: (): Game['judge'] => game.hasMoveLeft(game.comeBackTo(record)) ? 'server' : undefined
 });
 
 export const recordedGame = {

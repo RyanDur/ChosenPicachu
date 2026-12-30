@@ -23,6 +23,6 @@ export const NextAnswerProvider: FC<PropsWithChildren> = ({children}) => {
   return <NextAnswerContext.Provider value={{
     isOn: challengeId => next.map(({id}) => id === challengeId).orElse(false),
     goesOnFrom: from => dispatch(focusDeparture.handedOn({from})),
-    keepsThePlayHeading: playHeading.keeps
+    keepsPlayHeading: playHeading.keeps
   }}>{children}</NextAnswerContext.Provider>;
 };

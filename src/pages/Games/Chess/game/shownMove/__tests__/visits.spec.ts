@@ -7,7 +7,7 @@ const played: Game = {
 
 const {moves, lastHappening} = played;
 
-const atTheFirstMove = visits.reduce({key: 'first'}, visits.wentTo({upTo: 1, saidByTheSlider: false, moves, during: lastHappening}));
+const atTheFirstMove = visits.reduce({key: 'first'}, visits.wentTo({upTo: 1, saidBySlider: false, moves, during: lastHappening}));
 
 const shownIn = (visit: Visit): number => visits.moveShown(visit, moves);
 

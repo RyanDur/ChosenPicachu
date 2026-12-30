@@ -54,7 +54,7 @@ export const clockChoice = {
   typesOn: (typed: string): Promise<void> => onceOpen(() => userEvent.type(startingWithField(), typed)),
   addsNothing: (): Promise<void> => onceOpen(() => userEvent.clear(inTheMenu('spinbutton', 'Added after each move'))),
   goesBackWhileTyping,
-  leavesTheField: (): Promise<void> => userEvent.tab(),
+  leavesField: (): Promise<void> => userEvent.tab(),
   startingWithSeconds: (seconds: string): Promise<void> => picks('Each player starts with', seconds),
   inUnit: (unit: string): Promise<void> => picks('Unit', unit),
   adding: (typed: string): Promise<void> => types('Added after each move', typed),

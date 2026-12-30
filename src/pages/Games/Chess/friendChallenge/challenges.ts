@@ -18,8 +18,8 @@ type ChallengeState = Ready | Asking | Heard;
 
 type NameRejection =
   | {readonly type: 'ownName'}
-  | {readonly type: 'notAPlayersName'; readonly friend: string}
-  | {readonly type: 'notInTheList'; readonly friend: string};
+  | {readonly type: 'impossibleName'; readonly friend: string}
+  | {readonly type: 'notInList'; readonly friend: string};
 
 export type Challenge = {
   readonly player?: string;
@@ -82,9 +82,9 @@ const reduce = reducers.from<Challenge, ChallengeChange>({
   heard: (challenge, {news}): Challenge => ({...challenge, turnedBack: nothing(), sent: heardOf(challenge.sent, news)}),
   ownNameChosen: (challenge): Challenge => ({...challenge, turnedBack: some<NameRejection>({type: 'ownName'})}),
   impossibleNameChosen: (challenge, {friend}): Challenge =>
-    ({...challenge, turnedBack: some<NameRejection>({type: 'notAPlayersName', friend})}),
+    ({...challenge, turnedBack: some<NameRejection>({type: 'impossibleName', friend})}),
   unlistedFriendChosen: (challenge, {friend}): Challenge =>
-    ({...challenge, turnedBack: some<NameRejection>({type: 'notInTheList', friend})}),
+    ({...challenge, turnedBack: some<NameRejection>({type: 'notInList', friend})}),
   otherGameChosen: (challenge): Challenge =>
     ({...challenge, turnedBack: nothing(), sent: unlessAccepted(challenge.sent), letsGo: unconnected}),
   friendChosen: (challenge): Challenge => ({...challenge, turnedBack: nothing(), sent: unlessOver(challenge.sent)}),
@@ -101,7 +101,7 @@ const lichessName = /^[A-Za-z0-9_-]{2,30}$/;
 // Lichess's challenge API has routes of its own at a player's place in the path, /api/challenge/ai and /open
 const challengeRoutes = ['ai', 'open'];
 
-const isAPlayersName = (friend: string): boolean =>
+const isPlayerName = (friend: string): boolean =>
   lichessName.test(friend) && not(challengeRoutes.includes(friend.toLowerCase()));
 
 const sends = (challenge: Challenge, friend: string): boolean =>
@@ -146,8 +146,8 @@ const sentSaid = (sent: ChallengeState): string => unions.caseOf(sent, {
 
 const turnedBackSaid = (turnedBack: NameRejection): string => unions.caseOf(turnedBack, {
   ownName: (): string => 'You can’t challenge yourself.',
-  notAPlayersName: ({friend}): string => notSentSaid('noSuchPlayer', friend),
-  notInTheList: ({friend}): string => `${friend} is not in your list. Follow them on the Friends tab first.`
+  impossibleName: ({friend}): string => notSentSaid('noSuchPlayer', friend),
+  notInList: ({friend}): string => `${friend} is not in your list. Follow them on the Friends tab first.`
 });
 
 const said = ({turnedBack, sent}: Challenge): string => turnedBack.map(turnedBackSaid).orElse(sentSaid(sent));
@@ -168,7 +168,7 @@ export const challenges = {
   playerChanged: change('playerChanged'),
   isAsking,
   isOwnName,
-  isAPlayersName,
+  isPlayerName,
   sends,
   gameAccepted,
   said

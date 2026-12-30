@@ -19,11 +19,11 @@ import '../../DashboardPart.css';
 import './ChessDashboard.css';
 
 const GamesTab: FC = () => {
-  const {keepsThePlayHeading} = useNextAnswer();
+  const {keepsPlayHeading} = useNextAnswer();
   return <section className="chess-dashboard">
     <WaitingChallengeList/>
     <section className="dashboard-part" aria-labelledby={chessPlaces.playHeading}>
-      <h3 ref={keepsThePlayHeading} className="serif-heading" id={chessPlaces.playHeading} tabIndex={-1}>Play</h3>
+      <h3 ref={keepsPlayHeading} className="serif-heading" id={chessPlaces.playHeading} tabIndex={-1}>Play</h3>
       <StartProvider><NewGameClockProvider><NewGameFriendProvider>
         <NewGame/>
       </NewGameFriendProvider></NewGameClockProvider></StartProvider>
@@ -35,9 +35,9 @@ const GamesTab: FC = () => {
 };
 
 const ShownTab: FC = () => {
-  const {choosesAFriend} = useChallenge();
+  const {choosesFriend} = useChallenge();
   return useFriendsPlace().isShown
-    ? <ChallengeOfferProvider onChallenged={choosesAFriend}><Friends/></ChallengeOfferProvider>
+    ? <ChallengeOfferProvider onChallenged={choosesFriend}><Friends/></ChallengeOfferProvider>
     : <NextAnswerProvider><GamesTab/></NextAnswerProvider>;
 };
 

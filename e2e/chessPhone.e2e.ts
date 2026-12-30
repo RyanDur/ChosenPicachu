@@ -33,11 +33,11 @@ test.describe('a game of chess on a phone held upright', () => {
     await chessGame.presses(page,
       'g1', 'f3', 'g8', 'f6', 'f3', 'g1', 'f6', 'g8', 'g1', 'f3', 'g8', 'f6', 'f3', 'g1', 'f6', 'g8');
 
-    await expect(chessGame.saysInTheGame(page, claim)).toHaveText(claim, {useInnerText: true});
+    await expect(chessGame.saysInGame(page, claim)).toHaveText(claim, {useInnerText: true});
     await expect(chessGame.announced(page))
       .toHaveText(`Black knight, f6 to g8. White to move. ${claim}`, {useInnerText: true});
 
-    await chessGame.claimsADraw(page);
+    await chessGame.claimsDraw(page);
 
     await expect(chessGame.saysOnTheMovesCard(page, 'The same position came up three times, and a draw was claimed.'))
       .toBeVisible();
@@ -71,7 +71,7 @@ test.describe('a game of chess on a phone held upright', () => {
     await chessGame.presses(page, 'e2', 'e4');
 
     await expect(chessGame.saysOnTheMovesCard(page, notKept)).toBeVisible();
-    await expect(chessGame.saysInTheGame(page, notKept)).toHaveCount(1);
+    await expect(chessGame.saysInGame(page, notKept)).toHaveCount(1);
   });
 
   test('a player who picks a pawn up and then widens the window plays it with the arrows as drawn there', async ({page}) => {
@@ -115,7 +115,7 @@ test('a player in a small sideways window with the details hidden declines a dra
   await playerSeat.signsIn(page);
   await chessDashboard.goesOnWithTheirGame(page);
   await chessGame.hidesTheDetails(page);
-  game.offersADraw();
+  game.offersDraw();
   await expect(chessGame.offerToDeclineBesideTheBoard(page)).toBeInViewport({ratio: 0.99});
   await expect(chessGame.offerToDeclineTheDraw(page)).toBeHidden();
 

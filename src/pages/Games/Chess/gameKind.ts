@@ -41,7 +41,7 @@ const isPlayedHere = (kind: GameKind): boolean => unions.caseOf(kind, {
   online: (): boolean => false
 });
 
-const isAgainstAPerson = (kind: GameKind): boolean => unions.someCaseOf(kind, {
+const isAgainstPerson = (kind: GameKind): boolean => unions.someCaseOf(kind, {
   online: ({opponent}): boolean => opponent.type === 'person'
 }).orElse(false);
 
@@ -52,5 +52,5 @@ const mayMove = (kind: GameKind, reading: Reading, hasCaughtUp: boolean): boolea
   });
 
 export const gameKind = {
-  of, online, personAcross, playersSide, isPlayedHere, isAgainstAPerson, isOpponentsMove, mayMove
+  of, online, personAcross, playersSide, isPlayedHere, isAgainstPerson, isOpponentsMove, mayMove
 };

@@ -31,14 +31,14 @@ export const GameMenu: FC = () => {
     }).orElse(undefined)
   }).orElse(undefined);
   const runs = (chose: MenuPick): void => unions.caseOf(chose, {
-    claimsADraw: (): void => dispatch(game.drawClaimed()),
-    agreesADraw: (): void => dispatch(game.drawAgreed()),
+    claimsDraw: (): void => dispatch(game.drawClaimed()),
+    agreesDraw: (): void => dispatch(game.drawAgreed()),
     resigns: (): void => dispatch(game.resigned(played)),
-    offersADraw: (): void => draw.offers(),
+    offersDraw: (): void => draw.offers(),
     resignsOnline: (): void => resigns(),
     playsAgain
   });
-  const runsTheChoice = ({newState}: ToggleEvent<HTMLMenuElement>): void => {
+  const runsChoice = ({newState}: ToggleEvent<HTMLMenuElement>): void => {
     toggledTo(newState, {
       open: (): void => dispatchChoice(menuChoices.ran()),
       closed: (): void => {
@@ -55,15 +55,15 @@ export const GameMenu: FC = () => {
     <button type="button" className="chess-menu-opener card-pressable attentive paragraph bold"
       popoverTarget={gameMenuId}>Game<span className="chess-menu-arrow" aria-hidden="true">▾</span></button>
     <Menu key={shown ? 'shown' : 'hidden'} id={gameMenuId} tabIndex={-1} popover="auto"
-      className="raised-card sub-title" aria-label="Game" onToggle={runsTheChoice}>
-      {playedHere && reading.canClaimADraw() && <li>
-        <button {...gameMenuCloseProps} type="button" className="choosable" onClick={chooses({type: 'claimsADraw'})}>Claim
+      className="raised-card sub-title" aria-label="Game" onToggle={runsChoice}>
+      {playedHere && reading.canClaimDraw() && <li>
+        <button {...gameMenuCloseProps} type="button" className="choosable" onClick={chooses({type: 'claimsDraw'})}>Claim
           a draw</button>
       </li>}
       {playedHere && not(reading.hasEnded()) && <>
         <li>
           <button {...gameMenuCloseProps} type="button" className="choosable"
-            onClick={chooses({type: 'agreesADraw'})}>Agree a draw</button>
+            onClick={chooses({type: 'agreesDraw'})}>Agree a draw</button>
         </li>
         <li>
           <button {...gameMenuCloseProps} type="button" className="choosable"
@@ -71,7 +71,7 @@ export const GameMenu: FC = () => {
         </li>
       </>}
       {draw.mayOffer && not(isResigning) && <li>
-        <button {...gameMenuCloseProps} type="button" className="choosable" onClick={chooses({type: 'offersADraw'})}>Offer
+        <button {...gameMenuCloseProps} type="button" className="choosable" onClick={chooses({type: 'offersDraw'})}>Offer
           a draw</button>
       </li>}
       {not(playedHere || reading.hasEnded() || isResigning) && <li>

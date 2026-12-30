@@ -112,7 +112,7 @@ const originMark = (placed: Placement, piece: Piece, move: Move, others: readonl
 const threatAfter = (placed: Placement, {side}: Piece, move: Move): Maybe<Threat> =>
   maybe({placed: placement.moved(placed, move), moves: [move], turn: pieces.otherSide(side)},
     answering => check.isOn(answering.placed, answering.turn))
-    .map((answering): Threat => arbiter.hasAMove(answering) ? 'check' : 'checkmate');
+    .map((answering): Threat => arbiter.hasMove(answering) ? 'check' : 'checkmate');
 
 const readingOf = (placed: Placement, piece: Piece, move: Move): MoveReading => {
   const others = likePiecesFor(asIfItMovedOne(placed, move), piece, move);

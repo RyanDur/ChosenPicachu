@@ -20,7 +20,7 @@ export const ChallengeInboxProvider: FC<PropsWithChildren> = ({children}) => {
 
   const hears = useEffectEvent(() => hearsChallenges(news => dispatch(challengeInbox.told({player, news}))));
 
-  const goesToTheGame = useEffectEvent((id: string): void => {
+  const goesToGame = useEffectEvent((id: string): void => {
     void navigate(carried.toward(chessPlaces.toGame(id)).address);
   });
 
@@ -29,7 +29,7 @@ export const ChallengeInboxProvider: FC<PropsWithChildren> = ({children}) => {
   useEffect(() => () => dispatch(challengeInbox.playerLeft({player})), [player]);
 
   useEffect(() => {
-    if (has(held.opened)) goesToTheGame(held.opened);
+    if (has(held.opened)) goesToGame(held.opened);
   }, [held.opened]);
 
   const asks = (
@@ -42,7 +42,7 @@ export const ChallengeInboxProvider: FC<PropsWithChildren> = ({children}) => {
       .onFailure(why => dispatch(challengeInbox.notAnswered({player, challenge, why})));
   };
 
-  const accepts = (challenge: IncomingChallenge): void => challengeInbox.waitsOnAnAccept(held)
+  const accepts = (challenge: IncomingChallenge): void => challengeInbox.waitsOnAccept(held)
     ? undefined
     : asks(challenge, 'accept', () => acceptsChallenge(challenge.id), challengeInbox.accepted({player, challenge}));
 

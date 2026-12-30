@@ -109,7 +109,7 @@ const inSmallLetters = (words: string): string => words.toLowerCase();
 const isNamed = (name: string) => (other: {readonly name: string}): boolean =>
   lichessIds.of(other.name) === lichessIds.of(name);
 
-const isThePlayer = ({player}: FriendBook, name: string): boolean =>
+const isOwnName = ({player}: FriendBook, name: string): boolean =>
   maybe(player).map(signedIn => isNamed(signedIn)({name})).orElse(false);
 
 const bookWithFriend = (known: FriendBook, name: string): FriendBook => {
@@ -204,16 +204,16 @@ const namesFound = (known: FriendBook, search: string): readonly string[] => fou
 const notFollowedYet = (known: FriendBook, search: string): readonly Friend[] => {
   const {friends} = listedIn(known);
   return namesFound(known, search)
-    .filter(name => not(friends.some(isNamed(name))) && not(isThePlayer(known, name)))
+    .filter(name => not(friends.some(isNamed(name))) && not(isOwnName(known, name)))
     .map((name): Friend => maybe(known.rated.get(name)).orElse({name, rapid: 'notKnown'}));
 };
 
-const foundThePlayer = (known: FriendBook, search: string): boolean =>
-  namesFound(known, search).some(name => isThePlayer(known, name));
+const foundOwnName = (known: FriendBook, search: string): boolean =>
+  namesFound(known, search).some(name => isOwnName(known, name));
 
-const onlyFoundThePlayer = (known: FriendBook, search: string): boolean => {
+const onlyFoundOwnName = (known: FriendBook, search: string): boolean => {
   const names = namesFound(known, search);
-  return has(names) && names.every(name => isThePlayer(known, name));
+  return has(names) && names.every(name => isOwnName(known, name));
 };
 
 const ratingOf = (known: FriendBook, name: string): Friend => maybe(known.rated.get(name))
@@ -248,8 +248,8 @@ export const friendBook = {
   matching,
   foundFor,
   namesFound,
-  foundThePlayer,
-  onlyFoundThePlayer,
+  foundOwnName,
+  onlyFoundOwnName,
   notFollowedYet,
   ratingOf,
   yetToRate,

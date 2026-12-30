@@ -173,7 +173,7 @@ describe('a challenge to the player’s own name', () => {
 
 describe('a challenge to a name no player can have', () => {
   test('should not take the name Lichess uses for the computer as a player’s', () => {
-    expect(challenges.isAPlayersName('AI')).toBe(false);
+    expect(challenges.isPlayerName('AI')).toBe(false);
   });
 
   test('should say Lichess has no player by that name', () => {

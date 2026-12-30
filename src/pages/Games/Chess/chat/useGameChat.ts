@@ -9,7 +9,7 @@ type OpponentChat = Chat & {readonly opponent: string};
 
 type GameChatRead = {
   readonly canBeRead: boolean;
-  readonly hasAField: boolean;
+  readonly hasField: boolean;
   readonly isFollowedInAnotherTab: boolean;
   readonly whenItCanBeRead: (show: (chat: OpponentChat) => ReactNode) => ReactNode;
 };
@@ -20,7 +20,7 @@ export const useGameChat = (): GameChatRead => {
   const read = maybe(chat).and(gameKind.personAcross(kind));
   return {
     canBeRead: read.map(() => true).orElse(false),
-    hasAField: not(isFollowedInAnotherTab || reading.hasEnded()),
+    hasField: not(isFollowedInAnotherTab || reading.hasEnded()),
     isFollowedInAnotherTab,
     whenItCanBeRead: show =>
       read.map(([said, opponent]): ReactNode => show({...said, opponent})).orElse(null)

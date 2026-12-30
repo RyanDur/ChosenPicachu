@@ -143,7 +143,7 @@ describe('searching the players someone follows', () => {
     opensAs(all);
     await friends.searchesFor('iris');
 
-    await friends.leavesTheSearch();
+    await friends.leavesSearch();
 
     expect(appAddress.shown()).toBe(searchedFor('iris'));
   });

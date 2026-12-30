@@ -151,7 +151,7 @@ describe('choosing a clock', () => {
   test('should stop saying so once the player goes back to another time', async () => {
     signIn.gamesAfter(gamesWith('games-clock=whole&games-time=30'), gamesWith(tenPlusFive), signIn.siteBrowser());
     await clockChoice.startingWith('500');
-    await clockChoice.leavesTheField();
+    await clockChoice.leavesField();
 
     await clockChoice.goesBackWhileTyping();
 
@@ -185,7 +185,7 @@ describe('choosing a clock', () => {
 
     await clockChoice.empties();
     expect(clockChoice.startingWithField()).toHaveValue(null);
-    await clockChoice.leavesTheField();
+    await clockChoice.leavesField();
 
     expect(clockChoice.startingWithField()).toHaveValue(10);
   });
@@ -239,7 +239,7 @@ describe('a time still being typed', () => {
     signIn.gamesAt(tenMinutes);
     await clockChoice.startingWith('20');
 
-    await clockChoice.leavesTheField();
+    await clockChoice.leavesField();
 
     expect(signIn.address()).toBe(gamesWith('games-time=20'));
   });
@@ -292,7 +292,7 @@ describe('a time emptied one digit at a time', () => {
     signIn.gamesAt(gamesWith('games-time=120'));
     await clockChoice.deletesDigits(3);
 
-    await clockChoice.leavesTheField();
+    await clockChoice.leavesField();
 
     expect(clockChoice.startingWithField()).toHaveValue(120);
   });
@@ -319,7 +319,7 @@ describe('a time emptied one digit at a time', () => {
     signIn.gamesAt(tenMinutes);
     await emptiesPausingAtOneMinute();
 
-    await clockChoice.leavesTheField();
+    await clockChoice.leavesField();
 
     expect(clockChoice.startingWithField()).toHaveValue(10);
   });
@@ -329,7 +329,7 @@ describe('a time emptied one digit at a time', () => {
     await clockChoice.deletesDigits(2);
 
     await clockChoice.typesOn('25');
-    await clockChoice.leavesTheField();
+    await clockChoice.leavesField();
 
     expect(clockChoice.startingWithField()).toHaveValue(25);
     expect(signIn.address()).toBe(gamesWith('games-time=25'));
@@ -338,10 +338,10 @@ describe('a time emptied one digit at a time', () => {
   test('should be the time the player set last, when they come back to the field to empty it', async () => {
     signIn.gamesAt(tenMinutes);
     await clockChoice.startingWith('25');
-    await clockChoice.leavesTheField();
+    await clockChoice.leavesField();
 
     await clockChoice.deletesDigits(2);
-    await clockChoice.leavesTheField();
+    await clockChoice.leavesField();
 
     expect(clockChoice.startingWithField()).toHaveValue(25);
   });
@@ -363,7 +363,7 @@ describe('a time emptied one digit at a time', () => {
     await goesBackToThirtyMinutes();
     await heldClock.moves(typingPauseWaitMilliseconds);
 
-    await clockChoice.leavesTheField();
+    await clockChoice.leavesField();
 
     expect(clockChoice.startingWithField()).toHaveValue(30);
   });
@@ -375,7 +375,7 @@ describe('a time emptied one digit at a time', () => {
 
     await clockChoice.typesOn('5');
     await clockChoice.deletesADigit();
-    await clockChoice.leavesTheField();
+    await clockChoice.leavesField();
 
     expect(clockChoice.startingWithField()).toHaveValue(30);
   });

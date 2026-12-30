@@ -35,7 +35,7 @@ test('a signed-in player challenges a friend to a game of chess, plays and talks
   await test.step('sends the challenge, and goes to the game once they accept', async () => {
     await chessDashboard.challenges(page);
     await expect(chessDashboard.saidOfTheChallenge(page)).toContainText('Sent to iris_mori. They accepted.');
-    await chessDashboard.goesToTheGame(page);
+    await chessDashboard.goesToGame(page);
 
     await expect(chessGame.against(page, 'iris_mori')).toBeVisible();
     await expect(chessGame.saysOnTheMovesCard(page, 'Your move. You play white.')).toBeVisible();

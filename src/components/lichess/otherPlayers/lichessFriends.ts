@@ -118,19 +118,19 @@ const limitOn = (answer: Response): Result.Async<Maybe<FollowFailure>, HTTPError
 const follow = (
   {lichessRequests, lichess, token, name}: PlayerRequest & {readonly name: string}
 ): Result.Async<void, FollowFailure> => {
-  const asThePlayer = () => ({
+  const asPlayer = () => ({
     headers: tokenHeader.with(token), signal: requestTimeouts.after(requestTimeouts.stayingMilliseconds)
   });
   // Lichess answers ok when the other player has blocked this one or takes no followers, and follows nobody
   const isFollowed = (): Result.Async<void, FollowFailure> => lichessRequests
-    .ask(() => http.get<unknown>(`${lichess}/api/user/${name}?profile=false`, asThePlayer()))
+    .ask(() => http.get<unknown>(`${lichess}/api/user/${name}?profile=false`, asPlayer()))
     .mBind(decoded.by(theirs))
     .or(() => asyncFailure<FollowFailure, schema.Output<typeof theirs>>('silent'))
     .mBind(({following}) => following
       ? asyncSuccess<void, FollowFailure>(undefined)
       : asyncFailure<FollowFailure, void>('notAdded'));
   return lichessRequests
-    .ask(() => http.postFormForAnswer(`${lichess}/api/rel/follow/${name}`, {}, asThePlayer()).mBind(limitOn))
+    .ask(() => http.postFormForAnswer(`${lichess}/api/rel/follow/${name}`, {}, asPlayer()).mBind(limitOn))
     .or(error => asyncFailure<FollowFailure, Maybe<FollowFailure>>(lichessRequests.isResting()
       ? 'busy'
       : maybe(followFailures[error]).orElse('silent')))

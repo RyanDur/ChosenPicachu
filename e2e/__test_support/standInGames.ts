@@ -60,7 +60,7 @@ const streamed = async (context: BrowserContext, id: string, opponent: Opponent,
       played.push(move);
       lines.adds(state());
     },
-    offersADraw: (side: Side): void => {
+    offersDraw: (side: Side): void => {
       offers.push(side);
       lines.adds(state());
     },
@@ -170,7 +170,7 @@ export const standInGames = {
         game.ends('resign', theirs);
       }),
       theirResignation: () => game.ends('resign', side),
-      offersADraw: () => game.offersADraw(theirs),
+      offersDraw: () => game.offersDraw(theirs),
       takesADecline: () => context.route(`**/lichess/api/board/game/${firstGame}/draw/no`, async route => {
         await route.fulfill({json: {ok: true}});
         game.declinesTheDraw(side);

@@ -39,7 +39,7 @@ const reasons: Partial<Record<HTTPError, StartFailure>> = {
   [HTTPError.NETWORK_ERROR]: 'silent'
 };
 
-const startAgainstTheComputer = (
+const startAgainstComputer = (
   {lichessRequests, lichess, token, level, side, clock}: ComputerGameRequest
 ): Result.Async<StartedGame, StartFailure> =>
   lichessRequests.ask(() => http.postForm<unknown>(
@@ -59,7 +59,7 @@ const actionFailures: Partial<Record<HTTPError, GameActionFailure>> = {
   [HTTPError.NOT_FOUND]: 'refused'
 };
 
-const tellsTheGame = (
+const tellsGame = (
   {ask, lichess, token, id}: QueuedGameRequest, what: string,
   {fields = {}, waitMilliseconds = requestTimeouts.stayingMilliseconds}: PostOptions = {}
 ): Result.Async<void, GameActionFailure> =>
@@ -72,20 +72,20 @@ const tellsTheGame = (
     .or(error => asyncFailure(maybe(actionFailures[error]).orElse('silent')));
 
 const cutsIn = ({lichessRequests, ...game}: GameRequest, what: string): Result.Async<void, GameActionFailure> =>
-  tellsTheGame({...game, ask: request => lichessRequests.cutIn(request)}, what);
+  tellsGame({...game, ask: request => lichessRequests.cutIn(request)}, what);
 
 const play = ({move, ...game}: MoveRequest): Result.Async<void, GameActionFailure> =>
   cutsIn(game, `move/${uciMoves.written(move)}`);
 
 const resign = (game: GameRequest): Result.Async<void, GameActionFailure> => cutsIn(game, 'resign');
 
-const agreesToADraw = (game: GameRequest): Result.Async<void, GameActionFailure> => cutsIn(game, 'draw/yes');
+const agreesToDraw = (game: GameRequest): Result.Async<void, GameActionFailure> => cutsIn(game, 'draw/yes');
 
-const declinesADraw = (game: GameRequest): Result.Async<void, GameActionFailure> => cutsIn(game, 'draw/no');
+const declinesDraw = (game: GameRequest): Result.Async<void, GameActionFailure> => cutsIn(game, 'draw/no');
 
-const say = ({words, lichessRequests, ...game}: ChatLineRequest): Result.Async<void, GameActionFailure> => tellsTheGame(
+const say = ({words, lichessRequests, ...game}: ChatLineRequest): Result.Async<void, GameActionFailure> => tellsGame(
   {...game, ask: request => lichessRequests.ask(request)}, 'chat',
   {fields: {room: 'player', text: words}, waitMilliseconds: requestTimeouts.chatLineMilliseconds}
 );
 
-export const onlineGame = {startAgainstTheComputer, play, resign, agreesToADraw, declinesADraw, say};
+export const onlineGame = {startAgainstComputer, play, resign, agreesToDraw, declinesDraw, say};

@@ -585,7 +585,7 @@ describe('whether a side has a move', () => {
   };
 
   test('should be no when nothing ends a check on the last row', () => {
-    expect(arbiter.hasAMove(backRank)).toBe(false);
+    expect(arbiter.hasMove(backRank)).toBe(false);
   });
 
   test('should be yes when a piece can stand in the way of the check', () => {
@@ -594,7 +594,7 @@ describe('whether a side has a move', () => {
       placed: new Map([...backRank.placed, ['b5', {side: 'black', kind: 'bishop'}]])
     };
 
-    expect(arbiter.hasAMove(withABishop)).toBe(true);
+    expect(arbiter.hasMove(withABishop)).toBe(true);
   });
 
   test('should be yes when the king has a square to go to', () => {
@@ -603,7 +603,7 @@ describe('whether a side has a move', () => {
       placed: new Map([...backRank.placed].filter(([square]) => square !== 'h7'))
     };
 
-    expect(arbiter.hasAMove(withAWayOut)).toBe(true);
+    expect(arbiter.hasMove(withAWayOut)).toBe(true);
   });
 
   test('should be yes when the only one is taking in passing', () => {
@@ -620,11 +620,11 @@ describe('whether a side has a move', () => {
       turn: 'white'
     };
 
-    expect(arbiter.hasAMove(onlyEnPassant)).toBe(true);
+    expect(arbiter.hasMove(onlyEnPassant)).toBe(true);
   });
 
   test('should be about the side to move alone', () => {
-    expect(arbiter.hasAMove({...backRank, turn: 'white'})).toBe(true);
+    expect(arbiter.hasMove({...backRank, turn: 'white'})).toBe(true);
   });
 
   test('should be no when every square beside a king that is not in check is attacked', () => {
@@ -638,6 +638,6 @@ describe('whether a side has a move', () => {
       turn: 'black'
     };
 
-    expect(arbiter.hasAMove(cornered)).toBe(false);
+    expect(arbiter.hasMove(cornered)).toBe(false);
   });
 });

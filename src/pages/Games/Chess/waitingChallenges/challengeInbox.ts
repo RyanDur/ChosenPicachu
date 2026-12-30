@@ -133,7 +133,7 @@ const isBehind = ({triesFailed}: ChallengeInbox): boolean => triesFailed > 1;
 const isAsking = (inbox: ChallengeInbox, id: string): boolean =>
   askedOf(inbox, id).map(({standing}) => standing === 'asking').orElse(false);
 
-const waitsOnAnAccept = ({asked}: ChallengeInbox): boolean =>
+const waitsOnAccept = ({asked}: ChallengeInbox): boolean =>
   asked.some(({answer, standing}) => answer === 'accept' && standing === 'asking');
 
 const standingSaid: Readonly<Record<Standing, string>> = {
@@ -159,7 +159,7 @@ export const challengeInbox = {
   counted,
   isBehind,
   isAsking,
-  waitsOnAnAccept,
+  waitsOnAccept,
   saidOf: (inbox: ChallengeInbox, id: string): string =>
     askedOf(inbox, id).map(({standing}) => standingSaid[standing]).orElse('')
 };

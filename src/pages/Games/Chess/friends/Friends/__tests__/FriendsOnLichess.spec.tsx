@@ -855,7 +855,7 @@ describe('asking Lichess for leave to read who a player follows', () => {
     expect(await signIn.opener()).toBeVisible();
   });
 
-  const waitsForTheAnswer = async () => {
+  const waitsForAnswer = async () => {
     const {lets} = signIn.holdsItsAnswer();
     const taken = signIn.accessTaken();
     const left = await leavesToApprove();
@@ -865,7 +865,7 @@ describe('asking Lichess for leave to read who a player follows', () => {
   };
 
   test('should be signed out at once when another tab signs out before Lichess answers', async () => {
-    const {left} = await waitsForTheAnswer();
+    const {left} = await waitsForAnswer();
 
     signIn.signsOutInAnotherTab(left);
 
@@ -873,7 +873,7 @@ describe('asking Lichess for leave to read who a player follows', () => {
   });
 
   test('should give the answer back and say nothing when another tab signed out before it came', async () => {
-    const {lets, taken, left} = await waitsForTheAnswer();
+    const {lets, taken, left} = await waitsForAnswer();
     signIn.signsOutInAnotherTab(left);
     await signIn.opener();
 
@@ -885,7 +885,7 @@ describe('asking Lichess for leave to read who a player follows', () => {
   });
 
   test('should still be signed out after a reload when another tab signed out before the answer', async () => {
-    const {lets, taken, left, visit} = await waitsForTheAnswer();
+    const {lets, taken, left, visit} = await waitsForAnswer();
     signIn.signsOutInAnotherTab(left);
     lets.answer();
     await waitFor(() => expect(taken).toHaveLength(1));
@@ -897,7 +897,7 @@ describe('asking Lichess for leave to read who a player follows', () => {
   });
 
   test('should give the answer back when another tab signed out while the player was on another page', async () => {
-    const {lets, taken, left} = await waitsForTheAnswer();
+    const {lets, taken, left} = await waitsForAnswer();
     await signIn.goesTo('Home');
     signIn.signsOutInAnotherTab(left);
 
@@ -915,7 +915,7 @@ describe('asking Lichess for leave to read who a player follows', () => {
   };
 
   test('should say Lichess is busy when the sign-in ran out while Lichess was answering', async () => {
-    const {lets} = await waitsForTheAnswer();
+    const {lets} = await waitsForAnswer();
     vi.setSystemTime(Date.now() + 2 * 60 * 60 * 1000);
 
     lets.beBusy();
@@ -924,7 +924,7 @@ describe('asking Lichess for leave to read who a player follows', () => {
   });
 
   test('should say nothing when Lichess is busy after the player signed out', async () => {
-    const {lets} = await waitsForTheAnswer();
+    const {lets} = await waitsForAnswer();
     await signIn.opensTheAccount();
     await signIn.signsOut();
 
@@ -935,7 +935,7 @@ describe('asking Lichess for leave to read who a player follows', () => {
   });
 
   test('should say nothing when Lichess does not answer after the player signed out', async () => {
-    const {lets} = await waitsForTheAnswer();
+    const {lets} = await waitsForAnswer();
     await signIn.opensTheAccount();
     await signIn.signsOut();
 
@@ -946,7 +946,7 @@ describe('asking Lichess for leave to read who a player follows', () => {
   });
 
   test('should say nothing when Lichess refuses after another tab signed out', async () => {
-    const {lets, left} = await waitsForTheAnswer();
+    const {lets, left} = await waitsForAnswer();
     signIn.signsOutInAnotherTab(left);
     await signIn.opener();
 
@@ -957,7 +957,7 @@ describe('asking Lichess for leave to read who a player follows', () => {
   });
 
   test('should say it is signing in when Lichess ends the old sign-in before it answers', async () => {
-    const {lets} = await waitsForTheAnswer();
+    const {lets} = await waitsForAnswer();
     listedGames.areRefusedAt(lichess, 401);
     followedPlayers.areAt([]);
 

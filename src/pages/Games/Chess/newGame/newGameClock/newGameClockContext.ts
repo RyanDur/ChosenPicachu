@@ -6,18 +6,18 @@ export type NewGameClock = ClockChoices & {
   readonly clock?: Clock;
   readonly limitsSaid: string;
   readonly chooses: (changed: Partial<ClockChoices>) => void;
-  readonly typesTheTime: (typed: number) => void;
-  readonly emptiesTheTime: () => void;
+  readonly typesTime: (typed: number) => void;
+  readonly emptiesTime: () => void;
   readonly typesWhatIsAdded: (typed: number) => void;
-  readonly leavesTheField: () => void;
+  readonly leavesField: () => void;
 };
 
 export const NewGameClockContext = createContext<NewGameClock>({
   ...addressClock.atFirst,
   limitsSaid: '',
   chooses: () => undefined,
-  typesTheTime: () => undefined,
-  emptiesTheTime: () => undefined,
+  typesTime: () => undefined,
+  emptiesTime: () => undefined,
   typesWhatIsAdded: () => undefined,
-  leavesTheField: () => undefined
+  leavesField: () => undefined
 });

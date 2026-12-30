@@ -49,7 +49,7 @@ export const FriendsProvider: FC<PropsWithChildren> = ({children}) => {
   const mayAsk = isShown && mayRead;
   const {players} = useNewGame();
   const hydrated = useHydration();
-  const mayAskForTheList = hydrated && mayRead && (isShown || players === '2');
+  const mayAskForList = hydrated && mayRead && (isShown || players === '2');
   const location = useLocation();
   const {key: visit} = location;
   const settledAt = useSettledCheck();
@@ -75,7 +75,7 @@ export const FriendsProvider: FC<PropsWithChildren> = ({children}) => {
     if (not(leaving.aborted)) tells(change);
   };
 
-  const asksForTheList = useEffectEvent((leaving: AbortSignal): void => {
+  const asksForList = useEffectEvent((leaving: AbortSignal): void => {
     if (listed.isWhole) return;
     const hears = heardBefore(leaving);
     hears(friendBook.asked());
@@ -125,7 +125,7 @@ export const FriendsProvider: FC<PropsWithChildren> = ({children}) => {
       .onFailure(why => tells(friendBook.followRefused({name, why})));
   };
 
-  const writesTheAddress = (words: string): void => {
+  const writesAddress = (words: string): void => {
     if (words === written) return;
     tells(friendBook.searchWritten({search: words}));
     if (has(words)) return keep(
@@ -134,14 +134,14 @@ export const FriendsProvider: FC<PropsWithChildren> = ({children}) => {
     without(searchNames, {replace: true});
   };
   const writes = (): void => {
-    if (settledAt(location)) maybe(unwritten).map(text => writesTheAddress(text.trim()));
+    if (settledAt(location)) maybe(unwritten).map(text => writesAddress(text.trim()));
   };
   useDelayedWrite(writes, unwritten);
-  const clearsTheSearch = useEffectEvent(writes);
+  const clearsSearch = useEffectEvent(writes);
 
   useEffect(
-    () => mayAskForTheList ? stoppableRequest.untilLeaving(asksForTheList) : undefined,
-    [player, mayAskForTheList, isShown]
+    () => mayAskForList ? stoppableRequest.untilLeaving(asksForList) : undefined,
+    [player, mayAskForList, isShown]
   );
   useEffect(() => mayAsk
     ? () => dispatch(friendBook.told(friendBook.tabLeft(), player))
@@ -151,13 +151,13 @@ export const FriendsProvider: FC<PropsWithChildren> = ({children}) => {
   useEffect(() => has(namesToRate) ? stoppableRequest.untilLeaving(asksForRatings) : undefined, [player, namesToRate]);
   useEffect(() => has(next) ? stoppableRequest.untilLeaving(asksWhenTheyPlayed) : undefined, [player, next]);
   useEffect(() => {
-    if (known.timesFollowed > 0) clearsTheSearch();
+    if (known.timesFollowed > 0) clearsSearch();
   }, [known.timesFollowed]);
 
   const types = (text: string): void => tells(friendBook.typed({text}));
 
   return <FriendsContext.Provider value={{
-    known, typed, search, isWritten, page, follow, types, leavesTheSearch: writes
+    known, typed, search, isWritten, page, follow, types, leavesSearch: writes
   }}>
     {children}
   </FriendsContext.Provider>;

@@ -38,16 +38,34 @@ describe('the sign-in kept in this browser', () => {
     const page = freshBrowser().tab();
     keptSignIn.writeTo(page, signIn, true);
 
-    keptSignIn.learnIn(page, {token: signIn.token, isAChilds: true});
+    keptSignIn.learnIn(page, {token: signIn.token, isChildAccount: true});
 
-    expect(keptSignIn.readFrom(page, noon).orNull()).toEqual({...signIn, isAChilds: true, kept: true});
+    expect(keptSignIn.readFrom(page, noon).orNull()).toEqual({...signIn, isChildAccount: true, kept: true});
+  });
+
+  test('should know a child’s account from the key browsers already keep', () => {
+    const page = freshBrowser().tab();
+    page.localStorage.setItem(keptSignIn.storageKey, JSON.stringify({...signIn, isAChilds: true}));
+
+    expect(keptSignIn.readFrom(page, noon).orNull()).toEqual({...signIn, isChildAccount: true, kept: true});
+  });
+
+  test('should keep a child’s account under the key a tab still on the site as it was reads', () => {
+    const page = freshBrowser().tab();
+    const inStorage = (): unknown => JSON.parse(page.localStorage.getItem(keptSignIn.storageKey) ?? '');
+
+    keptSignIn.writeTo(page, {...signIn, isChildAccount: false}, true);
+    expect(inStorage()).toEqual({...signIn, isAChilds: false});
+
+    keptSignIn.learnIn(page, {token: signIn.token, isChildAccount: true});
+    expect(inStorage()).toEqual({...signIn, isAChilds: true});
   });
 
   test('should not take what is learned about one sign-in for another', () => {
     const page = freshBrowser().tab();
     keptSignIn.writeTo(page, another, true);
 
-    keptSignIn.learnIn(page, {token: signIn.token, isAChilds: true});
+    keptSignIn.learnIn(page, {token: signIn.token, isChildAccount: true});
 
     expect(keptSignIn.readFrom(page, noon).orNull()).toEqual({...another, kept: true});
   });

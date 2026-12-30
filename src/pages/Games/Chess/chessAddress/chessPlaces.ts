@@ -65,7 +65,7 @@ export const chessPlaces = {
   playHeading,
   boardsHeading: 'chess-boards',
   gameRegion,
-  landsOnTheGame: (hash: string): boolean => hash === `#${gameRegion}`,
+  landsOnGame: (hash: string): boolean => hash === `#${gameRegion}`,
   toGame: (id: string): string => `${Paths.games}?games-board=${id}#${gameRegion}`,
   toNewGame: (clock?: Clock): string => {
     const asked = addressQuery.fromChoices({'games-board': newGame, ...addressClock.writtenFor(clock)});

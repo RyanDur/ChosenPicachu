@@ -32,19 +32,19 @@ export const useShownMove = ({moves, lastHappening}: Game, ended: boolean): Show
   const cameBy = useNavigationType();
   const idle = useNavigation().state === 'idle';
   const last = moves.length;
-  const isAMove = (move: number): boolean => move >= 0 && move <= last;
+  const isMove = (move: number): boolean => move >= 0 && move <= last;
   const visitFrom = (): Visit => ({
     key,
     asked,
-    replayPoint: maybe(asked).mBind(move => maybe(ended && isAMove(move) ? move : undefined))
-      .map(upTo => ({upTo, steppedForward: false, saidByTheSlider: false, during: lastHappening}))
+    replayPoint: maybe(asked).mBind(move => maybe(ended && isMove(move) ? move : undefined))
+      .map(upTo => ({upTo, steppedForward: false, saidBySlider: false, during: lastHappening}))
       .orElse(undefined)
   });
   const [visit, dispatch] = useReducer(visits.reduce, undefined, visitFrom);
-  const keepsTheMove = cameBy === NavigationType.Replace
+  const keepsMove = cameBy === NavigationType.Replace
     || (cameBy === NavigationType.Push && asked === visit.asked);
   if (visit.key !== key) {
-    dispatch(keepsTheMove ? visits.readdressed({key, asked}) : visits.visited({visit: visitFrom()}));
+    dispatch(keepsMove ? visits.readdressed({key, asked}) : visits.visited({visit: visitFrom()}));
   }
   const {replayPoint} = visit;
   const at = visits.moveShown(visit, moves);
@@ -62,7 +62,7 @@ export const useShownMove = ({moves, lastHappening}: Game, ended: boolean): Show
     return () => clearTimeout(next);
   }, [at, nextMoveMilliseconds, idle]);
 
-  const writeTheMove = useEffectEvent(() => {
+  const writeMove = useEffectEvent(() => {
     if (not(settledAt(location))) return;
     maybe(addressed).either(
       move => keep({'games-move': move}, replacing),
@@ -71,13 +71,13 @@ export const useShownMove = ({moves, lastHappening}: Game, ended: boolean): Show
   });
 
   useEffect(() => {
-    const still = unwritten && idle ? setTimeout(() => writeTheMove(), millisecondsUntilStill) : undefined;
+    const still = unwritten && idle ? setTimeout(() => writeMove(), millisecondsUntilStill) : undefined;
     return () => clearTimeout(still);
   }, [at, unwritten, idle, key]);
 
-  const playersGoTo = (move: number, saidByTheSlider: boolean): void => {
-    if (not(ended && isAMove(move))) return;
-    if (move !== at) dispatch(visits.wentTo({upTo: move, saidByTheSlider, moves, during: lastHappening}));
+  const playersGoTo = (move: number, saidBySlider: boolean): void => {
+    if (not(ended && isMove(move))) return;
+    if (move !== at) dispatch(visits.wentTo({upTo: move, saidBySlider, moves, during: lastHappening}));
     else if (playing) dispatch(visits.stopped({moves, during: lastHappening}));
   };
 
@@ -86,7 +86,7 @@ export const useShownMove = ({moves, lastHappening}: Game, ended: boolean): Show
     replayPoint,
     whenJustReplayed: said => maybe(replayPoint)
       .mBind(point => maybe(point.during === lastHappening ? point : undefined))
-      .map(({saidByTheSlider}) => saidByTheSlider || playing ? '' : said),
+      .map(({saidBySlider}) => saidBySlider || playing ? '' : said),
     goTo: move => playersGoTo(move, false),
     slideTo: move => playersGoTo(move, true),
     playing,

@@ -6,7 +6,7 @@ import {challenges} from './challenges';
 import {ChallengeContext} from './challengeContext';
 
 export const ChallengeProvider: FC<PropsWithChildren> = ({children}) => {
-  const {signedInAs, challengesAFriend} = usePlayer();
+  const {signedInAs, challengesFriend} = usePlayer();
   const player = signedInAs().orElse(undefined);
   const {areAllKnown} = useListedFriends();
   const [challenge, dispatch] = useReducer(challenges.reduce, player, challenges.initial);
@@ -18,17 +18,17 @@ export const ChallengeProvider: FC<PropsWithChildren> = ({children}) => {
     const friend = terms.friend.trim();
     if (challenges.isAsking(challenge)) return;
     if (challenges.isOwnName(challenge, friend)) return dispatch(challenges.ownNameChosen());
-    if (not(challenges.isAPlayersName(friend))) return dispatch(challenges.impossibleNameChosen({friend}));
+    if (not(challenges.isPlayerName(friend))) return dispatch(challenges.impossibleNameChosen({friend}));
     if (areAllKnown && not(terms.isListed)) return dispatch(challenges.unlistedFriendChosen({friend}));
     dispatch(challenges.asked({friend}));
     if (not(challenges.sends(challenge, friend))) return;
-    const letsGo = challengesAFriend({...terms, friend}, news => dispatch(challenges.heard({news})));
+    const letsGo = challengesFriend({...terms, friend}, news => dispatch(challenges.heard({news})));
     dispatch(challenges.connected({letsGo}));
   };
 
   const choosesAnotherGame = (): void => dispatch(challenges.otherGameChosen());
 
-  const choosesAFriend = (): void => dispatch(challenges.friendChosen());
+  const choosesFriend = (): void => dispatch(challenges.friendChosen());
 
   const whenAccepted = (show: (id: string) => ReactNode): ReactNode =>
     challenges.gameAccepted(challenge).map(show).orElse(null);
@@ -38,7 +38,7 @@ export const ChallengeProvider: FC<PropsWithChildren> = ({children}) => {
     said: challenges.said(challenge),
     sends,
     choosesAnotherGame,
-    choosesAFriend,
+    choosesFriend,
     whenAccepted
   };
 

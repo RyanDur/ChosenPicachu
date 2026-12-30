@@ -28,7 +28,7 @@ const nameOf: Record<Speaker, (opponent: string) => string> = {
 const elsewhere = 'New lines arrive in the other tab where this game is open.';
 
 export const GameChat: FC = () => {
-  const {hasAField, isFollowedInAnotherTab, whenItCanBeRead} = useGameChat();
+  const {hasField, isFollowedInAnotherTab, whenItCanBeRead} = useGameChat();
   const {chatHeading} = useChessGame();
   return whenItCanBeRead(({opponent, lines, missing, isNotReadYet}) =>
     <section className="game-chat card club-outlined rounded-corners" aria-labelledby="chess-chat-name">
@@ -48,6 +48,6 @@ export const GameChat: FC = () => {
             <p className="paragraph">{text}</p>
           </li>)}</ol>}
       </section>
-      {hasAField && <ChatForm/>}
+      {hasField && <ChatForm/>}
     </section>);
 };
