@@ -1,6 +1,6 @@
 import {FC, PropsWithChildren} from 'react';
 import {format} from 'date-fns';
-import {periodDisplay} from '../periodDisplay';
+import {periodDisplay} from '../period';
 import {useDesk} from '../desk';
 import {useChartAxes} from './useChartAxes';
 import './Axes.css';
