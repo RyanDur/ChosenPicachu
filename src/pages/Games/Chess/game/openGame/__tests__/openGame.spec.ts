@@ -1,6 +1,6 @@
 import {asyncFailure, asyncSuccess, success} from '@ryandur/sand';
 import {store} from '@components/store';
-import {game, Game} from '@components/chess';
+import {game, gameChange, Game} from '@components/chess/game';
 import {draws} from '../../draws';
 import {openGame} from '../openGame';
 import {openGameChange} from '../openGameChange';
@@ -28,8 +28,8 @@ describe('an open game', () => {
   test('should keep a move made here', () => {
     const {open, written} = opened();
 
-    open.dispatch(game.pressed({square: 'e2'}));
-    open.dispatch(game.pressed({square: 'e4'}));
+    open.dispatch(gameChange.pressed({square: 'e2'}));
+    open.dispatch(gameChange.pressed({square: 'e4'}));
 
     expect(written()).toEqual([[{from: 'e2', to: 'e4'}]]);
   });
@@ -37,7 +37,7 @@ describe('an open game', () => {
   test('should not write back a move made in another tab', () => {
     const {open, written} = opened();
 
-    open.dispatch(game.playedElsewhere({record: {moves: [{from: 'e2', to: 'e4'}]}}));
+    open.dispatch(gameChange.playedElsewhere({record: {moves: [{from: 'e2', to: 'e4'}]}}));
 
     expect(written()).toEqual([]);
   });
@@ -45,28 +45,28 @@ describe('an open game', () => {
   test('should count a move made here', () => {
     const {open} = opened();
 
-    open.dispatch(game.pressed({square: 'e2'}));
-    open.dispatch(game.pressed({square: 'e4'}));
+    open.dispatch(gameChange.pressed({square: 'e2'}));
+    open.dispatch(gameChange.pressed({square: 'e4'}));
 
     expect(open.state.movesMadeHere).toBe(1);
   });
 
   test('should not count a move made in another tab', () => {
     const {open} = opened();
-    open.dispatch(game.pressed({square: 'e2'}));
-    open.dispatch(game.pressed({square: 'e4'}));
+    open.dispatch(gameChange.pressed({square: 'e2'}));
+    open.dispatch(gameChange.pressed({square: 'e4'}));
 
-    open.dispatch(game.playedElsewhere({record: {moves: [{from: 'e2', to: 'e4'}, {from: 'e7', to: 'e5'}]}}));
+    open.dispatch(gameChange.playedElsewhere({record: {moves: [{from: 'e2', to: 'e4'}, {from: 'e7', to: 'e5'}]}}));
 
     expect(open.state.movesMadeHere).toBe(1);
   });
 
   test('should keep the next move made here after one made in another tab', () => {
     const {open, written} = opened();
-    open.dispatch(game.playedElsewhere({record: {moves: [{from: 'e2', to: 'e4'}]}}));
+    open.dispatch(gameChange.playedElsewhere({record: {moves: [{from: 'e2', to: 'e4'}]}}));
 
-    open.dispatch(game.pressed({square: 'e7'}));
-    open.dispatch(game.pressed({square: 'e5'}));
+    open.dispatch(gameChange.pressed({square: 'e7'}));
+    open.dispatch(gameChange.pressed({square: 'e5'}));
 
     expect(written()).toEqual([[{from: 'e2', to: 'e4'}, {from: 'e7', to: 'e5'}]]);
   });
@@ -90,8 +90,8 @@ describe('an open game on Lichess', () => {
       plays
     });
     open.dispatch(openGameChange.followed({record: {moves: []}}));
-    open.dispatch(game.pressed({square: 'e2'}));
-    open.dispatch(game.pressed({square: 'e4'}));
+    open.dispatch(gameChange.pressed({square: 'e2'}));
+    open.dispatch(gameChange.pressed({square: 'e4'}));
     return {open, written: () => written.state};
   };
 
@@ -114,7 +114,7 @@ describe('an open game on Lichess', () => {
   test('should not keep a move that is out when another tab has nothing new', () => {
     const {open, written} = opened();
 
-    open.dispatch(game.playedElsewhere({record: {moves: []}}));
+    open.dispatch(gameChange.playedElsewhere({record: {moves: []}}));
 
     expect(written()).toEqual([]);
     expect(open.state.played.moves).toEqual([kingsPawn]);
@@ -123,7 +123,7 @@ describe('an open game on Lichess', () => {
   test('should show the answer another tab followed', () => {
     const {open} = opened();
 
-    open.dispatch(game.playedElsewhere({record: {moves: [kingsPawn, knight]}}));
+    open.dispatch(gameChange.playedElsewhere({record: {moves: [kingsPawn, knight]}}));
 
     expect(open.state.played.moves).toEqual([kingsPawn, knight]);
   });
@@ -133,8 +133,8 @@ describe('an open game on Lichess', () => {
     await vi.waitFor(() => expect(open.state.played.moves).toEqual([]));
     const countAtReturn = open.state.movesMadeHere;
 
-    open.dispatch(game.pressed({square: 'd2'}));
-    open.dispatch(game.pressed({square: 'd4'}));
+    open.dispatch(gameChange.pressed({square: 'd2'}));
+    open.dispatch(gameChange.pressed({square: 'd4'}));
 
     expect([countAtReturn, open.state.movesMadeHere]).toEqual([1, 2]);
   });
@@ -162,8 +162,8 @@ describe('a pawn on the last row of an open game on Lichess', () => {
       plays: () => asyncSuccess(undefined)
     });
     open.dispatch(openGameChange.followed({record: {moves: before}}));
-    open.dispatch(game.pressed({square: 'b7'}));
-    open.dispatch(game.pressed({square: 'a8'}));
+    open.dispatch(gameChange.pressed({square: 'b7'}));
+    open.dispatch(gameChange.pressed({square: 'a8'}));
 
     open.dispatch(openGameChange.followed({record: {moves: before}}));
 

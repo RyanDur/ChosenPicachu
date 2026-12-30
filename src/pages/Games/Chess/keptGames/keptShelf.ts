@@ -3,7 +3,7 @@ import {ids} from '@components';
 import {store} from '@components/store';
 import {storageNews, type Page} from '@page/pageWindow';
 import {StorageRefusal} from '@transport';
-import {game} from '@components/chess';
+import {game} from '@components/chess/game';
 import {KeptGame, keptGames, PlayedGame, Shelf} from './keptGames';
 import {ShelfChange, shelfChange} from './shelfChange';
 

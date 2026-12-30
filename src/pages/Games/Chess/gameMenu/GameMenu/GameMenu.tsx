@@ -3,7 +3,7 @@ import {matchOn, not} from '@ryandur/sand';
 import {Menu} from '@components/Menu';
 import {unions} from '@components/unions';
 import {CarriedLink} from '@navigation/carriedLink';
-import {game} from '@components/chess';
+import {game, gameChange} from '@components/chess/game';
 import {pieces} from '@components/chess/pieces';
 import {usePlayer} from '@components/lichess';
 import {useChessGame} from '../../game';
@@ -28,13 +28,13 @@ export const GameMenu: FC = () => {
   const playsAgain = (): void => unions.someCaseOf(kind, {
     online: ({opponent, side, clock}): void => unions.someCaseOf(opponent, {
       computer: ({level}): void =>
-        asksFor({level, color: side, clock}, said => dispatch(game.explained({because: said})))
+        asksFor({level, color: side, clock}, said => dispatch(gameChange.explained({because: said})))
     }).orElse(undefined)
   }).orElse(undefined);
   const runs = (chose: MenuPick): void => unions.caseOf(chose, {
-    claimsDraw: (): void => dispatch(game.drawClaimed()),
-    agreesDraw: (): void => dispatch(game.drawAgreed()),
-    resigns: (): void => dispatch(game.resigned(played)),
+    claimsDraw: (): void => dispatch(gameChange.drawClaimed()),
+    agreesDraw: (): void => dispatch(gameChange.drawAgreed()),
+    resigns: (): void => dispatch(gameChange.resigned(played)),
     offersDraw: (): void => draw.offers(),
     resignsOnline: (): void => resigns(),
     playsAgain

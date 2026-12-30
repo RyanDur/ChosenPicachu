@@ -2,7 +2,7 @@ import {maybe, Maybe, not, nothing, some} from '@ryandur/sand';
 import {millisecondsInSecond} from 'date-fns/constants';
 import {unions} from '@components/unions';
 import {Clock, timeLeft, TimeLeft} from '@components/chess/clock';
-import {game, Game} from '@components/chess';
+import {game, Game} from '@components/chess/game';
 
 export type GameClock = {
   readonly secondsAdded: number;

@@ -1,5 +1,5 @@
 import {not, some} from '@ryandur/sand';
-import {game} from '@components/chess';
+import {game} from '@components/chess/game';
 import {GameList, emptyGameList} from '@components/lichess/listedGames';
 import {recordedGame} from '../../recordedGame';
 import {KeptGame} from '../../keptGames';

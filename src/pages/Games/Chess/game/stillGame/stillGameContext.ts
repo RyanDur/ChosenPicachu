@@ -1,6 +1,6 @@
 import {createContext} from 'react';
 import {PlayersTimeLeft, TimeLeft} from '@components/chess/clock';
-import {game, StillBoard} from '@components/chess';
+import {game, StillBoard} from '@components/chess/game';
 import {GameKind} from '../../gameKind';
 
 export type StillGame = StillBoard & {

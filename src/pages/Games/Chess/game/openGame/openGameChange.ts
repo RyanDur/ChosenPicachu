@@ -1,6 +1,7 @@
 import {actions} from '@components/store';
 import {TimeLeft} from '@components/chess/clock';
-import {Move, GameRecord} from '@components/chess';
+import {Move} from '@components/chess';
+import {GameRecord} from '@components/chess/game';
 import {GameActionFailure} from '@components/lichess';
 import {KeepFailure} from '../../keptGames';
 import {DrawRequest, DrawReport} from '../draws';

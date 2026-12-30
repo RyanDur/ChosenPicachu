@@ -1,6 +1,6 @@
 import {FC, PropsWithChildren} from 'react';
 import {maybe} from '@ryandur/sand';
-import {game} from '@components/chess';
+import {game} from '@components/chess/game';
 import {recordedGame} from '../../recordedGame';
 import {gameKind} from '../../gameKind';
 import {useKeptGames} from '../../keptGames';

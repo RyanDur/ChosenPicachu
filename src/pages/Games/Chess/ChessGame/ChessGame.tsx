@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {maybe, not} from '@ryandur/sand';
 import {classes} from '@components';
-import {game, Game} from '@components/chess';
+import {gameChange, Game} from '@components/chess/game';
 import {useChessGame} from '../game';
 import {gameKind} from '../gameKind';
 import {gameWords} from '../gameWords';
@@ -25,7 +25,7 @@ export const ChessGame: FC = () => {
   const {kind, played, heard, focusOnBoard, region, dispatch} = useChessGame();
   const takesMoveBack = (): void => {
     maybe(played.promoting).map(({from}) => {
-      dispatch(game.letGo());
+      dispatch(gameChange.letGo());
       focusOnBoard.sends(from);
     });
   };

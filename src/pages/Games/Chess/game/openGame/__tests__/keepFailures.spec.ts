@@ -1,4 +1,4 @@
-import {game} from '@components/chess';
+import {game} from '@components/chess/game';
 import {draws} from '../../draws';
 import {keepFailures} from '../keepFailures';
 import {OpenGame} from '../openGame';
