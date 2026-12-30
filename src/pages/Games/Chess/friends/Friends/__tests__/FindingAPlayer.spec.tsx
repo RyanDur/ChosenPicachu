@@ -5,14 +5,13 @@ import {appAddress} from '@__test_support/appAddress';
 import {FreshBrowser} from '@__test_support/freshBrowser';
 import {heldClock} from '@__test_support/heldClock';
 import {followedPlayers, lichessSearch, listedGames} from '@components/lichess/__test_support';
+import {typingPauseWaitMilliseconds} from '../../../__test_support/typingPauseWaitMilliseconds';
 import {friends} from '../__test_support/friends';
 import {signIn} from '../../../seat/__test_support/signIn';
 
 const twoPermissions = ['board:play', 'follow:read'];
 
 const all = [...twoPermissions, 'follow:write'];
-
-const typingPauseWaitMilliseconds = 400;
 
 const browserOf = (permissions: readonly string[]): FreshBrowser => {
   const browser = signIn.siteBrowser();
