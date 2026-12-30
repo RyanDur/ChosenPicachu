@@ -7,7 +7,7 @@ import {ZIndexIntroduction} from './ZIndexIntroduction';
 import {PartPage} from './PartPage';
 import {useShownPart} from './useShownPart';
 
-const usePlacingTheBanners = (): void => {
+const useBannerPlacement = (): void => {
   const {enter, stack} = useControls();
   const dispatchBanner = useBannerDispatch();
 
@@ -17,7 +17,7 @@ const usePlacingTheBanners = (): void => {
 };
 
 export const Room: FC = () => {
-  usePlacingTheBanners();
+  useBannerPlacement();
 
   return useShownPart().partOrTab(
     () => <PartPage/>,
