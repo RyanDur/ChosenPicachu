@@ -52,36 +52,36 @@ describe('the made-up feed’s trace, against decodeTrade', () => {
   });
 });
 
-const droppedWithPlainCoinbase = (at: number): boolean =>
+const droppedWithTypeScriptAlone = (at: number): boolean =>
   plainCoinbase.decodeTrade(madeUpFeed.messageAt(at).text).type === 'failed';
 
-const tracedWithPlainCoinbase = (at: number): string =>
+const tracedWithTypeScriptAlone = (at: number): string =>
   madeUpFeed.traceOf(madeUpFeed.messageAt(at), 'typescript-alone');
 
 describe('the made-up feed’s trace with TypeScript alone, against its decodeTrade', () => {
   test('a good match passes all three checks, and decodeTrade keeps it', () => {
-    expect(droppedWithPlainCoinbase(0)).toBe(false);
-    expect(tracedWithPlainCoinbase(0)).toBe('parsed as JSON → has a match’s fields → its numbers are real → a trade');
+    expect(droppedWithTypeScriptAlone(0)).toBe(false);
+    expect(tracedWithTypeScriptAlone(0)).toBe('parsed as JSON → has a match’s fields → its numbers are real → a trade');
   });
 
   test('a message that is not JSON stops at the first check, and decodeTrade drops it', () => {
-    expect(droppedWithPlainCoinbase(4)).toBe(true);
-    expect(tracedWithPlainCoinbase(4)).toBe('did not parse as JSON → nothing');
+    expect(droppedWithTypeScriptAlone(4)).toBe(true);
+    expect(tracedWithTypeScriptAlone(4)).toBe('did not parse as JSON → nothing');
   });
 
   test('a message that is not a match stops at the second check, and decodeTrade drops it', () => {
-    expect(droppedWithPlainCoinbase(9)).toBe(true);
-    expect(tracedWithPlainCoinbase(9)).toBe('parsed as JSON → is not a match → nothing');
+    expect(droppedWithTypeScriptAlone(9)).toBe(true);
+    expect(tracedWithTypeScriptAlone(9)).toBe('parsed as JSON → is not a match → nothing');
   });
 
   test('a match with no price stops at the second check, and decodeTrade drops it', () => {
-    expect(droppedWithPlainCoinbase(14)).toBe(true);
-    expect(tracedWithPlainCoinbase(14)).toBe('parsed as JSON → has no price → nothing');
+    expect(droppedWithTypeScriptAlone(14)).toBe(true);
+    expect(tracedWithTypeScriptAlone(14)).toBe('parsed as JSON → has no price → nothing');
   });
 
   test('a match whose price is not a number stops at the third check, and decodeTrade drops it', () => {
-    expect(droppedWithPlainCoinbase(19)).toBe(true);
-    expect(tracedWithPlainCoinbase(19))
+    expect(droppedWithTypeScriptAlone(19)).toBe(true);
+    expect(tracedWithTypeScriptAlone(19))
       .toBe('parsed as JSON → has a match’s fields → its price is not a number → nothing');
   });
 });

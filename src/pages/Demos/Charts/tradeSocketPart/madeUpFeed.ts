@@ -45,7 +45,7 @@ const checksPassedWithMaybe = (text: string): number => attempt((): unknown => J
     .orElse(1))
   .orElse(0);
 
-const checksPassedWithPlainCoinbase = (text: string): number =>
+const checksPassedWithTypeScriptAlone = (text: string): number =>
   unions.caseOf(plainCoinbase.parsed(text), {
     failed: (): number => 0,
     passed: ({held: json}): number => unions.caseOf(plainCoinbase.matched(json), {
@@ -59,7 +59,7 @@ const checksPassedWithPlainCoinbase = (text: string): number =>
 
 const checksPassedBy: Record<ChecksWritten, (text: string) => number> = {
   maybe: checksPassedWithMaybe,
-  'typescript-alone': checksPassedWithPlainCoinbase
+  'typescript-alone': checksPassedWithTypeScriptAlone
 };
 
 const checksPassed = (text: string, checksWritten: ChecksWritten): number => checksPassedBy[checksWritten](text);
