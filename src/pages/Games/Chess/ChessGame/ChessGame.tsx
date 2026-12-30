@@ -3,6 +3,7 @@ import {maybe, not} from '@ryandur/sand';
 import {classes} from '@components';
 import {gameChange, Game} from '@components/chess/game';
 import {useChessGame} from '../game';
+import {useGameFocus} from '../game/gameFocus';
 import {gameKind} from '../gameKind';
 import {gameWords} from '../gameWords';
 import {ChessSides} from './ChessSides';
@@ -22,7 +23,8 @@ const standingOf = ({moves, ending}: Game): string =>
   `${moves.length} ${maybe(ending).map(({type}) => type).orElse('going on')}`;
 
 export const ChessGame: FC = () => {
-  const {kind, played, heard, focusOnBoard, region, dispatch} = useChessGame();
+  const {kind, played, heard, dispatch} = useChessGame();
+  const {focusOnBoard, region} = useGameFocus();
   const takesMoveBack = (): void => {
     maybe(played.promoting).map(({from}) => {
       dispatch(gameChange.released());

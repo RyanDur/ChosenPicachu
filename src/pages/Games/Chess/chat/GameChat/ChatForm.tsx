@@ -1,5 +1,5 @@
 import {FC, SubmitEvent, useId} from 'react';
-import {useChessGame} from '../../game';
+import {useGameFocus} from '../../game/gameFocus';
 import {useChatDraft} from '../../game/followedGame';
 import {useFocusHandoff} from '../../keyboardFocus';
 
@@ -8,7 +8,7 @@ const longestLine = 140;
 
 export const ChatForm: FC = () => {
   const id = useId();
-  const {chatHeading} = useChessGame();
+  const {chatHeading} = useGameFocus();
   const {watched} = useFocusHandoff(chatHeading.takesFocus);
   const {typed, sendWaits, notSaid, types, says} = useChatDraft();
   const sends = (event: SubmitEvent<HTMLFormElement>): void => {

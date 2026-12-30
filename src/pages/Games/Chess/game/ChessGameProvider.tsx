@@ -1,7 +1,6 @@
-import {FC, PropsWithChildren, useEffect, useEffectEvent, useMemo, useReducer, useState, useSyncExternalStore} from 'react';
+import {FC, PropsWithChildren, useEffect, useEffectEvent, useMemo, useState, useSyncExternalStore} from 'react';
 import {has, maybe, not} from '@ryandur/sand';
 import {useDecodedSearchParams} from '@navigation/searchParams';
-import {Square} from '@components/chess';
 import {scoreSheet} from '@components/chess/scoreSheet';
 import {gameChange, gameReading, GameRecord} from '@components/chess/game';
 import {LagReason, useGameActs} from '@components/lichess';
@@ -10,10 +9,9 @@ import {recordedGame} from '../recordedGame';
 import {useKeptGames} from '../keptGames';
 import {gameKind} from '../gameKind';
 import {gameWords} from '../gameWords';
-import {useFocusPlace} from '../keyboardFocus';
 import {draws} from './draws';
 import {useFollowedGame} from './followedGame';
-import {boardFocus, movesFocus} from './gameFocus';
+import {GameFocusProvider} from './gameFocus';
 import {gameClock, keepFailures, openGame, openGameChange, useRunningClock, useUnheardDraw} from './openGame';
 import {joinedSentences} from './joinedSentences';
 import {ChessGameContext} from './chessGameContext';
@@ -77,10 +75,6 @@ export const ChessGameProvider: FC<PropsWithChildren<{id: string}>> = ({id, chil
   const ended = useMemo(() => gameReading.of(played).hasEnded(), [played]);
   const {at, replayPoint, whenJustReplayed, goTo, slideTo, playing, playOrStop, slid} = useShownMove(played, ended);
   const reading = useMemo(() => gameReading.of(played, replayPoint), [played, replayPoint]);
-  const [movesFocused, dispatchMovesFocus] = useReducer(movesFocus.reduce, movesFocus.initial);
-  const [boardFocused, dispatchBoardFocus] = useReducer(boardFocus.reduce, boardFocus.initial);
-  const region = useFocusPlace({preventScroll: true});
-  const chatHeading = useFocusPlace({preventScroll: true});
   const mayBeBehind = maybe(ended ? undefined : behind).map(why => behindSaid[why]).orElse('');
   const drawSaid = draws.said(open.draws, played.moves, gameWords.opponentNamed(kind));
   const heldChessGame = {
@@ -105,19 +99,6 @@ export const ChessGameProvider: FC<PropsWithChildren<{id: string}>> = ({id, chil
       slid();
       store.dispatch(gameChange.slid());
     },
-    focusInMoves: {
-      on: (at: number) => movesFocus.on(movesFocused, at),
-      sends: (at: number) => dispatchMovesFocus(movesFocus.sent({at})),
-      cameIn: () => dispatchMovesFocus(movesFocus.cameIn())
-    },
-    focusOnBoard: {
-      on: (square: Square) => boardFocus.on(boardFocused, square),
-      stepped: (from: Square, to: Square) => dispatchBoardFocus(boardFocus.stepped({from, to})),
-      sends: (square: Square) => dispatchBoardFocus(boardFocus.sent({square})),
-      cameIn: () => dispatchBoardFocus(boardFocus.cameIn())
-    },
-    region,
-    chatHeading,
     warned: joinedSentences.of(keepFailures.said(open, keptSoFar), mayBeBehind),
     isResigning: open.isResigning,
     resigns: () => store.dispatch(openGameChange.resignationChosen()),
@@ -132,5 +113,7 @@ export const ChessGameProvider: FC<PropsWithChildren<{id: string}>> = ({id, chil
     },
     dispatch: store.dispatch
   };
-  return <ChessGameContext.Provider value={heldChessGame}>{children}</ChessGameContext.Provider>;
+  return <ChessGameContext.Provider value={heldChessGame}>
+    <GameFocusProvider>{children}</GameFocusProvider>
+  </ChessGameContext.Provider>;
 };
