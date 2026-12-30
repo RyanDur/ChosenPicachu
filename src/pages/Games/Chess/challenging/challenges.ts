@@ -1,7 +1,7 @@
 import {maybe, Maybe, not, nothing, some} from '@ryandur/sand';
 import {actions, reducers} from '@components/store';
 import {unions} from '@components/unions';
-import type {ChallengeNews, WhyNotSent} from '@components/lichess/challenges';
+import type {ChallengeNews, ChallengeFailure} from '@components/lichess/challenges';
 
 type Ready = {readonly type: 'ready'};
 
@@ -112,8 +112,8 @@ const idAccepted = (sent: Sent): Maybe<string> => unions.someCaseOf(sent, {
 const gameAccepted = ({turnedBack, sent}: Challenge): Maybe<string> =>
   turnedBack.either(() => nothing(), () => idAccepted(sent));
 
-const notSentSaid = (why: WhyNotSent, friend: string): string => {
-  const sentences: Record<WhyNotSent, string> = {
+const notSentSaid = (why: ChallengeFailure, friend: string): string => {
+  const sentences: Record<ChallengeFailure, string> = {
     busy: 'Lichess is busy. Try again in a minute.',
     silent: `Lichess did not answer, so your challenge to ${friend} was not sent. Try again.`,
     refused: `${friend} is not accepting challenges.`,

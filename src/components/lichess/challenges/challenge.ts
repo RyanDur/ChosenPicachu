@@ -5,7 +5,7 @@ import {bodyLines, http, HTTPError, jsonText} from '@transport';
 import {Clock} from '@components/chess/clock';
 import {Side} from '@components/chess';
 import {bearing} from '../bearing';
-import {ChallengedChange, challengedChange} from './challengedChange';
+import {ChallengeProgressChange, challengeProgressChange} from './challengeProgressChange';
 import {lichessClock} from '../clocks';
 import {StartFailure} from '../onlineGame';
 import {patience, Requests} from '../requestQueue';
@@ -16,13 +16,13 @@ type Accepted = {readonly type: 'accepted'; readonly id: string};
 
 type Ended = {readonly type: 'declined' | 'canceled' | 'lost'};
 
-export type WhyNotSent = StartFailure | 'noSuchPlayer';
+export type ChallengeFailure = StartFailure | 'noSuchPlayer';
 
-type NotSent = {readonly type: 'notSent'; readonly why: WhyNotSent};
+type NotSent = {readonly type: 'notSent'; readonly why: ChallengeFailure};
 
 export type ChallengeNews = Waiting | Accepted | Ended | NotSent;
 
-type Asked = {
+type ChallengeRequest = {
   readonly lichessRequests: Requests;
   readonly lichess: string;
   readonly token: string;
@@ -32,21 +32,21 @@ type Asked = {
   readonly clock?: Clock;
 };
 
-type Challenged = {readonly id: Maybe<string>; readonly isAnswered: boolean; readonly isOver: boolean};
+type ChallengeProgress = {readonly id: Maybe<string>; readonly isAnswered: boolean; readonly isOver: boolean};
 
-const initial: Challenged = {id: nothing(), isAnswered: false, isOver: false};
+const initial: ChallengeProgress = {id: nothing(), isAnswered: false, isOver: false};
 
-const reduce = reducers.from<Challenged, ChallengedChange>({
-  sent: (challenged, {id}): Challenged => ({...challenged, id: some(id)}),
-  answered: (challenged): Challenged => ({...challenged, isAnswered: true}),
-  ended: (challenged): Challenged => ({...challenged, isOver: true})
+const reduce = reducers.from<ChallengeProgress, ChallengeProgressChange>({
+  sent: (progress, {id}): ChallengeProgress => ({...progress, id: some(id)}),
+  answered: (progress): ChallengeProgress => ({...progress, isAnswered: true}),
+  ended: (progress): ChallengeProgress => ({...progress, isOver: true})
 });
 
 const sent = schema.object({required: {id: schema.string}});
 
 const answered = schema.object({required: {done: schema.literalUnion('accepted', 'declined', 'canceled')}});
 
-const reasons: Partial<Record<HTTPError, WhyNotSent>> = {
+const reasons: Partial<Record<HTTPError, ChallengeFailure>> = {
   [HTTPError.UNAUTHORIZED]: 'signInEnded',
   [HTTPError.TOO_MANY_REQUESTS]: 'busy',
   [HTTPError.NETWORK_ERROR]: 'silent',
@@ -56,7 +56,7 @@ const reasons: Partial<Record<HTTPError, WhyNotSent>> = {
   [HTTPError.NOT_FOUND]: 'noSuchPlayer'
 };
 
-const notLookedUp: Partial<Record<HTTPError, WhyNotSent>> = {
+const notLookedUp: Partial<Record<HTTPError, ChallengeFailure>> = {
   [HTTPError.NOT_FOUND]: 'noSuchPlayer',
   [HTTPError.TOO_MANY_REQUESTS]: 'busy'
 };
@@ -66,18 +66,19 @@ const notLookedUp: Partial<Record<HTTPError, WhyNotSent>> = {
 const silenceInMilliseconds = 75_000;
 
 const send = (
-  {lichessRequests, lichess, token, friend, isListed, side, clock}: Asked, tell: (news: ChallengeNews) => void
+  {lichessRequests, lichess, token, friend, isListed, side, clock}: ChallengeRequest,
+  tell: (news: ChallengeNews) => void
 ): () => void => {
-  const challenged = store<Challenged, ChallengedChange>({slice: {initial, reduce}});
+  const progress = store<ChallengeProgress, ChallengeProgressChange>({slice: {initial, reduce}});
   const connection = new AbortController();
 
   const letsGo = (): void => {
-    challenged.dispatch(challengedChange.ended());
+    progress.dispatch(challengeProgressChange.ended());
     connection.abort();
   };
 
   const ends = (news: ChallengeNews): void => {
-    if (challenged.state.isOver) return;
+    if (progress.state.isOver) return;
     letsGo();
     tell(news);
   };
@@ -85,22 +86,22 @@ const send = (
   // Lichess makes the challenge only once its answer starts, so one never answered was never sent
   const waitsForTheAnswer = (): void => {
     setTimeout(() => {
-      if (not(challenged.state.isAnswered)) connection.abort();
+      if (not(progress.state.isAnswered)) connection.abort();
     }, patience.whenStaying);
   };
 
-  const isAnswered = (): void => challenged.dispatch(challengedChange.answered());
+  const isAnswered = (): void => progress.dispatch(challengeProgressChange.answered());
 
   const hears = (line: string): void => {
     jsonText.readBy(sent)(line).map(({id}) => {
-      challenged.dispatch(challengedChange.sent({id}));
+      progress.dispatch(challengeProgressChange.sent({id}));
       tell({type: 'waiting', id});
     });
-    challenged.state.id.and(jsonText.readBy(answered)(line))
+    progress.state.id.and(jsonText.readBy(answered)(line))
       .map(([id, {done}]) => ends(done === 'accepted' ? {type: done, id} : {type: done}));
   };
 
-  const isNotSent = (why: WhyNotSent): void => ends({type: 'notSent', why});
+  const isNotSent = (why: ChallengeFailure): void => ends({type: 'notSent', why});
 
   // Lichess refuses a name nobody has and a friend who takes no challenges with the same 400
   const looksThePlayerUp = (): void => {

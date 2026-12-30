@@ -6,7 +6,7 @@ import {pieces} from '@components/chess';
 import {lichessClock} from '../clocks';
 import {ColorChoice} from '../sideToPlay';
 
-export type WhyNotPlayed = 'tooFast' | 'notStandard';
+export type UnplayableReason = 'tooFast' | 'notStandard';
 
 export type IncomingChallenge = {
   readonly id: string;
@@ -14,10 +14,10 @@ export type IncomingChallenge = {
   readonly color: ColorChoice;
   readonly clock?: Clock;
   readonly isRated: boolean;
-  readonly whyNotPlayed?: WhyNotPlayed;
+  readonly unplayableReason?: UnplayableReason;
 };
 
-export type Sent = {readonly challenge: IncomingChallenge; readonly isNew: boolean};
+export type ChallengeLine = {readonly challenge: IncomingChallenge; readonly isNew: boolean};
 
 const account = schema.object({required: {id: schema.string, name: schema.string}});
 
@@ -51,22 +51,22 @@ const started = schema.object({required: {
 // the Board API plays blitz and slower when one player challenges another
 const tooFast = ['ultraBullet', 'bullet'];
 
-const whyNotPlayed = (variant: string, speed: string): WhyNotPlayed | undefined => {
+const unplayableReason = (variant: string, speed: string): UnplayableReason | undefined => {
   if (variant !== 'standard') return 'notStandard';
   return tooFast.includes(speed) ? 'tooFast' : undefined;
 };
 
 // a Lichess id is the player's name in lower case
-const sentIn = (line: string, player: string): Maybe<Sent> => jsonText.readBy(sent)(line)
+const sentIn = (line: string, player: string): Maybe<ChallengeLine> => jsonText.readBy(sent)(line)
   .mBind(({challenge, compat}) => maybe(challenge.destUser?.id === player.toLowerCase() ? challenge : undefined)
-    .map(({id, challenger, color, timeControl, rated, variant, speed}): Sent => ({
+    .map(({id, challenger, color, timeControl, rated, variant, speed}): ChallengeLine => ({
       challenge: {
         id,
         challenger: challenger?.name,
         color: color === 'random' ? 'either' : pieces.otherSide(color),
         clock: lichessClock.ofAChallenge(timeControl).orElse(undefined),
         isRated: rated,
-        whyNotPlayed: whyNotPlayed(variant.key, speed)
+        unplayableReason: unplayableReason(variant.key, speed)
       },
       isNew: has(compat)
     })));

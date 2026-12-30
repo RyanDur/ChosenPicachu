@@ -1,7 +1,7 @@
 import {FC, useEffect, useEffectEvent, useId} from 'react';
 import {has, not} from '@ryandur/sand';
 import {clocks} from '@components/chess/clock';
-import type {WhyNotPlayed} from '@components/lichess/challenges';
+import type {UnplayableReason} from '@components/lichess/challenges';
 import {BoardDiagram} from '../../../BoardDiagram';
 import {turnedBoard} from '../../../boardLook';
 import {useFocusHandedOn, usePlaceForTheFocus} from '../../../keyboardFocus';
@@ -13,18 +13,18 @@ import './WaitingChallenge.css';
 
 const yourColorBelow = 'A board set up for a new game, with your color at the bottom';
 
-const notPlayedSaid: Readonly<Record<WhyNotPlayed, string>> = {
+const notPlayedSaid: Readonly<Record<UnplayableReason, string>> = {
   tooFast: 'This game is too fast to play here. You can accept it on Lichess.',
   notStandard: 'This game is not standard chess, so it can’t be played here.'
 };
 
 export const WaitingChallenge: FC = () => {
   const {challenge, at, isAsking, isAcceptHeld, said, accepts, declines} = useWaitingChallenge();
-  const {color, clock, isRated, whyNotPlayed} = challenge;
+  const {color, clock, isRated, unplayableReason} = challenge;
   const {isOn, goesOnFrom} = useNextAnswer();
   const firstAnswer = usePlaceForTheFocus();
   const {holds, watched} = useFocusHandedOn(() => goesOnFrom(at));
-  const canBePlayedHere = not(has(whyNotPlayed));
+  const canBePlayedHere = not(has(unplayableReason));
   const isNext = isOn(challenge.id);
   // a browser fires no focus event while the player is in another window, so the card given the focus says it holds it
   const takesTheFocus = useEffectEvent((): void => {
@@ -48,7 +48,7 @@ export const WaitingChallenge: FC = () => {
       <li className="board-tag club-tagged">{clocks.said(clock)}</li>
       {isRated && <li className="board-tag club-tagged">rated</li>}
     </ul>
-    {has(whyNotPlayed) && <p className="not-played-here paragraph">{notPlayedSaid[whyNotPlayed]}</p>}
+    {has(unplayableReason) && <p className="not-played-here paragraph">{notPlayedSaid[unplayableReason]}</p>}
     <section className="waiting-answers" {...watched}>
       {canBePlayedHere && <button ref={firstAnswer.keeps} type="button" aria-describedby={whoId}
         aria-disabled={isAcceptHeld} onClick={accepts} className="waiting-answer club-dimmable club-pressable">Accept</button>}

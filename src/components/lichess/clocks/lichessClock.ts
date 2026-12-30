@@ -8,7 +8,7 @@ const finished = {
   clock: schema.object({required: {initial: schema.number, increment: schema.number}}), daysPerTurn: schema.number
 };
 
-type Finished = {
+type FinishedGameClock = {
   readonly clock?: {readonly initial: number; readonly increment: number};
   readonly daysPerTurn?: number;
 };
@@ -17,7 +17,7 @@ const proposed = schema.object({optional: {
   limit: schema.number, increment: schema.number, daysPerTurn: schema.number
 }});
 
-type Proposed = {readonly limit?: number; readonly increment?: number; readonly daysPerTurn?: number};
+type ProposedClock = {readonly limit?: number; readonly increment?: number; readonly daysPerTurn?: number};
 
 const wholeGame = schema.object({
   required: {clock: schema.object({required: {initial: schema.number, increment: schema.number}})}
@@ -40,11 +40,13 @@ const firstIn = (line: string): Maybe<Clock> => jsonText.readBy(wholeGame)(line)
   .or(() => jsonText.readBy(eachMove)(line).mBind(({daysPerTurn}) => daysEachMove(daysPerTurn)));
 
 // Lichess writes a finished game's clock in seconds, and an open game's in milliseconds
-const ofAFinishedGame = ({clock, daysPerTurn}: Finished): Maybe<Clock> => maybe(clock)
+const ofAFinishedGame = ({clock, daysPerTurn}: FinishedGameClock): Maybe<Clock> => maybe(clock)
   .map(({initial, increment}) => clocks.ofSeconds(initial, increment))
   .or(() => maybe(daysPerTurn).mBind(daysEachMove));
 
-const ofAChallenge = ({limit, increment, daysPerTurn}: Proposed): Maybe<Clock> => maybe(limit).and(maybe(increment))
+const ofAChallenge = (
+  {limit, increment, daysPerTurn}: ProposedClock
+): Maybe<Clock> => maybe(limit).and(maybe(increment))
   .map(([seconds, secondsAdded]) => clocks.ofSeconds(seconds, secondsAdded))
   .or(() => maybe(daysPerTurn).mBind(daysEachMove));
 

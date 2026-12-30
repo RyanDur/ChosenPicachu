@@ -1,7 +1,7 @@
 import {not} from '@ryandur/sand';
 import {reducers, store} from '@components/store';
 import {HTTPError} from '@transport';
-import {challengeLines, IncomingChallenge, Sent} from './challengeLines';
+import {challengeLines, IncomingChallenge, ChallengeLine} from './challengeLines';
 import {Rest} from '../requestQueue';
 import {LineVerdict, openStream, LagReason} from '../openStream';
 import {IncomingChallengeChange, incomingChallengeChange} from './incomingChallengeChange';
@@ -19,7 +19,7 @@ type SignInEnded = {readonly type: 'signInEnded'};
 
 export type ChallengesNews = ChallengesListed | FellBehind | SignInEnded;
 
-type Asked = {
+type ChallengeStreamRequest = {
   readonly lichess: string;
   readonly token: string;
   readonly player: string;
@@ -28,40 +28,44 @@ type Asked = {
 
 type Listing = 'first' | 'again' | 'whole';
 
-type Held = {
+type ChallengeList = {
   readonly challenges: readonly IncomingChallenge[];
   readonly sentSinceOpening: readonly string[];
   readonly listing: Listing;
 };
 
-const initial: Held = {challenges: [], sentSinceOpening: [], listing: 'first'};
+const initial: ChallengeList = {challenges: [], sentSinceOpening: [], listing: 'first'};
 
-const holds = ({challenges}: Held, id: string): boolean => challenges.some(held => held.id === id);
+const holds = ({challenges}: ChallengeList, id: string): boolean => challenges.some(challenge => challenge.id === id);
 
-const reduce = reducers.from<Held, IncomingChallengeChange>({
-  sent: (held, {challenge}): Held => ({
-    ...held,
-    challenges: holds(held, challenge.id) ? held.challenges : [...held.challenges, challenge],
-    sentSinceOpening: [...held.sentSinceOpening, challenge.id]
+const reduce = reducers.from<ChallengeList, IncomingChallengeChange>({
+  sent: (list, {challenge}): ChallengeList => ({
+    ...list,
+    challenges: holds(list, challenge.id) ? list.challenges : [...list.challenges, challenge],
+    sentSinceOpening: [...list.sentSinceOpening, challenge.id]
   }),
-  gone: (held, {id}): Held => ({...held, challenges: held.challenges.filter(challenge => challenge.id !== id)}),
-  listCompleted: (held): Held => ({
-    ...held, listing: 'whole', challenges: held.challenges.filter(({id}) => held.sentSinceOpening.includes(id))
+  gone: (list, {id}): ChallengeList => ({
+    ...list, challenges: list.challenges.filter(challenge => challenge.id !== id)
   }),
-  dropped: (held): Held => ({
-    ...held, sentSinceOpening: [], listing: held.listing === 'first' ? 'first' : 'again'
+  listCompleted: (list): ChallengeList => ({
+    ...list, listing: 'whole', challenges: list.challenges.filter(({id}) => list.sentSinceOpening.includes(id))
+  }),
+  dropped: (list): ChallengeList => ({
+    ...list, sentSinceOpening: [], listing: list.listing === 'first' ? 'first' : 'again'
   })
 });
 
 const refusals: Partial<Record<HTTPError, SignInEnded>> = {[HTTPError.UNAUTHORIZED]: {type: 'signInEnded'}};
 
-const listen = ({lichess, token, player, rest}: Asked, tell: (news: ChallengesNews) => void): () => void => {
-  const waiting = store<Held, IncomingChallengeChange>({slice: {initial, reduce}});
+const listen = (
+  {lichess, token, player, rest}: ChallengeStreamRequest, tell: (news: ChallengesNews) => void
+): () => void => {
+  const waiting = store<ChallengeList, IncomingChallengeChange>({slice: {initial, reduce}});
 
   const tells = (news: Pick<ChallengesListed, 'arrived' | 'started'> = {}): void =>
     tell({type: 'challengesListed', challenges: waiting.state.challenges, ...news});
 
-  const isSent = ({challenge, isNew}: Sent): void => {
+  const isSent = ({challenge, isNew}: ChallengeLine): void => {
     const arrives = not(holds(waiting.state, challenge.id)) && (isNew || waiting.state.listing !== 'first');
     waiting.dispatch(incomingChallengeChange.sent({challenge}));
     tells(arrives ? {arrived: challenge} : {});
