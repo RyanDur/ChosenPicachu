@@ -8,11 +8,8 @@ import {barDepth} from '../Bar';
 import {sideOf} from '../sides';
 import {handDrawnCandles, MadeUpBucket} from './drawings';
 import {useBuckets, BucketButtons} from './buckets';
-import {listingLines} from './listingLines';
-import {listingNotes} from './listingNotes';
+import {listingLines, listingNotes, ShapeCssListing, scriptInTenths} from './listing';
 import {customPropertiesTaughtAt} from '@pages/Demos/Accordions/partPages';
-import {ShapeCssListing} from './ShapeCssListing';
-import {scriptInTenths} from './scriptInTenths';
 import {DemoLink} from '@pages/Demos/DemoLink';
 
 const {changesWithTheBucket, neverChanges} = listingNotes;
