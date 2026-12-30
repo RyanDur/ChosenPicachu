@@ -8,7 +8,7 @@ import {TablePart, tableParts, tablesBook, tablesBookNeighbors} from '../partPag
 import {StillTablePart} from '../stillTablePart';
 import {LiveTablePart} from '../liveTablePart';
 import {TablesStories} from '../stories';
-import {DesignAsk} from './DesignAsk';
+import {TableDesign} from './TableDesign';
 import {TraderNeed} from './TraderNeed';
 import '../../PartPage.css';
 import {useShownTablePart} from './useShownTablePart';
@@ -41,7 +41,7 @@ export const PartPage: FC = () => {
       <section className="part-demo">
         {matchPart(part, {
           'the-need-and-its-clues': (): ReactElement => <TraderNeed/>,
-          'the-sketch': (): ReactElement => <DesignAsk/>,
+          'the-sketch': (): ReactElement => <TableDesign/>,
           'the-slices': (): ReactElement => <TablesStories/>,
           'the-still-table': (): ReactElement => <StillTablePart/>,
           'the-live-table-and-the-store': (): ReactElement => <LiveTablePart/>
