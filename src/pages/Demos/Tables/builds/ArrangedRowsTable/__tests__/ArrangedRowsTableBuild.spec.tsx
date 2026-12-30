@@ -128,9 +128,9 @@ describe('the order of the rows, as the address holds it on the part Move a row'
     await aggregations.arrived();
     await aggregations.moveRowByKey(3, '{ArrowUp}');
     const afterTheMove = await appAddress.movedOnFrom(rowAddress);
-    const hand = aggregations.handOnGrip(3);
-    await hand.press();
-    await hand.letGo();
+    const mouseButton = aggregations.mouseButtonOnGrip(3);
+    await mouseButton.press();
+    await mouseButton.letGo();
 
     await appAddress.back();
 
@@ -141,9 +141,9 @@ describe('the order of the rows, as the address holds it on the part Move a row'
     const orderedByVolume = `${rowAddress}&demos-ordered=volume,descending`;
     render(<TestApp at={orderedByVolume} cameFrom={tablesAddress}/>);
     await aggregations.arrived();
-    const hand = aggregations.handOnGrip(3);
-    await hand.press();
-    await hand.letGo();
+    const mouseButton = aggregations.mouseButtonOnGrip(3);
+    await mouseButton.press();
+    await mouseButton.letGo();
     await aggregations.moveRowByKey(3, '{ArrowUp}');
     const afterTheMove = await appAddress.movedOnFrom(orderedByVolume);
 

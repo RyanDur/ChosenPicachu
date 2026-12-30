@@ -323,10 +323,10 @@ describe('animated moves', () => {
 describe('a press of the mouse', () => {
   test('on a column keeps the focus there once it is let go, and an arrow moves the column next', async () => {
     await seat();
-    const hand = aggregations.handOn('trades');
+    const mouseButton = aggregations.mouseButtonOn('trades');
 
-    await hand.press();
-    await hand.letGo();
+    await mouseButton.press();
+    await mouseButton.letGo();
     expect(widenedColumnsTable.header('trades')).toHaveFocus();
     await widenedColumnsTable.press('{ArrowRight}');
 
@@ -335,10 +335,10 @@ describe('a press of the mouse', () => {
 
   test('on a row’s grip keeps the focus there once it is let go, and an arrow moves the row next', async () => {
     await seat();
-    const hand = aggregations.handOnGrip(1);
+    const mouseButton = aggregations.mouseButtonOnGrip(1);
 
-    await hand.press();
-    await hand.letGo();
+    await mouseButton.press();
+    await mouseButton.letGo();
     expect(widenedColumnsTable.grip('this minute')).toHaveFocus();
     await widenedColumnsTable.press('{ArrowDown}');
 

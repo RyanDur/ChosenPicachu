@@ -177,10 +177,10 @@ describe('the ordering of the rows, as the address holds it on the part Order th
     render(<TestApp at={byVolume} cameFrom={tablesAddress} feed={feed}/>);
     await standInFeed.waitsForASubscriber(feed);
     await filled();
-    const hand = aggregations.handOnGrip(1);
+    const mouseButton = aggregations.mouseButtonOnGrip(1);
 
-    await hand.press();
-    await hand.letGo();
+    await mouseButton.press();
+    await mouseButton.letGo();
 
     standInFeed.broadcast(feed, [feedFrames.trade(50003, 1700000000000, '0.0001')]);
     await waitFor(() => expect(aggregations.tradesIn('this hour')).toBe('5'));

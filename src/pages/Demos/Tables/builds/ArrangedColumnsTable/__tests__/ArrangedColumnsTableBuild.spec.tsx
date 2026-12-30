@@ -264,11 +264,11 @@ describe('a column the reader holds in part 6', () => {
     standInTradeHistory.keepsQuiet();
     render(<TestApp at={columnAddress} cameFrom={tablesAddress}/>);
     await aggregations.arrived();
-    const hand = aggregations.handOn('trades');
-    await hand.press();
+    const mouseButton = aggregations.mouseButtonOn('trades');
+    await mouseButton.press();
 
     await aggregations.moveColumnByKey('trades', '{ArrowRight}');
-    await hand.letGo();
+    await mouseButton.letGo();
 
     await aggregations.moveColumnByKey('trades', '{ArrowRight}');
     const afterTheMove = await appAddress.movedOnFrom(columnAddress);
@@ -281,11 +281,11 @@ describe('a column the reader holds in part 6', () => {
     standInTradeHistory.keepsQuiet();
     render(<TestApp at={columnAddress} cameFrom={tablesAddress}/>);
     await aggregations.arrived();
-    const hand = aggregations.handOn('trades');
-    await hand.press();
+    const mouseButton = aggregations.mouseButtonOn('trades');
+    await mouseButton.press();
 
     await aggregations.moveColumnByKey('buys', '{ArrowRight}');
-    await hand.letGo();
+    await mouseButton.letGo();
 
     await aggregations.moveColumnByKey('trades', '{ArrowRight}');
     const afterTheMove = await appAddress.movedOnFrom(columnAddress);
@@ -300,9 +300,9 @@ describe('a column the reader holds in part 6', () => {
     await aggregations.arrived();
     await aggregations.moveColumnByKey('trades', '{ArrowRight}');
     const afterTheMove = await appAddress.movedOnFrom(columnAddress);
-    const hand = aggregations.handOn('trades');
-    await hand.press();
-    await hand.letGo();
+    const mouseButton = aggregations.mouseButtonOn('trades');
+    await mouseButton.press();
+    await mouseButton.letGo();
 
     await appAddress.back();
 
