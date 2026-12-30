@@ -29,15 +29,15 @@ const itemsAtRest = (list: Locator): Promise<boolean> =>
   list.evaluate((holder, sliding) => !holder.matches(sliding), slidingItemSelector);
 
 // Safari on an iPhone drops a drag that carries nothing, and Playwright can't drag there
-const listenForDrop = (pageElement: Locator): Promise<void> => pageElement.evaluate(element => {
+const listenForDrop = (placeOnPage: Locator): Promise<void> => placeOnPage.evaluate(element => {
   Reflect.deleteProperty(globalThis, 'wordsDropped');
   element.ownerDocument.addEventListener('drop',
     ({dataTransfer}) => Reflect.set(globalThis, 'wordsDropped', dataTransfer?.getData('text/plain')),
     {capture: true, once: true});
 });
 
-const wordsDropped = (pageElement: Locator): Promise<unknown> =>
-  pageElement.evaluate(() => Reflect.get(globalThis, 'wordsDropped'));
+const wordsDropped = (placeOnPage: Locator): Promise<unknown> =>
+  placeOnPage.evaluate(() => Reflect.get(globalThis, 'wordsDropped'));
 
 export const dragReadings = {
   centeredInView, selectedText, stillSliding, itemsAtRest,

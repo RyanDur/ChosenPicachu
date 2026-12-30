@@ -18,7 +18,7 @@ const spacesOnly = /^[ \t]+$/;
 const whitespaceOnly = /^[ \t\r\n]*$/;
 const trailingSpaces = /[ \t]+$/;
 const spaceBetweenWords = /\S(?= \S)/g;
-const breakBeforeWord = /^\r?\n([ \t]*)(?=[^\s<{])/;
+const breakWithIndent = /^\r?\n([ \t]*)(?=[^\s<{])/;
 
 /** A space held in `{' '}` at a line's end, which JSX needs only because the break sits beside an element. */
 /** @type {import('eslint').Rule.RuleModule} */
@@ -246,7 +246,7 @@ const withinLimit = {
           const runningOn = texts.find(({range}) => range[0] < endsAt && range[1] > endsAt
             && source.text.slice(Math.max(range[0], lineStart), endsAt).trim() !== '');
           const lineEnd = maybe(runningOn)
-            .mBind(({range}) => maybe(source.text.slice(endsAt, range[1]).match(breakBeforeWord)));
+            .mBind(({range}) => maybe(source.text.slice(endsAt, range[1]).match(breakWithIndent)));
           const nextIndent = lineEnd.map(([, indent]) => indent).orElse(indentBelow(lastBreakWithin.text, lineNumber));
           const movedText = lineText.slice(lastBreakWithin.at).trimStart();
           const columnsMovedBack = lineText.length - movedText.length - nextIndent.length;

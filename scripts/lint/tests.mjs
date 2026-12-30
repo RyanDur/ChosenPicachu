@@ -147,7 +147,7 @@ const modifiersOf = callee => callee.type === 'MemberExpression'
  * @param {any} call
  * @returns {boolean}
  */
-const declaresTest = call => callsPlaywrightsTest(call)
+const declaresTestOrGroup = call => callsPlaywrightsTest(call)
   && modifiersOf(call.callee).every(modifier => declarers.has(modifier));
 
 /**
@@ -175,16 +175,16 @@ const tagsNameRun = {
   },
   create: context => ({
     'CallExpression > :matches(Literal, TemplateLiteral).arguments:first-child': title => {
-      if (declaresTest(title.parent) && titleTag.test(titleOf(title))) {
+      if (declaresTestOrGroup(title.parent) && titleTag.test(titleOf(title))) {
         context.report({node: title, messageId: 'titled'});
       }
     },
     CallExpression: call => {
       const [, options, body] = call.arguments;
-      if (is(body) && options.type !== 'ObjectExpression' && declaresTest(call)) context.report({node: options, messageId: 'unread'});
+      if (is(body) && options.type !== 'ObjectExpression' && declaresTestOrGroup(call)) context.report({node: options, messageId: 'unread'});
     },
     'CallExpression > ObjectExpression.arguments': options => {
-      if (not(declaresTest(options.parent))) return;
+      if (not(declaresTestOrGroup(options.parent))) return;
       options.properties.filter(({type}) => type === 'SpreadElement')
         .forEach(spread => context.report({node: spread, messageId: 'unread'}));
       tagsIn(options).forEach(tag => {

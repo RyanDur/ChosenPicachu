@@ -99,9 +99,9 @@ const durationRule = (primary, secondary = {}) => (root, result) => {
   const {timing = timingSheet, reset = resetSheet} = secondary;
   const sheet = resolve(root.source?.input.file ?? '');
   if (sheet === resolve(timing)) return;
-  const isReset = sheet === resolve(reset);
+  const isResetSheet = sheet === resolve(reset);
   root.walkDecls(declaration => {
-    if (isReset && asksForLessMotion(declaration)) return;
+    if (isResetSheet && asksForLessMotion(declaration)) return;
     const valueStart = declaration.prop.length + (declaration.raws.between ?? ':').length;
     [...declaration.value.replace(wordsNotTimes, words => ' '.repeat(words.length)).matchAll(writtenTime)]
       .filter(([time]) => not(isNoTime(time)))

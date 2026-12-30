@@ -38,11 +38,11 @@ const underReducedMotion = node => {
 };
 
 /** @param {import('postcss').Root} root */
-const isReset = root => maybe(root.source).mBind(({input}) => maybe(input.file)).orElse('').endsWith('src/styles/reset.css');
+const isResetSheet = root => maybe(root.source).mBind(({input}) => maybe(input.file)).orElse('').endsWith('src/styles/reset.css');
 
 /** @type {import('stylelint').Rule} */
 const rule = primary => (root, result) => {
-  if (primary !== true || isReset(root)) return;
+  if (primary !== true || isResetSheet(root)) return;
   root.walkDecls(declaration => {
     if (isResetProperty(declaration.prop) && underReducedMotion(declaration.parent)) {
       stylelint.utils.report({ruleName: name, result, node: declaration, message: messages.repeats(declaration.prop)});

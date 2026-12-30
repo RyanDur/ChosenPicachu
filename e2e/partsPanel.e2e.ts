@@ -10,8 +10,8 @@ test('a reader opens a shared link with the parts hidden, brings them back to ch
     await panel.openTab('demos/tables/?demos-parts=hidden');
 
     await expect(panel.offerToShow).toBeVisible();
-    await expect(panel.count).toBeVisible();
-    await expect.soft(panel.nav).toBeHidden();
+    await expect(panel.countInWords).toBeVisible();
+    await expect.soft(panel.navigation).toBeHidden();
   });
 
   await test.step('shows the parts and follows one', async () => {
@@ -19,14 +19,14 @@ test('a reader opens a shared link with the parts hidden, brings them back to ch
     await tablesDemo(page).partLink('Slice the design into stories').click();
 
     await expect(page).toHaveURL(/\/demos\/tables\/the-slices\/\?demos-parts=shown$/);
-    await expect(panel.pageTitled('Slice the design into stories')).toBeVisible();
+    await expect(panel.headingTitled('Slice the design into stories')).toBeVisible();
   });
 
   await test.step('hides the parts, and their count and Show parts stay', async () => {
     await panel.hide();
 
-    await expect(panel.nav).toBeHidden();
-    await expect(panel.count).toBeVisible();
+    await expect(panel.navigation).toBeHidden();
+    await expect(panel.countInWords).toBeVisible();
     await expect.soft(panel.offerToShow).toBeVisible();
   });
 
@@ -34,35 +34,35 @@ test('a reader opens a shared link with the parts hidden, brings them back to ch
     await panel.goToNext();
 
     await expect(page).toHaveURL(/\/demos\/tables\/the-still-table\/\?demos-parts=hidden$/);
-    await expect(panel.pageTitled('Read the market in a table')).toBeVisible();
+    await expect(panel.headingTitled('Read the market in a table')).toBeVisible();
     await expect(panel.offerToShow).toBeVisible();
-    await expect(panel.nav).toBeHidden();
+    await expect(panel.navigation).toBeHidden();
     await expect.soft(panel.world).toBeVisible();
   });
 
   await test.step('goes Back, and the parts are still hidden', async () => {
     await page.goBack();
 
-    await expect(panel.pageTitled('Slice the design into stories')).toBeVisible();
+    await expect(panel.headingTitled('Slice the design into stories')).toBeVisible();
     await expect(panel.offerToShow).toBeVisible();
-    await expect.soft(panel.nav).toBeHidden();
+    await expect.soft(panel.navigation).toBeHidden();
   });
 
   await test.step('goes to the tab’s own page, where the parts are still hidden', async () => {
     await panel.goToTablesTab();
 
     await expect(page).toHaveURL(/\/demos\/tables\/\?demos-parts=hidden$/);
-    await expect(panel.pageTitled('Start with the need')).toBeVisible();
+    await expect(panel.headingTitled('Start with the need')).toBeVisible();
     await expect(panel.offerToShow).toBeVisible();
-    await expect.soft(panel.nav).toBeHidden();
+    await expect.soft(panel.navigation).toBeHidden();
   });
 
   await test.step('goes Back and shows the parts, with the part they are on marked', async () => {
     await page.goBack();
-    await expect(panel.pageTitled('Slice the design into stories')).toBeVisible();
+    await expect(panel.headingTitled('Slice the design into stories')).toBeVisible();
     await panel.show();
 
-    await expect(panel.nav).toBeVisible();
+    await expect(panel.navigation).toBeVisible();
     await expect.soft(tablesDemo(page).partLink('Slice the design into stories')).toHaveAttribute('aria-current', 'page');
   });
 });

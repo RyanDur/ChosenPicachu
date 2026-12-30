@@ -167,7 +167,7 @@ const readDirectly = new Set([
   'src/pages/Demos/Tables/partPages/tablesPartsIndex.ts'
 ]);
 
-const backendReads = new Set([
+const backendDirectImports = new Set([
   ...readDirectly,
   // the stand-in users server reads its types, and the roster's index would bring React and the sortable table into its
   // worker's type check, which then fails
@@ -176,7 +176,7 @@ const backendReads = new Set([
 
 const throughIndex = ruleWith('code outside a directory imports from the directory, never from a file inside it, and wears no sheet of it', (file, report) => {
   const at = join(root, file);
-  const direct = file.startsWith('backend/') ? backendReads : readDirectly;
+  const direct = file.startsWith('backend/') ? backendDirectImports : readDirectly;
   /** @param {any} node */
   const reach = node => {
     if (typeof node.source?.value !== 'string') return;
@@ -220,14 +220,14 @@ const routerPackagePattern = /^@?react-router(\/|$)/;
  * @param {string} file
  * @return {(path: string, specifier: string) => boolean}
  */
-const leavesDomain = file => (path, specifier) => path === ''
+const isRefusedInDomain = file => (path, specifier) => path === ''
   ? routerPackagePattern.test(specifier)
   : inside(src, path)
     && not(domainImportRoots.some(place => inside(place, path)))
     && not(isTestPlace(file) && inside(siteTestSupport, path));
 
 const noShellInDomain = ruleWith('a domain imports nothing of the site but its components and its transport, and never the router', (file, report) =>
-  not(domainPathPattern.test(file)) ? {} : importsWhere(file, leavesDomain(file), (node, specifier) =>
+  not(domainPathPattern.test(file)) ? {} : importsWhere(file, isRefusedInDomain(file), (node, specifier) =>
     report(node, `${file} is in a domain, which imports only from src/components and src/transport, and packages other than the router, and takes the rest, ${specifier} here, from the page that uses it (.claude/rules/architecture.md)`)));
 
 /** @param {any} statement */

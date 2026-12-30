@@ -24,9 +24,9 @@ export const partsPanel = (page: Page) => ({
   },
   goToNext: (): Promise<void> =>
     partFoot(page).followsNext(),
-  nav: page.getByRole('navigation', {name: 'Parts', exact: true}),
+  navigation: page.getByRole('navigation', {name: 'Parts', exact: true}),
   offerToShow: page.getByRole('button', {name: 'Show parts'}),
   world: page.getByRole('group', {name: 'world'}),
-  count: page.getByText(/^Nine parts$/),
-  pageTitled: (title: string): Locator => page.getByRole('heading', {level: 2, name: title, exact: true})
+  countInWords: page.getByText(/^Nine parts$/),
+  headingTitled: (title: string): Locator => page.getByRole('heading', {level: 2, name: title, exact: true})
 });

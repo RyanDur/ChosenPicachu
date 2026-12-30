@@ -140,7 +140,7 @@ test.describe('the part Order the rows by a measure in the vanilla world, past t
     await ordered.sortBy('volume', 'descending');
     await expect(page).toHaveURL(/[?&]demos-ordered=volume,descending(&|$)/);
     await partFoot(page).link('Previous: 7. Move a row').click();
-    await expect(partsPanel(page).pageTitled('Move a row')).toBeVisible();
+    await expect(partsPanel(page).headingTitled('Move a row')).toBeVisible();
     const moving = dragSortTable(page, tableWorlds.rowPartInVanilla.holder(page));
     const hold = await moving.holdRow(1);
     await hold.drop();
@@ -158,7 +158,7 @@ test.describe('the part Order the rows by a measure in the react world, past the
     await ordered.sortBy('volume', 'descending');
     await expect(page).toHaveURL(/[?&]demos-ordered=volume,descending(&|$)/);
     await partFoot(page).link('Previous: 7. Move a row').click();
-    await expect(partsPanel(page).pageTitled('Move a row')).toBeVisible();
+    await expect(partsPanel(page).headingTitled('Move a row')).toBeVisible();
     const moving = dragSortTable(page, tableWorlds.rowPartInReact.holder(page));
     const hold = await moving.holdRow(1);
     await hold.carryTo(moving.row(/^last 15 minutes/));
