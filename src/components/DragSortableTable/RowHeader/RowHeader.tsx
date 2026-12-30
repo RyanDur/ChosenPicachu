@@ -3,7 +3,7 @@ import {maybe} from '@ryandur/sand';
 import {classes} from '@components';
 import {useBodyEvents, useTableDispatch, useTableMeasures, useTableRead, useMeasuringRef} from '../sortableTable';
 import {
-  Grab, PointerPosition, PixelSizes, arrangements, arrows, RowDrag, Survey, tableActions, tableReads, tableState,
+  Grab, PointerPosition, PixelSizes, arrangements, arrows, RowDrag, Survey, tableActions, tableReads, drags,
   survey, looks, travel, pointerLift, measures
 } from '../model';
 import {RowGrip} from './RowGrip';
@@ -56,7 +56,7 @@ export const RowHeader: FC<ComponentProps<'th'> & {column: string; row: string; 
     travel.eager(survey.rowUnder(standing, held.survey), row, neighbor => beside(neighbor, held.survey))(position);
   };
   const release = (): void => {
-    drag.map(held => tableState.rowLanding(held, standing).either(landed, carriedHome));
+    drag.map(held => drags.rowLanding(held, standing).either(landed, carriedHome));
     offset.map(from => dispatch(tableActions.dropped({carry: {type: 'row', held: row}, from, landing: {name: label, order: standing}})));
   };
 

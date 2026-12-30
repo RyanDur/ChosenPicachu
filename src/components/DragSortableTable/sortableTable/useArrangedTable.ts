@@ -1,6 +1,6 @@
 import {useEffect, useState, useSyncExternalStore} from 'react';
 import {SortableTable} from './sortableTableContext';
-import {ColumnLabel, measures, TableRow, TableColumn, tableActions, tableState, tableStore} from '../model';
+import {ColumnLabel, measures, TableRow, TableColumn, tableActions, tableStore, drags} from '../model';
 
 export const useArrangedTable = <C extends ColumnLabel>(
   columns: readonly TableColumn<C>[],
@@ -11,7 +11,7 @@ export const useArrangedTable = <C extends ColumnLabel>(
   const now = () => hand.state;
   const state = useSyncExternalStore(hand.subscribe, now, now);
   useEffect(() => {
-    if (tableState.givenUnderHand(state, columns.map(({name}) => name))) {
+    if (drags.givenUnderHand(state, columns.map(({name}) => name))) {
       hand.dispatch(tableActions.released());
     }
   }, [hand, state, columns]);

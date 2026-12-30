@@ -1,8 +1,9 @@
 import {columnResizes} from './columnResizes';
+import {CellOffset, ColumnDrag, RowDrag, drags} from './drags';
 import {Report} from './report';
 import {maybe, Maybe, not, nothing, some} from '@ryandur/sand';
 import {shares} from './shares';
-import {TableColumn, ColumnDrag, ColumnShove, ColumnLabel, Traces, RowDrag, RowShove, CellOffset, TableView, tableState} from './tableState';
+import {TableColumn, ColumnShove, ColumnLabel, Traces, RowShove, TableView} from './tableState';
 import {survey} from './survey';
 import {Drift} from './travel';
 
@@ -38,7 +39,7 @@ const columnTravels = (name: string) => (view: TableView): boolean =>
 
 const neighborOfColumn = (name: string) => (view: TableView): string => shares.neighborOf(order(view), name);
 
-const columnDrag = (name: string) => ({state}: TableView): Maybe<ColumnDrag> => tableState.dragOfColumn(state, name);
+const columnDrag = (name: string) => ({state}: TableView): Maybe<ColumnDrag> => drags.ofColumn(state, name);
 
 const rowDrag = (key: string) => ({state}: TableView): Maybe<RowDrag> =>
   maybe(state.drag).mBind(drag => drag.type === 'row' && drag.held === key ? some(drag) : nothing());
@@ -52,7 +53,7 @@ const report = ({state}: TableView): Maybe<Report> => maybe(state.report);
 const rowHeld = (key: string) => (view: TableView): boolean => not(rowDrag(key)(view).isNothing);
 
 const seatOffset = (view: TableView): Maybe<Drift> =>
-  tableState.seatOffset(view.state, order(view), standing(view));
+  drags.seatOffset(view.state, order(view), standing(view));
 
 const seatOfColumn = (name: string) => (view: TableView): Maybe<Drift> =>
   columnHeld(name)(view) ? seatOffset(view) : nothing();
@@ -67,10 +68,10 @@ const driftOfRow = (key: string) => (view: TableView): Maybe<Drift> =>
   rowDrag(key)(view).map(drag => drag.drift);
 
 const columnOffsetIn = (name: string, order: readonly string[]) => (view: TableView): Maybe<CellOffset> =>
-  columnDrag(name)(view).map(() => tableState.carriedOffset(view.state, order, standing(view)));
+  columnDrag(name)(view).map(() => drags.carriedOffset(view.state, order, standing(view)));
 
 const rowOffsetIn = (key: string, standing: readonly string[]) => (view: TableView): Maybe<CellOffset> =>
-  rowDrag(key)(view).map(() => tableState.carriedOffset(view.state, order(view), standing));
+  rowDrag(key)(view).map(() => drags.carriedOffset(view.state, order(view), standing));
 
 export const tableReads = {
   order,

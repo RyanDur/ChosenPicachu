@@ -7,6 +7,7 @@ import {tableReducer} from '../reducer';
 import {tableState} from '../tableState';
 import {arrangements} from '../arrangements';
 import {columnResizes} from '../columnResizes';
+import {drags} from '../drags';
 import {heldWidths} from '../heldWidths';
 import {tableReads} from '../reads';
 import {Report} from '../report';
@@ -236,7 +237,7 @@ describe('a held row', () => {
   }}));
   const landingOf = (shown: readonly string[]): readonly string[] =>
     tableReads.rowDrag('session')({state: lifted, columns: [], rows: []})
-      .mBind(held => tableState.rowLanding(held, shown)).orElse([]);
+      .mBind(held => drags.rowLanding(held, shown)).orElse([]);
 
   test('lands on the order the page shows once it stands somewhere new', () => {
     expect(landingOf(['session', 'minute', 'hour'])).toEqual(['session', 'minute', 'hour']);
@@ -247,7 +248,7 @@ describe('a held row', () => {
   });
 
   test('stays under the pointer once the row above it gives way', () => {
-    expect(tableState.carriedOffset(lifted, [], ['minute', 'session', 'hour']).seat).toEqual({x: 0, y: 40});
+    expect(drags.carriedOffset(lifted, [], ['minute', 'session', 'hour']).seat).toEqual({x: 0, y: 40});
   });
 });
 
@@ -261,7 +262,7 @@ describe('a held column', () => {
   };
   const heldTrades = tableReducer(tableState.resting, tableActions.lifted({carry: {type: 'column', held: 'trades'}, grab}));
   const landingOf = (state: typeof tableState.resting): readonly string[] =>
-    tableState.dragOfColumn(state, 'trades').mBind(tableState.landing).orElse([]);
+    drags.ofColumn(state, 'trades').mBind(drags.landing).orElse([]);
 
   test('lands on the order its crossings made, though each crossing told the order the page last showed', () => {
     const crossed = [
@@ -290,9 +291,9 @@ describe('a held column', () => {
 
   test('tells the page each crossing at its place in hand, so the page shows the order it would land on', () => {
     const crossed = tableReducer(heldTrades, tableActions.columnMovedBeside({name: 'trades', neighbor: 'buys', widths, order}));
-    const page = tableState.placeInHand(crossed, 'trades').map(to => arrangements.movedTo(order, 'trades', to)).orElse(order);
+    const page = drags.placeInHand(crossed, 'trades').map(to => arrangements.movedTo(order, 'trades', to)).orElse(order);
 
-    expect(page).toEqual(tableState.dragOfColumn(crossed, 'trades').map(drag => drag.orderInHand).orElse([]));
+    expect(page).toEqual(drags.ofColumn(crossed, 'trades').map(drag => drag.orderInHand).orElse([]));
   });
 
   test('lands nowhere when it was only pressed', () => {
@@ -594,7 +595,7 @@ describe('a held column carried onto an end of the table', () => {
     carry: {type: 'column', held: 'buys'}, grab: {survey, stoodAt: 140, at: {x: 180, y: 10}}
   }));
   const landingOf = (state: typeof tableState.resting): readonly string[] =>
-    tableState.dragOfColumn(state, 'buys').mBind(tableState.landing).orElse([]);
+    drags.ofColumn(state, 'buys').mBind(drags.landing).orElse([]);
 
   test('lands beside the first column, which keeps its place', () => {
     const carried = tableReducer(heldBuys, tableActions.columnMovedBeside({name: 'buys', neighbor: 'lookback', widths, order}));
@@ -636,7 +637,7 @@ describe('a held row carried past its neighbors', () => {
     }));
     store.dispatch(tableActions.dropped({
       carry,
-      from: tableState.offsetWithoutDrift({x: 0, y: 0}),
+      from: drags.offsetWithoutDrift({x: 0, y: 0}),
       landing: {name: 'session', order: ['session', 'minute', 'hour']}
     }));
 
