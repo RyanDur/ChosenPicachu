@@ -78,7 +78,10 @@ describe('the hook that lints each file as it is written', () => {
     git('commit', '-q', '-a', '-m', 'two');
     git('mv', 'src/Banner', 'src/moving');
     git('mv', 'src/moving', 'src/banner');
-    git('commit', '-q', '-m', 'three');
+    mkdirSync(join(checkout, 'src/Banner'), {recursive: true});
+    writeFileSync(join(checkout, 'src/Banner/news.ts'), 'two');
+    writeFileSync(join(checkout, '.gitignore'), 'node_modules\nsrc/Banner\n');
+    git('commit', '-q', '-a', '-m', 'three');
 
     expect(linted()).toEqual(['src/banner/news.ts']);
   });
