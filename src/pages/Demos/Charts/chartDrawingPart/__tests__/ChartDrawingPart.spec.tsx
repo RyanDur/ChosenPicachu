@@ -46,7 +46,7 @@ describe('drawing the chart', () => {
   test('should add the next bucket’s close to the list', async () => {
     render(<TestApp at={chartDrawingPage}/>);
 
-    await chartDrawingPart.addTheNextBucket();
+    await chartDrawingPart.addNextBucket();
 
     expect(await chartDrawingPart.closingPrices()).toHaveTextContent(/^closing prices: 103, 101, 106, 104, 98$/);
   });
@@ -54,7 +54,7 @@ describe('drawing the chart', () => {
   test('should say under the drawing when the next bucket’s close is the lowest', async () => {
     render(<TestApp at={chartDrawingPage}/>);
 
-    await chartDrawingPart.addTheNextBucket();
+    await chartDrawingPart.addNextBucket();
 
     expect(await chartDrawingPart.lowestClose()).toHaveTextContent(/^lowest close: 98\. /);
   });
@@ -62,7 +62,7 @@ describe('drawing the chart', () => {
   test('should say the newest close is below the first, so the line is orange', async () => {
     render(<TestApp at={chartDrawingPage}/>);
 
-    await chartDrawingPart.addTheNextBucket();
+    await chartDrawingPart.addNextBucket();
 
     expect(await chartDrawingPart.result()).toHaveTextContent(
       /^5 closing prices, one line\. The newest close is 98, below the first, so the line is orange\.$/);
@@ -71,7 +71,7 @@ describe('drawing the chart', () => {
   test('should keep the number of buckets in the address', async () => {
     render(<TestApp at={chartDrawingPage}/>);
 
-    await chartDrawingPart.addTheNextBucket();
+    await chartDrawingPart.addNextBucket();
 
     expect(await appAddress.movedOnFrom(chartDrawingPage)).toBe(`${chartDrawingPage}?demos-buckets=5`);
   });
@@ -113,7 +113,7 @@ describe('drawing the chart', () => {
   test('should stop offering the next bucket once the seventh is drawn', async () => {
     render(<TestApp at={demosAt('charts', '?demos-buckets=6')}/>);
 
-    await chartDrawingPart.addTheNextBucket();
+    await chartDrawingPart.addNextBucket();
 
     expect(await chartDrawingPart.nextBucket()).toHaveAttribute('aria-disabled', 'true');
     expect(await chartDrawingPart.nextBucket()).toHaveFocus();
@@ -122,7 +122,7 @@ describe('drawing the chart', () => {
   test('should keep the seven buckets when the reader presses for another', async () => {
     render(<TestApp at={demosAt('charts', '?demos-buckets=7')}/>);
 
-    await chartDrawingPart.addTheNextBucket();
+    await chartDrawingPart.addNextBucket();
 
     expect(await chartDrawingPart.closingPrices()).toHaveTextContent(/^closing prices: 103, 101, 106, 104, 98, 102, 109$/);
   });

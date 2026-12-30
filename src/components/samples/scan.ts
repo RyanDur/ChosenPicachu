@@ -140,7 +140,7 @@ const scanFrom = (text: string, first: ScanState): ScanResult => {
       : scanAfterBraces;
     return movedTo(resumed, at + 1);
   };
-  const opensAnElement = (at: number, before: string): boolean => /[A-Za-z/>]/.test(text[at + 1] ?? '')
+  const opensElement = (at: number, before: string): boolean => /[A-Za-z/>]/.test(text[at + 1] ?? '')
     && (text[at + 1] === '/' || elementPattern.test(text.slice(at))
       || (elementCanStart.test(before) && not(typeParameters.test(text.slice(at)))));
 
@@ -161,7 +161,7 @@ const scanFrom = (text: string, first: ScanState): ScanResult => {
     if ((here === '"' || here === '\'') && at !== scanning.elementEndedAt && valueCanStart.test(before)) {
       return recorded(scanning, at, endOfQuoted(text, at, here), 'string');
     }
-    if (here === '<' && opensAnElement(at, before)) {
+    if (here === '<' && opensElement(at, before)) {
       return openTag(pushed(scanning, {type: 'text', openElements: 0}), at);
     }
     if (here === '}' && frame.braces === 0 && frame.closesOnBrace) return leaveBraces(scanning, at);

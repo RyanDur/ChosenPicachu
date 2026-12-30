@@ -71,7 +71,7 @@ export const ContextTriggersExhibit: FC = () => {
   const {wears: trigger, change} = useControls();
   const drawingName = useId();
   const {story, commonUse, wornAs} = explanations[trigger];
-  const formsAContext = trigger !== 'nothing';
+  const formsContext = trigger !== 'nothing';
 
   return <Exhibit name="What card A wears">
     <figure className="code-beside-drawing field">
@@ -93,8 +93,8 @@ export const ContextTriggersExhibit: FC = () => {
         <p className="caption uppercase" id={drawingName}>What the browser draws</p>
         <section className="nesting-drawing muted-dashed-outline rounded-corners" aria-labelledby={drawingName}>
           <section className={classes.of('nested-card shorter card rounded-corners plan-blue', wornAs,
-            formsAContext ? 'ink-dashed-outline' : 'hairline-edged')}>
-            {formsAContext ? 'Card A · a context' : 'Card A · no context'}
+            formsContext ? 'ink-dashed-outline' : 'hairline-edged')}>
+            {formsContext ? 'Card A · a context' : 'Card A · no context'}
             <ul className="list listed card hairline-edged rounded-corners plan-mint">
               <li>List · 9999</li>
             </ul>
@@ -103,7 +103,7 @@ export const ContextTriggersExhibit: FC = () => {
             Card B · z-index: 1
           </section>
         </section>
-        <output className="paragraph bold" aria-label="what the browser drew">{formsAContext
+        <output className="paragraph bold" aria-label="what the browser drew">{formsContext
           ? 'The list drops under card B. Card A now forms a stacking context.'
           : 'The list opens over card B. Card A forms no stacking context.'}</output>
       </section>

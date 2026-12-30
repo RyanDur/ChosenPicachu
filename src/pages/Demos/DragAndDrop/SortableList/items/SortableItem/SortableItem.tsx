@@ -39,7 +39,7 @@ export const SortableItem: FC<Props> = ({item, className, onDragOver, ...li}) =>
         onDragOver?.(event);
       }
     }}
-    onDrop={dropTarget.acceptsTheHeld(held)}
+    onDrop={dropTarget.acceptsHeldItem(held)}
     onDragEnd={() => dispatch(dragSortChange.released())}
     draggable={grippedHere}>
     <Grip item={item}/>

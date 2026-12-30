@@ -7,11 +7,11 @@ import {useBuckets} from './useBuckets';
 import '@pages/Demos/LittleButton.css';
 
 export const BucketButtons: FC<PropsWithChildren> = ({children}) => {
-  const {allDrawn, addTheNextBucket, startAgain} = useBuckets();
+  const {allDrawn, addNextBucket, startAgain} = useBuckets();
   const waiting = not(useHydration());
   return <fieldset className="control-row">
     <legend className="drawn-legend">The trades, in buckets of time</legend>
-    <DemoButton type="button" onClick={addTheNextBucket} disabled={waiting} aria-disabled={allDrawn}
+    <DemoButton type="button" onClick={addNextBucket} disabled={waiting} aria-disabled={allDrawn}
       className="little-button button little-pressable attentive smoked-while-disabled">add the next
       bucket</DemoButton>
     <DemoButton type="button" onClick={startAgain} disabled={waiting} className="little-button button little-pressable attentive smoked-while-disabled">start

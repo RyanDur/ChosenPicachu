@@ -15,7 +15,7 @@ const dedented = (lines: string[], from: Sample, firstLine: number): Line[] => {
   return lines.map((line, at) => ({text: line.slice(commonIndent), from: {file: from, line: firstLine + at, kind: 'linked'}}));
 };
 
-const closesTheUnit = (source: string, at: number, closer: Exclude<Closer, ']'>): boolean =>
+const closesUnit = (source: string, at: number, closer: Exclude<Closer, ']'>): boolean =>
   maybe(source.slice(at + 1).match(/\S/)).map(([ahead]) => {
     if ('.&'.includes(ahead)) {
       return closer !== ')';
@@ -26,7 +26,7 @@ const closesTheUnit = (source: string, at: number, closer: Exclude<Closer, ']'>)
     return not('=:{>~+[|'.includes(ahead));
   }).orElse(true);
 
-const opensABlock = (line: string, pending: readonly Closer[]): boolean =>
+const opensBlock = (line: string, pending: readonly Closer[]): boolean =>
   pending.length === 1 && pending[0] === '}' && line.trimEnd().endsWith('{');
 
 const stacked = (pending: readonly Closer[], glyph: string): Maybe<readonly Closer[]> => {
@@ -37,7 +37,7 @@ const stacked = (pending: readonly Closer[], glyph: string): Maybe<readonly Clos
 
 const isHalfStatement = (line: string): boolean => line.split('')
   .reduce<Maybe<readonly Closer[]>>((pending, glyph) => pending.mBind(open => stacked(open, glyph)), some([]))
-  .either(pending => has(pending) && not(opensABlock(line, pending)), () => true);
+  .either(pending => has(pending) && not(opensBlock(line, pending)), () => true);
 
 type Walk = {readonly pending: readonly Closer[]; readonly end: Maybe<number>};
 
@@ -47,7 +47,7 @@ const walkedTo = (source: string, walk: Walk, glyph: string, at: number): Walk =
   const closer = walk.pending[walk.pending.length - 1];
   if (glyph !== closer) return walk;
   const pending = walk.pending.slice(0, -1);
-  return {pending, end: empty(pending) && closer !== ']' && closesTheUnit(source, at, closer) ? some(at) : nothing()};
+  return {pending, end: empty(pending) && closer !== ']' && closesUnit(source, at, closer) ? some(at) : nothing()};
 };
 
 const unit = (sample: Sample, anchor: string): Line[] => {

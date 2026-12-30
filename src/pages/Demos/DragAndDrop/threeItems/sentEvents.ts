@@ -32,7 +32,7 @@ const droppedOn = (sent: SentEvents, item: string): SentEvents => ({...going(sen
 
 const ended = (sent: SentEvents): SentEvents => ({...sent, ended: true});
 
-const leftTheList = (sent: SentEvents): SentEvents => sent.started === 'outside' ? ended(sent) : sent;
+const leftList = (sent: SentEvents): SentEvents => sent.started === 'outside' ? ended(sent) : sent;
 
 const pictureTaken = (sent: SentEvents): SentEvents => maybe(sent.started)
   .map((start): SentEvents => start === 'outside' ? sent : {...sent, started: {...start, pictureTaken: true}})
@@ -63,5 +63,5 @@ const itemPictured = (sent: SentEvents): Maybe<string> =>
 const isItemHeld = (sent: SentEvents): boolean => itemHeld(sent).map(() => true).orElse(false);
 
 export const sentEvents = {
-  none, startedOn, overOn, droppedOn, ended, leftTheList, pictureTaken, itemHeld, itemPictured, isItemHeld, toldOf
+  none, startedOn, overOn, droppedOn, ended, leftList, pictureTaken, itemHeld, itemPictured, isItemHeld, toldOf
 };

@@ -11,17 +11,17 @@ const write = (table: HTMLTableElement, rows: readonly Measures[]): void =>
   [...table.tBodies[0].rows].forEach((row, at) =>
     [...row.cells].slice(1).forEach((cell, column) => numberCell.write(cell, rows[at][cells.numberNames[column]])));
 
-const tellThePage = (state: MarketState): void =>
+const tellPage = (state: MarketState): void =>
   window.parent.postMessage(tradesHeldMessage.telling(tradesFacts.of(state)), window.origin);
 
 const tellPageIfChanged = (previous: MarketState, state: MarketState): void => {
-  if (not(tradesFacts.alike(tradesFacts.of(previous), tradesFacts.of(state)))) tellThePage(state);
+  if (not(tradesFacts.alike(tradesFacts.of(previous), tradesFacts.of(state)))) tellPage(state);
 };
 
 const fromItsPage = ({source, origin}: MessageEvent): boolean => source === window.parent && origin === window.origin;
 
 const answersPage = (market: MarketStore) => (heard: MessageEvent): void => {
-  if (fromItsPage(heard) && tradesAskedMessage.heard(heard.data)) tellThePage(market.state);
+  if (fromItsPage(heard) && tradesAskedMessage.heard(heard.data)) tellPage(market.state);
 };
 
 const tableIn = (document: Document): Maybe<HTMLTableElement> =>

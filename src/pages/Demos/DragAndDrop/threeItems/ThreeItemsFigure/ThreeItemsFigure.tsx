@@ -34,7 +34,7 @@ export const ThreeItemsFigure: FC = () => {
       <ol className="three-items" onDragLeave={event => {
         const {currentTarget, relatedTarget} = event;
         if (not(relatedTarget instanceof Node && currentTarget.contains(relatedTarget))) {
-          dispatch(threeItems.leftTheList);
+          dispatch(threeItems.leftList);
         }
       }} onDragEnter={letInWhileMakingRoom} onDragOver={letInWhileMakingRoom} onDrop={event => {
         if (behaviorTraits[behavior].makesRoom && event.target === event.currentTarget) {
@@ -45,8 +45,8 @@ export const ThreeItemsFigure: FC = () => {
         {order.map((letter, drawnAt) => {
           const slide = itemSlide(slideStarts, letter);
           return <li className={classes.of('item-tile claim plan-blue hairline-outline rounded-corners',
-            behaviorTraits[behavior].marksTheQuarters && 'quarter-marked',
-            behaviorTraits[behavior].fadesTheLifted && isLeftBehind(letter) && 'left-behind',
+            behaviorTraits[behavior].marksQuarters && 'quarter-marked',
+            behaviorTraits[behavior].fadesLiftedItem && isLeftBehind(letter) && 'left-behind',
             slide.className())}
           style={slide.startingPlace()}
           onAnimationEnd={() => dispatch(threeItems.slid({on: letter}))}

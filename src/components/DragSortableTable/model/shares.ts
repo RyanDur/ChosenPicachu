@@ -76,7 +76,7 @@ type ArrowPress = ModifierKeys & {
 const resizeArrows = (trade: (delta: number) => void) =>
   (event: ArrowPress): void => {
     const delta = arrowTrades[event.key];
-    if (has(delta) && not(modifierKeys.leftToTheBrowser(event))) {
+    if (has(delta) && not(modifierKeys.leftToBrowser(event))) {
       event.preventDefault();
       event.stopPropagation();
       trade(delta);

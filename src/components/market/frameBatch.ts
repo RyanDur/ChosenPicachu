@@ -42,7 +42,7 @@ export const frameBatch = (paints: Paints, dispatch: Dispatch): FrameBatch => {
     batch.dispatch(cleared());
     dispatch(marketActions.tradesArrived({trades}));
   };
-  const askForAPaint = (): void => {
+  const askForPaint = (): void => {
     const frame = paints.requestAnimationFrame(deliver);
     if (has(batch.state.trades)) batch.dispatch(paintAsked({frame}));
   };
@@ -56,7 +56,7 @@ export const frameBatch = (paints: Paints, dispatch: Dispatch): FrameBatch => {
     hold: trade => {
       batch.dispatch(tradeHeld({trade}));
       if (batch.state.trades.length < liveTrades.cap) {
-        batch.state.frame.either(() => undefined, askForAPaint);
+        batch.state.frame.either(() => undefined, askForPaint);
       } else {
         handOver();
       }

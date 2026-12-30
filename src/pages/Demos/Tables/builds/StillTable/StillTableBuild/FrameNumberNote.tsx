@@ -29,7 +29,7 @@ export const FrameNumberNote: FC = () => {
     return () => page.removeEventListener('message', hearing);
   }).orElse(() => undefined), [load, page, dispatch]);
 
-  const tellTheFrame = useEffectEvent((framed: Window): void => {
+  const tellFrame = useEffectEvent((framed: Window): void => {
     const number = addressedNumber();
     const drawnBehind = not(pressedNumber.alike(pressed, number));
     if (drawnBehind || pressedNumber.alike(number, frameFacts.numberHeldIn(facts))) return;
@@ -38,7 +38,7 @@ export const FrameNumberNote: FC = () => {
   });
 
   useEffect(() => {
-    maybe(load).map(({framed}) => tellTheFrame(framed));
+    maybe(load).map(({framed}) => tellFrame(framed));
   }, [load, pressed]);
 
   return <SpokenWordsContext value={spokenWords.of(frameFacts.saidIn(facts))}><NumberNote/></SpokenWordsContext>;

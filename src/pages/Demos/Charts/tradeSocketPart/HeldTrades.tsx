@@ -34,11 +34,11 @@ export const HeldTrades: FC = () => <section aria-labelledby={heldTradesHeadingI
     </li>
     <li className="piece muted-rule-above">
       <pre className="snippet listing"><code><InkedLines label="TS" lines={[
-        ...carve.unit(frameBatchSource, 'const askForAPaint = '), lines.blank,
+        ...carve.unit(frameBatchSource, 'const askForPaint = '), lines.blank,
         ...carve.unit(frameBatchSource, 'const deliver = ')
       ]}/></code></pre>
       <PieceNote when="Runs once for each batch.">How long a trade waits. <code
-        className="monospaced">askForAPaint</code> asks the browser to call <code
+        className="monospaced">askForPaint</code> asks the browser to call <code
         className="monospaced">deliver</code> on the next frame it draws, so one batch goes on the next frame the
         browser draws after trades arrive.</PieceNote>
     </li>

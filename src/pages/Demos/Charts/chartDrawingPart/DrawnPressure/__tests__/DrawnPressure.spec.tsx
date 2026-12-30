@@ -35,14 +35,14 @@ describe('drawing the pressure', () => {
   test('should add the next bucket to the list', async () => {
     render(<TestApp at={pressurePage}/>);
 
-    await drawnPressure.addTheNextBucket();
+    await drawnPressure.addNextBucket();
 
     expect(await drawnPressure.listed()).toHaveTextContent(/ \| 3 4 \| 2 9$/);
   });
 
   test('should list the four buckets again once the reader starts again', async () => {
     render(<TestApp at={pressurePage}/>);
-    await drawnPressure.addTheNextBucket();
+    await drawnPressure.addNextBucket();
 
     await drawnPressure.startAgain();
 
@@ -72,7 +72,7 @@ describe('drawing the pressure', () => {
   test('should rescale to the heavier side once the next bucket sells more', async () => {
     render(<TestApp at={pressurePage}/>);
 
-    await drawnPressure.addTheNextBucket();
+    await drawnPressure.addNextBucket();
 
     expect(await drawnPressure.result()).toHaveTextContent(/^The tallest side is 9 bitcoin, /);
   });

@@ -13,7 +13,7 @@ export const drawnPressure = {
   opening: async (): Promise<HTMLElement> =>
     within(await chartDrawingPart.find()).getByText(/^The trader can see who is driving the move/),
   drawingCaption: async (): Promise<HTMLElement> => within(await exhibit()).getByText(/^The drawing · /),
-  addTheNextBucket: async (): Promise<void> =>
+  addNextBucket: async (): Promise<void> =>
     userEvent.click(within(await exhibit()).getByRole('button', {name: 'add the next bucket'})),
   startAgain: async (): Promise<void> =>
     userEvent.click(within(await exhibit()).getByRole('button', {name: 'start again'})),

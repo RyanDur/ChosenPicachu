@@ -28,7 +28,7 @@ const columnSteps: Steps = {ArrowRight: 1, ArrowLeft: -1};
 const rowSteps: Steps = {ArrowDown: 1, ArrowUp: -1};
 
 const stepOf = (steps: Steps, event: ArrowKey): Maybe<1 | -1> =>
-  modifierKeys.leftToTheBrowser(event) ? nothing() : maybe(steps[event.key]);
+  modifierKeys.leftToBrowser(event) ? nothing() : maybe(steps[event.key]);
 
 const column: Arrows['column'] = (held, order, widths, arrange) => event => {
   stepOf(columnSteps, event).map(toward => {

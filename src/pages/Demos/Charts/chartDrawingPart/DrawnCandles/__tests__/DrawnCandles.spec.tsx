@@ -62,7 +62,7 @@ describe('drawing the candles', () => {
   test('should add the next bucket to the list', async () => {
     render(<TestApp at={candlesPage}/>);
 
-    await drawnCandles.addTheNextBucket();
+    await drawnCandles.addNextBucket();
 
     expect(await drawnCandles.listed()).toHaveTextContent(/ \| 106 106 103 104 7 \| 104 104 97 98 11$/);
   });

@@ -15,8 +15,8 @@ export const SortableList: FC<PropsWithChildren<Props>> = ({list, children}) => 
 
   return <DragSortContext.Provider value={[sort, dispatch]}>
     <ol aria-label="sortable list"
-      onDragEnter={dropTarget.acceptsTheHeld(sort.held)}
-      onDragOver={dropTarget.acceptsTheHeld(sort.held)}
+      onDragEnter={dropTarget.acceptsHeldItem(sort.held)}
+      onDragOver={dropTarget.acceptsHeldItem(sort.held)}
       onDrop={event => {
         if (dragSort.accepts(sort.held)) {
           event.preventDefault();

@@ -13,10 +13,10 @@ const watches = (page: PageParts, Watcher: typeof IntersectionObserver, list: HT
   const watching = new AbortController();
   const stops = (): void => {
     watching.abort();
-    page.removeEventListener('resize', watchesTheNewReach);
+    page.removeEventListener('resize', watchesNewReach);
     watcher.disconnect();
   };
-  const watchesTheNewReach = (): void => {
+  const watchesNewReach = (): void => {
     stops();
     watches(page, Watcher, list, button);
   };
@@ -27,7 +27,7 @@ const watches = (page: PageParts, Watcher: typeof IntersectionObserver, list: HT
     }
   }, {rootMargin: marginWithoutBars(page.getComputedStyle(button))});
   watcher.observe(button);
-  page.addEventListener('resize', watchesTheNewReach);
+  page.addEventListener('resize', watchesNewReach);
   list.addEventListener('toggle', stops, {signal: watching.signal});
 };
 

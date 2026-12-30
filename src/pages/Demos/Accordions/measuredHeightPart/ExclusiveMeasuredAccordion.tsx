@@ -14,7 +14,7 @@ export const ExclusiveMeasuredAccordion: FC<AccordionProps> = ({
 }) => {
   const accordionId = useId();
   const barOf = (at: number): string => `${accordionId}-fold-${at}-radio-label`;
-  const [open, dispatch] = useReducer(foldRules.oneAtATime, []);
+  const [open, dispatch] = useReducer(foldRules.exclusive, []);
   return <OpenFoldsContext.Provider value={open}>
     <section className={classes.of('exclusive-accordion', className)}>
       <fieldset>

@@ -79,7 +79,7 @@ const dragSourceAsSaved = (decoded: DecodedChoices): Maybe<Path> =>
 
 const partThatTookIt = (hash: string): Maybe<Path> => maybe(partsThatTookThem.get(hash)).map(pageTop);
 
-const namesAPlaceStillHere = (hash: string): boolean => hash === `#${draggableItemHeadingId}`;
+const namesPlaceStillHere = (hash: string): boolean => hash === `#${draggableItemHeadingId}`;
 
 const dialDestination = (decoded: DecodedChoices): Maybe<Path> =>
   lazyDropReorderPath(decoded).or(() => jumpingThereIfStatic(decoded)).or(() => dragSourceAsSaved(decoded));
@@ -93,7 +93,7 @@ const tabTopFor = (hash: string): Maybe<Path> =>
 export const dragSortOldLinks: OldLinks = {
   movedFrom: (pathname, decoded, hash) => {
     if (pathname !== dragSortBook.draggableItemPart.address) return nothing();
-    if (namesAPlaceStillHere(hash)) return nothing();
+    if (namesPlaceStillHere(hash)) return nothing();
     return partThatTookIt(hash)
       .map(part => partPathWithDials(part, decoded))
       .or(() => dialDestination(decoded))

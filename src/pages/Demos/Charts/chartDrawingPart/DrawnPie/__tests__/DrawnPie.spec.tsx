@@ -54,7 +54,7 @@ describe('drawing the pie', () => {
   test('should recut the circle once the next bucket sells more than it buys', async () => {
     render(<TestApp at={piePage}/>);
 
-    await drawnPie.addTheNextBucket();
+    await drawnPie.addNextBucket();
 
     expect(await drawnPie.result()).toHaveTextContent(
       /^Bought is 21 of the 44 bitcoin traded, so its wedge is 171\.8 degrees of the turn\.$/);

@@ -16,34 +16,34 @@ import {FoldMotionDial, FoldTypeDial} from './foldDials';
 type PartContents = {
   readonly introduction: ReactNode;
   readonly exhibitAndPassages: ReactNode;
-  readonly offersTheFoldDials: boolean;
+  readonly offersFoldDials: boolean;
 };
 
 const partContents: Record<AccordionPart, PartContents> = {
   'a-box-remembers-the-fold': {
     introduction: <RememberedFoldIntroduction/>,
     exhibitAndPassages: <RememberedFoldPart/>,
-    offersTheFoldDials: true
+    offersFoldDials: true
   },
   'the-max-height-guess': {
     introduction: <MaxHeightGuessIntroduction/>,
     exhibitAndPassages: <MaxHeightGuessPart/>,
-    offersTheFoldDials: false
+    offersFoldDials: false
   },
   'the-measured-height': {
     introduction: <MeasuredHeightIntroduction/>,
     exhibitAndPassages: <MeasuredHeightPart/>,
-    offersTheFoldDials: true
+    offersFoldDials: true
   },
   'what-the-platform-gives-now': {
     introduction: <PlatformIntroduction/>,
     exhibitAndPassages: <PlatformPart/>,
-    offersTheFoldDials: true
+    offersFoldDials: true
   },
   'how-a-sliding-fold-moves': {
     introduction: <SlidingFoldIntroduction/>,
     exhibitAndPassages: <SlidingFoldPart/>,
-    offersTheFoldDials: true
+    offersFoldDials: true
   }
 };
 
@@ -54,12 +54,12 @@ export const PartPage: FC = () => useShownPart().whenShown(part => {
   const before = neighbors.before(Tabs.accordions, accordionParts.previousOf(part).map(asNeighbor));
   const after = neighbors.after(Tabs.accordions, accordionParts.nextOf(part).map(asNeighbor));
   const place = `${demoTab.names[Tabs.accordions]} · part ${ordinal} of ${accordionParts.count}`;
-  const {introduction, exhibitAndPassages, offersTheFoldDials} = partContents[part];
+  const {introduction, exhibitAndPassages, offersFoldDials} = partContents[part];
   return <CurrentPartContext value={{heading: name, headingId: `${part}-heading`, place, previous: before, next: after}}>
     <PartSection>
       <PartBody>
         <PartOpening>{introduction}</PartOpening>
-        {offersTheFoldDials && <ul>
+        {offersFoldDials && <ul>
           <FoldTypeDial/>
           <FoldMotionDial/>
         </ul>}

@@ -44,7 +44,7 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
   const {title, assembled, movesColumns, movesRows, ordersRows, resizesColumns} = useFrameSource();
   const {tradeFeed, tradeHistory, tradeProduct} = useEnvironment();
   const dispatchBanner = useBannerDispatch();
-  const [{frameMarkup, frame, body, height, waitingForTheFrame}, dispatch] =
+  const [{frameMarkup, frame, body, height, waitingForFrame}, dispatch] =
     useReducer(tableFrameState.reduce, tableFrameState.initial);
 
   useEffect(() => assembled({tradeFeed, tradeHistory, tradeProduct})
@@ -89,46 +89,46 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
   }).orElse(() => undefined),
   [frame, dispatchFrameFacts, page, keepFramedLanding, keepFramedRows, keepFramedChosen, keepFramedResized]);
 
-  const tellTheFrame = useCallback((
+  const tellFrame = useCallback((
     message: Chose | ColumnsChosen | RowsChosen | ColumnSorted | SharesChosen | SharesForgotten | HistoryTraversed
   ): void => {
     maybe(body).mBind(() => maybe(frame)).mBind(watched => maybe(watched.contentWindow)).map(framed =>
       framed.postMessage(message, page.origin));
   }, [frame, body, page]);
   useEffect(() => {
-    const traversed = (): void => tellTheFrame(historyTraversedMessage.telling());
+    const traversed = (): void => tellFrame(historyTraversedMessage.telling());
     page.addEventListener('popstate', traversed);
     return () => page.removeEventListener('popstate', traversed);
-  }, [page, tellTheFrame]);
-  const owedTheOrder = useEffectEvent((): boolean => waitingForTheFrame);
+  }, [page, tellFrame]);
+  const owedOrder = useEffectEvent((): boolean => waitingForFrame);
   useEffect(() => {
     readerChoices.whenChosen(chose =>
-      tellTheFrame(choicesMessage.telling(owedTheOrder() ? chose : {widths: chose.widths, numbers: chose.numbers})));
-  }, [readerChoices, tellTheFrame]);
+      tellFrame(choicesMessage.telling(owedOrder() ? chose : {widths: chose.widths, numbers: chose.numbers})));
+  }, [readerChoices, tellFrame]);
   useColumnTraversal(useCallback(traversed => {
     if (movesColumns) {
-      tellTheFrame(chosenColumns.telling(columnOrder.writtenFrom(traversed)));
+      tellFrame(chosenColumns.telling(columnOrder.writtenFrom(traversed)));
     }
-  }, [tellTheFrame, movesColumns]));
+  }, [tellFrame, movesColumns]));
   useRowTraversal(useCallback(traversed => {
     if (movesRows) {
-      tellTheFrame(chosenRows.telling(rowOrder.writtenFrom(traversed)));
+      tellFrame(chosenRows.telling(rowOrder.writtenFrom(traversed)));
     }
-  }, [tellTheFrame, movesRows]));
+  }, [tellFrame, movesRows]));
   useSortTraversal(useCallback(traversed => {
     if (ordersRows) {
-      tellTheFrame(columnSortMessage.telling(traversed));
+      tellFrame(columnSortMessage.telling(traversed));
     }
-  }, [tellTheFrame, ordersRows]));
+  }, [tellFrame, ordersRows]));
   useShareTraversal(useCallback(traversed => {
     if (resizesColumns) {
-      tellTheFrame(traversed.either(
+      tellFrame(traversed.either(
         given => chosenShares.telling(columnShares.writtenFrom(given)),
         () => sharesForgottenMessage.telling()));
     }
-  }, [tellTheFrame, resizesColumns]));
+  }, [tellFrame, resizesColumns]));
 
-  const stood = is(frame) && readerChoices.settledWhen(not(waitingForTheFrame));
+  const stood = is(frame) && readerChoices.settledWhen(not(waitingForFrame));
   useLayoutEffect(() => {
     if (stood) {
       dispatchFrameFacts(frameFactsChange.stood());

@@ -108,7 +108,7 @@ export const ModalDialogExhibit: FC = () => {
     show: {onClick: show}
   };
 
-  const holdsTheDialog = useCallback((shown: HTMLDialogElement) => {
+  const holdsDialog = useCallback((shown: HTMLDialogElement) => {
     dialog.current = shown;
     return () => shown.close();
   }, []);
@@ -141,7 +141,7 @@ export const ModalDialogExhibit: FC = () => {
                 <DemoButton type="button" {...opens[way]}
                   className="page-button little-button button badged-pressable attentive">Delete card</DemoButton>
               </header>
-              <dialog key={way} ref={holdsTheDialog} id={dialogId} aria-labelledby={questionId}
+              <dialog key={way} ref={holdsDialog} id={dialogId} aria-labelledby={questionId}
                 className="question veiled mint-raised">
                 <p id={questionId} className="paragraph">Delete this card?</p>
                 <form method="dialog" className="answers">

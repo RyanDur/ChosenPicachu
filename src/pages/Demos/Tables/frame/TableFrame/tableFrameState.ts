@@ -6,17 +6,17 @@ export type TableFrameState = {
   readonly frame?: HTMLIFrameElement;
   readonly body?: HTMLElement;
   readonly height?: number;
-  readonly waitingForTheFrame: boolean;
+  readonly waitingForFrame: boolean;
 };
 
-const initial: TableFrameState = {waitingForTheFrame: true};
+const initial: TableFrameState = {waitingForFrame: true};
 
 const reduce = reducers.from<TableFrameState, TableFrameChange>({
   assembled: (state, {frameMarkup}): TableFrameState => ({...state, frameMarkup}),
-  loaded: (state, {frame, body}): TableFrameState => ({...state, frame, body, waitingForTheFrame: true}),
+  loaded: (state, {frame, body}): TableFrameState => ({...state, frame, body, waitingForFrame: true}),
   grown: (state, {height}): TableFrameState => ({...state, height}),
-  choicesApplied: (state): TableFrameState => ({...state, waitingForTheFrame: false}),
-  gaveUpWaiting: (state, {body}): TableFrameState => body === state.body ? {...state, waitingForTheFrame: false} : state
+  choicesApplied: (state): TableFrameState => ({...state, waitingForFrame: false}),
+  gaveUpWaiting: (state, {body}): TableFrameState => body === state.body ? {...state, waitingForFrame: false} : state
 });
 
 type TableFrameStateModule = {

@@ -31,7 +31,7 @@ const transformLink =
   <PartTermLink part="what-else-forms-a-stacking-context"><code className="monospaced">transform</code></PartTermLink>;
 
 const formsNone = <>It forms no {stackingContextLink}.</>;
-const formsNoneUnlessAZIndex = <>It forms no {stackingContextLink}, unless we also give it
+const formsNoneUnlessZIndex = <>It forms no {stackingContextLink}, unless we also give it
   a <code className="monospaced">z-index</code>.</>;
 const formsOneByItself = <>It forms a {stackingContextLink} by itself.</>;
 
@@ -54,7 +54,7 @@ const explanations: Record<MeasureOrigin, PositionExplanation> = {
     commonUse: 'A small nudge, or a parent we want a badge or a menu placed against.',
     verdict: 'Second moves 16px down and 24px right. Its old place stays open, and Third does not move.',
     measuredFromWords: 'the box’s own place in the flow, shown as the dashed red outline.',
-    stackingContext: formsNoneUnlessAZIndex
+    stackingContext: formsNoneUnlessZIndex
   },
   parent: {
     story: <><code className="monospaced">position: absolute</code> takes the box out of the flow, so the boxes after
@@ -65,7 +65,7 @@ const explanations: Record<MeasureOrigin, PositionExplanation> = {
     commonUse: absoluteBoxUse,
     verdict: 'Second leaves the flow, and Third moves up into its place. Second sits 16px down and 24px in from the parent’s corner, drawn over First. It scrolls with the page.',
     measuredFromWords: 'the parent’s corner, at the red dot. The parent is outlined in red because it is positioned.',
-    stackingContext: formsNoneUnlessAZIndex
+    stackingContext: formsNoneUnlessZIndex
   },
   'little-page': {
     story: <>The parent has no position now. Nothing above Second in the HTML shown here is {positionedLink}, so the
@@ -76,7 +76,7 @@ const explanations: Record<MeasureOrigin, PositionExplanation> = {
     commonUse: absoluteBoxUse,
     verdict: 'Second sits 16px down and 24px in from the page’s corner, over the top of the page and outside its parent. It still scrolls with the page.',
     measuredFromWords: 'the little page’s corner, at the red dot.',
-    stackingContext: formsNoneUnlessAZIndex
+    stackingContext: formsNoneUnlessZIndex
   },
   view: {
     story: <><code className="monospaced">position: fixed</code> takes the box out of the flow and
