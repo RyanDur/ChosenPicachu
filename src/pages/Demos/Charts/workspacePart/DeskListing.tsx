@@ -6,7 +6,7 @@ import deskSource from '../desk/desk.ts?sample';
 import useDeskSource from '../desk/useDesk.ts?sample';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {maybeDefinitionAddress} from '../partPages';
-import {pieceRuns} from '../pieceRuns';
+import {pieceTimings} from '../pieceTimings';
 import periodMenuSource from '../PeriodMenu/PeriodMenu.tsx?sample';
 import {PartLink} from '@pages/Demos/ZIndex/partLinks';
 import {ClassGloss} from '@pages/Demos/Accordions';
@@ -26,7 +26,7 @@ export const DeskListing: FC = () =>
         ...carve.unit(deskSource, 'type Seating ='), lines.blank,
         ...carve.unit(deskSource, 'type Reading =')
       ]}/></code></pre>
-      <PieceNote when={pieceRuns.never}>The types. A
+      <PieceNote when={pieceTimings.never}>The types. A
         seat is one chart on the desk: which chart it is, and how much time it covers. An omission is something in
         the link the page left out, and why: a name it doesn’t know, a chart named again, a period it doesn’t know,
         or a period for a chart that has none. DeskOmission adds one more reason: no chart was seated at all. A seating
@@ -105,7 +105,7 @@ export const DeskListing: FC = () =>
     </li>
     <li className="piece muted-rule-above">
       <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(periodMenuSource, 'const spoken')}/></code></pre>
-      <PieceNote when={pieceRuns.once}>What a screen reader calls the chart. <code
+      <PieceNote when={pieceTimings.once}>What a screen reader calls the chart. <code
         className="monospaced">spoken</code> holds a name for each chart that has a period, for words that stay hidden
         on screen.</PieceNote>
     </li>

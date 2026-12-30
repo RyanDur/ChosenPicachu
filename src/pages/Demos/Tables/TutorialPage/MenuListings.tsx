@@ -16,7 +16,7 @@ import sortMenuSource from '@components/DragSortableTable/SortMenu.tsx?sample';
 import selfMeasuresPath from '@components/DragSortableTable/measurement/selfMeasures.ts?path';
 import measuringRefPath from '@components/DragSortableTable/sortableTable/useMeasuringRef.ts?path';
 import draggableColumnSource from '@components/DragSortableTable/DraggableColumn.tsx?sample';
-import headerCss from '@components/DragSortableTable/Header.css?sample';
+import columnHeaderCss from '@components/DragSortableTable/ColumnHeader.css?sample';
 import menuCss from '@components/Menu/Menu.css?sample';
 import placementCss from '../../../../styles/placement.css?sample';
 import menuPath from '@components/Menu/Menu.tsx?path';
@@ -223,11 +223,11 @@ const scriptPieces: Record<World, ReactNode> = {
 const stylePieces = <AnnotatedListing heading={listingHeadings.styleSheet}>
   <li className="piece muted-rule-above">
     <pre className="snippet listing"><code><InkedLines label="CSS" lines={[
-      ...carve.unit(headerCss, '.sortable .header-cell .menu-toggle {'), lines.blank,
-      ...carve.unit(headerCss, '.sortable .header-cell .menu-toggle::before {'), lines.blank,
-      ...carve.unit(headerCss, ".sortable [aria-sort='ascending'] .menu-toggle::before {"), lines.blank,
-      ...carve.unit(headerCss, ".sortable [aria-sort='descending'] .menu-toggle::before {"), lines.blank,
-      ...carve.elidedFrom(carve.unit(headerCss, '@media (pointer: coarse) {'), ':has(.resize-handle)',
+      ...carve.unit(columnHeaderCss, '.sortable .header-cell .menu-toggle {'), lines.blank,
+      ...carve.unit(columnHeaderCss, '.sortable .header-cell .menu-toggle::before {'), lines.blank,
+      ...carve.unit(columnHeaderCss, ".sortable [aria-sort='ascending'] .menu-toggle::before {"), lines.blank,
+      ...carve.unit(columnHeaderCss, ".sortable [aria-sort='descending'] .menu-toggle::before {"), lines.blank,
+      ...carve.elidedFrom(carve.unit(columnHeaderCss, '@media (pointer: coarse) {'), ':has(.resize-handle)',
         `/* … beside the resize handle of part ${resizePart} */`),
       lines.plain('}')
     ]}/></code></pre>
@@ -284,10 +284,10 @@ const workingCode: Record<World, readonly string[]> = {
   react: [...sharedCode, sortMenuSource.path, measuringRefPath, selfMeasuresPath, menuPath,
     orderedRowsTableSource.path,
     tableBuildPath, keptSortSource.path, columnSortHookPath, columnSortPath, sortTraversalPath,
-    draggableColumnSource.path, reportSource.path, headerCss.path, menuCss.path, placementCss.path],
+    draggableColumnSource.path, reportSource.path, columnHeaderCss.path, menuCss.path, placementCss.path],
   vanilla: [...sharedCode, frameMenusSource.path, orderingBootSource.path, dragSortablePath, frameRowsPath,
     framedOrderingSource.path, columnSortMessagePath, framedMenusPath, historyTraversedMessagePath, columnSortPath,
-    tableBuildPath, tableFramePath, columnSortHookPath, reportSource.path, headerCss.path, menuCss.path,
+    tableBuildPath, tableFramePath, columnSortHookPath, reportSource.path, columnHeaderCss.path, menuCss.path,
     placementCss.path, frameHtml.path]
 };
 

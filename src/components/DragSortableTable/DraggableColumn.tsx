@@ -23,7 +23,7 @@ import {
   tableState,
   travel
 } from './model';
-import './Header.css';
+import './ColumnHeader.css';
 import './Motion.css';
 
 export const DraggableColumn: FC<ComponentProps<'th'> & {column: string}> = ({

@@ -6,7 +6,7 @@ import {Closed, foldChange, Opened} from './foldChange';
 import {foldRules} from './foldRules';
 import {OpenFoldsContext} from './openFoldsContext';
 import '../Accordions.css';
-import '../OldWayMotion.css';
+import '../HandBuiltFoldMotion.css';
 
 const toggled = ({currentTarget}: ChangeEvent<HTMLInputElement>, bar: string): Opened | Closed =>
   currentTarget.checked ? foldChange.opened({bar}) : foldChange.closed({bar});

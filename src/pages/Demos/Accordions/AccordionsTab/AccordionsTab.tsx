@@ -13,7 +13,7 @@ import {accordionParts} from '../partPages';
 import {PartsLayout} from '../../PartsLayout';
 import {matchFoldType} from '../folds';
 import {FoldTypeDial} from '../foldDials';
-import {tabHeadings} from '../tabHeadings';
+import {exhibitSourceHeadingId} from '../exhibitSourceHeadingId';
 import '../../Passages.css';
 import './AccordionsTab.css';
 
@@ -77,8 +77,8 @@ export const AccordionsTab: FC = () => {
         </ul>
       </footer>
     </Exhibit>
-    <section aria-labelledby={tabHeadings.exhibitSource} className="exhibit-source">
-      <h2 id={tabHeadings.exhibitSource} className="sub-title bold">The exhibit’s source</h2>
+    <section aria-labelledby={exhibitSourceHeadingId} className="exhibit-source">
+      <h2 id={exhibitSourceHeadingId} className="sub-title bold">The exhibit’s source</h2>
       <ol className="passages raised-card padded">
         <li className="passage">
           <p className="paragraph">An HTML page is made of elements. Most are a pair of tags, such

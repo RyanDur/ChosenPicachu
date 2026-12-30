@@ -2,7 +2,7 @@ import {Path} from 'react-router';
 import {Maybe, nothing, some} from '@ryandur/sand';
 import {retiredChoices, type OldLinks} from '../oldLinks';
 import {chartsBook} from './partPages';
-import {firstPart, oldChartPages} from './chosenChart';
+import {drawingPartAddress, oldChartPages} from './chosenChart';
 
 const oldDeskName = 'charts';
 
@@ -14,6 +14,6 @@ const deskAtTheTab = (pathname: string, namesAsWritten: ReadonlySet<string>): Ma
 export const chartsOldLinks: OldLinks = {
   movedFrom: (pathname, _decoded, hash, namesAsWritten) => pathname === oldChartPages.drawTheChart
     ? some({pathname: chartsBook.address(chartsBook.drawTheChart), search: '', hash})
-    : oldChartPages.kindAt(pathname).map(firstPart.building).or(() => deskAtTheTab(pathname, namesAsWritten)),
+    : oldChartPages.kindAt(pathname).map(drawingPartAddress.of).or(() => deskAtTheTab(pathname, namesAsWritten)),
   retired: retiredChoices.from({})
 };

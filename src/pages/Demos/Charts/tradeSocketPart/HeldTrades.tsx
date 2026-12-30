@@ -7,7 +7,7 @@ import {AnnotatedListing, listingHeadings, PieceNote} from '../../tutorial/Annot
 import marketSliceSource from '@components/market/marketSlice.ts?sample';
 import liveTradesSource from '@components/market/liveTrades.ts?sample';
 import frameBatchSource from '@components/market/frameBatch.ts?sample';
-import {pieceRuns} from '../pieceRuns';
+import {pieceTimings} from '../pieceTimings';
 import {heldTradesHeadingId} from './heldTradesHeadingId';
 import {capText} from '@components/market';
 
@@ -21,9 +21,9 @@ export const HeldTrades: FC = () => <section aria-labelledby={heldTradesHeadingI
   <AnnotatedListing heading={listingHeadings.script}>
     <li className="piece muted-rule-above">
       <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(liveTradesSource, 'export const liveTrades')}/></code></pre>
-      <PieceNote when={pieceRuns.once}>The limit. <code className="monospaced">cap</code> is the most trades that wait
-        at once, {capText}. <code className="monospaced">opening</code> is what the page starts with: a feed still
-        connecting, and no trades.</PieceNote>
+      <PieceNote when={pieceTimings.once}>The limit. <code className="monospaced">cap</code> is the most trades that
+        wait at once, {capText}. <code className="monospaced">opening</code> is what the page starts with: a feed
+        still connecting, and no trades.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
       <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(frameBatchSource, 'hold: trade => {')}/></code></pre>

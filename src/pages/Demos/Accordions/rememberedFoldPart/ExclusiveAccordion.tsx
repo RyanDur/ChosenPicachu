@@ -2,7 +2,7 @@ import {FC} from 'react';
 import {classes} from '@components';
 import {AccordionProps} from '../folds';
 import '../Accordions.css';
-import '../OldWayMotion.css';
+import '../HandBuiltFoldMotion.css';
 
 export const ExclusiveAccordion: FC<AccordionProps> = ({
   className,

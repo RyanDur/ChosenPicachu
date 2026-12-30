@@ -1,4 +1,4 @@
 import {createPath} from 'react-router';
-import {firstPart} from '../../chosenChart';
+import {drawingPartAddress} from '../../chosenChart';
 
-export const pressureDefinitionAddress = createPath(firstPart.building('pressure'));
+export const pressureDefinitionAddress = createPath(drawingPartAddress.of('pressure'));

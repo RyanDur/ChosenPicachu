@@ -63,7 +63,7 @@ const ruleLocation = ((): Drawing<'wide' | 'stacked'> => {
     'button', 'typography', 'surface', 'drawing', 'placement', 'glide', 'tabs', 'loading', 'quotation', 'sample', 'chess'
   ] as const;
   const parts = ['DraggableColumn.tsx', 'Headers.tsx', 'SortMenu.tsx', 'Row.tsx'] as const;
-  const ownSheets = ['Table.css', 'Header.css'] as const;
+  const ownSheets = ['Table.css', 'ColumnHeader.css'] as const;
 
   type Column = {readonly x: number; readonly y: number; readonly width: number; readonly kind: Box['kind']};
   type ArrowPoints = {readonly from: Point; readonly to: Point; readonly word: Point};

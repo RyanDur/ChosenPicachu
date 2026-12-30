@@ -5,7 +5,7 @@ import {AnnotatedListing, listingHeadings, PieceNote} from '../../tutorial/Annot
 import periodSource from '@components/market/candles/periods.ts?sample';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {chartsBook} from '../partPages';
-import {pieceRuns} from '../pieceRuns';
+import {pieceTimings} from '../pieceTimings';
 import {periodListingHeadingId} from './periodListingHeadingId';
 
 export const PeriodListing: FC = () => <section aria-labelledby={periodListingHeadingId} className="exhibit-telling">
@@ -19,7 +19,7 @@ export const PeriodListing: FC = () => <section aria-labelledby={periodListingHe
         ...carve.unit(periodSource, 'type Lengths'), lines.blank,
         ...carve.unit(periodSource, 'type TimedEntry')
       ]}/></code></pre>
-      <PieceNote when={pieceRuns.never}>The types. <code className="monospaced">Lengths</code> is what the page keeps
+      <PieceNote when={pieceTimings.never}>The types. <code className="monospaced">Lengths</code> is what the page keeps
         for each period: how long one bucket is, and how long the whole period is. <code
         className="monospaced">TimedEntry</code> is anything with an opening time, such as a candle.</PieceNote>
     </li>
@@ -31,7 +31,7 @@ export const PeriodListing: FC = () => <section aria-labelledby={periodListingHe
         ...carve.unit(periodSource, 'const lengthMilliseconds'), lines.blank,
         ...carve.unit(periodSource, 'const bucketMilliseconds')
       ]}/></code></pre>
-      <PieceNote when={pieceRuns.once}>Each period has a length of time and a bucket length
+      <PieceNote when={pieceTimings.once}>Each period has a length of time and a bucket length
         for a candle. The hour has candles of a minute, the day candles of an hour, and the week candles of six hours.
         Choosing a period fetches the past again at that period’s candle size. <code
         className="monospaced">perPeriod</code> makes one list from the table for each thing the rest of the code asks:

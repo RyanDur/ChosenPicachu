@@ -4,7 +4,7 @@ import {carve, lines} from '@components/samples';
 import {InkedLines} from '@components/samples/InkedLines';
 import {AnnotatedListing, listingHeadings, PieceNote} from '../../tutorial/AnnotatedListing';
 import {maybeDefinitionAddress} from '../partPages';
-import {pieceRuns} from '../pieceRuns';
+import {pieceTimings} from '../pieceTimings';
 import historySource from '@components/market/coinbaseHistory.ts?sample';
 import exchangeSource from '@components/market/exchange.ts?sample';
 import candlesSource from '@components/market/candles/candles.ts?sample';
@@ -44,7 +44,7 @@ export const AsyncResultPastListing: FC = () => <AnnotatedListing heading={listi
   </li>
   <li className="piece muted-rule-above">
     <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(httpSource, 'type RequestHeaders =')}/></code></pre>
-    <PieceNote when={pieceRuns.never}>The type. Headers are text sent along with a request, each a name with its
+    <PieceNote when={pieceTimings.never}>The type. Headers are text sent along with a request, each a name with its
       value.</PieceNote>
   </li>
   <li className="piece muted-rule-above">
@@ -88,7 +88,7 @@ export const AsyncResultPastListing: FC = () => <AnnotatedListing heading={listi
   </li>
   <li className="piece muted-rule-above">
     <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(historySource, 'const CandleFields')}/></code></pre>
-    <PieceNote when={pieceRuns.once}>The six numbers. <code className="monospaced">CandleFields</code> is a tuple, a
+    <PieceNote when={pieceTimings.once}>The six numbers. <code className="monospaced">CandleFields</code> is a tuple, a
       list with a fixed number of places. Here there are six, and each has to hold a number.</PieceNote>
   </li>
   <li className="piece muted-rule-above">

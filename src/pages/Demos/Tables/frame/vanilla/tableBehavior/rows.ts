@@ -4,7 +4,7 @@ import {cells, Measures} from '@components/market/lookbacks';
 import {numberCell} from './numberCell';
 import {MountedTable} from './mountedTable';
 import {orders} from './orders';
-import {keepingFocus} from './keepingFocus';
+import {focusKeeper} from './focusKeeper';
 import {frameColumns} from './columns';
 
 const named = (lane: HTMLTableRowElement): string =>
@@ -27,7 +27,7 @@ const reseat = ({body, lanes, standing}: Pick<MountedTable, 'body' | 'lanes' | '
   if (not(orders.differ([...body.rows].map(named), next))) {
     return;
   }
-  keepingFocus(maybe(body.ownerDocument.activeElement), () =>
+  focusKeeper.during(maybe(body.ownerDocument.activeElement), () =>
     next.forEach((row, seat) =>
       maybe(lanes.get(row)).map(desired => {
         if (body.children[seat] !== desired) {

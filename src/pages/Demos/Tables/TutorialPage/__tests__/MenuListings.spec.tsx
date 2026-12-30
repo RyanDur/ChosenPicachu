@@ -104,7 +104,7 @@ describe('the code of the part Order the rows by a measure', () => {
       ['Tables/keptArrangement/useSortTraversal.ts', `${onGitHub}/pages/Demos/Tables/keptArrangement/useSortTraversal.ts`],
       ['DragSortableTable/DraggableColumn.tsx', `${onGitHub}/components/DragSortableTable/DraggableColumn.tsx`],
       ['DragSortableTable/model/report.ts', `${onGitHub}/components/DragSortableTable/model/report.ts`],
-      ['DragSortableTable/Header.css', `${onGitHub}/components/DragSortableTable/Header.css`],
+      ['DragSortableTable/ColumnHeader.css', `${onGitHub}/components/DragSortableTable/ColumnHeader.css`],
       ['Menu/Menu.css', `${onGitHub}/components/Menu/Menu.css`],
       ['styles/placement.css', `${onGitHub}/styles/placement.css`]
     ]);
@@ -134,7 +134,7 @@ describe('the code of the part Order the rows by a measure', () => {
       ['TableFrame/TableFrame.tsx', `${onGitHub}/pages/Demos/Tables/frame/TableFrame/TableFrame.tsx`],
       ['Tables/keptArrangement/useColumnSort.ts', `${onGitHub}/pages/Demos/Tables/keptArrangement/useColumnSort.ts`],
       ['DragSortableTable/model/report.ts', `${onGitHub}/components/DragSortableTable/model/report.ts`],
-      ['DragSortableTable/Header.css', `${onGitHub}/components/DragSortableTable/Header.css`],
+      ['DragSortableTable/ColumnHeader.css', `${onGitHub}/components/DragSortableTable/ColumnHeader.css`],
       ['Menu/Menu.css', `${onGitHub}/components/Menu/Menu.css`],
       ['styles/placement.css', `${onGitHub}/styles/placement.css`],
       ['OrderedRowsTable/vanilla/ordered-rows-table.html', `${onGitHub}/pages/Demos/Tables/builds/OrderedRowsTable/vanilla/ordered-rows-table.html`]

@@ -14,7 +14,7 @@ import foldRulesSource from './foldRules.ts?sample';
 import panelSource from './MeasuredPanel/MeasuredPanel.tsx?sample';
 import plainFoldSource from './plainFoldScript.ts?sample';
 import accordionsCss from '../Accordions.css?sample';
-import oldWayMotionCss from '../OldWayMotion.css?sample';
+import handBuiltFoldMotionCss from '../HandBuiltFoldMotion.css?sample';
 import '../../Passages.css';
 import '../PartDepth.css';
 
@@ -86,14 +86,14 @@ export const MeasuredHeightPart: FC = () => {
           browser apply the pinned start before it draws. Then it
           takes <code className="monospaced">unmoving</code> off and sets the end, and the
           style sheet slides between the two.</p>
-        <Snippet label="CSS" lines={lines.fromTheExhibit(carve.unit(oldWayMotionCss, '.info-toggle ~ .info-measured.unmoving {'))}/>
+        <Snippet label="CSS" lines={lines.fromTheExhibit(carve.unit(handBuiltFoldMotionCss, '.info-toggle ~ .info-measured.unmoving {'))}/>
       </li>
       <li className="passage">
         <p className="paragraph">The cost was script. The motion needs it, but whether a fold is open does not:
           the checkbox and the style sheet own that, so if the script fails, a fold still opens and closes, at
           once.</p>
         <Snippet label="CSS" lines={lines.fromTheExhibit([
-          ...carve.unit(oldWayMotionCss, ':is(.reveal, .drawer) & .info-measured {'), lines.blank,
+          ...carve.unit(handBuiltFoldMotionCss, ':is(.reveal, .drawer) & .info-measured {'), lines.blank,
           ...carve.unit(accordionsCss, '.info-toggle:not(:checked) ~ .info-measured {')
         ])}/>
       </li>
@@ -202,7 +202,7 @@ export const MeasuredHeightPart: FC = () => {
                 ...carve.between(panelSource, "useLayoutEffect(() => {\n    const measured = panel.current;\n    if (motion.type === 'pinned'", '}, [motion, open]);'), lines.blank,
                 ...carve.unit(panelSource, 'return <section ref={panel}')
               ])}/>
-              <Snippet label="CSS" lines={lines.fromTheExhibit(carve.unit(oldWayMotionCss, '.info-toggle ~ .info-measured.unmoving {'))}/>
+              <Snippet label="CSS" lines={lines.fromTheExhibit(carve.unit(handBuiltFoldMotionCss, '.info-toggle ~ .info-measured.unmoving {'))}/>
             </li>
             <li className="passage">
               <p className="paragraph">A press while the panel moves

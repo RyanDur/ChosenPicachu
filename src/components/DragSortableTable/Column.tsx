@@ -3,7 +3,7 @@ import {classes} from '@components';
 import {useTableRead, useMeasuringRef} from './sortableTable';
 import {selfMeasures} from './measurement';
 import {looks, shares, tableReads} from './model';
-import './Header.css';
+import './ColumnHeader.css';
 
 export const Column: FC<ComponentProps<'th'> & {column: string}> = ({column, className, children, ...th}) => {
   const {sorted, data} = useTableRead(tableReads.columnNamed(column))

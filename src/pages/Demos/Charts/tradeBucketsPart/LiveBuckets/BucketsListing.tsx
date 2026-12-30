@@ -26,7 +26,7 @@ import {useChosenChart} from '../../chosenChart';
 import {HtmlListing} from './HtmlListing';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {chartsBook, maybeDefinitionAddress} from '../../partPages';
-import {pieceRuns} from '../../pieceRuns';
+import {pieceTimings} from '../../pieceTimings';
 
 const drawingPart = chartsBook.drawTheChart;
 
@@ -199,7 +199,7 @@ export const BucketsListing: FC = () => {
   return <><AnnotatedListing heading={listingHeadings.script}>
     <li className="piece muted-rule-above">
       <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(candlesSource, 'export type Candle')}/></code></pre>
-      <PieceNote when={pieceRuns.never}>The type. A
+      <PieceNote when={pieceTimings.never}>The type. A
         candle is one bucket of time: the moment it opened, the first, highest, lowest and last price in it, and how
         much was traded.</PieceNote>
     </li>

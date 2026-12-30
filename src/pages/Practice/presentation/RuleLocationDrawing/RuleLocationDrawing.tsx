@@ -17,7 +17,7 @@ export const RuleLocationDrawing: FC = () =>
     <figcaption className="caption"><strong className="bold">Where a rule lives.</strong> The shared words live
       in <code className="monospaced">src/styles</code>, by concern. A style sheet that only one
       component wears lives in that component’s directory. One that several wear sits above them, as <code
-      className="monospaced">Table.css</code> and <code className="monospaced">Header.css</code> do in <code
+      className="monospaced">Table.css</code> and <code className="monospaced">ColumnHeader.css</code> do in <code
       className="monospaced">DragSortableTable</code>, whose <code className="monospaced">SortMenu</code> wears <code
       className="monospaced">raised-card</code>, a word from <code className="monospaced">surface</code>.
     </figcaption>

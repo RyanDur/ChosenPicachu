@@ -6,7 +6,7 @@ import {foldChange} from './foldChange';
 import {foldRules} from './foldRules';
 import {OpenFoldsContext} from './openFoldsContext';
 import '../Accordions.css';
-import '../OldWayMotion.css';
+import '../HandBuiltFoldMotion.css';
 
 export const ExclusiveMeasuredAccordion: FC<AccordionProps> = ({
   className,
