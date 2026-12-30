@@ -28,7 +28,7 @@ describe('the menu in the top layer, in why the popover wins', () => {
 
     await topLayerExhibit.togglesCardOne();
 
-    expect(await topLayerExhibit.whatTheListDid()).toHaveTextContent('Card one now rises over card two’s edge, and the list stays above both.');
+    expect(await topLayerExhibit.verdict()).toHaveTextContent('Card one now rises over card two’s edge, and the list stays above both.');
   });
 
   test('should say card one’s 9999 has nothing to be compared with, since card two has no z-index, once the reader gives it z-index 9999', async () => {
@@ -118,7 +118,7 @@ describe('the marks in the menu in the top layer, in why the popover wins', () =
   });
 });
 
-const theAnchorComesLater =
+const anchorNote =
   /To place the list against its button we need an anchor, and the steps further down this page use one\.$/;
 
 describe('placing the list, in why the popover wins', () => {
@@ -144,7 +144,7 @@ describe('placing the list, in why the popover wins', () => {
   test('should say the list is in the top corner and card one rises, with both in a copied address', async () => {
     render(<TestApp at={demosAt(topLayerPath, '?demos-card-one-z=9999&demos-list-at=top-corner')}/>);
 
-    expect(await topLayerExhibit.whatTheListDid()).toHaveTextContent('The list opens in the window’s top right ' +
+    expect(await topLayerExhibit.verdict()).toHaveTextContent('The list opens in the window’s top right ' +
       'corner, over the page. Card one now rises over card two’s edge, and the list stays above both.');
   });
 
@@ -153,7 +153,7 @@ describe('placing the list, in why the popover wins', () => {
 
     await topLayerExhibit.placesTheList('top corner');
 
-    expect(await topLayerExhibit.whatTheListDid())
+    expect(await topLayerExhibit.verdict())
       .toHaveTextContent('The list opens in the window’s top right corner, over the page.');
   });
 
@@ -162,7 +162,7 @@ describe('placing the list, in why the popover wins', () => {
 
     await topLayerExhibit.placesTheList('bottom middle');
 
-    expect(await topLayerExhibit.whatTheListDid())
+    expect(await topLayerExhibit.verdict())
       .toHaveTextContent('The list opens at the bottom of the window, centered from side to side.');
   });
 
@@ -171,7 +171,7 @@ describe('placing the list, in why the popover wins', () => {
 
     await topLayerExhibit.placesTheList('bottom corner');
 
-    expect(await topLayerExhibit.whatTheListDid()).toHaveTextContent('The list opens in the window’s bottom left corner.');
+    expect(await topLayerExhibit.verdict()).toHaveTextContent('The list opens in the window’s bottom left corner.');
   });
 
   test('should say how inset placed the list in the top corner, and where the anchor comes', async () => {
@@ -180,7 +180,7 @@ describe('placing the list, in why the popover wins', () => {
     await topLayerExhibit.placesTheList('top corner');
 
     expect(await topLayerExhibit.paragraphOpening('inset moves the box’s edges'))
-      .toHaveTextContent(theAnchorComesLater);
+      .toHaveTextContent(anchorNote);
   });
 
   test('should say how the margin alone placed the list in the bottom middle, and where the anchor comes', async () => {
@@ -189,7 +189,7 @@ describe('placing the list, in why the popover wins', () => {
     await topLayerExhibit.placesTheList('bottom middle');
 
     expect(await topLayerExhibit.paragraphOpening('We leave inset alone and change only the margin.'))
-      .toHaveTextContent(theAnchorComesLater);
+      .toHaveTextContent(anchorNote);
   });
 
   test('should say how two edges placed the list in the bottom corner, and where the anchor comes', async () => {
@@ -198,13 +198,13 @@ describe('placing the list, in why the popover wins', () => {
     await topLayerExhibit.placesTheList('bottom corner');
 
     expect(await topLayerExhibit.paragraphOpening('We name two edges by themselves.'))
-      .toHaveTextContent(theAnchorComesLater);
+      .toHaveTextContent(anchorNote);
   });
 
   test('should say where we meet a list left alone', async () => {
     render(<TestApp at={demosAt(topLayerPath)}/>);
 
-    expect(await topLayerExhibit.whereWeMeetIt())
+    expect(await topLayerExhibit.commonUse())
       .toHaveTextContent('Where we meet it: A notice that belongs to the whole page.');
   });
 
@@ -213,7 +213,7 @@ describe('placing the list, in why the popover wins', () => {
 
     await topLayerExhibit.placesTheList('top corner');
 
-    expect(await topLayerExhibit.whereWeMeetIt())
+    expect(await topLayerExhibit.commonUse())
       .toHaveTextContent('Where we meet it: A banner or a notice in the corner of the window.');
   });
 
@@ -222,7 +222,7 @@ describe('placing the list, in why the popover wins', () => {
 
     await topLayerExhibit.placesTheList('bottom middle');
 
-    expect(await topLayerExhibit.whereWeMeetIt())
+    expect(await topLayerExhibit.commonUse())
       .toHaveTextContent('Where we meet it: A toast, the short message that rises from the bottom of the window.');
   });
 
@@ -231,7 +231,7 @@ describe('placing the list, in why the popover wins', () => {
 
     await topLayerExhibit.placesTheList('bottom corner');
 
-    expect(await topLayerExhibit.whereWeMeetIt())
+    expect(await topLayerExhibit.commonUse())
       .toHaveTextContent('Where we meet it: A help button’s panel, or a cookie notice.');
   });
 
@@ -241,6 +241,6 @@ describe('placing the list, in why the popover wins', () => {
     await topLayerExhibit.placesTheList('left alone');
 
     expect(await topLayerExhibit.placePill('left alone')).toBeChecked();
-    expect(await topLayerExhibit.whatTheListDid()).toHaveTextContent(/It sits in the middle of the window\.$/);
+    expect(await topLayerExhibit.verdict()).toHaveTextContent(/It sits in the middle of the window\.$/);
   });
 });

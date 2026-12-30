@@ -99,20 +99,20 @@ describe('the banner exhibit, in why a fixed banner still loses', () => {
 
   test('should say somewhere else we meet the banner once a bigger number arrives', async () => {
     render(<TestApp at={demosAt(fixedBanner, '?demos-banner=moved-to-the-page')}/>);
-    const onThePage = (await fixedBannerExhibit.whereWeMeetIt()).textContent;
+    const onThePage = (await fixedBannerExhibit.commonUse()).textContent;
 
     await fixedBannerExhibit.stepTo('3 · A bigger number arrives');
 
-    expect(await fixedBannerExhibit.whereWeMeetIt()).not.toHaveTextContent(onThePage ?? '');
+    expect(await fixedBannerExhibit.commonUse()).not.toHaveTextContent(onThePage ?? '');
   });
 
   test('should say somewhere else we meet the banner once it moves to the page', async () => {
     render(<TestApp at={demosAt(fixedBanner)}/>);
-    const inACard = (await fixedBannerExhibit.whereWeMeetIt()).textContent;
+    const inACard = (await fixedBannerExhibit.commonUse()).textContent;
 
     await fixedBannerExhibit.stepTo('2 · Moved to the page');
 
-    expect(await fixedBannerExhibit.whereWeMeetIt()).not.toHaveTextContent(inACard ?? '');
+    expect(await fixedBannerExhibit.commonUse()).not.toHaveTextContent(inACard ?? '');
   });
 
   test('should open the banner exhibit on the step a copied address names', async () => {

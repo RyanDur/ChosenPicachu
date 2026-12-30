@@ -43,7 +43,7 @@ export const bannerPlacementExhibit = (page: Page) => {
       await save.focus();
       await page.keyboard.press('Tab');
     },
-    whatItDid: exhibit.getByRole('status', {name: 'what the banner did', exact: true}),
+    verdict: exhibit.getByRole('status', {name: 'what the banner did', exact: true}),
     saves: async (): Promise<void> => {
       await exhibit.scrollIntoViewIfNeeded();
       await save.click();

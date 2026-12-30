@@ -9,7 +9,7 @@ import {dropAcceptanceExhibit} from '../__test_support/dropAcceptanceExhibit';
 
 const dropAcceptanceAt = 'drag-and-drop/where-it-may-land';
 
-const whyTheItemsLiftOnAnIPhone = 'On an iPhone: the items in this window carry their letter, so you can drag them ' +
+const liftReason = 'On an iPhone: the items in this window carry their letter, so you can drag them ' +
   'here. The code above doesn’t do that yet, so in your own page Safari would drop the item as soon as it is lifted. ' +
   'In part 3 we write the line that does.';
 
@@ -75,7 +75,7 @@ describe('the list that takes a drop', () => {
   test('should keep refusing the drop in the address, so a copied link opens the same way', async () => {
     render(<TestApp at={demosAt(dropAcceptanceAt)}/>);
 
-    await dropAcceptanceExhibit.theItems('refuse the drop');
+    await dropAcceptanceExhibit.choose('refuse the drop');
 
     expect(appAddress.search()).toHaveTextContent('?demos-the-items=refuse');
   });
@@ -100,11 +100,11 @@ describe('the list that takes a drop', () => {
 
   test('should tell how the browser treats the drop in other words once the items refuse it', async () => {
     render(<TestApp at={demosAt(dropAcceptanceAt)}/>);
-    const whenAccepted = (await dropAcceptanceExhibit.how()).textContent;
+    const acceptedWords = (await dropAcceptanceExhibit.how()).textContent;
 
-    await dropAcceptanceExhibit.theItems('refuse the drop');
+    await dropAcceptanceExhibit.choose('refuse the drop');
 
-    expect((await dropAcceptanceExhibit.how()).textContent).not.toBe(whenAccepted);
+    expect((await dropAcceptanceExhibit.how()).textContent).not.toBe(acceptedWords);
   });
 
   test('should keep what the drop handler does out of what a screen reader announces', async () => {
@@ -134,13 +134,13 @@ describe('the list that takes a drop', () => {
   test('should say why the items can be dragged on an iPhone when they accept the drop', async () => {
     render(<TestApp at={demosAt(dropAcceptanceAt)}/>);
 
-    expect(await dropAcceptanceExhibit.onAnIPhone()).toHaveTextContent(whyTheItemsLiftOnAnIPhone);
+    expect(await dropAcceptanceExhibit.onAnIPhone()).toHaveTextContent(liftReason);
   });
 
   test('should say why the items can be dragged on an iPhone when they refuse the drop', async () => {
     render(<TestApp at={demosAt(dropAcceptanceAt, '?demos-the-items=refuse')}/>);
 
-    expect(await dropAcceptanceExhibit.onAnIPhone()).toHaveTextContent(whyTheItemsLiftOnAnIPhone);
+    expect(await dropAcceptanceExhibit.onAnIPhone()).toHaveTextContent(liftReason);
   });
 
   test('should lead from its iPhone line to part 3, which writes the line that gives a drag something to carry', async () => {

@@ -19,7 +19,7 @@ export const clearfixTray = {
   opens: async (): Promise<void> => userEvent.click(within(exhibit()).getByText('Show me the clearfix')),
   closes: async (): Promise<void> => userEvent.click(within(exhibit()).getByText('Close')),
   steps,
-  whatTheParentDid: (): HTMLElement => within(exhibit()).getByRole('status', {name: 'what the parent did'}),
+  verdict: (): HTMLElement => within(exhibit()).getByRole('status', {name: 'what the parent did'}),
   step: (step: Step): HTMLElement => within(steps()).getByRole('radio', {name: step}),
   marks: (): HTMLElement[] => marks(),
   markedWords: (): string[] => exhibitSamples.markedWords(marks()),

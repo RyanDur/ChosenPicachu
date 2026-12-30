@@ -22,7 +22,7 @@ export const pileExhibit = (page: Page) => {
   return {
     isOnTop: (card: Card) => (): Promise<boolean> =>
       drawingOverlap.takesAPressWhereAllMeet(drawn(card), pileCards.map(drawn)),
-    howTheCardsSit: async (): Promise<CardArrangement> => {
+    arrangement: async (): Promise<CardArrangement> => {
       const boxes = await drawingOverlap.boxesOnceAllDrawn(pileCards.map(drawn));
       return boxes.length === 0 ? 'neither' : cardArrangement(boxes);
     },

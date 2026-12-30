@@ -1,6 +1,6 @@
 import {dragExhibit} from '../../__test_support/dragExhibit';
 
-const {choose, resultLine, ...exhibit} = dragExhibit<'refuse the drop' | 'accept the drop',
+const {resultLine, ...exhibit} = dragExhibit<'refuse the drop' | 'accept the drop',
   'The drop handler:' | 'On an iPhone:'>({
   part: 'Where it may land',
   exhibit: 'The list that takes a drop',
@@ -10,7 +10,6 @@ const {choose, resultLine, ...exhibit} = dragExhibit<'refuse the drop' | 'accept
 
 export const dropAcceptanceExhibit = {
   ...exhibit,
-  theItems: choose,
   dropHandler: () => resultLine('The drop handler:'),
   onAnIPhone: () => resultLine('On an iPhone:')
 };

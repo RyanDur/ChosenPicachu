@@ -71,23 +71,23 @@ describe('the question that holds the page, in a modal with the dialog element',
   test('should tell what the dialog did in a line of its own', async () => {
     render(<TestApp at={demosAt(modalDialogPath)}/>);
 
-    expect(await modalDialogExhibit.whatTheDialogDid()).toBeInTheDocument();
+    expect(await modalDialogExhibit.verdict()).toBeInTheDocument();
   });
 
   test('should tell something else in that line once the reader chooses the other way', async () => {
     render(<TestApp at={demosAt(modalDialogPath, '?demos-opens-with=show')}/>);
-    const atShow = (await modalDialogExhibit.whatTheDialogDid()).textContent;
+    const atShow = (await modalDialogExhibit.verdict()).textContent;
     expect(atShow).not.toBe('');
 
     await modalDialogExhibit.opensWith('show-modal');
 
-    expect((await modalDialogExhibit.whatTheDialogDid()).textContent).not.toBe(atShow);
+    expect((await modalDialogExhibit.verdict()).textContent).not.toBe(atShow);
   });
 
   test('should say no command opens a dialog as one more box on the page, so show() still needs script', async () => {
     render(<TestApp at={demosAt(modalDialogPath, '?demos-opens-with=show')}/>);
 
-    expect(await modalDialogExhibit.howTheWayWorks())
+    expect(await modalDialogExhibit.mechanism())
       .toHaveTextContent('No command opens a dialog as one more box on the page, so this way still needs script.');
   });
 
@@ -112,7 +112,7 @@ describe('the question that holds the page, in a modal with the dialog element',
   test('should name show-modal in how the modal way works', async () => {
     render(<TestApp at={demosAt(modalDialogPath)}/>);
 
-    expect(await modalDialogExhibit.howTheWayWorks()).toHaveTextContent('show-modal');
+    expect(await modalDialogExhibit.mechanism()).toHaveTextContent('show-modal');
   });
 
   test('should choose show() when a copied address says so', async () => {

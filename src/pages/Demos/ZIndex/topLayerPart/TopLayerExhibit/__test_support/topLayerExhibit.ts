@@ -18,11 +18,11 @@ export const topLayerExhibit = {
   togglesCardOne: async (): Promise<void> => userEvent.click(await raiseCardOne()),
   placePill,
   placesTheList: async (place: Place): Promise<void> => userEvent.click(await placePill(place)),
-  whatTheListDid: async (): Promise<HTMLElement> =>
+  verdict: async (): Promise<HTMLElement> =>
     within(await exhibitRegion()).getByRole('status', {name: 'what the list did'}),
   comparedWith: async (): Promise<HTMLElement> =>
     within(await exhibitRegion()).getByRole('status', {name: 'Compared with:'}),
-  whereWeMeetIt: async (): Promise<HTMLElement> =>
+  commonUse: async (): Promise<HTMLElement> =>
     within(await exhibitRegion()).getByRole('status', {name: 'Where we meet it:'}),
   paragraphOpening: async (opening: string): Promise<HTMLElement | undefined> =>
     within(await exhibitRegion()).getAllByRole('paragraph')

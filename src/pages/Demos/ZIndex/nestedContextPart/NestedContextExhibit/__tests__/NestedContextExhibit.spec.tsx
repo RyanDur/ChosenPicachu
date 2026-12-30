@@ -54,20 +54,20 @@ describe('why 9999 still loses, on its own page', () => {
   test('should say, on the exhibit’s first step, that card A forms no context yet', async () => {
     render(<TestApp at={demosAt(nestedContextPath)}/>);
 
-    expect(await nestedContextExhibit.whatWasDrawn()).toHaveTextContent(/^Card A forms no context yet\.$/);
+    expect(await nestedContextExhibit.verdict()).toHaveTextContent(/^Card A forms no context yet\.$/);
   });
 
   test('should say, on the exhibit’s second step, that card A is now a context inside the page', async () => {
     render(<TestApp at={demosAt(nestedContextPath, '?demos-nesting=a-context-inside')}/>);
 
-    expect(await nestedContextExhibit.whatWasDrawn()).toHaveTextContent(/^Card A is now a context inside the page\.$/);
+    expect(await nestedContextExhibit.verdict()).toHaveTextContent(/^Card A is now a context inside the page\.$/);
   });
 
   test('an exhibit saved with the old name for its step opens at that step, and reads with the new name', async () => {
     render(<TestApp at={demosAt(nestedContextPath, '?nesting=a-context-inside')}/>);
 
     await waitFor(() => expect(appAddress.search()).toHaveTextContent(/^\?demos-nesting=a-context-inside$/));
-    expect(await nestedContextExhibit.whatWasDrawn()).toHaveTextContent(/^Card A is now a context inside the page\.$/);
+    expect(await nestedContextExhibit.verdict()).toHaveTextContent(/^Card A is now a context inside the page\.$/);
   });
 
   test('should show no menu', async () => {
@@ -105,7 +105,7 @@ describe('a context inside a context, in why 9999 still loses', () => {
     render(<TestApp at={demosAt(nestedContextPath, '?demos-nesting=the-list-outside')}/>);
 
     expect(await nestedContextExhibit.step('4 · The list outside')).toBeChecked();
-    expect(await nestedContextExhibit.whatWasDrawn()).toHaveTextContent(/^The list opens over card B\.$/);
+    expect(await nestedContextExhibit.verdict()).toHaveTextContent(/^The list opens over card B\.$/);
   });
 
   test('should go back to the step before on Back', async () => {

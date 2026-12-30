@@ -134,7 +134,7 @@ describe('the list that makes room', () => {
   test('should keep making room on the drop in the address, so a copied link opens the same way', async () => {
     render(<TestApp at={demosAt(reorderTimingAt)}/>);
 
-    await reorderTimingExhibit.theList('on the drop');
+    await reorderTimingExhibit.choose('on the drop');
 
     expect(appAddress.search()).toHaveTextContent('?demos-makes-room=drop');
   });
@@ -167,7 +167,7 @@ describe('the list that makes room', () => {
     render(<TestApp at={demosAt(reorderTimingAt)}/>);
     const asWeHover = (await reorderTimingExhibit.how()).textContent;
 
-    await reorderTimingExhibit.theList('on the drop');
+    await reorderTimingExhibit.choose('on the drop');
 
     expect((await reorderTimingExhibit.how()).textContent).not.toBe(asWeHover);
   });
@@ -176,7 +176,7 @@ describe('the list that makes room', () => {
     render(<TestApp at={demosAt(reorderTimingAt)}/>);
     const asWeHover = await reorderTimingExhibit.verdict();
 
-    await reorderTimingExhibit.theList('on the drop');
+    await reorderTimingExhibit.choose('on the drop');
 
     expect(await reorderTimingExhibit.verdict()).toBe(asWeHover);
     expect(asWeHover).toHaveTextContent(/^Drag an item across its neighbors: the list holds its shape/);

@@ -22,13 +22,13 @@ export const positionExhibit = (page: Page) => {
   const littlePage = exhibit.getByRole('region', {name: 'The little page', exact: true});
   const positionPills = pillSwitch(page, 'Second’s position is');
   const parentPills = pillSwitch(page, 'And its parent is');
-  const whereSecondWent = exhibit.getByRole('status', {name: 'where Second went', exact: true});
+  const verdict = exhibit.getByRole('status', {name: 'where Second went', exact: true});
   const shownOnceChosen = async (pill: Locator, choose: () => Promise<void>): Promise<void> => {
     await siteFrame(page).hydrated();
     if (await pill.isChecked()) return;
-    const before = await whereSecondWent.textContent() ?? '';
+    const before = await verdict.textContent() ?? '';
     await choose();
-    await whereSecondWent.filter({hasNotText: exactly(before)}).waitFor();
+    await verdict.filter({hasNotText: exactly(before)}).waitFor();
   };
   const wheelsTheLittlePage = async (pixels: number): Promise<void> => {
     await littlePage.hover();
