@@ -22,7 +22,7 @@ type FriendsView = {
   readonly isListed: boolean;
   readonly said: string;
   readonly search: string;
-  readonly opened: FriendPage<Friend>;
+  readonly opened: FriendPage;
   readonly found: readonly Friend[];
   readonly whenRated: (name: string, shown: RatingViews) => ReactNode;
   readonly whenSeen: (name: string, show: (seen: FriendStatus) => ReactNode) => ReactNode;
