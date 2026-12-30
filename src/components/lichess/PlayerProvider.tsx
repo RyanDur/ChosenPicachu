@@ -27,18 +27,18 @@ const signedInOnceSettled = (phase: SignInState): Maybe<boolean> => unions.someC
 export const PlayerProvider: FC<PlayerProviderProps> = ({needs, children}) => {
   const {browser, lichess, returnTo, from, search} = needs;
   const hydrated = useHydration();
-  const [signIn] = useState(() => playerSignIn(browser, needs.hearsOfStorage));
-  const phase = useSyncExternalStore(signIn.subscribe, signIn.now, signIn.now);
+  const [session] = useState(() => playerSignIn(browser, needs.hearsOfStorage));
+  const phase = useSyncExternalStore(session.subscribe, session.now, session.now);
   const signInEnded = useEffectEvent(() => needs.onSignInEnded());
 
-  useEffect(() => signIn.onSignInEnded(() => signInEnded()), [signIn]);
+  useEffect(() => session.onSignInEnded(() => signInEnded()), [session]);
 
   const tripFailed = (failure: TripFailure): void => {
-    signedInOnceSettled(signIn.now()).map(isSignedIn => needs.onTripFailed({...failure, isSignedIn}));
+    signedInOnceSettled(session.now()).map(isSignedIn => needs.onTripFailed({...failure, isSignedIn}));
   };
 
   const comeBack = useEffectEvent(() => {
-    signIn.comesBack(search, {lichess, returnTo}).map(back => {
+    session.comesBack(search, {lichess, returnTo}).map(back => {
       needs.goesBackTo(back.from);
       back.signIn.onFailure(tripFailed);
     });
@@ -47,8 +47,8 @@ export const PlayerProvider: FC<PlayerProviderProps> = ({needs, children}) => {
   useEffect(() => comeBack(), [search]);
 
   const lichessPlayer = useMemo((): LichessPlayer => ({
-    signedInAs: () => unions.someCaseOf(signIn.now(), {signedIn: ({who}): string => who.name}),
-    onSignedOut: signIn.onSignedOut,
+    signedInAs: () => unions.someCaseOf(session.now(), {signedIn: ({who}): string => who.name}),
+    onSignedOut: session.onSignedOut,
     whenSignedIn: show => unions.someCaseOf(phase, {
       signedIn: ({who}): ReactNode => hydrated && show(who)
     }).orElse(null),
@@ -61,32 +61,32 @@ export const PlayerProvider: FC<PlayerProviderProps> = ({needs, children}) => {
       signingIn: (): ReactNode => null,
       signedIn: (): ReactNode => not(hydrated) && show({justNow: false})
     }),
-    leavesForLichess: keep => signIn.leaves({lichess, returnTo, from, keep})
+    leavesForLichess: keep => session.leaves({lichess, returnTo, from, keep})
       .map(address => browser.location.assign(address)),
-    startsComputerGame: terms => signIn.startsComputerGame({...terms, lichess}),
-    playsMove: move => signIn.playsMove({...move, lichess}),
-    resignsGame: id => signIn.resignsGame({id, lichess}),
-    agreesToADraw: id => signIn.agreesToADraw({id, lichess}),
-    declinesADraw: id => signIn.declinesADraw({id, lichess}),
-    saysInTheGame: line => signIn.saysInTheGame({...line, lichess}),
-    followsGame: (game, tell) => signIn.followsGame({...game, lichess}, tell),
-    readsChatWhileWaiting: (chat, tell) => signIn.readsChatWhileWaiting({...chat, lichess}, tell),
-    hearsChallenges: tell => signIn.hearsChallenges({lichess}, tell),
-    acceptsChallenge: id => signIn.acceptsChallenge({id, lichess}),
-    declinesChallenge: (id, reason) => signIn.declinesChallenge({id, lichess, reason}),
-    challengesAFriend: (terms, tell) => signIn.challengesAFriend({...terms, lichess}, tell),
-    listsGames: leaving => signIn.listsGames({lichess, leaving}),
-    friendsPermission: signIn.friendsPermission,
-    listsFriends: leaving => signIn.listsFriends({lichess, leaving}),
-    lastPlayedWith: (friend, leaving) => signIn.lastPlayedWith({lichess, friend, leaving}),
-    seesFriends: (names, leaving) => signIn.seesFriends({lichess, names, leaving}),
-    findsPlayers: (term, leaving) => signIn.findsPlayers({lichess, term, leaving}),
-    ratesPlayers: (names, leaving) => signIn.ratesPlayers({lichess, names, leaving}),
-    followsPlayer: name => signIn.followsPlayer({lichess, name}),
-    signsOut: () => signIn.signsOut(lichess),
+    startsComputerGame: terms => session.startsComputerGame({...terms, lichess}),
+    playsMove: move => session.playsMove({...move, lichess}),
+    resignsGame: id => session.resignsGame({id, lichess}),
+    agreesToADraw: id => session.agreesToADraw({id, lichess}),
+    declinesADraw: id => session.declinesADraw({id, lichess}),
+    saysInTheGame: line => session.saysInTheGame({...line, lichess}),
+    followsGame: (game, tell) => session.followsGame({...game, lichess}, tell),
+    readsChatWhileWaiting: (chat, tell) => session.readsChatWhileWaiting({...chat, lichess}, tell),
+    hearsChallenges: tell => session.hearsChallenges({lichess}, tell),
+    acceptsChallenge: id => session.acceptsChallenge({id, lichess}),
+    declinesChallenge: (id, reason) => session.declinesChallenge({id, lichess, reason}),
+    challengesAFriend: (terms, tell) => session.challengesAFriend({...terms, lichess}, tell),
+    listsGames: leaving => session.listsGames({lichess, leaving}),
+    friendsPermission: session.friendsPermission,
+    listsFriends: leaving => session.listsFriends({lichess, leaving}),
+    lastPlayedWith: (friend, leaving) => session.lastPlayedWith({lichess, friend, leaving}),
+    seesFriends: (names, leaving) => session.seesFriends({lichess, names, leaving}),
+    findsPlayers: (term, leaving) => session.findsPlayers({lichess, term, leaving}),
+    ratesPlayers: (names, leaving) => session.ratesPlayers({lichess, names, leaving}),
+    followsPlayer: name => session.followsPlayer({lichess, name}),
+    signsOut: () => session.signsOut(lichess),
     signsOutOfBoth: () => {
-      signIn.signsOutToLeave(lichess).onComplete(() => browser.location.assign(`${lichess}/logout`));
+      session.signsOutToLeave(lichess).onComplete(() => browser.location.assign(`${lichess}/logout`));
     }
-  }), [browser, from, hydrated, lichess, returnTo, phase, signIn]);
+  }), [browser, from, hydrated, lichess, returnTo, phase, session]);
   return <PlayerContext.Provider value={lichessPlayer}>{children}</PlayerContext.Provider>;
 };
