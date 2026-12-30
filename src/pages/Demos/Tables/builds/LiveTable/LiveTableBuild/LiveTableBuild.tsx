@@ -7,8 +7,7 @@ import {FrameHeardProvider, FrameSourceContext, PendingFrameGate} from '../../..
 import {TableFrame} from '../../../frame/TableFrame';
 import {TradePath} from './TradePath';
 import {worldBuild} from '../../../world';
-import {FrameTradesProvider} from './FrameTradesProvider';
-import {StoreTradesProvider} from './StoreTradesProvider';
+import {FrameTradesProvider, StoreTradesProvider} from './tradesSource';
 import {TradesHeldCount} from './TradesHeldCount';
 import {TableFigure} from '../../../TableFigure';
 import {useLiveSnapshot} from './useLiveSnapshot';
