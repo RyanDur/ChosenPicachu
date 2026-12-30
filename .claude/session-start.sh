@@ -25,6 +25,16 @@ if top=$(git rev-parse --show-toplevel 2>/dev/null) && cd "$top" && [ -f .githoo
   else
     notice="$hooks/pre-push is your own, so the pre-push check that refuses a branch behind origin/main is not installed. Before each push, run git fetch origin +refs/heads/main:refs/remotes/origin/main && { git merge-base --is-ancestor refs/remotes/origin/main <local ref>; case \$? in 0) echo current;; 1) echo behind;; esac; } with <local ref> as the local side of the push (HEAD for HEAD:verify/<issue>) and read the word it prints; no word means the test failed."
   fi
+  unheld=
+  if [ -n "$own" ]; then
+    unheld="is not installed either"
+  elif [ ! -e "$hooks/pre-commit" ] || grep -q 'Work is committed on main' "$hooks/pre-commit"; then
+    mkdir -p "$hooks" && cp .githooks/pre-commit "$hooks/pre-commit" && chmod +x "$hooks/pre-commit" \
+      || unheld="could not be copied to $hooks/pre-commit"
+  else
+    unheld="is not installed, since $hooks/pre-commit is your own"
+  fi
+  [ -z "$unheld" ] || notice="$notice${notice:+ }The check that refuses a commit on no branch $unheld. Before each commit, git branch --show-current must print a branch."
 fi
 command -v direnv >/dev/null || tell "direnv not found, so Node is not pinned to .nvmrc. Install direnv, run direnv allow, and restart the session."
 # direnv writes no export when the inherited DIRENV_* say this .envrc is already loaded, as they do in a terminal with its hook.
