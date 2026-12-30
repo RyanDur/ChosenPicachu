@@ -4,7 +4,7 @@ import type {Locator, Page} from '@playwright/test';
 import {transformWithOxc} from 'vite';
 import {accordions, type Fold} from './accordions';
 
-const listing = fileURLToPath(new URL('../../src/pages/Demos/Accordions/plainFoldScript.ts', import.meta.url));
+const listing = fileURLToPath(new URL('../../src/pages/Demos/Accordions/measuredHeightPart/plainFoldScript.ts', import.meta.url));
 
 const marksEachSlidesEnd = `document.addEventListener('transitionend', ({target, propertyName}) => {
   if (propertyName !== 'height') return;

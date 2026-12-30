@@ -1,0 +1,19 @@
+import {FC} from 'react';
+import {classes} from '@components';
+import {AccordionProps} from '../exhibitFolds';
+import '../Accordions.css';
+
+export const InclusiveToggleAccordion: FC<AccordionProps> = ({
+  className,
+  folds
+}) => <section className={classes.of('inclusive-toggle-accordion', className)}>
+  <ul className="new-accordion">
+    {folds.map(({heading, story}) =>
+      <li key={heading}>
+        <details className="fold">
+          <summary className="info-label opening-arrow inverse-filled attentive field-outlined corner-after">{heading}</summary>
+          <p className="info"><span className="fold-text">{story}</span></p>
+        </details>
+      </li>)}
+  </ul>
+</section>;

@@ -1,58 +1,40 @@
-import {FC, ReactNode} from 'react';
+import {FC} from 'react';
+import {FoldType} from '../../readerSettings';
 import {useControls} from '../../readerSettings/useControls';
 import {Exhibit} from '../../Exhibit';
-import {FoldType} from '../../readerSettings';
-import {carve, Line, lines, Sample} from '@components/samples';
-import {InkedLines} from '@components/samples/InkedLines';
+import {Sample} from '@components/samples';
 import {MdnLink} from '@components/MdnLink';
-import {NumberedListing, NumberedNote} from '../../tutorial/NumberedListing';
-import inclusiveDetailsSource from '../InclusiveDetails.tsx?sample';
-import exclusiveDetailsSource from '../ExclusiveDetails.tsx?sample';
-import {InclusiveDetails} from '../InclusiveDetails';
-import {ExclusiveDetails} from '../ExclusiveDetails';
+import {NumberedListing, NumberedNote, Numbering} from './NumberedListing';
+import inclusiveDetailsSource from './InclusiveDetails.tsx?sample';
+import exclusiveDetailsSource from './ExclusiveDetails.tsx?sample';
+import {InclusiveDetails} from './InclusiveDetails';
+import {ExclusiveDetails} from './ExclusiveDetails';
 import {accordionParts} from '../partPages';
 import {PartsLayout} from '../../PartsLayout';
-import {FoldTypeDial} from '../FoldTypeDial';
+import {FoldTypeDial} from '../foldDials';
 import {tabHeadings} from '../tabHeadings';
 import '../../Passages.css';
 import './AccordionsTab.css';
 
-type HtmlAloneBuild = {
+type ExhibitListing = {
   readonly source: Sample;
-  readonly listedLines: readonly Line[];
-  readonly notes: ReactNode;
+  readonly numbered: readonly Numbering[];
 };
 
-const listedFolds = (source: Sample): Line[] => carve.between(source, '<ul>', '</ul>');
-
-const theDetailsNote = <NumberedNote value={1}>A <MdnLink path="Web/HTML/Element/details"
-  className="inverse-signpost">details</MdnLink> element holds a <MdnLink path="Web/HTML/Element/summary"
-  className="inverse-signpost">summary</MdnLink> and the content it hides.</NumberedNote>;
-
-const theSummaryNote = <NumberedNote value={2}>The summary is the bar. Press one and the browser shows the
-  rest.</NumberedNote>;
-
-const htmlAloneBuilds: Record<FoldType, HtmlAloneBuild> = {
+const exhibitListings: Record<FoldType, ExhibitListing> = {
   inclusive: {
     source: inclusiveDetailsSource,
-    listedLines: lines.numbered(lines.numbered(listedFolds(inclusiveDetailsSource), '<details open>', [1]),
-      '<summary>basalt', [2]),
-    notes: <>{theDetailsNote}{theSummaryNote}</>
+    numbered: [{piece: '<details open>', noteNumbers: [1]}, {piece: '<summary>basalt', noteNumbers: [2]}]
   },
   exclusive: {
     source: exclusiveDetailsSource,
-    listedLines: lines.numbered(lines.numbered(listedFolds(exclusiveDetailsSource), '<details name', [1, 3]),
-      '<summary>basalt', [2]),
-    notes: <>{theDetailsNote}{theSummaryNote}
-      <NumberedNote value={3}>Details that share a <MdnLink path="Web/HTML/Element/details#name"
-        className="inverse-signpost">name</MdnLink> close one another. It needs no CSS and no script.</NumberedNote>
-    </>
+    numbered: [{piece: '<details name', noteNumbers: [1, 3]}, {piece: '<summary>basalt', noteNumbers: [2]}]
   }
 };
 
 export const AccordionsTab: FC = () => {
   const {foldType} = useControls();
-  const {source: htmlAloneSource, listedLines, notes} = htmlAloneBuilds[foldType];
+  const {source, numbered} = exhibitListings[foldType];
   return <PartsLayout>
     <header className="tab-introduction accordions-opening">
       <p className="paragraph">This tab builds an accordion: a list of parts, each with a bar you press to show or hide
@@ -87,9 +69,14 @@ export const AccordionsTab: FC = () => {
             and hold nothing.</p>
         </li>
       </ol>
-      <NumberedListing heading="HTML · the exhibit’s source" source={htmlAloneSource}>
-        <pre className="snippet listing"><code><InkedLines label="HTML" lines={listedLines}/></code></pre>
-        <ol className="notes field-inverse-filled inverse-ink">{notes}</ol>
+      <NumberedListing heading="HTML · the exhibit’s source" source={source} numbered={numbered}>
+        <NumberedNote value={1}>A <MdnLink path="Web/HTML/Element/details"
+          className="inverse-signpost">details</MdnLink> element holds a <MdnLink path="Web/HTML/Element/summary"
+          className="inverse-signpost">summary</MdnLink> and the content it hides.</NumberedNote>
+        <NumberedNote value={2}>The summary is the bar. Press one and the browser shows the rest.</NumberedNote>
+        {foldType === 'exclusive' && <NumberedNote value={3}>Details that share a <MdnLink
+          path="Web/HTML/Element/details#name" className="inverse-signpost">name</MdnLink> close one another. It needs
+          no CSS and no script.</NumberedNote>}
       </NumberedListing>
       <ol className="passages raised-card padded">
         <li className="passage">

@@ -6,18 +6,12 @@ import {places} from '@navigation/searchParams';
 import {demoTab, Tabs} from '@pages/Demos/tab';
 import {useShownPart} from './useShownPart';
 import {AccordionPart, accordionParts, BookPart} from './partPages';
-import {MaxHeightGuessPart} from './MaxHeightGuessPart';
-import {MeasuredHeightPart} from './MeasuredHeightPart';
-import {PlatformPart} from './PlatformPart';
-import {SlidingFoldPart} from './SlidingFoldPart';
-import {RememberedFoldPart} from './RememberedFoldPart';
-import {FoldMotionDial} from './FoldMotionDial';
-import {FoldTypeDial} from './FoldTypeDial';
-import {RememberedFoldIntroduction} from './RememberedFoldIntroduction';
-import {MaxHeightGuessIntroduction} from './MaxHeightGuessIntroduction';
-import {MeasuredHeightIntroduction} from './MeasuredHeightIntroduction';
-import {PlatformIntroduction} from './PlatformIntroduction';
-import {SlidingFoldIntroduction} from './SlidingFoldIntroduction';
+import {MaxHeightGuessIntroduction, MaxHeightGuessPart} from './maxHeightGuessPart';
+import {MeasuredHeightIntroduction, MeasuredHeightPart} from './measuredHeightPart';
+import {PlatformIntroduction, PlatformPart} from './platformPart';
+import {SlidingFoldIntroduction, SlidingFoldPart} from './slidingFoldPart';
+import {RememberedFoldIntroduction, RememberedFoldPart} from './rememberedFoldPart';
+import {FoldMotionDial, FoldTypeDial} from './foldDials';
 
 type PartContents = {
   readonly introduction: ReactNode;

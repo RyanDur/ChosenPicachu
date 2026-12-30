@@ -256,8 +256,8 @@ describe('the exhibit’s source', () => {
 
     const listing = listings.headed(await explanation.part(source), listingHeading);
 
-    expect(listings.sourceLink(listing)).toEqual(['Accordions/ExclusiveDetails.tsx on GitHub',
-      expect.stringMatching(/\/src\/pages\/Demos\/Accordions\/ExclusiveDetails\.tsx$/)]);
+    expect(listings.sourceLink(listing)).toEqual(['AccordionsTab/ExclusiveDetails.tsx on GitHub',
+      expect.stringMatching(/\/src\/pages\/Demos\/Accordions\/AccordionsTab\/ExclusiveDetails\.tsx$/)]);
   });
 
   test('should, with inclusive chosen, give each number in the listing a note under it', async () => {
@@ -273,8 +273,8 @@ describe('the exhibit’s source', () => {
 
     const listing = listings.headed(await explanation.part(source), listingHeading);
 
-    expect(listings.sourceLink(listing)).toEqual(['Accordions/InclusiveDetails.tsx on GitHub',
-      expect.stringMatching(/\/src\/pages\/Demos\/Accordions\/InclusiveDetails\.tsx$/)]);
+    expect(listings.sourceLink(listing)).toEqual(['AccordionsTab/InclusiveDetails.tsx on GitHub',
+      expect.stringMatching(/\/src\/pages\/Demos\/Accordions\/AccordionsTab\/InclusiveDetails\.tsx$/)]);
   });
 
   test('should, with exclusive chosen, link name to MDN in note 3, on the shared name', async () => {

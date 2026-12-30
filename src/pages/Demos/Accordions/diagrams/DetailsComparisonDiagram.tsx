@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {Arrow, Diagram, LabeledBox} from '../../tutorial/drawing';
 import {useControls} from '../../readerSettings/useControls';
-import {foldInput} from '../foldInput';
+import {foldInput} from '../exhibitFolds';
 
 export const DetailsComparisonDiagram: FC = () => {
   const input = foldInput.of(useControls().foldType);
