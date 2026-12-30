@@ -296,6 +296,22 @@ describe('a move Lichess does not take', () => {
     expect(signIn.saysIfAny('Your Lichess sign-in has ended. Sign in again.')).toBeNull();
   });
 
+  test('should not say the sign-in has ended when the player signed out before Lichess refused the move', async () => {
+    const {sending} = await opensBoard();
+    signIn.accessTaken();
+    await chessGame.whitePlays();
+    await sending.sentInAll(1);
+    await signIn.opensAccount();
+    await signIn.signsOut();
+
+    await sending.refuses(401);
+
+    await signIn.goesTo('Home');
+    await signIn.goesTo('Games');
+    await signIn.opener();
+    expect(signIn.saysIfAny('Your Lichess sign-in has ended. Sign in again.')).toBeNull();
+  });
+
   test('should say the sign-in has ended when Lichess no longer takes it', async () => {
     const {sending} = await opensBoard();
     await chessGame.whitePlays();

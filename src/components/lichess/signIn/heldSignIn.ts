@@ -14,7 +14,7 @@ export type SignInState =
   | {readonly type: 'justSignedOut'}
   | SignedIn;
 
-type Player = {readonly signInState: SignInState; readonly answered?: string; readonly refusedToken?: string};
+type Player = {readonly signInState: SignInState; readonly answered?: string; readonly endedToken?: string};
 
 // a tab hears no `storage` event for what it wrote itself
 const lichessAnswered = 'lichess-answered';
@@ -25,9 +25,9 @@ const signingIn: SignInState = {type: 'signingIn'};
 const signInStateFrom = (signIn: Maybe<KeptSignIn>, otherwise: SignInState): SignInState =>
   signIn.map((who): SignInState => ({type: 'signedIn', who, isApproving: false})).orElse(otherwise);
 
-const left = (signInState: SignInState): SignInState => unions.someCaseOf(signInState, {
-  signedIn: (): SignInState => ({type: 'justSignedOut'})
-}).orElse(signedOut);
+const left = (held: Player): Player => unions.someCaseOf(held.signInState, {
+  signedIn: ({who}): Player => ({...held, signInState: {type: 'justSignedOut'}, endedToken: who.token})
+}).orElse({...held, signInState: signedOut});
 
 const approving = (signInState: SignInState): SignInState => unions.someCaseOf(signInState, {
   signedIn: (signedIn): SignInState => ({...signedIn, isApproving: true})
@@ -53,10 +53,10 @@ const playerAfter = reducers.from<Player, SignInChange>({
   started: (held): Player => ({...held, signInState: signingIn}),
   approvalStarted: (held): Player => ({...held, signInState: approving(held.signInState)}),
   settled: (held, {signIn}): Player => ({...held, signInState: signInStateFrom(signIn, signedOut)}),
-  signedOut: (held): Player => ({...held, signInState: left(held.signInState)}),
+  signedOut: left,
   reread: (held, {signIn}): Player => ({...held, signInState: reread(held.signInState, signIn, signedOut)}),
   ended: (held, {signIn, refusedToken}): Player =>
-    ({...held, signInState: reread(held.signInState, signIn, signingIn), refusedToken})
+    ({...held, signInState: reread(held.signInState, signIn, signingIn), endedToken: refusedToken})
 });
 
 export type HeldSignIn = {
@@ -100,10 +100,8 @@ export const heldSignIn = (
       if (signInState !== previous.signInState) unions.someCaseOf(signInState, {justSignedOut: (): void => heard()});
     }),
     onSignInEnded: heard => player.subscribe((previous, current) => {
-      const {signInState, refusedToken} = current();
-      if (refusedToken !== previous.refusedToken) unions.someCaseOf(signInState, {
-        signedOut: (): void => heard(), justSignedOut: (): void => heard()
-      });
+      const {signInState, endedToken} = current();
+      if (endedToken !== previous.endedToken) unions.someCaseOf(signInState, {signedOut: (): void => heard()});
     }),
     subscribe: changed => {
       const stopHearing = player.subscribe(() => changed());
