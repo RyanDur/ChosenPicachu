@@ -32,3 +32,7 @@ A word goes here when someone has mistaken it, or when a rename retires it. The 
 | station | Demos | `part`. The code that moves an old link still has the word, because saved addresses hold it. |
 | door | Gallery | `museum` |
 | plain TypeScript | Market | “TypeScript alone”. The code stays in `plainTypeScript`. |
+| opponents | Lichess | `pairing`, for who plays whom. |
+| seat | Lichess | `sign-in state`, for where a sign-in has got to. A seat there is a side of the board. |
+| address | Lichess | `reference`, for what names a game or a challenge. An address there is a URL. |
+| handler | Lichess | `listener`, for what hears a stream or its lines, and `subscription`, for how a chat is followed. |
