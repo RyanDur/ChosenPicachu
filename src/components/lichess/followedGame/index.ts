@@ -1,7 +1,7 @@
 export {followedChat} from './followedChat';
-export type {WhyNotWhole} from './followedChat';
+export type {ChatReadFailure} from './followedChat';
 export {gameChat} from './gameChat';
-export type {ChatLine, Names, Said} from './gameChat';
+export type {ChatLine, Names, NamedLine} from './gameChat';
 export {gameStream} from './gameStream';
 export type {Chat, GameNews} from './gameStream';
-export type {WhyLinesMissing} from './whyLinesMissing';
+export type {MissingLinesReason} from './missingLinesReason';

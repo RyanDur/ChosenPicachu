@@ -16,7 +16,7 @@ export type Standing = {
   readonly drawOfferedBy?: Side;
 };
 
-type Told = {
+type LichessGameState = {
   readonly moves: string;
   readonly status: string;
   readonly winner?: Side;
@@ -59,15 +59,17 @@ const said = schema.object({
   required: {type: schema.literal('chatLine'), username: schema.literal('lichess'), text: schema.string}
 });
 
-const timeLeftIn = ({wtime, btime}: Told): Maybe<TimeLeft> =>
+const timeLeftIn = ({wtime, btime}: LichessGameState): Maybe<TimeLeft> =>
   maybe(wtime).and(maybe(btime)).map(([white, black]) => ({white, black}));
 
-const drawOfferIn = ({wdraw, bdraw}: Told): Maybe<Side> => {
+const drawOfferIn = ({wdraw, bdraw}: LichessGameState): Maybe<Side> => {
   if (wdraw === true) return some<Side>('white');
   return bdraw === true ? some<Side>('black') : nothing();
 };
 
-const standing = ({moves, ...told}: Told): Maybe<Standing> => uciMoves.readFrom(moves).map((read): Standing => {
+const standing = (
+  {moves, ...told}: LichessGameState
+): Maybe<Standing> => uciMoves.readFrom(moves).map((read): Standing => {
   const toMove = game.turn(game.comeBackTo({moves: read}));
   return {
     moves: read,
@@ -91,9 +93,9 @@ const isBetweenOthers = (line: string, player: string): boolean => jsonText.read
   .map(game => opponents.sittingIn(game, player).map(() => false).orElse(true))
   .orElse(false);
 
-type Unopened = 'notStandard' | 'notFound' | 'unreadable';
+type UnopenedReason = 'notStandard' | 'notFound' | 'unreadable';
 
-const whyNotOpened = (line: string, player: string): Unopened => {
+const unopenedReason = (line: string, player: string): UnopenedReason => {
   if (isNotStandard(line)) return 'notStandard';
   return isBetweenOthers(line, player) ? 'notFound' : 'unreadable';
 };
@@ -105,4 +107,4 @@ const declining = new Map<string, Side>([['White declines draw', 'white'], ['Bla
 const whoDeclinedIn = (line: string): Maybe<Side> =>
   jsonText.readBy(said)(line).mBind(({text}) => maybe(declining.get(text)));
 
-export const gameLines = {isFirst, firstIn, whyNotOpened, nextIn, whoDeclinedIn};
+export const gameLines = {isFirst, firstIn, unopenedReason, nextIn, whoDeclinedIn};

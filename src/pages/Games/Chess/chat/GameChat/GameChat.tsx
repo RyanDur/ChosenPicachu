@@ -1,13 +1,13 @@
 import {FC} from 'react';
 import {has, is, maybe, not} from '@ryandur/sand';
 import {classes} from '@components';
-import {Chat, WhyLinesMissing} from '@components/lichess/followedGame';
+import {Chat, MissingLinesReason} from '@components/lichess/followedGame';
 import {useChessGame} from '../../game';
 import {ChatForm} from './ChatForm';
 import {useGameChat} from '../useGameChat';
 import './GameChat.css';
 
-const missingSaid: Record<WhyLinesMissing, string> = {
+const missingSaid: Record<MissingLinesReason, string> = {
   busy: 'Lichess is busy, so earlier lines may be missing.',
   silent: 'Lichess did not answer, so earlier lines may be missing.',
   unreadable: 'Lichess sent something unreadable, so earlier lines may be missing.'
@@ -42,8 +42,8 @@ export const GameChat: FC = () => {
       <section role="log" aria-label={`Chat with ${opponent}`} tabIndex={0}
         className="chat-log club-outlined focus-ringed">
         {not(lines.length || has(missing) || isNotReadYet) && <p className="paragraph muted-ink">Nothing said yet.</p>}
-        {is(lines.length) && <ol className="chat-lines">{lines.map(({by, text, learned}) =>
-          <li key={learned} className={classes.of('chat-line', speakerLook[by])}>
+        {is(lines.length) && <ol className="chat-lines">{lines.map(({by, text, number}) =>
+          <li key={number} className={classes.of('chat-line', speakerLook[by])}>
             <p className="caption bold ink">{nameOf[by](opponent)}</p>
             <p className="paragraph">{text}</p>
           </li>)}</ol>}

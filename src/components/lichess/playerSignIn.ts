@@ -12,7 +12,7 @@ import {
   challenge, ChallengeNews, challengeAnswers, DeclineReason, AnswerFailure, ChallengesNews, incomingChallenges
 } from './challenges';
 import {onlineGame, StartedGame, StartFailure, GameActionFailure} from './onlineGame';
-import {followedChat, WhyNotWhole, gameStream, GameNews, ChatLine, gameChat, Names, Said} from './followedGame';
+import {followedChat, ChatReadFailure, gameStream, GameNews, ChatLine, gameChat, Names, NamedLine} from './followedGame';
 import {
   FriendsListed, friendsOnLichess, NowByName, WhyNoFriends, WhyNotFollowed, WhyNotSeen, playersOnLichess, RatedByName,
   WhyNotFound
@@ -314,13 +314,13 @@ export const playerSignIn = (browser: Browser, hearsOfStorage: (tell: () => void
   // Lichess leaves chat out of a child's game stream; its /chat answer does not check
   const readsChat = (
     {following: {id, lichess}, tell, leaving}: Waiting
-  ): Result.Async<readonly Said[], WhyNotWhole | 'withheld'> => isAChilds(lichess)
+  ): Result.Async<readonly NamedLine[], ChatReadFailure | 'withheld'> => isAChilds(lichess)
     .onSuccess(isTheChilds => {
       if (not(isTheChilds || leaving.aborted)) tell({type: 'chatAskedFor'});
     })
     .mBind(isTheChilds => isTheChilds
-      ? asyncFailure<WhyNotWhole | 'withheld', readonly Said[]>('withheld')
-      : readsAsThePlayer<readonly Said[], ReadFailure>(({token}) =>
+      ? asyncFailure<ChatReadFailure | 'withheld', readonly NamedLine[]>('withheld')
+      : readsAsThePlayer<readonly NamedLine[], ReadFailure>(({token}) =>
         gameChat.read({lichessRequests, lichess, token, id, leaving})));
 
   const readsTheChatOnce = ({following, tell, leaving}: Waiting, names: Names): void => followedChat({

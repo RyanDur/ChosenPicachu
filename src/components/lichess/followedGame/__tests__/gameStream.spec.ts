@@ -6,18 +6,18 @@ import {chatLines} from '../../__test_support/chatLines';
 import {lichessChat} from '../../__test_support/lichessChat';
 import {lichessGame} from '../../__test_support/lichessGame';
 import {gameStream, GameNews} from '../gameStream';
-import {Said} from '../gameChat';
+import {NamedLine} from '../gameChat';
 import {minuteOfRest, requests} from '../../requestQueue';
 
 const lichess = 'https://lichess.test';
 const aSecond = 1000;
 
-type ReadsChat = () => Result.Async<readonly Said[], 'withheld'>;
+type ReadsChat = () => Result.Async<readonly NamedLine[], 'withheld'>;
 
 const withheld: ReadsChat = () => asyncFailure('withheld');
 
 const notYetAnswered: ReadsChat = () =>
-  asyncResult(new Promise<readonly Said[]>(() => undefined)).or(() => withheld());
+  asyncResult(new Promise<readonly NamedLine[]>(() => undefined)).or(() => withheld());
 
 const follows = (rest = minuteOfRest(), readsChat = notYetAnswered) => {
   const news: GameNews[] = [];
@@ -553,7 +553,7 @@ describe('following a game on Lichess', () => {
   });
 
   describe('what is said in it', () => {
-    const saysBefore = (...lines: readonly Said[]) => {
+    const saysBefore = (...lines: readonly NamedLine[]) => {
       const asked: string[] = [];
       const readsChat: ReadsChat = () => {
         asked.push('asked');
@@ -630,9 +630,9 @@ describe('following a game on Lichess', () => {
     });
 
     test('should be told of a finished game after its stream is let go', async () => {
-      const answers: ((lines: readonly Said[]) => void)[] = [];
+      const answers: ((lines: readonly NamedLine[]) => void)[] = [];
       const {news} = await opensAgainstAPerson(
-        () => asyncResult(new Promise<readonly Said[]>(resolve => answers.push(resolve))).or(() => withheld()),
+        () => asyncResult(new Promise<readonly NamedLine[]>(resolve => answers.push(resolve))).or(() => withheld()),
         {status: 'resign', winner: 'black'}
       );
       await vi.waitFor(() => expect(answers).toHaveLength(1));
@@ -643,9 +643,9 @@ describe('following a game on Lichess', () => {
     });
 
     test('should not be told once nobody follows', async () => {
-      const answers: ((lines: readonly Said[]) => void)[] = [];
+      const answers: ((lines: readonly NamedLine[]) => void)[] = [];
       const {news, stops} = await opensAgainstAPerson(
-        () => asyncResult(new Promise<readonly Said[]>(resolve => answers.push(resolve))).or(() => withheld())
+        () => asyncResult(new Promise<readonly NamedLine[]>(resolve => answers.push(resolve))).or(() => withheld())
       );
       await vi.waitFor(() => expect(answers).toHaveLength(1));
       stops();

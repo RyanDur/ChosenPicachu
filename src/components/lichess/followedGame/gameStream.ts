@@ -4,14 +4,14 @@ import {unions} from '@components/unions';
 import {HTTPError} from '@transport';
 import {TimeLeft} from '@components/chess/clock';
 import {pieces, Side} from '@components/chess';
-import {followedChat, WhyNotWhole} from './followedChat';
-import {FollowingChange, followingChange} from './followingChange';
-import {ChatLine, gameChat, Said} from './gameChat';
+import {followedChat, ChatReadFailure} from './followedChat';
+import {FollowedGameChange, followedGameChange} from './followedGameChange';
+import {ChatLine, gameChat, NamedLine} from './gameChat';
 import {gameLines, Standing} from './gameLines';
 import {Rest} from '../requestQueue';
 import {LineVerdict, openStream, LagReason} from '../openStream';
 import {Opponents} from '../opponents';
-import {WhyLinesMissing} from './whyLinesMissing';
+import {MissingLinesReason} from './missingLinesReason';
 
 export type Position = {readonly type: 'position'} & Opponents & Standing;
 
@@ -25,7 +25,7 @@ type FollowedBy = {readonly type: 'followedBy'; readonly tab: 'this' | 'another'
 
 export type Chat = {
   readonly lines: readonly ChatLine[];
-  readonly missing?: WhyLinesMissing;
+  readonly missing?: MissingLinesReason;
   readonly isAwaited?: boolean;
   readonly isNotReadYet?: boolean;
 };
@@ -38,23 +38,23 @@ type ChatWithheld = {readonly type: 'chatWithheld'};
 
 export type GameNews = Position | ChatTold | ChatAskedFor | ChatWithheld | FellBehind | GameGone | FollowedBy;
 
-type Asked = {
+type GameStreamRequest = {
   readonly lichess: string;
   readonly token: string;
   readonly player: string;
   readonly id: string;
   readonly rest: Rest;
-  readonly readsChat: (leaving: AbortSignal) => Result.Async<readonly Said[], WhyNotWhole | 'withheld'>;
+  readonly readsChat: (leaving: AbortSignal) => Result.Async<readonly NamedLine[], ChatReadFailure | 'withheld'>;
   readonly shown: () => readonly ChatLine[];
 };
 
-type Following = {readonly opponents: Maybe<Opponents>; readonly lastHeard: Maybe<Standing>};
+type FollowedGame = {readonly opponents: Maybe<Opponents>; readonly lastHeard: Maybe<Standing>};
 
-const initial: Following = {opponents: nothing(), lastHeard: nothing()};
+const initial: FollowedGame = {opponents: nothing(), lastHeard: nothing()};
 
-const reduce = reducers.from<Following, FollowingChange>({
-  opened: (following, {opponents}): Following => ({...following, opponents: some(opponents)}),
-  stood: (following, {standing}): Following => ({...following, lastHeard: some(standing)})
+const reduce = reducers.from<FollowedGame, FollowedGameChange>({
+  opened: (followed, {opponents}): FollowedGame => ({...followed, opponents: some(opponents)}),
+  stood: (followed, {standing}): FollowedGame => ({...followed, lastHeard: some(standing)})
 });
 
 const goneFor: Partial<Record<HTTPError, GameGone>> = {
@@ -65,19 +65,19 @@ const goneFor: Partial<Record<HTTPError, GameGone>> = {
 };
 
 const listen = (
-  {lichess, token, player, id, rest, readsChat, shown}: Asked, tell: (news: GameNews) => void
+  {lichess, token, player, id, rest, readsChat, shown}: GameStreamRequest, tell: (news: GameNews) => void
 ): () => void => {
-  const following = store<Following, FollowingChange>({slice: {initial, reduce}});
+  const followed = store<FollowedGame, FollowedGameChange>({slice: {initial, reduce}});
   const lettingGo = new AbortController();
 
-  const personAcross = (): Maybe<string> => following.state.opponents
+  const personAcross = (): Maybe<string> => followed.state.opponents
     .mBind(({opponent}) => unions.someCaseOf(opponent, {person: ({name}): Maybe<string> => maybe(name)}))
     .mBind(name => name);
 
   const chat = followedChat({
     reads: readsChat,
-    tell: ({lines, ...heard}) => void personAcross().map(opponent =>
-      tell({type: 'chat', lines: gameChat.between({player, opponent}, lines), ...heard})),
+    tell: ({lines, ...news}) => void personAcross().map(opponent =>
+      tell({type: 'chat', lines: gameChat.between({player, opponent}, lines), ...news})),
     withheld: () => tell({type: 'chatWithheld'}),
     leaving: lettingGo.signal
   });
@@ -89,7 +89,7 @@ const listen = (
 
   const stands = (opponents: Opponents, standing: Standing): LineVerdict => {
     const {moves, ending, timeLeft, drawOfferedBy} = standing;
-    following.dispatch(followingChange.stood({standing}));
+    followed.dispatch(followedGameChange.stood({standing}));
     // a game without a clock, or with days for a move, comes with times that say nothing
     const onTheClock = maybe(opponents.clock).and(maybe(timeLeft))
       .mBind(([clock, left]) => unions.someCaseOf(clock, {wholeGame: (): TimeLeft => left}));
@@ -98,7 +98,7 @@ const listen = (
   };
 
   const declined = (opponents: Opponents, by: Side): void => {
-    following.state.lastHeard
+    followed.state.lastHeard
       .mBind(standing => maybe(standing.drawOfferedBy === pieces.otherSide(by) ? standing : undefined))
       .map(({moves}) => stands(opponents, {moves}));
   };
@@ -106,21 +106,21 @@ const listen = (
   const hears = (line: string): LineVerdict => {
     if (gameLines.isFirst(line)) return gameLines.firstIn(line, player).either(
       ({side, opponent, clock, ...standing}): LineVerdict => {
-        following.dispatch(followingChange.opened({opponents: {side, opponent, clock}}));
+        followed.dispatch(followedGameChange.opened({opponents: {side, opponent, clock}}));
         personAcross().map(opponent => chat.opened(gameChat.saidBy({player, opponent}, shown())));
         return stands({side, opponent, clock}, standing) === 'ends' ? 'ends' : 'settles';
       },
       (): LineVerdict => {
-        tell({type: gameLines.whyNotOpened(line, player)});
+        tell({type: gameLines.unopenedReason(line, player)});
         return 'ends';
       }
     );
     personAcross().and(gameChat.saidIn(line))
       .mBind(([opponent, said]) => maybe(gameChat.isSaidBy({player, opponent}, said) ? said : undefined))
       .map(said => chat.hears(said));
-    const heard = following.state.opponents.and(gameLines.nextIn(line))
+    const heard = followed.state.opponents.and(gameLines.nextIn(line))
       .map(([opponents, standing]) => stands(opponents, standing));
-    following.state.opponents.and(gameLines.whoDeclinedIn(line)).map(([opponents, by]) => declined(opponents, by));
+    followed.state.opponents.and(gameLines.whoDeclinedIn(line)).map(([opponents, by]) => declined(opponents, by));
     return heard.orElse('goes on');
   };
 

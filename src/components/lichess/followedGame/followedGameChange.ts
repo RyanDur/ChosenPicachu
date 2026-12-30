@@ -5,11 +5,11 @@ import {Opponents} from '../opponents';
 type Opened = {readonly type: 'opened'; readonly opponents: Opponents};
 type Stood = {readonly type: 'stood'; readonly standing: Standing};
 
-export type FollowingChange = Opened | Stood;
+export type FollowedGameChange = Opened | Stood;
 
-const change = actions.creatorsOf<FollowingChange>();
+const change = actions.creatorsOf<FollowedGameChange>();
 
-export const followingChange = {
+export const followedGameChange = {
   opened: change('opened'),
   stood: change('stood')
 };
