@@ -8,7 +8,7 @@ import {useSuggestions} from '@pages/Gallery/Search';
 import {opening} from '@pages/Gallery/opening';
 import {pages} from '@pages/Gallery/pages';
 import {numberField} from '@pages/Gallery/numberField';
-import {useOnTheGallery} from '@pages/Gallery/useOnTheGallery';
+import {useOnTheGallery} from '@pages/Gallery/galleryLinks';
 import {limits} from '@pages/Gallery/limits';
 import {SettingsExitContext} from './settingsExitContext';
 import {settingsFields} from './settingsFields';
