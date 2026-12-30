@@ -113,11 +113,11 @@ describe('the clearfix tray, in where Second goes', () => {
   test('should say the parent collapses to a line once its children float', async () => {
     render(<TestApp at={demosAt(positionPath, '?demos-second-position=absolute&demos-clearfix=in-the-flow')}/>);
     await explanation.part(title);
-    expect(clearfixTray.verdict()).toHaveTextContent(/^The parent wraps First and Second\.$/);
+    expect(clearfixTray.parentStatus()).toHaveTextContent(/^The parent wraps First and Second\.$/);
 
     await clearfixTray.stepsTo('2 · Float');
 
-    expect(clearfixTray.verdict()).toHaveTextContent(
+    expect(clearfixTray.parentStatus()).toHaveTextContent(
       /^The parent collapses to a line\. First and Second hang outside it, and the rest of the page slides up under them\.$/);
   });
 
@@ -127,7 +127,7 @@ describe('the clearfix tray, in where Second goes', () => {
 
     await clearfixTray.stepsTo('3 · The clearfix');
 
-    expect(clearfixTray.verdict()).toHaveTextContent(
+    expect(clearfixTray.parentStatus()).toHaveTextContent(
       /^The parent holds its floats again, with one more rule and an unseen box\.$/);
   });
 
@@ -137,7 +137,7 @@ describe('the clearfix tray, in where Second goes', () => {
 
     await clearfixTray.stepsTo('4 · What we have now');
 
-    expect(clearfixTray.verdict()).toHaveTextContent(/^The parent holds its floats, with one declaration\.$/);
+    expect(clearfixTray.parentStatus()).toHaveTextContent(/^The parent holds its floats, with one declaration\.$/);
   });
 
   test('should close from the control that opened it, and leave the focus there', async () => {

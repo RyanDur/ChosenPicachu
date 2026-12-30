@@ -18,7 +18,7 @@ export const topLayerExhibit = {
   togglesCardOne: async (): Promise<void> => userEvent.click(await raiseCardOne()),
   placePill,
   placesList: async (place: Place): Promise<void> => userEvent.click(await placePill(place)),
-  verdict: async (): Promise<HTMLElement> =>
+  listStatus: async (): Promise<HTMLElement> =>
     within(await exhibitRegion()).getByRole('status', {name: 'what the list did'}),
   comparedWith: async (): Promise<HTMLElement> =>
     within(await exhibitRegion()).getByRole('status', {name: 'Compared with:'}),

@@ -44,8 +44,8 @@ describe('a popover that closes on Back and past a phone', () => {
 
     page.goesThroughHistoryTo('/');
 
-    await waitFor(() => expect(closingPopovers.elementlessClosingsStatus()).toHaveTextContent('1'));
-    expect(closingPopovers.elementlessStatus()).toHaveTextContent('settled');
+    await waitFor(() => expect(closingPopovers.detachedPopoverClosingsStatus()).toHaveTextContent('1'));
+    expect(closingPopovers.detachedPopoverStatus()).toHaveTextContent('settled');
   });
 
   test('should still close on Back once a popover inside it has closed', async () => {

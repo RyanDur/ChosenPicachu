@@ -88,7 +88,7 @@ export const bannerPlacementExhibit = {
   pressedTimings: async (): Promise<string[]> => within(await timingGroup())
     .queryAllByRole('button', {pressed: true}).map(({textContent}) => textContent ?? ''),
   itsRoomOpens: async (named: Timing): Promise<void> => userEvent.click(await timing(named)),
-  verdict: async (): Promise<HTMLElement> =>
+  bannerStatus: async (): Promise<HTMLElement> =>
     within(await exhibitRegion()).getByRole('status', {name: 'what the banner did'}),
   paragraphs: async (): Promise<string[]> => within(await exhibitRegion()).getAllByRole('paragraph')
     .map(({textContent}) => (textContent ?? '').replace(/\s+/g, ' ').trim()),

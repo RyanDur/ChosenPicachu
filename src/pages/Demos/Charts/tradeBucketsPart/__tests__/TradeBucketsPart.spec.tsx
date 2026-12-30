@@ -165,13 +165,13 @@ describe('the group trades into buckets part', () => {
 
   test('tells a screen reader what the CSS is when the reader chooses another chart', async () => {
     render(<TestApp at={bucketsPage}/>);
-    const cssBefore = await tradeBucketsPart.cssLine();
-    const priceLineCss = cssBefore.textContent;
+    const cssStatus = await tradeBucketsPart.cssLine();
+    const priceLineCss = cssStatus.textContent;
 
     await chartDial.choose('candles');
 
-    expect(await tradeBucketsPart.cssLine()).toBe(cssBefore);
-    expect(cssBefore.textContent).not.toBe(priceLineCss);
+    expect(await tradeBucketsPart.cssLine()).toBe(cssStatus);
+    expect(cssStatus.textContent).not.toBe(priceLineCss);
   });
 
   test('draws the chart the reader chose', async () => {

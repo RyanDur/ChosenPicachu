@@ -11,7 +11,7 @@ test('the list written inside card A, at z-index 9999, opens under card B', asyn
   await exhibit.stepsTo('3 · The list inside');
 
   await expect.poll(exhibit.takesPressAtOverlap('card B')).toBe(true);
-  await expect(exhibit.verdict).toHaveText('The list opens under card B.');
+  await expect(exhibit.browserStatus).toHaveText('The list opens under card B.');
 });
 
 test('the same list written outside card A opens over card B', async ({page}) => {
@@ -22,5 +22,5 @@ test('the same list written outside card A opens over card B', async ({page}) =>
   await exhibit.stepsTo('4 · The list outside');
 
   await expect.poll(exhibit.takesPressAtOverlap('the list')).toBe(true);
-  await expect(exhibit.verdict).toHaveText('The list opens over card B.');
+  await expect(exhibit.browserStatus).toHaveText('The list opens over card B.');
 });

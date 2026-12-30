@@ -67,7 +67,7 @@ test('a reader tries the accordion in HTML alone one fold at a time, picks Inclu
   await test.step('a fold of the build it teaches opens, and closes', async () => {
     const fold = tab.foldOf('the measured checkbox build', 0);
     await siteFrame(page).hydrated();
-    await tab.opensHowItIsBuilt();
+    await tab.opensBuildNote();
     await fold.open();
     await foldText.showsIn(fold);
 

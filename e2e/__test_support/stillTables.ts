@@ -55,7 +55,7 @@ const stillTableOf = ({page, world, holder, shown}: Parts) => {
     thisHour,
     tradesThisHour: thisHour.first(),
     numberAt,
-    spokenLine: page.getByRole('paragraph').filter({hasText: /^A screen reader says:/}),
+    screenReaderLine: page.getByRole('paragraph').filter({hasText: /^A screen reader says:/}),
     refusal: holder.getByText('The market didn’t answer. Reload to try again.'),
     open: (widths: Widths): Promise<void> => arrivesAt(`demos-widths=${widths}`),
     followsLinkToNumber: (pressed: string): Promise<void> => arrivesAt(`demos-pressed=${pressed}`),

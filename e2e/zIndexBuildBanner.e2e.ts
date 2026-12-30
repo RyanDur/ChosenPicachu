@@ -71,7 +71,7 @@ test('with the side set for a reader who asks for less motion, the exhibit says 
   await page.goto(`${address}?demos-banner-from=left`);
   await siteFrame(page).hydrated();
 
-  await expect(exhibit.verdict).toHaveText(
+  await expect(exhibit.bannerStatus).toHaveText(
     'The banner opens in the middle of the window, and stays until we press ×.', {useInnerText: true});
 });
 

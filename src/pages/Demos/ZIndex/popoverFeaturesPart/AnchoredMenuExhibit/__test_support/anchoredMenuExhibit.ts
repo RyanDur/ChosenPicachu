@@ -23,7 +23,7 @@ export const anchoredMenuExhibit = {
     await userEvent.keyboard(`{${key}}`);
   },
   windowBar: async (): Promise<HTMLElement> => within(await exhibitRegion()).getByText(/^The window/),
-  verdict: async (): Promise<HTMLElement> =>
+  listStatus: async (): Promise<HTMLElement> =>
     within(await exhibitRegion()).getByRole('status', {name: 'what the list did'}),
   placementReason: (opening: RegExp): HTMLElement => paragraphs.opening(opening),
   marks: async (): Promise<HTMLElement[]> => exhibitSamples.marksIn(exhibitSamples.css(await exhibitRegion())),
