@@ -1,4 +1,4 @@
-import {unconfigured} from '@transport';
+import {emptyEnvironment} from '@transport';
 import {framedFill} from './framedFill';
 
-framedFill.into(document, window, {...unconfigured, ...window.__environment});
+framedFill.into(document, window, {...emptyEnvironment, ...window.__environment});

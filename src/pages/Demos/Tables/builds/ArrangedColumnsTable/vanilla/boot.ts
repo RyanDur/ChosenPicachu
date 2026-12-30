@@ -1,10 +1,10 @@
-import {unconfigured} from '@transport';
+import {emptyEnvironment} from '@transport';
 import {arrangements} from '@components/DragSortableTable/model';
 import {exchange, marketActions, marketReads, marketStore} from '@components/market';
 import {dragSortable, framedColumns} from '../../../frame/vanilla';
 
 const fed = (table: HTMLTableElement): void => {
-  const market = marketStore(exchange({...unconfigured, ...window.__environment}, window, () => undefined));
+  const market = marketStore(exchange({...emptyEnvironment, ...window.__environment}, window, () => undefined));
   const reconcile = dragSortable(table, {
     columns: () => marketReads.columnsAsMoved(market.state),
     rows: () => marketReads.rowsInLookbackOrder(market.state)
