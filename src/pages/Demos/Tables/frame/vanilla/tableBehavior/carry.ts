@@ -1,26 +1,26 @@
 import {has} from '@ryandur/sand';
 import {TableState, tableState, travel} from '@components/DragSortableTable/model';
-import {MountedTable} from './tableState';
-import {settle} from './settle';
+import {MountedTable, mountedTable} from './tableState';
+import {cellMotion} from './cellMotion';
 import {TableContext} from './context';
 
 const carriedCells = (mounted: MountedTable, state: TableState): readonly HTMLTableCellElement[] => {
   const {drag} = state;
   if (has(drag)) {
-    return drag.type === 'column' ? settle.columnCells(mounted, drag.held) : [...(mounted.lanes.get(drag.held)?.cells ?? [])];
+    return drag.type === 'column' ? mountedTable.columnCells(mounted, drag.held) : [...(mounted.lanes.get(drag.held)?.cells ?? [])];
   }
   return [];
 };
 
 const dress = (mounted: MountedTable, state: TableState): void => {
-  [...mounted.table.rows].flatMap(row => [...row.cells]).filter(cell => settle.isWearing(cell, 'carried'))
+  [...mounted.table.rows].flatMap(row => [...row.cells]).filter(cell => cellMotion.isWearing(cell, 'carried'))
     .forEach(cell => {
-      settle.changeMotion(cell, {off: ['carried']});
+      cellMotion.change(cell, {off: ['carried']});
       ['--seat-x', '--seat-y', '--drift-x', '--drift-y'].forEach(property => cell.style.removeProperty(property));
     });
   const {seat, drift} = tableState.settlingAt(state, mounted.order(), mounted.standing());
   carriedCells(mounted, state).forEach(cell => {
-    settle.changeMotion(cell, {on: ['carried']});
+    cellMotion.change(cell, {on: ['carried']});
     cell.style.setProperty('--seat-x', `${seat.x}px`);
     cell.style.setProperty('--seat-y', `${seat.y}px`);
     cell.style.setProperty('--drift-x', `${drift.x}px`);

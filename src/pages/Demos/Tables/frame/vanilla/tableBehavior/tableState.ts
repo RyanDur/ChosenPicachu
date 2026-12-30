@@ -35,7 +35,13 @@ const columnHeaders = (table: HTMLTableElement): HTMLTableCellElement[] =>
 const columnHeaderOf = (table: HTMLTableElement, column: string): Maybe<HTMLTableCellElement> =>
   maybe(columnHeaders(table).find(header => header.dataset.column === column));
 
+const columnCells = (mounted: MountedTable, column: string): HTMLTableCellElement[] => {
+  const at = mounted.order().indexOf(column);
+  return [...mounted.table.rows].map(row => row.cells[at]);
+};
+
 export const mountedTable = {
+  columnCells,
   columnOfHeader,
   columnHeaderOf,
   columnHeaders

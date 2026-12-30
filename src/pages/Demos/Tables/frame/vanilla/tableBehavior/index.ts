@@ -9,7 +9,7 @@ export {moveReport} from './report';
 export {columnWidths} from './resize';
 export {numberCell} from './numberCell';
 export {frameRows} from './rows';
-export {settle} from './settle';
+export {cellMotion} from './cellMotion';
 export {surveyedTable} from './surveyedTable';
 export type {TableSource, MountedTable, Reconciler} from './tableState';
 export {mountedTable} from './tableState';
