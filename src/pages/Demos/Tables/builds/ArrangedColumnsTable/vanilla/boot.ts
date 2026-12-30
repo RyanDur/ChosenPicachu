@@ -13,7 +13,7 @@ const fed = (table: HTMLTableElement): void => {
   market.subscribe(previous => reconcile(marketReads.columnsAsMoved(previous)));
   reconcile([]);
   market.dispatch(marketActions.feedRequested());
-  framedColumns.sharedWithThePage(window, table, market);
+  framedColumns.connectsToPage(window, table, market);
 };
 
 export const arrangedColumnsBoot = {

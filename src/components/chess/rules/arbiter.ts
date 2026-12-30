@@ -26,14 +26,14 @@ export type GameStanding = Standing & {readonly over: boolean};
 const stillOn = ({over}: GameStanding, square: Square): Result<Square, Refusal> =>
   over ? failure({type: 'gameOver'}) : success(square);
 
-const notTheOtherSides = ({placed, turn}: Standing, square: Square): Result<Square, Refusal> =>
+const refusesOtherSide = ({placed, turn}: Standing, square: Square): Result<Square, Refusal> =>
   placement.pieceOn(placed, square)
     .map(({side}): Result<Square, Refusal> =>
       side === turn ? success(square) : failure({type: 'otherSidesPiece', side}))
     .orElse(success(square));
 
 const pickUp = (standing: GameStanding, square: Square): Result<Square, Refusal> =>
-  stillOn(standing, square).mBind(allowed => notTheOtherSides(standing, allowed));
+  stillOn(standing, square).mBind(allowed => refusesOtherSide(standing, allowed));
 
 const reachedFrom = ({placed, moves}: Standing, from: Square): readonly Square[] =>
   [...reach.of(placed, from), ...enPassant.openTo(placed, moves, from).map(square => [square]).orElse([])];
@@ -51,7 +51,7 @@ const canCastle = ({placed, moves, turn}: Standing, castle: Castle): boolean => 
     && kingStandsOn.every(to => not(check.isOn(placement.moved(placed, {from: king.from, to}), turn)));
 };
 
-const asThePieceMoves = (standing: Standing, move: Move): Result<Move, Refusal> =>
+const movesAsPieceMay = (standing: Standing, move: Move): Result<Move, Refusal> =>
   placement.castleMadeBy(standing.placed, move)
     .map((castle): Result<Move, Refusal> =>
       canCastle(standing, castle) ? success(move) : failure({type: 'cannotCastle'}))
@@ -64,7 +64,7 @@ const keepsItsKingSafe = ({placed, turn}: Standing, move: Move): Result<Move, Re
 
 const judge = (standing: GameStanding, move: Move): Result<Move, Refusal> =>
   pickUp(standing, move.from)
-    .mBind(() => asThePieceMoves(standing, move))
+    .mBind(() => movesAsPieceMay(standing, move))
     .mBind(allowed => keepsItsKingSafe(standing, allowed));
 
 const hasAMove = (standing: Standing): boolean => {

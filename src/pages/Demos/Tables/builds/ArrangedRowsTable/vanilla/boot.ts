@@ -17,9 +17,9 @@ const fed = (table: HTMLTableElement): void => {
   market.subscribe(previous => reconcile(marketReads.columnsAsMoved(previous)));
   reconcile([]);
   market.dispatch(marketActions.feedRequested());
-  framedColumns.sharedWithThePage(window, table, market);
-  framedRowOrder.sharedWithThePage(window, table, market);
-  framedRows.sharedWithThePage(window, market);
+  framedColumns.connectsToPage(window, table, market);
+  framedRowOrder.connectsToPage(window, table, market);
+  framedRows.connectsToPage(window, market);
 };
 
 export const arrangedRowsBoot = {

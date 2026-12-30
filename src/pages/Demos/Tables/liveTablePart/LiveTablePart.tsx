@@ -241,8 +241,8 @@ const scriptPieces: Record<World, ReactNode> = {
     <li className="piece muted-rule-above">
       <pre className="snippet listing"><code><InkedLines label="TS" lines={[
         ...carve.unit(liveFillSource, 'const tellThePage ='), lines.blank,
-        ...carve.unit(liveFillSource, 'const toldThePage ='), lines.blank,
-        ...carve.unit(liveFillSource, 'const answeredThePage ='), lines.blank,
+        ...carve.unit(liveFillSource, 'const tellPageIfChanged ='), lines.blank,
+        ...carve.unit(liveFillSource, 'const answersPage ='), lines.blank,
         ...carve.unit(liveFillSource, 'const fill =')
       ]}/></code></pre>
       <PieceNote when="Runs once, when the frame loads. What it subscribes runs each time the state changes.">The frame

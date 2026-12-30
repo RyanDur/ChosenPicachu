@@ -32,14 +32,14 @@ const choosing = (context: Pick<MountedTable, 'table' | 'store'>, column: string
     .map(choice => choose(context, column, sorting.directionOf(choice))));
 };
 
-const keepingTheColumnStill = (chrome: Element): void => {
+const keepsColumnStill = (chrome: Element): void => {
   chrome.addEventListener('pointerdown', event => event.stopPropagation());
 };
 
 const wire = (context: Pick<MountedTable, 'table' | 'store'>, menu: HTMLElement): void => {
   maybe(menu.closest('th')).map(th => {
     menu.querySelectorAll('button').forEach(item => choosing(context, mountedTable.columnOfHeader(th), item));
-    [menu, ...th.querySelectorAll('[data-sort-toggle]')].forEach(keepingTheColumnStill);
+    [menu, ...th.querySelectorAll('[data-sort-toggle]')].forEach(keepsColumnStill);
   });
 };
 
