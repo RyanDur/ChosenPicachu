@@ -25,7 +25,7 @@ import arrangedViewSource from '@components/market/arrangedView.ts?sample';
 import marketReadsPath from '@components/market/marketReads.ts?path';
 import orderedRowsTableSource from '../builds/OrderedRowsTable/OrderedRowsTable.tsx?sample';
 import frameHtml from '../builds/OrderedRowsTable/vanilla/ordered-rows-table.html?sample';
-import tableBuildPath from '../OrderedRowsTableBuild.tsx?path';
+import tableBuildPath from '../builds/OrderedRowsTable/OrderedRowsTableBuild.tsx?path';
 import orderingKeptSource from '../keptArrangement/useOrderingKept.ts?sample';
 import orderedByHookPath from '../keptArrangement/useOrderedBy.ts?path';
 import orderedByPath from '../ordering/orderedBy.ts?path';

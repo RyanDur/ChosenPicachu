@@ -1,14 +1,14 @@
 import {FC, PropsWithChildren, useMemo} from 'react';
-import {useControls} from '../readerSettings/useControls';
-import {worldBuild} from './world';
-import {ArrangedRowsTable} from './builds/ArrangedRowsTable';
-import {arrangedRowsFrame} from './builds/ArrangedRowsTable/vanilla';
+import {useControls} from '../../../readerSettings/useControls';
+import {worldBuild} from '../../world';
+import {ArrangedRowsTable} from './ArrangedRowsTable';
+import {arrangedRowsFrame} from './vanilla';
 import {
   ReadyFrameGate, FrameHeardProvider, FrameSourceContext, PendingFrameGate, ReaderChoicesContext, useAddressedChoices
-} from './frame';
-import {TableFrame} from './frame/TableFrame';
-import {rowOrder} from './rowOrder';
-import {useRowOrder} from './keptArrangement';
+} from '../../frame';
+import {TableFrame} from '../../frame/TableFrame';
+import {rowOrder} from '../../rowOrder';
+import {useRowOrder} from '../../keptArrangement';
 
 export const ArrangedRowsTableBuild: FC<PropsWithChildren> = ({children}) => {
   const rows = rowOrder.writtenFrom(useRowOrder().order);

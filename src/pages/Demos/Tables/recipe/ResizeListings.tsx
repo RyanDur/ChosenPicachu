@@ -37,7 +37,7 @@ import columnsResizedMessagePath from '../columnShares/columnsResizedMessage.ts?
 import sharesForgottenMessagePath from '../columnShares/sharesForgottenMessage.ts?path';
 import widenedColumnsTablePath from '../builds/WidenedColumnsTable/WidenedColumnsTable.tsx?path';
 import stillCssPath from '../builds/still-table.css?path';
-import tableBuildPath from '../WidenedColumnsTableBuild.tsx?path';
+import tableBuildPath from '../builds/WidenedColumnsTable/WidenedColumnsTableBuild.tsx?path';
 import frameHtml from '../builds/WidenedColumnsTable/vanilla/widened-columns-table.html?sample';
 import frameHandleSource from '../frame/vanilla/tableBehavior/handle.ts?sample';
 import frameResizeSource from '../frame/vanilla/tableBehavior/resize.ts?sample';

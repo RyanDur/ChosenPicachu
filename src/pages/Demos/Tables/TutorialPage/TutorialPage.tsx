@@ -2,9 +2,9 @@ import {FC} from 'react';
 import {PartSection, PartBody, CurrentPartContext, PartOpening} from '@pages/Demos/part';
 import {PartFoot} from '@pages/Demos/part/PartFoot';
 import {Tabs, demoTab} from '@pages/Demos/tab';
-import {ArrangedColumnsTableBuild} from '../ArrangedColumnsTableBuild';
-import {ArrangedRowsTableBuild} from '../ArrangedRowsTableBuild';
-import {OrderedRowsTableBuild} from '../OrderedRowsTableBuild';
+import {ArrangedColumnsTableBuild} from '../builds/ArrangedColumnsTable';
+import {ArrangedRowsTableBuild} from '../builds/ArrangedRowsTable';
+import {OrderedRowsTableBuild} from '../builds/OrderedRowsTable';
 import {Tutorial, tableTutorials, tableParts, tablesBook, tablesBookNeighbors} from '../partPages';
 import {
   ColumnListings,
@@ -22,7 +22,7 @@ import {useTutorialOnThePage} from './useTutorialOnThePage';
 import {WorldDial} from '../WorldDial';
 import {Exhibit} from '../../Exhibit';
 import {TableNotes, WidenedTableNotes, RowsNotes, MovedRowsNotes} from './tableNotes';
-import {WidenedColumnsTableBuild} from '../WidenedColumnsTableBuild';
+import {WidenedColumnsTableBuild} from '../builds/WidenedColumnsTable';
 import {TableFigure} from '../TableFigure';
 
 const recipes: Record<Tutorial, FC> = {
