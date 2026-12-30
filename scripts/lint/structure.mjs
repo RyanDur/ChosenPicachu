@@ -156,6 +156,9 @@ const readDirectly = new Set([
   'src/components/museums/museum.ts',
   // the stand-in users server reads it, and the components' index would bring React into its service worker
   'src/components/fibs.ts',
+  // the stand-in users server and the build read it, and the usersServer index would bring the page's requests into its
+  // service worker
+  'src/components/roster/usersServer/usersServer.ts',
   // a component, and every page reads the components' index
   'src/components/MdnLink.tsx',
   // a component only the routes draw, and the root reads the closedRoom index on every page
