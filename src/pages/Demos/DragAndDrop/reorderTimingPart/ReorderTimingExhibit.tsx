@@ -52,7 +52,10 @@ const moveLines: Line[] = [
   lines.plain('  const rest = order.filter(name => name !== lifted);'),
   lines.plain('  order = [...rest.slice(0, order.indexOf(onto)), lifted, ...rest.slice(order.indexOf(onto))];'),
   lines.plain('  draw();'),
-  lines.plain('};'),
+  lines.plain('};')
+];
+
+const itemsOpeningLines: Line[] = [
   lines.blank,
   lines.plain('const itemFor = Object.fromEntries(order.map(name => {'),
   lines.plain('  const item = document.createElement(\'li\');'),
@@ -131,9 +134,12 @@ const listDropLines: Line[] = [
   lines.plain('};')
 ];
 
-const drawingLines: Line[] = [
+const itemsClosingLines: Line[] = [
   lines.plain('  return [name, item];'),
-  lines.plain('}));'),
+  lines.plain('}));')
+];
+
+const drawingLines: Line[] = [
   lines.blank,
   lines.plain('const draw = () => list.replaceChildren(...order.map(name => itemFor[name]));'),
   lines.blank,
@@ -142,14 +148,15 @@ const drawingLines: Line[] = [
 
 const scripts: Record<ReorderTiming, Line[]> = {
   drop: [
-    ...orderLines, ...liftedLines, ...moveLines, ...liftLines, ...releaseLines, ...hoverOpeningLines,
-    ...hoverClosingLines, ...lines.marked([...dropOpeningLines, ...dropMoveLines, ...dropClosingLines]), ...drawingLines
+    ...orderLines, ...liftedLines, ...moveLines, ...itemsOpeningLines, ...liftLines, ...releaseLines,
+    ...hoverOpeningLines, ...hoverClosingLines,
+    ...lines.marked([...dropOpeningLines, ...dropMoveLines, ...dropClosingLines]), ...itemsClosingLines, ...drawingLines
   ],
   hover: [
-    ...orderLines, ...lines.marked(dragStateLines), ...moveLines,
+    ...orderLines, ...lines.marked(dragStateLines), ...moveLines, ...itemsOpeningLines,
     ...lines.marked([...rememberingLiftLines, ...restoringReleaseLines]), ...hoverOpeningLines,
-    ...lines.marked(placeTradeLines), ...hoverClosingLines, ...dropOpeningLines, ...dropClosingLines, ...drawingLines,
-    ...lines.marked(listDropLines)
+    ...lines.marked(placeTradeLines), ...hoverClosingLines, ...dropOpeningLines, ...dropClosingLines,
+    ...itemsClosingLines, ...drawingLines, ...lines.marked(listDropLines)
   ]
 };
 
