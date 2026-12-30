@@ -12,7 +12,7 @@ export const NextAnswerProvider: FC<PropsWithChildren> = ({children}) => {
   const next = maybe(leftFrom).mBind(at => maybe(challenges[Math.min(at, challenges.length - 1)]));
 
   const goesOn = useEffectEvent((): void => {
-    if (next.isNothing) playHeading.takesTheFocus();
+    if (next.isNothing) playHeading.takesFocus();
     dispatch(focusDeparture.given());
   });
 

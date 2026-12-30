@@ -258,7 +258,7 @@ export const BannerPlacementExhibit: FC = () => {
   const chosen = chosenBanner({lands, from, goes, room}, banners);
   const bannerId = useId();
   const hydrated = useHydration();
-  const takesTheFocus = (control: HTMLButtonElement | null): void => {
+  const takesFocus = (control: HTMLButtonElement | null): void => {
     maybe(control).map(drawn => {
       drawn.focus({preventScroll: true});
       dispatch(edgeBannerChange.focusGiven());
@@ -312,7 +312,7 @@ export const BannerPlacementExhibit: FC = () => {
             <p className="little-box muted-dashed-outline rounded-corners caption">text on the page</p>
             <section className="words-and-button wrapping-row plan-blue hairline-outline rounded-corners">
               <DemoButton type="button" popoverTarget={bannerId} popoverTargetAction="show"
-                ref={edgeBanners.saveIsNext(raised) ? takesTheFocus : undefined}
+                ref={edgeBanners.saveIsNext(raised) ? takesFocus : undefined}
                 onClick={event => maybe(goes).map(travel => {
                   if (singleBannerOpen(event, banners)) dispatch(edgeBannerChange.carried());
                   dispatch(edgeBannerChange.openedNext({travel}));
@@ -327,7 +327,7 @@ export const BannerPlacementExhibit: FC = () => {
                     <span className="wrapping-row mint-raised caption">
                       <span>{banner.news}</span>
                       <DemoButton type="button" aria-label={`dismiss ${banner.news}`} className="little-button button badged-pressable attentive"
-                        ref={edgeBanners.dismissalIsNext(raised, banner) ? takesTheFocus : undefined}
+                        ref={edgeBanners.dismissalIsNext(raised, banner) ? takesFocus : undefined}
                         onClick={() => closes(banner)}>×</DemoButton>
                     </span>
                   </p>

@@ -39,11 +39,11 @@ export const KeptBoards: FC = () => {
     const answersNotKept: Record<KeepFailure, () => void> = {
       blocked: () => {
         if (canBeRead()) return browserRefused();
-        heading.takesTheFocus();
+        heading.takesFocus();
       },
       full: browserRefused,
       removed: () => {
-        heading.takesTheFocus();
+        heading.takesFocus();
         dispatchGameCopy(gameCopies.gone());
       }
     };
@@ -55,12 +55,12 @@ export const KeptBoards: FC = () => {
       asking: ({id}): Result<void, StorageRefusal> => remove(id)
     }).map(result => result.either(
       () => {
-        heading.takesTheFocus();
+        heading.takesFocus();
         dispatch(removals.removed());
       },
       () => {
         if (canBeRead()) return dispatch(removals.refused());
-        heading.takesTheFocus();
+        heading.takesFocus();
       }
     ));
   };

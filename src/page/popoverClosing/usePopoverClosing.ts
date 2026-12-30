@@ -4,7 +4,7 @@ import {phoneLayout, usePage} from '../pageWindow';
 import {popoverStanding} from './popoverStanding';
 import {popovers} from './popovers';
 
-type ClosingOptions = {readonly pastAPhone?: boolean; readonly leavesBehind?: () => void};
+type ClosingOptions = {readonly closesPastPhone?: boolean; readonly leavesBehind?: () => void};
 
 type PopoverClosing = {
   readonly onBeforeToggle: (event: ToggleEvent<HTMLElement>) => void;
@@ -17,7 +17,7 @@ const noLayoutHeard = (): void => undefined;
 // Back and Forward through history leave a popover open, and CSS can't close one when its query stops matching;
 // a close request, Escape or Android's back gesture, closes a popover without moving history.
 // Hiding gives the focus back to the popover's invoker only from inside it, so what it leaves behind is drawn after
-export const usePopoverClosing = ({pastAPhone = false, leavesBehind}: ClosingOptions = {}): PopoverClosing => {
+export const usePopoverClosing = ({closesPastPhone = false, leavesBehind}: ClosingOptions = {}): PopoverClosing => {
   const page = usePage();
   const [popover, dispatch] = useReducer(popoverStanding.reduce, popoverStanding.initial);
   const leftBehind = useEffectEvent((): void => {
@@ -28,19 +28,19 @@ export const usePopoverClosing = ({pastAPhone = false, leavesBehind}: ClosingOpt
     const close = (): void => dispatch(popoverStanding.sentAway({element}));
     const layout = phoneLayout(page);
     page.addEventListener('popstate', close);
-    const stopsHearingTheLayout = pastAPhone ? layout.changes(() => {
+    const stopsHearingLayout = closesPastPhone ? layout.changes(() => {
       if (not(layout.isOn())) close();
     }) : noLayoutHeard;
     return (): void => {
       page.removeEventListener('popstate', close);
-      stopsHearingTheLayout();
+      stopsHearingLayout();
     };
-  }).orElse(undefined), [open, page, pastAPhone]);
+  }).orElse(undefined), [open, page, closesPastPhone]);
   useEffect(() => {
-    popoverStanding.elementFoundOpen(popover).map(element => dispatch(pastAPhone && not(phoneLayout(page).isOn())
+    popoverStanding.elementFoundOpen(popover).map(element => dispatch(closesPastPhone && not(phoneLayout(page).isOn())
       ? popoverStanding.sentAway({element})
       : popoverStanding.opened({element})));
-  }, [popover, page, pastAPhone]);
+  }, [popover, page, closesPastPhone]);
   useEffect(() => {
     popoverStanding.elementLeaving(popover).map(element => {
       element.hidePopover();

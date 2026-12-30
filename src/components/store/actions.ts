@@ -26,7 +26,7 @@ type SoundnessCheck<Action extends TaggedAction, Type> = [FieldCheck<Member<Acti
 
 type RefusalArgument<Action extends TaggedAction, Type> = SoundnessCheck<Action, Type> extends [true, true]
   ? []
-  : [losesAFieldOrBuildsNoAction: never];
+  : [losesFieldOrBuildsNoAction: never];
 
 type Actions = {
   creatorsOf: <Action extends TaggedAction = never>() =>

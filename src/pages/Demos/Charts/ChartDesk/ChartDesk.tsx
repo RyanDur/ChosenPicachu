@@ -41,7 +41,7 @@ export const ChartDesk: FC = () => {
   const hydrated = useHydration();
   const [{handOff}, dispatch] = useReducer(nextFocus.reduce, nextFocus.initial);
   const nameAt = (at: number): string => chartKinds.names[seats[at].kind];
-  const takesTheFocus = ({cause}: ChartHandOff) => (doorway: HTMLAnchorElement | null): void => {
+  const takesFocus = ({cause}: ChartHandOff) => (doorway: HTMLAnchorElement | null): void => {
     maybe(doorway).map(drawn => {
       drawn.focus(focusOptions[cause]);
       dispatch(nextFocus.given());
@@ -108,7 +108,7 @@ export const ChartDesk: FC = () => {
         onDrop={event => event.preventDefault()}
         onDragEnd={release}>
         <CarriedLink className="doorway focal" to={createPath(drawingPartAddress.of(kind))} onKeyDown={keys(at)}
-          ref={handOff?.kind === kind ? takesTheFocus(handOff) : undefined}>
+          ref={handOff?.kind === kind ? takesFocus(handOff) : undefined}>
           <span className="off-screen">{doorwayNames[kind]}</span>
         </CarriedLink>
         {plural && <Grip onPressed={() => arm(at)} onReleased={disarm}/>}

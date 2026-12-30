@@ -26,8 +26,8 @@ const RoutedSite: FC<RoutedSiteProps> = ({router, arrived}) => {
   const [lastHistoryStep, dispatch] = useReducer(lastHistoryStepReduce, NavigationType.Pop);
   const settledAt = useMemo(() => settledIn(router), [router]);
   useEffect(() => arrived.follow(router), [arrived, router]);
-  const noteTheMove = useCallback(() => dispatch(moved({by: router.state.historyAction})), [router]);
-  useEffect(() => router.subscribe(noteTheMove), [router, noteTheMove]);
+  const noteMove = useCallback(() => dispatch(moved({by: router.state.historyAction})), [router]);
+  useEffect(() => router.subscribe(noteMove), [router, noteMove]);
   return <LastHistoryStepContext.Provider value={lastHistoryStep}><Site><ArrivalContext.Provider value={arrived}>
     <PageFocusContext.Provider value={pageHasFocus}>
       <PagePaintsContext.Provider value={window}>
@@ -44,7 +44,7 @@ const RoutedSite: FC<RoutedSiteProps> = ({router, arrived}) => {
 };
 
 export const hydrateSite = {
-  overTheBuiltPage: (router: DataRouter): void => {
+  overBuiltPage: (router: DataRouter): void => {
     startTransition(() => {
       hydrateRoot(document,
         <RoutedSite router={router} arrived={arrival(window)}/>);

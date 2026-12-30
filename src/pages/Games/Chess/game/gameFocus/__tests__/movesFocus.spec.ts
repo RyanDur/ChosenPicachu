@@ -16,6 +16,6 @@ describe('the moves list hearing a focus come in', () => {
   });
 
   test('should let the move sent the focus give it up once it arrives', () => {
-    expect(movesFocus.on(movesFocus.reduce(sent, movesFocus.cameIn()), 2).takesTheFocus()).toBe(false);
+    expect(movesFocus.on(movesFocus.reduce(sent, movesFocus.cameIn()), 2).takesFocus()).toBe(false);
   });
 });

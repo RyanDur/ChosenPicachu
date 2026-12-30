@@ -7,7 +7,7 @@ export const DrawOffer: FC = () => {
   const {kind, draw, region} = useChessGame();
   const answers = (answer: () => void) => (): void => {
     answer();
-    region.takesTheFocus();
+    region.takesFocus();
   };
   return draw.isOffered && <section className="draw-offer club-outlined club-grounded rounded-corners">
     <p className="draw-offer-said paragraph" role="alert">

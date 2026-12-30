@@ -37,7 +37,7 @@ const nextDraft = reducers.from<Draft, DraftChange>({
 
 type CancelableCall = {cancel: () => void};
 
-const afterAPause = (ask: () => CancelableCall): () => void => {
+const afterPause = (ask: () => CancelableCall): () => void => {
   const movedOn = new AbortController();
   const pause = setTimeout(() => {
     const call = ask();
@@ -54,7 +54,7 @@ export const useSuggestions = (tab?: Museum) => {
 
   useEffect(() => {
     if (typed === '') return () => undefined;
-    return maybe(tab).map(museum => afterAPause(() => suggestionsFor(typed, museum, dispatch))).orElse(() => undefined);
+    return maybe(tab).map(museum => afterPause(() => suggestionsFor(typed, museum, dispatch))).orElse(() => undefined);
   }, [typed, tab]);
 
   return {

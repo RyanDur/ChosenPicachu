@@ -10,7 +10,7 @@ const counted = (times: number): number => times + 1;
 type Opening = Named & {readonly closes?: () => void; readonly refusesToOpen?: boolean; readonly holds?: ReactNode};
 
 const Popover: FC<Opening> = ({name, closes, refusesToOpen = false, holds}) => {
-  const closing = usePopoverClosing({pastAPhone: true, leavesBehind: closes});
+  const closing = usePopoverClosing({closesPastPhone: true, leavesBehind: closes});
   return <>
     <button type="button" popoverTarget={name}>Open the {name}</button>
     <section id={name} ref={closing.ref} popover="manual" aria-label={name} onBeforeToggle={event => {
