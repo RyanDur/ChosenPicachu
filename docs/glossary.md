@@ -1,0 +1,33 @@
+# The site's words
+
+The words whose meaning here a reader could mistake, and the words we stopped using. `docs/contexts.md` maps the contexts. Two contexts may use one word for two things, and the import path says which. Inside one context a word means one thing.
+
+A word goes here when someone has mistaken it, or when a rename retires it. The idea is Martin Fowler's, in [Generated Glossary](https://martinfowler.com/bliki/GeneratedGlossary.html).
+
+## Words we use
+
+| Word | Context | What it means |
+| --- | --- | --- |
+| room | Shell | What a route shows inside the frame. A route module exports it as `Room`. |
+| door | Home | One of the three links on the home page, to the Record, Practice and the Demos. |
+| part | Demos | One page of a tab, with its own address and its place in the tab's order. |
+| book | Demos | A tab's parts in order, with their names and addresses, as `chartsBook` is. |
+| exhibit | Demos | A working example the reader can try. |
+| passage | Demos | A stretch of a page's explaining words, with or without the code it explains. |
+| world | Tables | Which build a page shows, with its listings and its words: `react`, or `vanilla` for plain script. |
+| plain script | Demos | A build with no React in it, which the `vanilla` world shows. |
+| plain TypeScript | Market | The feed's checks, history and socket written with no library, in `plainTypeScript`. |
+| bucket | Market | A stretch of time that trades are grouped by. |
+| candle | Market | The trades of one bucket, folded into an opening, high, low and closing price and a volume. |
+| lookback | Market | How far back from the newest trade a table's row counts. The `session` lookback counts every trade. |
+| needs | Market, Roster, Lichess | What a domain is handed by the page that uses it, so that it imports nothing from the page. |
+| wall | Gallery | The works one page of the Gallery shows, or where the asking for them stands. |
+| piece | Gallery | One work, and the page that shows it. |
+
+## Words we stopped using
+
+| Word | Context | Say instead |
+| --- | --- | --- |
+| run | Demos | `passage`, for a stretch of explaining words. |
+| station | Demos | `part`. The code that moves an old link still has the word, because saved addresses hold it. |
+| door | Gallery | `museum` |

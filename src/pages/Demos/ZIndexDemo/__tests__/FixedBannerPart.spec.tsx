@@ -80,9 +80,9 @@ describe('why a fixed banner still loses, on its own page', () => {
     render(<TestApp at={demosAt(fixedBanner, '?demos-raised=second')}/>);
 
     const part = await explanation.part(title);
-    const run = explanation.saying(part, /^The banner in the exhibit meets what the list in/);
+    const passage = explanation.saying(part, /^The banner in the exhibit meets what the list in/);
 
-    expect(explanation.linkNamed(run, 'What else forms a stacking context')).toHaveAttribute('href', demosAt('z-index/what-else-forms-a-stacking-context', '?demos-raised=second'));
+    expect(explanation.linkNamed(passage, 'What else forms a stacking context')).toHaveAttribute('href', demosAt('z-index/what-else-forms-a-stacking-context', '?demos-raised=second'));
   });
 });
 
