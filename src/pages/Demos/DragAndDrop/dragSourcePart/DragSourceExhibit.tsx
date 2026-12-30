@@ -76,7 +76,7 @@ const codeBehind = optionalAnswerFrom<readonly string[]>({
   fades: some([sortableItemPath, leftBehindItemPath])
 });
 
-const whyItFades = optionalAnswerFrom<string>({
+const fadingReason = optionalAnswerFrom<string>({
   stays: nothing(),
   fades: some('the item stays in the page and keeps its place, because some browsers end a drag when the item it ' +
     'started from disappears.')
@@ -104,7 +104,7 @@ export const DragSourceExhibit: FC = () => {
         {codeBehind(fading).whenThere(paths => <WorkingCode paths={paths}/>)}
         <output className="paragraph bold" aria-label="what the lifted item does">{verdict}</output>
         <output aria-label="how the lifted item looks" className="paragraph">{how}</output>
-        {whyItFades(fading).whenThere(why => <ResultNote label="Why it fades and does not go:">{why}</ResultNote>)}
+        {fadingReason(fading).whenThere(why => <ResultNote label="Why it fades and does not go:">{why}</ResultNote>)}
         <KeyboardNote/>
       </ThreeItemsProvider></ThreeItemsBehaviorContext.Provider>
     </figure>

@@ -40,13 +40,13 @@ const explanations: Record<DropOutcome, ChoiceExplanation> = {
 const choices: Choice<DropOutcome>[] =
   dropOutcomes.map(outcome => ({words: explanations[outcome].words, value: outcome}));
 
-const theOrder: Line[] = [
+const orderLines: Line[] = [
   lines.plain('const list = document.querySelector(\'ol\');'),
   lines.plain('let order = [\'A\', \'B\', \'C\'];'),
   lines.blank
 ];
 
-const theMove: Line[] = lines.marked([
+const moveLines: Line[] = lines.marked([
   lines.plain('const move = (lifted, onto) => {'),
   lines.plain('  if (!order.includes(lifted)) return;'),
   lines.plain('  const rest = order.filter(name => name !== lifted);'),
@@ -55,20 +55,20 @@ const theMove: Line[] = lines.marked([
   lines.plain('};')
 ]);
 
-const drawingAnItem: Line[] = [
+const itemDrawingLines: Line[] = [
   lines.plain('const draw = () => list.replaceChildren(...order.map(name => {'),
   lines.plain('  const item = document.createElement(\'li\');'),
   lines.plain('  item.draggable = true;'),
   lines.plain('  item.textContent = name;')
 ];
 
-const theLift: Line[] = lines.marked([
+const liftLines: Line[] = lines.marked([
   lines.plain('  item.ondragstart = (event) => {'),
   lines.plain('    event.dataTransfer.setData(\'text/plain\', item.textContent);'),
   lines.plain('  };')
 ]);
 
-const theLanding: Line[] = [
+const landingLines: Line[] = [
   lines.plain('  item.ondragover = (event) => {'),
   lines.plain('    event.preventDefault();'),
   lines.plain('  };'),
@@ -76,12 +76,12 @@ const theLanding: Line[] = [
   lines.plain('    event.preventDefault();')
 ];
 
-const theRead: Line[] = lines.marked([
+const nameReadLines: Line[] = lines.marked([
   lines.plain('    const lifted = event.dataTransfer.getData(\'text/plain\');'),
   lines.plain('    move(lifted, item.textContent);')
 ]);
 
-const theDrawing: Line[] = [
+const drawingLines: Line[] = [
   lines.plain('  };'),
   lines.plain('  return item;'),
   lines.plain('}));'),
@@ -90,8 +90,11 @@ const theDrawing: Line[] = [
 ];
 
 const scripts: Record<DropOutcome, Line[]> = {
-  ignored: [...theOrder, ...drawingAnItem, ...theLanding, ...theDrawing],
-  moves: [...theOrder, ...theMove, lines.blank, ...drawingAnItem, ...theLift, ...theLanding, ...theRead, ...theDrawing]
+  ignored: [...orderLines, ...itemDrawingLines, ...landingLines, ...drawingLines],
+  moves: [
+    ...orderLines, ...moveLines, lines.blank, ...itemDrawingLines, ...liftLines, ...landingLines, ...nameReadLines,
+    ...drawingLines
+  ]
 };
 
 const useDropOutcome = () => useExhibitStep('demos-the-drop', choices, 'moves');

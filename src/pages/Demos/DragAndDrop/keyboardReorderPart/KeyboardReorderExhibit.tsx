@@ -39,7 +39,7 @@ const script = lines.marked([
   lines.plain('};')
 ]);
 
-const theCodeBehind = [gripPath, moveReportPath, useMoveReportPath];
+const codePaths = [gripPath, moveReportPath, useMoveReportPath];
 
 export const KeyboardReorderExhibit: FC = () => {
   const heard = useId();
@@ -63,7 +63,7 @@ export const KeyboardReorderExhibit: FC = () => {
       </figure>
       <Snippet label="HTML" lines={markup}/>
       <Snippet label="TS" lines={script} saysWritten/>
-      <WorkingCode paths={theCodeBehind}/>
+      <WorkingCode paths={codePaths}/>
       <output className="paragraph bold" aria-label="what the keys do">Tab to a grip and press the left or right arrow:
         the item moves one place, and focus goes with it.</output>
       <output aria-label="how a key moves an item" className="paragraph">The keydown handler turns an arrow into a step

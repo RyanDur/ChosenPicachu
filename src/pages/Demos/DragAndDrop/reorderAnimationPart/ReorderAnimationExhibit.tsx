@@ -56,12 +56,12 @@ const explanations: Record<ReorderTiming, Record<ReorderAnimation, Pick<ChoiceEx
 const choices: Choice<ReorderAnimation>[] =
   reorderAnimationSetting.choices.map(animation => ({words: reorderAnimationWords[animation], value: animation}));
 
-const theFade: Line[] = [lines.plain('.left-behind {'), lines.plain('  opacity: 0.1%;'), lines.plain('}')];
+const fadeRule: Line[] = [lines.plain('.left-behind {'), lines.plain('  opacity: 0.1%;'), lines.plain('}')];
 
 const styles: Record<ReorderAnimation, Line[]> = {
-  jumps: theFade,
+  jumps: fadeRule,
   slides: [
-    ...theFade,
+    ...fadeRule,
     lines.blank,
     ...lines.marked([
       lines.plain('@keyframes slide-in {'),
@@ -140,7 +140,7 @@ const scripts: Record<ReorderTiming, Record<ReorderAnimation, Line[]>> = {
 
 const useReorderAnimation = () => useExhibitStep(reorderAnimationSetting.key, choices, 'slides');
 
-const theCodeBehind: string[] =
+const codePaths: string[] =
   ['src/pages/Demos/DragAndDrop/itemSlide/ItemSlide.css', 'src/pages/Demos/DragAndDrop/itemSlide/slideStarts.ts'];
 
 export const ReorderAnimationExhibit: FC = () => {
@@ -173,7 +173,7 @@ export const ReorderAnimationExhibit: FC = () => {
         <ThreeItemsFigure/>
         <Snippet label="CSS" lines={styles[animation]}/>
         <Snippet label="TS" lines={scripts[timing][animation]} saysWritten/>
-        <WorkingCode paths={theCodeBehind}/>
+        <WorkingCode paths={codePaths}/>
         <output className="paragraph bold" aria-label="what the moved items do">{verdict}</output>
         <output aria-label="how the moved items move" className="paragraph">{how}</output>
         <ResultNote label="The item we lifted:">it fades where it was, as in the part before, so the picture under the
