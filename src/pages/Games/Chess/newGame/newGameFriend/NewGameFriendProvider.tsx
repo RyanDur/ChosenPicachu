@@ -16,18 +16,18 @@ export const NewGameFriendProvider: FC<PropsWithChildren> = ({children}) => {
   if (typed.visit !== visit) dispatch(friendNameDraft.addressChanged({visit, written}));
   const {unwritten} = typed;
 
-  const writesTheAddress = (name: string): void => {
+  const writesAddress = (name: string): void => {
     dispatch(friendNameDraft.written({name}));
     forFriend(name);
   };
   const writes = (): void => {
-    if (settledAt(location)) maybe(unwritten).map(writesTheAddress);
+    if (settledAt(location)) maybe(unwritten).map(writesAddress);
   };
   useDelayedWrite(writes, unwritten);
 
   return <NewGameFriendContext.Provider value={{
     friend: maybe(unwritten).orElse(written),
     types: name => dispatch(friendNameDraft.changedTo({name})),
-    leavesTheField: writes
+    leavesField: writes
   }}>{children}</NewGameFriendContext.Provider>;
 };

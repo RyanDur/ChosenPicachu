@@ -34,7 +34,7 @@ export const KeptBoards: FC = () => {
   const {removal, dispatch} = useRemoval();
   const {gameCopy, dispatch: dispatchGameCopy} = useGameCopy();
   const heading = useFocusPlace();
-  const copiesTheGame = (id: string): void => {
+  const copiesGame = (id: string): void => {
     const browserRefused = (): void => dispatchGameCopy(gameCopies.refused({id}));
     const answersNotKept: Record<KeepFailure, () => void> = {
       blocked: () => {
@@ -49,7 +49,7 @@ export const KeptBoards: FC = () => {
     };
     copy(id).either(() => dispatchGameCopy(gameCopies.copied({id})), reason => answersNotKept[reason]());
   };
-  const removesTheGame = (): void => {
+  const removesGame = (): void => {
     dispatchGameCopy(gameCopies.removalConfirmed());
     unions.someCaseOf(removal, {
       asking: ({id}): Result<void, StorageRefusal> => remove(id)
@@ -66,15 +66,15 @@ export const KeptBoards: FC = () => {
   };
   const answers = (event: SubmitEvent<HTMLElement>): void => {
     event.preventDefault();
-    gameToCopy(event).either(copiesTheGame, removesTheGame);
+    gameToCopy(event).either(copiesGame, removesGame);
   };
   const foundNothing = gameCopies.foundNothing(gameCopy);
-  const shownForTheAddress = has(asked) && saysNotKept();
+  const shownForAddress = has(asked) && saysNotKept();
   return whenRead(() => <section className="dashboard-part" aria-labelledby={chessPlaces.boardsHeading}
     onSubmit={answers}>
     <h3 ref={heading.keeps} className="serif-heading" id={chessPlaces.boardsHeading} tabIndex={-1}>Boards</h3>
     {has(asked) && <UnopenedGameNote/>}
-    <output className={foundNothing && not(shownForTheAddress) ? 'paragraph bold' : 'off-screen'}>
+    <output className={foundNothing && not(shownForAddress) ? 'paragraph bold' : 'off-screen'}>
       {foundNothing && <span key={gameCopies.times(gameCopy)}>{unkeptGameText}</span>}
     </output>
     {has(unreadable) && <p className="caption">{unreadableSaid(unreadable.length)}</p>}

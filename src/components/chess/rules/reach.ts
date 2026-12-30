@@ -18,11 +18,11 @@ const knightLeaps: readonly RowAndColumn[] = [
 
 const forwardFor: Readonly<Record<Side, Way>> = {white: 'right', black: 'left'};
 
-const holdsTheOtherSide = (placed: Placement, side: Side, square: Square): boolean =>
+const holdsOtherSide = (placed: Placement, side: Side, square: Square): boolean =>
   placement.pieceOn(placed, square).map(piece => piece.side !== side).orElse(false);
 
 const mayLandOn = (placed: Placement, side: Side, square: Square): boolean =>
-  not(placed.has(square)) || holdsTheOtherSide(placed, side, square);
+  not(placed.has(square)) || holdsOtherSide(placed, side, square);
 
 const isClear = (placed: Placement, passed: readonly Square[]): boolean =>
   passed.every(square => not(placed.has(square)));
@@ -54,7 +54,7 @@ const diagonalsForward = (side: Side): readonly RowAndColumn[] => {
 };
 
 const takesForward = (placed: Placement, from: Square, side: Side): readonly Square[] =>
-  squaresAt(from, diagonalsForward(side)).filter(square => holdsTheOtherSide(placed, side, square));
+  squaresAt(from, diagonalsForward(side)).filter(square => holdsOtherSide(placed, side, square));
 
 type Reach = (placed: Placement, from: Square, piece: Piece) => readonly Square[];
 

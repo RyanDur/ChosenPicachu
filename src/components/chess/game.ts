@@ -45,7 +45,7 @@ export type Reading = {
   readonly endingSaidOf: (players: Players) => Maybe<string>;
   readonly heard: () => string;
   readonly heardIn: (voice: Voice) => string;
-  readonly canClaimADraw: () => boolean;
+  readonly canClaimDraw: () => boolean;
   readonly claimSaid: () => string;
   readonly on: (square: Square) => GameSquare;
 };
@@ -185,7 +185,7 @@ const endingOf = (played: Game): Maybe<Ending> =>
 
 const hasEnded = (played: Game): boolean => endingOf(played).map(() => true).orElse(false);
 
-const hasAMoveLeft = (played: Game): boolean => arbiter.hasAMove(standingOf(played));
+const hasMoveLeft = (played: Game): boolean => arbiter.hasMove(standingOf(played));
 
 const still = (played: Game): StillBoard => ({
   position: {placed: placementOf(played), turn: turn(played), movesPlayed: played.moves.length},
@@ -347,8 +347,8 @@ const read = (played: Game, replayPoint?: ReplayPoint): Reading => {
   const isCheck = attackedKing.map(() => true).orElse(false);
   const checkSaid = isCheck ? 'Check. ' : '';
   const said = ending.map(endings.said).orElse(`${checkSaid}${pieces.sideNamed(side)} to move`);
-  const canClaimADraw = claimIsOpen(played);
-  const claimSaid = canClaimADraw
+  const canClaimDraw = claimIsOpen(played);
+  const claimSaid = canClaimDraw
     ? 'This position has come up three times. Either player can claim a draw from the Game menu.'
     : '';
   return {
@@ -359,9 +359,9 @@ const read = (played: Game, replayPoint?: ReplayPoint): Reading => {
     isDrawn: () => ending.map(endings.isDraw).orElse(false),
     said: () => said,
     endingSaidOf: players => ending.map(recorded => endings.saidOf(recorded, players)),
-    heard: () => heardOf(shown, bySide(canClaimADraw ? `${said}. ${claimSaid}` : said)),
+    heard: () => heardOf(shown, bySide(canClaimDraw ? `${said}. ${claimSaid}` : said)),
     heardIn: voice => heardOf(shown, voice),
-    canClaimADraw: () => canClaimADraw,
+    canClaimDraw: () => canClaimDraw,
     claimSaid: () => claimSaid,
     on: square => {
       const squareReading = placement.on(placed, square);
@@ -390,5 +390,5 @@ export const game = {
   areSameMoves,
   start, reduce, placement: placementOf, read, still, hasEnded, pressed, turn, reason,
   placeMoved, became, letGo, resigned, ranOutOfTime, drawAgreed, drawClaimed, playedElsewhere, playedOn, sentBack,
-  ended, explained, standingTold, slid, comeBackTo, hasAMoveLeft
+  ended, explained, standingTold, slid, comeBackTo, hasMoveLeft
 };

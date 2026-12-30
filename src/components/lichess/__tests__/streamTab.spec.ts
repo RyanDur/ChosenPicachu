@@ -18,15 +18,15 @@ const aTab = (name: string, browser: {locks?: LockManager} = {locks}) => {
   const heard: string[] = [];
   const givingUp: (() => void)[] = [];
   const leaves = streamTab.follows({locks: browser.locks, name}, {
-    follow: givesUpTheTurn => {
-      givingUp.push(givesUpTheTurn);
+    follow: givesUpTurn => {
+      givingUp.push(givesUpTurn);
       heard.push('follows');
       return () => void heard.push('stops');
     },
     waits: () => void heard.push('waits')
   });
   onTestFinished(leaves);
-  return {heard, leaves, givesUpTheTurn: () => givingUp.forEach(givesUp => givesUp())};
+  return {heard, leaves, givesUpTurn: () => givingUp.forEach(givesUp => givesUp())};
 };
 
 describe('one tab following what Lichess sends', () => {
@@ -69,7 +69,7 @@ describe('one tab following what Lichess sends', () => {
     const second = aTab('given away');
     await vi.waitFor(() => expect([first.heard, second.heard]).toEqual([['follows'], ['waits']]));
 
-    first.givesUpTheTurn();
+    first.givesUpTurn();
 
     await vi.waitFor(() => expect(second.heard).toEqual(['waits', 'follows']));
     first.leaves();

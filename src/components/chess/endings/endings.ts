@@ -49,7 +49,7 @@ const bySide: Players = {
 
 const onBoard = (standing: Standing): Maybe<Ending> => {
   const {placed, moves, turn} = standing;
-  if (not(arbiter.hasAMove(standing)))
+  if (not(arbiter.hasMove(standing)))
     return some<Ending>(check.isOn(placed, turn) ? {type: 'checkmated', side: turn} : {type: 'stalemated'});
   if (material.isTooLittle(placed)) return some<Ending>({type: 'tooFewPieces'});
   if (quietMoves.haveRunOut(moves)) return some<Ending>({type: 'fiftyMoves'});

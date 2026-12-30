@@ -79,7 +79,7 @@ const writeLanded = (
   };
 };
 
-const showsTheWrite = ({writeInFlight}: AmountsDraft, shown: ClockChoices): boolean =>
+const showsWrite = ({writeInFlight}: AmountsDraft, shown: ClockChoices): boolean =>
   maybe(writeInFlight).map(write => amountNames.every(isShownIn(shown, write))).orElse(false);
 
 const reduce = reducers.from<AmountsDraft, AmountsDraftChange>({
@@ -100,7 +100,7 @@ const reduce = reducers.from<AmountsDraft, AmountsDraftChange>({
     unwritten: {...amounts.unwritten, 'games-added': clockLimits.secondsAddedTaken(typed)},
     reachedLimits: {...amounts.reachedLimits, added: typed > clockLimits.mostSecondsAdded ? 'most' : 'none'}
   }),
-  addressChanged: (amounts, {visit, shown, replaced}): AmountsDraft => replaced && showsTheWrite(amounts, shown)
+  addressChanged: (amounts, {visit, shown, replaced}): AmountsDraft => replaced && showsWrite(amounts, shown)
     ? writeLanded(amounts, visit, shown)
     : movedAway(amounts, visit, shown),
   writeStarted: (amounts, {sent}): AmountsDraft => ({...amounts, writeInFlight: sent}),

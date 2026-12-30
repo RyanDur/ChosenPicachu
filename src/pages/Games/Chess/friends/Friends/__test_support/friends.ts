@@ -54,7 +54,7 @@ const goesBackWhileTyping = async (): Promise<void> => {
   await userEvent.click(back);
 };
 
-const leavesTheSearch = async (): Promise<void> => {
+const leavesSearch = async (): Promise<void> => {
   await field();
   await userEvent.tab();
 };
@@ -80,7 +80,7 @@ export const friends = {
   typesAt,
   typesWhereTheCaretIs,
   goesBackWhileTyping,
-  leavesTheSearch,
+  leavesSearch,
   followButton,
   offered: (): (string | null)[] =>
     screen.queryAllByRole('button', {name: /^Follow /}).map(button => button.getAttribute('aria-label')),

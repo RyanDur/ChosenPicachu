@@ -3,7 +3,7 @@ import {asyncResult, maybe} from '@ryandur/sand';
 type Locks = Pick<LockManager, 'request'>;
 
 type Turn = {
-  readonly follow: (givesUpTheTurn: () => void) => () => void;
+  readonly follow: (givesUpTurn: () => void) => () => void;
   readonly waits: () => void;
 };
 

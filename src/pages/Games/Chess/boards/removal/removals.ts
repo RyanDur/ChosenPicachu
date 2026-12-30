@@ -15,7 +15,7 @@ export type RemovalChange =
   | {readonly type: 'kept'}
   | {readonly type: 'refused'}
   | {readonly type: 'removed'}
-  | {readonly type: 'boardLeftThePage'}
+  | {readonly type: 'boardLeftPage'}
   | {readonly type: 'storageBlocked'};
 
 const initial: Removal = {type: 'notAsked'};
@@ -29,7 +29,7 @@ const reduce = reducers.from<Removal, RemovalChange>({
   refused: (removal): Removal =>
     whileAsking(removal, (asking): Removal => ({...asking, refusals: asking.refusals + 1})),
   removed: (): Removal => ({type: 'removed'}),
-  boardLeftThePage: (): Removal => initial,
+  boardLeftPage: (): Removal => initial,
   storageBlocked: (): Removal => initial
 });
 
@@ -39,7 +39,7 @@ const asked = change('asked');
 const kept = change('kept');
 const refused = change('refused');
 const removed = change('removed');
-const boardLeftThePage = change('boardLeftThePage');
+const boardLeftPage = change('boardLeftPage');
 const storageBlocked = change('storageBlocked');
 
 const boardOf = (removal: Removal): Maybe<string> => unions.someCaseOf(removal, {
@@ -60,6 +60,6 @@ const said = (removal: Removal): string =>
   unions.someCaseOf(removal, {removed: (): string => 'Game removed.'}).orElse('');
 
 export const removals = {
-  initial, reduce, asked, kept, refused, removed, boardLeftThePage, storageBlocked,
+  initial, reduce, asked, kept, refused, removed, boardLeftPage, storageBlocked,
   boardOf, asksAbout, wasKept, refusals, said
 };

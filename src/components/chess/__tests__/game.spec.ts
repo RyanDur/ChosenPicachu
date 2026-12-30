@@ -681,12 +681,12 @@ describe('a position that comes up again', () => {
   const claim = 'This position has come up three times. Either player can claim a draw from the Game menu.';
 
   test('should offer no claim the second time', () => {
-    expect(game.read(twice).canClaimADraw()).toBe(false);
+    expect(game.read(twice).canClaimDraw()).toBe(false);
     expect(game.read(twice).claimSaid()).toBe('');
   });
 
   test('should let either player claim a draw the third time', () => {
-    expect(game.read(threeTimes).canClaimADraw()).toBe(true);
+    expect(game.read(threeTimes).canClaimDraw()).toBe(true);
     expect(game.read(threeTimes).claimSaid()).toBe(claim);
   });
 
@@ -699,11 +699,11 @@ describe('a position that comes up again', () => {
   });
 
   test('should still offer the claim the fourth time', () => {
-    expect(game.read(fourTimes).canClaimADraw()).toBe(true);
+    expect(game.read(fourTimes).canClaimDraw()).toBe(true);
   });
 
   test('should offer no claim once a new position comes up', () => {
-    expect(game.read(pressedIn(threeTimes, 'e2', 'e4')).canClaimADraw()).toBe(false);
+    expect(game.read(pressedIn(threeTimes, 'e2', 'e4')).canClaimDraw()).toBe(false);
   });
 
   test('should end the game when a draw is claimed', () => {
@@ -711,7 +711,7 @@ describe('a position that comes up again', () => {
 
     expect(claimed.said()).toBe('The same position came up three times, and a draw was claimed.');
     expect(claimed.heard()).toBe('The same position came up three times, and a draw was claimed.');
-    expect(claimed.canClaimADraw()).toBe(false);
+    expect(claimed.canClaimDraw()).toBe(false);
   });
 
   test('should play on when a draw is claimed before the third time', () => {
@@ -734,7 +734,7 @@ describe('a position that comes up again', () => {
     const fiveTimes = game.read(pressedIn(fourTimes, ...knightsOutAndBack));
 
     expect(fiveTimes.said()).toBe('The same position has come up five times. The game is a draw.');
-    expect(fiveTimes.canClaimADraw()).toBe(false);
+    expect(fiveTimes.canClaimDraw()).toBe(false);
   });
 });
 

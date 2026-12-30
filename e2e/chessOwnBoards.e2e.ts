@@ -97,7 +97,7 @@ test('a player reading the first moves of a long game stays there as their oppon
 test('a player on a phone declines a draw by keyboard, and is on the game with the page where it was', async ({page, context}) => {
   await page.setViewportSize({width: 390, height: 844});
   const game = await goesOnAgainstAPerson(page, context);
-  game.offersADraw();
+  game.offersDraw();
   await expect(chessGame.offerToDeclineTheDraw(page)).toBeVisible();
   await expect.poll(() => documentScroll.y(page)).toBeGreaterThan(0);
   await wheel.toTheTop(page);

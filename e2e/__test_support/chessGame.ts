@@ -39,7 +39,7 @@ const offerToHideDetails = (page: Page): Locator => page.getByRole('button', {na
 const offerToShowDetails = (page: Page): Locator => page.getByRole('button', {name: 'Show details'});
 
 export const chessGame = {
-  saysInTheGame: (page: Page, words: string | RegExp): Locator => region(page).getByRole('paragraph').filter({hasText: words}),
+  saysInGame: (page: Page, words: string | RegExp): Locator => region(page).getByRole('paragraph').filter({hasText: words}),
   readsInTheGame: (page: Page, words: string): Locator => region(page).getByText(words),
   announced: (page: Page): Locator => region(page).getByRole('status'),
   sides: (page: Page): Locator => page.getByRole('list', {name: 'The two sides'}).getByRole('listitem'),
@@ -78,7 +78,7 @@ export const chessGame = {
     await opensTheMenu(page);
     await page.getByRole('button', {name: 'White resigns'}).click();
   },
-  claimsADraw: async (page: Page): Promise<void> => {
+  claimsDraw: async (page: Page): Promise<void> => {
     await opensTheMenu(page);
     await page.getByRole('button', {name: 'Claim a draw'}).click();
   },

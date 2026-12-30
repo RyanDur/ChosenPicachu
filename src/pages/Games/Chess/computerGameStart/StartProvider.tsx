@@ -10,12 +10,12 @@ export const StartProvider: FC<PropsWithChildren> = ({children}) => {
   const carried = useCarriedAddress().without(chessPlaces.namesDroppedAtBoard);
   const navigate = useNavigate();
 
-  const goesToTheBoard = useEffectEvent((id: string) => {
+  const goesToBoard = useEffectEvent((id: string) => {
     void navigate(carried.toward(chessPlaces.toGame(id)).address);
   });
 
   useEffect(() => {
-    starts.whenOpened(start, id => goesToTheBoard(id));
+    starts.whenOpened(start, id => goesToBoard(id));
   }, [start]);
 
   const heldStart = useMemo(() => ({start, dispatch}), [start]);

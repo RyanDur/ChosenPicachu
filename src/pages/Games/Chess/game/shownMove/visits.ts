@@ -11,7 +11,7 @@ type GameMoment = {readonly moves: Moves; readonly during: Happening};
 type Playback = {readonly moves: Moves; readonly nextMoveMilliseconds: number};
 
 type VisitReplayPoint = ReplayPoint & {
-  readonly saidByTheSlider: boolean;
+  readonly saidBySlider: boolean;
   readonly during: Happening;
   readonly playback?: Playback;
 };
@@ -21,7 +21,7 @@ export type Visit = {readonly key: string; readonly asked?: number; readonly rep
 type VisitChange =
   | {readonly type: 'visited'; readonly visit: Visit}
   | {readonly type: 'readdressed'; readonly key: string; readonly asked?: number}
-  | GameMoment & {readonly type: 'wentTo'; readonly upTo: number; readonly saidByTheSlider: boolean}
+  | GameMoment & {readonly type: 'wentTo'; readonly upTo: number; readonly saidBySlider: boolean}
   | GameMoment & {readonly type: 'started' | 'playedOn' | 'stopped'}
   | {readonly type: 'slid'};
 
@@ -39,22 +39,22 @@ const nextMoveMilliseconds = ({replayPoint}: Visit, moves: Moves): Maybe<number>
 const stoppedAt = (visit: Visit, upTo: number, during: Happening): Visit => ({...visit, replayPoint: {
   upTo,
   steppedForward: maybe(visit.replayPoint).map(({steppedForward}) => steppedForward).orElse(false),
-  saidByTheSlider: false,
+  saidBySlider: false,
   during
 }});
 
 const reduce = reducers.from<Visit, VisitChange>({
   visited: (_, {visit: next}): Visit => next,
   readdressed: (visit, {key, asked}): Visit => ({...visit, key, asked}),
-  wentTo: (visit, {upTo, saidByTheSlider, moves, during}): Visit => ({...visit, replayPoint: {
-    upTo, steppedForward: upTo === moveShown(visit, moves) + 1, saidByTheSlider, during
+  wentTo: (visit, {upTo, saidBySlider, moves, during}): Visit => ({...visit, replayPoint: {
+    upTo, steppedForward: upTo === moveShown(visit, moves) + 1, saidBySlider, during
   }}),
   started: (visit, {moves, during}): Visit => {
     const at = moveShown(visit, moves);
     return {...visit, replayPoint: {
       upTo: at === moves.length ? 0 : at,
       steppedForward: false,
-      saidByTheSlider: false,
+      saidBySlider: false,
       during,
       playback: {moves, nextMoveMilliseconds: firstMoveMilliseconds}
     }};
@@ -64,7 +64,7 @@ const reduce = reducers.from<Visit, VisitChange>({
     return at === moves.length ? stoppedAt(visit, at, during) : {...visit, replayPoint: {
       upTo: at + 1,
       steppedForward: true,
-      saidByTheSlider: false,
+      saidBySlider: false,
       during,
       playback: {moves, nextMoveMilliseconds: millisecondsBetweenMoves}
     }};

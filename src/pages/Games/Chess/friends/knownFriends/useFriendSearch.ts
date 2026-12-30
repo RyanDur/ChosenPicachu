@@ -8,7 +8,7 @@ import {FriendsContext} from './friendsContext';
 type FriendSearchField = {
   readonly typed: string;
   readonly types: (words: string) => void;
-  readonly leavesTheSearch: () => void;
+  readonly leavesSearch: () => void;
   readonly said: string;
   readonly follow: (name: string) => void;
   readonly isFollowing: boolean;
@@ -44,8 +44,8 @@ const foundSaid = (known: FriendBook, search: string): string => {
   const found = friendBook.notFollowedYet(known, search);
   const players = found.length === 1 ? 'player' : 'players';
   if (has(found)) return `${found.length} ${players} on Lichess that you do not follow yet.`;
-  if (friendBook.onlyFoundThePlayer(known, search)) return 'The only player found on Lichess is you.';
-  if (has(friendBook.namesFound(known, search))) return friendBook.foundThePlayer(known, search)
+  if (friendBook.onlyFoundOwnName(known, search)) return 'The only player found on Lichess is you.';
+  if (has(friendBook.namesFound(known, search))) return friendBook.foundOwnName(known, search)
     ? 'Everyone else found is already in your list.'
     : 'Everyone found is already in your list.';
   if (search.length < lichessPlayers.lettersToSearch) {
@@ -74,12 +74,12 @@ const searchSaid = (known: FriendBook, search: string, isWritten: boolean): stri
 };
 
 export const useFriendSearch = (): FriendSearchField => {
-  const {known, typed, search, isWritten, follow, types, leavesTheSearch} = useContext(FriendsContext);
+  const {known, typed, search, isWritten, follow, types, leavesSearch} = useContext(FriendsContext);
   const {following, timesFollowed} = known;
   return {
     typed,
     types,
-    leavesTheSearch,
+    leavesSearch,
     follow,
     said: followingSaid(following) || searchSaid(known, search, isWritten),
     isFollowing: following.type === 'asking',

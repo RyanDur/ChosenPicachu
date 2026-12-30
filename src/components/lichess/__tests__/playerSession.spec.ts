@@ -44,7 +44,7 @@ describe('saying a line in a game', () => {
   const line = {lichess, id: 'Xe0KZgVJ', words: 'good luck'};
 
   test('should say nobody is signed in when nobody is', async () => {
-    const said = await tabPlayerSession(freshBrowser().tab()).saysInTheGame(line).value;
+    const said = await tabPlayerSession(freshBrowser().tab()).saysInGame(line).value;
 
     expect(said.either(() => 'said', why => why)).toBe('signedOut');
   });
@@ -55,7 +55,7 @@ describe('saying a line in a game', () => {
     const session = tabPlayerSession(browser.tab());
     server.use(http.post(`${lichess}/api/board/game/:id/chat`, () => new HttpResponse(null, {status: 401})));
 
-    const said = await session.saysInTheGame(line).value;
+    const said = await session.saysInGame(line).value;
 
     expect(said.either(() => 'said', why => why)).toBe('signInEnded');
     expect(session.now().type).toBe('signedOut');
@@ -131,7 +131,7 @@ describe('challenging a friend', () => {
     const session = tabPlayerSession(browser.tab());
     session.subscribe(() => undefined);
     const heard: ChallengeNews[] = [];
-    const letsGo = session.challengesAFriend(
+    const letsGo = session.challengesFriend(
       {lichess, friend: 'iris_mori', isListed: true, color: 'white'}, news => void heard.push(news)
     );
     const told = (count: number): Promise<readonly ChallengeNews[]> => vi.waitFor(() => {

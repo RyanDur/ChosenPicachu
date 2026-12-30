@@ -9,10 +9,10 @@ type HeldFriends = {
   readonly page: number;
   readonly follow: (name: string) => void;
   readonly types: (words: string) => void;
-  readonly leavesTheSearch: () => void;
+  readonly leavesSearch: () => void;
 };
 
 export const FriendsContext = createContext<HeldFriends>({
   known: friendBook.atFirst(), typed: '', search: '', isWritten: true, page: 1,
-  follow: () => undefined, types: () => undefined, leavesTheSearch: () => undefined
+  follow: () => undefined, types: () => undefined, leavesSearch: () => undefined
 });

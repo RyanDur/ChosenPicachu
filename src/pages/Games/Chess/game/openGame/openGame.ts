@@ -39,7 +39,7 @@ type OpenGameOptions = {
   readonly now?: () => number;
   readonly plays?: (move: Move) => Result.Async<void, GameActionFailure>;
   readonly resigns?: () => Result.Async<void, GameActionFailure>;
-  readonly asksAboutADraw?: (asked: DrawRequest) => Result.Async<void, GameActionFailure>;
+  readonly asksAboutDraw?: (asked: DrawRequest) => Result.Async<void, GameActionFailure>;
 };
 
 export type OpenGameStore = Store<OpenGame, OpenGameAction> & {
@@ -261,7 +261,7 @@ const clockMiddleware = (now: () => number): Middleware<OpenGame, OpenGameAction
 };
 
 export const openGame = (
-  {opened, isKept, keep, plays, resigns, asksAboutADraw, clock, now = Date.now}: OpenGameOptions
+  {opened, isKept, keep, plays, resigns, asksAboutDraw, clock, now = Date.now}: OpenGameOptions
 ): OpenGameStore => {
   const initial: OpenGame = {
     played: opened,
@@ -295,7 +295,7 @@ export const openGame = (
   });
   held.subscribe((previous, current, dispatch) => {
     const {draws: asking} = current();
-    maybe(asking.asked === previous.draws.asked ? undefined : asking).mBind(draws.toSend).and(maybe(asksAboutADraw))
+    maybe(asking.asked === previous.draws.asked ? undefined : asking).mBind(draws.toSend).and(maybe(asksAboutDraw))
       .map(([sent, asks]) => asks(sent)
         .onSuccess(() => dispatch(openGameChange.drawTaken({asked: sent})))
         .onFailure(why => dispatch(openGameChange.drawNotTaken({asked: sent, why}))));

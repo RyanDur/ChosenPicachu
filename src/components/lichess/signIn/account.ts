@@ -13,7 +13,7 @@ export type SignIn = {
   readonly name: string;
   readonly ends: number;
   readonly permissions: readonly string[];
-  readonly isAChilds?: boolean;
+  readonly isChildAccount?: boolean;
 };
 
 export type AccountFailure = 'busy' | 'silent' | 'refused';
@@ -34,7 +34,7 @@ const player = schema.object({required: {username: schema.string}});
 // Lichess writes `kid` only for a child's account, and leaves it out of its documents
 const childs = schema.object({optional: {kid: schema.boolean}}).andThen(({kid = false}) => kid);
 
-type AccountHolder = Pick<SignIn, 'name' | 'isAChilds'>;
+type AccountHolder = Pick<SignIn, 'name' | 'isChildAccount'>;
 
 const reasons: Partial<Record<HTTPError, AccountFailure>> = {
   [HTTPError.TOO_MANY_REQUESTS]: 'busy',
@@ -66,7 +66,7 @@ const signOutToLeave = (lichess: string, tokens: readonly string[]): Result.Asyn
 const accountOf = (lichess: string, token: string, signal: AbortSignal): Result.Async<unknown, HTTPError> =>
   http.get<unknown>(`${lichess}/api/account`, {headers: tokenHeader.with(token), signal});
 
-const isAChilds = ({lichessRequests, lichess, token}: PlayerRequest): Result.Async<boolean, ReadFailure> =>
+const isChildAccount = ({lichessRequests, lichess, token}: PlayerRequest): Result.Async<boolean, ReadFailure> =>
   lichessRequests
     .askGivingWay(cutInto =>
       accountOf(lichess, token, requestTimeouts.after(requestTimeouts.stayingMilliseconds, cutInto)))
@@ -76,7 +76,7 @@ const isAChilds = ({lichessRequests, lichess, token}: PlayerRequest): Result.Asy
 const nameOf = (lichess: string, token: string, signal: AbortSignal): Result.Async<AccountHolder, HTTPError> =>
   accountOf(lichess, token, signal)
     .mBind(answer => decoded.by(player)(answer).map(({username: name}): AccountHolder =>
-      ({name, isAChilds: maybe(childs.decode(answer)).orElse(undefined)})))
+      ({name, isChildAccount: maybe(childs.decode(answer)).orElse(undefined)})))
     .or(error => {
       signOut(lichess, [token]);
       return asyncFailure<HTTPError, AccountHolder>(error);
@@ -97,4 +97,4 @@ const signIn = (
     .or(error => asyncFailure(accountFailure(error)));
 };
 
-export const account = {signIn, isAChilds, signOut, signOutToLeave};
+export const account = {signIn, isChildAccount, signOut, signOutToLeave};

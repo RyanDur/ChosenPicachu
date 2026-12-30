@@ -399,7 +399,7 @@ describe('following a game on Lichess', () => {
     test('should tell that Black offers it', async () => {
       const {news, stream} = await opensAgainstAPerson();
 
-      stream.sends(lichessGame.offersADraw('e2e4', 'black'));
+      stream.sends(lichessGame.offersDraw('e2e4', 'black'));
 
       await vi.waitFor(() => expect(drawOfferers(news)).toEqual([undefined, 'black']));
     });
@@ -407,7 +407,7 @@ describe('following a game on Lichess', () => {
     test('should tell that White offers it', async () => {
       const {news, stream} = await opensAgainstAPerson();
 
-      stream.sends(lichessGame.offersADraw('e2e4', 'white'));
+      stream.sends(lichessGame.offersDraw('e2e4', 'white'));
 
       await vi.waitFor(() => expect(drawOfferers(news)).toEqual([undefined, 'white']));
     });
@@ -424,7 +424,7 @@ describe('following a game on Lichess', () => {
 
     test('should tell the offer is gone once Lichess says Black declined it', async () => {
       const {news, stream} = await opensAgainstAPerson();
-      stream.sends(lichessGame.offersADraw('e2e4', 'white'));
+      stream.sends(lichessGame.offersDraw('e2e4', 'white'));
 
       stream.sends(lichessGame.declinesTheDraw('black'));
 
@@ -434,7 +434,7 @@ describe('following a game on Lichess', () => {
 
     test('should tell the offer is gone once Lichess says White declined it', async () => {
       const {news, stream} = await opensAgainstAPerson();
-      stream.sends(lichessGame.offersADraw('e2e4', 'black'));
+      stream.sends(lichessGame.offersDraw('e2e4', 'black'));
 
       stream.sends(lichessGame.declinesTheDraw('white'));
 
@@ -443,10 +443,10 @@ describe('following a game on Lichess', () => {
 
     test('should keep the offer when the other player only writes that they decline', async () => {
       const {news, stream} = await opensAgainstAPerson();
-      stream.sends(lichessGame.offersADraw('e2e4', 'white'));
+      stream.sends(lichessGame.offersDraw('e2e4', 'white'));
 
       stream.sends({...lichessGame.declinesTheDraw('black'), username: 'iris_mori'});
-      stream.sends(lichessGame.offersADraw('e2e4 e7e5', 'white'));
+      stream.sends(lichessGame.offersDraw('e2e4 e7e5', 'white'));
 
       await vi.waitFor(() => expect(drawOfferers(news)).toEqual([undefined, 'white', 'white']));
     });
@@ -607,7 +607,7 @@ describe('following a game on Lichess', () => {
 
     test('should leave out the line that says a draw was declined, which still ends the offer', async () => {
       const {news, stream} = await opensAgainstAPerson(saysBefore().readsChat);
-      stream.sends(lichessGame.offersADraw('e2e4', 'white'));
+      stream.sends(lichessGame.offersDraw('e2e4', 'white'));
 
       stream.sends(lichessGame.declinesTheDraw('black'));
       stream.sends(lichessChat.said('iris_mori', 'not yet'));

@@ -6,11 +6,11 @@ type HeldChallenge = {
   readonly said: string;
   readonly sends: (terms: ChallengeTerms) => void;
   readonly choosesAnotherGame: () => void;
-  readonly choosesAFriend: () => void;
+  readonly choosesFriend: () => void;
   readonly whenAccepted: (show: (id: string) => ReactNode) => ReactNode;
 };
 
 export const ChallengeContext = createContext<HeldChallenge>({
   isAsking: false, said: '', sends: () => undefined, choosesAnotherGame: () => undefined,
-  choosesAFriend: () => undefined, whenAccepted: () => null
+  choosesFriend: () => undefined, whenAccepted: () => null
 });

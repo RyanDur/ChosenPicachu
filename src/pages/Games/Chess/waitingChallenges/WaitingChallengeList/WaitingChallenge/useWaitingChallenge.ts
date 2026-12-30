@@ -22,7 +22,7 @@ export const useWaitingChallenge = (): AnswerableChallenge => {
     challenge,
     at: held.challenges.findIndex(({id}) => id === challenge.id),
     isAsking,
-    isAcceptHeld: isAsking || challengeInbox.waitsOnAnAccept(held),
+    isAcceptHeld: isAsking || challengeInbox.waitsOnAccept(held),
     said: challengeInbox.saidOf(held, challenge.id),
     accepts: () => accepts(challenge),
     declines: reason => declines(challenge, reason)

@@ -28,8 +28,10 @@ const written = schema.object({
 const signInOn = (shelf: () => Shelf): Maybe<SignIn> => attempt(() => shelf().getItem(storageKey))
   .mBind(text => maybe(text))
   .mBind(jsonText.readBy(written))
-  .map(({permissions: given = permissions.givenBeforeTheyWereKept, ...signIn}): SignIn =>
-    ({...signIn, permissions: given}));
+  .map(({permissions: given = permissions.givenBeforeTheyWereKept, isAChilds, ...signIn}): SignIn =>
+    ({...signIn, permissions: given, isChildAccount: isAChilds}));
+
+const textOf = ({isChildAccount: isAChilds, ...signIn}: SignIn): string => JSON.stringify({...signIn, isAChilds});
 
 const tokensIn = (browser: Shelves): readonly string[] =>
   [signInOn(() => browser.sessionStorage), signInOn(() => browser.localStorage)]
@@ -56,10 +58,10 @@ const forgetTokenIn = (browser: Shelves, token: string): void => {
   forgetOn(() => browser.localStorage);
 };
 
-const learnIn = (browser: Shelves, {token, isAChilds}: Pick<SignIn, 'token' | 'isAChilds'>): void => {
+const learnIn = (browser: Shelves, {token, isChildAccount}: Pick<SignIn, 'token' | 'isChildAccount'>): void => {
   const learnOn = (shelf: () => Shelf): void => {
     signInOn(shelf).map(signIn => signIn.token === token
-      && attempt(() => shelf().setItem(storageKey, JSON.stringify({...signIn, isAChilds}))));
+      && attempt(() => shelf().setItem(storageKey, textOf({...signIn, isChildAccount}))));
   };
   learnOn(() => browser.sessionStorage);
   learnOn(() => browser.localStorage);
@@ -71,12 +73,12 @@ const otherIn = (browser: Shelves, keep: boolean): Shelf => chosenIn(browser, no
 
 const hasRoomIn = (browser: Shelves, keep: boolean): Result<void, StorageRefusal> => tryCatch(() => {
   const shelf = chosenIn(browser, keep);
-  shelf.setItem(trialKey, JSON.stringify(longSignIn));
+  shelf.setItem(trialKey, textOf(longSignIn));
   shelf.removeItem(trialKey);
 }, storageRefusal.from);
 
 const writeTo = (browser: Shelves, signIn: SignIn, keep: boolean): Result<void, StorageRefusal> => tryCatch(
-  () => chosenIn(browser, keep).setItem(storageKey, JSON.stringify(signIn)),
+  () => chosenIn(browser, keep).setItem(storageKey, textOf(signIn)),
   storageRefusal.from
 ).onSuccess(() => {
   attempt(() => otherIn(browser, keep).removeItem(storageKey));

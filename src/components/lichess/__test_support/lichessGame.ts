@@ -21,7 +21,7 @@ const state = (moves: string, status = 'started', winner?: 'white' | 'black'): L
 // Lichess leaves the field out when that side offers no draw
 const offering = (side: 'white' | 'black'): Line => side === 'white' ? {wdraw: true} : {bdraw: true};
 
-const offersADraw = (moves: string, side: 'white' | 'black', status = 'started'): Line =>
+const offersDraw = (moves: string, side: 'white' | 'black', status = 'started'): Line =>
   ({...state(moves, status), ...offering(side)});
 
 const sideNamed = {white: 'White', black: 'Black'};
@@ -92,6 +92,6 @@ const drawAnswersAt = (lichess: string) => heldAnswers.at(`${lichess}/api/board/
 const linesAt = (lichess: string) => heldAnswers.toFormsAt(`${lichess}/api/board/game/:id/chat`, 'text');
 
 export const lichessGame = {
-  person, someoneWithoutAnAccount, movesAt, resignationsAt, drawAnswersAt, linesAt, state, offersADraw, declinesTheDraw,
+  person, someoneWithoutAnAccount, movesAt, resignationsAt, drawAnswersAt, linesAt, state, offersDraw, declinesTheDraw,
   timesSent, full, streamsAt, answersWith, refuses
 };

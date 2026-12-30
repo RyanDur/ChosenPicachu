@@ -23,7 +23,7 @@ const standingOf = ({moves, ending}: Game): string =>
 
 export const ChessGame: FC = () => {
   const {kind, played, heard, focusOnBoard, region, dispatch} = useChessGame();
-  const takesTheMoveBack = (): void => {
+  const takesMoveBack = (): void => {
     maybe(played.promoting).map(({from}) => {
       dispatch(game.letGo());
       focusOnBoard.sends(from);
@@ -42,6 +42,6 @@ export const ChessGame: FC = () => {
       <GameChat/>
     </section>
     <output className="off-screen">{heard}</output>
-    <PromotionChoice key={standingOf(played)} id={promotionId} onClose={takesTheMoveBack}/>
+    <PromotionChoice key={standingOf(played)} id={promotionId} onClose={takesMoveBack}/>
   </section>;
 };

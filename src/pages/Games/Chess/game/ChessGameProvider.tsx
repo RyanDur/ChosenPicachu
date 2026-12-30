@@ -27,9 +27,9 @@ export const ChessGameProvider: FC<PropsWithChildren<{id: string}>> = ({id, chil
   const {gameOn, isKept, keep, onPlayedElsewhere} = useKeptGames();
   const {position, behind, isFollowedInAnotherTab} = useFollowedGame();
   const {kindOr} = useGameKind(id);
-  const {playsMove, resignsGame, agreesToADraw, declinesADraw} = usePlayer();
+  const {playsMove, resignsGame, agreesToDraw, declinesDraw} = usePlayer();
   const keptSoFar = isKept(id);
-  const {'games-board': asked, keep: keepInTheAddress} = useDecodedSearchParams(chessPlaces.boardParam);
+  const {'games-board': asked, keep: keepInAddress} = useDecodedSearchParams(chessPlaces.boardParam);
   const {clock} = useClockSetting();
   const [kind] = useState(() => kindOr({type: 'local', clock}));
   const [store] = useState(() => openGame({
@@ -43,15 +43,15 @@ export const ChessGameProvider: FC<PropsWithChildren<{id: string}>> = ({id, chil
       keep({...kind, id, lastPlayed: Date.now(), moves, ending, timeLeft}, {everKept}),
     plays: gameKind.isPlayedHere(kind) ? undefined : move => playsMove({id, move}),
     resigns: () => resignsGame(id),
-    asksAboutADraw: asked => ({offering: agreesToADraw, accepting: agreesToADraw, declining: declinesADraw})[asked](id)
+    asksAboutDraw: asked => ({offering: agreesToDraw, accepting: agreesToDraw, declining: declinesDraw})[asked](id)
   }));
   const open = useSyncExternalStore(store.subscribe, () => store.state, () => store.state);
-  const nameTheGame = useEffectEvent(() => {
+  const nameGame = useEffectEvent(() => {
     if (asked !== chessPlaces.newGame) return;
-    keepInTheAddress({'games-board': id}, {replace: true, without: addressClock.names});
+    keepInAddress({'games-board': id}, {replace: true, without: addressClock.names});
   });
 
-  useEffect(() => store.onKept(() => nameTheGame()), [store]);
+  useEffect(() => store.onKept(() => nameGame()), [store]);
 
   useEffect(() => onPlayedElsewhere(id, kept => {
     maybe(kept.timeLeft).map(left => store.dispatch(openGameChange.timeTold({left, at: Date.now()})));
@@ -121,7 +121,7 @@ export const ChessGameProvider: FC<PropsWithChildren<{id: string}>> = ({id, chil
     resigns: () => store.dispatch(openGameChange.resignationChosen()),
     draw: {
       isOffered: not(ended) && draws.isOffered(open.draws, played.moves),
-      mayOffer: gameKind.isAgainstAPerson(kind) && open.hasHeardFromLichess && not(ended)
+      mayOffer: gameKind.isAgainstPerson(kind) && open.hasHeardFromLichess && not(ended)
         && draws.mayOffer(open.draws, played.moves),
       said: drawSaid,
       offers: () => store.dispatch(openGameChange.drawAsked({asked: 'offering'})),

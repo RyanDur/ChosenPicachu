@@ -57,7 +57,7 @@ const isArrivedIn = ({lines}: Chat, {line, counted}: SentLine): boolean =>
   timesSaid(lines, line.words) > counted.alreadySaid;
 
 // Lichess's whole answer can hold lines the player said before the page knew of them, so the count starts again there
-const isTheFirstWhole = (chat: Chat, {counted}: SentLine): boolean => counted.isInPart && not(isInPart(chat));
+const isFirstWhole = (chat: Chat, {counted}: SentLine): boolean => counted.isInPart && not(isInPart(chat));
 
 const mayStillArrive: Readonly<Record<UnsaidReason, boolean>> = {
   silent: true, unheard: true, busy: false, refused: false, signedOut: false, signInEnded: false
@@ -70,7 +70,7 @@ const lookedFor = ({sent}: ChatComposer): Maybe<SentLine> => maybe(sent)
   .mBind(line => maybe(isLookedFor(line) ? line : undefined));
 
 const heard = (held: ChatComposer, chat: Chat): ChatComposer => lookedFor(held).map((sent): ChatComposer => {
-  if (isTheFirstWhole(chat, sent)) return {...held, sent: {...sent, counted: countedIn(chat, sent.line.words)}};
+  if (isFirstWhole(chat, sent)) return {...held, sent: {...sent, counted: countedIn(chat, sent.line.words)}};
   return isArrivedIn(chat, sent) ? {typed: held.typed.trim() === sent.line.words ? '' : held.typed} : held;
 }).orElse(held);
 

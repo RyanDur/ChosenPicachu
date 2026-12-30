@@ -82,7 +82,7 @@ const send = (
   };
 
   // Lichess makes the challenge only once its answer starts, so one never answered was never sent
-  const waitsForTheAnswer = (): void => {
+  const waitsForAnswer = (): void => {
     setTimeout(() => {
       if (not(attempt.state.isAnswered)) connection.abort();
     }, requestTimeouts.stayingMilliseconds);
@@ -102,7 +102,7 @@ const send = (
   const isNotSent = (why: ChallengeFailure): void => ends({type: 'notSent', why});
 
   // Lichess refuses a name nobody has and a friend who takes no challenges with the same 400
-  const looksThePlayerUp = (): void => {
+  const looksUpPlayer = (): void => {
     lichessRequests.ask(() => http.get<unknown>(
       `${lichess}/api/user/${encodeURIComponent(friend)}`, {signal: requestTimeouts.after(requestTimeouts.stayingMilliseconds, connection.signal)}
     ))
@@ -111,13 +111,13 @@ const send = (
   };
 
   const isTurnedDown = (error: HTTPError): void => error === HTTPError.BAD_REQUEST && not(isListed)
-    ? looksThePlayerUp()
+    ? looksUpPlayer()
     : isNotSent(maybe(reasons[error]).orElse('refused'));
 
   const loses = (): void => ends({type: 'lost'});
 
   lichessRequests.ask(() => {
-    waitsForTheAnswer();
+    waitsForAnswer();
     const {signal, whileListening} = requestTimeouts.afterSilence(silenceInMilliseconds, connection.signal);
     return http.postFormForBody(
       `${lichess}/api/challenge/${encodeURIComponent(friend)}`,

@@ -15,7 +15,7 @@ import {useWaitForLichess} from '../useWaitForLichess';
 export const FollowedGameProvider: FC<PropsWithChildren> = ({children}) => {
   const id = useBoardId();
   const {gameOn, typeOf, isAnothers} = useKeptGames();
-  const {signedInAs, followsGame, readsChatWhileWaiting, saysInTheGame} = usePlayer();
+  const {signedInAs, followsGame, readsChatWhileWaiting, saysInGame} = usePlayer();
   const player = signedInAs().orElse(undefined);
   const isOnLichess = not(isAnothers(id))
     && typeOf(id).map(type => type === 'online').orElse(lichessGameId.isWrittenLikeOne(id));
@@ -36,9 +36,9 @@ export const FollowedGameProvider: FC<PropsWithChildren> = ({children}) => {
 
   const opponentWhileWaiting = isFollowedInAnotherTab ? opponent.orElse('') : '';
 
-  const readsTheChat = useEffectEvent((name: string) => readsChatWhileWaiting({id, opponent: name}, hears));
+  const readsChat = useEffectEvent((name: string) => readsChatWhileWaiting({id, opponent: name}, hears));
 
-  useEffect(() => has(opponentWhileWaiting) ? readsTheChat(opponentWhileWaiting) : undefined,
+  useEffect(() => has(opponentWhileWaiting) ? readsChat(opponentWhileWaiting) : undefined,
     [id, player, opponentWhileWaiting]);
 
   const followedGame = useMemo((): FollowedGame =>
@@ -58,7 +58,7 @@ export const FollowedGameProvider: FC<PropsWithChildren> = ({children}) => {
     if (not(canBeSent)) return;
     const sent = chatComposer.lineAfter(maybe(chat).orElse({lines: []}), words);
     dispatch(followedGameState.lineSent({asked: {id, player}, line: sent}));
-    saysInTheGame({id, words})
+    saysInGame({id, words})
       .onSuccess(() => dispatch(followedGameState.lineTaken({asked: {id, player}, line: sent})))
       .onFailure(why => dispatch(followedGameState.lineNotTaken({asked: {id, player}, line: sent, why})));
   };

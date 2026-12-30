@@ -26,15 +26,15 @@ export type LichessPlayer = {
   readonly startsComputerGame: (terms: ComputerGameTerms) => Result.Async<PlayersGame, StartFailure>;
   readonly playsMove: (move: PlayersMove) => Result.Async<void, GameActionFailure>;
   readonly resignsGame: (id: string) => Result.Async<void, GameActionFailure>;
-  readonly agreesToADraw: (id: string) => Result.Async<void, GameActionFailure>;
-  readonly declinesADraw: (id: string) => Result.Async<void, GameActionFailure>;
-  readonly saysInTheGame: (line: PlayersLine) => Result.Async<void, GameActionFailure>;
+  readonly agreesToDraw: (id: string) => Result.Async<void, GameActionFailure>;
+  readonly declinesDraw: (id: string) => Result.Async<void, GameActionFailure>;
+  readonly saysInGame: (line: PlayersLine) => Result.Async<void, GameActionFailure>;
   readonly followsGame: (game: ShownGame, tell: (news: GameNews) => void) => () => void;
   readonly readsChatWhileWaiting: (chat: WaitingChat, tell: (news: GameNews) => void) => () => void;
   readonly hearsChallenges: (tell: (news: ChallengeStreamNews) => void) => () => void;
   readonly acceptsChallenge: (id: string) => Result.Async<void, AnswerFailure>;
   readonly declinesChallenge: (id: string, reason?: DeclineReason) => Result.Async<void, AnswerFailure>;
-  readonly challengesAFriend: (terms: ChallengeTerms, tell: (news: ChallengeNews) => void) => () => void;
+  readonly challengesFriend: (terms: ChallengeTerms, tell: (news: ChallengeNews) => void) => () => void;
   readonly listsGames: (leaving: AbortSignal) => Result.Async<GameList, GameListFailure>;
   readonly friendsPermission: (wanted: Permission) => FriendsPermission;
   readonly listsFriends: (leaving: AbortSignal) => Result.Async<FriendList, FriendListFailure | 'signedOut'>;
@@ -61,15 +61,15 @@ export const PlayerContext = createContext<LichessPlayer>({
   startsComputerGame: () => asyncFailure('signedOut'),
   playsMove: () => asyncFailure('signedOut'),
   resignsGame: () => asyncFailure('signedOut'),
-  agreesToADraw: () => asyncFailure('signedOut'),
-  declinesADraw: () => asyncFailure('signedOut'),
-  saysInTheGame: () => asyncFailure('signedOut'),
+  agreesToDraw: () => asyncFailure('signedOut'),
+  declinesDraw: () => asyncFailure('signedOut'),
+  saysInGame: () => asyncFailure('signedOut'),
   followsGame: () => () => undefined,
   readsChatWhileWaiting: () => () => undefined,
   hearsChallenges: () => () => undefined,
   acceptsChallenge: () => asyncFailure('signedOut'),
   declinesChallenge: () => asyncFailure('signedOut'),
-  challengesAFriend: () => () => undefined,
+  challengesFriend: () => () => undefined,
   listsGames: () => asyncFailure('signedOut'),
   friendsPermission: () => 'notGiven',
   listsFriends: () => asyncFailure('signedOut'),

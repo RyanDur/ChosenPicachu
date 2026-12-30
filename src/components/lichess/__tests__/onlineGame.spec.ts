@@ -13,7 +13,7 @@ const asked = () => ({
 } as const);
 
 const outcome = async (): Promise<string> =>
-  (await onlineGame.startAgainstTheComputer(asked()).value).either(() => 'started', why => why);
+  (await onlineGame.startAgainstComputer(asked()).value).either(() => 'started', why => why);
 
 describe('starting a game against Lichess’s computer', () => {
   afterEach(() => {
@@ -23,7 +23,7 @@ describe('starting a game against Lichess’s computer', () => {
   test('should give the side the player asked for, whoever Lichess says is to move', async () => {
     server.use(http.post(start, () => HttpResponse.json({id: 'Xe0KZgVJ', player: 'white'}, {status: 201})));
 
-    expect(await onlineGame.startAgainstTheComputer(asked()).orNull()).toEqual({id: 'Xe0KZgVJ', side: 'black'});
+    expect(await onlineGame.startAgainstComputer(asked()).orNull()).toEqual({id: 'Xe0KZgVJ', side: 'black'});
   });
 
   const sent = async (): Promise<unknown[]> => {
@@ -35,7 +35,7 @@ describe('starting a game against Lichess’s computer', () => {
       });
       return HttpResponse.json({id: 'Xe0KZgVJ', player: 'white'}, {status: 201});
     }));
-    await onlineGame.startAgainstTheComputer(asked()).value;
+    await onlineGame.startAgainstComputer(asked()).value;
     return requestsSent;
   };
 
@@ -117,7 +117,7 @@ describe('answering about a draw in a game on Lichess', () => {
   test('should say yes to the game, as the player, to offer or accept one', async () => {
     const sent = answersHeard();
 
-    await onlineGame.agreesToADraw(asked()).value;
+    await onlineGame.agreesToDraw(asked()).value;
 
     expect(sent).toEqual([{id: 'Xe0KZgVJ', answer: 'yes', authorization: 'Bearer lio_madeUp'}]);
   });
@@ -125,7 +125,7 @@ describe('answering about a draw in a game on Lichess', () => {
   test('should say no to the game, as the player, to decline one', async () => {
     const sent = answersHeard();
 
-    await onlineGame.declinesADraw(asked()).value;
+    await onlineGame.declinesDraw(asked()).value;
 
     expect(sent).toEqual([{id: 'Xe0KZgVJ', answer: 'no', authorization: 'Bearer lio_madeUp'}]);
   });
@@ -253,10 +253,10 @@ describe('what the player does in a game while its chat is read', () => {
   });
 
   test('should agree to a draw without waiting for the chat', async () => {
-    expect(await sentPastAChatRead(onlineGame.agreesToADraw)).toEqual(['/api/board/game/Xe0KZgVJ/draw/yes']);
+    expect(await sentPastAChatRead(onlineGame.agreesToDraw)).toEqual(['/api/board/game/Xe0KZgVJ/draw/yes']);
   });
 
   test('should decline a draw without waiting for the chat', async () => {
-    expect(await sentPastAChatRead(onlineGame.declinesADraw)).toEqual(['/api/board/game/Xe0KZgVJ/draw/no']);
+    expect(await sentPastAChatRead(onlineGame.declinesDraw)).toEqual(['/api/board/game/Xe0KZgVJ/draw/no']);
   });
 });
