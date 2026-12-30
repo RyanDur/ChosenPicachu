@@ -127,7 +127,7 @@ describe('the menu beside its button, in let’s build this feature', () => {
     expect(await anchoredMenuExhibit.listIfOpen()).not.toBeInTheDocument();
   });
 
-  test('should stop following the window’s size once hiding the parts has taken the menu away', async () => {
+  test('should stop following the window’s size when it changes before the browser says the button is gone', async () => {
     const page = observingPage();
     render(<TestApp at={demosAt(letsBuild, '?demos-menu=anchor')} page={page}/>);
     await anchoredMenuExhibit.opens();

@@ -445,7 +445,7 @@ index 0ef1ce8..3d8e664 100644
      return {
        x: 0,
 diff --git a/node_modules/jsdom/lib/jsdom/living/nodes/HTMLButtonElement-impl.js b/node_modules/jsdom/lib/jsdom/living/nodes/HTMLButtonElement-impl.js
-index 0bd1c81..a8967d9 100644
+index 0bd1c81..83b16ac 100644
 --- a/node_modules/jsdom/lib/jsdom/living/nodes/HTMLButtonElement-impl.js
 +++ b/node_modules/jsdom/lib/jsdom/living/nodes/HTMLButtonElement-impl.js
 @@ -5,6 +5,8 @@ const DefaultConstraintValidationImpl =
@@ -457,7 +457,7 @@ index 0bd1c81..a8967d9 100644
  
  class HTMLButtonElementImpl extends HTMLElementImpl {
    constructor(globalObject, args, privateData) {
-@@ -26,6 +28,65 @@ class HTMLButtonElementImpl extends HTMLElementImpl {
+@@ -26,6 +28,69 @@ class HTMLButtonElementImpl extends HTMLElementImpl {
          form._doReset();
        }
      }
@@ -469,9 +469,8 @@ index 0bd1c81..a8967d9 100644
 +  }
 +
 +  _runTheCommandSteps() {
-+    const id = this.getAttributeNS(null, "commandfor");
 +    const command = asciiLowercase(this.getAttributeNS(null, "command") || "");
-+    const target = id === null ? null : this.getRootNode({}).getElementById(id);
++    const target = this._elementNamedBy("commandfor");
 +    if (target === null) {
 +      this._runThePopoverTargetSteps();
 +      return;
@@ -494,8 +493,13 @@ index 0bd1c81..a8967d9 100644
 +
 +  // https://html.spec.whatwg.org/multipage/popover.html#dom-popoverinvokerelement-popovertargetelement
 +  get popoverTargetElement() {
-+    const id = this.getAttributeNS(null, "popovertarget");
-+    for (const node of id === null ? [] : domSymbolTree.treeIterator(this.getRootNode({}))) {
++    return this._elementNamedBy("popovertarget");
++  }
++
++  _elementNamedBy(attribute) {
++    const id = this.getAttributeNS(null, attribute);
++    // an empty id names no element: https://dom.spec.whatwg.org/#concept-id
++    for (const node of id ? domSymbolTree.treeIterator(this.getRootNode({})) : []) {
 +      if (node.nodeType === NODE_TYPE.ELEMENT_NODE && node.getAttributeNS(null, "id") === id) {
 +        return node;
 +      }
