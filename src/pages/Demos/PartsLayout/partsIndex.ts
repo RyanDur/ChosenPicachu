@@ -15,9 +15,9 @@ export type PartsGroup = {
   readonly entries: readonly PartsEntry[];
 };
 
-export type ListedParts = readonly PartsGroup[];
+export type PartsIndex = readonly PartsGroup[];
 
-const entriesIn = (groups: ListedParts): readonly PartsEntry[] => groups.flatMap(({entries}) => entries);
+const entriesIn = (groups: PartsIndex): readonly PartsEntry[] => groups.flatMap(({entries}) => entries);
 
 const countWords = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'];
 
@@ -25,17 +25,17 @@ const countOf = (count: number): string => maybe(countWords[count]).orElse(`${co
 
 const partsOf = (count: number): string => `${countOf(count)} ${count === 1 ? 'part' : 'parts'}`;
 
-const counted = (groups: ListedParts): string => partsOf(entriesIn(groups).length);
+const counted = (groups: PartsIndex): string => partsOf(entriesIn(groups).length);
 
-const startOf = (groups: ListedParts, at: number): number => entriesIn(groups.slice(0, at)).length + 1;
+const startOf = (groups: PartsIndex, at: number): number => entriesIn(groups.slice(0, at)).length + 1;
 
-const languagesMarked = (groups: ListedParts): boolean =>
+const languagesMarked = (groups: PartsIndex): boolean =>
   entriesIn(groups).some(({languages}) => has(languages));
 
-type PartsListed = {
-  counted: (groups: ListedParts) => string;
-  startOf: (groups: ListedParts, at: number) => number;
-  languagesMarked: (groups: ListedParts) => boolean;
+type PartsIndexModule = {
+  counted: (groups: PartsIndex) => string;
+  startOf: (groups: PartsIndex, at: number) => number;
+  languagesMarked: (groups: PartsIndex) => boolean;
 };
 
-export const partsListed: PartsListed = {counted, startOf, languagesMarked};
+export const partsIndex: PartsIndexModule = {counted, startOf, languagesMarked};

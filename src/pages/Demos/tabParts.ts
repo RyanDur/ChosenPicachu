@@ -1,15 +1,15 @@
 import {Tabs} from './tab';
-import {ListedParts} from './PartsLayout';
-import {accordionsListed} from './Accordions/partPages';
-import {chartsListed} from './Charts/partPages';
-import {dragSortListed} from './DragAndDrop/partPages/dragSortListed';
-import {tablesListed} from './Tables/partPages/tablesListed';
-import {zIndexListed} from './ZIndex/partPages';
+import {PartsIndex} from './PartsLayout';
+import {accordionsPartsIndex} from './Accordions/partPages';
+import {chartsPartsIndex} from './Charts/partPages';
+import {dragSortPartsIndex} from './DragAndDrop/partPages/dragSortPartsIndex';
+import {tablesPartsIndex} from './Tables/partPages/tablesPartsIndex';
+import {zIndexPartsIndex} from './ZIndex/partPages';
 
-export const tabParts: Readonly<Record<Tabs, ListedParts>> = {
-  [Tabs.accordions]: accordionsListed,
-  [Tabs.zIndex]: zIndexListed,
-  [Tabs.dragAndDrop]: dragSortListed,
-  [Tabs.charts]: chartsListed,
-  [Tabs.tables]: tablesListed
+export const tabParts: Readonly<Record<Tabs, PartsIndex>> = {
+  [Tabs.accordions]: accordionsPartsIndex,
+  [Tabs.zIndex]: zIndexPartsIndex,
+  [Tabs.dragAndDrop]: dragSortPartsIndex,
+  [Tabs.charts]: chartsPartsIndex,
+  [Tabs.tables]: tablesPartsIndex
 };

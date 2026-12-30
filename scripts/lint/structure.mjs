@@ -176,8 +176,8 @@ const readDirectly = new Set([
   // it holds the site's style sheets as text for the frames, and the pages read the frame's index
   'src/pages/Demos/Tables/frame/siteStyleSheets.ts',
   // the Demos' route reads these, and the index beside each one loads on every page
-  'src/pages/Demos/DragAndDrop/partPages/dragSortListed.ts',
-  'src/pages/Demos/Tables/partPages/tablesListed.ts'
+  'src/pages/Demos/DragAndDrop/partPages/dragSortPartsIndex.ts',
+  'src/pages/Demos/Tables/partPages/tablesPartsIndex.ts'
 ]);
 
 const throughIndex = ruleWith('code outside a directory imports from the directory, never from a file inside it', (file, report) => {

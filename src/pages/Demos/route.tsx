@@ -6,7 +6,7 @@ import {PageError} from '@page/closedRoom';
 import {Room as NoSuchRoom} from '@pages/NoRoom';
 import {DemosPage} from './DemosPage';
 import {ShownTabContext} from './tab';
-import {ListedPartsContext} from './PartsLayout';
+import {PartsIndexContext} from './PartsLayout';
 import {LiveMarket} from './LiveMarket';
 import {Demo, demoPages} from './demoPages';
 import {RetiredAddressRedirect} from './RetiredAddressRedirect';
@@ -31,8 +31,8 @@ export const ErrorBoundary: FC = () => <><DemoHeader/><main className="app-main 
 
 export const Room: FC = () => useAddressedDemo().shownOr(
   ({tab}) => <><RetiredAddressRedirect/><DemoHeader/><main className="app-main field in-view"><LiveMarket>
-    <ShownTabContext value={tab}><ListedPartsContext value={tabParts[tab]}>
+    <ShownTabContext value={tab}><PartsIndexContext value={tabParts[tab]}>
       <DemosPage><Outlet/></DemosPage>
-    </ListedPartsContext></ShownTabContext>
+    </PartsIndexContext></ShownTabContext>
   </LiveMarket></main></>,
   () => <><RetiredAddressRedirect/><NoSuchRoom/></>);

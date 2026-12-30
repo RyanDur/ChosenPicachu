@@ -1,3 +1,3 @@
 export {PartsLayout} from './PartsLayout';
-export {ListedPartsContext} from './listedPartsContext';
-export type {Language, ListedParts, PartsEntry} from './partsListed';
+export {PartsIndexContext} from './partsIndexContext';
+export type {Language, PartsIndex, PartsEntry} from './partsIndex';
