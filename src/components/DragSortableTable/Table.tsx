@@ -1,7 +1,7 @@
 import {ComponentProps, FC} from 'react';
 import {classes} from '@components';
-import {selfMeasures} from './measuring';
-import {useTableMeasures} from './arranging';
+import {selfMeasures} from './measurement';
+import {useTableMeasures} from './sortableTable';
 import './Table.css';
 import './Sortable.css';
 

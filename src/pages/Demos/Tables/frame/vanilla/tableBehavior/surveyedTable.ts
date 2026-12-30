@@ -1,6 +1,6 @@
 import {maybe, some} from '@ryandur/sand';
 import {PixelSizes, Survey} from '@components/DragSortableTable/model';
-import {ownSizes} from '@components/DragSortableTable/measuring';
+import {ownSizes} from '@components/DragSortableTable/measurement';
 import {byName} from './byName';
 import {mountedTable} from './mountedTable';
 

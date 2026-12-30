@@ -1,6 +1,6 @@
 import {ComponentProps, FC} from 'react';
 import {classes} from '@components';
-import {useTableRead} from './arranging';
+import {useTableRead} from './sortableTable';
 import {tableReads, looks} from './model';
 import './Motion.css';
 

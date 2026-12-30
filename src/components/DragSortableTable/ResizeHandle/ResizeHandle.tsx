@@ -2,10 +2,10 @@ import {FC, PointerEvent, useCallback, useEffectEvent, useLayoutEffect, useState
 import {maybe, not, nothing, some} from '@ryandur/sand';
 import {useHydration} from '@components';
 import '../Table.css';
-import {useTableRead, useHeaderEvents, useTableNow, useTableMeasures} from '../arranging';
+import {useTableRead, useHeaderEvents, useTableNow, useTableMeasures} from '../sortableTable';
 import {measures, shares, tableActions, tableReads, tableState} from '../model';
 import {useResizeDispatch} from './useResizeDispatch';
-import {selfMeasures} from '../measuring';
+import {selfMeasures} from '../measurement';
 
 export const ResizeHandle: FC<{column: string}> = ({column}) => {
   const {onColumnResized} = useHeaderEvents();

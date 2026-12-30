@@ -1,6 +1,6 @@
 import {FC, PropsWithChildren} from 'react';
 import {Cell, Column, DraggableColumn, Headers, Row, Table} from '@components/DragSortableTable';
-import {SortableTableProvider, useArrangedTable} from '@components/DragSortableTable/arranging';
+import {SortableTableProvider, useArrangedTable} from '@components/DragSortableTable/sortableTable';
 import {tableReports, tableReads} from '@components/DragSortableTable/model';
 import {marketReads} from '@components/market';
 import {cells} from '@components/market/lookbacks';

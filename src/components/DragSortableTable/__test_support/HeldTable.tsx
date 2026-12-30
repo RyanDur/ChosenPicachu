@@ -1,6 +1,6 @@
 import {FC, useEffect, useState} from 'react';
 import {Column, DraggableColumn, Headers} from '@components/DragSortableTable';
-import {SortableTableProvider, useArrangedTable, useTableMeasures} from '@components/DragSortableTable/arranging';
+import {SortableTableProvider, useArrangedTable, useTableMeasures} from '@components/DragSortableTable/sortableTable';
 import {ResizeHandle} from '@components/DragSortableTable/ResizeHandle';
 import {measures} from '@components/DragSortableTable/model';
 

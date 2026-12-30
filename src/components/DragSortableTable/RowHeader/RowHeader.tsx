@@ -1,13 +1,13 @@
 import {ComponentProps, FC, useMemo} from 'react';
 import {maybe} from '@ryandur/sand';
 import {classes} from '@components';
-import {useBodyEvents, useTableDispatch, useTableMeasures, useTableRead, useSelfMeasured} from '../arranging';
+import {useBodyEvents, useTableDispatch, useTableMeasures, useTableRead, useSelfMeasured} from '../sortableTable';
 import {
   Grab, PointerPosition, PixelSizes, arrangements, arrows, RowDrag, Survey, tableActions, tableReads, tableState,
   survey, looks, travel, pointerLift, measures
 } from '../model';
 import {RowGrip} from './RowGrip';
-import {selfMeasures} from '../measuring';
+import {selfMeasures} from '../measurement';
 import '../Motion.css';
 
 export const RowHeader: FC<ComponentProps<'th'> & {column: string; row: string; label: string}> = ({column, row, label, className, ...th}) => {

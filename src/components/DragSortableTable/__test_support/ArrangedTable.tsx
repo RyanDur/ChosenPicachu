@@ -1,7 +1,7 @@
 import {FC, useReducer} from 'react';
 import {Body, Column, Headers, Row, Table} from '@components/DragSortableTable';
 import {RowHeader} from '@components/DragSortableTable/RowHeader';
-import {SortableTableProvider, useArrangedTable} from '@components/DragSortableTable/arranging';
+import {SortableTableProvider, useArrangedTable} from '@components/DragSortableTable/sortableTable';
 import {arrangements, tableReads, tableReports} from '@components/DragSortableTable/model';
 
 const columns = [{name: 'name', data: {label: 'name'}}];

@@ -1,6 +1,6 @@
 import {ComponentProps, FC} from 'react';
 import {classes} from '@components';
-import {HeaderEvents, HeaderEventsContext, useTableRead} from './arranging';
+import {HeaderEvents, HeaderEventsContext, useTableRead} from './sortableTable';
 import {tableReads} from './model';
 import {namedCells} from './namedCells';
 

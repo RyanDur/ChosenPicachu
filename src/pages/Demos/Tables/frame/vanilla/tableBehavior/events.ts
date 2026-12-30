@@ -1,4 +1,4 @@
-import type {ColumnLanded, ColumnMoved, RowCarriedHome, RowLanded, RowMoved, Sorted} from '@components/DragSortableTable/arranging';
+import type {ColumnLanded, ColumnMoved, RowCarriedHome, RowLanded, RowMoved, Sorted} from '@components/DragSortableTable/sortableTable';
 import type {ColumnWidths, Resized} from '@components/DragSortableTable/model';
 
 declare global {

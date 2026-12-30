@@ -1,6 +1,6 @@
 import {useCallback, useEffect} from 'react';
 import {useLocation} from 'react-router';
-import {ColumnLanded, ColumnMoved} from '@components/DragSortableTable/arranging';
+import {ColumnLanded, ColumnMoved} from '@components/DragSortableTable/sortableTable';
 import {arrangements} from '@components/DragSortableTable/model';
 import {useMarketDispatch} from '@components/market/Trading';
 import {useColumnOrder} from './useColumnOrder';
