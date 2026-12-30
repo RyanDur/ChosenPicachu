@@ -6,12 +6,12 @@ import {bodyLines, decoded, http, HTTPError, jsonText} from '@transport';
 import {PlayersTimeLeft} from '@components/chess/clock';
 import {fen, Position} from '@components/chess';
 import {ToldEnding} from '@components/chess/endings';
-import {bearing} from '../bearing';
+import {tokenHeader} from '../tokenHeader';
 import {missingGamesReasons, MissingGamesReason, GameListFailure} from './missingGamesReasons';
 import {lichessClock} from '../clocks';
 import {Opponent, pairing, Pairing} from '../pairing';
 import {PlayerRequest} from '../playerRequest';
-import {patience} from '../requestQueue';
+import {requestTimeouts} from '../requestQueue';
 import {reportedEnding} from '../reportedEnding';
 
 export type LichessGame = Pairing & {readonly id: string; readonly position: Position};
@@ -127,7 +127,7 @@ const ongoingGames = (
 ): Result.Async<OngoingGames, HTTPError> =>
   lichessRequests.ask(() => http.get<unknown>(
     `${lichess}/api/account/playing?nb=${newest}`,
-    {...bearing(token), signal: patience.runsOutOnLeaving(patience.whenStaying, leaving)}
+    {...tokenHeader.with(token), signal: requestTimeouts.onLeaving(requestTimeouts.whenStaying, leaving)}
   ))
     .mBind(decoded.by(playingNow))
     .map(({nowPlaying}): OngoingGames =>
@@ -147,10 +147,10 @@ const finished = (
   {lichessRequests, lichess, token, name, leaving}: GameListRequest
 ): Result.Async<readonly FinishedGame[], HTTPError> => {
   const taken = store<readonly string[], string>({slice: {initial: [], reduce: (before, line) => [...before, line]}});
-  const {headers} = bearing(token);
+  const {headers} = tokenHeader.with(token);
   return lichessRequests.ask(() => http.body(`${lichess}/api/games/user/${name}?${finishedOnes}`, {
     headers: {...headers, accept: 'application/x-ndjson'},
-    signal: patience.runsOutOnLeaving(patience.whenStaying, leaving)
+    signal: requestTimeouts.onLeaving(requestTimeouts.whenStaying, leaving)
   }).mBind(bodyLines.each(taken.dispatch))).map(() => readable(taken.state.map(line => finishedIn(line, name))));
 };
 

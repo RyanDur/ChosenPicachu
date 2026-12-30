@@ -57,15 +57,15 @@ tester.run('no-page-in-a-component', structure.rules['no-page-in-a-component'], 
   valid: [
     {name: 'should accept a component that imports another component', code: "import {store} from '@components/store';", filename: aComponent},
     {name: 'should accept a component that imports the shell’s page', code: "import {usePopoverClosing} from '@page/popoverClosing';", filename: aControl},
-    {name: 'should accept a page that imports a page', code: "import {opening} from '@pages/Gallery';", filename: home}
+    {name: 'should accept a page that imports a page', code: "import {openingChoices} from '@pages/Gallery';", filename: home}
   ],
   invalid: [
-    {name: 'should refuse a component that imports from a page', code: "import {opening} from '@pages/Gallery';", filename: aComponent, errors: reachesUp},
-    {name: 'should refuse a component that reaches a page by a relative path', code: "import {opening} from '../../pages/Gallery';", filename: aComponent, errors: reachesUp},
-    {name: 'should refuse a component that exports from a page', code: "export {opening} from '@pages/Gallery';", filename: aComponent, errors: reachesUp},
+    {name: 'should refuse a component that imports from a page', code: "import {openingChoices} from '@pages/Gallery';", filename: aComponent, errors: reachesUp},
+    {name: 'should refuse a component that reaches a page by a relative path', code: "import {openingChoices} from '../../pages/Gallery';", filename: aComponent, errors: reachesUp},
+    {name: 'should refuse a component that exports from a page', code: "export {openingChoices} from '@pages/Gallery';", filename: aComponent, errors: reachesUp},
     {name: 'should refuse a component that exports everything a page does', code: "export * from '@pages/Gallery';", filename: aComponent, errors: reachesUp},
     {name: 'should refuse a component that loads a page when asked', code: "const page = () => import('@pages/Gallery');", filename: aComponent, errors: reachesUp},
-    {name: 'should refuse a component that reads a page’s source', code: "import source from '@pages/Gallery/opening.ts?sample';", filename: aComponent, errors: reachesUp},
+    {name: 'should refuse a component that reads a page’s source', code: "import source from '@pages/Gallery/openingChoices.ts?sample';", filename: aComponent, errors: reachesUp},
     {name: 'should refuse a component’s spec that imports from a page', code: "import {demosAt} from '@pages/Demos/__test_support';", filename: aComponentSpec, errors: reachesUp}
   ]
 });

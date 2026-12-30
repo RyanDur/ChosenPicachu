@@ -12,7 +12,7 @@ import {NewGameClockProvider} from '../../newGame/newGameClock';
 import {NewGameFriendProvider} from '../../newGame/newGameFriend';
 import {OnlineGamesProvider} from '../../onlineGames';
 import {RemovalProvider} from '../../boards/removal';
-import {StartProvider} from '../../gameStart';
+import {StartProvider} from '../../computerGameStart';
 import {WaitingChallengeList} from '../../waitingChallenges/WaitingChallengeList';
 import {NextAnswerProvider, useNextAnswer} from '../../waitingChallenges/nextAnswer';
 import '../../BoardCards.css';

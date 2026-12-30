@@ -1,9 +1,9 @@
 import {Side} from '@components/chess';
-import type {Browser} from './browser';
+import type {LichessBrowser} from './lichessBrowser';
 
 export type ColorChoice = Side | 'either';
 
-type Randomness = Pick<Browser['crypto'], 'getRandomValues'>;
+type Randomness = Pick<LichessBrowser['crypto'], 'getRandomValues'>;
 
 const drawn = (crypto: Randomness): Side =>
   crypto.getRandomValues(new Uint8Array(1))[0] % 2 === 0 ? 'white' : 'black';

@@ -5,7 +5,7 @@ import {chessPlaces} from '../../chessAddress';
 import {ChallengeCell} from './ChallengeCell';
 import {FoundPlayers} from './FoundPlayers';
 import {LastPlayedCell} from './LastPlayedCell';
-import {NowCell} from './NowCell';
+import {PresenceCell} from './PresenceCell';
 import {RatingCell} from './RatingCell';
 import {useFriends} from '../knownFriends';
 
@@ -32,7 +32,7 @@ export const FriendsTable: FC<FriendsTableProps> = ({headedBy}) => {
       <tbody className="club-ruled-between">
         {shown.map(friend => <tr key={friend.name}>
           <th scope="row" className="friend-cell friend-name broken-anywhere bold">{friend.name}</th>
-          <NowCell friend={friend.name}/>
+          <PresenceCell friend={friend.name}/>
           {not(isPhone) && <><RatingCell friend={friend.name}/><LastPlayedCell friend={friend.name}/></>}
           <ChallengeCell friend={friend.name}/>
         </tr>)}

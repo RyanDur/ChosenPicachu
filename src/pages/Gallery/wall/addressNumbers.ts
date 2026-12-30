@@ -1,7 +1,7 @@
-import {bounded} from '@navigation/searchParams/bounded';
+import {boundedNumber} from '@navigation/searchParams/boundedNumber';
 import {limits} from '@pages/Gallery/limits';
 
 export const addressNumbers = {
-  page: bounded.addressNumber(limits.firstPage, limits.largestExactPage),
-  size: bounded.addressNumber(limits.fewestPerPage, limits.mostPerPage)
+  page: boundedNumber.between(limits.firstPage, limits.largestExactPage),
+  size: boundedNumber.between(limits.fewestPerPage, limits.mostPerPage)
 };

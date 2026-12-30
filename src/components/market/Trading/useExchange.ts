@@ -1,7 +1,7 @@
 import {useEffect, useState} from 'react';
 import {not} from '@ryandur/sand';
 import {useHydration} from '@components';
-import {trouble} from '@transport';
+import {errorPhrases} from '@transport';
 import {unions} from '@components/unions';
 import {FeedSettings, exchange, FeedTrouble} from '../exchange';
 import {marketActions} from '../marketActions';
@@ -17,8 +17,8 @@ export type TradingNeeds = {
 const said = (feedTrouble: FeedTrouble): string => unions.caseOf(feedTrouble, {
   handshakeRefused: (): string => 'the live feed refused the handshake',
   hungUp: (): string => 'the live feed hung up mid-stream',
-  historyRefused: ({cause}): string => trouble.with('the trade history')(cause),
-  candlesRefused: ({cause}): string => trouble.with('the candle history')(cause)
+  historyRefused: ({cause}): string => errorPhrases.with('the trade history')(cause),
+  candlesRefused: ({cause}): string => errorPhrases.with('the candle history')(cause)
 });
 
 export const useExchange = (needs: TradingNeeds): MarketStore => {

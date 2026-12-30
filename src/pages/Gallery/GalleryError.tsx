@@ -4,11 +4,11 @@ import {PageError} from '@page/closedRoom';
 import {GalleryProviders} from './GalleryProviders';
 import {GalleryHeader} from './GalleryHeader';
 import {MuseumsAvailabilityProvider} from '@components/museums/availability';
-import {opening} from './opening';
+import {openingChoices} from './openingChoices';
 
 export const GalleryError: FC = () =>
   <GalleryProviders gallery={Paths.artGallery}>
-    <MuseumsAvailabilityProvider worksOnAWall={opening.size}>
+    <MuseumsAvailabilityProvider worksOnAWall={openingChoices.size}>
       <GalleryHeader/>
       <main className="app-main field in-view"><PageError/></main>
     </MuseumsAvailabilityProvider>

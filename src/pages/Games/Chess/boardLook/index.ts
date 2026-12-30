@@ -1,3 +1,3 @@
 export {pieceLook} from './pieceLook';
-export {squareWood} from './squareWood';
+export {squareLook} from './squareLook';
 export {turnedBoard} from './turnedBoard';

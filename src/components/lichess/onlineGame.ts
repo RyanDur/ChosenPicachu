@@ -3,10 +3,10 @@ import * as schema from 'schemawax';
 import {decoded, http, HTTPError} from '@transport';
 import {Move, Side} from '@components/chess';
 import {Clock} from '@components/chess/clock';
-import {bearing} from './bearing';
+import {tokenHeader} from './tokenHeader';
 import {lichessClock} from './clocks';
 import {GameRequest, PlayerRequest} from './playerRequest';
-import {patience, Asker} from './requestQueue';
+import {requestTimeouts, Asker} from './requestQueue';
 import {uciMoves} from './uciMoves';
 
 type ComputerGameRequest = PlayerRequest & {
@@ -45,7 +45,7 @@ const startAgainstTheComputer = (
   lichessRequests.ask(() => http.postForm<unknown>(
     `${lichess}/api/challenge/ai`,
     {level: String(level), color: side, ...lichessClock.fields(clock)},
-    {...bearing(token), signal: patience.runsOutAfter(patience.whenStaying)}
+    {...tokenHeader.with(token), signal: requestTimeouts.after(requestTimeouts.whenStaying)}
   ))
     .mBind(decoded.by(given))
     .map(({id}): StartedGame => ({id, side}))
@@ -61,12 +61,12 @@ const actionFailures: Partial<Record<HTTPError, GameActionFailure>> = {
 
 const tellsTheGame = (
   {ask, lichess, token, id}: QueuedGameRequest, what: string,
-  {fields = {}, waits = patience.whenStaying}: PostOptions = {}
+  {fields = {}, waits = requestTimeouts.whenStaying}: PostOptions = {}
 ): Result.Async<void, GameActionFailure> =>
   ask(() => http.postForm<unknown>(
     `${lichess}/api/board/game/${id}/${what}`,
     fields,
-    {...bearing(token), signal: patience.runsOutAfter(waits)}
+    {...tokenHeader.with(token), signal: requestTimeouts.after(waits)}
   ))
     .map((): void => undefined)
     .or(error => asyncFailure(maybe(actionFailures[error]).orElse('silent')));
@@ -85,7 +85,7 @@ const declinesADraw = (game: GameRequest): Result.Async<void, GameActionFailure>
 
 const say = ({words, lichessRequests, ...game}: ChatLineRequest): Result.Async<void, GameActionFailure> => tellsTheGame(
   {...game, ask: request => lichessRequests.ask(request)}, 'chat',
-  {fields: {room: 'player', text: words}, waits: patience.whenAMoveMayWait}
+  {fields: {room: 'player', text: words}, waits: requestTimeouts.whenAMoveMayWait}
 );
 
 export const onlineGame = {startAgainstTheComputer, play, resign, agreesToADraw, declinesADraw, say};

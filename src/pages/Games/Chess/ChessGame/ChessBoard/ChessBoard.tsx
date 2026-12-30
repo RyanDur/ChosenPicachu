@@ -6,7 +6,7 @@ import {game, Offer, pieces, Square, squares} from '@components/chess';
 import {useChessGame} from '../../game';
 import {arrowSteps} from './arrowSteps';
 import {gameSetUp} from '../../gameSetUp';
-import {pieceLook, squareWood} from '../../boardLook';
+import {pieceLook, squareLook} from '../../boardLook';
 import {pieceSlide} from './pieceSlide';
 import {promotionId} from '../promotionId';
 import './ChessBoard.css';
@@ -47,7 +47,7 @@ export const ChessBoard: FC = () => {
       const slide = pieceSlide(onTheSquare.cameFrom(), square);
       const focus = focusOnTheBoard.on(square);
       return <button type="button" key={focus.focusKey()} autoFocus={focus.takesTheFocus()}
-        className={classes.of('chess-square borderless wood-focus-ringed', squareWood.on(square),
+        className={classes.of('chess-square borderless wood-focus-ringed', squareLook.on(square),
           square === played.picked ? 'picked-ringed' : '', offerLook[onTheSquare.offer()],
           onTheSquare.isInCheck() ? 'king-in-check check-ringed' : '')}
         tabIndex={square === place ? 0 : -1} aria-label={onTheSquare.named()} aria-disabled={not(mayMove)}

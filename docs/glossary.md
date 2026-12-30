@@ -19,6 +19,7 @@ A word goes here when someone has mistaken it, or when a rename retires it. The 
 | TypeScript alone | Market | The feed's checks, history and socket written with no library. A page says “TypeScript alone”, and the code is in `plainTypeScript`. |
 | bucket | Market | A stretch of time that trades are grouped by. |
 | candle | Market | The trades of one bucket, folded into an opening, high, low and closing price and a volume. |
+| desk | Charts | The charts a reader has chosen for the workspace, in their order, each with its period where it has one. The address keeps it. |
 | lookback | Market | How far back from the newest trade a table's row counts. The `session` lookback counts every trade. |
 | needs | Market, Roster, Lichess | What a domain is handed by the page that uses it, so that it imports nothing from the page. |
 | wall | Gallery | The works one page of the Gallery shows, or where the asking for them stands. |

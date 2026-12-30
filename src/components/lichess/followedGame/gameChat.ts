@@ -1,9 +1,9 @@
 import {asyncFailure, Maybe, Result} from '@ryandur/sand';
 import * as schema from 'schemawax';
 import {decoded, http, jsonText} from '@transport';
-import {bearing} from '../bearing';
+import {tokenHeader} from '../tokenHeader';
 import {GameRequest} from '../playerRequest';
-import {patience} from '../requestQueue';
+import {requestTimeouts} from '../requestQueue';
 import {ReadFailure, readFailure} from '../readFailure';
 
 export type NamedLine = {readonly name: string; readonly text: string};
@@ -31,8 +31,8 @@ const read = (
   {lichessRequests, lichess, token, id, leaving}: ChatRequest
 ): Result.Async<readonly NamedLine[], ReadFailure> =>
   lichessRequests.askGivingWay(cutInto => http.get<unknown>(`${lichess}/api/board/game/${id}/chat`, {
-    ...bearing(token),
-    signal: patience.runsOutOnLeaving(patience.whenStaying, AbortSignal.any([leaving, cutInto]))
+    ...tokenHeader.with(token),
+    signal: requestTimeouts.onLeaving(requestTimeouts.whenStaying, AbortSignal.any([leaving, cutInto]))
   }).mBind(decoded.by(saidBefore))).or(error => asyncFailure(readFailure.from(error)));
 
 const saidIn = (line: string): Maybe<NamedLine> =>

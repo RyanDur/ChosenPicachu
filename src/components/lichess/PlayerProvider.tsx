@@ -2,12 +2,12 @@ import {FC, PropsWithChildren, ReactNode, useEffect, useEffectEvent, useMemo, us
 import {Maybe, not} from '@ryandur/sand';
 import {useHydration} from '@components';
 import {unions} from '@components/unions';
-import type {Browser} from './browser';
+import type {LichessBrowser} from './lichessBrowser';
 import {playerSession, type SignInState, type TripFailure} from './playerSession';
 import {LichessPlayer, PlayerContext} from './playerContext';
 
 type LichessNeeds = {
-  readonly browser: Browser;
+  readonly browser: LichessBrowser;
   readonly hearsOfStorage: (tell: () => void) => () => void;
   readonly lichess: string;
   readonly returnTo: string;

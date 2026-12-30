@@ -1,6 +1,6 @@
 import {asyncFailure, asyncResult, asyncSuccess, Maybe, maybe, nothing, requesting, Result} from '@ryandur/sand';
 import {HTTPError} from './httpError';
-import {refusals} from './refusals';
+import {errorsByStatus} from './errorsByStatus';
 
 export type HTTPMethod = 'GET' | 'POST' | 'PUT' | 'DELETE';
 
@@ -109,4 +109,4 @@ type RequestOptions = {body?: unknown; cache?: RequestCache; headers?: RequestHe
 const request = (uri: string, method: HTTPMethod, {body, cache, headers, signal}: RequestOptions = {}) =>
   requesting(uri, {method, mode: 'cors', body, cache, headers, signal}, () => HTTPError.NETWORK_ERROR);
 
-const fail = (response: Response) => asyncFailure(maybe(refusals[response.status]).orElse(HTTPError.UNKNOWN));
+const fail = (response: Response) => asyncFailure(maybe(errorsByStatus[response.status]).orElse(HTTPError.UNKNOWN));

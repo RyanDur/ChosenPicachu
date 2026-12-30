@@ -4,12 +4,12 @@ import {reducers, store} from '@components/store';
 import {bodyLines, http, HTTPError, jsonText} from '@transport';
 import {Clock} from '@components/chess/clock';
 import {Side} from '@components/chess';
-import {bearing} from '../bearing';
+import {tokenHeader} from '../tokenHeader';
 import {ChallengeAttemptChange, challengeAttemptChange} from './challengeAttemptChange';
 import {lichessClock} from '../clocks';
 import {StartFailure} from '../onlineGame';
 import {PlayerRequest} from '../playerRequest';
-import {patience} from '../requestQueue';
+import {requestTimeouts} from '../requestQueue';
 
 type Waiting = {readonly type: 'waiting'; readonly id: string};
 
@@ -85,7 +85,7 @@ const send = (
   const waitsForTheAnswer = (): void => {
     setTimeout(() => {
       if (not(attempt.state.isAnswered)) connection.abort();
-    }, patience.whenStaying);
+    }, requestTimeouts.whenStaying);
   };
 
   const isAnswered = (): void => attempt.dispatch(challengeAttemptChange.answered());
@@ -104,7 +104,7 @@ const send = (
   // Lichess refuses a name nobody has and a friend who takes no challenges with the same 400
   const looksThePlayerUp = (): void => {
     lichessRequests.ask(() => http.get<unknown>(
-      `${lichess}/api/user/${encodeURIComponent(friend)}`, {signal: patience.runsOutOnLeaving(patience.whenStaying, connection.signal)}
+      `${lichess}/api/user/${encodeURIComponent(friend)}`, {signal: requestTimeouts.onLeaving(requestTimeouts.whenStaying, connection.signal)}
     ))
       .onSuccess(() => isNotSent('refused'))
       .onFailure(error => isNotSent(maybe(notLookedUp[error]).orElse('silent')));
@@ -118,11 +118,11 @@ const send = (
 
   lichessRequests.ask(() => {
     waitsForTheAnswer();
-    const {signal, whileListening} = patience.runsOutInSilence(silenceInMilliseconds, connection.signal);
+    const {signal, whileListening} = requestTimeouts.inSilence(silenceInMilliseconds, connection.signal);
     return http.postFormForBody(
       `${lichess}/api/challenge/${encodeURIComponent(friend)}`,
       {rated: 'false', color: side, keepAliveStream: 'true', ...lichessClock.fields(clock)},
-      {...bearing(token), signal}
+      {...tokenHeader.with(token), signal}
     ).map(body => ({body, whileListening}));
   })
     .onSuccess(({body, whileListening}) => {

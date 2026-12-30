@@ -1,7 +1,7 @@
-import {bounded} from '@navigation/searchParams/bounded';
+import {boundedNumber} from '@navigation/searchParams/boundedNumber';
 
-const pages = bounded.addressNumber(1, Infinity);
-const sizes = bounded.addressNumber(1, 100);
+const pages = boundedNumber.between(1, Infinity);
+const sizes = boundedNumber.between(1, 100);
 
 describe('a number the address holds between two bounds', () => {
   test('should read a number inside the bounds', () => {

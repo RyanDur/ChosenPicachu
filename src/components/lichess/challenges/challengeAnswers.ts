@@ -1,8 +1,8 @@
 import {asyncFailure, maybe, Result} from '@ryandur/sand';
 import {http, HTTPError} from '@transport';
-import {bearing} from '../bearing';
+import {tokenHeader} from '../tokenHeader';
 import {ChallengeRequest} from '../playerRequest';
-import {patience} from '../requestQueue';
+import {requestTimeouts} from '../requestQueue';
 
 export type AnswerFailure = 'signedOut' | 'signInEnded' | 'busy' | 'silent' | 'gone';
 
@@ -22,7 +22,7 @@ const answers = (
   lichessRequests.ask(() => http.postForm<unknown>(
     `${lichess}/api/challenge/${id}/${answer}`,
     fields,
-    {...bearing(token), signal: patience.runsOutAfter(patience.whenStaying)}
+    {...tokenHeader.with(token), signal: requestTimeouts.after(requestTimeouts.whenStaying)}
   ))
     .map((): void => undefined)
     .or(error => asyncFailure(maybe(reasons[error]).orElse('silent')));

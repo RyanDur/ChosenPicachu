@@ -1,6 +1,6 @@
 import {not} from '@ryandur/sand';
 import {useDecodedSearchParams} from '@navigation/searchParams';
-import {bounded} from '@navigation/searchParams/bounded';
+import {boundedNumber} from '@navigation/searchParams/boundedNumber';
 import {
   LineDrawing, handDrawnLine, CandlesDrawing, handDrawnCandles, handDrawnPressure, PressureDrawing, handDrawnPie,
   PieDrawing, MadeUpBucket, madeUpBuckets
@@ -19,7 +19,7 @@ type Buckets = {
 
 export const useBuckets = (): Buckets => {
   const {'demos-buckets': bucketsDrawn, keep, without} = useDecodedSearchParams(
-    {'demos-buckets': bounded.addressNumber(handDrawnLine.fewest, handDrawnLine.most)},
+    {'demos-buckets': boundedNumber.between(handDrawnLine.fewest, handDrawnLine.most)},
     {'demos-buckets': handDrawnLine.fewest});
   const allDrawn = bucketsDrawn === handDrawnLine.most;
   return {

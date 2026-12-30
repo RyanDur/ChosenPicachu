@@ -30,7 +30,7 @@ import {render, waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
 import {environment} from '@transport';
 import {limits} from '@pages/Gallery/limits';
-import {opening} from '@pages/Gallery/opening';
+import {openingChoices} from '@pages/Gallery/openingChoices';
 import {artGalleryPage} from '../__test_support';
 import {site} from '@pages/__test_support';
 import {artPiece} from '@pages/Gallery/ArtPiece/__test_support';
@@ -47,7 +47,7 @@ const aicArtPieceResponse = anAICPieceResponse(firstPiece);
 type LoadingSigns = {whileAsked: number; onceHung: number; onceTheOtherMuseumAnswers: number};
 
 const pageIn = (address: string): number =>
-  Number(siteLinks.searchOf(address).get('gallery-page') ?? opening.page);
+  Number(siteLinks.searchOf(address).get('gallery-page') ?? openingChoices.page);
 
 const loadingSignsWhileOpening = async (address: string): Promise<LoadingSigns> => {
   const wallArrives = heldAICAllArtResponse(aicArtResponse, {limit: limits.record, page: pageIn(address)});

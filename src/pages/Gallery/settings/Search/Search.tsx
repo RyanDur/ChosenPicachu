@@ -4,7 +4,7 @@ import {useGalleryLinks, useGalleryPresence} from '@pages/Gallery/galleryLinks';
 import {classes, PropsWithClassName} from '@components';
 import {useGallery} from '@pages/Gallery/wall';
 import {useSuggestions} from './useSuggestions';
-import {opening} from '@pages/Gallery/opening';
+import {openingChoices} from '@pages/Gallery/openingChoices';
 import {useAddressFieldRef} from '@pages/Gallery/settings/fieldValues';
 import './Search.css';
 import searchIcon from '../../../../assets/icons/search.svg?url';
@@ -29,7 +29,7 @@ export const Search: FC<PropsWithClassName> = ({className}) => {
     const words = wordsIn(event.currentTarget);
     if (words === searched && (onTheGallery || words === '')) return;
     if (words === '') without(['gallery-search', 'gallery-page'], {to: gallery});
-    else keep({'gallery-search': words, 'gallery-page': opening.page}, {to: gallery});
+    else keep({'gallery-search': words, 'gallery-page': openingChoices.page}, {to: gallery});
   };
 
   const reset = () => {

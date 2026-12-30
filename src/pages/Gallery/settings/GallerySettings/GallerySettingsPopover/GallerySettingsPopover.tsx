@@ -5,7 +5,7 @@ import {useGallery} from '@pages/Gallery/wall';
 import {museums, museumDecoder} from '@components/museums';
 import {useMuseumsAvailability} from '@components/museums/availability';
 import {useSuggestions} from '@pages/Gallery/settings/Search';
-import {opening} from '@pages/Gallery/opening';
+import {openingChoices} from '@pages/Gallery/openingChoices';
 import {pages} from '@pages/Gallery/pages';
 import {numberField} from '@pages/Gallery/settings/fieldValues';
 import {useGalleryPresence} from '@pages/Gallery/galleryLinks';
@@ -49,8 +49,8 @@ const MuseumRow: FC = () => {
   const choice = useId();
   const chosen = ({currentTarget}: ChangeEvent<HTMLSelectElement>) =>
     maybe(museumDecoder.decode(currentTarget.value)).map(picked => {
-      address.choose({'gallery-tab': picked, 'gallery-page': opening.page});
-      showsThePage(currentTarget, opening.page);
+      address.choose({'gallery-tab': picked, 'gallery-page': openingChoices.page});
+      showsThePage(currentTarget, openingChoices.page);
     });
   return <>
     <label className="settings-label museum-row field bold" htmlFor={choice}>Museum</label>
@@ -74,8 +74,8 @@ const SearchRow: FC = () => {
 
   const sent = (input: HTMLInputElement) => {
     if (input.value === '') address.leaveOut(['gallery-search', 'gallery-page']);
-    else address.choose({'gallery-search': input.value, 'gallery-page': opening.page});
-    showsThePage(input, opening.page);
+    else address.choose({'gallery-search': input.value, 'gallery-page': openingChoices.page});
+    showsThePage(input, openingChoices.page);
   };
 
   const searchedFor = (input: HTMLInputElement) => {

@@ -8,9 +8,9 @@ const said: Record<FriendStatus, ReactNode> = {
   notKnown: <span className="off-screen">not known</span>
 };
 
-type NowCellProps = {readonly friend: string};
+type PresenceCellProps = {readonly friend: string};
 
-export const NowCell: FC<NowCellProps> = ({friend}) => {
+export const PresenceCell: FC<PresenceCellProps> = ({friend}) => {
   const {whenSeen} = useFriends();
   return <td className="friend-cell unbroken">
     {whenSeen(friend, seen => said[seen])}

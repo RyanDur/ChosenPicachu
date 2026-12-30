@@ -15,4 +15,4 @@ const reduce = reducers.from<Sitting, SatDown>({
   satDown: (_, {visit, newGameId}): Sitting => ({visit, newGameId})
 });
 
-export const sittings = {atFirst, satDown, reduce};
+export const newGameIds = {atFirst, satDown, reduce};

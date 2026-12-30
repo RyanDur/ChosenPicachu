@@ -7,7 +7,7 @@ import {addressQuery, usePlaceLeftIn} from '@navigation/searchParams';
 import {demoPages} from '@pages/Demos';
 import {Tabs, demoTab} from '@pages/Demos/tab';
 import {practiceAddress} from '@pages/Practice';
-import {opening} from '@pages/Gallery';
+import {openingChoices} from '@pages/Gallery';
 import {openingNames} from '@pages/Users';
 import {usePopoverClosing} from '@page/popoverClosing';
 import {siteNav} from './siteNav';
@@ -59,9 +59,9 @@ export const SideNav: FC = () => {
     <PathLink id="navigate-users" to={Paths.users}>Users</PathLink>
     <PathLink id="navigate-form"
       to={`${Paths.artGallery}${addressQuery.fromChoices({
-        'gallery-page': opening.page,
-        'gallery-size': opening.size,
-        'gallery-tab': opening.museum
+        'gallery-page': openingChoices.page,
+        'gallery-size': openingChoices.size,
+        'gallery-tab': openingChoices.museum
       })}`}>Gallery</PathLink>
     <PathLink id="navigate-games" to={Paths.games}>Games</PathLink>
     <a id="navigate-repo" className="path rail-path bold attentive field reachable" href={Paths.repo}
