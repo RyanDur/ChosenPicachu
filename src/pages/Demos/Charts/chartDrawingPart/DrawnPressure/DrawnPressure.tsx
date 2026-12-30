@@ -1,14 +1,14 @@
 import {FC} from 'react';
 import {PressureFigure} from './PressureFigure';
-import {WorkingCode} from '../../tutorial';
-import {AnnotatedListing, listingHeadings, PieceNote} from '../../tutorial/AnnotatedListing';
+import {WorkingCode} from '../../../tutorial';
+import {AnnotatedListing, listingHeadings, PieceNote} from '../../../tutorial/AnnotatedListing';
 import {InkedLines} from '@components/samples/InkedLines';
-import {ResultNote} from '../../Exhibit';
-import {pressureShapes} from '../Pressure';
-import {barDepth} from '../Bar';
-import {handDrawnPressure} from './drawings';
-import {useBuckets, BucketButtons, BucketCountsCaption} from './buckets';
-import {listingLines, listingNotes, ShapeCssListing, scriptInTenths} from './listing';
+import {ResultNote} from '../../../Exhibit';
+import {pressureShapes} from '../../Pressure';
+import {barDepth} from '../../Bar';
+import {handDrawnPressure} from '../drawings';
+import {useBuckets, BucketButtons, BucketCountsCaption} from '../buckets';
+import {listingLines, listingNotes, ShapeCssListing, scriptInTenths} from '../listing';
 import {customPropertiesTaughtAt} from '@pages/Demos/Accordions/partPages';
 import {DemoLink} from '@pages/Demos/DemoLink';
 

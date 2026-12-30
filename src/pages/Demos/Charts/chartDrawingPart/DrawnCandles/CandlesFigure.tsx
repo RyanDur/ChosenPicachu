@@ -1,9 +1,9 @@
 import {FC} from 'react';
-import {ShapedCandlesContext} from '../Candles';
-import {Candlesticks} from '../Candles/Candlesticks';
-import {handDrawnCandles, useChartDrawings} from './drawings';
-import '../../LittleWindow.css';
-import './ChartFigure.css';
+import {ShapedCandlesContext} from '../../Candles';
+import {Candlesticks} from '../../Candles/Candlesticks';
+import {handDrawnCandles, useChartDrawings} from '../drawings';
+import '../../../LittleWindow.css';
+import '../ChartFigure.css';
 
 export const CandlesFigure: FC = () => {
   const {candles, bodies, volumes, highest, lowest} = useChartDrawings().candles;

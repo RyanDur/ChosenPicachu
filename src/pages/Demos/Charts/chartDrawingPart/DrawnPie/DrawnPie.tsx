@@ -1,14 +1,14 @@
 import {FC} from 'react';
 import {PieFigure} from './PieFigure';
-import {WorkingCode} from '../../tutorial';
-import {AnnotatedListing, listingHeadings, PieceNote} from '../../tutorial/AnnotatedListing';
+import {WorkingCode} from '../../../tutorial';
+import {AnnotatedListing, listingHeadings, PieceNote} from '../../../tutorial/AnnotatedListing';
 import {InkedLines} from '@components/samples/InkedLines';
-import {ResultNote} from '../../Exhibit';
-import {pieMeasures, pieShapes, SideWedge} from '../Pie';
-import {useBuckets, BucketButtons, BucketCountsCaption} from './buckets';
-import {scriptInTenths, listingLines, listingNotes} from './listing';
+import {ResultNote} from '../../../Exhibit';
+import {pieMeasures, pieShapes, SideWedge} from '../../Pie';
+import {useBuckets, BucketButtons, BucketCountsCaption} from '../buckets';
+import {scriptInTenths, listingLines, listingNotes} from '../listing';
 import {customPropertiesTaughtAt} from '@pages/Demos/Accordions/partPages';
-import {printed} from './drawings';
+import {printed} from '../drawings';
 import {DemoLink} from '@pages/Demos/DemoLink';
 
 const {changesWithTheBucket, neverChanges} = listingNotes;
