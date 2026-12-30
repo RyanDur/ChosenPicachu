@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {Opener} from './Opener';
 import {PagePlatesDrawing} from './PagePlatesDrawing';
-import {Doors} from './Doors';
+import {PageIntroductions} from './PageIntroductions';
 import './Home.css';
 
 export const HomePage: FC = () =>
@@ -9,5 +9,5 @@ export const HomePage: FC = () =>
     <p className="claim">A page is built from all three at once, each with a concern of its own.</p>
     <PagePlatesDrawing/>
     <Opener/>
-    <Doors/>
+    <PageIntroductions/>
   </article>;

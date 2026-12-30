@@ -15,16 +15,16 @@ describe('the home page', () => {
     expect(outOfReadingOrder([homePage.firstParagraph(), homePage.drawing()])).toEqual([]);
   });
 
-  test('should come to the doors after its words, and its words after the drawing', () => {
+  test('should come to the page introductions after its words, and its words after the drawing', () => {
     expect(outOfReadingOrder([
       homePage.firstParagraph(),
       homePage.drawing(),
       homePage.lastWordsParagraph(),
-      homePage.firstDoor()
+      homePage.firstIntroductionHeading()
     ])).toEqual([]);
   });
 
-  test('should link only the book the opener names and the three doors', () => {
+  test('should link only the book the opener names and the page each introduction is for', () => {
     expect(homePage.pageLinks()).toEqual([
       ['Resilient Web Design', 'https://resilientwebdesign.com/'],
       ['Read the Record', Paths.record],
@@ -33,19 +33,19 @@ describe('the home page', () => {
     ]);
   });
 
-  test('should open the Record from its door', async () => {
+  test('should open the Record from its introduction', async () => {
     await homePage.followPageLink('Read the Record');
 
     expect(appAddress.shown()).toBe(Paths.record);
   });
 
-  test('should open Practice from its door', async () => {
+  test('should open Practice from its introduction', async () => {
     await homePage.followPageLink('Read the Practice');
 
     expect(appAddress.shown()).toContain(Paths.practice);
   });
 
-  test('should open the Demos from its door', async () => {
+  test('should open the Demos from its introduction', async () => {
     await homePage.followPageLink('Open the Demos');
 
     expect(appAddress.shown()).toContain(Paths.demos);
@@ -61,7 +61,7 @@ describe('the home page', () => {
 });
 
 describe('the home page, with the reader’s choices in its address', () => {
-  test('should send the reader through each door with their choices', async () => {
+  test('should keep the reader’s choices on each introduction’s link', async () => {
     render(<TestApp at={`${Paths.home}?demos-world=vanilla`}/>);
     await homePage.arrived();
 

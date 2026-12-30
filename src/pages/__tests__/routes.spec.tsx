@@ -484,7 +484,7 @@ describe('the rail opens each section where the reader left it', () => {
     expect(site.railLink('Demos')).toHaveAttribute('href', demosAt('accordions'));
   });
 
-  test('should open the Demos from the home page’s door on the part the reader left', async () => {
+  test('should open the Demos from the home page’s link on the part the reader left', async () => {
     render(<TestApp at={demosAt('tables/menu')}/>);
     await site.followRail('Home');
     await site.arrivedAt('Home');
@@ -494,7 +494,7 @@ describe('the rail opens each section where the reader left it', () => {
     await waitFor(() => expect(appAddress.path()).toHaveTextContent(demosAt('tables/menu')));
   });
 
-  test('should open Practice from the home page’s door on the tab the reader left', async () => {
+  test('should open Practice from the home page’s link on the tab the reader left', async () => {
     render(<TestApp at={practicePage.address('behavior')}/>);
     await site.followRail('Home');
     await site.arrivedAt('Home');
@@ -519,7 +519,7 @@ describe('the rail opens each section where the reader left it', () => {
     await waitFor(() => expect(appAddress.path()).toHaveTextContent(demosAt('tables/menu')));
   });
 
-  test('should open the Demos from the home page’s door on their first tab when the place names no demo', async () => {
+  test('should open the Demos from the home page’s link on their first tab when the place names no demo', async () => {
     render(<TestApp at={`${Paths.home}?demos-place=tables%2Fno-such-part`}/>);
 
     await homePage.followPageLink('Open the Demos');
