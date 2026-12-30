@@ -38,6 +38,7 @@ A word goes here when someone has mistaken it, or when a rename retires it. The 
 | address | Lichess | `reference`, for what names a game or a challenge. An address there is a URL. |
 | handler | Lichess | `listener`, for what hears a stream or its lines, and `subscription`, for how a game, its chat or the challenges are followed. |
 | so far | Chess | `record`, for a game's moves and how it ended. |
-| gone back, reached | Chess | `replay point`, for the move a game is replayed to. |
+| gone back | Chess, Chess club | `replay point`, for the move a game is replayed to. |
+| reached | Chess club | `replay point`, for the move a game is replayed to. |
 | report | Tables | `facts`, for what is known of the vanilla frame and of its trades. A report there is the move report, which a screen reader announces. |
 | in passing | Chess | `enPassant`, for the capture. The page still says “in passing” to the reader. |

@@ -3,10 +3,10 @@ import {maybe} from '@ryandur/sand';
 import {reducers} from '@components/store';
 import {AddressName, DraftAction} from './draftActions';
 
-type UnionOmit<T, K extends keyof T> = T extends unknown ? Omit<T, K> : never;
+type DistributiveOmit<T, K extends keyof T> = T extends unknown ? Omit<T, K> : never;
 
 export type Draft = {
-  user: UnionOmit<NewUser | User, 'work'>;
+  user: DistributiveOmit<NewUser | User, 'work'>;
   sameAsHome: boolean;
   typedWork?: Address;
   avatarsDrawn: number;
