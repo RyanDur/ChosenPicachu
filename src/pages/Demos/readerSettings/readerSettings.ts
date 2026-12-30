@@ -3,7 +3,7 @@ import type {Entrance, Stack} from '@banners';
 import {inOrder} from './inOrder';
 
 export type World = 'react' | 'vanilla';
-export type FoldType = 'inclusive' | 'exclusive';
+export type FoldType = typeof inOrder.foldTypes[number];
 export type FoldMotion = 'reveal' | 'drawer' | 'static';
 export type RaisedCard = typeof inOrder.raisedCards[number];
 export type Worn = typeof inOrder.worn[number];
@@ -37,7 +37,7 @@ export type Address = {
 
 const decoders: {[K in keyof Address]: schema.Decoder<Address[K]>} = {
   'demos-world': schema.literalUnion('react', 'vanilla'),
-  'demos-fold-type': schema.literalUnion('inclusive', 'exclusive'),
+  'demos-fold-type': schema.literalUnion(...inOrder.foldTypes),
   'demos-fold-motion': schema.literalUnion('reveal', 'drawer', 'static'),
   'demos-enter': schema.literalUnion('above', 'below', 'left', 'right'),
   'demos-stack': schema.literalUnion('down', 'up', 'left', 'right'),
