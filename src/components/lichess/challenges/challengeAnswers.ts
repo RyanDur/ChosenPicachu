@@ -1,7 +1,7 @@
 import {asyncFailure, maybe, Result} from '@ryandur/sand';
 import {http, HTTPError} from '@transport';
 import {bearing} from '../bearing';
-import {GameRequest} from '../onlineGame';
+import {GameRequest} from '../playerRequest';
 import {patience} from '../requestQueue';
 
 export type AnswerFailure = 'signedOut' | 'signInEnded' | 'busy' | 'silent' | 'gone';
