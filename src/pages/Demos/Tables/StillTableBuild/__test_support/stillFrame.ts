@@ -5,7 +5,8 @@ const found = (): Promise<HTMLIFrameElement> => titledFrame.found('the still tab
 
 const choicesHeardBy = (frame: HTMLIFrameElement): ReaderChoices[] => {
   const heard: ReaderChoices[] = [];
-  frame.contentWindow?.addEventListener('message', ({data}) => choicesMessage.heard(data).map(told => heard.push(told)));
+  frame.contentWindow?.addEventListener('message', ({data}) =>
+    choicesMessage.heard(data).map(choices => heard.push(choices)));
   return heard;
 };
 

@@ -12,14 +12,14 @@ export type GrabMeasure = ColumnsMeasure | RowsMeasure;
 
 export type ColumnShare = {readonly column: string; readonly share: number};
 
-export type TableTold = {
+export type TableFacts = {
   readonly arrangement: readonly string[];
   readonly shares?: readonly ColumnShare[];
   readonly measured?: GrabMeasure;
   readonly report?: string;
 };
 
-type Told = {readonly type: 'tableTold'; readonly told: TableTold};
+type TableFactsPosted = {readonly type: 'tableFacts'; readonly facts: TableFacts};
 
 const measureOf = (drag: Drag): GrabMeasure => unions.caseOf(drag, {
   column: ({type, survey: {left, columnWidths}}): GrabMeasure => ({type, left, widths: Object.values(columnWidths)}),
@@ -30,7 +30,7 @@ const measureOf = (drag: Drag): GrabMeasure => unions.caseOf(drag, {
 const sharesOf = (arrangement: readonly string[], widths: ColumnWidths): readonly ColumnShare[] =>
   arrangement.flatMap(column => maybe(widths[column]).map(share => [{column, share}]).orElse([]));
 
-const of = (arrangement: readonly string[], {drag, report, widths}: TableState): TableTold => ({
+const of = (arrangement: readonly string[], {drag, report, widths}: TableState): TableFacts => ({
   arrangement,
   ...maybe(widths).map(held => ({shares: sharesOf(arrangement, held)})).orElse({}),
   ...maybe(drag).map(held => ({measured: measureOf(held)})).orElse({}),
@@ -52,12 +52,12 @@ const sharesWorded = (shares: readonly ColumnShare[]): string =>
   `${shares.map(({column, share}) => `${column} ${percent(share)}`).join(', ')}. They add up to ${
     Math.round(shares.reduce((whole, {share}) => whole + share, 0))}%.`;
 
-const said = (told: TableTold) => ({
-  sharesOr: (nothingYet: string): string => maybe(told.shares).map(sharesWorded).orElse(nothingYet),
+const said = (facts: TableFacts) => ({
+  sharesOr: (nothingYet: string): string => maybe(facts.shares).map(sharesWorded).orElse(nothingYet),
   measuredOr: (nothingYet: string, axes: readonly Axis[]): string =>
-    maybe(told.measured).mBind(measure => axes.includes(measure.type) ? some(measure) : nothing())
+    maybe(facts.measured).mBind(measure => axes.includes(measure.type) ? some(measure) : nothing())
       .map(measured).orElse(nothingYet),
-  reportOr: (nothingYet: string): string => maybe(told.report).orElse(nothingYet)
+  reportOr: (nothingYet: string): string => maybe(facts.report).orElse(nothingYet)
 });
 
 const isNumber = (value: unknown): value is number => typeof value === 'number';
@@ -88,7 +88,7 @@ const isColumnShare = (value: unknown): value is ColumnShare =>
 const sharesIn = (value: unknown): Maybe<readonly ColumnShare[]> =>
   Array.isArray(value) && value.every(isColumnShare) ? some(value.filter(isColumnShare)) : nothing();
 
-const toldIn = (value: object): Maybe<TableTold> =>
+const factsIn = (value: object): Maybe<TableFacts> =>
   'arrangement' in value && Array.isArray(value.arrangement) && value.arrangement.every(isString)
     ? some({
       arrangement: value.arrangement.filter(isString),
@@ -98,11 +98,11 @@ const toldIn = (value: object): Maybe<TableTold> =>
     })
     : nothing();
 
-const heard = (data: unknown): Maybe<TableTold> =>
-  isObject(data) && 'type' in data && data.type === 'tableTold' && 'told' in data && isObject(data.told)
-    ? toldIn(data.told)
+const heard = (data: unknown): Maybe<TableFacts> =>
+  isObject(data) && 'type' in data && data.type === 'tableFacts' && 'facts' in data && isObject(data.facts)
+    ? factsIn(data.facts)
     : nothing();
 
-const telling = (told: TableTold): Told => ({type: 'tableTold', told});
+const telling = (facts: TableFacts): TableFactsPosted => ({type: 'tableFacts', facts});
 
-export const toldByTheTable = {of, measured, said, heard, telling};
+export const tableFacts = {of, measured, said, heard, telling};

@@ -1,8 +1,8 @@
 import {FC} from 'react';
 import {ResultNote} from '../../../Exhibit';
-import {toldByTheTable} from '../../toldByTheTable';
-import {useTableTold} from './useTableTold';
+import {tableFacts} from '../../tableFacts';
+import {useTableFacts} from './useTableFacts';
 
 export const MoveReportNote: FC = () =>
   <ResultNote className="told" label="The move report, which a screen reader announces:">{
-    toldByTheTable.said(useTableTold()).reportOr('nothing yet')}</ResultNote>;
+    tableFacts.said(useTableFacts()).reportOr('nothing yet')}</ResultNote>;

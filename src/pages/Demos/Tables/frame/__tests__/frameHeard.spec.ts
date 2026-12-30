@@ -7,32 +7,33 @@ const trades: TradesHeld = {held: 2, cellsChanged: 25, delivered: {tradeCount: 1
 
 describe('what the page has heard from the frame', () => {
   test('holds no rows before the frame tells them', () => {
-    expect(frameHeard.rowsIn(frameHeard.initial).orNull()).toBeNull();
+    expect(frameHeard.rowsFactsIn(frameHeard.initial).orNull()).toBeNull();
   });
 
   test('holds the rows the frame told', () => {
-    expect(frameHeard.rowsIn(frameHeard.reduce(frameHeard.initial, frameHeardChange.rowsTold({told: rows}))).orNull())
-      .toEqual(rows);
+    const heard = frameHeard.reduce(frameHeard.initial, frameHeardChange.rowsTold({facts: rows}));
+
+    expect(frameHeard.rowsFactsIn(heard).orNull()).toEqual(rows);
   });
 
   test('keeps the rows when the table tells next', () => {
-    const heard = [frameHeardChange.rowsTold({told: rows}), frameHeardChange.told({told: {arrangement: ['lookback']}})]
+    const heard = [frameHeardChange.rowsTold({facts: rows}), frameHeardChange.told({facts: {arrangement: ['lookback']}})]
       .reduce(frameHeard.reduce, frameHeard.initial);
 
-    expect(frameHeard.rowsIn(heard).orNull()).toEqual(rows);
+    expect(frameHeard.rowsFactsIn(heard).orNull()).toEqual(rows);
   });
 
   test('has not stood for the rows alone', () => {
     expect(frameHeard.hasStood(
-      frameHeard.reduce(frameHeard.initial, frameHeardChange.rowsTold({told: rows}))
+      frameHeard.reduce(frameHeard.initial, frameHeardChange.rowsTold({facts: rows}))
     )).toBe(false);
   });
 
   test('forgets the rows it was told once the frame loads again', () => {
-    const heard = [frameHeardChange.rowsTold({told: rows}), frameHeardChange.loaded({framed: window})]
+    const heard = [frameHeardChange.rowsTold({facts: rows}), frameHeardChange.loaded({framed: window})]
       .reduce(frameHeard.reduce, frameHeard.initial);
 
-    expect(frameHeard.rowsIn(heard).orNull()).toBeNull();
+    expect(frameHeard.rowsFactsIn(heard).orNull()).toBeNull();
   });
 
   test('holds no trades before the frame tells them', () => {
@@ -40,14 +41,14 @@ describe('what the page has heard from the frame', () => {
   });
 
   test('holds the trades the frame told', () => {
-    expect(frameHeard.tradesIn(frameHeard.reduce(frameHeard.initial, frameHeardChange.tradesHeld({told: trades}))))
+    expect(frameHeard.tradesIn(frameHeard.reduce(frameHeard.initial, frameHeardChange.tradesHeld({trades}))))
       .toEqual(trades);
   });
 
   test('forgets the trades it was told once the frame loads again', () => {
     const heard = [
       frameHeardChange.loaded({framed: window}),
-      frameHeardChange.tradesHeld({told: trades}),
+      frameHeardChange.tradesHeld({trades}),
       frameHeardChange.loaded({framed: window})
     ]
       .reduce(frameHeard.reduce, frameHeard.initial);

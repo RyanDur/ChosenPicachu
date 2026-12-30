@@ -6,8 +6,7 @@ import {vanillaFrame} from '../__test_support';
 import {blurFocusOnMoves} from '@__test_support/focus';
 import {orderedByMessage} from '../../ordering';
 import {rowsMovedMessage} from '../../rowOrder';
-import {rowsToldMessage} from '../../rowsToldMessage';
-import type {RowsTold} from '../../rowsTold';
+import {rowsFactsMessage, type RowsFacts} from '../../tableFacts';
 import orderedRowsHtml from '../../builds/OrderedRowsTable/vanilla/ordered-rows-table.html?raw';
 import {orderingBoot} from '../vanilla/ordering';
 
@@ -355,15 +354,15 @@ describe('a press of the mouse in the frame table', () => {
 
 describe('the rows the reader arranged in the frame table', () => {
   const now = 1700000000000;
-  const rowsTold: string[] = [];
+  const rowsMoved: string[] = [];
   const orderingsTold: string[] = [];
-  const toldUnderTheTable: RowsTold[] = [];
-  const lastToldUnderTheTable = (): RowsTold => toldUnderTheTable[toldUnderTheTable.length - 1];
+  const rowsFactsHeard: RowsFacts[] = [];
+  const lastRowsFacts = (): RowsFacts => rowsFactsHeard[rowsFactsHeard.length - 1];
   const hearing = ({data}: MessageEvent): void => {
-    rowsMovedMessage.heard(data).map(rows => rowsTold.push(rows));
+    rowsMovedMessage.heard(data).map(rows => rowsMoved.push(rows));
     orderedByMessage.heard(data).map(ordering =>
       orderingsTold.push(ordering.map(({column, direction}) => `${column}, ${direction}`).orElse('none')));
-    rowsToldMessage.heard(data).map(told => toldUnderTheTable.push(told));
+    rowsFactsMessage.heard(data).map(facts => rowsFactsHeard.push(facts));
   };
 
   const standTraded = async (): Promise<Feed> => {
@@ -376,9 +375,9 @@ describe('the rows the reader arranged in the frame table', () => {
   };
 
   beforeEach(() => {
-    rowsTold.length = 0;
+    rowsMoved.length = 0;
     orderingsTold.length = 0;
-    toldUnderTheTable.length = 0;
+    rowsFactsHeard.length = 0;
     window.addEventListener('message', hearing);
   });
 
@@ -403,7 +402,7 @@ describe('the rows the reader arranged in the frame table', () => {
     const tradersRows = ['this minute', 'last 5 minutes', 'last 15 minutes', 'this hour', 'session'];
     await standTraded();
     await vanillaFrame.choose('volume', 'descending');
-    await waitFor(() => expect(lastToldUnderTheTable()).toEqual({
+    await waitFor(() => expect(lastRowsFacts()).toEqual({
       held: tradersRows,
       handed: ['this hour', 'session', 'this minute', 'last 5 minutes', 'last 15 minutes'],
       orderedBy: {column: 'volume', direction: 'descending'}
@@ -411,7 +410,7 @@ describe('the rows the reader arranged in the frame table', () => {
 
     await vanillaFrame.choose('volume', 'reset');
 
-    await waitFor(() => expect(lastToldUnderTheTable()).toEqual({held: tradersRows, handed: tradersRows}));
+    await waitFor(() => expect(lastRowsFacts()).toEqual({held: tradersRows, handed: tradersRows}));
   });
 
   it('should be told to the page as they were showing, ordered by no measure, when a row of a sorted table moves', async () => {
@@ -421,7 +420,7 @@ describe('the rows the reader arranged in the frame table', () => {
 
     await vanillaFrame.moveRowByKey(1, '{ArrowDown}');
 
-    await waitFor(() => expect(lastToldUnderTheTable()).toEqual({held: asTheyNowStand, handed: asTheyNowStand}));
+    await waitFor(() => expect(lastRowsFacts()).toEqual({held: asTheyNowStand, handed: asTheyNowStand}));
   });
 
   it('should say in part 8’s own markup which measure the reader ordered them by', async () => {
@@ -440,13 +439,13 @@ describe('the rows the reader arranged in the frame table', () => {
 
     broadcast(feed, [tradeFrame(102, now, '0.01')]);
     await waitFor(() => expect(vanillaFrame.numberIn('this hour', 'trades')).toBe('3'));
-    expect(lastToldUnderTheTable()).toEqual({
+    expect(lastRowsFacts()).toEqual({
       held: ['this minute', 'last 5 minutes', 'last 15 minutes', 'this hour', 'session'],
       handed: ['this hour', 'session', 'this minute', 'last 5 minutes', 'last 15 minutes'],
       orderedBy: {column: 'volume', direction: 'descending'}
     });
     await vanillaFrame.moveRowByKey(1, '{ArrowDown}');
-    await waitFor(() => expect(rowsTold).toEqual(['session,hour,minute,five-minutes,fifteen-minutes']));
+    await waitFor(() => expect(rowsMoved).toEqual(['session,hour,minute,five-minutes,fifteen-minutes']));
     expect(orderingsTold).toEqual(['volume, descending']);
   });
 });

@@ -8,8 +8,8 @@ describe('the message a frame sends when the reader resizes a column', () => {
   });
 
   test('should not be heard when the shares it tells do not fill the table', () => {
-    const told = columnsResizedMessage.telling('lookback:30.4,trades:10.1');
+    const message = columnsResizedMessage.telling('lookback:30.4,trades:10.1');
 
-    expect(columnsResizedMessage.heard(told).orElse('nothing heard')).toBe('nothing heard');
+    expect(columnsResizedMessage.heard(message).orElse('nothing heard')).toBe('nothing heard');
   });
 });

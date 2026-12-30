@@ -27,9 +27,9 @@ const sameDelivery = (delivered?: Delivered, otherDelivered?: Delivered): boolea
   && delivered?.newest.takerSide === otherDelivered?.newest.takerSide
   && delivered?.newest.size === otherDelivered?.newest.size;
 
-const alike = (told: TradesHeld, otherTold: TradesHeld): boolean =>
-  told.held === otherTold.held && told.cellsChanged === otherTold.cellsChanged
-  && sameDelivery(told.delivered, otherTold.delivered);
+const alike = (trades: TradesHeld, otherTrades: TradesHeld): boolean =>
+  trades.held === otherTrades.held && trades.cellsChanged === otherTrades.cellsChanged
+  && sameDelivery(trades.delivered, otherTrades.delivered);
 
 const heldSaid = (held: number): string => `${counts.grouped(held)} ${held === 1 ? 'trade' : 'trades'} held.`;
 

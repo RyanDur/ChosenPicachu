@@ -4,11 +4,11 @@ import {tradesHeldMessage} from '../tradesHeldMessage';
 
 const aBuyDelivered: TradesHeld = {held: 3, cellsChanged: 24, delivered: {tradeCount: 1, newest: {takerSide: 'buy', size: 0.2}}};
 
-const heardByThePage = (told: TradesHeld): TradesHeld =>
-  tradesHeldMessage.heard(structuredClone(tradesHeldMessage.telling(told))).orElse(tradesHeld.noneYet);
+const heardByThePage = (trades: TradesHeld): TradesHeld =>
+  tradesHeldMessage.heard(structuredClone(tradesHeldMessage.telling(trades))).orElse(tradesHeld.noneYet);
 
-const stepSays = (told: TradesHeld, name: string): string | undefined =>
-  tradePathSaid.of(heardByThePage(told)).find(step => step.name === name)?.says;
+const stepSays = (trades: TradesHeld, name: string): string | undefined =>
+  tradePathSaid.of(heardByThePage(trades)).find(step => step.name === name)?.says;
 
 describe('what the live frame tells its page, in the page’s words', () => {
   test('the path of a trade should say which trade was delivered', () => {
