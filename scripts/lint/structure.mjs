@@ -22,8 +22,6 @@ const isIndex = file => indexNames.some(name => file.endsWith(`/${name}`));
 const isTestPlace = file => /\/__tests__\/|\/__test_support\//.test(`/${file}`);
 /** @param {string} path */
 const isDirectory = path => existsSync(path) && statSync(path).isDirectory();
-/** @param {string} directory */
-const hasIndex = directory => indexNames.some(name => existsSync(join(directory, name)));
 
 /**
  * @param {string} specifier
@@ -136,17 +134,6 @@ const oneExport = ruleWith('a file exports one module or one component, and its 
   };
 });
 
-const everyDirectoryHasAnIndex = ruleWith('every directory with code directly in it has an index', (file, report) => {
-  const directory = dirname(join(root, file));
-  // a route module is the framework's door, so a file that is one asks for no index beside it
-  if (isTestPlace(file) || directory === src || routeModules.has(file)) return {};
-  return {
-    'Program:exit': program => {
-      if (not(hasIndex(directory))) report(program, `${fromRoot(directory)} has no index.ts, and every directory with code directly in it has one`);
-    }
-  };
-});
-
 // each is left out of the index beside it, for the reason above it
 const readDirectly = new Set([
   // the plain-script tables read these two, and the components' index would bring React into their frames
@@ -230,7 +217,12 @@ const noShellInADomain = ruleWith('a domain imports nothing of the site but its 
   not(inADomain.test(file)) ? {} : importsWhere(file, pastADomain(file), (node, specifier) =>
     report(node, `${file} is in a domain, which imports only from src/components and src/transport, and packages other than the router, and takes the rest, ${specifier} here, from the page that uses it (.claude/rules/architecture.md)`)));
 
-const indexTopLevel = ruleWith('an index exports only what code outside its directory imports, from its own top level', (file, report) => {
+/** @param {any} statement */
+const exportsSomething = statement =>
+  statement.type === 'ExportAllDeclaration' ||
+  statement.type === 'ExportNamedDeclaration' && (has(statement.declaration) || statement.specifiers.length > 0);
+
+const indexTopLevel = ruleWith('an index exports what code outside its directory imports, only that, and from its own top level', (file, report) => {
   if (not(isIndex(file))) return {};
   const at = join(root, file);
   const directory = dirname(at);
@@ -241,6 +233,10 @@ const indexTopLevel = ruleWith('an index exports only what code outside its dire
     return has(target.file) && dirname(target.file) === directory;
   };
   return {
+    Program: program => {
+      if (not(program.body.some(exportsSomething)))
+        report(program, `${file} exports nothing, and a directory nothing outside imports has no index (.claude/rules/architecture.md)`);
+    },
     'ExportNamedDeclaration, ExportAllDeclaration': node => {
       if (not(fromTopLevel(node))) {
         report(node, `an index exports only from its own directory's top level, not from ${node.source.value}`);
@@ -428,7 +424,6 @@ const fileNameCase = {
 export const structure = {
   rules: {
     'one-export': oneExport,
-    'has-index': everyDirectoryHasAnIndex,
     'through-index': throughIndex,
     'no-page-in-a-component': noPageInAComponent,
     'no-shell-in-a-domain': noShellInADomain,
