@@ -9,7 +9,6 @@ A word goes here when someone has mistaken it, or when a rename retires it. The 
 | Word | Context | What it means |
 | --- | --- | --- |
 | room | Shell | What a route shows inside the frame. A route module exports it as `Room`. |
-| door | Home | One of the three links on the home page, to the Record, Practice and the Demos. |
 | part | Demos | One page of a tab, with its own address and its place in the tab's order. |
 | book | Demos | A tab's parts in order, with their names and addresses, as `chartsBook` is. |
 | exhibit | Demos | A working example the reader can try. |
@@ -32,6 +31,7 @@ A word goes here when someone has mistaken it, or when a rename retires it. The 
 | run | Demos | `passage`, for a stretch of explaining words. |
 | station | Demos | `part`. The code that moves an old link still has the word, because saved addresses hold it. |
 | door | Gallery | `museum` |
+| door | Home | `page introduction`, for what the home page says of the Record, Practice or the Demos, with a link there. |
 | plain TypeScript | Market | “TypeScript alone”. The code stays in `plainTypeScript`. |
 | opponents | Lichess | `pairing`, for who plays whom. |
 | seat | Lichess | `sign-in state`, for where a sign-in has got to. A seat there is a side of the board. |

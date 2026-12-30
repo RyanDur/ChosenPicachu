@@ -7,9 +7,9 @@ const article = (): HTMLElement => screen.getByRole('article');
 const drawing = (): HTMLElement => within(article()).getByRole('figure', {name: /^A page, pulled apart\./});
 
 const articleLinkElements = (): HTMLElement[] => within(article()).getAllByRole('link');
-const doors = (): HTMLElement => within(article()).getByRole('list');
+const introductions = (): HTMLElement => within(article()).getByRole('list');
 const wordsParagraphs = (): HTMLElement[] => within(article()).getAllByRole('paragraph')
-  .filter(paragraph => not(drawing().contains(paragraph)) && not(doors().contains(paragraph)));
+  .filter(paragraph => not(drawing().contains(paragraph)) && not(introductions().contains(paragraph)));
 
 export const homePage = {
   drawing,
@@ -18,7 +18,7 @@ export const homePage = {
     const paragraphs = wordsParagraphs();
     return paragraphs[paragraphs.length - 1];
   },
-  firstDoor: (): HTMLElement => within(doors()).getAllByRole('heading')[0],
+  firstIntroductionHeading: (): HTMLElement => within(introductions()).getAllByRole('heading')[0],
   letteringHeard: (words: string[]): string[] =>
     words.filter(word => not(isInaccessible(within(drawing()).getByText(word)))),
   arrived: (): Promise<HTMLElement> => screen.findByRole('heading', {level: 1, name: 'The three languages'}),
