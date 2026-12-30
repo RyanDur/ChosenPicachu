@@ -185,7 +185,7 @@ const endingOf = (played: Game): Maybe<Ending> =>
 
 const hasEnded = (played: Game): boolean => endingOf(played).map(() => true).orElse(false);
 
-const hasMoveLeft = (played: Game): boolean => arbiter.hasMove(standingOf(played));
+const hasMove = (played: Game): boolean => arbiter.hasMove(standingOf(played));
 
 const still = (played: Game): StillBoard => ({
   position: {placed: placementOf(played), turn: turn(played), movesPlayed: played.moves.length},
@@ -390,5 +390,5 @@ export const game = {
   areSameMoves,
   start, reduce, placement: placementOf, read, still, hasEnded, pressed, turn, reason,
   placeMoved, became, letGo, resigned, ranOutOfTime, drawAgreed, drawClaimed, playedElsewhere, playedOn, sentBack,
-  ended, explained, standingTold, slid, comeBackTo, hasMoveLeft
+  ended, explained, standingTold, slid, comeBackTo, hasMove
 };

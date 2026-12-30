@@ -1,5 +1,5 @@
 export type ModifierKeys = {altKey: boolean; metaKey: boolean; ctrlKey: boolean};
 
-const leftToBrowser = ({altKey, metaKey, ctrlKey}: ModifierKeys): boolean => altKey || metaKey || ctrlKey;
+const isBrowserShortcut = ({altKey, metaKey, ctrlKey}: ModifierKeys): boolean => altKey || metaKey || ctrlKey;
 
-export const modifierKeys = {leftToBrowser};
+export const modifierKeys = {isBrowserShortcut};
