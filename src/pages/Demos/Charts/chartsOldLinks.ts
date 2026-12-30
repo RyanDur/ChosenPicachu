@@ -2,8 +2,7 @@ import {Path} from 'react-router';
 import {Maybe, nothing, some} from '@ryandur/sand';
 import {retiredChoices, type OldLinks} from '../oldLinks';
 import {chartsBook} from './partPages';
-import {firstPart} from './firstPart';
-import {oldChartPages} from './oldChartPages';
+import {firstPart, oldChartPages} from './chosenChart';
 
 const oldDeskName = 'charts';
 

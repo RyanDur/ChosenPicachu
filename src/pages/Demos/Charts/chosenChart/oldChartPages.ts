@@ -1,7 +1,7 @@
 import {generatePath} from 'react-router';
 import {Maybe, maybe} from '@ryandur/sand';
 import {Paths} from '@navigation';
-import {ChartKind, chartKinds} from './chartKinds';
+import {ChartKind, chartKinds} from '../chartKinds';
 
 const oldPageOf = (slug: string): string => `${generatePath(Paths.chartTutorial, {part: slug})}/`;
 

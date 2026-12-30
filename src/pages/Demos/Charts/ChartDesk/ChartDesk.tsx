@@ -5,7 +5,7 @@ import {maybe, has, not} from '@ryandur/sand';
 import {useEnvironment} from '@environment';
 import {CarriedLink} from '@navigation/carriedLink';
 import {ChartKind, chartKinds} from '../chartKinds';
-import {firstPart} from '../firstPart';
+import {firstPart} from '../chosenChart';
 import {feedStatus} from './feedStatus';
 import {classes, useHydration} from '@components';
 import {marketReads} from '@components/market';

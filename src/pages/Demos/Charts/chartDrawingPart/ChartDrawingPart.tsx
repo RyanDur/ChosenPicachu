@@ -8,7 +8,7 @@ import {AnnotatedListing, listingHeadings, PieceNote} from '../../tutorial/Annot
 import {InkedLines} from '@components/samples/InkedLines';
 import {Exhibit, ResultNote} from '../../Exhibit';
 import {chartsBook, chartsBookPlace} from '../partPages';
-import {useChosenChart} from '../useChosenChart';
+import {useChosenChart} from '../chosenChart';
 import {ChartPartSection} from '../ChartPartSection';
 import {Drawing, handDrawn, PrintedPoint} from './handDrawn';
 import {sideOf} from '../sides';
