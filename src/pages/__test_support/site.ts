@@ -28,7 +28,7 @@ export const site = {
       .then(links => links.map(link => link.textContent)),
   arrivedAt: async (name: string): Promise<HTMLElement> =>
     within(await siteNav()).findByRole('link', {name, current: 'page', ...hiddenElementOptions}),
-  railHoldsTheNav: async (): Promise<HTMLElement> => within(await screen.findByRole('region', {name: 'pages and feedback'})).getByRole('navigation', namedSite),
+  railHoldsNav: async (): Promise<HTMLElement> => within(await screen.findByRole('region', {name: 'pages and feedback'})).getByRole('navigation', namedSite),
   railHoldsFeedback: async (): Promise<HTMLElement> => within(await screen.findByRole('region', {name: 'pages and feedback'})).getByRole('button', {name: 'Feedback'}),
   unmarkedRail: async (): Promise<boolean> =>
     not(within(await siteNav()).queryAllByRole('link', {current: 'page', ...hiddenElementOptions}).length),

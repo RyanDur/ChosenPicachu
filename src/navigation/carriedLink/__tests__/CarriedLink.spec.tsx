@@ -8,15 +8,15 @@ import {carriedLink} from '@navigation/carriedLink/__test_support/carriedLink';
 
 describe('a carried link', () => {
   test('should keep a link within the reader’s own page free of the place they are on', async () => {
-    const onTheMenuPart = `${Paths.demos}tables/menu/`;
-    render(<TestApp at={`${onTheMenuPart}?demos-world=vanilla`}>
+    const menuPartPath = `${Paths.demos}tables/menu/`;
+    render(<TestApp at={`${menuPartPath}?demos-world=vanilla`}>
       <CarriedLink to="#the-grip">the grip</CarriedLink>
     </TestApp>);
 
     await carriedLink.follow('the grip');
 
     await waitFor(() => expect(appAddress.fragment()).toBe('#the-grip'));
-    expect(appAddress.path()).toHaveTextContent(new RegExp(`^${onTheMenuPart}$`));
+    expect(appAddress.path()).toHaveTextContent(new RegExp(`^${menuPartPath}$`));
     expect(appAddress.search()).toHaveTextContent(/^\?demos-world=vanilla$/);
   });
 

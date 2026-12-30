@@ -61,7 +61,7 @@ describe('what else forms a stacking context, on its own page', () => {
   test('should keep Z-index as the current tab', async () => {
     render(<TestApp at={demosAt(contextTriggersPath)}/>);
 
-    expect(await demoTabs.currentButNotThePage()).toEqual(['Z-index']);
+    expect(await demoTabs.currentButNotPage()).toEqual(['Z-index']);
   });
 
   test('should send position: relative to its page at MDN', async () => {

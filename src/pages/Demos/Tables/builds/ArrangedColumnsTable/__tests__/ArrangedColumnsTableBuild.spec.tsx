@@ -11,22 +11,22 @@ const columnAddress = demosAt('tables/column', '?demos-world=react');
 const tablesAddress = demosAt('tables', '?demos-world=react');
 
 describe('the story part 6 builds', () => {
-  const theStory = 'The trader can move a column';
+  const storyWords = 'The trader can move a column';
 
   test('should open the part on the story, before anything else under the part’s head', async () => {
     standInTradeHistory.keepsQuiet();
     render(<TestApp at={columnAddress}/>);
 
-    expect(await partStory.firstUnderTheHead('Move a column')).toBe(theStory);
+    expect(await partStory.firstUnderHead('Move a column')).toBe(storyWords);
   });
 
   test('should name the card by the story, with the trader’s words', async () => {
     standInTradeHistory.keepsQuiet();
     render(<TestApp at={columnAddress}/>);
 
-    expect(await partStory.card(theStory)).toEqual([
+    expect(await partStory.card(storyWords)).toEqual([
       'The story this part builds',
-      theStory,
+      storyWords,
       'so that the measures they compare sit beside each other.',
       'The trader said: “never next to each other”'
     ]);
@@ -48,7 +48,7 @@ describe('the story part 6 builds', () => {
     standInTradeHistory.keepsQuiet();
     render(<TestApp at={columnAddress}/>);
 
-    await partStory.followFromTheExamples('examples');
+    await partStory.followFromExamples('examples');
 
     expect(await appAddress.movedOnFrom(columnAddress))
       .toBe(demosAt('z-index/lets-build-this-feature', '?demos-world=react'));
@@ -103,7 +103,7 @@ describe('the story part 6 builds', () => {
     standInTradeHistory.keepsQuiet();
     render(<TestApp at={columnAddress}/>);
 
-    expect(await partStory.lastBeforeTheFoot('Move a column')).toBe('What we put in front of the trader');
+    expect(await partStory.lastBeforeFoot('Move a column')).toBe('What we put in front of the trader');
   });
 
   test('should put the story and its examples before the table, and what we put in front of the trader after it',
@@ -111,8 +111,8 @@ describe('the story part 6 builds', () => {
       standInTradeHistory.keepsQuiet();
       render(<TestApp at={columnAddress}/>);
 
-      expect(await partStory.inOrderAround('A column that moves while the numbers keep arriving', theStory)).toEqual([
-        theStory,
+      expect(await partStory.inOrderAround('A column that moves while the numbers keep arriving', storyWords)).toEqual([
+        storyWords,
         'How we will know it is done',
         'A column that moves while the numbers keep arriving',
         'What we put in front of the trader'
@@ -271,10 +271,10 @@ describe('a column the reader holds in part 6', () => {
     await mouseButton.letGo();
 
     await aggregations.moveColumnByKey('trades', '{ArrowRight}');
-    const afterTheMove = await appAddress.movedOnFrom(columnAddress);
+    const addressAfterMove = await appAddress.movedOnFrom(columnAddress);
     expect(aggregations.columns()).toEqual(tradesOnePlaceOver);
     await appAddress.back();
-    expect(await appAddress.movedOnFrom(afterTheMove)).toBe(columnAddress);
+    expect(await appAddress.movedOnFrom(addressAfterMove)).toBe(columnAddress);
   });
 
   test('should keep an arrow key from moving any other column', async () => {
@@ -288,10 +288,10 @@ describe('a column the reader holds in part 6', () => {
     await mouseButton.letGo();
 
     await aggregations.moveColumnByKey('trades', '{ArrowRight}');
-    const afterTheMove = await appAddress.movedOnFrom(columnAddress);
+    const addressAfterMove = await appAddress.movedOnFrom(columnAddress);
     expect(aggregations.columns()).toEqual(tradesOnePlaceOver);
     await appAddress.back();
-    expect(await appAddress.movedOnFrom(afterTheMove)).toBe(columnAddress);
+    expect(await appAddress.movedOnFrom(addressAfterMove)).toBe(columnAddress);
   });
 
   test('should write nothing when it is let go where it was pressed', async () => {
@@ -299,13 +299,13 @@ describe('a column the reader holds in part 6', () => {
     render(<TestApp at={columnAddress} cameFrom={tablesAddress}/>);
     await aggregations.arrived();
     await aggregations.moveColumnByKey('trades', '{ArrowRight}');
-    const afterTheMove = await appAddress.movedOnFrom(columnAddress);
+    const addressAfterMove = await appAddress.movedOnFrom(columnAddress);
     const mouseButton = aggregations.mouseButtonOn('trades');
     await mouseButton.press();
     await mouseButton.letGo();
 
     await appAddress.back();
 
-    expect(await appAddress.movedOnFrom(afterTheMove)).toBe(columnAddress);
+    expect(await appAddress.movedOnFrom(addressAfterMove)).toBe(columnAddress);
   });
 });

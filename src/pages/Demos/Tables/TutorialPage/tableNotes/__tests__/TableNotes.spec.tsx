@@ -317,7 +317,7 @@ describe('the rows told under the table once the reader has moved or ordered the
     await filled();
     await aggregations.sort('volume', 'descending');
 
-    await aggregations.resetTheSort('volume');
+    await aggregations.resetSort('volume');
 
     expect(aggregations.told(orderedRows, handedLine)).toBe(`${tradersRows}.`);
   });
@@ -328,7 +328,7 @@ describe('the rows told under the table once the reader has moved or ordered the
     await filled();
     await aggregations.sort('volume', 'descending');
 
-    await aggregations.resetTheSort('volume');
+    await aggregations.resetSort('volume');
 
     expect(aggregations.told(orderedRows, arrangementLine)).toMatch(/Ordered by: no measure\.$/);
   });

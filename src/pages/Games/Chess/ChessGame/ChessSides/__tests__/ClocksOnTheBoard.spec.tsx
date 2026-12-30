@@ -21,7 +21,7 @@ const tenMinutes: KeptGame = {
   clock: {type: 'wholeGame', amount: 10, unit: 'minutes', secondsAdded: 0}
 };
 
-const blackHasOnlyAKing: readonly Move[] = [
+const movesToLoneBlackKing: readonly Move[] = [
   {from: 'e2', to: 'e3'}, {from: 'a7', to: 'a6'}, {from: 'f1', to: 'a6'}, {from: 'h7', to: 'h5'},
   {from: 'a6', to: 'b7'}, {from: 'd7', to: 'd5'}, {from: 'b7', to: 'd5'}, {from: 'e7', to: 'e6'},
   {from: 'd5', to: 'e6'}, {from: 'g8', to: 'f6'}, {from: 'd1', to: 'h5'}, {from: 'f8', to: 'b4'},
@@ -33,7 +33,7 @@ const blackHasOnlyAKing: readonly Move[] = [
 ];
 
 describe('the clocks beside the names', () => {
-  beforeEach(() => heldClock.holdWithTheDate());
+  beforeEach(() => heldClock.holdWithDate());
 
   afterEach(() => vi.useRealTimers());
 
@@ -99,7 +99,7 @@ describe('the clocks beside the names', () => {
   });
 
   test('should end the game as a draw when the other side has only a king', async () => {
-    openKeptGame({...tenMinutes, moves: blackHasOnlyAKing, timeLeft: {white: millisecondsInSecond, black: 60_000}});
+    openKeptGame({...tenMinutes, moves: movesToLoneBlackKing, timeLeft: {white: millisecondsInSecond, black: 60_000}});
     await chessGame.found();
 
     await heldClock.moves(2 * millisecondsInSecond);
@@ -120,7 +120,7 @@ describe('the clocks beside the names', () => {
     await chessGame.found();
     await heldClock.moves(5 * millisecondsInSecond);
 
-    await chessGame.followFromTheMenu('Back to the dashboard');
+    await chessGame.followFromMenu('Back to the dashboard');
 
     await waitFor(() => expect(keptGames.readFrom(page).map(({games}) => games[0].timeLeft?.white).orElse(0))
       .toBeLessThan(596_000));
@@ -158,7 +158,7 @@ describe('the clocks beside the names', () => {
     keptGames.writeTo(page, {...tenMinutes, timeLeft: {white: 60_000, black: 42_000}});
     render(<TestApp at={Paths.games} page={page}/>);
 
-    expect(await chessDashboard.timeOfTheFirst()).toBe('01:00 left');
+    expect(await chessDashboard.timeOfFirst()).toBe('01:00 left');
   });
 
   test('should say on the dashboard the days for a move', async () => {
@@ -166,12 +166,12 @@ describe('the clocks beside the names', () => {
     keptGames.writeTo(page, {...tenMinutes, clock: {type: 'eachMove', days: 2}});
     render(<TestApp at={Paths.games} page={page}/>);
 
-    expect(await chessDashboard.timeOfTheFirst()).toBe('2 days for this move');
+    expect(await chessDashboard.timeOfFirst()).toBe('2 days for this move');
   });
 });
 
 describe('the clocks of a game against the computer', () => {
-  const againstTheComputer: KeptGame = {
+  const computerGame: KeptGame = {
     ...tenMinutes, type: 'online', opponent: {type: 'computer', level: 3}, side: 'white',
     id: 'Xe0KZgVJ', owner: 'Ryan_D'
   };
@@ -179,7 +179,7 @@ describe('the clocks of a game against the computer', () => {
   const lichessSends = async (timeLeft: TimeLeft): Promise<void> => {
     const streams = lichessGame.streamsAt(environment.lichessDomain);
     const browser = signIn.siteBrowser();
-    keptGames.writeTo(browser.tab(), againstTheComputer);
+    keptGames.writeTo(browser.tab(), computerGame);
     signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_madeUp');
     signIn.gamesAt(`${Paths.games}?games-board=Xe0KZgVJ`, signIn.asItIs, browser);
     (await streams.live()).sends(lichessGame.full('e2e4 e7e5', {
@@ -187,7 +187,7 @@ describe('the clocks of a game against the computer', () => {
     }));
   };
 
-  beforeEach(() => heldClock.holdWithTheDate());
+  beforeEach(() => heldClock.holdWithDate());
 
   afterEach(() => vi.useRealTimers());
 
@@ -199,11 +199,11 @@ describe('the clocks of a game against the computer', () => {
 
   test('should be the computer’s time on the dashboard while it is the computer’s move', async () => {
     const browser = signIn.siteBrowser();
-    keptGames.writeTo(browser.tab(), {...againstTheComputer, side: 'black', timeLeft: {white: 42_000, black: 60_000}});
+    keptGames.writeTo(browser.tab(), {...computerGame, side: 'black', timeLeft: {white: 42_000, black: 60_000}});
     signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_madeUp');
     signIn.gamesAt(Paths.games, signIn.asItIs, browser);
 
-    expect(await chessDashboard.timeOfTheFirst('Your boards')).toBe('00:42 left');
+    expect(await chessDashboard.timeOfFirst('Your boards')).toBe('00:42 left');
   });
 
   test('should wait for Lichess to end the game when the player has no time left', async () => {

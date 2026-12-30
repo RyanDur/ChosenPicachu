@@ -198,13 +198,13 @@ describe('the item that lifts', () => {
   test('should mark something in its HTML when each item is draggable', async () => {
     render(<TestApp at={demosAt('drag-and-drop')}/>);
 
-    expect(await draggableItemPart.marksInTheHtml()).not.toEqual([]);
+    expect(await draggableItemPart.marksInHtml()).not.toEqual([]);
   });
 
   test('should mark nothing in its HTML when each is a plain item', async () => {
     render(<TestApp at={demosAt('drag-and-drop', '?demos-each-item=plain')}/>);
 
-    expect(await draggableItemPart.marksInTheHtml()).toEqual([]);
+    expect(await draggableItemPart.marksInHtml()).toEqual([]);
   });
 
   test('should link its working code to the item the site’s list drags, on GitHub', async () => {

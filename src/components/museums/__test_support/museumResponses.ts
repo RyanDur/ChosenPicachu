@@ -14,11 +14,11 @@ import {
 } from '@components/museums/cleveland/clevelandSchema';
 import {suggestedTitles} from './suggestedTitles';
 
-const worksOnAPage = 8;
+const worksPerPage = 8;
 
 const pagination = {
   total: 997,
-  limit: worksOnAPage,
+  limit: worksPerPage,
   offset: 0,
   total_pages: 125,
   next_url: faker.internet.url()
@@ -77,7 +77,7 @@ const harvardWorks: readonly HarvardWork[] = [
 ];
 
 const harvardInfo: HarvardInfo = {
-  totalrecordsperquery: worksOnAPage,
+  totalrecordsperquery: worksPerPage,
   totalrecords: faker.number.int({max: 9999}),
   pages: faker.number.int({max: 999})
 };
@@ -94,7 +94,7 @@ const harvardSuggestions: HarvardSearchResponse = {
   records: suggestedTitles.map(title => ({title}))
 };
 
-const vamInfo = {record_count: 500, pages: 42, page_size: worksOnAPage};
+const vamInfo = {record_count: 500, pages: 42, page_size: worksPerPage};
 
 const vamPrimaryTitles = [
   '', 'The Garden Gate', 'Tea Service', 'Lady with a Fan', 'Winter Coat', 'Rose Pattern', 'The Fox and the Crane', 'Sea Chart'

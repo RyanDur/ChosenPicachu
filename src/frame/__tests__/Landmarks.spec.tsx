@@ -10,7 +10,7 @@ describe('the frame’s landmarks a reader meets, in order', () => {
     render(<TestApp at={Paths.home}/>);
     await landmarks.arrived();
 
-    expect(landmarks.ofTheFrame()).toEqual([
+    expect(landmarks.ofFrame()).toEqual([
       ['region', 'pages and feedback'],
       ['navigation', 'site'],
       ['banner', ''],
@@ -23,7 +23,7 @@ describe('the frame’s landmarks a reader meets, in order', () => {
     render(<TestApp at={Paths.artGallery}/>);
     await landmarks.footerArrived();
 
-    expect(landmarks.ofTheFrame()).toEqual([
+    expect(landmarks.ofFrame()).toEqual([
       ['region', 'pages and feedback'],
       ['navigation', 'site'],
       ['banner', ''],
@@ -39,7 +39,7 @@ describe('the frame’s landmarks a reader meets, in order', () => {
     render(<TestApp at={Paths.users}/>);
     await landmarks.arrived();
 
-    expect(landmarks.ofTheFrame()).toEqual([
+    expect(landmarks.ofFrame()).toEqual([
       ['region', 'pages and feedback'],
       ['navigation', 'site'],
       ['banner', ''],
@@ -51,7 +51,7 @@ describe('the frame’s landmarks a reader meets, in order', () => {
     render(<TestApp at="/no-such-room/"/>);
     await landmarks.arrived();
 
-    expect(landmarks.ofTheFrame()).toEqual([
+    expect(landmarks.ofFrame()).toEqual([
       ['region', 'pages and feedback'],
       ['navigation', 'site'],
       ['banner', ''],

@@ -125,13 +125,13 @@ describe('the item we lifted', () => {
   test('should mark what fading adds to the script', async () => {
     render(<TestApp at={demosAt(dragSourceAt)}/>);
 
-    expect(await dragSourceExhibit.marksInTheScript()).not.toEqual([]);
+    expect(await dragSourceExhibit.marksInScript()).not.toEqual([]);
   });
 
   test('should mark nothing in the script when the item stays, since staying adds nothing', async () => {
     render(<TestApp at={demosAt(dragSourceAt, '?demos-left-behind=stays')}/>);
 
-    expect(await dragSourceExhibit.marksInTheScript()).toEqual([]);
+    expect(await dragSourceExhibit.marksInScript()).toEqual([]);
   });
 
   test('should link its working code to the item that fades and the class it wears, on GitHub, when the item fades', async () => {

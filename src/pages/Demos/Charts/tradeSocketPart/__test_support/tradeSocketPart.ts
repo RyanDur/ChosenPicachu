@@ -35,7 +35,7 @@ export const tradeSocketPart = {
     .map(message => message.textContent ?? ''),
   newest: async (): Promise<string> => (await messagesIn())[0]?.textContent ?? '',
   trace: async (): Promise<HTMLElement> => within(await exhibit()).getByText(/^the newest message: /),
-  countsInTheExhibit: async (): Promise<string[]> => (await exhibit()).textContent?.match(/\d+ messages so far/g) ?? [],
+  countsInExhibit: async (): Promise<string[]> => (await exhibit()).textContent?.match(/\d+ messages so far/g) ?? [],
   result: async (): Promise<HTMLElement> =>
     within(await exhibit()).getByText(/ messages so far: /, {ignore: 'output, script, style'}),
   announced: async (): Promise<HTMLElement> => within(await part()).getByRole('status', {name: 'what the feed kept'}),
@@ -52,7 +52,7 @@ export const tradeSocketPart = {
     return [...replaced, region.textContent ?? ''];
   },
   nextMessage: async (): Promise<HTMLElement> => connectionChoice.nextMessage(await exhibit()),
-  bringTheNextMessage: async (times = 1): Promise<void> => connectionChoice.bringTheNextMessage(await exhibit(), times),
+  bringNextMessage: async (times = 1): Promise<void> => connectionChoice.bringNextMessage(await exhibit(), times),
   choose: async (connection: ConnectionPill): Promise<void> => userEvent.click(await radioNamed(connection)),
   connection: (connection: ConnectionPill): Promise<HTMLElement> => radioNamed(connection),
   chooseChecks: async (written: ChecksPill): Promise<void> => userEvent.click(await radioNamed(written)),

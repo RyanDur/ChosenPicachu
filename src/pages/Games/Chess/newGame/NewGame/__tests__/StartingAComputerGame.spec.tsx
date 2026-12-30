@@ -185,7 +185,7 @@ describe('starting a game against the computer', () => {
     await newGame.starts();
     await waitFor(() => expect(signIn.address()).toContain('games-board=Xe0KZgVJ'));
 
-    await chessGame.followFromTheMenu('Back to the dashboard');
+    await chessGame.followFromMenu('Back to the dashboard');
     await newGame.forOnePlayer();
 
     expect(await newGame.says('The game is kept in this browser and on Lichess.')).toBeVisible();
@@ -296,13 +296,13 @@ describe('starting a game against the computer', () => {
 
   test('should still be signed out on the next visit after Lichess ended the sign-in', async () => {
     newGame.lichessAnswers(401);
-    const {closes, visitsInANewTab} = await signIn.signsIn(true);
+    const {closes, visitsInNewTab} = await signIn.signsIn(true);
     await newGame.forOnePlayer();
     await newGame.starts();
     await newGame.signInToPlay();
     closes();
 
-    visitsInANewTab(Paths.games);
+    visitsInNewTab(Paths.games);
 
     expect(await signIn.opener()).toBeVisible();
   });

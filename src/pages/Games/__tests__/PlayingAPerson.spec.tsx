@@ -13,7 +13,7 @@ const board = `${Paths.games}?games-board=Xe0KZgVJ#chess-game`;
 
 const oneMoveEach = 'e2e4 e7e5';
 
-const opensTheBoard = async (moves: string, seated: GameFields = {}) => {
+const opensBoard = async (moves: string, seated: GameFields = {}) => {
   const browser = signIn.siteBrowser();
   signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_madeUp');
   const streams = lichessGame.streamsAt(lichess);
@@ -28,25 +28,25 @@ const opensTheBoard = async (moves: string, seated: GameFields = {}) => {
 
 describe('a game against a person', () => {
   test('should say in the club’s header who plays', async () => {
-    await opensTheBoard('');
+    await opensBoard('');
 
     expect(await chessGame.clubSays('You against iris_mori')).toBeVisible();
   });
 
   test('should name the person at their side of the board', async () => {
-    await opensTheBoard('', {side: 'black'});
+    await opensBoard('', {side: 'black'});
 
     expect(await chessGame.sidesRead()).toEqual(['iris_mori white to move', 'Ryan_D black']);
   });
 
   test('should say it is the person’s move', async () => {
-    await opensTheBoard('e2e4');
+    await opensBoard('e2e4');
 
     expect(await chessGame.resultSaid('iris_mori to move. You play white.')).toBeVisible();
   });
 
   test('should send the player’s move to Lichess', async () => {
-    const {moving} = await opensTheBoard('');
+    const {moving} = await opensBoard('');
 
     await chessGame.whitePlays();
 
@@ -54,7 +54,7 @@ describe('a game against a person', () => {
   });
 
   test('should show the person’s answer', async () => {
-    const {stream} = await opensTheBoard('e2e4');
+    const {stream} = await opensBoard('e2e4');
 
     stream.sends(lichessGame.state(oneMoveEach));
 
@@ -62,7 +62,7 @@ describe('a game against a person', () => {
   });
 
   test('should say the person’s move to a screen reader', async () => {
-    const {stream} = await opensTheBoard('e2e4');
+    const {stream} = await opensBoard('e2e4');
 
     stream.sends(lichessGame.state(oneMoveEach));
 
@@ -70,7 +70,7 @@ describe('a game against a person', () => {
   });
 
   test('should step the board back when a move is taken back', async () => {
-    const {stream} = await opensTheBoard(oneMoveEach);
+    const {stream} = await opensBoard(oneMoveEach);
     expect(await chessGame.nameOf('e5')).toBe('e5, black pawn');
 
     stream.sends(lichessGame.state('e2e4'));
@@ -80,7 +80,7 @@ describe('a game against a person', () => {
   });
 
   test('should say the person wins', async () => {
-    const {stream} = await opensTheBoard('f2f3 e7e5 g2g4');
+    const {stream} = await opensBoard('f2f3 e7e5 g2g4');
 
     stream.sends(lichessGame.state('f2f3 e7e5 g2g4 d8h4', 'mate', 'black'));
 
@@ -88,15 +88,15 @@ describe('a game against a person', () => {
   });
 
   test('should send the player’s resignation to Lichess', async () => {
-    const {resigning} = await opensTheBoard(oneMoveEach);
+    const {resigning} = await opensBoard(oneMoveEach);
 
-    await chessGame.chooseFromTheMenu('Resign');
+    await chessGame.chooseFromMenu('Resign');
 
     await waitFor(() => expect(resigning.sent).toEqual(['Xe0KZgVJ']));
   });
 
   test('should offer no new game once it has ended', async () => {
-    await opensTheBoard(oneMoveEach, {status: 'resign', winner: 'white'});
+    await opensBoard(oneMoveEach, {status: 'resign', winner: 'white'});
 
     expect(await chessGame.resultSaid('iris_mori resigned. You win.')).toBeVisible();
     expect(await chessGame.menuOffers()).toEqual(['Back to the dashboard']);
@@ -104,11 +104,11 @@ describe('a game against a person', () => {
 
   test('should say how it ended among the player’s boards while Lichess has yet to list it', async () => {
     listedGames.areAt(lichess, {});
-    const {stream} = await opensTheBoard(oneMoveEach);
+    const {stream} = await opensBoard(oneMoveEach);
     stream.sends(lichessGame.state(oneMoveEach, 'resign', 'black'));
     await chessGame.resultSaid('You resigned. iris_mori wins.');
 
-    await chessGame.followFromTheMenu('Back to the dashboard');
+    await chessGame.followFromMenu('Back to the dashboard');
 
     const card = await chessDashboard.firstOf('Your boards');
     await chessDashboard.removeOffered(card);
@@ -116,7 +116,7 @@ describe('a game against a person', () => {
   });
 
   test('should be kept in this browser with the person’s name', async () => {
-    const {browser, stream} = await opensTheBoard('e2e4');
+    const {browser, stream} = await opensBoard('e2e4');
 
     stream.sends(lichessGame.state(oneMoveEach));
 
@@ -126,28 +126,28 @@ describe('a game against a person', () => {
 });
 
 describe('a game against a person without an account', () => {
-  const nobodyNamed = {opponent: lichessGame.someoneWithoutAnAccount};
+  const nobodyNamed = {opponent: lichessGame.anonymousOpponent};
 
   test('should call them another player in the header', async () => {
-    await opensTheBoard('', nobodyNamed);
+    await opensBoard('', nobodyNamed);
 
     expect(await chessGame.clubSays('You against another player')).toBeVisible();
   });
 
   test('should call them another player in the game’s name', async () => {
-    await opensTheBoard('', nobodyNamed);
+    await opensBoard('', nobodyNamed);
 
     expect(await chessGame.gameFound()).toHaveAccessibleName('A game of chess against another player');
   });
 
   test('should call them the player’s opponent at the start of a sentence', async () => {
-    await opensTheBoard('e2e4', nobodyNamed);
+    await opensBoard('e2e4', nobodyNamed);
 
     expect(await chessGame.resultSaid('Your opponent to move. You play white.')).toBeVisible();
   });
 
   test('should call them the player’s opponent within a sentence', async () => {
-    const {stream} = await opensTheBoard(oneMoveEach, nobodyNamed);
+    const {stream} = await opensBoard(oneMoveEach, nobodyNamed);
 
     stream.sends(lichessGame.state(oneMoveEach, 'outoftime'));
 

@@ -31,9 +31,9 @@ describe('the feedback reducer', () => {
   });
 
   test('should ignore a thread found for a page the dialog has moved on from', () => {
-    const onTheGallery = feedbackDraft.reduce(openOn, feedbackChange.opened({key: gallery}));
+    const galleryDraft = feedbackDraft.reduce(openOn, feedbackChange.opened({key: gallery}));
 
-    const draft = feedbackDraft.reduce(onTheGallery, feedbackChange.threadFound({key: tables, url: 'https://github.test/github.discussions/7'}));
+    const draft = feedbackDraft.reduce(galleryDraft, feedbackChange.threadFound({key: tables, url: 'https://github.test/github.discussions/7'}));
 
     expect(draft.thread).toBe(github.discussions);
   });

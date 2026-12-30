@@ -13,6 +13,6 @@ export const artPiece = {
   easel: (): HTMLElement => screen.getByRole('figure'),
   easelIfAny: (): HTMLElement | null => screen.queryByRole('figure'),
   picture: (alt: string): HTMLElement => within(screen.getByRole('figure')).getByAltText(alt),
-  linkOnTheEaselIfAny: (): HTMLElement | null => within(screen.getByRole('figure')).queryByRole('link'),
+  linkOnEaselIfAny: (): HTMLElement | null => within(screen.getByRole('figure')).queryByRole('link'),
   troubleSaid: (words: string): HTMLElement => within(screen.getByRole('alert')).getByText(words)
 };

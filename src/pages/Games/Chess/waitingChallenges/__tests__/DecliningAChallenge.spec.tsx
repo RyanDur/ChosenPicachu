@@ -67,7 +67,7 @@ describe('declining a challenge', () => {
   test('should stay on the dashboard when the game starts somewhere else meanwhile', async () => {
     const {stream} = await declines();
 
-    await waitingChallengeList.startsAndIsHeardByTheNextArrival(stream);
+    await waitingChallengeList.startsBeforeNextArrival(stream);
 
     expect(signIn.address()).not.toContain('games-board=Xe0KZgVJ');
   });
@@ -91,7 +91,7 @@ describe('declining a challenge', () => {
   });
 
   test('should name a player without an account as another player', async () => {
-    const {declining} = await isChallenged(sentChallenges.fromSomeoneWithoutAnAccount());
+    const {declining} = await isChallenged(sentChallenges.anonymousChallenge());
     await waitingChallengeList.presses('Decline', 'Another player');
 
     await declining.takes();

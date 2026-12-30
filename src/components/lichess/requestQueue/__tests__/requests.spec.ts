@@ -96,7 +96,7 @@ describe('a request that cuts in', () => {
     asyncResult<string, HTTPError>(new Promise((_, reject) => stopped.addEventListener('abort', () => reject(new Error()))))
       .or(() => asyncFailure(HTTPError.NETWORK_ERROR));
 
-  const answersTheSecondTime = (sent: string[]) => (stopped: AbortSignal): Result.Async<string, HTTPError> => {
+  const answersSecondTime = (sent: string[]) => (stopped: AbortSignal): Result.Async<string, HTTPError> => {
     const isFirst = !sent.includes('chat');
     sent.push('chat');
     return isFirst ? hanging(stopped) : asyncSuccess('read');
@@ -110,7 +110,7 @@ describe('a request that cuts in', () => {
   test('should stop one that gives way, which is sent again after it', async () => {
     const lichessRequests = requests(minuteOfRest());
     const sent: string[] = [];
-    const chat = lichessRequests.askGivingWay(answersTheSecondTime(sent));
+    const chat = lichessRequests.askGivingWay(answersSecondTime(sent));
     await vi.waitFor(() => expect(sent).toEqual(['chat']));
 
     lichessRequests.cutIn(move(sent));

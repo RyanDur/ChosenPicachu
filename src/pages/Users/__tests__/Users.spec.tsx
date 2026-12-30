@@ -318,7 +318,7 @@ describe('the users page', () => {
       render(<TestApp at={openings.at(kai.id, 'view')}/>);
       await usersTable.roster();
 
-      await usersTable.startANewUser();
+      await usersTable.startNewUser();
 
       expect(userInformation.addButton()).toBeVisible();
       expect(userInformation.field('First Name')).toHaveDisplayValue('');

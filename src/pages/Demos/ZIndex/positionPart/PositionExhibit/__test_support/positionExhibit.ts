@@ -17,7 +17,7 @@ export const positionExhibit = {
     within(pillsOf('Second’s position is')).getByRole('radio', {name: 'static'}).focus();
     await userEvent.keyboard('{ArrowRight}'.repeat(presses));
   },
-  tabsToTheLittlePage: async (): Promise<void> => tabKey.to(within(exhibit()).getByRole('region', {name: 'The little page'})),
+  tabsToLittlePage: async (): Promise<void> => tabKey.to(within(exhibit()).getByRole('region', {name: 'The little page'})),
   littlePage: (): HTMLElement => within(exhibit()).getByRole('region', {name: 'The little page'}),
   pill: (position: Position): HTMLElement =>
     within(pillsOf('Second’s position is')).getByRole('radio', {name: position}),

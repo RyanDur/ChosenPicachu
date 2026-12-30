@@ -88,7 +88,7 @@ describe('the marks in the menu in the top layer, in why the popover wins', () =
     render(<TestApp at={demosAt(topLayerPath)}/>);
     const leftAlone = await topLayerExhibit.markedWords();
 
-    await topLayerExhibit.placesTheList('top corner');
+    await topLayerExhibit.placesList('top corner');
 
     const after = await topLayerExhibit.markedWords();
     expect(after).not.toHaveLength(0);
@@ -99,7 +99,7 @@ describe('the marks in the menu in the top layer, in why the popover wins', () =
     render(<TestApp at={demosAt(topLayerPath)}/>);
     const leftAlone = await topLayerExhibit.markedWords();
 
-    await topLayerExhibit.placesTheList('bottom middle');
+    await topLayerExhibit.placesList('bottom middle');
 
     const after = await topLayerExhibit.markedWords();
     expect(after).not.toHaveLength(0);
@@ -110,7 +110,7 @@ describe('the marks in the menu in the top layer, in why the popover wins', () =
     render(<TestApp at={demosAt(topLayerPath)}/>);
     const leftAlone = await topLayerExhibit.markedWords();
 
-    await topLayerExhibit.placesTheList('bottom corner');
+    await topLayerExhibit.placesList('bottom corner');
 
     const after = await topLayerExhibit.markedWords();
     expect(after).not.toHaveLength(0);
@@ -151,7 +151,7 @@ describe('placing the list, in why the popover wins', () => {
   test('should say the list opens in the window’s top right corner once the reader places it there', async () => {
     render(<TestApp at={demosAt(topLayerPath)}/>);
 
-    await topLayerExhibit.placesTheList('top corner');
+    await topLayerExhibit.placesList('top corner');
 
     expect(await topLayerExhibit.verdict())
       .toHaveTextContent('The list opens in the window’s top right corner, over the page.');
@@ -160,7 +160,7 @@ describe('placing the list, in why the popover wins', () => {
   test('should say the list opens at the bottom of the window once the reader places it in the bottom middle', async () => {
     render(<TestApp at={demosAt(topLayerPath)}/>);
 
-    await topLayerExhibit.placesTheList('bottom middle');
+    await topLayerExhibit.placesList('bottom middle');
 
     expect(await topLayerExhibit.verdict())
       .toHaveTextContent('The list opens at the bottom of the window, centered from side to side.');
@@ -169,7 +169,7 @@ describe('placing the list, in why the popover wins', () => {
   test('should say the list opens in the window’s bottom left corner once the reader places it there', async () => {
     render(<TestApp at={demosAt(topLayerPath)}/>);
 
-    await topLayerExhibit.placesTheList('bottom corner');
+    await topLayerExhibit.placesList('bottom corner');
 
     expect(await topLayerExhibit.verdict()).toHaveTextContent('The list opens in the window’s bottom left corner.');
   });
@@ -177,7 +177,7 @@ describe('placing the list, in why the popover wins', () => {
   test('should say how inset placed the list in the top corner, and where the anchor comes', async () => {
     render(<TestApp at={demosAt(topLayerPath)}/>);
 
-    await topLayerExhibit.placesTheList('top corner');
+    await topLayerExhibit.placesList('top corner');
 
     expect(await topLayerExhibit.paragraphOpening('inset moves the box’s edges'))
       .toHaveTextContent(anchorNote);
@@ -186,7 +186,7 @@ describe('placing the list, in why the popover wins', () => {
   test('should say how the margin alone placed the list in the bottom middle, and where the anchor comes', async () => {
     render(<TestApp at={demosAt(topLayerPath)}/>);
 
-    await topLayerExhibit.placesTheList('bottom middle');
+    await topLayerExhibit.placesList('bottom middle');
 
     expect(await topLayerExhibit.paragraphOpening('We leave inset alone and change only the margin.'))
       .toHaveTextContent(anchorNote);
@@ -195,7 +195,7 @@ describe('placing the list, in why the popover wins', () => {
   test('should say how two edges placed the list in the bottom corner, and where the anchor comes', async () => {
     render(<TestApp at={demosAt(topLayerPath)}/>);
 
-    await topLayerExhibit.placesTheList('bottom corner');
+    await topLayerExhibit.placesList('bottom corner');
 
     expect(await topLayerExhibit.paragraphOpening('We name two edges by themselves.'))
       .toHaveTextContent(anchorNote);
@@ -211,7 +211,7 @@ describe('placing the list, in why the popover wins', () => {
   test('should say where we meet a list in the top corner', async () => {
     render(<TestApp at={demosAt(topLayerPath)}/>);
 
-    await topLayerExhibit.placesTheList('top corner');
+    await topLayerExhibit.placesList('top corner');
 
     expect(await topLayerExhibit.commonUse())
       .toHaveTextContent('Where we meet it: A banner or a notice in the corner of the window.');
@@ -220,7 +220,7 @@ describe('placing the list, in why the popover wins', () => {
   test('should say where we meet a list in the bottom middle', async () => {
     render(<TestApp at={demosAt(topLayerPath)}/>);
 
-    await topLayerExhibit.placesTheList('bottom middle');
+    await topLayerExhibit.placesList('bottom middle');
 
     expect(await topLayerExhibit.commonUse())
       .toHaveTextContent('Where we meet it: A toast, the short message that rises from the bottom of the window.');
@@ -229,7 +229,7 @@ describe('placing the list, in why the popover wins', () => {
   test('should say where we meet a list in the bottom corner', async () => {
     render(<TestApp at={demosAt(topLayerPath)}/>);
 
-    await topLayerExhibit.placesTheList('bottom corner');
+    await topLayerExhibit.placesList('bottom corner');
 
     expect(await topLayerExhibit.commonUse())
       .toHaveTextContent('Where we meet it: A help button’s panel, or a cookie notice.');
@@ -238,7 +238,7 @@ describe('placing the list, in why the popover wins', () => {
   test('should leave the list alone again once the reader chooses that after another place', async () => {
     render(<TestApp at={demosAt(topLayerPath, '?demos-list-at=bottom-corner')}/>);
 
-    await topLayerExhibit.placesTheList('left alone');
+    await topLayerExhibit.placesList('left alone');
 
     expect(await topLayerExhibit.placePill('left alone')).toBeChecked();
     expect(await topLayerExhibit.verdict()).toHaveTextContent(/It sits in the middle of the window\.$/);

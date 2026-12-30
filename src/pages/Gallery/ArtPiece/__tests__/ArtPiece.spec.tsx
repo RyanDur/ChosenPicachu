@@ -110,7 +110,7 @@ describe('viewing a piece', () => {
     render(<TestApp at={`${Paths.artGallery}${museumArt.harvard.piece.id}?gallery-tab=${Museum.HARVARD}`}/>);
 
     await waitFor(() => expect(artPiece.picture(museumArt.harvard.piece.altText)).toBeInTheDocument());
-    expect(artPiece.linkOnTheEaselIfAny()).not.toBeInTheDocument();
+    expect(artPiece.linkOnEaselIfAny()).not.toBeInTheDocument();
   });
 
   test('shows nothing but an error and says the museum is having trouble', async () => {

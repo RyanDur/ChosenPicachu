@@ -13,7 +13,7 @@ export const userMenu = {
   ifOpen: (name: string): HTMLElement | null => screen.queryByRole('list', {name: `Actions for ${name}, chosen`}),
   follow: async (name: string, action: string): Promise<void> =>
     userEvent.click(within(menuFor(await toggleFor(name))).getByRole('link', {name: action})),
-  openTheFirst: async (): Promise<HTMLElement> => {
+  openFirst: async (): Promise<HTMLElement> => {
     const [first] = await screen.findAllByRole('button', {name: /^Actions for /});
     await userEvent.click(first);
     return first;

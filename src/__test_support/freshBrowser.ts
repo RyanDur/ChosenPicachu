@@ -16,7 +16,7 @@ export type Tab = Page & Readonly<Record<'sessionStorage', Page['localStorage']>
   readonly changesSize: () => Promise<void>;
   readonly listenersFor: (type: string) => number;
   readonly listenersInAll: () => number;
-  readonly losesTheReaderToAnotherWindow: () => void;
+  readonly losesReaderToAnotherWindow: () => void;
   readonly isLeftForAnotherPage: () => Promise<void>;
   readonly isBackAsItWasLeft: () => Promise<void>;
 };
@@ -82,14 +82,14 @@ const storageOver = (
   };
 };
 
-const isTheSameAs = (one: TabListener) => (other: TabListener): boolean =>
+const isSameAs = (one: TabListener) => (other: TabListener): boolean =>
   one.tab === other.tab && one.type === other.type && one.listener === other.listener;
 
 const leaves = (heard: readonly TabListener[], hearing: TabListener): readonly TabListener[] =>
-  heard.filter(other => not(isTheSameAs(hearing)(other)));
+  heard.filter(other => not(isSameAs(hearing)(other)));
 
 const joins = (heard: readonly TabListener[], hearing: TabListener): readonly TabListener[] =>
-  heard.some(isTheSameAs(hearing)) ? heard : [...heard, hearing];
+  heard.some(isSameAs(hearing)) ? heard : [...heard, hearing];
 
 const tells = (listener: EventListenerOrEventListenerObject, event: Event): void =>
   typeof listener === 'function' ? listener(event) : listener.handleEvent(event);
@@ -111,7 +111,7 @@ export const freshBrowser = (origin = runnersOrigin): FreshBrowser => {
     slice: {initial: [], reduce: (_, next) => next}
   });
 
-  const tellsTheTabs = (hears: (tab: symbol) => boolean, event: Event): void => heard.state
+  const tellsTabs = (hears: (tab: symbol) => boolean, event: Event): void => heard.state
     .filter(({tab, type}) => hears(tab) && type === event.type)
     .forEach(({listener}) => tells(listener, event));
 
@@ -141,9 +141,9 @@ export const freshBrowser = (origin = runnersOrigin): FreshBrowser => {
       const keptHere = storageOver(kept, written => {
         const missing = away.state;
         queueMicrotask(() =>
-          tellsTheTabs(other => other !== tab && not(missing.includes(other)), new StorageEvent('storage', written)));
+          tellsTabs(other => other !== tab && not(missing.includes(other)), new StorageEvent('storage', written)));
       });
-      const tellsThisTab = (event: Event): void => queueMicrotask(() => tellsTheTabs(itself => itself === tab, event));
+      const tellsThisTab = (event: Event): void => queueMicrotask(() => tellsTabs(itself => itself === tab, event));
       const heldWhileAway = store<Element | null, Element | null>({slice: {initial: null, reduce: (_, next) => next}});
       return {
         turnsInto: next => {
@@ -152,7 +152,7 @@ export const freshBrowser = (origin = runnersOrigin): FreshBrowser => {
         },
         changesSize: async () => {
           await Promise.resolve();
-          tellsTheTabs(itself => itself === tab, new Event('resize'));
+          tellsTabs(itself => itself === tab, new Event('resize'));
         },
         matchMedia: query => ({
           get matches() {
@@ -173,7 +173,7 @@ export const freshBrowser = (origin = runnersOrigin): FreshBrowser => {
         origin,
         // a browser blurs what holds focus when the reader goes to another window, and its document still names it;
         // focus given while they are away moves with no event until they are back
-        losesTheReaderToAnotherWindow: () => {
+        losesReaderToAnotherWindow: () => {
           const focused = window.document.activeElement;
           heldWhileAway.dispatch(focused);
           queueMicrotask(() => {
@@ -184,7 +184,7 @@ export const freshBrowser = (origin = runnersOrigin): FreshBrowser => {
         },
         isLeftForAnotherPage: () => {
           queueMicrotask(() => {
-            tellsTheTabs(itself => itself === tab, new PageTransitionEvent('pagehide', {persisted: true}));
+            tellsTabs(itself => itself === tab, new PageTransitionEvent('pagehide', {persisted: true}));
             away.dispatch([...away.state, tab]);
           });
           return waitFor(() => expect(away.state).toContain(tab));
@@ -192,7 +192,7 @@ export const freshBrowser = (origin = runnersOrigin): FreshBrowser => {
         isBackAsItWasLeft: () => {
           queueMicrotask(() => {
             away.dispatch(away.state.filter(other => other !== tab));
-            tellsTheTabs(itself => itself === tab, new PageTransitionEvent('pageshow', {persisted: true}));
+            tellsTabs(itself => itself === tab, new PageTransitionEvent('pageshow', {persisted: true}));
           });
           return waitFor(() => expect(away.state).not.toContain(tab));
         },
@@ -230,7 +230,7 @@ export const freshBrowser = (origin = runnersOrigin): FreshBrowser => {
         removeEventListener: (type: string, listener: EventListenerOrEventListenerObject) =>
           heard.dispatch(leaves(heard.state, {tab, type, listener})),
         dispatchEvent: event => {
-          tellsTheTabs(itself => itself === tab, event);
+          tellsTabs(itself => itself === tab, event);
           return true;
         }
       };

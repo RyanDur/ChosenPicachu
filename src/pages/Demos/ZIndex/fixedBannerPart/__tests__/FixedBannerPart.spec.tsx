@@ -73,7 +73,7 @@ describe('why a fixed banner still loses, on its own page', () => {
   test('should keep Z-index as the current tab', async () => {
     render(<TestApp at={demosAt(fixedBanner)}/>);
 
-    expect(await demoTabs.currentButNotThePage()).toEqual(['Z-index']);
+    expect(await demoTabs.currentButNotPage()).toEqual(['Z-index']);
   });
 
   test('should link the list it compares itself with to that list’s page, with the raised card carried', async () => {

@@ -6,7 +6,7 @@ const nextMessage = (region: HTMLElement): HTMLElement =>
 
 export const connectionChoice = {
   nextMessage,
-  bringTheNextMessage: async (region: HTMLElement, times: number): Promise<void> => {
+  bringNextMessage: async (region: HTMLElement, times: number): Promise<void> => {
     const bring = nextMessage(region);
     await [...Array(times).keys()].reduce(async (brought: Promise<void>) => {
       await brought;

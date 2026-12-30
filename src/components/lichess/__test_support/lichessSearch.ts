@@ -68,7 +68,7 @@ const lets = (isFollowed: boolean): string[] => {
   return asked;
 };
 
-const holdsTheFollow = () => {
+const holdsFollow = () => {
   const heard: (() => void)[] = [];
   const held = new Promise<void>(resolve => heard.push(resolve));
   const asked = lets(true);
@@ -81,14 +81,14 @@ const holdsTheFollow = () => {
 };
 
 export const lichessSearch = {
-  holdsTheFollow,
+  holdsFollow,
   finds,
   hasClosed,
   isRefused: (status: number): void => server.use(http.get(search, refusing(status))),
   ratingsAreRefused: (status: number): void => server.use(http.post(players, refusing(status))),
   ratingsAreAskedFor,
   ratingsAreRefusedOnce: (status: number): void => server.use(http.post(players, refusing(status), {once: true})),
-  letsAPlayerFollow: () => lets(true),
+  letsPlayerFollow: () => lets(true),
   saysOkAndFollowsNobody: () => lets(false),
   followIsRefused: (status: number): void => server.use(http.post(follow, refusing(status))),
   followIsLimited: (error: string): void =>

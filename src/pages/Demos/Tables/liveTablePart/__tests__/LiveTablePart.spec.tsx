@@ -19,7 +19,7 @@ const livePartStreaming = async () => {
   standInTradeHistory.answers([]);
   const feed = await standInFeed.listens();
   render(<TestApp at={livePartPage} feed={feed}/>);
-  await standInFeed.waitsForASubscriber(feed);
+  await standInFeed.waitsForSubscriber(feed);
   return feed;
 };
 
@@ -202,7 +202,7 @@ describe('the live table on its part', () => {
       standInTradeHistory.keepsQuiet();
       const feed = await standInFeed.listens();
       render(<TestApp at={livePartPage} feed={feed}/>);
-      await standInFeed.waitsForASubscriber(feed);
+      await standInFeed.waitsForSubscriber(feed);
 
       standInFeed.broadcast(feed, [feedFrames.trade(50001, now - 1, '0.1', 'sold'), feedFrames.trade(50002, now, '0.2', 'bought')]);
 
@@ -242,22 +242,22 @@ describe('the live table on its part', () => {
 });
 
 describe('the story part 5 builds', () => {
-  const theStory = 'The trader can watch the market live, one period beside another';
+  const storyWords = 'The trader can watch the market live, one period beside another';
 
   test('should open the part on the story, before anything else under the part’s head', async () => {
     standInTradeHistory.keepsQuiet();
     render(<TestApp at={livePartPage}/>);
 
-    expect(await partStory.firstUnderTheHead('Watch the market live')).toBe(theStory);
+    expect(await partStory.firstUnderHead('Watch the market live')).toBe(storyWords);
   });
 
   test('should name the card by the story, with the trader’s words', async () => {
     standInTradeHistory.keepsQuiet();
     render(<TestApp at={livePartPage}/>);
 
-    expect(await partStory.card(theStory)).toEqual([
+    expect(await partStory.card(storyWords)).toEqual([
       'The story this part builds',
-      theStory,
+      storyWords,
       'so that the numbers stay current without a single refresh.',
       'The trader said: “the numbers are old”'
     ]);
@@ -279,7 +279,7 @@ describe('the story part 5 builds', () => {
     standInTradeHistory.keepsQuiet();
     render(<TestApp at={livePartPage}/>);
 
-    await partStory.followFromTheExamples('examples');
+    await partStory.followFromExamples('examples');
 
     expect(await appAddress.movedOnFrom(livePartPage))
       .toBe(demosAt('z-index/lets-build-this-feature', '?demos-world=react'));
@@ -334,7 +334,7 @@ describe('the story part 5 builds', () => {
     standInTradeHistory.keepsQuiet();
     render(<TestApp at={livePartPage}/>);
 
-    expect(await partStory.lastBeforeTheFoot('Watch the market live')).toBe('What we put in front of the trader');
+    expect(await partStory.lastBeforeFoot('Watch the market live')).toBe('What we put in front of the trader');
   });
 
   test('should put the story and its examples before the table, and what we put in front of the trader after it',
@@ -342,8 +342,8 @@ describe('the story part 5 builds', () => {
       standInTradeHistory.keepsQuiet();
       render(<TestApp at={livePartPage}/>);
 
-      expect(await partStory.inOrderAround('The table, kept current by a store', theStory)).toEqual([
-        theStory,
+      expect(await partStory.inOrderAround('The table, kept current by a store', storyWords)).toEqual([
+        storyWords,
         'How we will know it is done',
         'The table, kept current by a store',
         'What we put in front of the trader'

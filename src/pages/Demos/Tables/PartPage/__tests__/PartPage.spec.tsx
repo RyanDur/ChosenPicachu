@@ -12,21 +12,21 @@ import {listingHeadings} from '@pages/Demos/tutorial/AnnotatedListing';
 import {explanation, listings} from '@pages/Demos/tutorial/__test_support';
 import {headingAbove} from '@__test_support/headingAbove';
 
-const theNeed = 'Start with the need';
+const needTitle = 'Start with the need';
 const needPage = demosAt('tables/the-need-and-its-clues');
-const theSketch = 'Sketch a design from the need';
+const sketchTitle = 'Sketch a design from the need';
 const sketchPage = demosAt('tables/the-sketch');
 const unanswered = 'what a design cannot tell us';
 const settled = 'what the sketch settles';
-const theSketchDrawn = 'The sketch: periods down the side, measures across the top';
-const theSlices = 'Slice the design into stories';
+const sketchName = 'The sketch: periods down the side, measures across the top';
+const slicesTitle = 'Slice the design into stories';
 const slicesPage = demosAt('tables/the-slices');
-const theStillTable = 'Read the market in a table';
-const theStillStory = 'The trader can read the market in a table';
-const theStory = 'The story';
+const stillTableTitle = 'Read the market in a table';
+const stillStoryWords = 'The trader can read the market in a table';
+const storyTitle = 'The story';
 const stillTablePage = demosAt('tables/the-still-table');
-const theLiveTable = 'Watch the market live';
-const theLiveExhibit = 'The table, kept current by a store';
+const liveTableTitle = 'Watch the market live';
+const liveExhibitName = 'The table, kept current by a store';
 const liveTablePage = demosAt('tables/the-live-table-and-the-store');
 const standingStill = 'The table, standing still';
 
@@ -48,7 +48,7 @@ describe('the table’s exhibit', () => {
   test('should frame the sketch on its page as a sketch of periods and measures', async () => {
     render(<TestApp at={sketchPage}/>);
 
-    expect(await tablesTab.drawnSketch(theSketchDrawn)).toBeInTheDocument();
+    expect(await tablesTab.drawnSketch(sketchName)).toBeInTheDocument();
   });
 });
 
@@ -59,7 +59,7 @@ describe('the tables tab’s parts, each on its own page', () => {
     await tablesTab.place();
 
     expect(tablesTab.tabsOpening()).toBeVisible();
-    expect(tablesTab.tabsOpeningLeads(theNeed)).toBe(true);
+    expect(tablesTab.tabsOpeningLeads(needTitle)).toBe(true);
   });
 
   test('the tab’s own opening on the need’s page should stand outside the part, so the part opens with its own title',
@@ -68,7 +68,7 @@ describe('the tables tab’s parts, each on its own page', () => {
 
       await tablesTab.place();
 
-      expect(tablesTab.tabsOpeningInPart(theNeed)).toBe(false);
+      expect(tablesTab.tabsOpeningInPart(needTitle)).toBe(false);
     });
 
   test('the sketch’s page should leave the tab’s own opening to the need’s page', async () => {
@@ -82,7 +82,7 @@ describe('the tables tab’s parts, each on its own page', () => {
   test('following the need from the tables tab should open its page', async () => {
     render(<TestApp at={demosAt('tables')}/>);
 
-    await tablesTab.followPart(theNeed);
+    await tablesTab.followPart(needTitle);
 
     expect(await appAddress.movedOnFrom(demosAt('tables'))).toBe(needPage);
     expect(await tablesTab.place()).toBeVisible();
@@ -130,8 +130,8 @@ describe('the tables tab’s parts, each on its own page', () => {
 
     await tablesTab.place();
 
-    expect(tablesTab.titles(theNeed, 2)).toHaveLength(1);
-    expect(tablesTab.titles(theNeed)).toHaveLength(1);
+    expect(tablesTab.titles(needTitle, 2)).toHaveLength(1);
+    expect(tablesTab.titles(needTitle)).toHaveLength(1);
   });
 
   test('the need’s page should link the grip and its arrow keys to the drag sort tab’s keyboard part', async () => {
@@ -192,7 +192,7 @@ describe('the tables tab’s parts, each on its own page', () => {
   test('the build chosen on the tables tab should carry into the part it opens', async () => {
     render(<TestApp at={demosAt('tables', '?demos-world=vanilla')}/>);
 
-    await tablesTab.followPart(theNeed);
+    await tablesTab.followPart(needTitle);
 
     expect(await appAddress.movedOnFrom(demosAt('tables', '?demos-world=vanilla'))).toBe(demosAt('tables/the-need-and-its-clues', '?demos-world=vanilla'));
   });
@@ -216,13 +216,13 @@ describe('the tables tab’s parts, each on its own page', () => {
   test('should keep Tables as the current tab on the need’s page', async () => {
     render(<TestApp at={needPage}/>);
 
-    expect(await demoTabs.currentButNotThePage()).toEqual(['Tables']);
+    expect(await demoTabs.currentButNotPage()).toEqual(['Tables']);
   });
 
   test('following the sketch from the tables tab should open its page', async () => {
     render(<TestApp at={demosAt('tables')}/>);
 
-    await tablesTab.followPart(theSketch);
+    await tablesTab.followPart(sketchTitle);
 
     expect(await appAddress.movedOnFrom(demosAt('tables'))).toBe(sketchPage);
     expect(await tablesTab.place()).toBeVisible();
@@ -245,15 +245,15 @@ describe('the tables tab’s parts, each on its own page', () => {
 
     await tablesTab.place();
 
-    expect(await tablesTab.sketchColumns(theSketchDrawn))
+    expect(await tablesTab.sketchColumns(sketchName))
       .toEqual(['lookback', 'trades', 'buys', 'sells', 'volume', 'vwap', 'change']);
-    expect((await tablesTab.sketchHeaders(theSketchDrawn)).rows).toHaveLength(5);
+    expect((await tablesTab.sketchHeaders(sketchName)).rows).toHaveLength(5);
   });
 
   test('the sketch’s table should be named for what it shows', async () => {
     render(<TestApp at={sketchPage}/>);
 
-    expect(await tablesTab.sketchNamed(theSketchDrawn)).toBeVisible();
+    expect(await tablesTab.sketchNamed(sketchName)).toBeVisible();
   });
 
   test('the sketch’s page should say its place among the parts', async () => {
@@ -267,8 +267,8 @@ describe('the tables tab’s parts, each on its own page', () => {
 
     await tablesTab.place();
 
-    expect(tablesTab.titles(theSketch, 2)).toHaveLength(1);
-    expect(tablesTab.titles(theSketch)).toHaveLength(1);
+    expect(tablesTab.titles(sketchTitle, 2)).toHaveLength(1);
+    expect(tablesTab.titles(sketchTitle)).toHaveLength(1);
   });
 
   test('the sketch’s page should head what a design cannot tell us one level under its title', async () => {
@@ -328,7 +328,7 @@ describe('the tables tab’s parts, each on its own page', () => {
   test('the sketch’s page should close on the questions going back to the people asking for the feature', async () => {
     render(<TestApp at={sketchPage}/>);
 
-    expect(await tablesTab.closingWordsIn(theSketch)).toMatch(/^These are questions for the people asking for the feature\./);
+    expect(await tablesTab.closingWordsIn(sketchTitle)).toMatch(/^These are questions for the people asking for the feature\./);
   });
 
   test('the sketch should leave every number’s cell empty', async () => {
@@ -336,13 +336,13 @@ describe('the tables tab’s parts, each on its own page', () => {
 
     await tablesTab.place();
 
-    expect(new Set(await tablesTab.sketchCells(theSketchDrawn))).toEqual(new Set(['']));
+    expect(new Set(await tablesTab.sketchCells(sketchName))).toEqual(new Set(['']));
   });
 
   test('the sketch’s page should put what a design cannot tell us last among its headings', async () => {
     render(<TestApp at={sketchPage}/>);
 
-    expect(await tablesTab.lastTitleIn(theSketch)).toBe(unanswered);
+    expect(await tablesTab.lastTitleIn(sketchTitle)).toBe(unanswered);
   });
 
   test('the sketch’s page should hold what a design cannot tell us as a section of its own, its questions under its title',
@@ -367,7 +367,7 @@ describe('the tables tab’s parts, each on its own page', () => {
   test('the tables tab should lead to the sketch’s page instead of showing the sketch', async () => {
     render(<TestApp at={demosAt('tables')}/>);
 
-    await tablesTab.partLink(theSketch);
+    await tablesTab.partLink(sketchTitle);
 
     expect(tablesTab.titleShown(unanswered)).not.toBeInTheDocument();
   });
@@ -381,7 +381,7 @@ describe('the tables tab’s parts, each on its own page', () => {
   test('following the slices from the tables tab should open their page', async () => {
     render(<TestApp at={demosAt('tables')}/>);
 
-    await tablesTab.followPart(theSlices);
+    await tablesTab.followPart(slicesTitle);
 
     expect(await appAddress.movedOnFrom(demosAt('tables'))).toBe(slicesPage);
     expect(await tablesTab.place()).toBeVisible();
@@ -409,8 +409,8 @@ describe('the tables tab’s parts, each on its own page', () => {
 
     await tablesTab.place();
 
-    expect(tablesTab.titles(theSlices, 2)).toHaveLength(1);
-    expect(tablesTab.titles(theSlices)).toHaveLength(1);
+    expect(tablesTab.titles(slicesTitle, 2)).toHaveLength(1);
+    expect(tablesTab.titles(slicesTitle)).toHaveLength(1);
   });
 
   test('the slices’ page should head its story one level under its title', async () => {
@@ -418,7 +418,7 @@ describe('the tables tab’s parts, each on its own page', () => {
 
     await tablesTab.place();
 
-    expect(tablesTab.titles(theStory, 3)).toHaveLength(1);
+    expect(tablesTab.titles(storyTitle, 3)).toHaveLength(1);
   });
 
   test('the slices’ page should lead back to the sketch’s page and on to the part Read the market in a table, by number and title, with the build carried',
@@ -434,9 +434,9 @@ describe('the tables tab’s parts, each on its own page', () => {
   test('the tables tab should lead to the slices’ page instead of showing the slices', async () => {
     render(<TestApp at={demosAt('tables')}/>);
 
-    await tablesTab.partLink(theSlices);
+    await tablesTab.partLink(slicesTitle);
 
-    expect(tablesTab.titleShown(theStory)).not.toBeInTheDocument();
+    expect(tablesTab.titleShown(storyTitle)).not.toBeInTheDocument();
   });
 
   test('should title the slices’ page with its tab', async () => {
@@ -449,7 +449,7 @@ describe('the tables tab’s parts, each on its own page', () => {
     async () => {
       render(<TestApp at={demosAt('tables')}/>);
 
-      await tablesTab.followPart(theStillTable);
+      await tablesTab.followPart(stillTableTitle);
 
       expect(await appAddress.movedOnFrom(demosAt('tables'))).toBe(stillTablePage);
       expect(await tablesTab.stillTableFramedBy(standingStill)).toBeInTheDocument();
@@ -460,7 +460,7 @@ describe('the tables tab’s parts, each on its own page', () => {
 
     await tablesTab.place();
 
-    expect(demosPage.part(theStillTable)).toBeVisible();
+    expect(demosPage.part(stillTableTitle)).toBeVisible();
   });
 
   test('the part Read the market in a table should show the table, then only that part', async () => {
@@ -469,9 +469,9 @@ describe('the tables tab’s parts, each on its own page', () => {
     await tablesTab.place();
 
     expect(await tablesTab.stillTable()).toBeVisible();
-    expect(demosPage.part(theStillTable)).toBeVisible();
-    expect(tablesTab.titleShown(theStory)).not.toBeInTheDocument();
-    expect(tablesTab.exhibitShown(theLiveExhibit)).not.toBeInTheDocument();
+    expect(demosPage.part(stillTableTitle)).toBeVisible();
+    expect(tablesTab.titleShown(storyTitle)).not.toBeInTheDocument();
+    expect(tablesTab.exhibitShown(liveExhibitName)).not.toBeInTheDocument();
   });
 
   test('the part Read the market in a table should link each file of the React build’s working code to that file on GitHub',
@@ -624,8 +624,8 @@ describe('the tables tab’s parts, each on its own page', () => {
 
     await tablesTab.place();
 
-    expect(tablesTab.titles(theStillTable, 2)).toHaveLength(1);
-    expect(tablesTab.titles(theStillTable)).toHaveLength(1);
+    expect(tablesTab.titles(stillTableTitle, 2)).toHaveLength(1);
+    expect(tablesTab.titles(stillTableTitle)).toHaveLength(1);
   });
 
   test('the part Read the market in a table should lead back to the slices’ page and on to the part Watch the market live, by number and title, with the build carried',
@@ -645,16 +645,16 @@ describe('the tables tab’s parts, each on its own page', () => {
 
     await partFoot.follow('Next: 5. Watch the market live');
 
-    expect(await demosPage.findTitle(theLiveTable)).toBeVisible();
+    expect(await demosPage.findTitle(liveTableTitle)).toBeVisible();
     expect(appAddress.shown()).toBe(demosAt('tables/the-live-table-and-the-store', '?demos-world=vanilla'));
   });
 
   test('the tables tab should lead to the part Read the market in a table instead of showing it', async () => {
     render(<TestApp at={demosAt('tables')}/>);
 
-    await tablesTab.partLink(theStillTable);
+    await tablesTab.partLink(stillTableTitle);
 
-    expect(tablesTab.titleShown(theStillStory)).not.toBeInTheDocument();
+    expect(tablesTab.titleShown(stillStoryWords)).not.toBeInTheDocument();
   });
 
   test('should title the part Read the market in a table with its tab', async () => {
@@ -668,7 +668,7 @@ describe('the tables tab’s parts, each on its own page', () => {
 
     await tablesTab.place();
 
-    expect(demosPage.part(theLiveTable)).toBeVisible();
+    expect(demosPage.part(liveTableTitle)).toBeVisible();
   });
 
   test('the part Watch the market live should say its place among the parts', async () => {
@@ -682,8 +682,8 @@ describe('the tables tab’s parts, each on its own page', () => {
 
     await tablesTab.place();
 
-    expect(tablesTab.titles(theLiveTable, 2)).toHaveLength(1);
-    expect(tablesTab.titles(theLiveTable)).toHaveLength(1);
+    expect(tablesTab.titles(liveTableTitle, 2)).toHaveLength(1);
+    expect(tablesTab.titles(liveTableTitle)).toHaveLength(1);
   });
 
   test('the part Watch the market live should lead back to the part Read the market in a table and on to the first tutorial, with the build carried',
@@ -699,16 +699,16 @@ describe('the tables tab’s parts, each on its own page', () => {
   test('the tables tab should lead to the part Watch the market live instead of showing it', async () => {
     render(<TestApp at={demosAt('tables')}/>);
 
-    await tablesTab.partLink(theLiveTable);
+    await tablesTab.partLink(liveTableTitle);
 
-    expect(tablesTab.exhibitShown(theLiveExhibit)).not.toBeInTheDocument();
+    expect(tablesTab.exhibitShown(liveExhibitName)).not.toBeInTheDocument();
   });
 
   test('the part Watch the market live should link each file of the React build’s working code to that file on GitHub',
     async () => {
       render(<TestApp at={demosAt('tables/the-live-table-and-the-store', '?demos-world=react')}/>);
 
-      expect(listings.workingCode(await tablesTab.region(theLiveTable))).toEqual([
+      expect(listings.workingCode(await tablesTab.region(liveTableTitle))).toEqual([
         ['LiveTableBuild/LiveTableBuild.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/builds/LiveTable/LiveTableBuild/LiveTableBuild.tsx'],
         ['LiveTableBuild/tradesSource/StoreTradesProvider.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/builds/LiveTable/LiveTableBuild/tradesSource/StoreTradesProvider.tsx'],
         ['LiveTableBuild/tradesSource/tradesFactsContext.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/builds/LiveTable/LiveTableBuild/tradesSource/tradesFactsContext.ts'],
@@ -754,7 +754,7 @@ describe('the tables tab’s parts, each on its own page', () => {
     async () => {
       render(<TestApp at={demosAt('tables/the-live-table-and-the-store', '?demos-world=vanilla')}/>);
 
-      expect(listings.workingCode(await tablesTab.region(theLiveTable))).toEqual([
+      expect(listings.workingCode(await tablesTab.region(liveTableTitle))).toEqual([
         ['LiveTableBuild/LiveTableBuild.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/builds/LiveTable/LiveTableBuild/LiveTableBuild.tsx'],
         ['LiveTableBuild/tradesSource/FrameTradesProvider.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/builds/LiveTable/LiveTableBuild/tradesSource/FrameTradesProvider.tsx'],
         ['LiveTableBuild/tradesSource/tradesFactsContext.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/builds/LiveTable/LiveTableBuild/tradesSource/tradesFactsContext.ts'],
@@ -802,7 +802,7 @@ describe('the tables tab’s parts, each on its own page', () => {
 
     await tablesTab.place();
 
-    expect(listings.steps(listings.headed(demosPage.part(theLiveTable), listingHeadings.script)))
+    expect(listings.steps(listings.headed(demosPage.part(liveTableTitle), listingHeadings.script)))
       .toContainEqual(['How React follows the store', 'Runs when the page arrives, and again each time the state changes.']);
   });
 
@@ -816,7 +816,7 @@ describe('the tables tab’s parts, each on its own page', () => {
       await appAddress.back();
 
       await waitFor(() => expect(appAddress.shown()).toBe(vanillaLiveTablePage));
-      expect(await demosPage.findTitle(theLiveTable)).toBeVisible();
+      expect(await demosPage.findTitle(liveTableTitle)).toBeVisible();
     });
 
   test('should title the part Watch the market live with its tab', async () => {
@@ -955,7 +955,7 @@ describe('a link saved to a story when it was on the tables tab', () => {
     const old = demosAt('tables', '?living=nowhere');
     render(<TestApp at={old}/>);
 
-    await tablesTab.partLink(theLiveTable);
+    await tablesTab.partLink(liveTableTitle);
     expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables'));
   });
 });

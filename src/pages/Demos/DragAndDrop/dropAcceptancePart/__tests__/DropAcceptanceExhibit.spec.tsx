@@ -134,13 +134,13 @@ describe('the list that takes a drop', () => {
   test('should say why the items can be dragged on an iPhone when they accept the drop', async () => {
     render(<TestApp at={demosAt(dropAcceptanceAt)}/>);
 
-    expect(await dropAcceptanceExhibit.onAnIPhone()).toHaveTextContent(liftReason);
+    expect(await dropAcceptanceExhibit.iPhoneResult()).toHaveTextContent(liftReason);
   });
 
   test('should say why the items can be dragged on an iPhone when they refuse the drop', async () => {
     render(<TestApp at={demosAt(dropAcceptanceAt, '?demos-the-items=refuse')}/>);
 
-    expect(await dropAcceptanceExhibit.onAnIPhone()).toHaveTextContent(liftReason);
+    expect(await dropAcceptanceExhibit.iPhoneResult()).toHaveTextContent(liftReason);
   });
 
   test('should lead from its iPhone line to part 3, which writes the line that gives a drag something to carry', async () => {
@@ -160,13 +160,13 @@ describe('the list that takes a drop', () => {
   test('should mark something in its script when the items accept the drop', async () => {
     render(<TestApp at={demosAt(dropAcceptanceAt)}/>);
 
-    expect(await dropAcceptanceExhibit.marksInTheScript()).not.toEqual([]);
+    expect(await dropAcceptanceExhibit.marksInScript()).not.toEqual([]);
   });
 
   test('should mark nothing in its script when the items refuse the drop', async () => {
     render(<TestApp at={demosAt(dropAcceptanceAt, '?demos-the-items=refuse')}/>);
 
-    expect(await dropAcceptanceExhibit.marksInTheScript()).toEqual([]);
+    expect(await dropAcceptanceExhibit.marksInScript()).toEqual([]);
   });
 
   test('should link its working code to the drop target and the list that takes the drop, on GitHub', async () => {

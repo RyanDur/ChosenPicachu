@@ -15,5 +15,5 @@ const until = async (
 export const tabKey = {
   to: (stop: HTMLElement): Promise<void> => until(() => stop.ownerDocument.activeElement === stop, stop),
   into: (group: HTMLElement): Promise<void> => until(() => group.contains(group.ownerDocument.activeElement), group),
-  toTheNextStop: (): Promise<void> => userEvent.tab()
+  toNextStop: (): Promise<void> => userEvent.tab()
 };

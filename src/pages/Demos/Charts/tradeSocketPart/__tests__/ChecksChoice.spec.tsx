@@ -34,7 +34,7 @@ describe('the three checks, written with TypeScript alone', () => {
   test('list a message wrong on purpose as dropped, with the check it failed', async () => {
     render(<TestApp at={writtenAlone}/>);
 
-    await tradeSocketPart.bringTheNextMessage();
+    await tradeSocketPart.bringNextMessage();
 
     expect(await tradeSocketPart.dropped()).toEqual([expect.stringMatching(/dropped: it is not JSON$/)]);
   });
@@ -42,7 +42,7 @@ describe('the three checks, written with TypeScript alone', () => {
   test('count what was kept and what was dropped', async () => {
     render(<TestApp at={writtenAlone}/>);
 
-    await tradeSocketPart.bringTheNextMessage(2);
+    await tradeSocketPart.bringNextMessage(2);
 
     expect(await tradeSocketPart.result()).toHaveTextContent(/^6 messages so far: 5 kept as trades, 1 dropped\.$/);
   });
@@ -57,7 +57,7 @@ describe('the three checks, written with TypeScript alone', () => {
   test('trace a message that is not a match to the check it failed', async () => {
     render(<TestApp at={writtenAlone}/>);
 
-    await tradeSocketPart.bringTheNextMessage(6);
+    await tradeSocketPart.bringNextMessage(6);
 
     expect(await tradeSocketPart.trace()).toHaveTextContent(/^the newest message: parsed as JSON → is not a match → nothing$/);
   });

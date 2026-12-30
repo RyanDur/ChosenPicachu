@@ -40,7 +40,7 @@ describe('the messages, as they arrive', () => {
   test('a good message is listed with “a trade”', async () => {
     render(<TestApp at={socketPage}/>);
 
-    await tradeSocketPart.bringTheNextMessage(2);
+    await tradeSocketPart.bringNextMessage(2);
 
     expect(await tradeSocketPart.newest()).toMatch(/a trade$/);
   });
@@ -48,7 +48,7 @@ describe('the messages, as they arrive', () => {
   test('a message wrong on purpose is listed as dropped, with the check it failed', async () => {
     render(<TestApp at={socketPage}/>);
 
-    await tradeSocketPart.bringTheNextMessage();
+    await tradeSocketPart.bringNextMessage();
 
     expect(await tradeSocketPart.dropped()).toEqual([expect.stringMatching(/dropped: it is not JSON$/)]);
   });
@@ -56,7 +56,7 @@ describe('the messages, as they arrive', () => {
   test('the result counts what was kept and what was dropped', async () => {
     render(<TestApp at={socketPage}/>);
 
-    await tradeSocketPart.bringTheNextMessage(2);
+    await tradeSocketPart.bringNextMessage(2);
 
     expect(await tradeSocketPart.result()).toHaveTextContent(/^6 messages so far: 5 kept as trades, 1 dropped\.$/);
   });
@@ -64,7 +64,7 @@ describe('the messages, as they arrive', () => {
   test('the list shows only the newest six messages', async () => {
     render(<TestApp at={socketPage}/>);
 
-    await tradeSocketPart.bringTheNextMessage(3);
+    await tradeSocketPart.bringNextMessage(3);
 
     expect(await tradeSocketPart.messages()).toHaveLength(6);
   });
@@ -100,7 +100,7 @@ describe('the connection', () => {
   test('when closed, bringing the next message lists one more message', async () => {
     render(<TestApp at={closedConnectionPage}/>);
 
-    await tradeSocketPart.bringTheNextMessage();
+    await tradeSocketPart.bringNextMessage();
 
     expect(await tradeSocketPart.messages()).toHaveLength(5);
   });
@@ -163,7 +163,7 @@ describe('what a screen reader hears', () => {
   test('the count, when the reader sends a message', async () => {
     render(<TestApp at={socketPage}/>);
 
-    await tradeSocketPart.bringTheNextMessage();
+    await tradeSocketPart.bringNextMessage();
 
     expect(await tradeSocketPart.announced()).toHaveTextContent(/^5 messages so far: 4 kept as trades, 1 dropped\.$/);
   });
@@ -171,14 +171,14 @@ describe('what a screen reader hears', () => {
   test('an announcement outside the exhibit, which holds one count after a message is sent', async () => {
     render(<TestApp at={socketPage}/>);
 
-    await tradeSocketPart.bringTheNextMessage();
+    await tradeSocketPart.bringNextMessage();
 
-    expect(await tradeSocketPart.countsInTheExhibit()).toEqual(['5 messages so far']);
+    expect(await tradeSocketPart.countsInExhibit()).toEqual(['5 messages so far']);
   });
 
   test('the count the reader sent, while later messages arrive by themselves', async () => {
     render(<TestApp at={socketPage}/>);
-    await tradeSocketPart.bringTheNextMessage();
+    await tradeSocketPart.bringNextMessage();
 
     await tradeSocketPart.wait(feedPauseMilliseconds * 2);
 
@@ -219,7 +219,7 @@ describe('what a screen reader hears', () => {
 
   test('the newest count with the closed connection, never an older one', async () => {
     render(<TestApp at={socketPage}/>);
-    await tradeSocketPart.bringTheNextMessage();
+    await tradeSocketPart.bringNextMessage();
     await tradeSocketPart.wait(feedPauseMilliseconds);
 
     const heard = await tradeSocketPart.heardWhile(() => tradeSocketPart.choose('closed'));
@@ -249,7 +249,7 @@ describe('the line under the list', () => {
   test('traces the newest message through the checks', async () => {
     render(<TestApp at={socketPage}/>);
 
-    await tradeSocketPart.bringTheNextMessage();
+    await tradeSocketPart.bringNextMessage();
 
     expect(await tradeSocketPart.trace()).toHaveTextContent(/^the newest message: did not parse as JSON → nothing$/);
   });

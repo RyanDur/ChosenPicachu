@@ -38,17 +38,17 @@ const ReplacedInPlace: FC = () => {
   return <button type="button" onClick={() => void navigate({search}, {replace: true})}>replace the address</button>;
 };
 
-const besideALinkToTheFirstMove = <Route path={Paths.games} element={<>
+const firstMoveLinkRoute = <Route path={Paths.games} element={<>
   <ChessClub/>
   <Link to="?games-board=aFinishedGame&games-move=1">after the first move</Link>
 </>}/>;
 
-const besideALinkToTheBoard = <Route path={Paths.games} element={<>
+const boardLinkRoute = <Route path={Paths.games} element={<>
   <ChessClub/>
   <Link to={{search: '?games-board=aFinishedGame', hash: '#chess-game'}}>to the board</Link>
 </>}/>;
 
-const besideALinkToTheBoardAtTheSecondMove = <Route path={Paths.games} element={<>
+const secondMoveLinkRoute = <Route path={Paths.games} element={<>
   <ChessClub/>
   <Link to={{search: '?games-board=aFinishedGame&games-move=2', hash: '#chess-game'}}>to the board</Link>
 </>}/>;
@@ -223,7 +223,7 @@ describe('the address of a move', () => {
   test('should not take effect when an unfinished game ends', async () => {
     chessReplay.opensUnfinished('&games-move=1');
 
-    await chessGame.chooseFromTheMenu('White resigns');
+    await chessGame.chooseFromMenu('White resigns');
 
     expect(await chessReplay.heading()).toBe('Moves 4 of 4');
   });
@@ -250,7 +250,7 @@ describe('the address of a move', () => {
     chessReplay.opensFinished();
     await chessReplay.presses('Back one move');
 
-    await chessGame.followFromTheMenu('Back to the dashboard');
+    await chessGame.followFromMenu('Back to the dashboard');
     await chessDashboard.part('Play');
     await heldClock.moves(stepPauseWaitMilliseconds);
 
@@ -265,7 +265,7 @@ describe('the address of a move', () => {
       <Route key="gallery" path={gallery} lazy={() => later.loaded}/>
     );
     await chessReplay.presses('Back one move');
-    chessReplay.stepsAreStillDuringThePressOf('Gallery');
+    chessReplay.holdsStepsStillDuringPressOf('Gallery');
 
     await site.followRail('Gallery');
     later.loads();
@@ -277,9 +277,9 @@ describe('the address of a move', () => {
     vi.useFakeTimers({shouldAdvanceTime: true, toFake: ['setTimeout', 'clearTimeout']});
     chessReplay.opensFinished();
     await chessReplay.presses('Back one move');
-    chessReplay.stepsAreStillDuringThePressOf('Back to the dashboard');
+    chessReplay.holdsStepsStillDuringPressOf('Back to the dashboard');
 
-    await chessGame.followFromTheMenu('Back to the dashboard');
+    await chessGame.followFromMenu('Back to the dashboard');
 
     expect(await chessDashboard.part('Play')).toBeVisible();
     expect(chessReplay.address()).toBe('');
@@ -290,9 +290,9 @@ describe('the address of a move', () => {
     chessReplay.opensFinishedAmong('',
       <Route path={Paths.games} element={<><ChessClub/><ReplacedInPlace/></>}/>);
     await chessReplay.presses('Back one move');
-    chessReplay.stepsAreStillDuringThePressOf('replace the address');
+    chessReplay.holdsStepsStillDuringPressOf('replace the address');
 
-    await chessReplay.replacesTheAddressInPlace();
+    await chessReplay.replacesAddressInPlace();
 
     await waitFor(() => expect(chessReplay.address()).toBe('?games-board=aFinishedGame&games-move=3'));
   });
@@ -316,18 +316,18 @@ describe('the address of a move', () => {
   });
 
   test('should go to the move a link asks for', async () => {
-    chessReplay.opensFinishedAmong('', besideALinkToTheFirstMove);
+    chessReplay.opensFinishedAmong('', firstMoveLinkRoute);
     await chessReplay.presses('Back one move');
 
-    await chessReplay.followsTheLinkToTheFirstMove();
+    await chessReplay.followsLinkToFirstMove();
 
     expect(await chessReplay.heading()).toBe('Moves 1 of 4');
   });
 
   test('should go back to the move an earlier address asks for', async () => {
-    chessReplay.opensFinishedAmong('&games-move=2', besideALinkToTheFirstMove);
+    chessReplay.opensFinishedAmong('&games-move=2', firstMoveLinkRoute);
     await chessReplay.heading();
-    await chessReplay.followsTheLinkToTheFirstMove();
+    await chessReplay.followsLinkToFirstMove();
 
     await appAddress.back();
 
@@ -336,9 +336,9 @@ describe('the address of a move', () => {
 
   test('should be the move shown when the players go Back to it straight after a step', async () => {
     heldClock.hold();
-    chessReplay.opensFinishedAmong('&games-move=2', besideALinkToTheBoardAtTheSecondMove);
+    chessReplay.opensFinishedAmong('&games-move=2', secondMoveLinkRoute);
     await chessReplay.heading();
-    await chessReplay.followsTheLinkToTheBoard();
+    await chessReplay.followsLinkToBoard();
     await chessReplay.presses('Back one move');
 
     await appAddress.back();
@@ -350,9 +350,9 @@ describe('the address of a move', () => {
 
   test('should be the move shown when the players go Forward to it straight after a step', async () => {
     heldClock.hold();
-    chessReplay.opensFinishedAmong('&games-move=2', besideALinkToTheBoardAtTheSecondMove);
+    chessReplay.opensFinishedAmong('&games-move=2', secondMoveLinkRoute);
     await chessReplay.heading();
-    await chessReplay.followsTheLinkToTheBoard();
+    await chessReplay.followsLinkToBoard();
     await appAddress.back();
     await chessReplay.presses('Back one move');
 
@@ -365,9 +365,9 @@ describe('the address of a move', () => {
 
   test('should show the last move again when the players go Back to one that names none', async () => {
     heldClock.hold();
-    chessReplay.opensFinishedAmong('', besideALinkToTheBoard);
+    chessReplay.opensFinishedAmong('', boardLinkRoute);
     await chessReplay.heading();
-    await chessReplay.followsTheLinkToTheBoard();
+    await chessReplay.followsLinkToBoard();
     await chessReplay.presses('Back one move');
 
     await appAddress.back();
@@ -379,9 +379,9 @@ describe('the address of a move', () => {
 
   test('should show the last move again when the players go Forward to one that names none', async () => {
     heldClock.hold();
-    chessReplay.opensFinishedAmong('', besideALinkToTheBoard);
+    chessReplay.opensFinishedAmong('', boardLinkRoute);
     await chessReplay.heading();
-    await chessReplay.followsTheLinkToTheBoard();
+    await chessReplay.followsLinkToBoard();
     await appAddress.back();
     await chessReplay.presses('Back one move');
 
@@ -396,7 +396,7 @@ describe('the address of a move', () => {
     chessReplay.opensFinished('&games-move=1');
 
     await chessGame.found();
-    await chessGame.followFromTheMenu('Play again');
+    await chessGame.followFromMenu('Play again');
 
     await waitFor(() => expect(chessReplay.address()).toBe('?games-board=new&games-clock=none'));
   });
@@ -528,7 +528,7 @@ describe('playing a finished game through', () => {
   test('should bring the focus to the last move with End once the moves have played on past the one focused', async () => {
     chessReplay.opensFinished('&games-move=2');
     await chessReplay.pressesPlayThrough('Play it through from here');
-    await chessGame.tabIntoTheMoves();
+    await chessGame.tabIntoMoves();
     await heldClock.moves(firstMoveMilliseconds);
     await heldClock.moves(nextMoveMilliseconds);
 
@@ -580,9 +580,9 @@ describe('playing a finished game through', () => {
     chessReplay.opensFinished('&games-move=0', browser);
     await chessReplay.pressesPlayThrough('Play it through from here');
     await heldClock.moves(firstMoveMilliseconds);
-    secondTab.changesTheGame(browser, game =>
+    secondTab.changesGame(browser, game =>
       ({...game, ending: undefined, moves: [...game.moves, {from: 'f1', to: 'c4'}]}));
-    secondTab.changesTheGame(browser, game => ({...game, ending: {type: 'resigned', side: 'black'}}));
+    secondTab.changesGame(browser, game => ({...game, ending: {type: 'resigned', side: 'black'}}));
 
     await heldClock.moves(nextMoveMilliseconds);
 
@@ -598,7 +598,7 @@ describe('playing a finished game through', () => {
     await heldClock.moves(stepPauseWaitMilliseconds);
     const addressAtRemoval = chessReplay.address();
 
-    secondTab.removesTheGames(browser);
+    secondTab.removesGames(browser);
     await heldClock.moves(nextMoveMilliseconds);
 
     expect(await chessDashboard.says('That game is not kept in this browser.')).toBeVisible();
@@ -616,9 +616,9 @@ describe('playing a finished game through', () => {
   });
 
   test('should stop at the move a link asks for', async () => {
-    chessReplay.opensFinishedAmong('&games-move=2', besideALinkToTheFirstMove);
+    chessReplay.opensFinishedAmong('&games-move=2', firstMoveLinkRoute);
     await chessReplay.pressesPlayThrough('Play it through from here');
-    await chessReplay.followsTheLinkToTheFirstMove();
+    await chessReplay.followsLinkToFirstMove();
 
     await heldClock.moves(nextMoveMilliseconds);
 
@@ -651,7 +651,7 @@ describe('playing a finished game through', () => {
     chessReplay.opensFinished('&games-move=1#chess-game');
     await chessReplay.pressesPlayThrough('Play it through from here');
     await heldClock.moves(beforeFirstMoveMilliseconds);
-    chessReplay.stepsAreStillDuringThePressOf('Games');
+    chessReplay.holdsStepsStillDuringPressOf('Games');
     await site.followRail('Games');
 
     await heldClock.moves(nextMoveMilliseconds);
@@ -677,7 +677,7 @@ describe('playing a finished game through', () => {
     chessReplay.opensFinished('&games-move=1');
     await chessReplay.pressesPlayThrough('Play it through from here');
     await heldClock.moves(firstMoveMilliseconds);
-    await chessGame.followFromTheMenu('Back to the dashboard');
+    await chessGame.followFromMenu('Back to the dashboard');
 
     await heldClock.moves(nextMoveMilliseconds);
 

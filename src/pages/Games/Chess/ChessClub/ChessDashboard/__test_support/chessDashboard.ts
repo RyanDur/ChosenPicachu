@@ -15,7 +15,7 @@ const says = (words: string | RegExp): Promise<HTMLElement> => screen.findByText
 
 const playHeading = (): HTMLElement => screen.getByRole('heading', {name: 'Play'});
 
-const showsOnThePage = (words: string): Promise<HTMLElement> => screen.findByText(words, {ignore: 'output, output *'});
+const showsOnPage = (words: string): Promise<HTMLElement> => screen.findByText(words, {ignore: 'output, output *'});
 
 const starts = async (): Promise<void> => userEvent.click(await screen.findByRole('link', {name: 'Start a game'}));
 
@@ -27,24 +27,24 @@ const diagrams = async (listed: BoardsListed = anonymous): Promise<string[]> =>
 
 const diagramSaid = (words: string): Promise<HTMLElement> => screen.findByRole('img', {name: words});
 
-const linkOfTheFirst = async (): Promise<HTMLElement> => within((await cards())[0]).getByRole('link');
+const linkOfFirst = async (): Promise<HTMLElement> => within((await cards())[0]).getByRole('link');
 
-const continuesTheFirst = async (): Promise<void> =>
+const continuesFirst = async (): Promise<void> =>
   userEvent.click(within((await cards())[0]).getByRole('link', {name: 'Continue'}));
 
-const continuesTheFirstByKeyboard = async (): Promise<void> => {
+const continuesFirstByKeyboard = async (): Promise<void> => {
   within((await cards())[0]).getByRole('link', {name: 'Continue'}).focus();
   await userEvent.keyboard('{Enter}');
 };
 
-const replaysTheFirst = async (listed: BoardsListed = anonymous): Promise<void> =>
+const replaysFirst = async (listed: BoardsListed = anonymous): Promise<void> =>
   userEvent.click(within((await cards(listed))[0]).getByRole('link', {name: 'Replay'}));
 
-const tagsOfTheFirst = async (listed: BoardsListed = anonymous): Promise<(string | null)[]> =>
+const tagsOfFirst = async (listed: BoardsListed = anonymous): Promise<(string | null)[]> =>
   within(within((await cards(listed))[0]).getByRole('list', {name: 'How this game was set up'})).getAllByRole('listitem')
     .map(tag => tag.textContent);
 
-const timeOfTheFirst = async (listed: BoardsListed = anonymous): Promise<string | null> =>
+const timeOfFirst = async (listed: BoardsListed = anonymous): Promise<string | null> =>
   within((await cards(listed))[0]).getByText(/ left$| for this move$/).textContent;
 
 const boardsHeading = (): Promise<HTMLElement> => screen.findByRole('heading', {name: 'Boards'});
@@ -88,8 +88,8 @@ const removes = async (card: HTMLElement): Promise<void> =>
 const continues = async (card: HTMLElement): Promise<void> => userEvent.click(continueOf(card));
 
 export const chessDashboard = {
-  part, says, playHeading, showsOnThePage, saysIfAny, headings, starts, cards, diagrams, diagramSaid,
-  continuesTheFirst, continuesTheFirstByKeyboard, asksToSignIn, replaysTheFirst, tagsOfTheFirst, timeOfTheFirst,
-  linkOfTheFirst, hasNoBoards, boardsHeading, heard, firstOf, wordsOn, headingOf, linkOf, continueOf, replayOf,
+  part, says, playHeading, showsOnPage, saysIfAny, headings, starts, cards, diagrams, diagramSaid,
+  continuesFirst, continuesFirstByKeyboard, asksToSignIn, replaysFirst, tagsOfFirst, timeOfFirst,
+  linkOfFirst, hasNoBoards, boardsHeading, heard, firstOf, wordsOn, headingOf, linkOf, continueOf, replayOf,
   removeOf, removeOffered, keepItOf, removes, continues
 };

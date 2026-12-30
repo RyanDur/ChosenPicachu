@@ -36,7 +36,7 @@ const copied = 'Copied to your boards.';
 const blocked = 'This browser does not let this site keep games. ' +
   'You can still play, but a game is gone when you leave it.';
 
-const copiesABoardJustRemoved = async (at: string = Paths.games): Promise<void> => {
+const copiesRemovedBoard = async (at: string = Paths.games): Promise<void> => {
   const browser = browserHolding(oneMoveGame);
   opensAsRyan(browser, at);
   await boardCopy.button();
@@ -45,12 +45,12 @@ const copiesABoardJustRemoved = async (at: string = Paths.games): Promise<void> 
   await boardCopy.asksForOne();
 };
 
-const copiesABoardJustRemovedWhileAskedAboutAnother = async (): Promise<void> => {
+const copiesRemovedBoardDuringQuestion = async (): Promise<void> => {
   const browser = browserHoldingTwo();
   opensAsRyan(browser);
   await removalQuestion.asksAbout(1);
   browser.loses(keptGames.keyOf('two'));
-  await boardCopy.asksForTheOneOffered();
+  await boardCopy.asksForOfferedCopy();
   expect(await chessDashboard.says(notKept)).toBeVisible();
 };
 
@@ -180,22 +180,22 @@ describe('copying an anonymous board', () => {
   });
 
   test('should say the game is not kept when another tab has just removed the board', async () => {
-    await copiesABoardJustRemoved();
+    await copiesRemovedBoard();
 
     expect(await chessDashboard.says(notKept)).toBeVisible();
     expect(chessDashboard.heard()).toEqual([notKept]);
   });
 
   test('should move the focus to the Boards heading when another tab has just removed the board', async () => {
-    await copiesABoardJustRemoved();
+    await copiesRemovedBoard();
 
     expect(await chessDashboard.boardsHeading()).toHaveFocus();
   });
 
   test('should say it aloud beside the same words for a game the address asks for', async () => {
-    await copiesABoardJustRemoved(`${Paths.games}?games-board=never-kept`);
+    await copiesRemovedBoard(`${Paths.games}?games-board=never-kept`);
 
-    expect(await chessDashboard.showsOnThePage(notKept)).toBeVisible();
+    expect(await chessDashboard.showsOnPage(notKept)).toBeVisible();
     expect(chessDashboard.heard()).toEqual([notKept]);
   });
 
@@ -227,7 +227,7 @@ describe('copying an anonymous board', () => {
   });
 
   test('should stop saying it once the player removes a board they were already asked about', async () => {
-    await copiesABoardJustRemovedWhileAskedAboutAnother();
+    await copiesRemovedBoardDuringQuestion();
 
     await removalQuestion.removesIt();
 
@@ -235,7 +235,7 @@ describe('copying an anonymous board', () => {
   });
 
   test('should stop saying it once the player keeps a board they were already asked about', async () => {
-    await copiesABoardJustRemovedWhileAskedAboutAnother();
+    await copiesRemovedBoardDuringQuestion();
 
     await removalQuestion.keepsIt();
 
@@ -246,7 +246,7 @@ describe('copying an anonymous board', () => {
     opensAsRyan(browserHoldingTwo());
     await removalQuestion.asksAbout(0);
 
-    await boardCopy.asksForTheOneOffered();
+    await boardCopy.asksForOfferedCopy();
 
     expect(await chessDashboard.diagrams('Your boards')).toEqual(['The board after 1 move']);
     expect(await removalQuestion.shown()).toBeVisible();
@@ -257,7 +257,7 @@ describe('copying an anonymous board', () => {
     opensAsRyan(browser);
     await removalQuestion.asksAbout(1);
     browser.blocksStorage();
-    await boardCopy.asksForTheOneOffered();
+    await boardCopy.asksForOfferedCopy();
     browser.allowsStorageAgain();
 
     keptGames.writeTo(browser.tab(), {...oneMoveGame, id: 'three', lastPlayed: 3});

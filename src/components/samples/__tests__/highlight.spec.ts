@@ -9,7 +9,7 @@ const kinds = (label: 'HTML' | 'CSS' | 'TS', line: string): Record<string, Kind>
     .filter(({kind}) => kind !== 'plain')
     .map(({text, kind}) => [text, kind]));
 
-const constOnTheLineAfter = (line: string): Kind | undefined =>
+const constOnLineAfter = (line: string): Kind | undefined =>
   highlight.tokensOf('TS', [line, 'const a = 1;'])[1].find(({text}) => text === 'const')?.kind;
 
 describe('the code voice', () => {
@@ -358,27 +358,27 @@ describe('the code voice', () => {
   });
 
   it('reads const type parameters as code, and the line after them too', () => {
-    expect(constOnTheLineAfter('const f = <const T extends string>(x: T) => x;')).toBe('keyword');
+    expect(constOnLineAfter('const f = <const T extends string>(x: T) => x;')).toBe('keyword');
   });
 
   it('reads in type parameters as code, and the line after them too', () => {
-    expect(constOnTheLineAfter('const f = <in T>(x: T) => x;')).toBe('keyword');
+    expect(constOnLineAfter('const f = <in T>(x: T) => x;')).toBe('keyword');
   });
 
   it('reads out type parameters as code, and the line after them too', () => {
-    expect(constOnTheLineAfter('const f = <out T>(x: T) => x;')).toBe('keyword');
+    expect(constOnLineAfter('const f = <out T>(x: T) => x;')).toBe('keyword');
   });
 
   it('reads a type parameter with a default as code, and the line after it too', () => {
-    expect(constOnTheLineAfter('const f = <T = string,>(x: T) => x;')).toBe('keyword');
+    expect(constOnLineAfter('const f = <T = string,>(x: T) => x;')).toBe('keyword');
   });
 
   it('reads a block comment before an expression in JSX braces as a comment, and the line after it as code', () => {
-    expect(constOnTheLineAfter('return <p>{/* a */ name}</p>;')).toBe('keyword');
+    expect(constOnLineAfter('return <p>{/* a */ name}</p>;')).toBe('keyword');
   });
 
   it('reads type arguments on an element as part of its tag, and the line after it as code', () => {
-    expect(constOnTheLineAfter('return <Table<Row> rows={rows}/>;')).toBe('keyword');
+    expect(constOnLineAfter('return <Table<Row> rows={rows}/>;')).toBe('keyword');
   });
 
   it('reads a lone type argument as a type', () => {
@@ -390,31 +390,31 @@ describe('the code voice', () => {
   });
 
   it('reads an arrow inside an element\'s type arguments as part of them, and the line after it as code', () => {
-    expect(constOnTheLineAfter('const a = <List<() => void> items={x}/>;')).toBe('keyword');
+    expect(constOnLineAfter('const a = <List<() => void> items={x}/>;')).toBe('keyword');
   });
 
   it('reads a left shift as code, and the line after it as code', () => {
-    expect(constOnTheLineAfter('const x = 1<<n;')).toBe('keyword');
+    expect(constOnLineAfter('const x = 1<<n;')).toBe('keyword');
   });
 
   it('reads a backtick inside a regular expression as part of it, and the line after it as code', () => {
-    expect(constOnTheLineAfter('const re = /[`]/;')).toBe('keyword');
+    expect(constOnLineAfter('const re = /[`]/;')).toBe('keyword');
   });
 
   it('reads a comment opener inside a regular expression as part of it, and the line after it as code', () => {
-    expect(constOnTheLineAfter('const re = /\\/*x/;')).toBe('keyword');
+    expect(constOnLineAfter('const re = /\\/*x/;')).toBe('keyword');
   });
 
   it('reads an escaped slash inside a regular expression as part of it, and the line after it as code', () => {
-    expect(constOnTheLineAfter('const re = /\\/`/;')).toBe('keyword');
+    expect(constOnLineAfter('const re = /\\/`/;')).toBe('keyword');
   });
 
   it('reads a tag inside a regular expression as part of it, and the line after it as code', () => {
-    expect(constOnTheLineAfter('const re = /<b>/;')).toBe('keyword');
+    expect(constOnLineAfter('const re = /<b>/;')).toBe('keyword');
   });
 
   it('reads a slash inside a regular expression\'s class as part of it, and the line after it as code', () => {
-    expect(constOnTheLineAfter('const re = /[/]`/;')).toBe('keyword');
+    expect(constOnLineAfter('const re = /[/]`/;')).toBe('keyword');
   });
 
   it('ends a regular expression\'s class at its bracket, so a string after it is a string', () => {
@@ -477,11 +477,11 @@ describe('the code voice', () => {
   });
 
   it('reads an escaped bracket inside a regular expression\'s class as part of the class, and the line after it as code', () => {
-    expect(constOnTheLineAfter('const re = /[\\]/`]/;')).toBe('keyword');
+    expect(constOnLineAfter('const re = /[\\]/`]/;')).toBe('keyword');
   });
 
   it('ends a regular expression left open at the end of its line, and reads the line after it as code', () => {
-    expect(constOnTheLineAfter('const re = /a`b')).toBe('keyword');
+    expect(constOnLineAfter('const re = /a`b')).toBe('keyword');
   });
 
   it('ends a string at a lone backslash that ends the sample', () => {
@@ -494,7 +494,7 @@ describe('the code voice', () => {
   });
 
   it('should end a regular expression at a backslash that ends its line, and reads the line after it as code', () => {
-    expect(constOnTheLineAfter('const re = /a\\')).toBe('keyword');
+    expect(constOnLineAfter('const re = /a\\')).toBe('keyword');
   });
 
   it('should keep a lone backslash that ends the sample inside its regular expression', () => {
@@ -502,11 +502,11 @@ describe('the code voice', () => {
   });
 
   it('ends a regular expression\'s class left open at the end of its line, and reads the line after it as code', () => {
-    expect(constOnTheLineAfter('const re = /[a`b')).toBe('keyword');
+    expect(constOnLineAfter('const re = /[a`b')).toBe('keyword');
   });
 
   it('opens an element whose text starts with a parenthesis, and reads the line after it as code', () => {
-    expect(constOnTheLineAfter('return <p>(press ` to open)</p>;')).toBe('keyword');
+    expect(constOnLineAfter('return <p>(press ` to open)</p>;')).toBe('keyword');
   });
 
   it('keeps a type word at the end of the line before from coloring a line\'s first word', () => {
@@ -515,7 +515,7 @@ describe('the code voice', () => {
   });
 
   it('reads a block comment just inside an object\'s brace as a comment, and the line after it as code', () => {
-    expect(constOnTheLineAfter('const o = {/* none */ a: 1};')).toBe('keyword');
+    expect(constOnLineAfter('const o = {/* none */ a: 1};')).toBe('keyword');
   });
 
   it('reads a quote after a greater-than as a string', () => {

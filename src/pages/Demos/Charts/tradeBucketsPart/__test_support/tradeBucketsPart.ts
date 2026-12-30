@@ -31,12 +31,12 @@ export const tradeBucketsPart = {
   inThisDrawing: async (): Promise<HTMLElement> => labeledLines.shown(await exhibitRegion(), 'In this drawing:'),
   choose: async (pill: 'open' | 'closed'): Promise<void> =>
     userEvent.click(within(await exhibitRegion()).getByRole('radio', {name: pill})),
-  bringTheNextMessage: async (times = 1): Promise<void> =>
-    connectionChoice.bringTheNextMessage(await exhibitRegion(), times),
+  bringNextMessage: async (times = 1): Promise<void> =>
+    connectionChoice.bringNextMessage(await exhibitRegion(), times),
   wait: (milliseconds: number): Promise<void> => heldClock.moves(milliseconds),
   follow: async (link: string): Promise<void> =>
     userEvent.click(within(await exhibitRegion()).getByRole('link', {name: link})),
-  followInTheScript: async (link: string): Promise<void> =>
+  followInScript: async (link: string): Promise<void> =>
     userEvent.click(within(script(await exhibitRegion())).getByRole('link', {name: link})),
   drawingNamed: async (name: string): Promise<HTMLElement> => within(await exhibitRegion()).getByRole('figure', {name}),
   workingCode: async (): Promise<(string | null)[][]> => listings.workingCode(await exhibitRegion()),

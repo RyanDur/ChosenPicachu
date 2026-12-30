@@ -85,7 +85,7 @@ describe('http', () => {
 
   const outcomeOf = async <T>(request: Result.Async<T, HTTPError>): Promise<string> => (await request.value).inspect();
 
-  const answersWithAnOpenBody = (method: HTTPMethod) => {
+  const answersWithOpenBody = (method: HTTPMethod) => {
     const encoder = new TextEncoder();
     const open: ReadableStreamDefaultController<Uint8Array>[] = [];
     server.use(handlers[method](endpoint, () => new HttpResponse(new ReadableStream<Uint8Array>({
@@ -95,7 +95,7 @@ describe('http', () => {
       }
     }))));
     return {
-      sendsTheRest: (text: string) => open.forEach(body => {
+      sendsRest: (text: string) => open.forEach(body => {
         body.enqueue(encoder.encode(text));
         body.close();
       })
@@ -276,9 +276,9 @@ describe('http', () => {
     const asked = () => http.body(endpoint);
 
     test('hands over the body unread, while the server is still sending it', async () => {
-      const bodies = answersWithAnOpenBody('GET');
+      const bodies = answersWithOpenBody('GET');
 
-      expect(await textOf(asked(), () => bodies.sendsTheRest('two'))).toBe('one two');
+      expect(await textOf(asked(), () => bodies.sendsRest('two'))).toBe('one two');
     });
 
     test('carries the headers it is given', async () => {
@@ -324,9 +324,9 @@ describe('http', () => {
     });
 
     test('hands over the body unread, while the server is still sending it', async () => {
-      const bodies = answersWithAnOpenBody('POST');
+      const bodies = answersWithOpenBody('POST');
 
-      expect(await textOf(posted(), () => bodies.sendsTheRest('two'))).toBe('one two');
+      expect(await textOf(posted(), () => bodies.sendsRest('two'))).toBe('one two');
     });
 
     test('fails as a bad request when the server turns the form down', async () => {

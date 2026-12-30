@@ -168,13 +168,13 @@ describe('the neighbor that slides', () => {
   test('should mark what sliding on the drop adds to the script', async () => {
     render(<TestApp at={demosAt(reorderAnimationAt, '?demos-makes-room=drop')}/>);
 
-    expect(await reorderAnimationExhibit.marksInTheScript()).not.toEqual([]);
+    expect(await reorderAnimationExhibit.marksInScript()).not.toEqual([]);
   });
 
   test('should mark nothing in the script when the list jumps on the drop', async () => {
     render(<TestApp at={demosAt(reorderAnimationAt, '?demos-makes-room=drop&demos-changes-place=jumps')}/>);
 
-    expect(await reorderAnimationExhibit.marksInTheScript()).toEqual([]);
+    expect(await reorderAnimationExhibit.marksInScript()).toEqual([]);
   });
 
   test('should say the neighbor slides into the place we left, when it slides', async () => {
@@ -243,13 +243,13 @@ describe('the neighbor that slides', () => {
   test('should mark what sliding adds to the script', async () => {
     render(<TestApp at={demosAt(reorderAnimationAt)}/>);
 
-    expect(await reorderAnimationExhibit.marksInTheScript()).not.toEqual([]);
+    expect(await reorderAnimationExhibit.marksInScript()).not.toEqual([]);
   });
 
   test('should mark nothing in the script when the neighbor jumps, since jumping adds nothing', async () => {
     render(<TestApp at={demosAt(reorderAnimationAt, '?demos-changes-place=jumps')}/>);
 
-    expect(await reorderAnimationExhibit.marksInTheScript()).toEqual([]);
+    expect(await reorderAnimationExhibit.marksInScript()).toEqual([]);
   });
 
   test('should link its working code to the slide’s sheet and its starts, on GitHub', async () => {

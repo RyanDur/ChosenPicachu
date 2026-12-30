@@ -36,11 +36,11 @@ const link = async (name: string | RegExp): Promise<HTMLElement> => {
   const panel = await screen.findByRole('navigation', {name: 'Parts'}, tabMountPatience);
   const links = await within(await screen.findByRole('region', {name: 'Tables'}, tabMountPatience))
     .findAllByRole('link', {name}, tabMountPatience);
-  const inTheText = links.filter(found => not(panel.contains(found)));
-  if (not(inTheText.length)) {
+  const textLinks = links.filter(found => not(panel.contains(found)));
+  if (not(textLinks.length)) {
     throw new Error(`no link named ${String(name)} outside the parts panel`);
   }
-  return inTheText[0];
+  return textLinks[0];
 };
 const partLink = async (name: string): Promise<HTMLElement> =>
   within(await screen.findByRole('navigation', {name: 'Parts'}, tabMountPatience)).findByRole('link', {name}, tabMountPatience);
@@ -59,7 +59,7 @@ export const tablesTab = {
   place: (): Promise<HTMLElement> => screen.findByText(/part \d+ of \d+/),
   tabsOpening: (): HTMLElement | null => screen.queryByText(tabsOpening),
   findTabsOpening: (): Promise<HTMLElement> => screen.findByText(tabsOpening, {}, tabMountPatience),
-  featuresNamedAboveTheQuote: async (): Promise<string[]> => {
+  featuresNamedAboveQuote: async (): Promise<string[]> => {
     const tab = await screen.findByRole('region', {name: 'Tables'}, tabMountPatience);
     const quote = await within(tab).findByRole('blockquote', {}, tabMountPatience);
     const panels = within(tab).queryAllByRole('navigation');
@@ -123,6 +123,6 @@ export const tablesTab = {
   drawnSketch: (name: string): Promise<HTMLElement> => screen.findByRole('region', {name}, tabMountPatience),
   sketchColumns: async (exhibit: string): Promise<string[]> =>
     within(await sketch(exhibit)).getAllByRole('columnheader').map(column => computeAccessibleName(column)),
-  sayingInTheFigure: async (exhibit: string, words: string): Promise<HTMLElement> =>
+  sayingInFigure: async (exhibit: string, words: string): Promise<HTMLElement> =>
     within(within(await region(exhibit)).getByRole('figure')).getByText(words)
 };

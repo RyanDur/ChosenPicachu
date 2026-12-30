@@ -179,7 +179,7 @@ describe('searching the players someone follows', () => {
     await friends.typesAt(1, 'r');
     await waitFor(() => expect(appAddress.shown()).toBe(searchedFor('irmori')));
 
-    await friends.typesWhereTheCaretIs('x');
+    await friends.typesAtCaret('x');
 
     expect(await friends.field()).toHaveValue('irxmori');
   });
@@ -456,7 +456,7 @@ describe('searching Lichess on a phone', () => {
   test('should offer the players found, and not ask for ratings it does not show', async () => {
     lichessSearch.finds({iris_moreau: 1552});
     const asked = lichessSearch.ratingsAreAskedFor();
-    signIn.gamesAt(friends.address, signIn.onAPhone, browserOf(all));
+    signIn.gamesAt(friends.address, signIn.phoneVariant, browserOf(all));
 
     await friends.searchesFor('iris');
 
@@ -474,7 +474,7 @@ describe('following a player found on Lichess', () => {
   });
 
   test('should put them first in the list, and clear the search', async () => {
-    const asked = lichessSearch.letsAPlayerFollow();
+    const asked = lichessSearch.letsPlayerFollow();
     opensOnIris();
 
     await friends.follows('iris_moreau');
@@ -491,7 +491,7 @@ describe('following a player found on Lichess', () => {
 
   test('should rate them once followed when Lichess did not rate them as found', async () => {
     lichessSearch.ratingsAreRefusedOnce(500);
-    lichessSearch.letsAPlayerFollow();
+    lichessSearch.letsPlayerFollow();
     opensOnIris();
     await signIn.says('Lichess did not answer, so the ratings of the players found may be missing here. ' +
       'Reload the page in a minute to ask again.');
@@ -503,7 +503,7 @@ describe('following a player found on Lichess', () => {
 
   test('should not ask Lichess to rate them once the player leaves the tab', async () => {
     lichessSearch.ratingsAreRefused(500);
-    lichessSearch.letsAPlayerFollow();
+    lichessSearch.letsPlayerFollow();
     opensOnIris();
     await friends.follows('iris_moreau');
     await signIn.says('You now follow iris_moreau.');
@@ -515,7 +515,7 @@ describe('following a player found on Lichess', () => {
   });
 
   test('should say the player is followed when the search changed while Lichess answered', async () => {
-    const follow = lichessSearch.holdsTheFollow();
+    const follow = lichessSearch.holdsFollow();
     opensOnIris();
     await friends.follows('iris_moreau');
 
@@ -526,7 +526,7 @@ describe('following a player found on Lichess', () => {
   });
 
   test('should keep a search typed while Lichess answered the follow', async () => {
-    const follow = lichessSearch.holdsTheFollow();
+    const follow = lichessSearch.holdsFollow();
     opensOnIris();
     await friends.follows('iris_moreau');
     await friends.searchesFor('otto');
@@ -540,7 +540,7 @@ describe('following a player found on Lichess', () => {
 
   test('should ask when the two last played once they are followed', async () => {
     followedPlayers.playedAt({iris_moreau: Date.now()});
-    lichessSearch.letsAPlayerFollow();
+    lichessSearch.letsPlayerFollow();
     opensOnIris();
 
     await friends.follows('iris_moreau');
@@ -602,7 +602,7 @@ describe('following a player found on Lichess', () => {
   });
 
   test('should follow one player at a time while Lichess answers', async () => {
-    const follow = lichessSearch.holdsTheFollow();
+    const follow = lichessSearch.holdsFollow();
     opensOnIris();
     await friends.follows('iris_moreau');
 
@@ -642,7 +642,7 @@ describe('following a player found on Lichess', () => {
 
   test('should say Lichess is busy when it asked for a rest before the follow', async () => {
     lichessSearch.ratingsAreRefused(429);
-    const asked = lichessSearch.letsAPlayerFollow();
+    const asked = lichessSearch.letsPlayerFollow();
     opensOnIris();
 
     await friends.follows('iris_moreau');
@@ -683,7 +683,7 @@ describe('asking Lichess for leave to follow players', () => {
   });
 
   test('should come at the first Follow, which sends nothing', async () => {
-    const asked = lichessSearch.letsAPlayerFollow();
+    const asked = lichessSearch.letsPlayerFollow();
     const {leftFor} = opensAs(twoPermissions, searchedFor('iris'));
     await friends.followButton('iris_moreau');
     expect(friends.approvalIfAny()).toBeNull();
@@ -707,7 +707,7 @@ describe('asking Lichess for leave to follow players', () => {
   });
 
   test('should bring the player back to their search, to press Follow again', async () => {
-    const asked = lichessSearch.letsAPlayerFollow();
+    const asked = lichessSearch.letsPlayerFollow();
     signIn.answers();
     signIn.accessTaken();
     const {leftFor, closes, browser, page} = opensAs(twoPermissions, searchedFor('iris'));

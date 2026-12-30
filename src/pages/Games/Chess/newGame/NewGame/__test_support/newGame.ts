@@ -86,12 +86,12 @@ export const newGame = {
     await userEvent.tripleClick(await friendField());
     await userEvent.keyboard(name);
   },
-  goesToTheFriendField: async (): Promise<void> => userEvent.click(await friendField()),
-  leavesTheFriendField: (): Promise<void> => userEvent.tab(),
+  goesToFriendField: async (): Promise<void> => userEvent.click(await friendField()),
+  leavesFriendField: (): Promise<void> => userEvent.tab(),
   challengeButton,
   challengeIfAny: async (): Promise<HTMLElement | null> =>
     within(await card()).queryByRole('button', {name: 'Challenge'}),
-  clearsTheFriend: async (): Promise<void> => userEvent.clear(await friendField()),
+  clearsFriend: async (): Promise<void> => userEvent.clear(await friendField()),
   challenges: async (): Promise<void> => userEvent.click(await challengeButton()),
   gameLinkIfAny: (): HTMLElement | null => screen.queryByRole('link', {name: 'Go to the game.'}),
   gameLinkSaid: async (): Promise<HTMLElement> =>

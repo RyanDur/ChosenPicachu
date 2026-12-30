@@ -9,9 +9,9 @@ const status = (): HTMLElement => within(dialog()).getByRole('status');
 const sendControl = (): HTMLElement => within(dialog()).getByRole('button', {name: 'Send'});
 const cancelControl = (): HTMLElement => within(dialog()).getByRole('button', {name: 'Cancel'});
 
-const entersOn = async (control: HTMLElement, tabsFromTheNote: number): Promise<void> => {
+const entersOn = async (control: HTMLElement, tabsFromNote: number): Promise<void> => {
   await userEvent.click(note());
-  await userEvent.keyboard('{Tab}'.repeat(tabsFromTheNote));
+  await userEvent.keyboard('{Tab}'.repeat(tabsFromNote));
   if (document.activeElement !== control) throw new Error(`Tab has not reached ${control.textContent}`);
   await userEvent.keyboard('{Enter}');
 };
@@ -35,13 +35,13 @@ export const feedback = {
   },
   startNewLine: async (): Promise<void> => userEvent.type(note(), '{Shift>}{Enter}{/Shift}'),
   wayToReach,
-  leaveAWayToReach: async (address: string): Promise<void> => userEvent.type(wayToReach(), address),
-  changeTheWayToReach: async (address: string): Promise<void> => {
+  leaveWayToReach: async (address: string): Promise<void> => userEvent.type(wayToReach(), address),
+  changeWayToReach: async (address: string): Promise<void> => {
     await userEvent.clear(wayToReach());
     await userEvent.type(wayToReach(), address);
   },
   send: async (): Promise<void> => userEvent.type(note(), '{Enter}'),
-  sendFromTheWayToReach: async (): Promise<void> => userEvent.type(wayToReach(), '{Enter}'),
+  sendFromWayToReach: async (): Promise<void> => userEvent.type(wayToReach(), '{Enter}'),
   sendFromSend: (): Promise<void> => entersOn(sendControl(), 3),
   cancelByEnter: (): Promise<void> => entersOn(cancelControl(), 2),
   sendControl,
@@ -61,6 +61,6 @@ export const feedback = {
   }),
   noteOnGitHubBesideFeedback: (): Promise<HTMLElement> => screen.findByRole('link', {name: 'Read it on GitHub'}),
   noteOnGitHubIfAny: (): HTMLElement | null => screen.queryByRole('link', {name: 'Read it on GitHub'}),
-  noteOnGitHubFromTheDialog: (): Promise<HTMLElement> =>
+  dialogGitHubLink: (): Promise<HTMLElement> =>
     within(status()).findByRole('link', {name: 'Read it on GitHub'})
 };

@@ -21,8 +21,8 @@ const groupingSteps = 5;
 const noted = ['a note', 'when it runs'];
 const bucketsPage = chartPageAt('group-trades-into-buckets');
 const closedConnectionPage = chartPageAt('group-trades-into-buckets', '?demos-connection=closed');
-const atTheStart = '8 trades so far, in 3 live buckets. Each trade changes the newest bucket, and the shapes follow.';
-const onceAMinuteBegins = '9 trades so far, in 4 live buckets. Each trade changes the newest bucket, and the shapes '
+const startingWords = '8 trades so far, in 3 live buckets. Each trade changes the newest bucket, and the shapes follow.';
+const newMinuteWords = '9 trades so far, in 4 live buckets. Each trade changes the newest bucket, and the shapes '
   + 'follow.';
 
 beforeEach(() => {
@@ -37,7 +37,7 @@ describe('the chart, drawn by the feed', () => {
   test('counts the trades so far and the live buckets they fill', async () => {
     render(<TestApp at={bucketsPage}/>);
 
-    expect(await tradeBucketsPart.result()).toHaveTextContent(atTheStart);
+    expect(await tradeBucketsPart.result()).toHaveTextContent(startingWords);
   });
 
   test('with the connection open, counts each trade as it arrives', async () => {
@@ -46,7 +46,7 @@ describe('the chart, drawn by the feed', () => {
 
     await tradeBucketsPart.wait(feedPauseMilliseconds * 2);
 
-    expect(await tradeBucketsPart.result()).toHaveTextContent(onceAMinuteBegins);
+    expect(await tradeBucketsPart.result()).toHaveTextContent(newMinuteWords);
   });
 
   test('while the connection is closed, holds still as time passes', async () => {
@@ -55,7 +55,7 @@ describe('the chart, drawn by the feed', () => {
 
     await tradeBucketsPart.wait(feedPauseMilliseconds * 2);
 
-    expect(await tradeBucketsPart.result()).toHaveTextContent(atTheStart);
+    expect(await tradeBucketsPart.result()).toHaveTextContent(startingWords);
   });
 
   test('with the connection open, the drawing changes as trades arrive', async () => {
@@ -78,10 +78,10 @@ describe('the chart, drawn by the feed', () => {
 
   test('a trade in the newest minute changes only the newest bucket', async () => {
     render(<TestApp at={closedConnectionPage}/>);
-    await tradeBucketsPart.bringTheNextMessage(4);
+    await tradeBucketsPart.bringNextMessage(4);
     await tradeBucketsPart.drawingSays(/^lowest close: 95\. /);
 
-    await tradeBucketsPart.bringTheNextMessage();
+    await tradeBucketsPart.bringNextMessage();
 
     expect(await tradeBucketsPart.drawingSays(/^lowest close: 97\. /)).toBeInTheDocument();
     expect(await tradeBucketsPart.result()).toHaveTextContent(/^12 trades so far, in 5 live buckets\./);
@@ -90,9 +90,9 @@ describe('the chart, drawn by the feed', () => {
   test('brings one message for each press while the connection is closed', async () => {
     render(<TestApp at={closedConnectionPage}/>);
 
-    await tradeBucketsPart.bringTheNextMessage(2);
+    await tradeBucketsPart.bringNextMessage(2);
 
-    expect(await tradeBucketsPart.result()).toHaveTextContent(onceAMinuteBegins);
+    expect(await tradeBucketsPart.result()).toHaveTextContent(newMinuteWords);
   });
 
   test('keeps the reader’s choice of the connection in the address', async () => {
@@ -166,12 +166,12 @@ describe('the group trades into buckets part', () => {
   test('tells a screen reader what the CSS is when the reader chooses another chart', async () => {
     render(<TestApp at={bucketsPage}/>);
     const cssBefore = await tradeBucketsPart.cssLine();
-    const onThePriceLine = cssBefore.textContent;
+    const priceLineCss = cssBefore.textContent;
 
     await chartDial.choose('candles');
 
     expect(await tradeBucketsPart.cssLine()).toBe(cssBefore);
-    expect(cssBefore.textContent).not.toBe(onThePriceLine);
+    expect(cssBefore.textContent).not.toBe(priceLineCss);
   });
 
   test('draws the chart the reader chose', async () => {
@@ -226,7 +226,7 @@ describe('the group trades into buckets part', () => {
   test('draws each trade the reader brings into the chosen chart', async () => {
     render(<TestApp at={chartPageAt('group-trades-into-buckets', '?demos-builds=pie&demos-connection=closed')}/>);
 
-    await tradeBucketsPart.bringTheNextMessage(2);
+    await tradeBucketsPart.bringNextMessage(2);
 
     expect(await tradeBucketsPart.drawingSays('83% bought, 15 bitcoin')).toBeInTheDocument();
   });
@@ -336,7 +336,7 @@ describe('the listing sends the reader back to part 1', () => {
   test('from the line’s join, where the points were worked out once', async () => {
     render(<TestApp at={bucketsPage}/>);
 
-    await tradeBucketsPart.followInTheScript('part 1');
+    await tradeBucketsPart.followInScript('part 1');
 
     expect(await demosPage.findTitle('Draw the chart')).toBeVisible();
   });
@@ -344,7 +344,7 @@ describe('the listing sends the reader back to part 1', () => {
   test('from the bars’ places, where their numbers were worked out once', async () => {
     render(<TestApp at={chartPageAt('group-trades-into-buckets', '?demos-builds=candles')}/>);
 
-    await tradeBucketsPart.followInTheScript('part 1');
+    await tradeBucketsPart.followInScript('part 1');
 
     expect(await demosPage.findTitle('Draw the chart')).toBeVisible();
   });
@@ -352,7 +352,7 @@ describe('the listing sends the reader back to part 1', () => {
   test('from the pie’s swings, where their angles were worked out once', async () => {
     render(<TestApp at={chartPageAt('group-trades-into-buckets', '?demos-builds=pie')}/>);
 
-    await tradeBucketsPart.followInTheScript('part 1');
+    await tradeBucketsPart.followInScript('part 1');
 
     expect(await demosPage.findTitle('Draw the chart')).toBeVisible();
   });
@@ -362,7 +362,7 @@ describe('the pressure’s grouping glosses Maybe', () => {
   test('sends the reader to part 2, where Maybe is taught', async () => {
     render(<TestApp at={chartPageAt('group-trades-into-buckets', '?demos-builds=pressure')}/>);
 
-    await tradeBucketsPart.followInTheScript('part 2');
+    await tradeBucketsPart.followInScript('part 2');
 
     expect(await demosPage.findTitle('Open a socket')).toBeVisible();
   });
@@ -372,7 +372,7 @@ describe('the bars’ places gloss component', () => {
   test('sends the reader to the z-index part that teaches it', async () => {
     render(<TestApp at={chartPageAt('group-trades-into-buckets', '?demos-builds=candles')}/>);
 
-    await tradeBucketsPart.followInTheScript('Why the popover wins');
+    await tradeBucketsPart.followInScript('Why the popover wins');
 
     expect(await appAddress.movedOnFrom(chartPageAt('group-trades-into-buckets', '?demos-builds=candles')))
       .toBe(demosAt('z-index/why-the-popover-wins', '?demos-builds=candles'));
@@ -393,7 +393,7 @@ describe('the shapes handed to the drawing gloss context', () => {
   test('with the candles chosen, sends the reader to the z-index part that teaches it', async () => {
     render(<TestApp at={chartPageAt('group-trades-into-buckets', '?demos-builds=candles')}/>);
 
-    await tradeBucketsPart.followInTheScript('context');
+    await tradeBucketsPart.followInScript('context');
 
     expect(await demosPage.findTitle('Let’s build this feature')).toBeVisible();
   });
@@ -401,7 +401,7 @@ describe('the shapes handed to the drawing gloss context', () => {
   test('with the pressure chosen, sends the reader to the z-index part that teaches it', async () => {
     render(<TestApp at={chartPageAt('group-trades-into-buckets', '?demos-builds=pressure')}/>);
 
-    await tradeBucketsPart.followInTheScript('context');
+    await tradeBucketsPart.followInScript('context');
 
     expect(await demosPage.findTitle('Let’s build this feature')).toBeVisible();
   });
@@ -499,7 +499,7 @@ describe('what a screen reader hears', () => {
   test('what the feed kept, when the reader brings a message', async () => {
     render(<TestApp at={closedConnectionPage}/>);
 
-    await tradeBucketsPart.bringTheNextMessage();
+    await tradeBucketsPart.bringNextMessage();
 
     expect(await tradeBucketsPart.feedAnnouncement()).toHaveTextContent(/^10 messages so far: /);
   });

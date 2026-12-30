@@ -215,13 +215,13 @@ describe('the list that makes room', () => {
   test('should mark something in its script when the list makes room as we hover', async () => {
     render(<TestApp at={demosAt(reorderTimingAt)}/>);
 
-    expect(await reorderTimingExhibit.marksInTheScript()).not.toEqual([]);
+    expect(await reorderTimingExhibit.marksInScript()).not.toEqual([]);
   });
 
   test('should mark something in its script when the list makes room on the drop', async () => {
     render(<TestApp at={demosAt(reorderTimingAt, '?demos-makes-room=drop')}/>);
 
-    expect(await reorderTimingExhibit.marksInTheScript()).not.toEqual([]);
+    expect(await reorderTimingExhibit.marksInScript()).not.toEqual([]);
   });
 
   test('should link its working code to the crossing and to the reducer that trades the items, on GitHub', async () => {

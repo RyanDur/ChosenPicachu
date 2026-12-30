@@ -44,7 +44,7 @@ describe('a popover that closes on Back and past a phone', () => {
 
     page.goesThroughHistoryTo('/');
 
-    await waitFor(() => expect(closingPopovers.closingsOfTheOneWithoutItsElement()).toHaveTextContent('1'));
+    await waitFor(() => expect(closingPopovers.elementlessClosingsStatus()).toHaveTextContent('1'));
     expect(closingPopovers.elementlessStatus()).toHaveTextContent('settled');
   });
 
@@ -68,6 +68,6 @@ describe('a popover that closes on Back and past a phone', () => {
     page.goesThroughHistoryTo('/');
 
     await waitFor(() => expect(closingPopovers.isKeptPopoverOpen()).toBe(false));
-    expect(closingPopovers.closingsOfTheOneRefused()).toHaveTextContent('0');
+    expect(closingPopovers.refusedClosingsStatus()).toHaveTextContent('0');
   });
 });

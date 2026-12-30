@@ -96,7 +96,7 @@ describe('why 9999 still loses, on its own page', () => {
   test('should keep Z-index as the current tab', async () => {
     render(<TestApp at={demosAt(nestedContextPath)}/>);
 
-    expect(await demoTabs.currentButNotThePage()).toEqual(['Z-index']);
+    expect(await demoTabs.currentButNotPage()).toEqual(['Z-index']);
   });
 });
 

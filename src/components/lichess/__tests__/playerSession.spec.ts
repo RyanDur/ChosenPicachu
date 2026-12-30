@@ -94,7 +94,7 @@ describe('listing games when Lichess refuses a sign-in and another tab has signe
 
 const both = ['board:play', 'follow:read'];
 
-const onlyTheNewSignIn = (answer: () => Response) => ({request}: {readonly request: Request}): Response =>
+const answersNewSignIn = (answer: () => Response) => ({request}: {readonly request: Request}): Response =>
   request.headers.get('authorization') === 'Bearer lio_new' ? answer() : new HttpResponse(null, {status: 401});
 
 const signedInAgainElsewhere = () => {
@@ -107,7 +107,7 @@ const signedInAgainElsewhere = () => {
 
 describe('asking about friends when Lichess refuses a sign-in and another tab has kept a newer one', () => {
   test('should list who the player follows', async () => {
-    server.use(http.get(`${lichess}/api/rel/following`, onlyTheNewSignIn(() =>
+    server.use(http.get(`${lichess}/api/rel/following`, answersNewSignIn(() =>
       followedPlayers.linesOf([followedPlayers.someone('marco_egret', 1611)]))));
 
     const listed = await signedInAgainElsewhere().listsFriends({lichess, leaving: new AbortController().signal}).value;
@@ -116,7 +116,7 @@ describe('asking about friends when Lichess refuses a sign-in and another tab ha
   });
 
   test('should say when the two last played', async () => {
-    server.use(http.get(`${lichess}/api/games/user/:name`, onlyTheNewSignIn(() =>
+    server.use(http.get(`${lichess}/api/games/user/:name`, answersNewSignIn(() =>
       followedPlayers.linesOf([{id: 'iet0Heir', lastMoveAt: 1700000000000}]))));
 
     const played = await signedInAgainElsewhere()
@@ -230,19 +230,19 @@ describe('the chat of a game against a person', () => {
     playersAccess.keptByAnotherTab({browser}, 'Ryan_D', 'lio_old');
     const news: GameNews[] = [];
     const told = (heard: GameNews): void => void news.push(heard);
-    const opensInATab = async (time: number) => {
+    const opensInTab = async (time: number) => {
       const leaves = tabPlayerSession(browser.tab()).followsGame({lichess, id: 'Xe0KZgVJ', shown: () => []}, told);
       onTestFinished(leaves);
       const stream = await streams.opens(time);
       stream.sends(lichessGame.full('', {opponent: lichessGame.person}));
       return {leaves, stream};
     };
-    const {leaves, stream} = await opensInATab(1);
+    const {leaves, stream} = await opensInTab(1);
     await vi.waitFor(() => expect(asked).toHaveLength(1));
-    return {asked, chat, stream, news, leaves, opensInALaterTab: () => opensInATab(2)};
+    return {asked, chat, stream, news, leaves, opensInLaterTab: () => opensInTab(2)};
   };
 
-  const hearsALineAndAMove = async ({stream, news}: Awaited<ReturnType<typeof opens>>): Promise<void> => {
+  const hearsLineAndMove = async ({stream, news}: Awaited<ReturnType<typeof opens>>): Promise<void> => {
     stream.sends(lichessChat.said('iris_mori', 'hi'));
     stream.sends(lichessGame.state('e2e4'));
     await vi.waitFor(() => expect(news.filter(({type}) => type === 'position')).toHaveLength(2));
@@ -260,7 +260,7 @@ describe('the chat of a game against a person', () => {
   test('should not be asked for on a child’s account', async () => {
     const opened = await opens(() => HttpResponse.json({username: 'Ryan_D', kid: true}));
 
-    await hearsALineAndAMove(opened);
+    await hearsLineAndMove(opened);
 
     expect(opened.chat.tokens).toEqual([]);
     expect(opened.news.map(({type}) => type)).not.toContain('chat');
@@ -270,7 +270,7 @@ describe('the chat of a game against a person', () => {
   test('should not be asked for while Lichess has not said whether the account is a child’s', async () => {
     const opened = await opens(() => HttpResponse.error());
 
-    await hearsALineAndAMove(opened);
+    await hearsLineAndMove(opened);
 
     await vi.waitFor(() => expect(opened.asked).toHaveLength(2));
     expect(opened.chat.tokens).toEqual([]);
@@ -279,7 +279,7 @@ describe('the chat of a game against a person', () => {
   test('should be asked for at the next line, once Lichess says the account is not a child’s', async () => {
     const opened = await opens(() => HttpResponse.error(), () => HttpResponse.json({username: 'Ryan_D'}));
 
-    await hearsALineAndAMove(opened);
+    await hearsLineAndMove(opened);
 
     await vi.waitFor(() => expect(opened.chat.tokens).toHaveLength(1));
   });
@@ -289,7 +289,7 @@ describe('the chat of a game against a person', () => {
     await opened.chat.goesSilent(1);
     await vi.waitFor(() => expect(opened.news).toContainEqual({type: 'chat', lines: [], missing: 'silent'}));
 
-    await hearsALineAndAMove(opened);
+    await hearsLineAndMove(opened);
 
     await vi.waitFor(() => expect(opened.chat.tokens).toHaveLength(2));
     expect(opened.asked).toEqual(['Bearer lio_old']);
@@ -300,7 +300,7 @@ describe('the chat of a game against a person', () => {
     await opened.chat.answers(1, []);
     opened.leaves();
 
-    await opened.opensInALaterTab();
+    await opened.opensInLaterTab();
 
     await vi.waitFor(() => expect(opened.chat.tokens).toHaveLength(2));
     expect(opened.asked).toEqual(['Bearer lio_old']);
@@ -315,7 +315,7 @@ describe('the chat of a game against a person', () => {
   test('should tell a line as it arrives, saying why earlier ones may be missing, while Lichess has not said whose account it is', async () => {
     const opened = await opens(() => HttpResponse.error());
 
-    await hearsALineAndAMove(opened);
+    await hearsLineAndMove(opened);
 
     await vi.waitFor(() => expect(opened.news)
       .toContainEqual({type: 'chat', lines: [chatLines.said('opponent', 'hi')], missing: 'silent'}));

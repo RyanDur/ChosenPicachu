@@ -2,7 +2,7 @@ import {failure, tryCatch} from '@ryandur/sand';
 import {freshBrowser, type FreshBrowser} from '@__test_support/freshBrowser';
 import {storageRefusal} from '..';
 
-const keepsAWord = (browser: FreshBrowser) =>
+const keepsWord = (browser: FreshBrowser) =>
   tryCatch(() => browser.tab().localStorage.setItem('word', 'hello'), storageRefusal.from).inspect();
 
 describe('why the browser’s storage refused something', () => {
@@ -10,13 +10,13 @@ describe('why the browser’s storage refused something', () => {
     const browser = freshBrowser();
     browser.fillsUp();
 
-    expect(keepsAWord(browser)).toEqual(failure('full').inspect());
+    expect(keepsWord(browser)).toEqual(failure('full').inspect());
   });
 
   test('should be that it is blocked when the browser lets the page keep nothing', () => {
     const browser = freshBrowser();
     browser.blocksStorage();
 
-    expect(keepsAWord(browser)).toEqual(failure('blocked').inspect());
+    expect(keepsWord(browser)).toEqual(failure('blocked').inspect());
   });
 });

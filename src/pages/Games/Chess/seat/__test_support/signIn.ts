@@ -19,9 +19,9 @@ type Visit = {
   readonly page: Tab;
   readonly leftFor: () => readonly string[];
   readonly closes: () => void;
-  readonly goesToTheBackground: () => void;
+  readonly goesToBackground: () => void;
   readonly visitsAgain: (at: string) => Visit;
-  readonly visitsInANewTab: (at: string) => Visit;
+  readonly visitsInNewTab: (at: string) => Visit;
 };
 
 type TabVariant = (page: Tab) => Tab;
@@ -33,7 +33,7 @@ const notSecure: TabVariant = page => ({
   ...page, crypto: {getRandomValues: bytes => page.crypto.getRandomValues(bytes)}
 });
 
-const onAPhone: TabVariant = page => {
+const phoneVariant: TabVariant = page => {
   page.turnsInto('phone');
   return page;
 };
@@ -69,9 +69,9 @@ const visits = (at: string, browser: FreshBrowser, page: Tab, cameFrom?: string)
     leftFor: () => page.wentTo().slice(leftBefore),
     closes: unmount,
     // each tab has a document of its own, and a spec has one for them all
-    goesToTheBackground: () => shown.remove(),
+    goesToBackground: () => shown.remove(),
     visitsAgain: next => visits(next, browser, page),
-    visitsInANewTab: next => visits(next, browser, browser.tab())
+    visitsInNewTab: next => visits(next, browser, browser.tab())
   };
 };
 
@@ -102,7 +102,7 @@ const accessAskedFor = (): Record<string, string>[] => {
 const answersWith = (status: number): void =>
   server.use(http.post(`${environment.lichessDomain}/api/token`, () => new HttpResponse(null, {status})));
 
-const keepsThePlayerWaiting = (): void =>
+const keepsPlayerWaiting = (): void =>
   server.use(http.post(`${environment.lichessDomain}/api/token`, async () => {
     await delay('infinite');
     return new HttpResponse(null);
@@ -122,7 +122,7 @@ const holdsItsAnswer = (name = 'Ryan_D') => {
   }};
 };
 
-const keepsTheNameBack = (): void => {
+const keepsNameBack = (): void => {
   answers();
   server.use(http.get(`${environment.lichessDomain}/api/account`, async () => {
     await delay('infinite');
@@ -173,7 +173,7 @@ const leaves = async (at: string, keep = false, browser = siteBrowser(), asksToS
   return {address: new URL(leftFor()[0]), browser, page};
 };
 
-const leftBeforeThePublish = (from: string): Trip => {
+const leftBeforePublish = (from: string): Trip => {
   const browser = siteBrowser();
   const page = browser.tab();
   page.sessionStorage.setItem('lichess-round-trip', JSON.stringify({
@@ -203,10 +203,10 @@ const signsIn = async (keep = false) => {
   return visit;
 };
 
-const keepsTheAccess = (): void =>
+const keepsAccess = (): void =>
   server.use(http.delete(`${environment.lichessDomain}/api/token`, () => HttpResponse.error()));
 
-const leavesTheAccessUnanswered = (): void =>
+const leavesAccessUnanswered = (): void =>
   server.use(http.delete(`${environment.lichessDomain}/api/token`, async () => {
     await delay('infinite');
     return new HttpResponse(null);
@@ -217,7 +217,7 @@ const isKeptIn = (browser: FreshBrowser): boolean => has(browser.tab().localStor
 const signsOutInAnotherTab = ({browser}: {readonly browser: FreshBrowser}): void =>
   browser.tab().localStorage.removeItem('lichess-sign-in');
 
-const opensTheAccount = async (name = 'Ryan_D'): Promise<void> =>
+const opensAccount = async (name = 'Ryan_D'): Promise<void> =>
   userEvent.click(await player(name));
 
 const chooses = async (words: string): Promise<void> =>
@@ -229,23 +229,23 @@ const address = (): string => ['url path', 'url search', 'url fragment']
 const reaches = (at: string): Promise<void> => waitFor(() => expect(address()).toBe(at));
 
 export const signIn = {
-  siteBrowser, gamesAt, gamesAfter, asItIs, notSecure, onAPhone, drawsBlack,
+  siteBrowser, gamesAt, gamesAfter, asItIs, notSecure, phoneVariant, drawsBlack,
   keepsNothing: blockedStorage.altogether,
-  keepsOnlyForTheTab: blockedStorage.onTheComputer, keepsNothingMore: blockedStorage.whenWriting,
+  keepsOnlyForTab: blockedStorage.localOnly, keepsNothingMore: blockedStorage.whenWriting,
   forgetsNothing: blockedStorage.whenRemoving,
-  answers, accessAskedFor, answersWith, keepsThePlayerWaiting, keepsTheNameBack,
-  isOutOfReach, opener, openerIfAny, opens, dialog, keptBox, goesOn, leaves, leftBeforeThePublish,
+  answers, accessAskedFor, answersWith, keepsPlayerWaiting, keepsNameBack,
+  isOutOfReach, opener, openerIfAny, opens, dialog, keptBox, goesOn, leaves, leftBeforePublish,
   comesBack, comesBackAfter, goesTo, holdsItsAnswer,
   asksToBeKept, asksNotToBeKept, cancels, accessNote,
-  signsIn, accessTaken: playersAccess.taken, keepsTheAccess, leavesTheAccessUnanswered,
+  signsIn, accessTaken: playersAccess.taken, keepsAccess, leavesAccessUnanswered,
   keptByAnotherTab: playersAccess.keptByAnotherTab, signsOutInAnotherTab, isKeptIn,
-  opensTheAccount,
+  opensAccount,
   signsOut: (): Promise<void> => chooses('Sign out'),
   signsOutOfBoth: (): Promise<void> => chooses('Sign out, then go to Lichess'),
   signedInLine: (): string | null => screen.getByText(/^Signed in with Lichess as/).textContent,
   player,
   saysIfAny: (words: string): HTMLElement | null => screen.queryByText(words),
   says: (words: string): Promise<HTMLElement> => screen.findByText(words),
-  saysInTheDialog: (words: string): Promise<HTMLElement> => within(dialog()).findByText(words),
+  saysInDialog: (words: string): Promise<HTMLElement> => within(dialog()).findByText(words),
   address, reaches
 };

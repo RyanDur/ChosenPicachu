@@ -23,7 +23,7 @@ const secondPiece = museumResponses.aic.allArt.data[1];
 
 const aicArtPieceResponse = museumResponses.aic.pieceAnswer(firstPiece);
 
-type LoadingSigns = {whileAsked: number; onceHung: number; onceTheOtherMuseumAnswers: number};
+type LoadingSigns = {whileAsked: number; onceHung: number; onceOtherMuseumAnswers: number};
 
 const pageIn = (address: string): number =>
   Number(siteLinks.searchOf(address).get('gallery-page') ?? openingChoices.page);
@@ -43,7 +43,7 @@ const loadingSignsWhileOpening = async (address: string): Promise<LoadingSigns> 
 
   vamAnswers();
   await artGalleryPage.museumAppears('The Victoria and Albert Museum');
-  return {whileAsked, onceHung, onceTheOtherMuseumAnswers: artGallery.loadingSigns().length};
+  return {whileAsked, onceHung, onceOtherMuseumAnswers: artGallery.loadingSigns().length};
 };
 
 describe('The gallery.', () => {
@@ -294,14 +294,14 @@ describe('The gallery.', () => {
     await artGallery.framesAppear();
     await artGalleryPage.opensSettings();
 
-    const beforeTheWords = appAddress.shown();
+    const addressBeforeWords = appAddress.shown();
 
     await artGalleryPage.typeInSettingsAndLeave('wat');
 
     await artGalleryPage.sendPageInSettings(2);
     await waitFor(() => expect(appAddress.search()).toHaveTextContent(/(^|[?&])gallery-page=2(&|$)/));
     await appAddress.back();
-    await waitFor(() => expect(appAddress.shown()).toBe(beforeTheWords));
+    await waitFor(() => expect(appAddress.shown()).toBe(addressBeforeWords));
   });
 
   test('a museum chosen in the gallery settings opens on its first page', async () => {
@@ -531,15 +531,15 @@ describe('The gallery.', () => {
 
   test('the gallery settings open on the address\'s words after Back from a search made there', async () => {
     standInMuseums.aic.answersEveryPage(museumResponses.aic.allArt);
-    const beforeTheSearch = `${Paths.artGallery}?gallery-tab=aic`;
+    const addressBeforeSearch = `${Paths.artGallery}?gallery-tab=aic`;
     const tab = freshBrowser().tab();
-    render(<TestApp cameFrom={Paths.home} at={beforeTheSearch} page={tab}/>);
+    render(<TestApp cameFrom={Paths.home} at={addressBeforeSearch} page={tab}/>);
     await artGallery.framesAppear();
     await artGalleryPage.opensSettings();
     await artGalleryPage.searchInSettings('lilies');
     await waitFor(() => expect(appAddress.search()).toHaveTextContent('gallery-search=lilies'));
 
-    tab.goesThroughHistoryTo(beforeTheSearch);
+    tab.goesThroughHistoryTo(addressBeforeSearch);
     await appAddress.back();
     await waitFor(() => expect(artGalleryPage.settingsIfOpen()).not.toBeInTheDocument());
     await artGalleryPage.opensSettings();
@@ -555,7 +555,7 @@ describe('The gallery.', () => {
     await artGalleryPage.opensSettings();
     await artGalleryPage.typePageInSettings('2');
 
-    await artGalleryPage.leavesTheField();
+    await artGalleryPage.leavesField();
 
     await waitFor(() => expect(appAddress.search()).toHaveTextContent(/(^|[?&])gallery-page=2(&|$)/));
     expect(artGalleryPage.settings()).toBeInTheDocument();
@@ -568,7 +568,7 @@ describe('The gallery.', () => {
     await artGalleryPage.opensSettings();
     await artGalleryPage.moveIntoPageInSettings();
 
-    await artGalleryPage.leavesTheField();
+    await artGalleryPage.leavesField();
 
     expect(artGalleryPage.pageInSettings()).not.toHaveFocus();
     await appAddress.back();
@@ -594,14 +594,14 @@ describe('The gallery.', () => {
     render(<TestApp cameFrom={Paths.home} at={`${Paths.artGallery}?gallery-tab=aic`} pageHasFocus={() => true}/>);
     await artGallery.framesAppear();
     await artGalleryPage.opensSettings();
-    const beforeThePage = appAddress.shown();
+    const addressBeforePage = appAddress.shown();
 
     await artGalleryPage.typePageInSettings('12');
 
-    await artGalleryPage.leavesTheField();
+    await artGalleryPage.leavesField();
     await waitFor(() => expect(appAddress.search()).toHaveTextContent(/(^|[?&])gallery-page=12(&|$)/));
     await appAddress.back();
-    await waitFor(() => expect(appAddress.shown()).toBe(beforeThePage));
+    await waitFor(() => expect(appAddress.shown()).toBe(addressBeforePage));
   });
 
   test('a page sent with Enter in the gallery settings keeps the focus in the page field', async () => {
@@ -676,7 +676,7 @@ describe('The gallery.', () => {
     await artGalleryPage.opensSettings();
     await artGalleryPage.typePageInSettings('999999');
 
-    await artGalleryPage.leavesTheField();
+    await artGalleryPage.leavesField();
 
     expect(artGalleryPage.pageInSettings()).toHaveValue(3);
     expect(appAddress.search()).toHaveTextContent(/(^|[?&])gallery-page=3(&|$)/);
@@ -694,7 +694,7 @@ describe('The gallery.', () => {
     wallArrives();
     await artGallery.framesAppear();
 
-    await artGalleryPage.leavesTheField();
+    await artGalleryPage.leavesField();
 
     expect(artGalleryPage.pageInSettings()).toHaveValue(museumResponses.aic.allArt.pagination.total_pages);
   });
@@ -834,12 +834,12 @@ describe('The gallery.', () => {
 
   test('opened on a museum while another museum is still asked, the wall is the one thing loading, and stays the only one', async () => {
     expect(await loadingSignsWhileOpening(`${Paths.artGallery}?gallery-tab=aic`))
-      .toEqual({whileAsked: 1, onceHung: 0, onceTheOtherMuseumAnswers: 0});
+      .toEqual({whileAsked: 1, onceHung: 0, onceOtherMuseumAnswers: 0});
   });
 
   test('opened on a link to a museum’s page 2 while another museum is still asked, the wall is the one thing loading, and stays the only one', async () => {
     expect(await loadingSignsWhileOpening(`${Paths.artGallery}?gallery-tab=aic&gallery-page=2`))
-      .toEqual({whileAsked: 1, onceHung: 0, onceTheOtherMuseumAnswers: 0});
+      .toEqual({whileAsked: 1, onceHung: 0, onceOtherMuseumAnswers: 0});
   });
 
   test('switching museums while another is still asked keeps one thing loading until the new wall is hung', async () => {

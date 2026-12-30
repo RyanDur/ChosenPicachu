@@ -201,7 +201,7 @@ describe('the frame in Vanilla', () => {
     async () => {
       await tellsFrameChoices();
 
-      expect(stillTable.inThePage()).toBeInTheDocument();
+      expect(stillTable.pageTable()).toBeInTheDocument();
     });
 
   test('should show the frame in place of the table it drew a second after it loads, though the frame never says it has applied the reader’s choices',
@@ -210,25 +210,25 @@ describe('the frame in Vanilla', () => {
 
       await heldClock.moves(1000);
 
-      await waitFor(() => expect(stillTable.inThePage()).not.toBeInTheDocument());
+      await waitFor(() => expect(stillTable.pageTable()).not.toBeInTheDocument());
     });
 });
 
 describe('the story part 4 builds', () => {
-  const theStory = 'The trader can read the market in a table';
+  const storyWords = 'The trader can read the market in a table';
 
   test('should open the part on the story, before anything else under the part’s head', async () => {
     standInTradeHistory.keepsQuiet();
     render(<TestApp at={stillTablePage}/>);
 
-    expect(await partStory.firstUnderTheHead('Read the market in a table')).toBe(theStory);
+    expect(await partStory.firstUnderHead('Read the market in a table')).toBe(storyWords);
   });
 
   test('should name the card by the story, with the trader’s words', async () => {
     standInTradeHistory.keepsQuiet();
     render(<TestApp at={stillTablePage}/>);
 
-    expect(await partStory.card(theStory)).toEqual([
+    expect(await partStory.card(storyWords)).toEqual([
       'The story this part builds',
       'The trader can read the market in a table',
       'so that the measures they compare, for each period they look back over, are in one place.',
@@ -240,7 +240,7 @@ describe('the story part 4 builds', () => {
     async () => {
       standInTradeHistory.keepsQuiet();
       render(<TestApp at={stillTablePage}/>);
-      const card = await partStory.cardOf(theStory);
+      const card = await partStory.cardOf(storyWords);
 
       await partStory.pressOn(card);
 
@@ -263,7 +263,7 @@ describe('the story part 4 builds', () => {
     standInTradeHistory.keepsQuiet();
     render(<TestApp at={stillTablePage}/>);
 
-    await partStory.followFromTheExamples('examples');
+    await partStory.followFromExamples('examples');
 
     expect(await appAddress.movedOnFrom(stillTablePage))
       .toBe(demosAt('z-index/lets-build-this-feature', '?demos-world=react'));
@@ -309,7 +309,7 @@ describe('the story part 4 builds', () => {
     standInTradeHistory.keepsQuiet();
     render(<TestApp at={stillTablePage}/>);
 
-    expect(await partStory.lastBeforeTheFoot('Read the market in a table')).toBe('What we put in front of the trader');
+    expect(await partStory.lastBeforeFoot('Read the market in a table')).toBe('What we put in front of the trader');
   });
 
   test('should put the story and its examples before the table, and what we put in front of the trader after it',
@@ -317,8 +317,8 @@ describe('the story part 4 builds', () => {
       standInTradeHistory.keepsQuiet();
       render(<TestApp at={stillTablePage}/>);
 
-      expect(await partStory.inOrderAround('The table, standing still', theStory)).toEqual([
-        theStory,
+      expect(await partStory.inOrderAround('The table, standing still', storyWords)).toEqual([
+        storyWords,
         'How we will know it is done',
         'The table, standing still',
         'What we put in front of the trader'

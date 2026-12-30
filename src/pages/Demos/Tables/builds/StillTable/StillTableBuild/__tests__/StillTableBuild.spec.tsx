@@ -11,7 +11,7 @@ const search = '?demos-world=react&demos-numbers=set-1';
 const stillTablePage = demosAt('tables/the-still-table', search);
 const pressedTablePage = demosAt('tables/the-still-table', `${search}&demos-pressed=five-minutes,vwap`);
 
-const asksForANumber = 'A screen reader says: press a number in the table.';
+const numberRequest = 'A screen reader says: press a number in the table.';
 
 const spokenLine = (): HTMLElement => paragraphs.opening(/^A screen reader says:/);
 
@@ -57,7 +57,7 @@ describe('the number a reader presses in the still table', () => {
     await stillTable.press('last 5 minutes', 'vwap');
 
     expect(stillTable.cellAt('last 5 minutes', 'vwap')).toHaveFocus();
-    expect(spokenLine()).toHaveTextContent(asksForANumber);
+    expect(spokenLine()).toHaveTextContent(numberRequest);
   });
 
   test('should be written out as a screen reader says it', async () => {
@@ -96,7 +96,7 @@ describe('the number a reader presses in the still table', () => {
     expect(stillTable.cellAt('this minute', 'trades')).toHaveFocus();
     await numbersChoice.showOtherNumbers();
     await waitFor(() => expect(stillTable.numberAt('last 5 minutes', 'vwap')).toBe('$97,421.37'));
-    expect(spokenLine()).toHaveTextContent(asksForANumber);
+    expect(spokenLine()).toHaveTextContent(numberRequest);
 
     stillTable.section().focus();
     await stillTable.tabOn();
@@ -106,7 +106,7 @@ describe('the number a reader presses in the still table', () => {
 });
 
 describe('going Back past a number pressed in the still table', () => {
-  const pressedAnotherAfterChangingTheNumbers = async (): Promise<void> => {
+  const pressesAnotherAfterChange = async (): Promise<void> => {
     await waitFor(() => expect(spokenLine()).toHaveTextContent('A screen reader says: last 5 minutes, vwap, $97,405.66'));
     await numbersChoice.showOtherNumbers();
     await waitFor(() => expect(spokenLine()).toHaveTextContent('A screen reader says: last 5 minutes, vwap, $97,421.37'));
@@ -116,7 +116,7 @@ describe('going Back past a number pressed in the still table', () => {
 
   test('should say the number pressed before it again', async () => {
     render(<TestApp cameFrom="/" at={pressedTablePage}/>);
-    await pressedAnotherAfterChangingTheNumbers();
+    await pressesAnotherAfterChange();
 
     await appAddress.back();
 
@@ -127,7 +127,7 @@ describe('going Back past a number pressed in the still table', () => {
 
   test('should let the arrow keys move on from the number pressed before it', async () => {
     render(<TestApp cameFrom="/" at={pressedTablePage}/>);
-    await pressedAnotherAfterChangingTheNumbers();
+    await pressesAnotherAfterChange();
 
     await appAddress.back();
     await waitFor(() => expect(spokenLine())
@@ -147,7 +147,7 @@ describe('going Back past a number pressed in the still table', () => {
 
     await appAddress.back();
 
-    await waitFor(() => expect(spokenLine()).toHaveTextContent(asksForANumber));
+    await waitFor(() => expect(spokenLine()).toHaveTextContent(numberRequest));
   });
 
   test('should bring Tab to the first number when none was pressed before it', async () => {
@@ -157,7 +157,7 @@ describe('going Back past a number pressed in the still table', () => {
     await waitFor(() => expect(spokenLine()).toHaveTextContent('A screen reader says: this hour, trades, 755'));
 
     await appAddress.back();
-    await waitFor(() => expect(spokenLine()).toHaveTextContent(asksForANumber));
+    await waitFor(() => expect(spokenLine()).toHaveTextContent(numberRequest));
     stillTable.section().focus();
     await stillTable.tabOn();
 
@@ -166,7 +166,7 @@ describe('going Back past a number pressed in the still table', () => {
 
   test('should leave the focus outside the table when the reader has left it', async () => {
     render(<TestApp cameFrom="/" at={pressedTablePage}/>);
-    await pressedAnotherAfterChangingTheNumbers();
+    await pressesAnotherAfterChange();
 
     await appAddress.back();
 

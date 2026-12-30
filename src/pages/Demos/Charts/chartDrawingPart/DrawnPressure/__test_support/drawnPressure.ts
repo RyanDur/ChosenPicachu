@@ -18,8 +18,8 @@ export const drawnPressure = {
   startAgain: async (): Promise<void> =>
     userEvent.click(within(await exhibit()).getByRole('button', {name: 'start again'})),
   listed: async (): Promise<HTMLElement> => within(await exhibit()).getByText(/^bought, sold: /),
-  aboveTheLine: async (): Promise<HTMLElement> => within(await exhibit()).getByText(/^above the line: /),
-  belowTheLine: async (): Promise<HTMLElement> => within(await exhibit()).getByText(/^below the line: /),
+  textAboveLine: async (): Promise<HTMLElement> => within(await exhibit()).getByText(/^above the line: /),
+  textBelowLine: async (): Promise<HTMLElement> => within(await exhibit()).getByText(/^below the line: /),
   result: async (): Promise<HTMLElement> => within(await exhibit()).getByText(/^The tallest side is \d+ bitcoin, and/),
   htmlListing: async (): Promise<HTMLElement> => listings.headed(await exhibit(), listingHeadings.markup),
   workingCode: async (): Promise<(string | null)[][]> => listings.workingCode(await exhibit())

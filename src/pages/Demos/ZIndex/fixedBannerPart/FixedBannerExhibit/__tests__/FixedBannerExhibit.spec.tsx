@@ -10,20 +10,20 @@ const dismissal = 'Dismiss the banner';
 describe('the banner exhibit, in why a fixed banner still loses', () => {
   test('should mark the CSS once a bigger number arrives, where nothing was marked before', async () => {
     render(<TestApp at={demosAt(fixedBanner, '?demos-banner=moved-to-the-page')}/>);
-    expect(await fixedBannerExhibit.marksInTheCss()).toHaveLength(0);
+    expect(await fixedBannerExhibit.marksInCss()).toHaveLength(0);
 
     await fixedBannerExhibit.stepTo('3 · A bigger number arrives');
 
-    expect(await fixedBannerExhibit.marksInTheCss()).not.toHaveLength(0);
+    expect(await fixedBannerExhibit.marksInCss()).not.toHaveLength(0);
   });
 
   test('should mark another part of the HTML once a bigger number arrives', async () => {
     render(<TestApp at={demosAt(fixedBanner, '?demos-banner=moved-to-the-page')}/>);
-    const before = await fixedBannerExhibit.markedWordsInTheHtml();
+    const before = await fixedBannerExhibit.markedWordsInHtml();
 
     await fixedBannerExhibit.stepTo('3 · A bigger number arrives');
 
-    const after = await fixedBannerExhibit.markedWordsInTheHtml();
+    const after = await fixedBannerExhibit.markedWordsInHtml();
     expect(after).not.toHaveLength(0);
     expect(after).not.toEqual(before);
   });
@@ -99,20 +99,20 @@ describe('the banner exhibit, in why a fixed banner still loses', () => {
 
   test('should say somewhere else we meet the banner once a bigger number arrives', async () => {
     render(<TestApp at={demosAt(fixedBanner, '?demos-banner=moved-to-the-page')}/>);
-    const onThePage = (await fixedBannerExhibit.commonUse()).textContent;
+    const pageWords = (await fixedBannerExhibit.commonUse()).textContent;
 
     await fixedBannerExhibit.stepTo('3 · A bigger number arrives');
 
-    expect(await fixedBannerExhibit.commonUse()).not.toHaveTextContent(onThePage ?? '');
+    expect(await fixedBannerExhibit.commonUse()).not.toHaveTextContent(pageWords ?? '');
   });
 
   test('should say somewhere else we meet the banner once it moves to the page', async () => {
     render(<TestApp at={demosAt(fixedBanner)}/>);
-    const inACard = (await fixedBannerExhibit.commonUse()).textContent;
+    const cardWords = (await fixedBannerExhibit.commonUse()).textContent;
 
     await fixedBannerExhibit.stepTo('2 · Moved to the page');
 
-    expect(await fixedBannerExhibit.commonUse()).not.toHaveTextContent(inACard ?? '');
+    expect(await fixedBannerExhibit.commonUse()).not.toHaveTextContent(cardWords ?? '');
   });
 
   test('should open the banner exhibit on the step a copied address names', async () => {
@@ -148,19 +148,19 @@ describe('the banner exhibit, in why a fixed banner still loses', () => {
   test('should let Tab reach the banner’s dismiss button between Raise a banner and Open while the banner is written in card one', async () => {
     render(<TestApp at={demosAt(fixedBanner)}/>);
 
-    expect(await fixedBannerExhibit.tabsFromTheLittlePage(3)).toEqual(['Raise a banner', dismissal, 'Open']);
-    expect(await fixedBannerExhibit.buttonsOnTheLittlePage()).toEqual(['Raise a banner', dismissal, 'Open']);
+    expect(await fixedBannerExhibit.tabsFromLittlePage(3)).toEqual(['Raise a banner', dismissal, 'Open']);
+    expect(await fixedBannerExhibit.buttonsOnLittlePage()).toEqual(['Raise a banner', dismissal, 'Open']);
   });
 
   test('should let Tab reach the banner’s dismiss button last once the banner is moved to the page', async () => {
     render(<TestApp at={demosAt(fixedBanner, '?demos-banner=moved-to-the-page')}/>);
 
-    expect(await fixedBannerExhibit.tabsFromTheLittlePage(3)).toEqual(['Raise a banner', 'Open', dismissal]);
+    expect(await fixedBannerExhibit.tabsFromLittlePage(3)).toEqual(['Raise a banner', 'Open', dismissal]);
   });
 
   test('should let Tab reach the help button after the banner’s dismiss button once a bigger number arrives', async () => {
     render(<TestApp at={demosAt(fixedBanner, '?demos-banner=a-bigger-number-arrives')}/>);
 
-    expect(await fixedBannerExhibit.tabsFromTheLittlePage(4)).toEqual(['Raise a banner', 'Open', dismissal, 'Help · 10000']);
+    expect(await fixedBannerExhibit.tabsFromLittlePage(4)).toEqual(['Raise a banner', 'Open', dismissal, 'Help · 10000']);
   });
 });

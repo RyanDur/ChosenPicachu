@@ -83,7 +83,7 @@ describe('the lines of the tab’s pile', () => {
   test('should say where a moved line landed, and that the line now last is on top', async () => {
     render(<TestApp at="/?demos-pile=overlap"><PileExhibit/></TestApp>);
 
-    await pileExhibit.movesTheLineOf('Third', 'up');
+    await pileExhibit.movesLineOf('Third', 'up');
 
     expect(await pileExhibit.verdict()).toBe('Third’s line is now second of three. Second is on top. It comes last in the code.');
     expect(await pileExhibit.cardsDrawn()).toEqual(['First', 'Third', 'Second']);
@@ -92,7 +92,7 @@ describe('the lines of the tab’s pile', () => {
   test('should say which card is at the top once a line moves at the block step', async () => {
     render(<TestApp at="/"><PileExhibit/></TestApp>);
 
-    await pileExhibit.movesTheLineOf('First', 'down');
+    await pileExhibit.movesLineOf('First', 'down');
 
     expect(await pileExhibit.verdict()).toBe('First’s line is now second of three. Second is at the top and Third is at the bottom.');
   });
@@ -100,7 +100,7 @@ describe('the lines of the tab’s pile', () => {
   test('should leave the raised card on top when its line moves down', async () => {
     render(<TestApp at="/?demos-pile=z-index&demos-raised=first"><PileExhibit/></TestApp>);
 
-    await pileExhibit.movesTheLineOf('First', 'down');
+    await pileExhibit.movesLineOf('First', 'down');
 
     expect(await pileExhibit.verdict())
       .toBe('First’s line is now second of three. First is on top. Its z-index outranks the order in the code.');
@@ -133,7 +133,7 @@ describe('the lines of the tab’s pile', () => {
     render(<TestApp at="/?demos-pile=overlap"><PrerenderedPage><PileExhibit/></PrerenderedPage></TestApp>);
     await pageTakeover.happens();
 
-    await pileExhibit.movesTheLineOf('Third', 'up');
+    await pileExhibit.movesLineOf('Third', 'up');
 
     expect(await pileExhibit.verdict()).toMatch(/Second is on top\./);
     expect(await pileExhibit.cardsDrawn()).toEqual(['First', 'Third', 'Second']);
@@ -141,7 +141,7 @@ describe('the lines of the tab’s pile', () => {
 
   test('should go back to where they were on Back, and no longer say where one landed', async () => {
     render(<TestApp cameFrom="/" at="/?demos-pile=overlap"><PileExhibit/></TestApp>);
-    await pileExhibit.movesTheLineOf('Third', 'up');
+    await pileExhibit.movesLineOf('Third', 'up');
 
     await appAddress.back();
 
@@ -158,7 +158,7 @@ describe('the lines of the tab’s pile', () => {
   test('should write the order they are moved into to the address', async () => {
     render(<TestApp at="/?demos-pile=overlap"><PileExhibit/></TestApp>);
 
-    await pileExhibit.movesTheLineOf('Third', 'up');
+    await pileExhibit.movesLineOf('Third', 'up');
 
     await waitFor(() => expect(appAddress.search()).toHaveTextContent(/^\?demos-pile=overlap&demos-lines=first,third,second$/));
   });
@@ -168,7 +168,7 @@ describe('a card given a z-index in the tab’s pile', () => {
   test('should come to the top, and the page say why', async () => {
     render(<TestApp at="/?demos-pile=z-index"><PileExhibit/></TestApp>);
 
-    await pileExhibit.givesAZIndexByKeyboardTo('Second');
+    await pileExhibit.givesZIndexByKeyboardTo('Second');
 
     expect(await pileExhibit.verdict()).toBe('Second is on top. Its z-index outranks the order in the code.');
   });
@@ -176,26 +176,26 @@ describe('a card given a z-index in the tab’s pile', () => {
   test('should stay on top when its line is already last, its z-index and its place agreeing', async () => {
     render(<TestApp at="/?demos-pile=z-index"><PileExhibit/></TestApp>);
 
-    await pileExhibit.givesAZIndexTo('Third');
+    await pileExhibit.givesZIndexTo('Third');
 
     expect(await pileExhibit.verdict()).toBe('Third is on top. Its z-index and its place in the code agree.');
   });
 
   test('should agree with its place in the code once its line has moved to the bottom', async () => {
     render(<TestApp at="/?demos-pile=z-index"><PileExhibit/></TestApp>);
-    await pileExhibit.movesTheLineOf('First', 'down');
-    await pileExhibit.movesTheLineOf('First', 'down');
+    await pileExhibit.movesLineOf('First', 'down');
+    await pileExhibit.movesLineOf('First', 'down');
 
-    await pileExhibit.givesAZIndexTo('First');
+    await pileExhibit.givesZIndexTo('First');
 
     expect(await pileExhibit.verdict()).toBe('First is on top. Its z-index and its place in the code agree.');
   });
 
   test('should end what the page said about a moved line', async () => {
     render(<TestApp at="/?demos-pile=z-index"><PileExhibit/></TestApp>);
-    await pileExhibit.movesTheLineOf('Third', 'up');
+    await pileExhibit.movesLineOf('Third', 'up');
 
-    await pileExhibit.givesAZIndexTo('First');
+    await pileExhibit.givesZIndexTo('First');
 
     expect(await pileExhibit.verdict()).toBe('First is on top. Its z-index outranks the order in the code.');
   });
@@ -203,7 +203,7 @@ describe('a card given a z-index in the tab’s pile', () => {
   test('should leave the last card in the code on top once its z-index is taken away', async () => {
     render(<TestApp at="/?demos-raised=first"><PileExhibit/></TestApp>);
 
-    await pileExhibit.givesAZIndexTo('None');
+    await pileExhibit.givesZIndexTo('None');
 
     expect(await pileExhibit.verdict()).toBe('Third is on top. It comes last in the code.');
   });

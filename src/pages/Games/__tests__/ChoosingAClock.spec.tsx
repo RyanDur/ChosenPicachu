@@ -14,7 +14,7 @@ const tenPlusFive = 'games-clock=whole&games-time=10&games-added=5';
 
 const tenMinutesPlusFive = {type: 'wholeGame', amount: 10, unit: 'minutes', secondsAdded: 5};
 
-const tooFastOnTheCard = 'The clock is too fast for an online game. Open Clock to change it.';
+const clockTooFastWords = 'The clock is too fast for an online game. Open Clock to change it.';
 
 const gamesWith = (choices: string): string => `${Paths.games}?${choices}`;
 
@@ -272,10 +272,10 @@ describe('a time emptied one digit at a time', () => {
   const thirtyMinutes = gamesWith('games-time=30');
 
   const emptiesPausingAtOneMinute = async (): Promise<void> => {
-    await clockChoice.deletesADigit();
+    await clockChoice.deletesDigit();
     await heldClock.moves(typingPauseWaitMilliseconds);
     await signIn.reaches(oneMinute);
-    await clockChoice.deletesADigit();
+    await clockChoice.deletesDigit();
     await heldClock.moves(typingPauseWaitMilliseconds);
   };
 
@@ -374,7 +374,7 @@ describe('a time emptied one digit at a time', () => {
     await goesBackToThirtyMinutes();
 
     await clockChoice.typesOn('5');
-    await clockChoice.deletesADigit();
+    await clockChoice.deletesDigit();
     await clockChoice.leavesField();
 
     expect(clockChoice.startingWithField()).toHaveValue(30);
@@ -419,7 +419,7 @@ describe('a clock too fast for an online game', () => {
   test('should be marked on the card, and in the menu with what would be enough', async () => {
     await signedInWith(twoMinutes);
 
-    expect(await newGame.says(tooFastOnTheCard)).toBeVisible();
+    expect(await newGame.says(clockTooFastWords)).toBeVisible();
     expect(await clockChoice.opener())
       .toHaveAccessibleName('The clock: 2 minutes each. Too fast for an online game. Change it.');
     expect(clockChoice.says('Too fast for an online game. Lichess takes 3 minutes each or more here, ' +
@@ -429,7 +429,7 @@ describe('a clock too fast for an online game', () => {
   test('should mark Start a game unavailable', async () => {
     await signedInWith(twoMinutes);
 
-    await newGame.says(tooFastOnTheCard);
+    await newGame.says(clockTooFastWords);
 
     expect(await newGame.startButton()).toHaveAttribute('aria-disabled', 'true');
   });
@@ -437,11 +437,11 @@ describe('a clock too fast for an online game', () => {
   test('should start no game', async () => {
     const asked = newGame.lichessStarts('Xe0KZgVJ');
     await signedInWith(twoMinutes);
-    await newGame.says(tooFastOnTheCard);
+    await newGame.says(clockTooFastWords);
 
     await newGame.starts();
 
-    expect(await newGame.says(tooFastOnTheCard)).toBeVisible();
+    expect(await newGame.says(clockTooFastWords)).toBeVisible();
     expect(asked).toEqual([]);
   });
 
@@ -468,7 +468,7 @@ describe('a clock too fast for an online game', () => {
 
   test('should be fine for two players here, and too fast again for one, without changing', async () => {
     await signedInWith(twoMinutes);
-    await newGame.says(tooFastOnTheCard);
+    await newGame.says(clockTooFastWords);
 
     await newGame.forTwoPlayers();
     expect(await clockChoice.opener()).toHaveAccessibleName('The clock: 2 minutes each. Change it.');
@@ -513,9 +513,9 @@ describe('the clock of a game for two players here', () => {
     await newGame.startsHere();
     await chessGame.gameFound();
     await chessGame.whitePlays();
-    await chessGame.chooseFromTheMenu('Black resigns');
+    await chessGame.chooseFromMenu('Black resigns');
 
-    await chessGame.followFromTheMenu('Play again');
+    await chessGame.followFromMenu('Play again');
     await waitFor(async () => expect(await chessGame.nameOf('e2')).toBe('e2, white pawn'));
     await chessGame.whitePlays();
 
@@ -561,7 +561,7 @@ describe('the clock of a game against the computer', () => {
     signIn.gamesAt(`${gamesWith('games-board=Xe0KZgVJ')}#chess-game`, signIn.asItIs, browser);
     await chessGame.gameFound();
 
-    await chessGame.chooseFromTheMenu('Play again');
+    await chessGame.chooseFromMenu('Play again');
 
     await waitFor(() => expect(asked).toEqual([{level: '3', color: 'white', days: '5'}]));
   });
@@ -574,6 +574,6 @@ describe('the clock of a game against the computer', () => {
     });
     signIn.gamesAt(Paths.games, signIn.asItIs, browser);
 
-    expect(await chessDashboard.tagsOfTheFirst()).toEqual(['local', '10 minutes each, plus 5 seconds a move']);
+    expect(await chessDashboard.tagsOfFirst()).toEqual(['local', '10 minutes each, plus 5 seconds a move']);
   });
 });

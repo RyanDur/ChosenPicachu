@@ -40,13 +40,13 @@ describe('the games kept in a browser', () => {
 
   test('should hold a game against the computer, with its level and the side played', () => {
     const page = freshBrowser().tab();
-    const againstTheComputer: KeptGame = {
+    const computerGame: KeptGame = {
       ...oneMoveGame, type: 'online', opponent: {type: 'computer', level: 3}, side: 'white'
     };
 
-    keptGames.writeTo(page, againstTheComputer);
+    keptGames.writeTo(page, computerGame);
 
-    expect(shelfIn(page).games).toEqual([againstTheComputer]);
+    expect(shelfIn(page).games).toEqual([computerGame]);
   });
 
   test('should hold a game against the computer written when the computer was a kind of game', () => {
@@ -73,13 +73,13 @@ describe('the games kept in a browser', () => {
 
   test('should hold a game against a person, with their name and the side played', () => {
     const page = freshBrowser().tab();
-    const againstAPerson: KeptGame = {
+    const personGame: KeptGame = {
       ...oneMoveGame, type: 'online', opponent: {type: 'person', name: 'iris_mori'}, side: 'white'
     };
 
-    keptGames.writeTo(page, againstAPerson);
+    keptGames.writeTo(page, personGame);
 
-    expect(shelfIn(page).games).toEqual([againstAPerson]);
+    expect(shelfIn(page).games).toEqual([personGame]);
   });
 
   test('should hold a game against a person with no name', () => {
@@ -102,11 +102,11 @@ describe('the games kept in a browser', () => {
 
   test('should hold the time each side has left', () => {
     const page = freshBrowser().tab();
-    const onTheClock: KeptGame = {...oneMoveGame, timeLeft: {white: 56_000, black: 60_000}};
+    const clockedGame: KeptGame = {...oneMoveGame, timeLeft: {white: 56_000, black: 60_000}};
 
-    keptGames.writeTo(page, onTheClock);
+    keptGames.writeTo(page, clockedGame);
 
-    expect(shelfIn(page).games).toEqual([onTheClock]);
+    expect(shelfIn(page).games).toEqual([clockedGame]);
   });
 
   test('should hold how the players ended a game', () => {

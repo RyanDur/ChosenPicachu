@@ -47,7 +47,7 @@ describe('signing in with Lichess', () => {
   });
 
   test('should say it is signing in until Lichess answers', async () => {
-    signIn.keepsThePlayerWaiting();
+    signIn.keepsPlayerWaiting();
 
     signIn.comesBack(await signIn.leaves(Paths.games), {code: 'given'});
 
@@ -94,7 +94,7 @@ describe('signing in with Lichess', () => {
   test('should sign in a player who was at Lichess when the site was published, back where they left', async () => {
     signIn.answers();
 
-    signIn.comesBack(signIn.leftBeforeThePublish(openGame), {code: 'given'});
+    signIn.comesBack(signIn.leftBeforePublish(openGame), {code: 'given'});
     await signIn.player('Ryan_D');
 
     expect(signIn.address()).toBe(openGame);
@@ -104,7 +104,7 @@ describe('signing in with Lichess', () => {
     signIn.answers();
     const asked = signIn.accessAskedFor();
 
-    signIn.comesBack(signIn.leftBeforeThePublish(openGame), {code: 'given'});
+    signIn.comesBack(signIn.leftBeforePublish(openGame), {code: 'given'});
     await signIn.player('Ryan_D');
 
     expect(asked).toEqual([expect.objectContaining({
@@ -123,19 +123,19 @@ describe('signing in with Lichess', () => {
   });
 
   test('should end when the tab closes', async () => {
-    const {closes, visitsInANewTab} = await signIn.signsIn();
+    const {closes, visitsInNewTab} = await signIn.signsIn();
     closes();
 
-    visitsInANewTab(Paths.games);
+    visitsInNewTab(Paths.games);
 
     expect(await signIn.opener()).toBeVisible();
   });
 
   test('should outlast the tab when the player asks to be kept signed in', async () => {
-    const {closes, visitsInANewTab} = await signIn.signsIn(true);
+    const {closes, visitsInNewTab} = await signIn.signsIn(true);
     closes();
 
-    visitsInANewTab(Paths.games);
+    visitsInNewTab(Paths.games);
 
     expect(await signIn.player('Ryan_D')).toBeVisible();
   });
@@ -206,19 +206,19 @@ describe('signing in with Lichess', () => {
   test('should sign in for the tab where the browser keeps only what the tab needs', async () => {
     signIn.answers();
 
-    signIn.comesBack(await signIn.leaves(Paths.games), {code: 'given'}, signIn.keepsOnlyForTheTab);
+    signIn.comesBack(await signIn.leaves(Paths.games), {code: 'given'}, signIn.keepsOnlyForTab);
 
     expect(await signIn.player('Ryan_D')).toBeVisible();
   });
 
   test('should not leave for Lichess when the browser will not keep the sign-in the player asked to keep', async () => {
-    const {leftFor} = signIn.gamesAt(Paths.games, signIn.keepsOnlyForTheTab);
+    const {leftFor} = signIn.gamesAt(Paths.games, signIn.keepsOnlyForTab);
     await signIn.opens();
     await signIn.asksToBeKept();
 
     await signIn.goesOn();
 
-    expect(await signIn.saysInTheDialog(
+    expect(await signIn.saysInDialog(
       'This browser does not let this site keep your sign-in, so it cannot sign you in.')).toBeVisible();
     expect(leftFor()).toEqual([]);
   });
@@ -233,7 +233,7 @@ describe('signing in with Lichess', () => {
 
     await signIn.goesOn();
 
-    expect(await signIn.saysInTheDialog(fullSaid)).toBeVisible();
+    expect(await signIn.saysInDialog(fullSaid)).toBeVisible();
     expect(leftFor()).toEqual([]);
     expect(page.localStorage).toHaveLength(entries);
     expect(page.sessionStorage).toHaveLength(0);
@@ -265,7 +265,7 @@ describe('signing in with Lichess', () => {
 
     await signIn.goesOn();
 
-    expect(await signIn.saysInTheDialog(
+    expect(await signIn.saysInDialog(
       'Signing in needs a secure page, one whose address starts with https.')).toBeVisible();
     expect(leftFor()).toEqual([]);
     expect(page.sessionStorage).toHaveLength(0);
@@ -282,7 +282,7 @@ describe('signing in with Lichess', () => {
   });
 
   test('should say what Lichess will ask when the player tries again without asking to be kept', async () => {
-    signIn.gamesAt(Paths.games, signIn.keepsOnlyForTheTab);
+    signIn.gamesAt(Paths.games, signIn.keepsOnlyForTab);
     await signIn.opens();
     await signIn.asksToBeKept();
     await signIn.goesOn();
@@ -311,7 +311,7 @@ describe('signing in with Lichess', () => {
     signIn.answers();
     const left = await signIn.leaves(Paths.games, true);
 
-    signIn.comesBack(left, {code: 'given'}, signIn.keepsOnlyForTheTab);
+    signIn.comesBack(left, {code: 'given'}, signIn.keepsOnlyForTab);
 
     expect(await signIn.says(
       'This browser does not let this site keep your sign-in, so it cannot sign you in.')).toBeVisible();
@@ -322,7 +322,7 @@ describe('signing in with Lichess', () => {
     signIn.answers();
     const left = await signIn.leaves(Paths.games, true);
 
-    signIn.comesBack(left, {code: 'given'}, signIn.keepsOnlyForTheTab);
+    signIn.comesBack(left, {code: 'given'}, signIn.keepsOnlyForTab);
 
     await waitFor(() => expect(taken).toEqual(['Bearer lio_madeUp']));
   });
@@ -420,7 +420,7 @@ describe('signing in with Lichess', () => {
     });
 
     test('should say Lichess did not answer after ten seconds', async () => {
-      signIn.keepsThePlayerWaiting();
+      signIn.keepsPlayerWaiting();
       const left = await signIn.leaves(Paths.games);
       heldClock.hold();
 
@@ -433,7 +433,7 @@ describe('signing in with Lichess', () => {
 
     test('should take back the access when Lichess gives no name after ten seconds', async () => {
       const taken = signIn.accessTaken();
-      signIn.keepsTheNameBack();
+      signIn.keepsNameBack();
       const left = await signIn.leaves(Paths.games);
       heldClock.hold();
 
@@ -445,7 +445,7 @@ describe('signing in with Lichess', () => {
 
     test('should say Lichess did not answer when it gives no name after ten seconds', async () => {
       signIn.accessTaken();
-      signIn.keepsTheNameBack();
+      signIn.keepsNameBack();
       const left = await signIn.leaves(Paths.games);
       heldClock.hold();
 
@@ -463,7 +463,7 @@ describe('signing in with Lichess', () => {
 
     await signIn.goesOn();
 
-    expect(await signIn.saysInTheDialog(
+    expect(await signIn.saysInDialog(
       'This browser does not let this site keep your sign-in, so it cannot sign you in.')).toBeVisible();
     expect(leftFor()).toEqual([]);
   });
@@ -486,7 +486,7 @@ describe('leaving the Games page', () => {
 });
 
 describe('leaving the Games page before Lichess has answered', () => {
-  const backBeforeTheAnswer = async () => {
+  const backBeforeAnswer = async () => {
     const {lets} = signIn.holdsItsAnswer();
     signIn.comesBack(await signIn.leaves(Paths.games), {code: 'given'});
     await signIn.says('Signing in…');
@@ -497,7 +497,7 @@ describe('leaving the Games page before Lichess has answered', () => {
   };
 
   test('should name the player who is back on the page when Lichess answers', async () => {
-    const lets = await backBeforeTheAnswer();
+    const lets = await backBeforeAnswer();
 
     lets.answer();
 
@@ -505,7 +505,7 @@ describe('leaving the Games page before Lichess has answered', () => {
   });
 
   test('should still offer to sign in, and say why, when Lichess refuses', async () => {
-    const lets = await backBeforeTheAnswer();
+    const lets = await backBeforeAnswer();
 
     lets.refuse();
 
@@ -518,7 +518,7 @@ describe('signing out of Lichess', () => {
   test('should say the sign-in is for this tab only', async () => {
     await signIn.signsIn();
 
-    await signIn.opensTheAccount();
+    await signIn.opensAccount();
 
     expect(signIn.signedInLine()).toContain('as Ryan_D, for this tab only.');
   });
@@ -526,7 +526,7 @@ describe('signing out of Lichess', () => {
   test('should say the sign-in is kept on this computer', async () => {
     await signIn.signsIn(true);
 
-    await signIn.opensTheAccount();
+    await signIn.opensAccount();
 
     expect(signIn.signedInLine()).toContain('as Ryan_D, and kept signed in on this computer.');
   });
@@ -534,7 +534,7 @@ describe('signing out of Lichess', () => {
   test('should offer to sign in again, where the keyboard already is', async () => {
     signIn.accessTaken();
     await signIn.signsIn();
-    await signIn.opensTheAccount();
+    await signIn.opensAccount();
 
     await signIn.signsOut();
 
@@ -546,7 +546,7 @@ describe('signing out of Lichess', () => {
     const browser = signIn.siteBrowser();
     signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_madeUp');
     signIn.gamesAt(Paths.games, signIn.asItIs, browser);
-    await signIn.opensTheAccount();
+    await signIn.opensAccount();
     await signIn.signsOut();
     await newGame.tabsToStartHere();
 
@@ -574,7 +574,7 @@ describe('signing out of Lichess', () => {
   test('should take this site’s access to the account away', async () => {
     const taken = signIn.accessTaken();
     await signIn.signsIn();
-    await signIn.opensTheAccount();
+    await signIn.opensAccount();
 
     await signIn.signsOut();
 
@@ -584,7 +584,7 @@ describe('signing out of Lichess', () => {
   test('should sign out a player another tab kept on this computer too, and take their access away', async () => {
     const taken = signIn.accessTaken();
     signIn.keptByAnotherTab(await signIn.signsIn(), 'Grace', 'lio_another');
-    await signIn.opensTheAccount();
+    await signIn.opensAccount();
 
     await signIn.signsOut();
 
@@ -595,7 +595,7 @@ describe('signing out of Lichess', () => {
   test('should take both accesses away from a player signed in twice', async () => {
     const taken = signIn.accessTaken();
     signIn.keptByAnotherTab(await signIn.signsIn(), 'Ryan_D', 'lio_second');
-    await signIn.opensTheAccount();
+    await signIn.opensAccount();
 
     await signIn.signsOut();
 
@@ -606,7 +606,7 @@ describe('signing out of Lichess', () => {
     signIn.accessTaken();
     const visit = await signIn.signsIn();
     signIn.keptByAnotherTab(visit, 'Ryan_D', 'lio_second');
-    await signIn.opensTheAccount();
+    await signIn.opensAccount();
     await signIn.signsOut();
     visit.closes();
 
@@ -618,7 +618,7 @@ describe('signing out of Lichess', () => {
   test('should still be signed out on the next visit', async () => {
     signIn.accessTaken();
     const {closes, visitsAgain} = await signIn.signsIn(true);
-    await signIn.opensTheAccount();
+    await signIn.opensAccount();
     await signIn.signsOut();
     closes();
 
@@ -628,9 +628,9 @@ describe('signing out of Lichess', () => {
   });
 
   test('should sign out here even when Lichess does not answer', async () => {
-    signIn.keepsTheAccess();
+    signIn.keepsAccess();
     await signIn.signsIn();
-    await signIn.opensTheAccount();
+    await signIn.opensAccount();
 
     await signIn.signsOut();
 
@@ -641,7 +641,7 @@ describe('signing out of Lichess', () => {
     signIn.accessTaken();
     signIn.answers();
     signIn.comesBack(await signIn.leaves(Paths.games, true), {code: 'given'}, signIn.forgetsNothing);
-    await signIn.opensTheAccount();
+    await signIn.opensAccount();
 
     await signIn.signsOut();
 
@@ -651,7 +651,7 @@ describe('signing out of Lichess', () => {
   test('should still be signed out on the next visit after going on to Lichess to sign out there', async () => {
     signIn.accessTaken();
     const {closes, visitsAgain, leftFor} = await signIn.signsIn(true);
-    await signIn.opensTheAccount();
+    await signIn.opensAccount();
     await signIn.signsOutOfBoth();
     await waitFor(() => expect(leftFor()).toEqual(['https://lichess.test/logout']));
     closes();
@@ -664,7 +664,7 @@ describe('signing out of Lichess', () => {
   test('should go on to Lichess’s sign-out page, signed out here', async () => {
     const taken = signIn.accessTaken();
     const {leftFor} = await signIn.signsIn();
-    await signIn.opensTheAccount();
+    await signIn.opensAccount();
 
     await signIn.signsOutOfBoth();
 
@@ -674,9 +674,9 @@ describe('signing out of Lichess', () => {
   });
 
   test('should go on to Lichess even when it kept this site’s access', async () => {
-    signIn.keepsTheAccess();
+    signIn.keepsAccess();
     const {leftFor} = await signIn.signsIn();
-    await signIn.opensTheAccount();
+    await signIn.opensAccount();
 
     await signIn.signsOutOfBoth();
 
@@ -689,9 +689,9 @@ describe('signing out of Lichess', () => {
     });
 
     test('should go on to Lichess after two seconds without an answer', async () => {
-      signIn.leavesTheAccessUnanswered();
+      signIn.leavesAccessUnanswered();
       const {leftFor} = await signIn.signsIn();
-      await signIn.opensTheAccount();
+      await signIn.opensAccount();
       heldClock.hold();
 
       await signIn.signsOutOfBoth();
@@ -703,7 +703,7 @@ describe('signing out of Lichess', () => {
     test('should go on to Lichess only once when it has answered', async () => {
       signIn.accessTaken();
       const {leftFor} = await signIn.signsIn();
-      await signIn.opensTheAccount();
+      await signIn.opensAccount();
       heldClock.hold();
 
       await signIn.signsOutOfBoth();

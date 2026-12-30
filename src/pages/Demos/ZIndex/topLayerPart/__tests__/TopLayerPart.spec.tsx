@@ -78,7 +78,7 @@ describe('why the popover wins, on its own page', () => {
   test('should keep Z-index as the current tab', async () => {
     render(<TestApp at={demosAt(topLayerPath)}/>);
 
-    expect(await demoTabs.currentButNotThePage()).toEqual(['Z-index']);
+    expect(await demoTabs.currentButNotPage()).toEqual(['Z-index']);
   });
 });
 

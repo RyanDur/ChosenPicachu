@@ -16,19 +16,19 @@ const signedIn = () => {
   const streams = sentChallenges.streamsAt(environment.lichessDomain);
   const browser = signIn.siteBrowser();
   signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_madeUp');
-  const opensATab = () => signIn.gamesAt(Paths.games, page => ({...page, navigator: {locks}}), browser);
-  return {streams, opensATab};
+  const opensTab = () => signIn.gamesAt(Paths.games, page => ({...page, navigator: {locks}}), browser);
+  return {streams, opensTab};
 };
 
 describe('challenges with this site open in two tabs', () => {
   test('should say in the second tab that they arrive in the other', async () => {
-    const {streams, opensATab} = signedIn();
-    const first = opensATab();
+    const {streams, opensTab} = signedIn();
+    const first = opensTab();
     await streams.live();
     expect(chessDashboard.saysIfAny(elsewhere)).not.toBeInTheDocument();
-    first.goesToTheBackground();
+    first.goesToBackground();
 
-    opensATab();
+    opensTab();
 
     expect(await chessDashboard.says(elsewhere)).toBeVisible();
     expect(streams.timesOpened()).toBe(1);
@@ -36,20 +36,20 @@ describe('challenges with this site open in two tabs', () => {
 
   test('should leave them to a tab open since before the site was published', async () => {
     await outdatedTab.holds(locks, 'chess-challenges:ryan_d');
-    const {streams, opensATab} = signedIn();
+    const {streams, opensTab} = signedIn();
 
-    opensATab();
+    opensTab();
 
     expect(await chessDashboard.says(elsewhere)).toBeVisible();
     expect(streams.timesOpened()).toBe(0);
   });
 
   test('should arrive in the second tab once the first closes', async () => {
-    const {streams, opensATab} = signedIn();
-    const first = opensATab();
+    const {streams, opensTab} = signedIn();
+    const first = opensTab();
     const heard = await streams.live();
-    first.goesToTheBackground();
-    opensATab();
+    first.goesToBackground();
+    opensTab();
     await chessDashboard.says(elsewhere);
 
     first.closes();

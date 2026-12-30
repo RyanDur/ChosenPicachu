@@ -8,5 +8,5 @@ export const stackingQuestion = {
   answer: async (): Promise<HTMLElement> => within(await section()).getByText(/^Card two\. Card one forms a stacking context/),
   drawing: async (): Promise<HTMLElement> =>
     within(await section()).getByRole('figure', {name: /^Why card two is on top/}),
-  revealsTheAnswer: async (): Promise<void> => userEvent.click(within(await section()).getByText('show the answer'))
+  revealsAnswer: async (): Promise<void> => userEvent.click(within(await section()).getByText('show the answer'))
 };

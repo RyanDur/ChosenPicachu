@@ -18,11 +18,11 @@ describe('the market a page reads', () => {
       <PrerenderedPage><Trading needs={needsOf(waiting)}/></PrerenderedPage>
       <Trading needs={needsOf(open)}/>
     </>);
-    await standInFeed.waitsForASubscriber(open);
+    await standInFeed.waitsForSubscriber(open);
     expect(waiting.connections()).toBe(0);
 
     await pageTakeover.happens();
 
-    await standInFeed.waitsForASubscriber(waiting);
+    await standInFeed.waitsForSubscriber(waiting);
   });
 });

@@ -11,7 +11,7 @@ export const chartDial = {
   choose: async (name: string): Promise<void> =>
     userEvent.click(within(await dial()).getByRole('radio', {name})),
   foundNow: (): HTMLElement | null => screen.queryByRole('group', {name: 'The chart this tutorial builds'}),
-  amongTheParts: async (): Promise<HTMLElement | null> =>
+  groupInParts: async (): Promise<HTMLElement | null> =>
     within(await screen.findByRole('navigation', {name: 'Parts'}))
       .queryByRole('group', {name: 'The chart this tutorial builds'})
 };

@@ -8,7 +8,7 @@ const pressedIn = (played: Game, ...pressed: readonly Square[]): Game =>
 
 const readyToCastle = pressedIn(game.start, 'e2', 'e4', 'e7', 'e5', 'g1', 'f3', 'b8', 'c6', 'f1', 'c4', 'f8', 'c5');
 
-const readyOnTheQueensSide = pressedIn(
+const queenSideReady = pressedIn(
   game.start, 'e2', 'e4', 'd7', 'd5', 'a2', 'a3', 'b8', 'c6', 'b2', 'b3', 'c8', 'g4', 'f2', 'f3', 'd8', 'd6', 'h2', 'h3'
 );
 
@@ -195,7 +195,7 @@ describe('castling', () => {
   });
 
   test('should stand the king and the rook beside each other on the queen’s side', () => {
-    const played = pressedIn(readyOnTheQueensSide, 'e8', 'c8');
+    const played = pressedIn(queenSideReady, 'e8', 'c8');
 
     expect((['a8', 'c8', 'd8', 'e8'] as const).map(square => standingOn(played, square)))
       .toEqual(['a8, empty', 'c8, black king', 'd8, black rook', 'e8, empty']);
@@ -207,7 +207,7 @@ describe('castling', () => {
   });
 
   test('should be heard as castling on the queen’s side', () => {
-    expect(game.read(pressedIn(readyOnTheQueensSide, 'e8', 'c8')).heard())
+    expect(game.read(pressedIn(queenSideReady, 'e8', 'c8')).heard())
       .toBe('Black castles on the queen’s side. White to move');
   });
 
@@ -634,19 +634,19 @@ describe('fifty moves each without a capture or a pawn move', () => {
     played, ...Array.from({length: times}, (_, at) => [...nextOn(whiteKnight, at), ...nextOn(blackKnight, at)]).flat()
   );
 
-  const blackToMakeTheFiftieth = pressedIn(knightsMoved(game.start, 49), ...nextOn(whiteKnight, 49));
+  const blackBeforeFiftieth = pressedIn(knightsMoved(game.start, 49), ...nextOn(whiteKnight, 49));
   const fifty = 'Fifty moves have passed without a capture or a pawn move. The game is a draw.';
 
   test('should let the game go on before Black makes the fiftieth', () => {
-    expect(game.read(blackToMakeTheFiftieth).said()).toBe('Black to move');
+    expect(game.read(blackBeforeFiftieth).said()).toBe('Black to move');
   });
 
   test('should end the game when Black makes the fiftieth', () => {
-    expect(game.read(pressedIn(blackToMakeTheFiftieth, ...nextOn(blackKnight, 49))).said()).toBe(fifty);
+    expect(game.read(pressedIn(blackBeforeFiftieth, ...nextOn(blackKnight, 49))).said()).toBe(fifty);
   });
 
   test('should start the count again when a pawn moves', () => {
-    const pawnMoved = pressedIn(blackToMakeTheFiftieth, 'a7', 'a6');
+    const pawnMoved = pressedIn(blackBeforeFiftieth, 'a7', 'a6');
 
     expect(game.read(pawnMoved).said()).toBe('White to move');
     expect(game.read(pressedIn(pawnMoved, 'c4', 'b6')).said()).toBe('Black to move');
@@ -656,20 +656,20 @@ describe('fifty moves each without a capture or a pawn move', () => {
     const blackThenWhite = Array.from(
       {length: 47}, (_, at) => [...nextOn(blackKnight, at), ...nextOn(whiteKnight, at)]
     );
-    const whiteToMakeTheFiftieth = pressedIn(
+    const whiteBeforeFiftieth = pressedIn(
       game.start, 'h2', 'h3', ...blackThenWhite.flat(),
       ...nextOn(blackKnight, 47), 'c3', 'd5', ...nextOn(blackKnight, 48), 'd5', 'b6', ...nextOn(blackKnight, 49)
     );
 
-    expect(game.read(pressedIn(whiteToMakeTheFiftieth, 'b6', 'c4')).said()).toBe(fifty);
-    expect(game.read(pressedIn(whiteToMakeTheFiftieth, 'b6', 'd7')).said()).toBe('Black to move');
+    expect(game.read(pressedIn(whiteBeforeFiftieth, 'b6', 'c4')).said()).toBe(fifty);
+    expect(game.read(pressedIn(whiteBeforeFiftieth, 'b6', 'd7')).said()).toBe('Black to move');
   });
 
   test('should count from the last pawn move, not from the first move', () => {
-    const afterAPawnEach = pressedIn(game.start, 'h2', 'h3', 'a7', 'a6');
+    const onePawnEach = pressedIn(game.start, 'h2', 'h3', 'a7', 'a6');
 
-    expect(game.read(knightsMoved(afterAPawnEach, 49)).said()).toBe('White to move');
-    expect(game.read(knightsMoved(afterAPawnEach, 50)).said()).toBe(fifty);
+    expect(game.read(knightsMoved(onePawnEach, 49)).said()).toBe('White to move');
+    expect(game.read(knightsMoved(onePawnEach, 50)).said()).toBe(fifty);
   });
 });
 

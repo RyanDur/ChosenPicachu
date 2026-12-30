@@ -82,7 +82,7 @@ describe('Feedback while a note is on its way', () => {
     expect(feedback.status()).toHaveTextContent('Sending the note to GitHub.');
     expect(feedback.sendControl()).toBeDisabled();
     github.answers();
-    expect(await feedback.noteOnGitHubFromTheDialog()).toBeInTheDocument();
+    expect(await feedback.dialogGitHubLink()).toBeInTheDocument();
   });
 
   test('should say in the note the live page it was sent from', async () => {
@@ -109,7 +109,7 @@ describe('Feedback while a note is on its way', () => {
     await feedback.send();
     github.answers();
 
-    expect(await feedback.noteOnGitHubFromTheDialog()).toBeInTheDocument();
+    expect(await feedback.dialogGitHubLink()).toBeInTheDocument();
     expect(github.notes).toHaveLength(1);
   });
 
@@ -123,7 +123,7 @@ describe('Feedback while a note is on its way', () => {
     await feedback.send();
     github.answers();
 
-    expect(await feedback.noteOnGitHubFromTheDialog()).toBeInTheDocument();
+    expect(await feedback.dialogGitHubLink()).toBeInTheDocument();
     expect(github.notes).toHaveLength(1);
   });
 
@@ -137,7 +137,7 @@ describe('Feedback while a note is on its way', () => {
 
     github.answers();
 
-    expect(await feedback.noteOnGitHubFromTheDialog()).toBeInTheDocument();
+    expect(await feedback.dialogGitHubLink()).toBeInTheDocument();
     expect(feedback.note()).toHaveValue('The second.');
     expect(feedback.dialog()).toBeVisible();
   });
@@ -163,7 +163,7 @@ describe('Feedback while a note is on its way', () => {
 
     github.answers();
 
-    expect(await feedback.noteOnGitHubFromTheDialog()).toHaveAttribute('href', 'https://github.test/discussions/9');
+    expect(await feedback.dialogGitHubLink()).toHaveAttribute('href', 'https://github.test/discussions/9');
     expect(feedback.status()).toHaveTextContent(/^Sent\./);
   });
 
@@ -176,7 +176,7 @@ describe('Feedback while a note is on its way', () => {
 
     github.answers();
 
-    expect(await feedback.noteOnGitHubFromTheDialog()).toBeInTheDocument();
+    expect(await feedback.dialogGitHubLink()).toBeInTheDocument();
     expect(feedback.note()).toHaveValue('');
   });
 
@@ -185,13 +185,13 @@ describe('Feedback while a note is on its way', () => {
     render(<TestApp at="/"/>);
     await site.pageTitled();
     await feedback.open();
-    await feedback.leaveAWayToReach('reader@example.test');
+    await feedback.leaveWayToReach('reader@example.test');
     await feedback.writeSendCancelAndReopen('The sort menu hides.');
-    await feedback.changeTheWayToReach('another@example.test');
+    await feedback.changeWayToReach('another@example.test');
 
     github.answers();
 
-    expect(await feedback.noteOnGitHubFromTheDialog()).toBeInTheDocument();
+    expect(await feedback.dialogGitHubLink()).toBeInTheDocument();
     expect(feedback.wayToReach()).toHaveValue('another@example.test');
   });
 
@@ -200,12 +200,12 @@ describe('Feedback while a note is on its way', () => {
     render(<TestApp at="/"/>);
     await site.pageTitled();
     await feedback.open();
-    await feedback.leaveAWayToReach('reader@example.test');
+    await feedback.leaveWayToReach('reader@example.test');
     await feedback.writeSendCancelAndReopen('The sort menu hides.');
 
     github.answers();
 
-    expect(await feedback.noteOnGitHubFromTheDialog()).toBeInTheDocument();
+    expect(await feedback.dialogGitHubLink()).toBeInTheDocument();
     expect(feedback.wayToReach()).toHaveValue('');
   });
 
@@ -230,13 +230,13 @@ describe('Feedback while a note is on its way', () => {
     await feedback.open();
     expect(feedback.note()).toBeRequired();
     await feedback.send();
-    await feedback.sendFromTheWayToReach();
+    await feedback.sendFromWayToReach();
 
     await feedback.write('The sort menu hides.');
     await feedback.send();
     github.answers();
 
-    expect(await feedback.noteOnGitHubFromTheDialog()).toBeInTheDocument();
+    expect(await feedback.dialogGitHubLink()).toBeInTheDocument();
     expect(github.notes).toHaveLength(1);
     expect(github.notes[0]).toContain('The sort menu hides.');
   });
@@ -248,10 +248,10 @@ describe('Feedback while a note is on its way', () => {
     await feedback.open();
     await feedback.write('The sort menu hides.');
 
-    await feedback.sendFromTheWayToReach();
+    await feedback.sendFromWayToReach();
     github.answers();
 
-    expect(await feedback.noteOnGitHubFromTheDialog()).toBeInTheDocument();
+    expect(await feedback.dialogGitHubLink()).toBeInTheDocument();
     expect(github.notes).toHaveLength(1);
   });
 
@@ -265,7 +265,7 @@ describe('Feedback while a note is on its way', () => {
     await feedback.sendFromSend();
     github.answers();
 
-    expect(await feedback.noteOnGitHubFromTheDialog()).toBeInTheDocument();
+    expect(await feedback.dialogGitHubLink()).toBeInTheDocument();
     expect(github.notes).toHaveLength(1);
   });
 
@@ -317,7 +317,7 @@ describe('Feedback about the page', () => {
   });
 
   test('should find the thread a demos tab already has, kept under the tab\'s own address', async () => {
-    standInGithub.hasAThread('Feedback: Demos Tables (/demos/tables/)');
+    standInGithub.hasThread('Feedback: Demos Tables (/demos/tables/)');
     render(<TestApp at={demosAt('tables')}/>);
 
     await feedback.open();
@@ -326,7 +326,7 @@ describe('Feedback about the page', () => {
   });
 
   test('should find a demos tab’s own thread when the address still holds the museum the reader chose', async () => {
-    standInGithub.hasAThread('Feedback: Demos Tables (/demos/tables/)');
+    standInGithub.hasThread('Feedback: Demos Tables (/demos/tables/)');
     render(<TestApp at={demosAt('tables', '?gallery-tab=harvard')}/>);
 
     await feedback.open();
@@ -336,7 +336,7 @@ describe('Feedback about the page', () => {
 
   test('should find the thread a museum already has, kept under the museum’s address from before it was renamed', async () => {
     standInMuseums.aic.answersAllArt(museumResponses.aic.allArt);
-    standInGithub.hasAThread('Feedback: Gallery (/gallery/?tab=aic)');
+    standInGithub.hasThread('Feedback: Gallery (/gallery/?tab=aic)');
     render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic`}/>);
 
     await feedback.open();
@@ -345,7 +345,7 @@ describe('Feedback about the page', () => {
   });
   test('should find a museum’s thread from the gallery’s address written without its last slash', async () => {
     standInMuseums.aic.answersAllArt(museumResponses.aic.allArt);
-    standInGithub.hasAThread('Feedback: Gallery (/gallery/?tab=aic)');
+    standInGithub.hasThread('Feedback: Gallery (/gallery/?tab=aic)');
     render(<TestApp at="/gallery?gallery-tab=aic"/>);
 
     await feedback.open();
@@ -356,7 +356,7 @@ describe('Feedback about the page', () => {
   test('should find the thread a piece already has, under the piece’s address as it is', async () => {
     const piece = museumResponses.aic.piece;
     standInMuseums.aic.answersPiece(piece, piece.data.id);
-    standInGithub.hasAThread(`Feedback: A piece (/gallery/${piece.data.id}?tab=aic)`);
+    standInGithub.hasThread(`Feedback: A piece (/gallery/${piece.data.id}?tab=aic)`);
     render(<TestApp at={`${Paths.artGallery}${piece.data.id}?gallery-tab=aic`}/>);
 
     await feedback.open();
@@ -384,7 +384,7 @@ describe('Feedback when GitHub refuses', () => {
   });
 
   test('should say GitHub has nothing at that address when the page’s thread is gone, and keep the words', async () => {
-    standInGithub.losesThePageThread();
+    standInGithub.losesPageThread();
     render(<TestApp at="/"/>);
     await site.pageTitled();
     await feedback.open();
@@ -429,7 +429,7 @@ describe('Feedback once GitHub has its note', () => {
 
     github.answers();
 
-    expect(await feedback.noteOnGitHubFromTheDialog()).toHaveAttribute('href', 'https://github.test/discussions/9');
+    expect(await feedback.dialogGitHubLink()).toHaveAttribute('href', 'https://github.test/discussions/9');
     expect(feedback.dialog()).toBeVisible();
   });
 
@@ -446,7 +446,7 @@ describe('Feedback once GitHub has its note', () => {
 
     await feedback.open();
 
-    expect(await feedback.noteOnGitHubFromTheDialog()).toHaveAttribute('href', 'https://github.test/discussions/9');
+    expect(await feedback.dialogGitHubLink()).toHaveAttribute('href', 'https://github.test/discussions/9');
   });
 
   test('should say where a note is on GitHub to a reader who went Back while it was sending', async () => {
@@ -462,7 +462,7 @@ describe('Feedback once GitHub has its note', () => {
 
     await feedback.open();
 
-    expect(await feedback.noteOnGitHubFromTheDialog()).toHaveAttribute('href', 'https://github.test/discussions/9');
+    expect(await feedback.dialogGitHubLink()).toHaveAttribute('href', 'https://github.test/discussions/9');
   });
 
   test('should drop the link to a note read on another tab once Feedback has opened twice since', async () => {
@@ -476,7 +476,7 @@ describe('Feedback once GitHub has its note', () => {
     await demoTabs.open('Accordions');
     await feedback.open();
     github.answers();
-    await feedback.noteOnGitHubFromTheDialog();
+    await feedback.dialogGitHubLink();
     await feedback.close();
     await feedback.open();
     await feedback.close();

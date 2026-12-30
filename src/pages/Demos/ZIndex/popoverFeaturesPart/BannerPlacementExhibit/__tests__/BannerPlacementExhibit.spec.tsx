@@ -163,7 +163,7 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
     render(<TestApp at={demosAt(popoverFeaturesPath, '?demos-banner-goes=down')}/>);
     await bannerPlacementExhibit.saves();
     await bannerPlacementExhibit.saves();
-    await bannerPlacementExhibit.dismissesThe('Saved.');
+    await bannerPlacementExhibit.dismissesBanner('Saved.');
 
     await bannerPlacementExhibit.landsAt('at the top edge');
 
@@ -214,7 +214,7 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
   test('should mark nothing in the CSS while nothing is set', async () => {
     render(<TestApp at={demosAt(popoverFeaturesPath)}/>);
 
-    expect(await bannerPlacementExhibit.marksInTheCss()).toHaveLength(0);
+    expect(await bannerPlacementExhibit.marksInCss()).toHaveLength(0);
   });
 
   test('should mark the CSS once the reader chooses a place', async () => {
@@ -222,15 +222,15 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
 
     await bannerPlacementExhibit.landsAt('at the bottom right corner');
 
-    await waitFor(async () => expect(await bannerPlacementExhibit.marksInTheCss()).not.toHaveLength(0));
+    await waitFor(async () => expect(await bannerPlacementExhibit.marksInCss()).not.toHaveLength(0));
   });
 
   test('should mark the CSS once the reader chooses a side', async () => {
     render(<TestApp at={demosAt(popoverFeaturesPath)}/>);
 
-    await bannerPlacementExhibit.comesFromThe('left');
+    await bannerPlacementExhibit.choosesSide('left');
 
-    await waitFor(async () => expect(await bannerPlacementExhibit.marksInTheCss()).not.toHaveLength(0));
+    await waitFor(async () => expect(await bannerPlacementExhibit.marksInCss()).not.toHaveLength(0));
   });
 
   test('should mark the CSS once the reader chooses a direction', async () => {
@@ -238,7 +238,7 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
 
     await bannerPlacementExhibit.newBannerGoes('below');
 
-    await waitFor(async () => expect(await bannerPlacementExhibit.marksInTheCss()).not.toHaveLength(0));
+    await waitFor(async () => expect(await bannerPlacementExhibit.marksInCss()).not.toHaveLength(0));
   });
 
   test('should mark the CSS once the reader chooses a time', async () => {
@@ -246,7 +246,7 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
 
     await bannerPlacementExhibit.itsRoomOpens('before the slide');
 
-    await waitFor(async () => expect(await bannerPlacementExhibit.marksInTheCss()).not.toHaveLength(0));
+    await waitFor(async () => expect(await bannerPlacementExhibit.marksInCss()).not.toHaveLength(0));
   });
 
   test('should open a copied link on the time it holds', async () => {
@@ -308,7 +308,7 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
   test('should say the banner slides in from the side the reader chose', async () => {
     render(<TestApp at={demosAt(popoverFeaturesPath)}/>);
 
-    await bannerPlacementExhibit.comesFromThe('left');
+    await bannerPlacementExhibit.choosesSide('left');
 
     expect(await bannerPlacementExhibit.verdict())
       .toHaveTextContent('The banner opens in the middle of the window, sliding in from the left, and stays until we press ×.');
@@ -317,8 +317,8 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
   test('should empty where the banner comes from when the reader presses the chosen side again', async () => {
     render(<TestApp at={demosAt(popoverFeaturesPath)}/>);
 
-    await bannerPlacementExhibit.comesFromThe('bottom');
-    await bannerPlacementExhibit.comesFromThe('bottom');
+    await bannerPlacementExhibit.choosesSide('bottom');
+    await bannerPlacementExhibit.choosesSide('bottom');
 
     expect(await bannerPlacementExhibit.pressedSides()).toEqual([]);
   });
@@ -475,7 +475,7 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
     </TestApp>);
     await pageTakeover.happens();
 
-    await bannerPlacementExhibit.comesFromThe('left');
+    await bannerPlacementExhibit.choosesSide('left');
 
     expect(await bannerPlacementExhibit.pressedSides()).toEqual(['left']);
   });
@@ -527,7 +527,7 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
     await bannerPlacementExhibit.saves();
     await bannerPlacementExhibit.saves();
 
-    await bannerPlacementExhibit.dismissesByKeyboardThe('Saved.');
+    await bannerPlacementExhibit.dismissesBannerByKeyboard('Saved.');
 
     expect(await bannerPlacementExhibit.dismissalOf('Copied.')).toHaveFocus();
   });
@@ -536,9 +536,9 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
     render(<TestApp at={demosAt(popoverFeaturesPath, '?demos-banner-goes=down')}/>);
     await bannerPlacementExhibit.saves();
     await bannerPlacementExhibit.saves();
-    await bannerPlacementExhibit.dismissesByKeyboardThe('Saved.');
+    await bannerPlacementExhibit.dismissesBannerByKeyboard('Saved.');
 
-    await bannerPlacementExhibit.dismissesByKeyboardThe('Copied.');
+    await bannerPlacementExhibit.dismissesBannerByKeyboard('Copied.');
 
     expect(await bannerPlacementExhibit.save()).toHaveFocus();
   });
@@ -548,7 +548,7 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
     await bannerPlacementExhibit.saves();
     await bannerPlacementExhibit.saves();
 
-    await bannerPlacementExhibit.dismissesByKeyboardThe('Copied.');
+    await bannerPlacementExhibit.dismissesBannerByKeyboard('Copied.');
 
     expect(await bannerPlacementExhibit.dismissalOf('Saved.')).toHaveFocus();
   });
@@ -558,9 +558,9 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
     await bannerPlacementExhibit.saves();
     await bannerPlacementExhibit.saves();
     await bannerPlacementExhibit.saves();
-    await bannerPlacementExhibit.dismissesThe('Copied.');
+    await bannerPlacementExhibit.dismissesBanner('Copied.');
 
-    await bannerPlacementExhibit.dismissesByKeyboardThe('Saved.');
+    await bannerPlacementExhibit.dismissesBannerByKeyboard('Saved.');
 
     expect(await bannerPlacementExhibit.dismissalOf('Sent.')).toHaveFocus();
   });

@@ -10,7 +10,7 @@ const endsOutsideCode = ([, text]: [string, string]): boolean => {
   return probed[probed.length - 1].find(({text: word}) => word === 'const')?.kind !== 'keyword';
 };
 
-const endsInAStringOrComment = ([, text]: [string, string]): boolean => {
+const endsInStringOrComment = ([, text]: [string, string]): boolean => {
   const probed = highlight.tokensOf('HTML', [...linesOf(text), 'probe']);
   return probed[probed.length - 1].some(({kind}) => kind === 'string' || kind === 'comment');
 };
@@ -21,6 +21,6 @@ describe('every source file a sample is carved from', () => {
   });
 
   it('scans each markup file to its end outside a string and a comment', () => {
-    expect(Object.entries(markup).filter(endsInAStringOrComment).map(([path]) => path)).toEqual([]);
+    expect(Object.entries(markup).filter(endsInStringOrComment).map(([path]) => path)).toEqual([]);
   });
 });

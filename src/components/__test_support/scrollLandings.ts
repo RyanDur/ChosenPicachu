@@ -29,5 +29,5 @@ const record = (): readonly Landing[] => {
 
 export const scrollLandings = {
   record,
-  atTheTop: (where: Landing['where']): Landing => ({where, x: 0, y: 0})
+  topOf: (where: Landing['where']): Landing => ({where, x: 0, y: 0})
 };

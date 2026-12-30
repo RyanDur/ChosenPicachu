@@ -63,7 +63,7 @@ const areNotSeen = (refusal: number): void =>
 const areSeenUnreadably = (): void =>
   server.use(http.get(status, () => HttpResponse.json({online: 'marco_egret'})));
 
-const areSeenAsAPage = (): void =>
+const areSeenAsPage = (): void =>
   server.use(http.get(status, () => HttpResponse.html('<html><body>Down for maintenance</body></html>')));
 
 const friendAsked = (request: Request): string => maybe(new URL(request.url).searchParams.get('vs')).orElse('');
@@ -106,7 +106,7 @@ const heldAt = (address: string, isHeld: (request: Request) => boolean) => {
 };
 
 export const followedPlayers = {
-  someone, manyOf, linesOf, areAt, areRefused, areCutShort, areAround, areNotSeen, areSeenUnreadably, areSeenAsAPage,
+  someone, manyOf, linesOf, areAt, areRefused, areCutShort, areAround, areNotSeen, areSeenUnreadably, areSeenAsPage,
   playedAt,
   gamesRefused,
   areHeld: () => heldAt(following, () => true),
