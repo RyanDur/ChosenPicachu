@@ -6,7 +6,8 @@ import {LagReason, usePlayer} from '@components/lichess';
 import {addressClock, useClockSetting, chessPlaces} from '../chessAddress';
 import {recordedGame} from '../recordedGame';
 import {useKeptGames} from '../keptGames';
-import {gameSetUp} from '../gameSetUp';
+import {gameKind} from '../gameKind';
+import {gameWords} from '../gameWords';
 import {useFocusPlace} from '../keyboardFocus';
 import {draws} from './draws';
 import {useFollowedGame} from './followedGame';
@@ -40,7 +41,7 @@ export const ChessGameProvider: FC<PropsWithChildren<{id: string}>> = ({id, chil
       .or(() => maybe(position).mBind(sent => maybe(sent.timeLeft))).orElse(undefined)).orElse(undefined),
     keep: ({moves, ending, timeLeft, everKept}) =>
       keep({...kind, id, lastPlayed: Date.now(), moves, ending, timeLeft}, {everKept}),
-    plays: gameSetUp.isPlayedHere(kind) ? undefined : move => playsMove({id, move}),
+    plays: gameKind.isPlayedHere(kind) ? undefined : move => playsMove({id, move}),
     resigns: () => resignsGame(id),
     asksAboutADraw: asked => ({offering: agreesToADraw, accepting: agreesToADraw, declining: declinesADraw})[asked](id)
   }));
@@ -79,7 +80,7 @@ export const ChessGameProvider: FC<PropsWithChildren<{id: string}>> = ({id, chil
   const region = useFocusPlace({preventScroll: true});
   const chatHeading = useFocusPlace({preventScroll: true});
   const mayBeBehind = maybe(ended ? undefined : behind).map(why => behindSaid[why]).orElse('');
-  const drawSaid = draws.said(open.draws, played.moves, gameSetUp.opponentNamed(kind));
+  const drawSaid = draws.said(open.draws, played.moves, gameWords.opponentNamed(kind));
   const heldChessGame = {
     id,
     kind,
@@ -91,7 +92,7 @@ export const ChessGameProvider: FC<PropsWithChildren<{id: string}>> = ({id, chil
     sheet,
     moveShown: at,
     heard: joinedSentences.of(
-      whenJustReplayed(sheet.after(at).said).orElse(gameSetUp.heard(kind, reading, drawSaid)),
+      whenJustReplayed(sheet.after(at).said).orElse(gameWords.heard(kind, reading, drawSaid)),
       joinedSentences.of(keepFailures.heard(open, keptSoFar), mayBeBehind)
     ),
     goTo,
@@ -120,7 +121,7 @@ export const ChessGameProvider: FC<PropsWithChildren<{id: string}>> = ({id, chil
     resigns: () => store.dispatch(openGameChange.resignationChosen()),
     draw: {
       isOffered: not(ended) && draws.isOffered(open.draws, played.moves),
-      mayOffer: gameSetUp.isAgainstAPerson(kind) && open.hasHeardFromLichess && not(ended)
+      mayOffer: gameKind.isAgainstAPerson(kind) && open.hasHeardFromLichess && not(ended)
         && draws.mayOffer(open.draws, played.moves),
       said: drawSaid,
       offers: () => store.dispatch(openGameChange.askedAboutADraw({asked: 'offering'})),

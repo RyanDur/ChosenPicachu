@@ -6,7 +6,7 @@ import {Side} from '@components/chess';
 import {usePlayer} from '@components/lichess';
 import {useChessGame} from '../../game';
 import {SideClock} from './SideClock';
-import {gameSetUp} from '../../gameSetUp';
+import {gameWords} from '../../gameWords';
 import {useMovesCard} from '../../chessAddress';
 import '../../ChessStanding.css';
 import './ChessSides.css';
@@ -24,7 +24,7 @@ export const ChessSides: FC = () => {
     return reading.isDrawn() ? 'draw' : '';
   };
   return <ul className="chess-sides" aria-label="The two sides">
-    {gameSetUp.seats(kind, signedInAs().orElse('You')).map(({side, name, color}) => {
+    {gameWords.seats(kind, signedInAs().orElse('You')).map(({side, name, color}) => {
       const beside = besideTheName(side);
       const standing = has(beside) && <> <span
         className={classes.of('chess-standing club-marked caption', reading.hasEnded() && 'card-stand-in')}>{beside}</span></>;

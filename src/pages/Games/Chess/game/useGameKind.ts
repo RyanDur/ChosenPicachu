@@ -1,5 +1,5 @@
 import {maybe, some} from '@ryandur/sand';
-import {gameSetUp} from '../gameSetUp';
+import {gameWords} from '../gameWords';
 import {GameKind, gameKind} from '../gameKind';
 import {useKeptGames} from '../keptGames';
 import {useFollowedGame} from './followedGame';
@@ -12,9 +12,9 @@ type GameKindLookup = {
 export const useGameKind = (id: string): GameKindLookup => {
   const {gameOn} = useKeptGames();
   const {position} = useFollowedGame();
-  const known = gameOn(id).map((kept): GameKind => kept).or(() => maybe(position).map(gameSetUp.online));
+  const known = gameOn(id).map((kept): GameKind => kept).or(() => maybe(position).map(gameKind.online));
   return {
-    title: known.map(gameSetUp.title).orElse(''),
+    title: known.map(gameWords.title).orElse(''),
     kindOr: unknown => gameKind.of(known.or(() => some(unknown)))
   };
 };

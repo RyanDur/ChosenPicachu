@@ -1,8 +1,8 @@
-import {Maybe} from '@ryandur/sand';
+import {maybe, Maybe, not, nothing} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {Clock} from '@components/chess/clock';
-import {Side} from '@components/chess';
-import type {Opponent} from '@components/lichess';
+import {Reading, Side} from '@components/chess';
+import type {Opponent, Pairing} from '@components/lichess';
 
 export type GameKind = {readonly type: 'local'; readonly clock?: Clock} | {
   readonly type: 'online';
@@ -11,9 +11,39 @@ export type GameKind = {readonly type: 'local'; readonly clock?: Clock} | {
   readonly clock?: Clock;
 };
 
-export const gameKind = {
-  of: (kind: Maybe<GameKind>): GameKind => kind.map(found => unions.caseOf(found, {
-    local: ({type, clock}): GameKind => ({type, clock}),
-    online: ({type, opponent, side, clock}): GameKind => ({type, opponent, side, clock})
-  })).orElse({type: 'local'})
-};
+const of = (kind: Maybe<GameKind>): GameKind => kind.map(found => unions.caseOf(found, {
+  local: ({type, clock}): GameKind => ({type, clock}),
+  online: ({type, opponent, side, clock}): GameKind => ({type, opponent, side, clock})
+})).orElse({type: 'local'});
+
+const online = ({opponent, side, clock}: Pairing): GameKind => ({type: 'online', opponent, side, clock});
+
+const personAcross = (kind: GameKind): Maybe<string> => unions.caseOf(kind, {
+  local: (): Maybe<string> => nothing(),
+  online: ({opponent}): Maybe<string> => unions.caseOf(opponent, {
+    computer: (): Maybe<string> => nothing(),
+    person: ({name}): Maybe<string> => maybe(name)
+  })
+});
+
+const isOpponentsMove = (kind: GameKind, turn: Side): boolean => unions.caseOf(kind, {
+  local: (): boolean => false,
+  online: ({side}): boolean => side !== turn
+});
+
+const isPlayedHere = (kind: GameKind): boolean => unions.caseOf(kind, {
+  local: (): boolean => true,
+  online: (): boolean => false
+});
+
+const isAgainstAPerson = (kind: GameKind): boolean => unions.someCaseOf(kind, {
+  online: ({opponent}): boolean => opponent.type === 'person'
+}).orElse(false);
+
+const mayMove = (kind: GameKind, reading: Reading, hasCaughtUp: boolean): boolean =>
+  unions.caseOf(kind, {
+    local: (): boolean => not(reading.hasEnded()),
+    online: ({side}): boolean => hasCaughtUp && reading.isToMove(side)
+  });
+
+export const gameKind = {of, online, personAcross, isPlayedHere, isAgainstAPerson, isOpponentsMove, mayMove};

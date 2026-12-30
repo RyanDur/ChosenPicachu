@@ -5,8 +5,8 @@ import {modifierKeys} from '@components/modifierKeys';
 import {game, Offer, pieces, Square, squares} from '@components/chess';
 import {useChessGame} from '../../game';
 import {arrowSteps} from './arrowSteps';
-import {gameSetUp} from '../../gameSetUp';
-import {pieceLook, squareLook} from '../../boardLook';
+import {gameKind} from '../../gameKind';
+import {pieceLook, squareLook, turnedBoard} from '../../boardLook';
 import {pieceSlide} from './pieceSlide';
 import {promotionId} from '../promotionId';
 import './ChessBoard.css';
@@ -20,8 +20,8 @@ const offerLook: Readonly<Record<Offer, string>> = {
 export const ChessBoard: FC = () => {
   const {kind, played, reading, hasCaughtUp, pieceSlid, focusOnTheBoard, dispatch} = useChessGame();
   const {place} = played;
-  const playedHere = gameSetUp.isPlayedHere(kind);
-  const mayMove = gameSetUp.mayMove(kind, reading, hasCaughtUp);
+  const playedHere = gameKind.isPlayedHere(kind);
+  const mayMove = gameKind.mayMove(kind, reading, hasCaughtUp);
   const takesAPress = playedHere || mayMove;
   const placeMoved = (to: Square): void => dispatch(game.placeMoved({to}));
   const keyPressed = (event: KeyboardEvent<HTMLFieldSetElement>): void => {
@@ -34,7 +34,7 @@ export const ChessBoard: FC = () => {
     });
   };
   return <fieldset onKeyDown={keyPressed} onFocus={focusOnTheBoard.cameIn} aria-describedby="chess-board-keys"
-    className={classes.of('chess-board wood-framed rounded-corners borderless', gameSetUp.boardTurned(kind))}>
+    className={classes.of('chess-board wood-framed rounded-corners borderless', turnedBoard.of(kind))}>
     <legend className="off-screen">The board</legend>
     <p className="off-screen" id="chess-board-keys">
       {mayMove

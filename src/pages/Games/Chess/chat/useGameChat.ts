@@ -3,7 +3,7 @@ import {maybe, not} from '@ryandur/sand';
 import {Chat} from '@components/lichess/followedGame';
 import {useChessGame} from '../game';
 import {useFollowedGame} from '../game/followedGame';
-import {gameSetUp} from '../gameSetUp';
+import {gameKind} from '../gameKind';
 
 type OpponentChat = Chat & {readonly opponent: string};
 
@@ -17,7 +17,7 @@ type GameChatRead = {
 export const useGameChat = (): GameChatRead => {
   const {kind, reading} = useChessGame();
   const {chat, isFollowedInAnotherTab} = useFollowedGame();
-  const read = maybe(chat).and(gameSetUp.personAcross(kind));
+  const read = maybe(chat).and(gameKind.personAcross(kind));
   return {
     canBeRead: read.map(() => true).orElse(false),
     hasAField: not(isFollowedInAnotherTab || reading.hasEnded()),

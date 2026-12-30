@@ -1,10 +1,9 @@
-import {has, maybe, Maybe, not, nothing} from '@ryandur/sand';
+import {has, maybe} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {pieces, Reading, Side, Voice} from '@components/chess';
 import {Ending, endings, Players} from '@components/chess/endings';
 import {Opponent, Pairing} from '@components/lichess';
 import {GameKind} from './gameKind';
-import {turnedBoard} from './boardLook';
 
 type NamedSeat = {readonly side: Side; readonly name: string; readonly color?: Side};
 
@@ -35,16 +34,6 @@ const opponentTag = (opponent: Opponent): string => unions.caseOf(opponent, {
   person: (): string => 'online'
 });
 
-const online = ({opponent, side, clock}: Pairing): GameKind => ({type: 'online', opponent, side, clock});
-
-const personAcross = (kind: GameKind): Maybe<string> => unions.caseOf(kind, {
-  local: (): Maybe<string> => nothing(),
-  online: ({opponent}): Maybe<string> => unions.caseOf(opponent, {
-    computer: (): Maybe<string> => nothing(),
-    person: ({name}): Maybe<string> => maybe(name)
-  })
-});
-
 const title = (kind: GameKind): string => unions.caseOf(kind, {
   local: (): string => 'White against Black',
   online: ({opponent}): string => `You against ${namesOf(opponent).against}`
@@ -63,11 +52,6 @@ const toMove = (kind: GameKind, turn: Side): string => unions.caseOf(kind, {
   online: (seat): string => turnOnline(seat, turn)
 });
 
-const isOpponentsMove = (kind: GameKind, turn: Side): boolean => unions.caseOf(kind, {
-  local: (): boolean => false,
-  online: ({side}): boolean => side !== turn
-});
-
 const opponentNamed = (kind: GameKind): string => unions.someCaseOf(kind, {
   online: ({opponent}): string => namesOf(opponent).named
 }).orElse('');
@@ -82,34 +66,9 @@ const removalAsked = (kind: GameKind): string => unions.caseOf(kind, {
   online: (): string => 'Remove this game from this browser? It stays open on Lichess.'
 });
 
-const isPlayedHere = (kind: GameKind): boolean => unions.caseOf(kind, {
-  local: (): boolean => true,
-  online: (): boolean => false
-});
-
-const isAgainstAPerson = (kind: GameKind): boolean => unions.someCaseOf(kind, {
-  online: ({opponent}): boolean => opponent.type === 'person'
-}).orElse(false);
-
-const mayMove = (kind: GameKind, reading: Reading, hasCaughtUp: boolean): boolean =>
-  unions.caseOf(kind, {
-    local: (): boolean => not(reading.hasEnded()),
-    online: ({side}): boolean => hasCaughtUp && reading.isToMove(side)
-  });
-
 const regionName = (kind: GameKind): string => unions.caseOf(kind, {
   local: (): string => 'A game of chess for two players at this screen',
   online: ({opponent}): string => `A game of chess against ${namesOf(opponent).against}`
-});
-
-const boardTurned = (kind: GameKind): string => unions.caseOf(kind, {
-  local: (): string => '',
-  online: ({side}): string => turnedBoard.withAtTheBottom(side)
-});
-
-const namesAround = (kind: GameKind): string => unions.caseOf(kind, {
-  local: (): string => '',
-  online: (): string => 'names-around-the-board'
 });
 
 const seats = (kind: GameKind, player: string): readonly NamedSeat[] => unions.caseOf(kind, {
@@ -160,7 +119,6 @@ const heard = (kind: GameKind, reading: Reading, drawSaid: string): string => un
   online: (seat): string => reading.heardIn(voiceOnline(seat, reading, drawSaid))
 }).orElse(reading.heard());
 
-export const gameSetUp = {
-  online, personAcross, title, tagsBesideTheClock, toMove, isOpponentsMove, clockNamed, removalAsked, isPlayedHere,
-  isAgainstAPerson, mayMove, regionName, boardTurned, namesAround, seats, opponentNamed, said, endingSaid, heard
+export const gameWords = {
+  title, tagsBesideTheClock, toMove, clockNamed, removalAsked, regionName, seats, opponentNamed, said, endingSaid, heard
 };

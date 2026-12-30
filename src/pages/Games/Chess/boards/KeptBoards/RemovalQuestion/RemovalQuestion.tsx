@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {useStillGame} from '../../../game/stillGame';
 import {gameCopies, useGameCopy} from '../../gameCopy';
-import {gameSetUp} from '../../../gameSetUp';
+import {gameWords} from '../../../gameWords';
 import {removals, useRemoval} from '../../removal';
 import './RemovalQuestion.css';
 
@@ -16,7 +16,7 @@ export const RemovalQuestion: FC = () => {
   const refusals = removals.refusals(removal);
   return <form className="removal-asking">
     <fieldset className="removal-question borderless">
-      <legend className="removal-asked paragraph bold">{gameSetUp.removalAsked(kind)}</legend>
+      <legend className="removal-asked paragraph bold">{gameWords.removalAsked(kind)}</legend>
       <button type="button" autoFocus onClick={keepsIt}
         className="board-link card-pressable attentive paragraph">Keep it</button>
       <button type="submit"
