@@ -1,11 +1,11 @@
 import {createContext} from 'react';
-import {Drawing} from './handDrawnLine';
+import {LineDrawing} from './handDrawnLine';
 import {CandlesDrawing} from './handDrawnCandles';
 import {PressureDrawing} from './handDrawnPressure';
 import {PieDrawing} from './handDrawnPie';
 
 export type ChartDrawings = {
-  line: Drawing;
+  line: LineDrawing;
   candles: CandlesDrawing;
   pressure: PressureDrawing;
   pie: PieDrawing;
