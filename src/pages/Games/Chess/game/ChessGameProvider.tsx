@@ -72,7 +72,7 @@ export const ChessGameProvider: FC<PropsWithChildren<{id: string}>> = ({id, chil
   const {played} = open;
   const sheet = useMemo(() => scoreSheet.of(played.moves), [played.moves]);
   const ended = useMemo(() => game.read(played).hasEnded(), [played]);
-  const {at, replayPoint, whenJustReached, goTo, slideTo, playing, playOrStop, slid} = useShownMove(played, ended);
+  const {at, replayPoint, whenJustReplayed, goTo, slideTo, playing, playOrStop, slid} = useShownMove(played, ended);
   const reading = useMemo(() => game.read(played, replayPoint), [played, replayPoint]);
   const [movesFocused, dispatchMovesFocus] = useReducer(movesFocus.reduce, movesFocus.initial);
   const [boardFocused, dispatchBoardFocus] = useReducer(boardFocus.reduce, boardFocus.initial);
@@ -91,7 +91,7 @@ export const ChessGameProvider: FC<PropsWithChildren<{id: string}>> = ({id, chil
     sheet,
     moveShown: at,
     heard: sentences.joined(
-      whenJustReached(sheet.after(at).said).orElse(gameSetUp.heard(kind, reading, drawSaid)),
+      whenJustReplayed(sheet.after(at).said).orElse(gameSetUp.heard(kind, reading, drawSaid)),
       sentences.joined(keepFailures.heard(open, keptSoFar), mayBeBehind)
     ),
     goTo,
