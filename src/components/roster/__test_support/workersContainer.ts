@@ -1,4 +1,4 @@
-import {Environment, Workers} from '@transport';
+import {Workers} from '@transport';
 
 export type WatchedWorkers = {
   readonly workers: Workers;
@@ -39,28 +39,5 @@ export const workersContainer = (
     posted: () => posted,
     registered: () => registered,
     controlled: () => inControl
-  };
-};
-
-type LentLater = {
-  readonly environment: Partial<Environment>;
-  readonly lend: (watched: WatchedWorkers) => void;
-};
-
-export const lentToThePage = ({workers}: WatchedWorkers): Partial<Environment> => ({workers});
-
-export const noWorkersOnThePage: Partial<Environment> = {workers: undefined};
-
-export const lentLater = (): LentLater => {
-  let lent: {readonly workers?: Workers} = {};
-  return {
-    environment: {
-      get workers() {
-        return lent.workers;
-      }
-    },
-    lend: ({workers}) => {
-      lent = {workers};
-    }
   };
 };

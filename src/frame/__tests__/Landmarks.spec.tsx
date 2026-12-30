@@ -2,7 +2,7 @@ import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {Paths} from '@navigation';
 import {aicArtResponse, setupAICAllArtResponse} from '@components/museums/__test_support';
-import {setupUsersResponse} from '@components/roster/__test_support';
+import {standInRoster} from '@components/roster/__test_support';
 import {landmarks} from '../__test_support';
 
 describe('the frame’s landmarks a reader meets, in order', () => {
@@ -35,7 +35,7 @@ describe('the frame’s landmarks a reader meets, in order', () => {
   });
 
   test('on the users page', async () => {
-    setupUsersResponse([]);
+    standInRoster.lists([]);
     render(<TestApp at={Paths.users}/>);
     await landmarks.arrived();
 

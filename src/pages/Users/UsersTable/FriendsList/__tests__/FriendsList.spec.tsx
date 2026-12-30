@@ -2,14 +2,14 @@ import {render, waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
 import {TestApp} from '@__test_support/TestApp';
 import {profile, User} from '@components/roster';
-import {aUser, setupUsersResponse, setupUserUpdatedResponse, userUpdatePending} from '@components/roster/__test_support';
+import {aUser, standInRoster} from '@components/roster/__test_support';
 import {usersTable} from '@pages/Users/UsersTable/__test_support';
 import {friendsList} from '../__test_support';
 
 const nameOf = profile.fullName;
 
 const rowOf = async (person: User, roster: readonly User[]): Promise<ReturnType<typeof friendsList>> => {
-  setupUsersResponse(roster);
+  standInRoster.lists(roster);
   render(<TestApp at={Paths.users}/>);
   return friendsList(await usersTable.rowOf(nameOf(person)));
 };
@@ -20,7 +20,7 @@ describe('the friends list', () => {
 
   test('a chosen friend joins the list once the backend has them', async () => {
     const ana = aUser({id: 'ana'});
-    setupUserUpdatedResponse(ana.id, [{...ana, friends: [ben.id]}, ben, cy]);
+    standInRoster.takesUpdate(ana.id, [{...ana, friends: [ben.id]}, ben, cy]);
     const list = await rowOf(ana, [ana, ben, cy]);
 
     await list.add(nameOf(ben));
@@ -30,7 +30,7 @@ describe('the friends list', () => {
 
   test('adding a friend says who was added once they are on the list', async () => {
     const ana = aUser({id: 'ana'});
-    setupUserUpdatedResponse(ana.id, [{...ana, friends: [ben.id]}, ben, cy]);
+    standInRoster.takesUpdate(ana.id, [{...ana, friends: [ben.id]}, ben, cy]);
     const list = await rowOf(ana, [ana, ben, cy]);
 
     await list.add(nameOf(ben));
@@ -40,7 +40,7 @@ describe('the friends list', () => {
 
   test('while a change is still on its way nothing is said', async () => {
     const ana = aUser({id: 'ana', friends: [ben.id]});
-    userUpdatePending(ana.id);
+    standInRoster.neverAnswersUpdate(ana.id);
     const list = await rowOf(ana, [ana, ben, cy]);
 
     await list.remove(nameOf(ben));
@@ -83,7 +83,7 @@ describe('the friends list', () => {
     const roster = [ana, ben, cy];
 
     beforeEach(() => {
-      setupUserUpdatedResponse(ana.id, [{...ana, friends: [ben.id]}, ben, cy]);
+      standInRoster.takesUpdate(ana.id, [{...ana, friends: [ben.id]}, ben, cy]);
     });
 
     test('clicking a friend removes them', async () => {
@@ -133,8 +133,8 @@ describe('the friends list', () => {
     const ana = aUser({id: 'ana', friends: [ben.id, cy.id]});
     const bea = aUser({id: 'bea'});
     const anaWithoutCy = {...ana, friends: [ben.id]};
-    setupUserUpdatedResponse(ana.id, [anaWithoutCy, ben, cy, bea]);
-    setupUserUpdatedResponse(bea.id, [anaWithoutCy, ben, cy, {...bea, friends: [cy.id]}]);
+    standInRoster.takesUpdate(ana.id, [anaWithoutCy, ben, cy, bea]);
+    standInRoster.takesUpdate(bea.id, [anaWithoutCy, ben, cy, {...bea, friends: [cy.id]}]);
     const anasList = await rowOf(ana, [ana, ben, cy, bea]);
     const beasList = friendsList(await usersTable.rowOf(nameOf(bea)));
 
@@ -148,7 +148,7 @@ describe('the friends list', () => {
   test('a friend added in one row is not announced in another row that already has them', async () => {
     const ana = aUser({id: 'ana'});
     const bea = aUser({id: 'bea', friends: [cy.id]});
-    setupUserUpdatedResponse(ana.id, [{...ana, friends: [cy.id]}, cy, bea]);
+    standInRoster.takesUpdate(ana.id, [{...ana, friends: [cy.id]}, cy, bea]);
     const anasList = await rowOf(ana, [ana, cy, bea]);
     const beasList = friendsList(await usersTable.rowOf(nameOf(bea)));
 
