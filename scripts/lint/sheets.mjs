@@ -61,3 +61,26 @@ rule.ruleName = name;
 rule.messages = messages;
 
 export const sheetImported = stylelint.createPlugin(name, rule);
+
+const named = 'chosen/sheet-name';
+const pascalCase = /^[A-Z][A-Za-z0-9]*\.css$/;
+
+const nameMessages = stylelint.utils.ruleMessages(named, {
+  /** @param {string} sheet */
+  broken: sheet => `${sheet} is not in PascalCase; name it for the component that wears it, `
+    + 'or for what it holds where several do (.claude/rules/styles.md)'
+});
+
+/** @type {import('stylelint').Rule} */
+const nameRule = primary => (root, result) => {
+  const file = root.source?.input.file;
+  if (primary !== true || typeof file !== 'string') return;
+  if (not(pascalCase.test(basename(file)))) {
+    stylelint.utils.report({ruleName: named, result, node: root, message: nameMessages.broken(basename(file))});
+  }
+};
+
+nameRule.ruleName = named;
+nameRule.messages = nameMessages;
+
+export const sheetName = stylelint.createPlugin(named, nameRule);

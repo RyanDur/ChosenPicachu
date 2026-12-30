@@ -85,7 +85,7 @@ tester.run('no-shell-in-a-domain', structure.rules['no-shell-in-a-domain'], {
   ],
   invalid: [
     {name: 'should refuse a domain that imports the page', code: "import {usePagePaints} from '@page/pagePaints';", filename: aComponent, errors: reachesTheShell},
-    {name: 'should refuse a domain that imports only a type of the page', code: "import type {Paints} from '@page';", filename: aComponent, errors: reachesTheShell},
+    {name: 'should refuse a domain that imports only a type of the page', code: "import type {Listing} from '@page';", filename: aComponent, errors: reachesTheShell},
     {name: 'should refuse a domain that imports the environment', code: "import {useEnvironment} from '@environment';", filename: aComponent, errors: reachesTheShell},
     {name: 'should refuse a domain that imports the banners', code: "import {bannerChange} from '@banners';", filename: aComponent, errors: reachesTheShell},
     {name: 'should refuse a domain that imports the feedback', code: "import {FeedbackDraftProvider} from '@feedback';", filename: aComponent, errors: reachesTheShell},
