@@ -29,7 +29,7 @@ import {
   workersContainer
 } from '@components/roster/__test_support';
 import {userInformation} from '../UserInformation/__test_support';
-import {friendsList} from '../FriendsList/__test_support';
+import {friendsList} from '../UsersTable/FriendsList/__test_support';
 import {usersPage} from '../__test_support';
 import {usersTable} from '@pages/Users/UsersTable/__test_support';
 import {openings} from '../openings';

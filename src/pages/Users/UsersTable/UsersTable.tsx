@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {maybe} from '@ryandur/sand';
 import {age} from './age';
-import {FriendsList} from '../FriendsList';
+import {FriendsList} from './FriendsList';
 import {UserMenu} from './UserMenu';
 import {Body, Cell, Column, DraggableColumn, Headers, Row, SortMenu, Table} from '@components/DragSortableTable';
 import {RowHeader} from '@components/DragSortableTable/RowHeader';

@@ -3,7 +3,7 @@ import {has, Maybe, maybe, not} from '@ryandur/sand';
 import {
   FriendChange, friendChanges, profile, User, usersActions, usersSelectors, useUsersDispatch, useUsersSelector, useUser
 } from '@components/roster';
-import cancelIcon from '../../../assets/icons/cancel.svg?url';
+import cancelIcon from '../../../../assets/icons/cancel.svg?url';
 import './FriendsList.css';
 
 const toldFor = (user: User, users: readonly User[], report: Maybe<FriendChange>): string =>

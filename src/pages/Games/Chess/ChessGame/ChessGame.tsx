@@ -15,7 +15,6 @@ import {MovesCard} from './MovesCard';
 import {GameChat} from '../chat/GameChat';
 import {gameDetailsId} from '../gameDetailsId';
 import {chessPlaces} from '../chessAddress';
-import './GameDetails.css';
 import './ChessGame.css';
 
 const standingOf = ({moves, ending}: Game): string =>
