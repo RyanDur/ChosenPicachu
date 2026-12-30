@@ -17,6 +17,7 @@ import {SettledCheckContext, settledIn} from '@navigation/settledCheck';
 import {PageFocusContext} from '@page';
 import {PagePaintsContext} from '@page/pagePaints';
 import {PageTime, pageTime, PageTimeContext} from '@page/pageTime';
+import {browserClock} from '@page/pageTime/browserClock';
 import {PageContext} from '@page/pageWindow';
 import {SiteProviders} from '../SiteProviders';
 import {Opener, RoomModule, roomsOpenedBy, siteHolding} from '../routes';
@@ -36,7 +37,7 @@ type Props = PropsWithChildren<{
   readonly time?: PageTime;
 }>;
 
-const timeInUTC = pageTime.from({now: () => Date.now(), timeZone: 'UTC'});
+const timeInUTC = pageTime.from({clock: browserClock, timeZone: 'UTC'});
 
 const Probes: FC<{backable: boolean; page: Tab}> = ({backable, page}) => {
   const {pathname, search, hash} = useLocation();

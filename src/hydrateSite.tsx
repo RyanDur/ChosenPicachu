@@ -7,6 +7,7 @@ import {SettledCheckContext, settledIn} from '@navigation/settledCheck';
 import {LastHistoryStepContext, PageFocusContext} from '@page';
 import {PagePaintsContext} from '@page/pagePaints';
 import {pageTime, PageTimeContext} from '@page/pageTime';
+import {browserClock} from '@page/pageTime/browserClock';
 import {PageContext} from '@page/pageWindow';
 import {Site} from './Site';
 
@@ -21,7 +22,7 @@ const lastHistoryStepReduce = reducers.from<NavigationType, PageMoved>({
 });
 
 const pageHasFocus = (): boolean => document.hasFocus();
-const readerTime = pageTime.from({now: () => Date.now(), timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone});
+const readerTime = pageTime.from({clock: browserClock, timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone});
 const logError = (error: unknown): void => console.error(error);
 
 const RoutedSite: FC<RoutedSiteProps> = ({router, arrived}) => {

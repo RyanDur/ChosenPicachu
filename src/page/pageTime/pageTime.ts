@@ -1,17 +1,18 @@
 import {CalendarDay, calendarDay, timeZones} from '@components/dates';
+import {Clock} from './browserClock';
 
-export type PageTime = {
+export type PageTime = Clock & {
   readonly timeZone: string;
   readonly today: () => CalendarDay;
   readonly dayOf: (moment: number) => CalendarDay;
 };
 
-type TimeSource = {readonly now: () => number; readonly timeZone: string};
+type TimeSource = {readonly clock: Clock; readonly timeZone: string};
 
-const from = ({now, timeZone: named}: TimeSource): PageTime => {
+const from = ({clock, timeZone: named}: TimeSource): PageTime => {
   const timeZone = timeZones.usable(named);
   const dayOf = (moment: number): CalendarDay => calendarDay.of(moment, timeZone);
-  return {timeZone, today: () => dayOf(now()), dayOf};
+  return {...clock, timeZone, today: () => dayOf(clock.now()), dayOf};
 };
 
 export const pageTime = {from};
