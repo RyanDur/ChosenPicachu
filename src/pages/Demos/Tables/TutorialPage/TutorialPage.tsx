@@ -6,7 +6,7 @@ import {ArrangedColumnsTableBuild} from '../builds/ArrangedColumnsTable';
 import {ArrangedRowsTableBuild} from '../builds/ArrangedRowsTable';
 import {OrderedRowsTableBuild} from '../builds/OrderedRowsTable';
 import {Tutorial, tableTutorials, tableParts, tablesBook, tablesBookNeighbors} from '../partPages';
-import {AcceptanceExamples, PartStory, TraderPreview} from '../recipe';
+import {AcceptanceExamples, PartStory, TraderPreview} from '../stories';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {ColumnListings} from './ColumnListings';
 import {ColumnOpening} from './ColumnOpening';
@@ -21,7 +21,7 @@ import {TableNotes, WidenedTableNotes, RowsNotes, MovedRowsNotes} from './tableN
 import {WidenedColumnsTableBuild} from '../builds/WidenedColumnsTable';
 import {TableFigure} from '../TableFigure';
 
-const recipes: Record<Tutorial, FC> = {
+const listings: Record<Tutorial, FC> = {
   column: ColumnListings,
   row: RowListings,
   menu: MenuListings,
@@ -110,7 +110,7 @@ const openings: Record<Tutorial, FC> = {
 
 export const TutorialPage: FC = () =>
   useTutorialOnThePage().whenShown(tutorial => {
-    const TutorialRecipe = recipes[tutorial];
+    const Listings = listings[tutorial];
     const Opening = openings[tutorial];
     const Table = tables[tutorial];
     const ordinal = tableTutorials.ordinalOf(tutorial);
@@ -130,7 +130,7 @@ export const TutorialPage: FC = () =>
           <Table/>
           <WorldDial/>
           <Opening/>
-          <TutorialRecipe/>
+          <Listings/>
         </section>
         <TraderPreview/>
         <PartFoot/>

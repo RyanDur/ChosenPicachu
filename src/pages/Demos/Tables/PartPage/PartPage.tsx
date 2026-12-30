@@ -6,7 +6,7 @@ import {PartTermLink} from '@pages/Demos/ZIndexDemo';
 import {TablePart, tableParts, tablesBook, tablesBookNeighbors} from '../partPages';
 import {StillTablePart} from '../stillTablePart';
 import {LiveTablePart} from '../liveTablePart';
-import {TablesStories} from '../recipe';
+import {TablesStories} from '../stories';
 import {DesignAsk} from './DesignAsk';
 import {TraderNeed} from './TraderNeed';
 import '../../PartPage.css';

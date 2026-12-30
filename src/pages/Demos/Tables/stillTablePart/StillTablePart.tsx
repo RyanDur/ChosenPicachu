@@ -52,7 +52,7 @@ import tradeTotalsSource from '@components/market/tradeTotals.ts?sample';
 import cellsPath from '@components/market/cells.ts?path';
 import {Exhibit} from '../../Exhibit';
 import {stillExhibitName} from './stillExhibitName';
-import {AcceptanceExamples, PartStory, TraderPreview} from '../recipe';
+import {AcceptanceExamples, PartStory, TraderPreview} from '../stories';
 import {ChosenStillTable} from './ChosenStillTable';
 import '@pages/Demos/ControlRow.css';
 import {ColumnWidthsChoice} from './ColumnWidthsChoice';

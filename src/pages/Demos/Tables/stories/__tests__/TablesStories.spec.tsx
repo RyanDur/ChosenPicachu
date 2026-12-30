@@ -2,7 +2,7 @@ import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {demosPage, demosAt, dials} from '@pages/Demos/__test_support';
 import {tablesTab} from '@pages/Demos/Tables/__test_support';
-import {tablesStories} from '@pages/Demos/Tables/recipe/__test_support';
+import {tablesStories} from '@pages/Demos/Tables/stories/__test_support';
 
 const theSlicesPage = demosAt('tables/the-slices', '?demos-world=vanilla');
 

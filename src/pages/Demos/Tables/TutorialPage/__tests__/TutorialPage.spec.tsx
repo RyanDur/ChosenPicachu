@@ -7,7 +7,7 @@ import {demosPage, demosAt} from '@pages/Demos/__test_support';
 import {demoTabs} from '@pages/Demos/DemoTabs/__test_support/demoTabs';
 import {partFoot} from '@pages/Demos/part/PartFoot/__test_support/partFoot';
 import {aggregations, tablesTab} from '@pages/Demos/Tables/__test_support';
-import {partStory} from '@pages/Demos/Tables/recipe/__test_support';
+import {partStory} from '@pages/Demos/Tables/stories/__test_support';
 import {site} from '@pages/__test_support';
 
 describe('the table tutorials, each on its own page', () => {
