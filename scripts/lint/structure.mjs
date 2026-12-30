@@ -345,8 +345,14 @@ const functions = ['FunctionDeclaration', 'FunctionExpression', 'ArrowFunctionEx
  * @param {any} declared
  * @return {boolean}
  */
-const isAComponent = ({type, id, init}) => /^[A-Z]/.test(id.name) &&
-  (functions.includes(maybe(init).orElse({type}).type) || id.typeAnnotation?.typeAnnotation.typeName?.name === 'FC');
+const isAFunction = ({type, init}) => functions.includes(maybe(init).orElse({type}).type);
+
+/**
+ * @param {any} declared
+ * @return {boolean}
+ */
+const isAComponent = declared => /^[A-Z]/.test(declared.id.name) &&
+  (isAFunction(declared) || declared.id.typeAnnotation?.typeAnnotation.typeName?.name === 'FC');
 
 /**
  * @param {any} program
@@ -424,14 +430,15 @@ const componentName = {
 
 /**
  * @param {any} program
- * @return {string[]}
+ * @param {(declared: any) => boolean} wanted
+ * @return {Set<string>}
  */
-const componentsIn = program => program.body
+const namesDeclaredIn = (program, wanted) => new Set(program.body
   .map(statement => maybe(statement.declaration).orElse(statement))
   .flatMap(declarationsIn)
   .filter(({id}) => id?.type === 'Identifier')
-  .filter(isAComponent)
-  .map(({id}) => id.name);
+  .filter(wanted)
+  .map(({id}) => id.name));
 
 const nounName = {
   meta: {
@@ -442,8 +449,9 @@ const nounName = {
   },
   create: context => {
     const file = fromRoot(context.filename);
-    const inTestSupport = file.includes('/__test_support/');
-    const leftToComponentName = new Set(file.endsWith('.tsx') ? componentsIn(context.sourceCode.ast) : []);
+    const program = context.sourceCode.ast;
+    const builders = file.includes('/__test_support/') ? namesDeclaredIn(program, isAFunction) : new Set();
+    const leftToComponentName = file.endsWith('.tsx') ? namesDeclaredIn(program, isAComponent) : new Set();
     const read = new Set();
     /** @param {any} id */
     const readName = id => {
@@ -451,7 +459,7 @@ const nounName = {
       const name = maybe(id.name).orElse(id.value);
       if (read.has(name)) return;
       read.add(name);
-      const named = inTestSupport ? name.replace(/^an?(?=[A-Z])/, '') : name;
+      const named = builders.has(name) ? name.replace(/^an?(?=[A-Z])/, '') : name;
       const word = refusedWordIn(named, refusedInAName);
       if (has(word)) context.report({node: id, messageId: 'broken', data: {name, word}});
     };
