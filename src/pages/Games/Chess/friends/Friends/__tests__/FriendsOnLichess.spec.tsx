@@ -45,6 +45,19 @@ describe('the players someone follows on Lichess', () => {
     expect(await friends.saysBeside('Iris_Mori', '1498')).toBeVisible();
   });
 
+  test('should be the new player’s when someone else takes the seat', async () => {
+    const browser = browserOf(both);
+    followedPlayers.areAt([followedPlayers.someone('marco_egret')]);
+    signIn.gamesAt(friends.address, signIn.asItIs, browser);
+    await friends.row('marco_egret');
+    followedPlayers.areAt([followedPlayers.someone('iris_mori')]);
+
+    signIn.keptByAnotherTab({browser}, 'Grace', 'lio_another', both);
+    await signIn.player('Grace');
+
+    await waitFor(async () => expect(await friends.names()).toEqual(['iris_mori']));
+  });
+
   describe('when someone else signs in after the player signs out', () => {
     const changesPlayers = async () => {
       const browser = browserOf(both);

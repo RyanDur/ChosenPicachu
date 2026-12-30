@@ -153,6 +153,17 @@ describe('following a game against the computer', () => {
     expect(streams.tokens).toEqual(['Bearer lio_madeUp']);
   });
 
+  test('should be followed as the new player when someone else takes the seat', async () => {
+    const streams = lichessGame.streamsAt(lichess);
+    const browser = browserOf('Ryan_D');
+    opensBoardIn(browser);
+    await streams.live();
+
+    signIn.keptByAnotherTab({browser}, 'Grace', 'lio_another');
+
+    await waitFor(() => expect(streams.tokens).toEqual(['Bearer lio_madeUp', 'Bearer lio_another']));
+  });
+
   describe('when the same player signs in again in another tab', () => {
     const signsInAgainElsewhere = async () => {
       heldClock.hold();
