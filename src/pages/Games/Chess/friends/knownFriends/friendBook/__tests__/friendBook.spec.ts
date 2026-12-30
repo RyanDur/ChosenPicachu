@@ -63,6 +63,15 @@ describe('an answer to a follow', () => {
       theirs, friendBook.told(friendsChange.followRefused({name: 'sol_reyes', why: 'listFull'}), 'Grace')
     )).toBe(theirs);
   });
+
+  test('should not have the ratings asked for again when the player had left the tab before it came', () => {
+    const known = after(
+      friendsChange.followAsked({name: 'sol_reyes'}), friendsChange.tabLeft(),
+      friendsChange.notRated({why: 'silent'}), friendsChange.followed({name: 'sol_reyes'})
+    );
+
+    expect(friendBook.yetToRate(known, ['otto_fern'])).toEqual([]);
+  });
 });
 
 describe('what the player types in the search', () => {

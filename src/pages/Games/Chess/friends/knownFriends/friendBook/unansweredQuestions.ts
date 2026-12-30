@@ -7,13 +7,10 @@ type UnansweredQuestions = readonly FriendsQuestion[];
 
 const atFirst: UnansweredQuestions = [];
 
-const newest = (unanswered: UnansweredQuestions, question: FriendsQuestion): UnansweredQuestions =>
-  [...unanswered.filter(asked => asked !== question), question];
-
 const reduce = reducers.fromSome<UnansweredQuestions, FriendsChange>({
-  notSeen: (unanswered): UnansweredQuestions => newest(unanswered, 'presence'),
-  notRated: (unanswered): UnansweredQuestions => newest(unanswered, 'ratings'),
-  stoppedAsking: (unanswered): UnansweredQuestions => newest(unanswered, 'lastPlayed')
+  notSeen: (unanswered): UnansweredQuestions => [...unanswered, 'presence'],
+  notRated: (unanswered): UnansweredQuestions => [...unanswered, 'ratings'],
+  stoppedAsking: (unanswered): UnansweredQuestions => [...unanswered, 'lastPlayed']
 });
 
 export const unansweredQuestions = {atFirst, reduce};
