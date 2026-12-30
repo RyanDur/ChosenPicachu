@@ -6,9 +6,9 @@ import {WorkingCode} from '@pages/Demos/tutorial';
 import {Exhibit, ResultNote} from '@pages/Demos/Exhibit';
 import {useExhibitStep} from '@pages/Demos/exhibitSteps';
 import {ThreeItemsFigure} from '../threeItems/ThreeItemsFigure';
-import {ThreeItemsProvider} from '../threeItems/threeItemsKept';
+import {ThreeItemsProvider} from '../threeItems/threeItemsStore';
 import {ThreeItemsBehavior, ThreeItemsBehaviorContext} from '../threeItems/threeItemsBehavior';
-import {Told} from '../told';
+import {ChoiceExplanation} from '../choiceExplanation';
 import {KeyboardNote} from '../KeyboardNote';
 import sortableItemPath from '../SortableList/items/SortableItem/SortableItem.tsx?path';
 import leftBehindPath from '../LeftBehind.css?path';
@@ -19,7 +19,7 @@ const behaviors: Record<DragSourceFading, ThreeItemsBehavior> = {
   fades: 'makes room as we hover, fading the lifted item'
 };
 
-const told: Record<DragSourceFading, Told> = {
+const explanations: Record<DragSourceFading, ChoiceExplanation> = {
   stays: {
     words: 'stays',
     verdict: 'Lift an item: it stays where it was, and a second, fainter one follows the pointer.',
@@ -34,7 +34,7 @@ const told: Record<DragSourceFading, Told> = {
 };
 
 const choices: Choice<DragSourceFading>[] =
-  dragSourceSetting.choices.map(fading => ({words: told[fading].words, value: fading}));
+  dragSourceSetting.choices.map(fading => ({words: explanations[fading].words, value: fading}));
 
 const styles: Record<DragSourceFading, Line[]> = {
   stays: [lines.plain('/* none */')],
@@ -62,21 +62,21 @@ const scripts: Record<DragSourceFading, Line[]> = {
 
 const useDragSourceFading = () => useExhibitStep(dragSourceSetting.key, choices, 'fades');
 
-type Shown<Answer> = {
+type OptionalAnswer<Answer> = {
   whenThere: (shown: (answer: Answer) => ReactNode) => ReactNode;
 };
 
-const shownFor = <Answer,>(answers: Record<DragSourceFading, Maybe<Answer>>) =>
-  (fading: DragSourceFading): Shown<Answer> => ({
+const optionalAnswerFrom = <Answer,>(answers: Record<DragSourceFading, Maybe<Answer>>) =>
+  (fading: DragSourceFading): OptionalAnswer<Answer> => ({
     whenThere: shown => answers[fading].map(shown).orElse(null)
   });
 
-const codeBehind = shownFor<readonly string[]>({
+const codeBehind = optionalAnswerFrom<readonly string[]>({
   stays: nothing(),
   fades: some([sortableItemPath, leftBehindPath])
 });
 
-const whyItFades = shownFor<string>({
+const whyItFades = optionalAnswerFrom<string>({
   stays: nothing(),
   fades: some('the item stays in the page and keeps its place, because some browsers end a drag when the item it ' +
     'started from disappears.')
@@ -84,7 +84,7 @@ const whyItFades = shownFor<string>({
 
 export const DragSourceExhibit: FC = () => {
   const {step: fading, choose} = useDragSourceFading();
-  const {verdict, how} = told[fading];
+  const {verdict, how} = explanations[fading];
 
   return <Exhibit name="The item we lifted">
     <figure className="drag-exhibit code-beside-window field">

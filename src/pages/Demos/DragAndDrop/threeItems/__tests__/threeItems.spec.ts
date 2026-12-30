@@ -1,13 +1,13 @@
 import {nothing, some} from '@ryandur/sand';
-import {Happened, threeItems} from '../threeItems';
-import {eventsSent} from '../eventsSent';
+import {ThreeItemsChange, threeItems} from '../threeItems';
+import {sentEvents} from '../sentEvents';
 import {slideStarts} from '../../itemSlide';
 
-const after = (...happenings: Happened[]) =>
-  happenings.reduce(threeItems.next, threeItems.untouched({slidesTheMoved: false}));
+const after = (...changes: ThreeItemsChange[]) =>
+  changes.reduce(threeItems.next, threeItems.untouched({slidesTheMoved: false}));
 
-const afterSliding = (...happenings: Happened[]) =>
-  happenings.reduce(threeItems.next, threeItems.untouched({slidesTheMoved: true}));
+const afterSliding = (...changes: ThreeItemsChange[]) =>
+  changes.reduce(threeItems.next, threeItems.untouched({slidesTheMoved: true}));
 
 const box = {left: 100, width: 80};
 
@@ -60,13 +60,13 @@ describe('the three items', () => {
   });
 
   it('trade a held item with a neighbor once the pointer is past a quarter of the way into it', () => {
-    const {order} = after(threeItems.started({on: 'A'}), threeItems.draggedOver('B', {pointerOverNeighbor: pointerAt(121)}));
+    const {order} = after(threeItems.started({on: 'A'}), threeItems.draggedOver('B', {hoveredNeighbor: pointerAt(121)}));
 
     expect(order).toEqual(['B', 'A', 'C']);
   });
 
   it('keep their order while the pointer is no further than a quarter into the neighbor', () => {
-    const {order} = after(threeItems.started({on: 'A'}), threeItems.draggedOver('B', {pointerOverNeighbor: pointerAt(120)}));
+    const {order} = after(threeItems.started({on: 'A'}), threeItems.draggedOver('B', {hoveredNeighbor: pointerAt(120)}));
 
     expect(order).toEqual(['A', 'B', 'C']);
   });
@@ -74,8 +74,8 @@ describe('the three items', () => {
   it('trade back once the held item is carried past a quarter of the way into its old place', () => {
     const {order} = after(
       threeItems.started({on: 'A'}),
-      threeItems.draggedOver('B', {pointerOverNeighbor: pointerAt(121)}),
-      threeItems.draggedOver('B', {pointerOverNeighbor: pointerAt(159, 0)}));
+      threeItems.draggedOver('B', {hoveredNeighbor: pointerAt(121)}),
+      threeItems.draggedOver('B', {hoveredNeighbor: pointerAt(159, 0)}));
 
     expect(order).toEqual(['A', 'B', 'C']);
   });
@@ -83,8 +83,8 @@ describe('the three items', () => {
   it('keep their order when the pointer comes back only a quarter into a neighbor that is before it', () => {
     const {order} = after(
       threeItems.started({on: 'A'}),
-      threeItems.draggedOver('B', {pointerOverNeighbor: pointerAt(121)}),
-      threeItems.draggedOver('B', {pointerOverNeighbor: pointerAt(160, 0)}));
+      threeItems.draggedOver('B', {hoveredNeighbor: pointerAt(121)}),
+      threeItems.draggedOver('B', {hoveredNeighbor: pointerAt(160, 0)}));
 
     expect(order).toEqual(['B', 'A', 'C']);
   });
@@ -92,8 +92,8 @@ describe('the three items', () => {
   it('keep the trade when a dragover arrives measured from where the neighbor was drawn before it', () => {
     const {order} = after(
       threeItems.started({on: 'A'}),
-      threeItems.draggedOver('B', {pointerOverNeighbor: pointerAt(125)}),
-      threeItems.draggedOver('B', {pointerOverNeighbor: pointerAt(127)}));
+      threeItems.draggedOver('B', {hoveredNeighbor: pointerAt(125)}),
+      threeItems.draggedOver('B', {hoveredNeighbor: pointerAt(127)}));
 
     expect(order).toEqual(['B', 'A', 'C']);
   });
@@ -101,7 +101,7 @@ describe('the three items', () => {
   it('go back to the order the drag started with when the reader cancels the drag', () => {
     const {order} = after(
       threeItems.started({on: 'A'}),
-      threeItems.draggedOver('B', {pointerOverNeighbor: pointerAt(121)}),
+      threeItems.draggedOver('B', {hoveredNeighbor: pointerAt(121)}),
       threeItems.ended);
 
     expect(order).toEqual(['A', 'B', 'C']);
@@ -110,7 +110,7 @@ describe('the three items', () => {
   it('keep the trades a drag made when it ends with a drop', () => {
     const {order} = after(
       threeItems.started({on: 'A'}),
-      threeItems.draggedOver('B', {pointerOverNeighbor: pointerAt(121)}),
+      threeItems.draggedOver('B', {hoveredNeighbor: pointerAt(121)}),
       threeItems.dropped({on: 'A', carried: nothing()}),
       threeItems.ended);
 
@@ -124,7 +124,7 @@ describe('the three items', () => {
   });
 
   it('keep their order under the pointer of a drag from outside the list', () => {
-    const {order} = after(threeItems.draggedOver('B', {pointerOverNeighbor: pointerAt(170)}));
+    const {order} = after(threeItems.draggedOver('B', {hoveredNeighbor: pointerAt(170)}));
 
     expect(order).toEqual(['A', 'B', 'C']);
   });
@@ -164,7 +164,7 @@ describe('the three items', () => {
   it('should leave the lifted item faded once the picture is taken', () => {
     const {sent} = after(threeItems.started({on: 'A'}), threeItems.pictureTaken);
 
-    expect(eventsSent.itemPictured(sent).orNull()).toBe('A');
+    expect(sentEvents.itemPictured(sent).orNull()).toBe('A');
   });
 
   it('should fade nothing when the picture comes after the drop', () => {
@@ -172,32 +172,32 @@ describe('the three items', () => {
       threeItems.started({on: 'A'}), threeItems.draggedOver('C'), threeItems.dropped({on: 'C', carried: some('A')}), threeItems.ended,
       threeItems.pictureTaken);
 
-    expect(eventsSent.itemPictured(sent).orNull()).toBeNull();
+    expect(sentEvents.itemPictured(sent).orNull()).toBeNull();
   });
 
   it('should fade nothing on a new lift until its picture is taken, even after a drag that never ended', () => {
     const {sent} = after(threeItems.started({on: 'A'}), threeItems.pictureTaken, threeItems.started({on: 'B'}));
 
-    expect(eventsSent.itemPictured(sent).orNull()).toBeNull();
+    expect(sentEvents.itemPictured(sent).orNull()).toBeNull();
   });
 
   it('slide the crossed neighbor from the place the item left, when the list slides', () => {
     const {slideStarts: starts} =
-      afterSliding(threeItems.started({on: 'A'}), threeItems.draggedOver('B', {pointerOverNeighbor: pointerAt(121)}));
+      afterSliding(threeItems.started({on: 'A'}), threeItems.draggedOver('B', {hoveredNeighbor: pointerAt(121)}));
 
     expect(slideStarts.underway(starts, 'B').map(({places}) => places).orNull()).toBe(1);
   });
 
   it('slide nothing when the list jumps', () => {
     const {slideStarts: starts} =
-      after(threeItems.started({on: 'A'}), threeItems.draggedOver('B', {pointerOverNeighbor: pointerAt(121)}));
+      after(threeItems.started({on: 'A'}), threeItems.draggedOver('B', {hoveredNeighbor: pointerAt(121)}));
 
     expect(slideStarts.underway(starts, 'B').orNull()).toBeNull();
   });
 
   it('slide nothing when the held item is over itself', () => {
     const {slideStarts: starts} =
-      afterSliding(threeItems.started({on: 'A'}), threeItems.draggedOver('A', {pointerOverNeighbor: pointerAt(121, 0)}));
+      afterSliding(threeItems.started({on: 'A'}), threeItems.draggedOver('A', {hoveredNeighbor: pointerAt(121, 0)}));
 
     expect(slideStarts.underway(starts, 'A').orNull()).toBeNull();
   });
@@ -205,8 +205,8 @@ describe('the three items', () => {
   it('trade nothing over a neighbor still sliding', () => {
     const {order} = afterSliding(
       threeItems.started({on: 'A'}),
-      threeItems.draggedOver('B', {pointerOverNeighbor: pointerAt(121)}),
-      threeItems.draggedOver('B', {pointerOverNeighbor: pointerAt(159, 0)}));
+      threeItems.draggedOver('B', {hoveredNeighbor: pointerAt(121)}),
+      threeItems.draggedOver('B', {hoveredNeighbor: pointerAt(159, 0)}));
 
     expect(order).toEqual(['B', 'A', 'C']);
   });
@@ -214,9 +214,9 @@ describe('the three items', () => {
   it('trade again over a neighbor once its slide has ended', () => {
     const {order} = afterSliding(
       threeItems.started({on: 'A'}),
-      threeItems.draggedOver('B', {pointerOverNeighbor: pointerAt(121)}),
+      threeItems.draggedOver('B', {hoveredNeighbor: pointerAt(121)}),
       threeItems.slid({on: 'B'}),
-      threeItems.draggedOver('B', {pointerOverNeighbor: pointerAt(159, 0)}));
+      threeItems.draggedOver('B', {hoveredNeighbor: pointerAt(159, 0)}));
 
     expect(order).toEqual(['A', 'B', 'C']);
   });
@@ -224,15 +224,15 @@ describe('the three items', () => {
   it('never trade past an item still sliding', () => {
     const {order} = afterSliding(
       threeItems.started({on: 'B'}),
-      threeItems.draggedOver('C', {pointerOverNeighbor: pointerAt(121, 2)}),
-      threeItems.draggedOver('A', {pointerOverNeighbor: pointerAt(159, 0)}));
+      threeItems.draggedOver('C', {hoveredNeighbor: pointerAt(121, 2)}),
+      threeItems.draggedOver('A', {hoveredNeighbor: pointerAt(159, 0)}));
 
     expect(order).toEqual(['A', 'C', 'B']);
   });
 
   it('slide every item the held one is flicked past', () => {
     const {slideStarts: starts} =
-      afterSliding(threeItems.started({on: 'A'}), threeItems.draggedOver('C', {pointerOverNeighbor: pointerAt(121, 2)}));
+      afterSliding(threeItems.started({on: 'A'}), threeItems.draggedOver('C', {hoveredNeighbor: pointerAt(121, 2)}));
 
     expect(['B', 'C'].map(item => slideStarts.underway(starts, item).map(({places}) => places).orNull()))
       .toEqual([1, 1]);
@@ -241,11 +241,11 @@ describe('the three items', () => {
   it('trade nothing while the held item itself is still sliding', () => {
     const {order} = afterSliding(
       threeItems.started({on: 'A'}),
-      threeItems.draggedOver('B', {pointerOverNeighbor: pointerAt(121)}),
+      threeItems.draggedOver('B', {hoveredNeighbor: pointerAt(121)}),
       threeItems.dropped({on: 'A', carried: nothing()}),
       threeItems.ended,
       threeItems.started({on: 'B'}),
-      threeItems.draggedOver('A', {pointerOverNeighbor: pointerAt(121, 1)}));
+      threeItems.draggedOver('A', {hoveredNeighbor: pointerAt(121, 1)}));
 
     expect(order).toEqual(['B', 'A', 'C']);
   });
@@ -253,7 +253,7 @@ describe('the three items', () => {
   it('drop the slides a drag started when it ends without a drop and the order goes back', () => {
     const {slideStarts: starts} = afterSliding(
       threeItems.started({on: 'A'}),
-      threeItems.draggedOver('B', {pointerOverNeighbor: pointerAt(121)}),
+      threeItems.draggedOver('B', {hoveredNeighbor: pointerAt(121)}),
       threeItems.ended);
 
     expect(slideStarts.underway(starts, 'B').orNull()).toBeNull();
@@ -281,7 +281,7 @@ describe('the three items', () => {
   it('keep the slides a drag started when it ends on a drop', () => {
     const {slideStarts: starts} = afterSliding(
       threeItems.started({on: 'A'}),
-      threeItems.draggedOver('B', {pointerOverNeighbor: pointerAt(121)}),
+      threeItems.draggedOver('B', {hoveredNeighbor: pointerAt(121)}),
       threeItems.dropped({on: 'A', carried: nothing()}),
       threeItems.ended);
 

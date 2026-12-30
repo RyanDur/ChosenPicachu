@@ -4,7 +4,7 @@ import userEvent from '@testing-library/user-event';
 import {listings} from '@pages/Demos/tutorial/__test_support';
 import {exhibitSamples, labeledLines} from '@pages/Demos/__test_support';
 
-type KindOfItemIs = 'a plain item' | 'draggable';
+type ItemKindLabel = 'a plain item' | 'draggable';
 
 type ResultLabel = 'What it costs:' | 'What stays the browser’s:' | 'On an iPhone:';
 
@@ -20,7 +20,7 @@ export const draggableItemPart = {
   open: async (group: string, name: string): Promise<void> =>
     userEvent.click(within(await screen.findByRole('list', {name: group})).getByRole('link', {name})),
   exhibit: theExhibit,
-  eachIs: async (choice: KindOfItemIs): Promise<void> =>
+  eachIs: async (choice: ItemKindLabel): Promise<void> =>
     userEvent.click(within(await theExhibit()).getByRole('radio', {name: choice})),
   chosen: async (): Promise<HTMLElement> => within(await theExhibit()).getByRole('radio', {checked: true}),
   verdict: async (): Promise<HTMLElement> =>

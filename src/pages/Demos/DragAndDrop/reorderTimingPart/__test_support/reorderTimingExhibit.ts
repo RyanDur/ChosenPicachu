@@ -1,8 +1,8 @@
 import {dragExhibit} from '../../__test_support/dragExhibit';
 
-type Result = 'The payload during the drag:';
+type ResultLabel = 'The payload during the drag:';
 
-const {choose, ...exhibit} = dragExhibit<'on the drop' | 'as we hover', Result>({
+const {choose, ...exhibit} = dragExhibit<'on the drop' | 'as we hover', ResultLabel>({
   part: 'Making room: as we hover, or on the drop',
   exhibit: 'The list that makes room',
   verdict: 'what the list does as we drag',

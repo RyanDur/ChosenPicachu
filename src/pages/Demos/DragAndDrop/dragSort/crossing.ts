@@ -1,18 +1,18 @@
 import {DragEvent} from 'react';
 import {Maybe} from '@ryandur/sand';
-import {Held} from './dragSort';
+import {HeldItem} from './dragSort';
 
-type Struck = () => void;
+type CrossingHandler = () => void;
 
-export type PointerInBox = {readonly pointerX: number; readonly left: number; readonly width: number};
+export type PointerPlacement = {readonly pointerX: number; readonly left: number; readonly width: number};
 
-const pastAQuarter = (neighborComesFirst: boolean, {pointerX, left, width}: PointerInBox): boolean =>
+const pastAQuarter = (neighborComesFirst: boolean, {pointerX, left, width}: PointerPlacement): boolean =>
   neighborComesFirst
     ? pointerX < left + width - width / 4
     : pointerX > left + width / 4;
 
-const over = (held: Maybe<Held>, order: readonly string[]) =>
-  (item: string, index: number, struck: Struck) =>
+const over = (held: Maybe<HeldItem>, order: readonly string[]) =>
+  (item: string, index: number, onCrossed: CrossingHandler) =>
     (event: DragEvent<HTMLElement>): void => {
       held.map(({item: lifted}) => {
         if (lifted === item) {
@@ -21,15 +21,15 @@ const over = (held: Maybe<Held>, order: readonly string[]) =>
         const neighborComesFirst = index < order.indexOf(lifted);
         const {left, width} = event.currentTarget.getBoundingClientRect();
         if (pastAQuarter(neighborComesFirst, {pointerX: event.clientX, left, width})) {
-          struck();
+          onCrossed();
         }
       });
     };
 
 type Crossing = {
-  pastAQuarter: (neighborComesFirst: boolean, pointer: PointerInBox) => boolean;
-  over: (held: Maybe<Held>, order: readonly string[]) =>
-  (item: string, index: number, struck: Struck) => (event: DragEvent<HTMLElement>) => void;
+  pastAQuarter: (neighborComesFirst: boolean, pointer: PointerPlacement) => boolean;
+  over: (held: Maybe<HeldItem>, order: readonly string[]) =>
+  (item: string, index: number, onCrossed: CrossingHandler) => (event: DragEvent<HTMLElement>) => void;
 };
 
 export const crossing: Crossing = {pastAQuarter, over};

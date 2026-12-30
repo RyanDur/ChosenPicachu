@@ -1,10 +1,10 @@
 import {ThreeItemsBehavior} from './threeItemsBehavior';
 
-export type MovesBy = 'nothing' | 'the payload' | 'the held item';
+export type MoveSource = 'nothing' | 'the payload' | 'the held item';
 
-type WhatTheListDoes = {
+type BehaviorTraits = {
   readonly accepts: boolean;
-  readonly movesBy: MovesBy;
+  readonly moveSource: MoveSource;
   readonly makesRoom: boolean;
   readonly marksTheQuarters: boolean;
   readonly readsOnDragOver: boolean;
@@ -30,16 +30,16 @@ const stillAndPlain =
   };
 
 const makingRoom =
-  {accepts: true, movesBy: 'nothing', makesRoom: true, readsOnDragOver: true, slidesTheMoved: false} as const;
+  {accepts: true, moveSource: 'nothing', makesRoom: true, readsOnDragOver: true, slidesTheMoved: false} as const;
 
-const movingOnTheDrop = {...stillAndPlain, accepts: true, movesBy: 'the held item', fadesTheLifted: true} as const;
+const movingOnTheDrop = {...stillAndPlain, accepts: true, moveSource: 'the held item', fadesTheLifted: true} as const;
 
-export const whatTheListDoes: Record<ThreeItemsBehavior, WhatTheListDoes> = {
-  'refuses the drop': {...stillAndPlain, accepts: false, movesBy: 'nothing'},
-  'takes the drop': {...stillAndPlain, accepts: true, movesBy: 'nothing'},
-  'moves on the drop': {...stillAndPlain, accepts: true, movesBy: 'the payload'},
+export const behaviorTraits: Record<ThreeItemsBehavior, BehaviorTraits> = {
+  'refuses the drop': {...stillAndPlain, accepts: false, moveSource: 'nothing'},
+  'takes the drop': {...stillAndPlain, accepts: true, moveSource: 'nothing'},
+  'moves on the drop': {...stillAndPlain, accepts: true, moveSource: 'the payload'},
   'moves on the drop, reading during the drag':
-    {...stillAndPlain, accepts: true, movesBy: 'the held item', readsOnDragOver: true},
+    {...stillAndPlain, accepts: true, moveSource: 'the held item', readsOnDragOver: true},
   'makes room as we hover': {
     ...makingRoom,
     marksTheQuarters: true,

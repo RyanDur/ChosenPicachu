@@ -9,10 +9,10 @@ import {Tabs} from '@pages/Demos/tab';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {dragSortBook} from '../partPages';
 import {ThreeItemsFigure} from '../threeItems/ThreeItemsFigure';
-import {ThreeItemsProvider} from '../threeItems/threeItemsKept';
+import {ThreeItemsProvider} from '../threeItems/threeItemsStore';
 import {ThreeItemsBehavior, ThreeItemsBehaviorContext} from '../threeItems/threeItemsBehavior';
 import {threeItems} from '../threeItems';
-import {Told} from '../told';
+import {ChoiceExplanation} from '../choiceExplanation';
 import {CarriedLetterNote} from '../CarriedLetterNote';
 import {KeyboardNote} from '../KeyboardNote';
 import dragSortPath from '../dragSort/dragSort.ts?path';
@@ -23,7 +23,7 @@ type DropOutcome = typeof dropOutcomes[number];
 
 const behaviors: Record<DropOutcome, ThreeItemsBehavior> = {ignored: 'takes the drop', moves: 'moves on the drop'};
 
-const told: Record<DropOutcome, Told> = {
+const explanations: Record<DropOutcome, ChoiceExplanation> = {
   ignored: {
     words: 'is ignored',
     verdict: 'Drop an item on another: the drop arrives, and the list stays as it was.',
@@ -37,7 +37,8 @@ const told: Record<DropOutcome, Told> = {
   }
 };
 
-const choices: Choice<DropOutcome>[] = dropOutcomes.map(outcome => ({words: told[outcome].words, value: outcome}));
+const choices: Choice<DropOutcome>[] =
+  dropOutcomes.map(outcome => ({words: explanations[outcome].words, value: outcome}));
 
 const theOrder: Line[] = [
   lines.plain('const list = document.querySelector(\'ol\');'),
@@ -97,7 +98,7 @@ const useDropOutcome = () => useExhibitStep('demos-the-drop', choices, 'moves');
 
 export const DropReorderExhibit: FC = () => {
   const {step: outcome, choose} = useDropOutcome();
-  const {verdict, how} = told[outcome];
+  const {verdict, how} = explanations[outcome];
 
   return <Exhibit name="The drop that moves an item">
     <figure className="drag-exhibit code-beside-window field">
