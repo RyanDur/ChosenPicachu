@@ -1,7 +1,8 @@
 import {Dispatch, useEffect, useReducer} from 'react';
 import {maybe} from '@ryandur/sand';
-import {collections, SearchOptions} from '@components/museums';
+import {SearchOptions} from '@components/museums';
 import {Museum} from '@components/museums/museum';
+import {galleryCollections} from '@pages/Gallery/galleryCollections';
 import {limits} from '@pages/Gallery/limits';
 import {actions, reducers} from '@components/store';
 
@@ -23,7 +24,7 @@ const draftChange = {
 };
 
 const suggestionsFor = (typed: string, museum: Museum, dispatch: Dispatch<DraftChange>) =>
-  collections.suggestions({search: typed.toLowerCase(), count: limits.search, museum})
+  galleryCollections.suggestions({search: typed.toLowerCase(), count: limits.search, museum})
     .onSuccess(found => dispatch(draftChange.suggested(found)))
     .onFailure(() => dispatch(draftChange.suggested([])));
 

@@ -1,1 +1,1 @@
-export {harvard} from './harvard';
+export {harvard, type HarvardSettings} from './harvard';

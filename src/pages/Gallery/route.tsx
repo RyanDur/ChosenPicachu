@@ -7,6 +7,7 @@ import {ArtGalleryPage} from './ArtGalleryPage';
 import {GalleryError} from './GalleryError';
 import {GalleryHeader} from './GalleryHeader';
 import {MuseumsAvailabilityProvider} from '@components/museums/availability';
+import {galleryCollections} from './galleryCollections';
 import {openingChoices} from './openingChoices';
 import './StandingSettings.css';
 
@@ -14,7 +15,7 @@ export const ErrorBoundary = GalleryError;
 
 export const Room: FC = () =>
   <GalleryProviders gallery={Paths.artGallery}>
-    <MuseumsAvailabilityProvider wallWorkCount={openingChoices.size}>
+    <MuseumsAvailabilityProvider availabilityOf={galleryCollections.availabilityOf} wallWorkCount={openingChoices.size}>
       <GalleryHeader/>
       <aside className="filter field backdrop-below settings-standing" aria-label="gallery settings">
         <PageControl/>

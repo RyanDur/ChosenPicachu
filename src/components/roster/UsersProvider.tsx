@@ -15,6 +15,7 @@ export type Notice = {
 };
 
 type RosterNeeds = {
+  readonly usersDomain: string;
   readonly workers?: Workers;
   readonly onSaved: () => void;
   readonly noticeOf: (sentence: string) => Notice;
@@ -26,7 +27,8 @@ const said = errorPhrases.with('the users server');
 
 export const UsersProvider: FC<UsersProviderProps> = ({needs, children}) => {
   const {workers} = needs;
-  const [store] = useState(() => usersStore(serverSync(usersApi, error => needs.noticeOf(said(error)).raise())));
+  const [store] = useState(() =>
+    usersStore(serverSync(usersApi(needs.usersDomain), error => needs.noticeOf(said(error)).raise())));
   const state = useSyncExternalStore(store.subscribe, () => store.state, () => usersSlice.initial);
   const saved = useEffectEvent(() => needs.onSaved());
   const unreachableNotice = useEffectEvent(() => needs.noticeOf(said(HTTPError.NETWORK_ERROR)));

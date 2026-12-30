@@ -1,3 +1,4 @@
+import {environment} from '@transport';
 import {usersApi} from '../usersServer';
 import {standInRoster, someUsers} from '../__test_support';
 import {serverSync} from '../serverSync';
@@ -11,7 +12,7 @@ describe('the users store', () => {
   const [first, second, third] = someUsers;
   const openedStore = async (roster: readonly User[] = someUsers) => {
     standInRoster.lists([...roster]);
-    const store = usersStore(serverSync(usersApi, () => undefined));
+    const store = usersStore(serverSync(usersApi(environment.usersDomain), () => undefined));
     store.dispatch(usersActions.opened());
     await vi.waitFor(() => expect(store.state.users).toHaveLength(roster.length));
     return store;
@@ -86,7 +87,7 @@ describe('the users store', () => {
     const {id: _early, ...early} = second;
     const {id: _late, ...late} = third;
     const adds = standInRoster.hearsAdds();
-    const store = usersStore(serverSync(usersApi, () => undefined));
+    const store = usersStore(serverSync(usersApi(environment.usersDomain), () => undefined));
     store.dispatch(usersActions.userAdded({user: early}));
     store.dispatch(usersActions.usersArrived({users: someUsers}));
 
@@ -109,7 +110,7 @@ describe('the users store', () => {
 
   it('opening fills the roster with everyone the backend has', async () => {
     standInRoster.lists(someUsers);
-    const store = usersStore(serverSync(usersApi, () => undefined));
+    const store = usersStore(serverSync(usersApi(environment.usersDomain), () => undefined));
 
     store.dispatch(usersActions.opened());
 
@@ -191,7 +192,7 @@ describe('the users store', () => {
   it('an update sends the backend the friends the roster already holds', async () => {
     const befriended = {...first, friends: [second.id]};
     standInRoster.lists([befriended, ...someUsers.slice(1)]);
-    const store = usersStore(serverSync(usersApi, () => undefined));
+    const store = usersStore(serverSync(usersApi(environment.usersDomain), () => undefined));
     store.dispatch(usersActions.opened());
     await vi.waitFor(() =>
       expect(usersSelectors.withId(first.id)(store.state).map(({friends}) => friends).orNull()).toEqual([second.id]));

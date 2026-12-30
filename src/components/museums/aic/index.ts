@@ -1,1 +1,1 @@
-export {aic} from './aic';
+export {aic, type AICSettings} from './aic';

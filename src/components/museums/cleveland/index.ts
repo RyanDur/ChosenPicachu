@@ -1,1 +1,1 @@
-export {cleveland} from './cleveland';
+export {cleveland, type ClevelandSettings} from './cleveland';
