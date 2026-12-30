@@ -7,8 +7,8 @@ import {TradesFactsContext} from './tradesFactsContext';
 
 export const FrameTradesProvider: FC<PropsWithChildren> = ({children}) => {
   const page = usePage();
-  const {state, dispatch} = useFrameFacts();
-  const {load} = state;
+  const {facts, dispatch} = useFrameFacts();
+  const {load} = facts;
 
   useEffect(() => maybe(load).map(({framed}) => {
     const hearing = ({source, origin, data}: MessageEvent): void => {
@@ -21,5 +21,5 @@ export const FrameTradesProvider: FC<PropsWithChildren> = ({children}) => {
     return () => page.removeEventListener('message', hearing);
   }).orElse(() => undefined), [load, page, dispatch]);
 
-  return <TradesFactsContext value={frameFacts.tradesIn(state)}>{children}</TradesFactsContext>;
+  return <TradesFactsContext value={frameFacts.tradesIn(facts)}>{children}</TradesFactsContext>;
 };

@@ -3,6 +3,6 @@ import {frameFacts} from './frameFacts';
 import {FrameFactsContext} from './frameFactsContext';
 
 export const FrameFactsProvider: FC<PropsWithChildren> = ({children}) => {
-  const [state, dispatch] = useReducer(frameFacts.reduce, frameFacts.initial);
-  return <FrameFactsContext value={{state, dispatch}}>{children}</FrameFactsContext>;
+  const [facts, dispatch] = useReducer(frameFacts.reduce, frameFacts.initial);
+  return <FrameFactsContext value={{facts, dispatch}}>{children}</FrameFactsContext>;
 };

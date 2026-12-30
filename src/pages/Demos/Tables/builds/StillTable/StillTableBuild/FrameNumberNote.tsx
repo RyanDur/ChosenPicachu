@@ -8,9 +8,9 @@ import {usePressedNumber} from '../usePressedNumber';
 
 export const FrameNumberNote: FC = () => {
   const page = usePage();
-  const {state, dispatch} = useFrameFacts();
+  const {facts, dispatch} = useFrameFacts();
   const {pressed, inTheAddress, press} = usePressedNumber();
-  const {load} = state;
+  const {load} = facts;
 
   const pressedInTheFrame = useEffectEvent((number: PressedNumber): void => {
     dispatch(frameFactsChange.numberHeld({held: number}));
@@ -32,7 +32,7 @@ export const FrameNumberNote: FC = () => {
   const tellTheFrame = useEffectEvent((framed: Window): void => {
     const number = inTheAddress();
     const drawnBehind = not(pressedNumber.alike(pressed, number));
-    if (drawnBehind || pressedNumber.alike(number, frameFacts.numberHeldIn(state))) return;
+    if (drawnBehind || pressedNumber.alike(number, frameFacts.numberHeldIn(facts))) return;
     framed.postMessage(numberPressedMessage.telling(number), page.origin);
     dispatch(frameFactsChange.numberHeld({held: number.orElse(undefined)}));
   });
@@ -41,5 +41,5 @@ export const FrameNumberNote: FC = () => {
     maybe(load).map(({framed}) => tellTheFrame(framed));
   }, [load, pressed]);
 
-  return <SpokenWordsContext value={spokenWords.of(frameFacts.saidIn(state))}><NumberNote/></SpokenWordsContext>;
+  return <SpokenWordsContext value={spokenWords.of(frameFacts.saidIn(facts))}><NumberNote/></SpokenWordsContext>;
 };

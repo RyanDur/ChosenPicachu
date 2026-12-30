@@ -6,7 +6,7 @@ import {TradesFacts, tradesFacts} from '../tradesFacts';
 import {PressedNumber} from '../pressedNumber';
 import {FrameFactsChange} from './frameFactsChange';
 
-type FramedTableState =
+type TableReadiness =
   | {readonly type: 'standingIn'}
   | {readonly type: 'stood'}
   | {readonly type: 'told'; readonly facts: TableFacts};
@@ -14,7 +14,7 @@ type FramedTableState =
 type FrameLoad = {readonly framed: Window};
 
 export type FrameFacts = {
-  readonly table: FramedTableState;
+  readonly table: TableReadiness;
   readonly rows?: RowsFacts;
   readonly trades?: TradesFacts;
   readonly said?: string;
