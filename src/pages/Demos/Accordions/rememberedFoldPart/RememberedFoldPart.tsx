@@ -1,5 +1,5 @@
 import {FC, ReactElement} from 'react';
-import {PartTermLink} from '@pages/Demos/ZIndexDemo';
+import {PartTermLink} from '@pages/Demos/ZIndex';
 import {Tabs} from '@pages/Demos/tab';
 import {TabLink} from '@pages/Demos/TabLink';
 import {DemoLink} from '@pages/Demos/DemoLink';

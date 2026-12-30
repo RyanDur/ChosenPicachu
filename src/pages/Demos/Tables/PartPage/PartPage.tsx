@@ -3,7 +3,7 @@ import {matchOn} from '@ryandur/sand';
 import {PartSection, PartBody, CurrentPartContext, PartOpening} from '@pages/Demos/part';
 import {PartFoot} from '@pages/Demos/part/PartFoot';
 import {Tabs, demoTab} from '@pages/Demos/tab';
-import {PartTermLink} from '@pages/Demos/ZIndexDemo';
+import {PartTermLink} from '@pages/Demos/ZIndex';
 import {TablePart, tableParts, tablesBook, tablesBookNeighbors} from '../partPages';
 import {StillTablePart} from '../stillTablePart';
 import {LiveTablePart} from '../liveTablePart';

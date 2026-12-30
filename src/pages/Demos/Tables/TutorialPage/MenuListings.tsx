@@ -1,7 +1,7 @@
 import {FC, ReactNode} from 'react';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {chartsBook, maybeTaughtAt} from '@pages/Demos/Charts/partPages';
-import {PartLink} from '@pages/Demos/ZIndexDemo';
+import {PartLink} from '@pages/Demos/ZIndex';
 import {carve, lines} from '@components/samples';
 import {InkedLines} from '@components/samples/InkedLines';
 import {WorkingCode} from '../../tutorial';

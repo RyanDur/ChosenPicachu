@@ -7,7 +7,7 @@ import {chartPartListings, chartsBook} from './Charts/partPages';
 import {demoTabListings, Tabs, demoTab} from './tab';
 import {dragSortBook, dragSortPartListings} from './DragAndDrop';
 import {tableParts, tablePartListings, tableTutorialListings, tableTutorials} from './Tables/partPages';
-import {zIndexPartListings, zIndexParts} from './ZIndexDemo/partPages';
+import {zIndexPartListings, zIndexParts} from './ZIndex/partPages';
 
 export type Demo = {tab: Tabs; pageName: string; listed: Listing};
 

@@ -26,7 +26,7 @@ export const lazily = (opened: (file: string) => void = () => undefined): Opener
 
 const demoTabs: Record<keyof typeof demoTabListings, string> = {
   accordions: 'pages/Demos/Accordions/tab.tsx',
-  'z-index': 'pages/Demos/ZIndexDemo/tab.tsx',
+  'z-index': 'pages/Demos/ZIndex/tab.tsx',
   'drag-and-drop': 'pages/Demos/DragAndDrop/tab.tsx',
   charts: 'pages/Demos/Charts/tab.tsx',
   tables: 'pages/Demos/Tables/tab.tsx'

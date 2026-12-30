@@ -1,5 +1,5 @@
 import {FC, useId} from 'react';
-import {PartTermLink} from '@pages/Demos/ZIndexDemo';
+import {PartTermLink} from '@pages/Demos/ZIndex';
 import {usePartStory} from './usePartStory';
 import '../../PartPage.css';
 import './TablesStories.css';
