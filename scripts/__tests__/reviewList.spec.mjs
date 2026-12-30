@@ -11,10 +11,10 @@ const began = '2026-12-27T03:53:10Z';
 const later = '2026-12-27T03:55:52Z';
 const earlier = '2026-12-27T03:40:00Z';
 
-const byTheReview = {id: 1, user: {login: 'github-actions[bot]'}, created_at: later};
-const byCopilot = {...byTheReview, id: 2, user: {login: 'Copilot'}};
-const reply = {...byTheReview, id: 3, in_reply_to_id: 1};
-const byAnEarlierReview = {...byTheReview, id: 4, created_at: earlier};
+const reviewComment = {id: 1, user: {login: 'github-actions[bot]'}, created_at: later};
+const byCopilot = {...reviewComment, id: 2, user: {login: 'Copilot'}};
+const reply = {...reviewComment, id: 3, in_reply_to_id: 1};
+const earlierReviewComment = {...reviewComment, id: 4, created_at: earlier};
 
 const standIns = {
   gh: `#!/usr/bin/env bash
@@ -54,7 +54,7 @@ const checked = ({posted, listed = 0, answer = JSON.stringify({findings: Array(l
 
 describe('the review\'s list beside the comments it posted', () => {
   test('should refuse a review that posted a comment and listed nothing', () => {
-    expect(checked({posted: [byTheReview]}))
+    expect(checked({posted: [reviewComment]}))
       .toEqual({passed: false, summary: 'Comments posted by the review: 1. Findings on its list: 0.'});
   });
 
@@ -71,15 +71,15 @@ describe('the review\'s list beside the comments it posted', () => {
   });
 
   test('should refuse a review that posted more comments than it listed', () => {
-    expect(checked({posted: [byTheReview, {...byTheReview, id: 5}], listed: 1}).passed).toBe(false);
+    expect(checked({posted: [reviewComment, {...reviewComment, id: 5}], listed: 1}).passed).toBe(false);
   });
 
   test('should pass a review that listed what it posted', () => {
-    expect(checked({posted: [byTheReview], listed: 1}).passed).toBe(true);
+    expect(checked({posted: [reviewComment], listed: 1}).passed).toBe(true);
   });
 
   test('should pass a review that listed more than it posted', () => {
-    expect(checked({posted: [byTheReview], listed: 2}).passed).toBe(true);
+    expect(checked({posted: [reviewComment], listed: 2}).passed).toBe(true);
   });
 
   test('should pass a review that posted nothing and listed nothing', () => {
@@ -87,11 +87,11 @@ describe('the review\'s list beside the comments it posted', () => {
   });
 
   test('should count no comment by another reviewer, no reply and none from an earlier review', () => {
-    expect(checked({posted: [byCopilot, reply, byAnEarlierReview]}).passed).toBe(true);
+    expect(checked({posted: [byCopilot, reply, earlierReviewComment]}).passed).toBe(true);
   });
 
   test('should ask GitHub again when it does not answer', () => {
-    expect(checked({posted: [byTheReview], listed: 1, refusals: 4}).passed).toBe(true);
+    expect(checked({posted: [reviewComment], listed: 1, refusals: 4}).passed).toBe(true);
   });
 
   test('should fail when GitHub never answers', () => {

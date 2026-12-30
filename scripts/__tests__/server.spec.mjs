@@ -69,7 +69,7 @@ const maskedText = text => {
 
 const unreadableFrame = Buffer.from([0x8f, 0x00]);
 
-const siteWithAUsersPage = () => {
+const siteWithUsersPage = () => {
   const site = mkdtempSync(join(tmpdir(), 'stage-site-'));
   mkdirSync(join(site, 'users'));
   writeFileSync(join(site, 'users', 'index.html'), '<title>users</title>');
@@ -82,7 +82,7 @@ const get = path => `GET ${path} HTTP/1.1\r\nHost: localhost\r\nConnection: clos
 
 describe('the stub stage answers a page address as GitHub Pages does', () => {
   test('should send a page asked for without its slash to the address with it, keeping the query', async () => {
-    const {stage, port} = await stageUp({STAGE_SITE: siteWithAUsersPage()});
+    const {stage, port} = await stageUp({STAGE_SITE: siteWithUsersPage()});
 
     const answer = await answerTo(port, get('/ChosenPicachu/users?page=2'));
     stage.kill();
@@ -92,7 +92,7 @@ describe('the stub stage answers a page address as GitHub Pages does', () => {
   });
 
   test('should serve the page asked for with its slash', async () => {
-    const {stage, port} = await stageUp({STAGE_SITE: siteWithAUsersPage()});
+    const {stage, port} = await stageUp({STAGE_SITE: siteWithUsersPage()});
 
     const answer = await answerTo(port, get('/ChosenPicachu/users/'));
     stage.kill();
@@ -102,7 +102,7 @@ describe('the stub stage answers a page address as GitHub Pages does', () => {
   });
 
   test('should answer an address with no page of its own with 404.html', async () => {
-    const {stage, port} = await stageUp({STAGE_SITE: siteWithAUsersPage()});
+    const {stage, port} = await stageUp({STAGE_SITE: siteWithUsersPage()});
 
     const answer = await answerTo(port, get('/ChosenPicachu/nowhere/'));
     stage.kill();
@@ -270,7 +270,7 @@ describe('the stub stage answers the charts’ candle history from recordings', 
   });
 
   test('should refuse candles of a length it has no recording for', async () => {
-    const {stage, port} = await stageUp({STAGE_SITE: siteWithAUsersPage()});
+    const {stage, port} = await stageUp({STAGE_SITE: siteWithUsersPage()});
 
     const answer = await answerTo(port,
       get('/trade-history/products/BTC-USD/candles?granularity=900&start=2026-11-20T07%3A00%3A00.000Z&end=2026-11-20T08%3A00%3A00.000Z'));

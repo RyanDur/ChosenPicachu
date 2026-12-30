@@ -7,7 +7,7 @@ import {breakpointsHeld} from './media.mjs';
 
 const name = 'chosen/token-read';
 const sources = /\.(css|ts|tsx|html|svg)$/;
-const theSite = join(import.meta.dirname, '..', '..', 'src');
+const siteRoot = join(import.meta.dirname, '..', '..', 'src');
 
 const messages = stylelint.utils.ruleMessages(name, {
   /** @param {string} token */
@@ -32,7 +32,7 @@ const readsIn = file => {
 };
 
 /** @type {import('stylelint').Rule} */
-const rule = (primary, {readIn = [theSite], held = breakpointsHeld} = {}) => (root, result) => {
+const rule = (primary, {readIn = [siteRoot], held = breakpointsHeld} = {}) => (root, result) => {
   if (primary !== true) return;
   const heldHere = resolve(root.source?.input.file ?? '') === resolve(held.sheet) ? held.names : [];
   const read = new Set([...readIn.flatMap(filesIn).flatMap(readsIn), ...heldHere]);
@@ -55,7 +55,7 @@ rule.messages = messages;
 export const tokenRead = stylelint.createPlugin(name, rule);
 
 const durationName = 'chosen/duration-token';
-const timingSheet = join(theSite, 'styles', 'timing.css');
+const timingSheet = join(siteRoot, 'styles', 'timing.css');
 
 const durationMessages = stylelint.utils.ruleMessages(durationName, {
   /** @param {string} time */
@@ -63,9 +63,9 @@ const durationMessages = stylelint.utils.ruleMessages(durationName, {
     + 'so one change of pace is one line'
 });
 
-const aWrittenTime = /(?<![\w.-])[+-]?(?:\d*\.)?\d+(?:e[+-]?\d+)?m?s\b/gi;
+const writtenTime = /(?<![\w.-])[+-]?(?:\d*\.)?\d+(?:e[+-]?\d+)?m?s\b/gi;
 const wordsNotTimes = /"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|url\([^)]*\)/gi;
-const resetSheet = join(theSite, 'styles', 'reset.css');
+const resetSheet = join(siteRoot, 'styles', 'reset.css');
 
 /**
  * @param {string} time
@@ -88,22 +88,22 @@ const asksForLessMotion = node => {
  * @param {unknown} value
  * @returns {boolean}
  */
-const isAPath = value => typeof value === 'string';
+const isPath = value => typeof value === 'string';
 
 /** @type {import('stylelint').Rule} */
 const durationRule = (primary, secondary = {}) => (root, result) => {
   const valid = stylelint.utils.validateOptions(result, durationName, {actual: primary, possible: [true]}, {
-    actual: secondary, possible: {timing: [isAPath], reset: [isAPath]}, optional: true
+    actual: secondary, possible: {timing: [isPath], reset: [isPath]}, optional: true
   });
   if (not(valid)) return;
   const {timing = timingSheet, reset = resetSheet} = secondary;
   const sheet = resolve(root.source?.input.file ?? '');
   if (sheet === resolve(timing)) return;
-  const isTheReset = sheet === resolve(reset);
+  const isReset = sheet === resolve(reset);
   root.walkDecls(declaration => {
-    if (isTheReset && asksForLessMotion(declaration)) return;
+    if (isReset && asksForLessMotion(declaration)) return;
     const valueStart = declaration.prop.length + (declaration.raws.between ?? ':').length;
-    [...declaration.value.replace(wordsNotTimes, words => ' '.repeat(words.length)).matchAll(aWrittenTime)]
+    [...declaration.value.replace(wordsNotTimes, words => ' '.repeat(words.length)).matchAll(writtenTime)]
       .filter(([time]) => not(isNoTime(time)))
       .forEach(({0: time, index}) => stylelint.utils.report({
         ruleName: durationName, result, node: declaration, message: durationMessages.written(time),

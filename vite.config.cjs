@@ -6,7 +6,7 @@ const {loadEnv} = require('vite');
 const {rolldown} = require('rolldown');
 const {usersServer} = require('./src/components/roster/usersServer/usersServer.ts');
 const {practiceDrawings} = require('./src/pages/Practice/practiceDrawings.ts');
-const {forTheSiteBrowsers} = require('./scripts/frameCss.cjs');
+const {cssForSiteBrowsers} = require('./scripts/frameCss.cjs');
 const {customMedia} = require('./scripts/customMedia.mjs');
 const react = require('@vitejs/plugin-react').default;
 const svgr = require('vite-plugin-svgr');
@@ -107,7 +107,7 @@ const filePath = () => queriedImport('file-path', '?path', (_context, file, root
 const frameCss = () => queriedImport('frame-css', '.css?frame', (context, file) => {
   context.addWatchFile(file);
   context.addWatchFile(customMedia.definedIn);
-  return `export default ${JSON.stringify(forTheSiteBrowsers(file, readFileSync(file, 'utf8')))};`;
+  return `export default ${JSON.stringify(cssForSiteBrowsers(file, readFileSync(file, 'utf8')))};`;
 });
 
 // a drawing loaded as an image cannot read the page's style sheets

@@ -2,7 +2,7 @@ import {is, maybe, not} from '@ryandur/sand';
 import stylelint from 'stylelint';
 
 const name = 'chosen/reduced-motion-once';
-const theResetsOwn = (/** @type {string} */ written) => {
+const isResetProperty = (/** @type {string} */ written) => {
   const property = written.toLowerCase().replace(/^-[a-z]+-/, '');
   return /^(transition|animation)(-|$)/.test(property) && not(property.endsWith('-delay')) || property === 'scroll-behavior';
 };
@@ -38,13 +38,13 @@ const underReducedMotion = node => {
 };
 
 /** @param {import('postcss').Root} root */
-const isTheReset = root => maybe(root.source).mBind(({input}) => maybe(input.file)).orElse('').endsWith('src/styles/reset.css');
+const isReset = root => maybe(root.source).mBind(({input}) => maybe(input.file)).orElse('').endsWith('src/styles/reset.css');
 
 /** @type {import('stylelint').Rule} */
 const rule = primary => (root, result) => {
-  if (primary !== true || isTheReset(root)) return;
+  if (primary !== true || isReset(root)) return;
   root.walkDecls(declaration => {
-    if (theResetsOwn(declaration.prop) && underReducedMotion(declaration.parent)) {
+    if (isResetProperty(declaration.prop) && underReducedMotion(declaration.parent)) {
       stylelint.utils.report({ruleName: name, result, node: declaration, message: messages.repeats(declaration.prop)});
     }
   });

@@ -90,13 +90,13 @@ const renderedAsJsx = {
  * @param {any} name a JSX tag's name
  * @returns {boolean}
  */
-const namesAComponent = name => name.type === 'JSXMemberExpression' || (name.type === 'JSXIdentifier' && pascalCase.test(name.name));
+const namesComponent = name => name.type === 'JSXMemberExpression' || (name.type === 'JSXIdentifier' && pascalCase.test(name.name));
 
 /**
  * @param {any} name a JSX tag's name
  * @returns {boolean}
  */
-const providesAContext = name =>
+const providesContext = name =>
   name.type === 'JSXMemberExpression' ? name.property.name === 'Provider' : name.name.endsWith('Provider');
 
 /**
@@ -115,7 +115,7 @@ const calledAs = callee => callee.type === 'MemberExpression' ? callee.property.
  * @param {any} callee what a call calls
  * @returns {boolean} whether it is memo or forwardRef, bare or on React
  */
-const wrapsAComponent = callee =>
+const wrapsComponent = callee =>
   ['memo', 'forwardRef'].includes(calledAs(callee));
 
 /**
@@ -124,7 +124,7 @@ const wrapsAComponent = callee =>
  */
 const declaredAs = declared => {
   const {parent} = declared;
-  if (parent.type === 'CallExpression' && parent.callee !== declared && wrapsAComponent(parent.callee)) {
+  if (parent.type === 'CallExpression' && parent.callee !== declared && wrapsComponent(parent.callee)) {
     return declaredAs(parent);
   }
   const holder = parent.type === 'VariableDeclarator' ? parent.id : parent.type === 'Property' ? parent.key : declared.id;
@@ -174,22 +174,22 @@ const noForwardedProps = {
      * @param {any} read an identifier or a member of the props
      * @returns {boolean}
      */
-    const givenToAComponent = read => {
+    const givenToComponent = read => {
       const {parent: container} = wrapped(read);
       if (container.type !== 'JSXExpressionContainer' || container.parent.type !== 'JSXAttribute') return false;
       const attribute = container.parent;
       const {name: tag} = attribute.parent;
-      return namesAComponent(tag) && not(providesAContext(tag))
+      return namesComponent(tag) && not(providesContext(tag))
         && not(elementAttributes.takes(source.getText(attribute.name)));
     };
     /**
      * @param {any} read
      * @returns {boolean}
      */
-    const spreadOntoAComponent = read => {
+    const spreadOntoComponent = read => {
       const {parent: spread} = wrapped(read);
-      return spread.type === 'JSXSpreadAttribute' && namesAComponent(spread.parent.name)
-        && not(providesAContext(spread.parent.name));
+      return spread.type === 'JSXSpreadAttribute' && namesComponent(spread.parent.name)
+        && not(providesContext(spread.parent.name));
     };
     /**
      * @param {import('eslint').Scope.Variable} variable
@@ -209,13 +209,13 @@ const noForwardedProps = {
      * @param {any} declared the component
      */
     const readWhole = (props, reads, declared) => {
-      const spreadInside = read => spreadOntoAComponent(read) && not(returnedBy(elementSpreadOnto(read), declared));
+      const spreadInside = read => spreadOntoComponent(read) && not(returnedBy(elementSpreadOnto(read), declared));
       if (reads.some(spreadInside)) refuse(props, 'spread', props.name);
       const members = reads.map(read => read.parent)
         .filter(member => member.type === 'MemberExpression' && not(member.computed) && member.property.type === 'Identifier');
       new Set(members.map(member => member.property.name)).forEach(name => {
         const ofThatName = members.filter(member => member.property.name === name);
-        if (ofThatName.every(givenToAComponent)) refuse(ofThatName[0], 'forwarded', name);
+        if (ofThatName.every(givenToComponent)) refuse(ofThatName[0], 'forwarded', name);
       });
     };
     /**
@@ -234,10 +234,10 @@ const noForwardedProps = {
         const {parent} = definition;
         const property = parent.type === 'AssignmentPattern' ? parent.parent : parent;
         if (property.type === 'RestElement' && property.parent === props
-          && reads.some(each => spreadOntoAComponent(each) && not(returnedBy(elementSpreadOnto(each), declared)))) {
+          && reads.some(each => spreadOntoComponent(each) && not(returnedBy(elementSpreadOnto(each), declared)))) {
           return refuse(definition, 'rest', definition.name);
         }
-        if (property.type === 'Property' && property.parent === props && reads.every(givenToAComponent)) {
+        if (property.type === 'Property' && property.parent === props && reads.every(givenToComponent)) {
           refuse(definition, 'forwarded', source.getText(property.key));
         }
       });
@@ -247,14 +247,14 @@ const noForwardedProps = {
 };
 
 /** @type {import('eslint').Rule.RuleModule} */
-const stateInAReducer = {
+const stateInReducer = {
   meta: {
     type: 'problem',
     schema: [],
     messages: {
       changed: 'state that changes is held in a reducer through useReducer, with named events; '
         + 'useState keeps only a value made once, as const [made] = useState(() => make()). '
-        + 'A file that keeps a setter for one of the reasons in .claude/rules/components.md is listed in stateWithAReason'
+        + 'A file that keeps a setter for one of the reasons in .claude/rules/components.md is listed in stateWithReason'
     }
   },
   create(context) {
@@ -391,7 +391,7 @@ const isSeen = child => {
 const onlyDressed = (node, given) => {
   if (node.type === 'JSXText') return true;
   if (node.type === 'JSXExpressionContainer') return childAsGiven(node.expression, given);
-  if (node.type !== 'JSXElement' || namesAComponent(node.openingElement.name)) return false;
+  if (node.type !== 'JSXElement' || namesComponent(node.openingElement.name)) return false;
   const inside = node.children.filter(isSeen);
   const {attributes} = node.openingElement;
   return is(attributes.every(attribute => attributeAsGiven(attribute, given)))
@@ -426,7 +426,7 @@ const noDressedElement = {
   }
 };
 
-const contextThroughAHook = {
+const contextThroughHook = {
   meta: {
     type: 'problem',
     docs: {description: 'a component reads a context through its hook'},
@@ -449,17 +449,17 @@ const contextTags = new Set(['Provider', 'Consumer']);
  * @param {any} definition
  * @returns {boolean} whether it is a module imported whole: by its namespace, or React by its default
  */
-const importsAWhole = ({node, parent}) => node.type === 'ImportNamespaceSpecifier'
+const importsNamespace = ({node, parent}) => node.type === 'ImportNamespaceSpecifier'
   || node.type === 'ImportDefaultSpecifier' && parent.source.value === 'react';
 
 /**
  * @param {any} loaded what a loader gives back
  * @returns {boolean} whether it is the import of a path written out, or what a then makes of one
  */
-const importsAWrittenPath = loaded => {
+const importsWrittenPath = loaded => {
   if (loaded.type === 'ImportExpression') return loaded.source.type === 'Literal';
   return loaded.type === 'CallExpression' && loaded.callee.type === 'MemberExpression'
-    && calledAs(loaded.callee) === 'then' && importsAWrittenPath(loaded.callee.object);
+    && calledAs(loaded.callee) === 'then' && importsWrittenPath(loaded.callee.object);
 };
 
 /**
@@ -497,8 +497,8 @@ const namedWhereWritten = {
       const name = calledAs(value.callee);
       if (name === 'createContext') return true;
       const inner = unwrapped(value.arguments[0]);
-      if (empty(inner) || not(name === 'lazy' || wrapsAComponent(value.callee))) return false;
-      if (name === 'lazy' && functionTypes.has(inner.type)) return importsAWrittenPath(inner.body);
+      if (empty(inner) || not(name === 'lazy' || wrapsComponent(value.callee))) return false;
+      if (name === 'lazy' && functionTypes.has(inner.type)) return importsWrittenPath(inner.body);
       if (inner.type !== 'Identifier') return isWrittenHere(inner, passed);
       const wrappedDefinition = definitionNamedBy(inner);
       return has(wrappedDefinition) && not(lookedUp(wrappedDefinition, passed));
@@ -520,10 +520,10 @@ const namedWhereWritten = {
      * @param {any} definition where the name it starts from was defined
      * @returns {boolean} whether it is a member of a record, not of a context or of a module imported whole
      */
-    const isAMember = (name, definition) => {
+    const isMember = (name, definition) => {
       if (name.type !== 'JSXMemberExpression') return false;
-      const isAContextTag = name.object.type === 'JSXIdentifier' && contextTags.has(name.property.name);
-      return not(isAContextTag) && not(importsAWhole(definition));
+      const isContextTag = name.object.type === 'JSXIdentifier' && contextTags.has(name.property.name);
+      return not(isContextTag) && not(importsNamespace(definition));
     };
     /**
      * @param {any} node a JSX name, `Row` or `build.Row`
@@ -534,7 +534,7 @@ const namedWhereWritten = {
       JSXOpeningElement: ({name}) => {
         if (name.type === 'JSXIdentifier' && not(pascalCase.test(name.name))) return;
         const definition = definitionNamedBy(startOf(name));
-        const isPicked = has(definition) && (lookedUp(definition) || isAMember(name, definition));
+        const isPicked = has(definition) && (lookedUp(definition) || isMember(name, definition));
         if (isPicked) context.report({node: name, messageId: 'picked', data: {name: source.getText(name)}});
       }
     };
@@ -544,6 +544,6 @@ const namedWhereWritten = {
 export const components = {
   rules: {
     'named-where-written': namedWhereWritten, 'rendered-as-jsx': renderedAsJsx, 'no-forwarded-props': noForwardedProps,
-    'state-in-a-reducer': stateInAReducer, 'no-dressed-element': noDressedElement, 'context-through-a-hook': contextThroughAHook
+    'state-in-a-reducer': stateInReducer, 'no-dressed-element': noDressedElement, 'context-through-a-hook': contextThroughHook
   }
 };

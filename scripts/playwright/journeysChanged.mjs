@@ -15,7 +15,7 @@ const config = 'playwright.config.cjs';
 const required = /require\('\.\/([^']+)'\)/g;
 
 /** @param {Sources} sources */
-const loadedByTheConfig = sources => [...maybe(sources[config]).orElse('').matchAll(required)].map(([, file]) => file);
+const loadedByConfig = sources => [...maybe(sources[config]).orElse('').matchAll(required)].map(([, file]) => file);
 
 const named = /(?:import|export)\s+(?:type\s+)?\{([^}]*)\}\s+from\s+'(\.[^']*)'/g;
 const anyOther = /(?:import|export)\s+(?:[^{};']*\sfrom\s+)?'(\.[^']*)'/g;
@@ -78,7 +78,7 @@ export const journeysChanged = (changed, sources) => {
   const journeys = Object.keys(sources).filter(file => file.endsWith('.e2e.ts'));
   const used = new Map(journeys.map(journey => [journey, allUsedFrom([journey], sources, home)]));
   const reached = new Set([...used.values()].flat());
-  const everyJourneyLoads = [index, ...loadedByTheConfig(sources)];
+  const everyJourneyLoads = [index, ...loadedByConfig(sources)];
   const walksThemAll = changed.some(file =>
     everyJourneyLoads.includes(file) || !(forPeople.test(file) || file.startsWith('src/') || reached.has(file)));
   return walksThemAll

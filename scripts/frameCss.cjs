@@ -9,9 +9,9 @@ const {customMedia} = require('./customMedia.mjs');
  * @param {string} code
  * @returns {string}
  */
-const forTheSiteBrowsers = (filename, code) =>
+const cssForSiteBrowsers = (filename, code) =>
   transform({
     filename, code: Buffer.from(customMedia.expanded(filename, code)), targets: browserslistToTargets(browserslist())
   }).code.toString();
 
-module.exports = {forTheSiteBrowsers};
+module.exports = {cssForSiteBrowsers};

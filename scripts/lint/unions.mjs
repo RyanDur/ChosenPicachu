@@ -111,16 +111,16 @@ const irregularPastForms = [
 ];
 
 /** @param {string} name */
-const hasAPastForm = name => name.split(/(?=[A-Z])/).map(word => word.toLowerCase()).some(word =>
+const hasPastForm = name => name.split(/(?=[A-Z])/).map(word => word.toLowerCase()).some(word =>
   irregularPastForms.includes(word) || word.endsWith('ed'));
 
 const isCreatorsOf = (context, node) => node.type === 'CallExpression' && propertyNamed(node.callee, 'creatorsOf') &&
   named(context, node.callee.object, 'actions');
 
-const makesACreator = (context, callee) => isCreatorsOf(context, callee) ||
+const makesCreator = (context, callee) => isCreatorsOf(context, callee) ||
   (callee.type === 'Identifier' && definitionsOf(context, callee).some(made => isCreatorsOf(context, made)));
 
-const isAWord = node => node.type === 'Literal' && typeof node.value === 'string';
+const isWord = node => node.type === 'Literal' && typeof node.value === 'string';
 
 const nameIn = node => node.type === 'Identifier' ? node.name : node.value;
 
@@ -132,9 +132,9 @@ const eventsNamedIn = (context, {callee, arguments: [given]}) => {
   if (not(is(given))) return [];
   if (isReducerOfCases(context, callee) && given.type === 'ObjectExpression') {
     return given.properties.filter(({type, computed}) => type === 'Property' && not(computed)).map(({key}) => key)
-      .filter(key => key.type === 'Identifier' || isAWord(key));
+      .filter(key => key.type === 'Identifier' || isWord(key));
   }
-  return makesACreator(context, callee) && isAWord(given) ? [given] : [];
+  return makesCreator(context, callee) && isWord(given) ? [given] : [];
 };
 
 /** @type {import('eslint').Rule.RuleModule} */
@@ -150,7 +150,7 @@ const pastTenseEvents = {
   },
   create(context) {
     return {CallExpression: call => eventsNamedIn(context, call)
-      .filter(node => not(hasAPastForm(nameIn(node))))
+      .filter(node => not(hasPastForm(nameIn(node))))
       .forEach(node => context.report({node, messageId: 'notPast', data: {name: nameIn(node)}}))};
   }
 };

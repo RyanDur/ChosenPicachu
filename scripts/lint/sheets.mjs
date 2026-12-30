@@ -12,7 +12,7 @@ const loads = new RegExp([
 ].map(({source}) => source).join(''), 'g');
 const testFolders = /^__test/;
 const comments = /^\s*(?:\/\/.*$|\/\*[\s\S]*?\*\/)/gm;
-const theSite = join(import.meta.dirname, '..', '..', 'src');
+const siteRoot = join(import.meta.dirname, '..', '..', 'src');
 
 const messages = stylelint.utils.ruleMessages(name, {
   /** @param {string} sheet */
@@ -49,7 +49,7 @@ const sheetsLoadedIn = site => file => [...readFileSync(file, 'utf8').replace(co
   .map(([, address]) => sheetAt(address.replace(/\?.*$/, ''), file, site));
 
 /** @type {import('stylelint').Rule} */
-const rule = (primary, {importedIn = theSite} = {}) => (root, result) => {
+const rule = (primary, {importedIn = siteRoot} = {}) => (root, result) => {
   const file = root.source?.input.file;
   if (primary !== true || typeof file !== 'string') return;
   if (not(new Set(filesIn(importedIn).flatMap(sheetsLoadedIn(importedIn))).has(file))) {

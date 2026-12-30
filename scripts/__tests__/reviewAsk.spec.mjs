@@ -47,40 +47,40 @@ describe('what the review is asked', () => {
   });
 
   test('should ask for a pull request by its number, with its findings left on its lines', () => {
-    const onThePull = askFor({before: 'abc1234', after: 'def5678', pull: '412', reviewers: reviewersIn(two)});
+    const pullRequestAsk = askFor({before: 'abc1234', after: 'def5678', pull: '412', reviewers: reviewersIn(two)});
 
-    expect(onThePull).toContain('args "high --comment 412 --max-findings all"');
+    expect(pullRequestAsk).toContain('args "high --comment 412 --max-findings all"');
   });
 
   test('should ask a pull request\'s review to open each line comment with its severity', () => {
-    const onThePull = askFor({before: 'abc1234', after: 'def5678', pull: '412', reviewers: reviewersIn(two)});
+    const pullRequestAsk = askFor({before: 'abc1234', after: 'def5678', pull: '412', reviewers: reviewersIn(two)});
 
-    expect(onThePull).toContain('begin it with that severity, "Violation:" or "Concern:"');
+    expect(pullRequestAsk).toContain('begin it with that severity, "Violation:" or "Concern:"');
   });
 
   test('should send a pull request\'s review to its text, for the list that compares it with the page it points at', () => {
-    const onThePull = askFor({before: 'abc1234', after: 'def5678', pull: '412', reviewers: reviewersIn(two)});
+    const pullRequestAsk = askFor({before: 'abc1234', after: 'def5678', pull: '412', reviewers: reviewersIn(two)});
 
-    expect(onThePull).toContain('gh pr view 412');
-    expect(onThePull).toContain('A missing list is a concern: put it on the first line the diff adds');
+    expect(pullRequestAsk).toContain('gh pr view 412');
+    expect(pullRequestAsk).toContain('A missing list is a concern: put it on the first line the diff adds');
   });
 
   test('should put a comment about a line outside the change on the nearest line the change touches', () => {
-    const onThePull = askFor({before: 'abc1234', after: 'def5678', pull: '412', reviewers: reviewersIn(two)});
+    const pullRequestAsk = askFor({before: 'abc1234', after: 'def5678', pull: '412', reviewers: reviewersIn(two)});
 
-    expect(onThePull).toContain('GitHub refuses a comment on a line outside the diff');
+    expect(pullRequestAsk).toContain('GitHub refuses a comment on a line outside the diff');
   });
 
   test('should leave line comments out of the ask when there is no pull request', () => {
-    const onARange = askFor({before: 'abc1234', after: 'def5678', pull: '', reviewers: reviewersIn(two)});
+    const rangeAsk = askFor({before: 'abc1234', after: 'def5678', pull: '', reviewers: reviewersIn(two)});
 
-    expect(onARange).not.toContain('"Violation:"');
+    expect(rangeAsk).not.toContain('"Violation:"');
   });
 
   test('should hand a pull request\'s review the conversations earlier reviews started', () => {
-    const onThePull = askFor({before: 'abc1234', after: 'def5678', pull: '412', reviewers: reviewersIn(two)});
+    const pullRequestAsk = askFor({before: 'abc1234', after: 'def5678', pull: '412', reviewers: reviewersIn(two)});
 
-    expect(onThePull).toContain('earlier-findings.json');
+    expect(pullRequestAsk).toContain('earlier-findings.json');
   });
 
   test('should hand a range\'s review no earlier conversations', () => {
@@ -88,9 +88,9 @@ describe('what the review is asked', () => {
   });
 
   test('should keep a pull request\'s notes off its lines', () => {
-    const onThePull = askFor({before: 'abc1234', after: 'def5678', pull: '412', reviewers: reviewersIn(two)});
+    const pullRequestAsk = askFor({before: 'abc1234', after: 'def5678', pull: '412', reviewers: reviewersIn(two)});
 
-    expect(onThePull).toContain('Post an inline comment for a violation or a concern only');
+    expect(pullRequestAsk).toContain('Post an inline comment for a violation or a concern only');
   });
 
   test('should name every reviewer\'s rubric, to be read whole', () => {

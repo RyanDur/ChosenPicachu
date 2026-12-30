@@ -147,7 +147,7 @@ const modifiersOf = callee => callee.type === 'MemberExpression'
  * @param {any} call
  * @returns {boolean}
  */
-const declaresATest = call => callsPlaywrightsTest(call)
+const declaresTest = call => callsPlaywrightsTest(call)
   && modifiersOf(call.callee).every(modifier => declarers.has(modifier));
 
 /**
@@ -163,7 +163,7 @@ const titleOf = title => {
 };
 
 /** @type {import('eslint').Rule.RuleModule} */
-const tagsNameARun = {
+const tagsNameRun = {
   meta: {
     type: 'problem',
     messages: {
@@ -175,16 +175,16 @@ const tagsNameARun = {
   },
   create: context => ({
     'CallExpression > :matches(Literal, TemplateLiteral).arguments:first-child': title => {
-      if (declaresATest(title.parent) && titleTag.test(titleOf(title))) {
+      if (declaresTest(title.parent) && titleTag.test(titleOf(title))) {
         context.report({node: title, messageId: 'titled'});
       }
     },
     CallExpression: call => {
       const [, options, body] = call.arguments;
-      if (is(body) && options.type !== 'ObjectExpression' && declaresATest(call)) context.report({node: options, messageId: 'unread'});
+      if (is(body) && options.type !== 'ObjectExpression' && declaresTest(call)) context.report({node: options, messageId: 'unread'});
     },
     'CallExpression > ObjectExpression.arguments': options => {
-      if (not(declaresATest(options.parent))) return;
+      if (not(declaresTest(options.parent))) return;
       options.properties.filter(({type}) => type === 'SpreadElement')
         .forEach(spread => context.report({node: spread, messageId: 'unread'}));
       tagsIn(options).forEach(tag => {
@@ -216,12 +216,12 @@ const noSkips = {
 
 const finders = /^(getBy[A-Z]\w*|locator|frameLocator)$/;
 const picks = /^(first|last|nth|and|or)$/;
-const isAFunction = given => /^(ArrowFunction|Function)Expression$/.test(given?.type);
+const isFunction = given => /^(ArrowFunction|Function)Expression$/.test(given?.type);
 
-const picksAmongTheFound = ({callee, arguments: given}) => {
+const picksAmongFound = ({callee, arguments: given}) => {
   const asked = spelled(callee.property);
   return picks.test(asked) || asked === 'all' && given.length === 0 ||
-    asked === 'filter' && not(isAFunction(given[0]));
+    asked === 'filter' && not(isFunction(given[0]));
 };
 
 /** @type {import('eslint').Rule.RuleModule} */
@@ -235,7 +235,7 @@ const throughPageObjects = {
   },
   create: context => ({
     'CallExpression[callee.type="MemberExpression"]': node => {
-      if (finders.test(spelled(node.callee.property)) || picksAmongTheFound(node)) context.report({node: node.callee.property, messageId: 'past'});
+      if (finders.test(spelled(node.callee.property)) || picksAmongFound(node)) context.report({node: node.callee.property, messageId: 'past'});
     }
   })
 };
@@ -245,7 +245,7 @@ export const tests = {
     'no-double-of-ours': noDoubleOfOurs,
     'parameterized-for-drift': parameterizedForDrift,
     'devices-are-projects': devicesAreProjects,
-    'tags-name-a-run': tagsNameARun,
+    'tags-name-a-run': tagsNameRun,
     'no-skips': noSkips,
     'through-page-objects': throughPageObjects
   }
