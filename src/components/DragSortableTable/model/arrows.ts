@@ -1,8 +1,8 @@
 import {maybe, Maybe, nothing} from '@ryandur/sand';
 import {PixelSizes, survey} from './survey';
-import {Modifiers, modifiers} from '@components/modifiers';
+import {ModifierKeys, modifierKeys} from '@components/modifierKeys';
 
-type ArrowKey = Modifiers & {
+type ArrowKey = ModifierKeys & {
   key: string;
   preventDefault: () => void;
 };
@@ -28,7 +28,7 @@ const columnSteps: Steps = {ArrowRight: 1, ArrowLeft: -1};
 const rowSteps: Steps = {ArrowDown: 1, ArrowUp: -1};
 
 const stepOf = (steps: Steps, event: ArrowKey): Maybe<1 | -1> =>
-  modifiers.leftToTheBrowser(event) ? nothing() : maybe(steps[event.key]);
+  modifierKeys.leftToTheBrowser(event) ? nothing() : maybe(steps[event.key]);
 
 const column: Arrows['column'] = (held, order, widths, arrange) => event => {
   stepOf(columnSteps, event).map(toward => {

@@ -1,5 +1,5 @@
 import {has, maybe, Maybe, not, nothing, some} from '@ryandur/sand';
-import {Modifiers, modifiers} from '@components/modifiers';
+import {ModifierKeys, modifierKeys} from '@components/modifierKeys';
 const SLIMMEST = 5;
 
 export type ColumnWidths = Readonly<Record<string, number>>;
@@ -68,7 +68,7 @@ const grippedAt = (width: number, clientX: number): Maybe<Grip> => {
 
 const arrowTrades: Record<string, number> = {ArrowRight: step, ArrowLeft: -step};
 
-type ArrowPress = Modifiers & {
+type ArrowPress = ModifierKeys & {
   key: string;
   preventDefault: () => void; stopPropagation: () => void;
 };
@@ -76,7 +76,7 @@ type ArrowPress = Modifiers & {
 const resizeArrows = (trade: (delta: number) => void) =>
   (event: ArrowPress): void => {
     const delta = arrowTrades[event.key];
-    if (has(delta) && not(modifiers.leftToTheBrowser(event))) {
+    if (has(delta) && not(modifierKeys.leftToTheBrowser(event))) {
       event.preventDefault();
       event.stopPropagation();
       trade(delta);
