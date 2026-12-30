@@ -19,7 +19,7 @@ import candlesticksSource from '../../Candles/Candlesticks/Candlesticks.tsx?samp
 import candleShapesSource from '../../Candles/candleShapes.ts?sample';
 import bucketPlacesSource from '../../bucketPlaces.ts?sample';
 import {PartLink, PartTermLink} from '@pages/Demos/ZIndexDemo';
-import lineFigurePath from '../../chartDrawingPart/LineFigure.tsx?path';
+import lineFigurePath from '../../chartDrawingPart/LineFigure/LineFigure.tsx?path';
 import barPath from '../../Bar/Bar.tsx?path';
 import pieWedgesPath from '../../Pie/PieWedges/PieWedges.tsx?path';
 import {useChosenChart} from '../../chosenChart';

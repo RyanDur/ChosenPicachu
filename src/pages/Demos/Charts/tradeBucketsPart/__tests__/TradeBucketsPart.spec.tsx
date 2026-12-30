@@ -421,7 +421,7 @@ describe('the working code', () => {
       candles,
       ['PriceChart/sparkline.ts', repository.file('src/pages/Demos/Charts/PriceChart/sparkline.ts')],
       ['chartDrawingPart/drawings/handDrawnLine.ts', repository.file('src/pages/Demos/Charts/chartDrawingPart/drawings/handDrawnLine.ts')],
-      ['Charts/chartDrawingPart/LineFigure.tsx', repository.file('src/pages/Demos/Charts/chartDrawingPart/LineFigure.tsx')]
+      ['LineFigure/LineFigure.tsx', repository.file('src/pages/Demos/Charts/chartDrawingPart/LineFigure/LineFigure.tsx')]
     ]);
   });
 
