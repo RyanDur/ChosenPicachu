@@ -1,4 +1,4 @@
-import {tradePathSaid} from '../../recipe/TradePath';
+import {tradePathSaid} from '../../builds/LiveTable/LiveTableBuild/TradePath';
 import {TradesHeld, tradesHeld} from '../tradesHeld';
 import {tradesHeldMessage} from '../tradesHeldMessage';
 
