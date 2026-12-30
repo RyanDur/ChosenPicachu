@@ -9,7 +9,7 @@ import liveTradesSource from '@components/market/liveTrades.ts?sample';
 import frameBatchSource from '@components/market/frameBatch.ts?sample';
 import {pieceRuns} from '../pieceRuns';
 import {heldTradesHeadingId} from './heldTradesHeadingId';
-import {capWritten} from '@components/market';
+import {capText} from '@components/market';
 
 const liveTableAt = tableParts.addressOf('the-live-table-and-the-store');
 
@@ -22,14 +22,14 @@ export const HeldTrades: FC = () => <section aria-labelledby={heldTradesHeadingI
     <li className="piece muted-rule-above">
       <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(liveTradesSource, 'export const liveTrades')}/></code></pre>
       <PieceNote when={pieceRuns.once}>The limit. <code className="monospaced">cap</code> is the most trades that wait
-        at once, {capWritten}. <code className="monospaced">opening</code> is what the page starts with: a feed still
+        at once, {capText}. <code className="monospaced">opening</code> is what the page starts with: a feed still
         connecting, and no trades.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
       <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(frameBatchSource, 'hold: trade => {')}/></code></pre>
       <PieceNote when="Runs on every trade that passes the checks.">Keep it. <code
         className="monospaced">hold</code> adds the trade to the ones that wait. The first to wait asks for a frame.
-        When {capWritten} are held they go at once, which in practice happens only while the tab is hidden and draws
+        When {capText} are held they go at once, which in practice happens only while the tab is hidden and draws
         nothing.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
@@ -44,7 +44,7 @@ export const HeldTrades: FC = () => <section aria-labelledby={heldTradesHeadingI
     </li>
     <li className="piece muted-rule-above">
       <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(frameBatchSource, 'const handOver = ')}/></code></pre>
-      <PieceNote when={`Runs when ${capWritten} trades are held, and when the feed closes on its own.`}>How the last
+      <PieceNote when={`Runs when ${capText} trades are held, and when the feed closes on its own.`}>How the last
         batch goes. When the feed closes on its own, <code className="monospaced">handOver</code> calls off the frame
         and sends whatever is left.</PieceNote>
     </li>
@@ -71,7 +71,7 @@ export const HeldTrades: FC = () => <section aria-labelledby={heldTradesHeadingI
       <PieceNote when="Runs each time a batch reaches the store.">The action here
         is <code className="monospaced">tradesArrived</code>, with the batch. This case names the
         batch <code className="monospaced">arrived</code>. <code className="monospaced">cap</code> keeps the
-        newest {capWritten} trades for the charts to draw, the number the result above keeps. The same store also
+        newest {capText} trades for the charts to draw, the number the result above keeps. The same store also
         holds every trade of the last hour, and the last delivery, how many trades it held and the newest of them,
         for the Tables tab’s live table.</PieceNote>
     </li>

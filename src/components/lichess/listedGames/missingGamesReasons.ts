@@ -4,7 +4,7 @@ export type MissingGamesReason = 'busy' | 'silent';
 
 export type GameListFailure = 'signedOut' | 'signInEnded' | MissingGamesReason;
 
-export const gamesMissingFor: Record<GameListFailure, Maybe<MissingGamesReason>> = {
+export const missingGamesReasons: Record<GameListFailure, Maybe<MissingGamesReason>> = {
   signedOut: nothing(),
   signInEnded: nothing(),
   busy: some<MissingGamesReason>('busy'),

@@ -20,4 +20,4 @@ const openTo = (placed: Placement, moves: readonly Move[], from: Square): Maybe<
         return maybe(takes ? passedOver : undefined);
       }));
 
-export const passing = {openTo};
+export const enPassant = {openTo};

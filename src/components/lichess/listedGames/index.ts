@@ -1,5 +1,5 @@
-export {gamesMissingFor} from './gamesMissingFor';
-export type {MissingGamesReason, GameListFailure} from './gamesMissingFor';
+export {missingGamesReasons} from './missingGamesReasons';
+export type {MissingGamesReason, GameListFailure} from './missingGamesReasons';
 export {gamesOnLichess} from './gamesOnLichess';
 export type {LichessGame, GameList} from './gamesOnLichess';
 export {noneListed} from './noneListed';

@@ -9,7 +9,7 @@ export {coinbase} from './coinbase';
 export {coinbaseHistory} from './coinbaseHistory';
 export type {LiveTradesState} from './liveTrades';
 export {liveTrades} from './liveTrades';
-export {capWritten} from './capWritten';
+export {capText} from './capText';
 export {money} from './money';
 export {counts} from './counts';
 export {recentTrades} from './recentTrades';
