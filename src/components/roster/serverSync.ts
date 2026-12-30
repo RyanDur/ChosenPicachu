@@ -6,7 +6,7 @@ import {UsersListener} from './usersStore';
 import {usersActions} from './usersActions';
 import {usersSelectors} from './usersSelectors';
 
-export const syncing = (usersApi: UsersAPI, refused: (error: HTTPError) => void): UsersListener =>
+export const serverSync = (usersApi: UsersAPI, refused: (error: HTTPError) => void): UsersListener =>
   (previous, current, dispatch, action) => unions.someCaseOf(action, {
     opened: (): void => {
       usersApi.getAll()
