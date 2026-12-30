@@ -3,7 +3,7 @@ import {Paths} from '@navigation';
 import {FreshBrowser} from '@__test_support/freshBrowser';
 import {heldClock} from '@__test_support/heldClock';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
-import {chessDashboard} from '../Chess/__test_support/chessDashboard';
+import {chessDashboard} from '../Chess/ChessClub/ChessDashboard/__test_support/chessDashboard';
 import {clockChoice} from '../Chess/newGame/NewGame/ClockChoice/__test_support/clockChoice';
 import {newGame} from '../Chess/newGame/NewGame/__test_support/newGame';
 import {KeptGame, keptGames} from '../Chess/keptGames';

@@ -3,9 +3,9 @@ import {empty, not} from '@ryandur/sand';
 import {Paths} from '@navigation';
 import {CarriedLink} from '@navigation/carriedLink';
 import {usePlayer} from '@components/lichess';
-import {chessPlaces} from '../chessAddress';
-import {useFriendsPlace} from '../friends/knownFriends';
-import {useChallengeInbox, challengeInbox} from '../waitingChallenges';
+import {chessPlaces} from '../../../chessAddress';
+import {useFriendsPlace} from '../../../friends/knownFriends';
+import {useChallengeInbox, challengeInbox} from '../../../waitingChallenges';
 import './ClubTabs.css';
 
 const leaving = [...chessPlaces.tabNames, ...chessPlaces.gameNames];

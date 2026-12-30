@@ -5,7 +5,7 @@ import {appAddress} from '@__test_support/address';
 import {heldClock} from '@__test_support/heldClock';
 import {followedPlayers, lichessChallenge, lichessGame, lichessSearch} from '@components/lichess/__test_support';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
-import {chessDashboard} from '../Chess/__test_support/chessDashboard';
+import {chessDashboard} from '../Chess/ChessClub/ChessDashboard/__test_support/chessDashboard';
 import {clockChoice} from '../Chess/newGame/NewGame/ClockChoice/__test_support/clockChoice';
 import {friends} from '../Chess/friends/Friends/__test_support/friends';
 import {newGame} from '../Chess/newGame/NewGame/__test_support/newGame';

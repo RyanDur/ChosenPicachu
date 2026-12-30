@@ -4,7 +4,7 @@ import {freshBrowser} from '@__test_support/freshBrowser';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {chessGame} from '../ChessGame/__test_support/chessGame';
-import {chessDashboard} from '../__test_support/chessDashboard';
+import {chessDashboard} from '../ChessClub/ChessDashboard/__test_support/chessDashboard';
 import {movesCardFold} from '../ChessClub/__test_support/movesCardFold';
 import {chessReplay} from '../ChessGame/MovesCard/__test_support/chessReplay';
 import {openWithStorageBlocked} from '../__test_support/openWithStorageBlocked';

@@ -8,7 +8,7 @@ import {useCarriedAddress} from '@navigation/searchParams';
 import {KeptGamesProvider, useKeptGames} from '../keptGames';
 import {ChessGameProvider, useGameKind} from '../game';
 import {FollowedGameProvider, useFollowedGame} from '../game/followedGame';
-import {ChessDashboard} from '../ChessDashboard';
+import {ChessDashboard} from './ChessDashboard';
 import {ChessGame} from '../ChessGame';
 import {MovesCardFold} from './MovesCardFold';
 import {chessPlaces, useBoardId, useMovesCard} from '../chessAddress';

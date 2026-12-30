@@ -10,7 +10,7 @@ import {site} from '@pages/__test_support/site';
 import {ChessClub} from '../Chess/ChessClub';
 import {anotherTab} from '../Chess/__test_support/anotherTab';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
-import {chessDashboard} from '../Chess/__test_support/chessDashboard';
+import {chessDashboard} from '../Chess/ChessClub/ChessDashboard/__test_support/chessDashboard';
 import {chessReplay} from '../Chess/ChessGame/MovesCard/__test_support/chessReplay';
 
 const longerThanAStepSettles = 400;

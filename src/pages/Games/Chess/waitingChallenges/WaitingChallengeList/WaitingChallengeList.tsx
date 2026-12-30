@@ -3,6 +3,7 @@ import {has} from '@ryandur/sand';
 import {useChallengeInbox} from '../useChallengeInbox';
 import {WaitingChallenge, WaitingChallengeProvider} from './WaitingChallenge';
 import {challengeInbox} from '../challengeInbox';
+import '../../BoardCards.css';
 import './WaitingChallengeList.css';
 
 const elsewhere = 'Challenges arrive in the other tab where this site is open.';

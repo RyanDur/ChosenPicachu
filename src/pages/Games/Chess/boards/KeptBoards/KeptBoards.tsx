@@ -13,6 +13,8 @@ import {useFocusPlace} from '../../keyboardFocus';
 import {notKeptSaid} from './notKeptSaid';
 import {useUnopenedGame} from './useUnopenedGame';
 import {UnopenedGameNote} from './UnopenedGameNote';
+import '../../BoardCards.css';
+import './KeptBoards.css';
 
 const blockedSaid = 'This browser does not let this site keep games. ' +
   'You can still play, but a game is gone when you leave it.';

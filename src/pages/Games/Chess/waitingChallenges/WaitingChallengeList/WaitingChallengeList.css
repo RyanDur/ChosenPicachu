@@ -1,1 +1,34 @@
 .waiting-said:empty { position: absolute; }
+
+.dashboard-part {
+  /* A container query reads no var() */
+
+  @container dashboard-part (width >= 72.8rem) {
+    .waiting-challenge-list { --per-row: 2; }
+  }
+
+  @container dashboard-part (width >= 146.8rem) {
+    .waiting-challenge-list { --per-row: 3; }
+  }
+
+  @media not (--phone-sideways) {
+    .waiting-challenge-list .board-card {
+      --board-side-in-card: var(--board-side-smallest);
+
+      grid-template: var(--beside);
+    }
+
+    @container dashboard-part (35.8rem <= width < 38rem) or (72.8rem <= width < 77.2rem) {
+      .waiting-challenge-list .board-card { --board-side-in-card: var(--board-side-large); }
+    }
+
+    @container dashboard-part (38rem <= width < 41.2rem) or (77.2rem <= width < 83.6rem) {
+      .waiting-challenge-list .board-card { --board-side-in-card: var(--board-side-largest); }
+    }
+
+    @container dashboard-part (41.2rem <= width < 55.2rem) or (83.6rem <= width < 111.6rem)
+      or (146.8rem <= width < 168rem) {
+      .waiting-challenge-list .board-card { --board-side-in-card: var(--board-side-medium); }
+    }
+  }
+}

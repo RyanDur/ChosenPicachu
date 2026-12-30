@@ -3,7 +3,7 @@ import {environment} from '@transport';
 import {FreshBrowser} from '@__test_support/freshBrowser';
 import {listedGames} from '@components/lichess/__test_support';
 import {boardCopy} from '../__test_support/boardCopy';
-import {chessDashboard} from '../../../__test_support/chessDashboard';
+import {chessDashboard} from '../../../ChessClub/ChessDashboard/__test_support/chessDashboard';
 import {newGame} from '../../../newGame/NewGame/__test_support/newGame';
 import {removalQuestion} from '../RemovalQuestion/__test_support/removalQuestion';
 import {signIn} from '../../../seat/__test_support/signIn';

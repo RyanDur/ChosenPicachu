@@ -8,7 +8,7 @@ import {Move} from '@components/chess';
 import {TimeLeft} from '@components/chess/clock';
 import {lichessGame} from '@components/lichess/__test_support';
 import {chessGame} from '../../__test_support/chessGame';
-import {chessDashboard} from '../../../__test_support/chessDashboard';
+import {chessDashboard} from '../../../ChessClub/ChessDashboard/__test_support/chessDashboard';
 import {openAKeptGame} from '../../../__test_support/openAKeptGame';
 import {KeptGame, keptGames} from '../../../keptGames';
 import {signIn} from '../../../seat/__test_support/signIn';
