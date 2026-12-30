@@ -284,9 +284,9 @@ describe('castling', () => {
   });
 
   test('should be allowed when only the rook crosses an attacked square', () => {
-    const rookBesideRook = withPiece('b5', {side: 'black', kind: 'rook'});
+    const rookAcrossRooksPath = withPiece('b5', {side: 'black', kind: 'rook'});
 
-    expect(arbiter.judge(rookBesideRook, {from: 'e1', to: 'c1'}).orNull()).toEqual({from: 'e1', to: 'c1'});
+    expect(arbiter.judge(rookAcrossRooksPath, {from: 'e1', to: 'c1'}).orNull()).toEqual({from: 'e1', to: 'c1'});
   });
 
   test('should not be what a king away from its starting square is told about', () => {

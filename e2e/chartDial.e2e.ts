@@ -7,11 +7,11 @@ test('a reader on a phone held sideways, with the parts hidden, scrolls to the c
   await page.setViewportSize({width: 667, height: 375});
   await page.goto('demos/charts/?demos-parts=hidden');
   await siteFrame(page).hydrated();
-  await expect(partsPanel(page).showParts).toBeInViewport();
+  await expect(partsPanel(page).offerToShow).toBeInViewport();
   const chart = chartsPage(page).closingPricesDrawing;
 
   await chart.scrollIntoViewIfNeeded();
 
   await expect(chart).toBeInViewport();
-  await expect(partsPanel(page).showParts).not.toBeInViewport();
+  await expect(partsPanel(page).offerToShow).not.toBeInViewport();
 });
