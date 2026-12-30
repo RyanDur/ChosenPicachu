@@ -14,7 +14,9 @@ import {partFoot} from '@pages/Demos/part/PartFoot/__test_support/partFoot';
 import {explanation, tutorialFolds, tutorialSteps} from '@pages/Demos/tutorial/__test_support';
 import {BannerButton} from '@pages/Demos/ZIndex/popoverFeaturesPart/BannerButton';
 import {bannerPlacementExhibit} from '@pages/Demos/ZIndex/popoverFeaturesPart/BannerPlacementExhibit/__test_support/bannerPlacementExhibit';
-import {siteBanners, zIndexTab} from '@pages/Demos/ZIndex/__test_support';
+import {popoverFeaturesPart} from '@pages/Demos/ZIndex/popoverFeaturesPart/__test_support/popoverFeaturesPart';
+import {siteBanners} from '@pages/Demos/ZIndex/popoverFeaturesPart/__test_support/siteBanners';
+import {zIndexTab} from '@pages/Demos/ZIndex/__test_support';
 
 const buildThisFeature = 'z-index/lets-build-this-feature';
 const title = 'Let’s build this feature';
@@ -29,7 +31,7 @@ describe('let’s build this feature, on its own page', () => {
   test('should say, in its lead-in, which button raises which banner', async () => {
     render(<TestApp at={demosAt(buildThisFeature)}/>);
 
-    expect(await zIndexTab.leadIn()).toHaveTextContent('On this page a Save button in a little window raises one, ' +
+    expect(await popoverFeaturesPart.leadIn()).toHaveTextContent('On this page a Save button in a little window raises one, ' +
       'and the Raise a banner button by the recipe raises the real one so you can watch it work.');
   });
 
@@ -124,9 +126,9 @@ describe('the site’s banners, raised from let’s build this feature', () => {
 
   test('should show after the reader chooses another side for them to come from', async () => {
     render(<TestApp at={demosAt(buildThisFeature)}/>);
-    const stories = await zIndexTab.findFeatureStories();
+    const stories = await popoverFeaturesPart.findFeatureStories();
     const story = await tutorialFolds.press(stories, 'The user can have multiple banners');
-    await zIndexTab.choose(story, 'entrance', 'Left');
+    await popoverFeaturesPart.choose(story, 'entrance', 'Left');
 
     await siteBanners.raise();
 
@@ -153,14 +155,14 @@ describe('the site’s banners, raised from let’s build this feature', () => {
 describe('the stories of let’s build this feature', () => {
   test('should link the term user story where it is defined', async () => {
     render(<TestApp at={demosAt(buildThisFeature)}/>);
-    await zIndexTab.findFeatureStories();
+    await popoverFeaturesPart.findFeatureStories();
 
     expect(explanation.linkNamed(paragraphOpening(/^A user story is a card, a conversation and a confirmation/), 'user story')).toHaveAttribute('href', 'https://initialcapacity.io/insights/user-story');
   });
 
   test('should put the banner’s exhibit before the first story', async () => {
     render(<TestApp at={demosAt(buildThisFeature)}/>);
-    const tutorial = await zIndexTab.findFeatureStories();
+    const tutorial = await popoverFeaturesPart.findFeatureStories();
 
     expect(outOfReadingOrder([
       await bannerPlacementExhibit.find(),
@@ -176,7 +178,7 @@ describe('the stories of let’s build this feature', () => {
 
   test('should link the first story up to Why 9999 still loses, Why a fixed banner still loses and What else forms a stacking context', async () => {
     render(<TestApp at={demosAt(buildThisFeature)}/>);
-    const news = tutorialFolds.fold(await zIndexTab.findFeatureStories(), 'The user sees the news over the page');
+    const news = tutorialFolds.fold(await popoverFeaturesPart.findFeatureStories(), 'The user sees the news over the page');
 
     expect(explanation.linkNamed(news, 'Why 9999 still loses')).toHaveAttribute('href', demosAt('z-index/why-9999-still-loses'));
     expect(explanation.linkNamed(news, 'Why a fixed banner still loses')).toHaveAttribute('href', demosAt('z-index/why-a-fixed-banner-still-loses'));
@@ -185,7 +187,7 @@ describe('the stories of let’s build this feature', () => {
 
   test('should head each step of the first with what happens', async () => {
     render(<TestApp at={demosAt(buildThisFeature)}/>);
-    const news = await tutorialFolds.press(await zIndexTab.findFeatureStories(), 'The user sees the news over the page');
+    const news = await tutorialFolds.press(await popoverFeaturesPart.findFeatureStories(), 'The user sees the news over the page');
 
     expect(tutorialFolds.stepTitles(news))
       .toEqual(['Make the panel a popover', 'Show it when there is news', 'Place the panel with two class names', 'Style each banner']);
@@ -193,7 +195,7 @@ describe('the stories of let’s build this feature', () => {
 
   test('should head each step of the second with what happens', async () => {
     render(<TestApp at={demosAt(buildThisFeature, '?demos-stack=left')}/>);
-    const many = await tutorialFolds.press(await zIndexTab.findFeatureStories(), 'The user can have multiple banners');
+    const many = await tutorialFolds.press(await popoverFeaturesPart.findFeatureStories(), 'The user can have multiple banners');
 
     expect(tutorialFolds.stepTitles(many)).toEqual([
       'Skip a message that is already up',
@@ -205,19 +207,19 @@ describe('the stories of let’s build this feature', () => {
 
   test('the tutorial follows its stack dial', async () => {
     render(<TestApp at={demosAt(buildThisFeature)}/>);
-    const tutorial = await zIndexTab.findFeatureStories();
+    const tutorial = await popoverFeaturesPart.findFeatureStories();
 
     const many = tutorialFolds.fold(tutorial, 'The user can have multiple banners');
     expect(many).toHaveTextContent('the stack grows downward, so the track is a row.');
 
-    await zIndexTab.choose(tutorial, 'stack', 'Left');
+    await popoverFeaturesPart.choose(tutorial, 'stack', 'Left');
 
     expect(many).toHaveTextContent('the stack grows leftward, so the track is a column.');
   });
 
   test('should leave the address as it was when the reader opens one', async () => {
     render(<TestApp at={demosAt(buildThisFeature)} cameFrom={demosAt('z-index')}/>);
-    const stories = await zIndexTab.findFeatureStories();
+    const stories = await popoverFeaturesPart.findFeatureStories();
 
     const story = await tutorialFolds.press(stories, 'The user can have multiple banners');
 
@@ -231,7 +233,7 @@ describe('the stories of let’s build this feature', () => {
   test('should open the one a saved link names by the story’s record', async () => {
     render(<TestApp at={demosAt(buildThisFeature, '?news=top#news-top-story')}/>);
 
-    const stories = await zIndexTab.findFeatureStories();
+    const stories = await popoverFeaturesPart.findFeatureStories();
 
     await waitFor(() => expect(tutorialFolds.fold(stories, 'The user sees the news over the page')).toHaveAttribute('open'));
   });
