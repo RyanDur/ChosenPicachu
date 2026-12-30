@@ -4,7 +4,7 @@ import {ColumnLanded, ColumnMoved} from '@components/DragSortableTable/arranging
 import {arrangements} from '@components/DragSortableTable/model';
 import {useMarketDispatch} from '@components/market/Trading';
 import {useColumnOrder} from './useColumnOrder';
-import {useOrderTraversed} from './useOrderTraversed';
+import {useColumnsTraversed} from './useColumnsTraversed';
 import {useReaderArrived} from './useReaderArrived';
 
 export const useColumnsKept = () => {
@@ -20,7 +20,7 @@ export const useColumnsKept = () => {
     }
   }, [dispatch, order, arrived, key]);
 
-  useOrderTraversed(useCallback(traversed => dispatch(arrangements.columnsGiven({columns: traversed})), [dispatch]));
+  useColumnsTraversed(useCallback(traversed => dispatch(arrangements.columnsGiven({columns: traversed})), [dispatch]));
 
   return {
     moved: ({column, to}: ColumnMoved) => dispatch(arrangements.columnMoved({column, to})),

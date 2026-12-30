@@ -33,9 +33,9 @@ import arrangedRowsTableSource from '../builds/ArrangedRowsTable/ArrangedRowsTab
 import bootSource from '../builds/ArrangedRowsTable/vanilla/boot.ts?sample';
 import frameHtml from '../builds/ArrangedRowsTable/vanilla/arranged-rows-table.html?sample';
 import tableBuildPath from '../ArrangedRowsTableBuild.tsx?path';
-import rowsKeptSource from '../useRowsKept.ts?sample';
-import rowsTraversedPath from '../useRowsTraversed.ts?path';
-import rowOrderHookPath from '../useRowOrder.ts?path';
+import rowsKeptSource from '../keptArrangement/useRowsKept.ts?sample';
+import rowsTraversedPath from '../keptArrangement/useRowsTraversed.ts?path';
+import rowOrderHookPath from '../keptArrangement/useRowOrder.ts?path';
 import rowOrderPath from '../rowOrder/rowOrder.ts?path';
 import chosenRowsPath from '../rowOrder/chosenRows.ts?path';
 import rowsMovedPath from '../rowOrder/rowsMovedMessage.ts?path';

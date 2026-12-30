@@ -1,7 +1,7 @@
 import {useCallback, useMemo} from 'react';
 import {maybe} from '@ryandur/sand';
 import {useDecodedSearchParams} from '@navigation/searchParams';
-import {columnOrder} from './columnOrder';
+import {columnOrder} from '../columnOrder';
 import {landedEntry} from './landedEntry';
 
 export const useColumnOrder = () => {

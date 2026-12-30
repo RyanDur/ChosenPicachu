@@ -34,13 +34,13 @@ import placingSource from '@components/DragSortableTable/placing.ts?sample';
 import sortableCss from '@components/DragSortableTable/sortable.css?sample';
 import marketReadsSource from '@components/market/marketReads.ts?sample';
 import arrangedColumnsTableSource from '../builds/ArrangedColumnsTable/ArrangedColumnsTable.tsx?sample';
-import columnsKeptSource from '../useColumnsKept.ts?sample';
-import orderTraversedSource from '../useOrderTraversed.ts?sample';
+import columnsKeptSource from '../keptArrangement/useColumnsKept.ts?sample';
+import columnsTraversedSource from '../keptArrangement/useColumnsTraversed.ts?sample';
 import tableBuildPath from '../ArrangedColumnsTableBuild.tsx?path';
 import columnOrderPath from '../columnOrder/columnOrder.ts?path';
-import columnOrderHookPath from '../useColumnOrder.ts?path';
-import landedEntryPath from '../landedEntry.ts?path';
-import readerArrivedPath from '../useReaderArrived.ts?path';
+import columnOrderHookPath from '../keptArrangement/useColumnOrder.ts?path';
+import landedEntryPath from '../keptArrangement/landedEntry.ts?path';
+import readerArrivedPath from '../keptArrangement/useReaderArrived.ts?path';
 import chosenColumnsPath from '../columnOrder/chosenColumns.ts?path';
 import choicesMessagePath from '../readerChoices/choicesMessage.ts?path';
 import choicesAppliedPath from '../readerChoices/choicesAppliedMessage.ts?path';
@@ -255,7 +255,7 @@ const scriptPieces: Record<World, ReactNode> = {
     </li>
     <li className="piece muted-rule-above">
       <pre className="snippet listing"><code><InkedLines label="TS"
-        lines={carve.unit(orderTraversedSource, 'export const useOrderTraversed')}/></code></pre>
+        lines={carve.unit(columnsTraversedSource, 'export const useColumnsTraversed')}/></code></pre>
       <PieceNote when="Runs each time the reader goes Back or Forward.">The browser’s Back and Forward. <code
         className="monospaced">popstate</code> fires on every traversal, even one React never draws, so the page reads
         the order from the entry it lands on.</PieceNote>
@@ -415,13 +415,13 @@ const workingCode: Record<World, readonly string[]> = {
   react: [...[...sharedCode, tableSource, ownSizesSource, measuresSource, draggableColumnSource].map(({path}) => path),
     selfMeasuresPath, selfMeasuredPath, tableMeasuresPath, tableNowPath, arrangedTableSource.path,
     tableStatePath, reducerPath, arrangedColumnsTableSource.path, tableBuildPath, columnsKeptSource.path,
-    columnOrderHookPath, columnOrderPath, landedEntryPath, readerArrivedPath, orderTraversedSource.path,
+    columnOrderHookPath, columnOrderPath, landedEntryPath, readerArrivedPath, columnsTraversedSource.path,
     ...[rowSource, headersSource, placingSource, reportSource, sortableCss].map(({path}) => path),
     stillCssPath, tableRoomCssPath, tickingCssPath],
   vanilla: [...[...sharedCode, ownSizesSource, byNameSource, surveyedTableSource].map(({path}) => path),
     eagerSource.path, carryPath, bootSource.path, framedColumnsSource.path,
     chosenColumnsPath, choicesMessagePath, choicesAppliedPath, columnsMovedPath, tableBuildPath, tableFramePath,
-    columnOrderHookPath, landedEntryPath, orderTraversedSource.path, addressedChoicesPath,
+    columnOrderHookPath, landedEntryPath, columnsTraversedSource.path, addressedChoicesPath,
     columnOrderPath, frameColumnsSource.path,
     reportSource.path, sortableCss.path, stillCssPath, tableRoomCssPath, tickingCssPath, frameHtml.path,
     surfaceCssPath]

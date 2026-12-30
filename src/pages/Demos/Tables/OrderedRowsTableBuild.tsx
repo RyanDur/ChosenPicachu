@@ -10,8 +10,7 @@ import {orderedBy} from './ordering';
 import {rowOrder} from './rowOrder';
 import {ReaderChoicesContext} from './readerChoicesContext';
 import {useAddressedChoices} from './useAddressedChoices';
-import {useOrderedBy} from './useOrderedBy';
-import {useRowOrder} from './useRowOrder';
+import {useOrderedBy, useRowOrder} from './keptArrangement';
 
 export const OrderedRowsTableBuild: FC<PropsWithChildren> = ({children}) => {
   const rows = rowOrder.writtenFrom(useRowOrder().order);

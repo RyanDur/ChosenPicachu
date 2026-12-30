@@ -8,7 +8,7 @@ import {TableFrame} from './frame/TableFrame';
 import {rowOrder} from './rowOrder';
 import {ReaderChoicesContext} from './readerChoicesContext';
 import {useAddressedChoices} from './useAddressedChoices';
-import {useRowOrder} from './useRowOrder';
+import {useRowOrder} from './keptArrangement';
 
 export const ArrangedRowsTableBuild: FC<PropsWithChildren> = ({children}) => {
   const rows = rowOrder.writtenFrom(useRowOrder().order);

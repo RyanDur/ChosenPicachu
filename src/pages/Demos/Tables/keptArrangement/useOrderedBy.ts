@@ -3,7 +3,7 @@ import {maybe, Maybe} from '@ryandur/sand';
 import {Sort} from '@components/DragSortableTable/model';
 import {useDecodedSearchParams} from '@navigation/searchParams';
 import {landedEntry} from './landedEntry';
-import {orderedBy} from './ordering';
+import {orderedBy} from '../ordering';
 
 export const useOrderedBy = () => {
   const {[orderedBy.name]: written, keep} = useDecodedSearchParams({[orderedBy.name]: orderedBy.decoder});

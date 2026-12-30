@@ -5,7 +5,7 @@ import {tableReports, tableReads} from '@components/DragSortableTable/model';
 import {cells, marketReads} from '@components/market';
 import {useMarketRead} from '@components/market/Trading';
 import {DirectionWord} from '../../DirectionWord';
-import {useColumnsKept} from '../../useColumnsKept';
+import {useColumnsKept} from '../../keptArrangement';
 import '../still-table.css';
 import '../../ticking.css';
 

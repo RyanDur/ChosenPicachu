@@ -2,7 +2,7 @@ import {useCallback, useMemo} from 'react';
 import {maybe} from '@ryandur/sand';
 import {useDecodedSearchParams} from '@navigation/searchParams';
 import {ColumnWidths} from '@components/DragSortableTable/model';
-import {columnShares} from './columnShares';
+import {columnShares} from '../columnShares';
 import {landedEntry} from './landedEntry';
 
 export const useColumnShares = () => {

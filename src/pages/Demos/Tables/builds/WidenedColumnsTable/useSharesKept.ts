@@ -1,9 +1,7 @@
 import {Dispatch, useEffect, useEffectEvent} from 'react';
 import {Maybe} from '@ryandur/sand';
 import {ColumnWidths, Resized, TableAction, tableActions} from '@components/DragSortableTable/model';
-import {useColumnShares} from '../../useColumnShares';
-import {useReaderArrived} from '../../useReaderArrived';
-import {useSharesTraversed} from '../../useSharesTraversed';
+import {useColumnShares, useReaderArrived, useSharesTraversed} from '../../keptArrangement';
 
 export const useSharesKept = (dispatch: Dispatch<TableAction>, floorsNow: () => ColumnWidths) => {
   const {given, keepResized} = useColumnShares();
