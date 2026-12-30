@@ -4,7 +4,7 @@ The home page states what the site is, how it shows, and how it responds. The tu
 
 ## What you can and cannot read
 
-You have no web tool. You cannot open a source page, so you never report that a quotation is or is not on its page; that check is the designer's, run by grep against the page before a card is accepted. You can read every moment, the concert, the footer, the opener, the shelf, the home's rubrics and the tests that pin a quotation to its address, and that is what the four questions below ask about.
+You have no web tool. You cannot open a source page, so you never report that a quotation is or is not on its page; that check is the lead's, run by grep against the page before a card is accepted. You can read every moment, the concert, the footer, the opener, the shelf, the home's rubrics and the tests that pin a quotation to its address, and that is what the four questions below ask about.
 
 ## Four questions, in order
 
