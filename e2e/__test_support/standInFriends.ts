@@ -1,5 +1,6 @@
 import type {BrowserContext} from '@playwright/test';
 import {has, maybe} from '@ryandur/sand';
+import {millisecondsInDay} from 'date-fns/constants';
 
 type Followed = {
   readonly name: string;
@@ -7,8 +8,6 @@ type Followed = {
   readonly daysAgo?: number;
   readonly now?: 'online' | 'playing';
 };
-
-const millisecondsInADay = 86_400_000;
 
 const lineFor = (line: object): string => `${JSON.stringify(line)}\n`;
 
@@ -21,7 +20,7 @@ const someone = ({name, rapid}: Followed): object => ({
 });
 
 const lastGameWith = ({daysAgo}: Followed): readonly object[] =>
-  maybe(daysAgo).map(days => [{id: 'iet0Heir', lastMoveAt: Date.now() - days * millisecondsInADay}]).orElse([]);
+  maybe(daysAgo).map(days => [{id: 'iet0Heir', lastMoveAt: Date.now() - days * millisecondsInDay}]).orElse([]);
 
 const follows = async (context: BrowserContext, followed: readonly Followed[]): Promise<void> => {
   await context.route('**/lichess/api/rel/following', route => route.fulfill(lined(followed.map(someone))));

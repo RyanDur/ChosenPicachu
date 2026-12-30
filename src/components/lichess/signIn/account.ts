@@ -1,5 +1,6 @@
 import {asyncFailure, asyncSuccess, maybe, Result} from '@ryandur/sand';
 import * as schema from 'schemawax';
+import {millisecondsInSecond} from 'date-fns/constants';
 import {decoded, http, HTTPError} from '@transport';
 import {tokenHeader} from '../tokenHeader';
 import {clientId} from './clientId';
@@ -25,8 +26,6 @@ type Approval = {
   readonly permissions: readonly string[];
   readonly now: number;
 };
-
-const millisecondsInASecond = 1000;
 
 const tokenGiven = schema.object({required: {access_token: schema.string, expires_in: schema.number}});
 
@@ -90,7 +89,7 @@ const signIn = (
     .mBind(decoded.by(tokenGiven))
     .mBind(({access_token: token, expires_in: seconds}) => nameOf(lichess, token, signal)
       .map((holder): SignIn => ({
-        token, ...holder, ends: now + seconds * millisecondsInASecond, permissions
+        token, ...holder, ends: now + seconds * millisecondsInSecond, permissions
       })))
     .or(error => asyncFailure(accountFailure(error)));
 };

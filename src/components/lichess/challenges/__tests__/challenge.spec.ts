@@ -1,5 +1,6 @@
 import {asyncSuccess} from '@ryandur/sand';
 import {delay, http, HttpResponse} from 'msw';
+import {millisecondsInSecond} from 'date-fns/constants';
 import {HTTPError} from '@transport';
 import {heldClock} from '@__test_support/heldClock';
 import {server} from '@__test_support/server';
@@ -8,8 +9,6 @@ import {challenge, ChallengeNews} from '../challenge';
 import {minuteOfRest, requests} from '../../requestQueue';
 
 const lichess = 'https://lichess.test';
-
-const aSecond = 1000;
 
 const challenges = (lichessRequests = requests(minuteOfRest()), {friend = 'iris_mori', isListed = true} = {}) => {
   const heard: ChallengeNews[] = [];
@@ -139,7 +138,7 @@ describe('challenging a friend on Lichess', () => {
   test('should go on waiting through a minute without a line', async () => {
     heldClock.hold();
     const {told, body} = await isWaiting();
-    await heldClock.moves(60 * aSecond);
+    await heldClock.moves(60 * millisecondsInSecond);
 
     body.sends({done: 'accepted'});
 
@@ -149,9 +148,9 @@ describe('challenging a friend on Lichess', () => {
   test('should go on waiting while Lichess sends empty lines', async () => {
     heldClock.hold();
     const {told, body} = await isWaiting();
-    await heldClock.moves(15 * aSecond);
+    await heldClock.moves(15 * millisecondsInSecond);
     body.staysOpen();
-    await heldClock.moves(15 * aSecond);
+    await heldClock.moves(15 * millisecondsInSecond);
 
     body.sends({done: 'accepted'});
 
@@ -161,9 +160,9 @@ describe('challenging a friend on Lichess', () => {
   test('should go on waiting past 75 seconds while Lichess sends an empty line every 50', async () => {
     heldClock.hold();
     const {told, body} = await isWaiting();
-    await heldClock.moves(50 * aSecond);
+    await heldClock.moves(50 * millisecondsInSecond);
     body.staysOpen();
-    await heldClock.moves(50 * aSecond);
+    await heldClock.moves(50 * millisecondsInSecond);
 
     body.sends({done: 'accepted'});
 
@@ -174,7 +173,7 @@ describe('challenging a friend on Lichess', () => {
     heldClock.hold();
     const {told} = await isWaiting();
 
-    await heldClock.moves(75 * aSecond);
+    await heldClock.moves(75 * millisecondsInSecond);
 
     expect(await told(2)).toEqual([{type: 'waiting', id: 'Xe0KZgVJ'}, {type: 'lost'}]);
   });
@@ -256,7 +255,7 @@ describe('a challenge Lichess does not send', () => {
     const {told} = challenges();
     await vi.waitFor(() => expect(asked).toEqual(['asked']));
 
-    await heldClock.moves(10 * aSecond);
+    await heldClock.moves(10 * millisecondsInSecond);
 
     expect(await told(1)).toEqual([{type: 'notSent', why: 'silent'}]);
   });
@@ -324,7 +323,7 @@ describe('a refused challenge to a name that is not on the list of friends', () 
     const {told} = challengesUnlisted();
     await vi.waitFor(() => expect(lookedUp).toHaveLength(1));
 
-    await heldClock.moves(10 * aSecond);
+    await heldClock.moves(10 * millisecondsInSecond);
 
     expect(await told(1)).toEqual([{type: 'notSent', why: 'silent'}]);
   });
@@ -333,21 +332,21 @@ describe('a refused challenge to a name that is not on the list of friends', () 
     const lookedUp: unknown[] = [];
     server.use(
       http.post(`${lichess}/api/challenge/:name`, async () => {
-        await delay(8 * aSecond);
+        await delay(8 * millisecondsInSecond);
         return HttpResponse.json({error: 'no'}, {status: 400});
       }),
       http.get(`${lichess}/api/user/:name`, async ({params}) => {
         lookedUp.push(params.name);
-        await delay(3 * aSecond);
+        await delay(3 * millisecondsInSecond);
         return HttpResponse.json({error: 'Not found'}, {status: 404});
       })
     );
     heldClock.hold();
     const {told} = challengesUnlisted();
-    await heldClock.moves(8 * aSecond);
+    await heldClock.moves(8 * millisecondsInSecond);
     await vi.waitFor(() => expect(lookedUp).toHaveLength(1));
 
-    await heldClock.moves(3 * aSecond);
+    await heldClock.moves(3 * millisecondsInSecond);
 
     expect(await told(1)).toEqual([{type: 'notSent', why: 'noSuchPlayer'}]);
   });

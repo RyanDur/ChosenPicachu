@@ -1,4 +1,5 @@
 import {asyncFailure, asyncResult, asyncSuccess, Result} from '@ryandur/sand';
+import {millisecondsInSecond} from 'date-fns/constants';
 import {HTTPError} from '@transport';
 import {heldClock} from '@__test_support/heldClock';
 import {Clock} from '@components/chess/clock';
@@ -10,7 +11,6 @@ import {NamedLine} from '../gameChat';
 import {minuteOfRest, requests} from '../../requestQueue';
 
 const lichess = 'https://lichess.test';
-const aSecond = 1000;
 
 type ReadsChat = () => Result.Async<readonly NamedLine[], 'withheld'>;
 
@@ -152,7 +152,7 @@ describe('following a game on Lichess', () => {
     stream.breaks();
     await vi.waitFor(() => expect(newest(news)).toEqual({type: 'fellBehind', why: 'silent'}));
 
-    await heldClock.moves(aSecond);
+    await heldClock.moves(millisecondsInSecond);
 
     (await streams.opens(2)).sends(lichessGame.full('e2e4'));
     await vi.waitFor(() => expect(newest(news)).toMatchObject({type: 'position', moves}));
@@ -162,13 +162,13 @@ describe('following a game on Lichess', () => {
     const asked = lichessGame.answersWith(lichess, 502);
     follows();
     await vi.waitFor(() => expect(asked).toHaveLength(1));
-    await heldClock.moves(aSecond);
+    await heldClock.moves(millisecondsInSecond);
     await vi.waitFor(() => expect(asked).toHaveLength(2));
 
-    await heldClock.moves(aSecond);
+    await heldClock.moves(millisecondsInSecond);
 
     expect(asked).toHaveLength(2);
-    await heldClock.moves(aSecond);
+    await heldClock.moves(millisecondsInSecond);
     await vi.waitFor(() => expect(asked).toHaveLength(3));
   });
 
@@ -176,13 +176,13 @@ describe('following a game on Lichess', () => {
     const streams = lichessGame.streamsAt(lichess);
     follows();
     closesOnceOpen(await streams.opens(1));
-    await heldClock.moves(aSecond);
+    await heldClock.moves(millisecondsInSecond);
     closesOnceOpen(await streams.opens(2));
 
-    await heldClock.moves(aSecond);
+    await heldClock.moves(millisecondsInSecond);
 
     expect(streams.timesOpened()).toBe(2);
-    await heldClock.moves(aSecond);
+    await heldClock.moves(millisecondsInSecond);
     await streams.opens(3);
   });
 
@@ -190,15 +190,15 @@ describe('following a game on Lichess', () => {
     const streams = lichessGame.streamsAt(lichess);
     follows();
     closesOnceOpen(await streams.opens(1));
-    await heldClock.moves(aSecond);
+    await heldClock.moves(millisecondsInSecond);
     closesOnceOpen(await streams.opens(2));
-    await heldClock.moves(2 * aSecond);
+    await heldClock.moves(2 * millisecondsInSecond);
     const lasting = await streams.opens(3);
     lasting.sends(lichessGame.full(''));
     lasting.staysOpen();
     lasting.closes();
 
-    await heldClock.moves(aSecond);
+    await heldClock.moves(millisecondsInSecond);
 
     await vi.waitFor(() => expect(streams.timesOpened()).toBe(4));
   });
@@ -208,10 +208,10 @@ describe('following a game on Lichess', () => {
     follows();
     await vi.waitFor(() => expect(asked).toHaveLength(1));
 
-    await heldClock.moves(50 * aSecond);
+    await heldClock.moves(50 * millisecondsInSecond);
 
     expect(asked).toHaveLength(1);
-    await heldClock.moves(10 * aSecond);
+    await heldClock.moves(10 * millisecondsInSecond);
     await vi.waitFor(() => expect(asked).toHaveLength(2));
   });
 
@@ -221,11 +221,11 @@ describe('following a game on Lichess', () => {
     await requests(rest).ask(() => asyncFailure<HTTPError, string>(HTTPError.TOO_MANY_REQUESTS)).value;
     const {news} = follows(rest);
 
-    await heldClock.moves(50 * aSecond);
+    await heldClock.moves(50 * millisecondsInSecond);
 
     expect(news).toEqual([{type: 'fellBehind', why: 'busy'}]);
     expect(streams.timesOpened()).toBe(0);
-    await heldClock.moves(10 * aSecond);
+    await heldClock.moves(10 * millisecondsInSecond);
     await streams.opens(1);
   });
 
@@ -235,7 +235,7 @@ describe('following a game on Lichess', () => {
     (await streams.opens(1)).sends(lichessGame.full(''));
     await vi.waitFor(() => expect(news).toHaveLength(1));
 
-    await heldClock.moves(20 * aSecond);
+    await heldClock.moves(20 * millisecondsInSecond);
 
     await vi.waitFor(() => expect(newest(news)).toEqual({type: 'fellBehind', why: 'silent'}));
   });
@@ -246,10 +246,10 @@ describe('following a game on Lichess', () => {
     const stream = await streams.opens(1);
     stream.sends(lichessGame.full(''));
     await vi.waitFor(() => expect(news).toHaveLength(1));
-    await heldClock.moves(15 * aSecond);
+    await heldClock.moves(15 * millisecondsInSecond);
     stream.staysOpen();
 
-    await heldClock.moves(15 * aSecond);
+    await heldClock.moves(15 * millisecondsInSecond);
 
     expect(news).toHaveLength(1);
   });
@@ -262,7 +262,7 @@ describe('following a game on Lichess', () => {
     stream.closes();
     await vi.waitFor(() => expect(news).toHaveLength(1));
 
-    await heldClock.moves(60 * aSecond);
+    await heldClock.moves(60 * millisecondsInSecond);
 
     expect(news).toEqual([
       {
@@ -311,7 +311,7 @@ describe('following a game on Lichess', () => {
     const {news} = follows();
     await vi.waitFor(() => expect(news).toEqual([{type: 'signInEnded'}]));
 
-    await heldClock.moves(60 * aSecond);
+    await heldClock.moves(60 * millisecondsInSecond);
 
     expect(asked).toHaveLength(1);
   });
@@ -321,7 +321,7 @@ describe('following a game on Lichess', () => {
     const {news} = follows();
     await vi.waitFor(() => expect(news).toEqual([{type: 'notFound'}]));
 
-    await heldClock.moves(60 * aSecond);
+    await heldClock.moves(60 * millisecondsInSecond);
 
     expect(asked).toHaveLength(1);
   });
@@ -483,7 +483,7 @@ describe('following a game on Lichess', () => {
     const {news} = follows();
     await vi.waitFor(() => expect(news).toEqual([{type: 'tooFast'}]));
 
-    await heldClock.moves(60 * aSecond);
+    await heldClock.moves(60 * millisecondsInSecond);
 
     expect(asked).toHaveLength(1);
   });
@@ -548,7 +548,7 @@ describe('following a game on Lichess', () => {
 
     stops();
 
-    await heldClock.moves(60 * aSecond);
+    await heldClock.moves(60 * millisecondsInSecond);
     expect(streams.timesOpened()).toBe(1);
   });
 
@@ -622,7 +622,7 @@ describe('following a game on Lichess', () => {
       const {stream, streams} = await opensAgainstAPerson(readsChat);
       await vi.waitFor(() => expect(asked).toHaveLength(1));
       stream.breaks();
-      await heldClock.moves(aSecond);
+      await heldClock.moves(millisecondsInSecond);
 
       (await streams.opens(2)).sends(lichessGame.full('', {opponent: lichessGame.person}));
 
@@ -652,7 +652,7 @@ describe('following a game on Lichess', () => {
 
       answers[0]([hi]);
 
-      await heldClock.moves(aSecond);
+      await heldClock.moves(millisecondsInSecond);
       expect(chatIn(news)).toEqual([]);
     });
 
@@ -685,7 +685,7 @@ describe('following a game on Lichess', () => {
 
     stops();
 
-    await heldClock.moves(60 * aSecond);
+    await heldClock.moves(60 * millisecondsInSecond);
     expect(news).toEqual([]);
     expect(streams.timesOpened()).toBe(1);
   });

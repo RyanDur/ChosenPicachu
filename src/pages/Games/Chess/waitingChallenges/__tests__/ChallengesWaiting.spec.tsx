@@ -1,4 +1,5 @@
 import {waitFor} from '@testing-library/react';
+import {millisecondsInSecond} from 'date-fns/constants';
 import {Paths} from '@navigation';
 import {environment} from '@transport';
 import {heldClock} from '@__test_support/heldClock';
@@ -6,8 +7,6 @@ import {sentChallenges} from '@components/lichess/__test_support';
 import {waitingChallengeList} from '../WaitingChallengeList/__test_support/waitingChallengeList';
 import {chessDashboard} from '../../ChessClub/ChessDashboard/__test_support/chessDashboard';
 import {signIn} from '../../seat/__test_support/signIn';
-
-const aSecond = 1000;
 
 const behind = 'Lichess did not answer, so challenges may be missing here. This page keeps asking.';
 
@@ -158,7 +157,7 @@ describe('challenges when Lichess stops answering', () => {
     opened.stream.sends(sentChallenges.waiting());
     await waitingChallengeList.card();
     opened.stream.breaks();
-    const second = await openedAgain(opened.streams, 2, aSecond);
+    const second = await openedAgain(opened.streams, 2, millisecondsInSecond);
     expect(chessDashboard.saysIfAny(behind)).not.toBeInTheDocument();
     second.breaks();
     await chessDashboard.says(behind);
@@ -174,7 +173,7 @@ describe('challenges when Lichess stops answering', () => {
   test('should no longer say so once Lichess answers', async () => {
     const {streams} = await losesTheStreamTwice();
 
-    (await openedAgain(streams, 3, 2 * aSecond)).staysOpen();
+    (await openedAgain(streams, 3, 2 * millisecondsInSecond)).staysOpen();
 
     await waitFor(() => expect(chessDashboard.saysIfAny(behind)).not.toBeInTheDocument());
   });

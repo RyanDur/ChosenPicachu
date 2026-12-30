@@ -1,4 +1,5 @@
 import {waitFor} from '@testing-library/react';
+import {millisecondsInSecond} from 'date-fns/constants';
 import {Paths} from '@navigation';
 import {environment} from '@transport';
 import {FreshBrowser} from '@__test_support/freshBrowser';
@@ -9,8 +10,6 @@ import {KeptGame, keptGames} from '../Chess/keptGames';
 import {signIn} from '../Chess/seat/__test_support/signIn';
 
 const lichess = environment.lichessDomain;
-
-const aSecond = 1000;
 
 const board = `${Paths.games}?games-board=Xe0KZgVJ#chess-game`;
 
@@ -174,7 +173,7 @@ describe('how a game against the computer ended', () => {
     stream.breaks();
     await chessGame.resultSaid(behind);
 
-    await heldClock.moves(aSecond);
+    await heldClock.moves(millisecondsInSecond);
     (await streams.live()).sends(lichessGame.full(oneMoveEach, {status: 'resign', winner: 'black'}));
 
     expect(await chessGame.resultSaid('You resigned. The computer wins.')).toBeVisible();
@@ -198,7 +197,7 @@ describe('how a game against the computer ended', () => {
     signIn.gamesAt(board, signIn.asItIs, browserOfThePlayer({...kept, ending: {type: 'resigned', side: 'white'}}));
 
     (await streams.live()).breaks();
-    await heldClock.moves(aSecond);
+    await heldClock.moves(millisecondsInSecond);
     await streams.live();
 
     expect(await chessGame.resultSaid('You resigned. The computer wins.')).toBeVisible();

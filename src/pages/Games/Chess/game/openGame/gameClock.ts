@@ -1,4 +1,5 @@
 import {maybe, Maybe, not, nothing, some} from '@ryandur/sand';
+import {millisecondsInSecond} from 'date-fns/constants';
 import {unions} from '@components/unions';
 import {Clock, timeLeft, TimeLeft} from '@components/chess/clock';
 import {game, Game} from '@components/chess';
@@ -21,11 +22,11 @@ const from = (clock?: Clock, left?: TimeLeft): Maybe<GameClock> => maybe(clock)
       ({secondsAdded: whole.secondsAdded, left: maybe(left).orElse(timeLeft.atFirst(whole))})
   }));
 
-const aSecond = 1000;
-
 const millisecondsToTheNextSecond = ({left}: GameClock, played: Game): Maybe<number> => {
   const milliseconds = left[game.turn(played)];
-  return isRunning(played) && milliseconds > 0 ? some(milliseconds % aSecond || aSecond) : nothing();
+  return isRunning(played) && milliseconds > 0
+    ? some(milliseconds % millisecondsInSecond || millisecondsInSecond)
+    : nothing();
 };
 
 const readAgain = (clock: GameClock, played: Game, at: number): GameClock => maybe(clock.readAt)

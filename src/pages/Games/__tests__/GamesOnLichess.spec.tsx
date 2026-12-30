@@ -1,4 +1,5 @@
 import {waitFor} from '@testing-library/react';
+import {secondsInHour} from 'date-fns/constants';
 import {Paths} from '@navigation';
 import {environment} from '@transport';
 import {appAddress} from '@__test_support/appAddress';
@@ -28,8 +29,6 @@ const afterOneMove = 'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1
 const afterTwoMoves = 'rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2';
 
 const endedAfterTwoMoves = 'rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 1';
-
-const secondsInAnHour = 3600;
 
 const hiddenSaid = 'Lichess hides the board in blindfold mode, so some games in progress may be missing here.';
 
@@ -554,7 +553,7 @@ describe('the clock of a game on Lichess', () => {
   });
 
   test('should say how many days are left for the move', async () => {
-    listedGames.areAt(lichess, {going: [listedGames.going({fen: afterTwoMoves, secondsLeft: 48 * secondsInAnHour})]});
+    listedGames.areAt(lichess, {going: [listedGames.going({fen: afterTwoMoves, secondsLeft: 48 * secondsInHour})]});
 
     opensTheDashboard();
 
@@ -562,7 +561,7 @@ describe('the clock of a game on Lichess', () => {
   });
 
   test('should say two days for the move when there is an hour less', async () => {
-    listedGames.areAt(lichess, {going: [listedGames.going({fen: afterTwoMoves, secondsLeft: 47 * secondsInAnHour})]});
+    listedGames.areAt(lichess, {going: [listedGames.going({fen: afterTwoMoves, secondsLeft: 47 * secondsInHour})]});
 
     opensTheDashboard();
 
@@ -570,7 +569,7 @@ describe('the clock of a game on Lichess', () => {
   });
 
   test('should say one day for the move when there is an hour more', async () => {
-    listedGames.areAt(lichess, {going: [listedGames.going({fen: afterTwoMoves, secondsLeft: 25 * secondsInAnHour})]});
+    listedGames.areAt(lichess, {going: [listedGames.going({fen: afterTwoMoves, secondsLeft: 25 * secondsInHour})]});
 
     opensTheDashboard();
 
@@ -578,7 +577,7 @@ describe('the clock of a game on Lichess', () => {
   });
 
   test('should say one day for the move when there are twelve hours more', async () => {
-    listedGames.areAt(lichess, {going: [listedGames.going({fen: afterTwoMoves, secondsLeft: 36 * secondsInAnHour})]});
+    listedGames.areAt(lichess, {going: [listedGames.going({fen: afterTwoMoves, secondsLeft: 36 * secondsInHour})]});
 
     opensTheDashboard();
 
@@ -586,7 +585,7 @@ describe('the clock of a game on Lichess', () => {
   });
 
   test('should say two days for the move when there are twelve hours more', async () => {
-    listedGames.areAt(lichess, {going: [listedGames.going({fen: afterTwoMoves, secondsLeft: 60 * secondsInAnHour})]});
+    listedGames.areAt(lichess, {going: [listedGames.going({fen: afterTwoMoves, secondsLeft: 60 * secondsInHour})]});
 
     opensTheDashboard();
 
@@ -594,7 +593,7 @@ describe('the clock of a game on Lichess', () => {
   });
 
   test('should say one day for a one-day move just begun', async () => {
-    const secondsLeft = 24 * secondsInAnHour - 2;
+    const secondsLeft = 24 * secondsInHour - 2;
     listedGames.areAt(lichess, {going: [listedGames.going({fen: afterTwoMoves, secondsLeft})]});
 
     opensTheDashboard();
@@ -603,7 +602,7 @@ describe('the clock of a game on Lichess', () => {
   });
 
   test('should say the hours left for the move when more than an hour of its day is gone', async () => {
-    const secondsLeft = 23 * secondsInAnHour - 60;
+    const secondsLeft = 23 * secondsInHour - 60;
     listedGames.areAt(lichess, {going: [listedGames.going({fen: afterTwoMoves, secondsLeft})]});
 
     opensTheDashboard();
@@ -612,7 +611,7 @@ describe('the clock of a game on Lichess', () => {
   });
 
   test('should say the hours left for the move when there is less than a day', async () => {
-    listedGames.areAt(lichess, {going: [listedGames.going({fen: afterTwoMoves, secondsLeft: 5 * secondsInAnHour})]});
+    listedGames.areAt(lichess, {going: [listedGames.going({fen: afterTwoMoves, secondsLeft: 5 * secondsInHour})]});
 
     opensTheDashboard();
 

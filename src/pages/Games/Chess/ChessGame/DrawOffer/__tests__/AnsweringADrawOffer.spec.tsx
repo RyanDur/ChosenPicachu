@@ -1,4 +1,5 @@
 import {waitFor} from '@testing-library/react';
+import {millisecondsInSecond} from 'date-fns/constants';
 import {Paths} from '@navigation';
 import {environment} from '@transport';
 import {heldClock} from '@__test_support/heldClock';
@@ -8,8 +9,6 @@ import {drawOffer} from '../__test_support/drawOffer';
 import {signIn} from '../../../seat/__test_support/signIn';
 
 const lichess = environment.lichessDomain;
-
-const aSecond = 1000;
 
 const board = `${Paths.games}?games-board=Xe0KZgVJ#chess-game`;
 
@@ -198,7 +197,7 @@ describe('an accepted draw that Lichess took and has not ended the game for', ()
   test('should leave the offer off the page before that', async () => {
     await isAccepted();
 
-    await heldClock.moves(3 * aSecond);
+    await heldClock.moves(3 * millisecondsInSecond);
 
     expect(await drawOffer.saidOnTheCard()).toEqual([]);
   });
@@ -206,7 +205,7 @@ describe('an accepted draw that Lichess took and has not ended the game for', ()
   test('should show the offer again after five seconds, and say why', async () => {
     await isAccepted();
 
-    await heldClock.moves(5 * aSecond);
+    await heldClock.moves(5 * millisecondsInSecond);
 
     expect(await chessGame.resultSaid(notTaken)).toBeVisible();
     expect(await drawOffer.saidOnTheCard()).toEqual(['iris_mori offers a draw.']);
@@ -214,7 +213,7 @@ describe('an accepted draw that Lichess took and has not ended the game for', ()
 
   test('should take the answer when the player accepts again', async () => {
     const {answering} = await isAccepted();
-    await heldClock.moves(5 * aSecond);
+    await heldClock.moves(5 * millisecondsInSecond);
     await chessGame.resultSaid(notTaken);
 
     await drawOffer.accepts();
@@ -224,11 +223,11 @@ describe('an accepted draw that Lichess took and has not ended the game for', ()
 
   test('should say nothing of it when the game ends in time', async () => {
     const {stream} = await isAccepted();
-    await heldClock.moves(3 * aSecond);
+    await heldClock.moves(3 * millisecondsInSecond);
     stream.sends(lichessGame.offersADraw(oneMoveEach, 'black', 'draw'));
     await chessGame.resultSaid('Draw agreed.');
 
-    await heldClock.moves(6 * aSecond);
+    await heldClock.moves(6 * millisecondsInSecond);
 
     expect(await chessGame.resultSaid('Draw agreed.')).toBeVisible();
     expect(chessGame.saidIfAny(notTaken)).not.toBeInTheDocument();
@@ -240,7 +239,7 @@ describe('an accepted draw that Lichess took and has not ended the game for', ()
     stream.sends(lichessGame.declinesTheDraw('white'));
     await waitFor(async () => expect(await chessGame.menuOffers()).toContain('Offer a draw'));
 
-    await heldClock.moves(6 * aSecond);
+    await heldClock.moves(6 * millisecondsInSecond);
 
     expect(chessGame.saidIfAny(notTaken)).not.toBeInTheDocument();
     expect(await drawOffer.saidOnTheCard()).toEqual([]);
@@ -250,7 +249,7 @@ describe('an accepted draw that Lichess took and has not ended the game for', ()
     await isAccepted();
     await chessGame.pressInTurn('g1', 'f3');
 
-    await heldClock.moves(6 * aSecond);
+    await heldClock.moves(6 * millisecondsInSecond);
 
     expect(chessGame.saidIfAny(notTaken)).not.toBeInTheDocument();
     expect(await drawOffer.saidOnTheCard()).toEqual([]);
@@ -261,7 +260,7 @@ describe('an accepted draw that Lichess took and has not ended the game for', ()
     stream.breaks();
     await chessGame.resultSaid(behind);
 
-    await heldClock.moves(6 * aSecond);
+    await heldClock.moves(6 * millisecondsInSecond);
 
     expect(chessGame.saidIfAny(notTaken)).not.toBeInTheDocument();
   });
@@ -272,12 +271,12 @@ describe('an accepted draw on a board that has been open a while', () => {
     heldClock.hold();
     onTestFinished(() => void vi.useRealTimers());
     const {stream, answering} = await opensTheBoard();
-    await heldClock.moves(6 * aSecond);
+    await heldClock.moves(6 * millisecondsInSecond);
     stream.sends(lichessGame.offersADraw(oneMoveEach, 'black'));
     await drawOffer.accepts();
     await answering.takes();
 
-    await heldClock.moves(5 * aSecond);
+    await heldClock.moves(5 * millisecondsInSecond);
 
     expect(await chessGame.resultSaid('Lichess may not have taken your answer on the draw. Answer again.'))
       .toBeVisible();
@@ -385,7 +384,7 @@ describe('moving instead of answering a draw', () => {
     stream.breaks();
     await chessGame.resultSaid('Lichess stopped answering, so this board may be behind. Trying again.');
 
-    await heldClock.moves(aSecond);
+    await heldClock.moves(millisecondsInSecond);
     (await streams.live()).sends(
       lichessGame.full(afterTheKnight, {opponent: lichessGame.person, drawOfferedBy: 'black'}));
 
