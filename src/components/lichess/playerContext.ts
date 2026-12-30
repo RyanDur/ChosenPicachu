@@ -1,12 +1,13 @@
 import {createContext, ReactNode} from 'react';
 import {asyncFailure, Maybe, nothing, Result} from '@ryandur/sand';
-import {KeptSignIn, DepartureFailure} from './signIn';
+import {KeptSignIn, DepartureFailure, FriendsAccess, FriendsPermission} from './signIn';
 import type {PlayerActs} from './playerSession';
 
 type PlayerIdentity = Pick<KeptSignIn, 'name' | 'kept'>;
 
 export type LichessPlayer = PlayerActs & {
   readonly signedInAs: () => Maybe<string>;
+  readonly friendsPermission: (wanted: FriendsAccess) => FriendsPermission;
   readonly onSignedOut: (heard: () => void) => () => void;
   readonly whenSignedIn: (show: (who: PlayerIdentity) => ReactNode) => ReactNode;
   readonly whenSigningIn: (show: () => ReactNode) => ReactNode;
@@ -18,6 +19,7 @@ export type LichessPlayer = PlayerActs & {
 
 export const PlayerContext = createContext<LichessPlayer>({
   signedInAs: nothing,
+  friendsPermission: () => 'notGiven',
   onSignedOut: () => () => undefined,
   whenSignedIn: () => null,
   whenSigningIn: () => null,
@@ -36,7 +38,6 @@ export const PlayerContext = createContext<LichessPlayer>({
   declinesChallenge: () => asyncFailure('signedOut'),
   challengesFriend: () => () => undefined,
   listsGames: () => asyncFailure('signedOut'),
-  friendsPermission: () => 'notGiven',
   listsFriends: () => asyncFailure('signedOut'),
   lastPlayedWith: () => asyncFailure('signedOut'),
   seesFriends: () => asyncFailure('silent'),

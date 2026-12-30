@@ -14,6 +14,7 @@ import {sentChallenges} from '../__test_support/sentChallenges';
 import type {ChallengeNews, ChallengeStreamNews} from '../challenges';
 import {GameNews} from '../followedGame';
 import {PlayerSession} from '../playerSession';
+import {friendsPermission} from '../signIn';
 
 const lichess = 'https://lichess.test';
 
@@ -736,7 +737,7 @@ describe('coming back from Lichess', () => {
 
     playersAccess.keptByAnotherTab({browser}, 'Grace', 'lio_new', both);
 
-    await vi.waitFor(() => expect(session.acts.friendsPermission('follow:read')).toBe('given'));
+    await vi.waitFor(() => expect(friendsPermission.heldIn(session.now(), 'follow:read')).toBe('given'));
   });
 
   test('should take an answer once', async () => {
