@@ -20,13 +20,7 @@ import {usersListing} from '@pages/Users';
 import {zIndexPartListings} from '@pages/Demos/ZIndex/partPages';
 import {recordPage} from '@pages/Record/__test_support/recordPage';
 import {practicePage} from '@pages/Practice/__test_support/practicePage';
-import {
-  aicArtResponse,
-  anAICPieceResponse,
-  heldAICArtPieceResponse,
-  setupAICAllArtResponse,
-  setupAICArtPieceResponse
-} from '@components/museums/__test_support';
+import {museumResponses, standInMuseums} from '@components/museums/__test_support';
 import {artGallery} from '@pages/Gallery/ArtGallery/__test_support';
 
 const described = (): string | null => document.head.querySelector('meta[name="description"]')?.getAttribute('content') ?? null;
@@ -301,11 +295,11 @@ describe('each page is named where a search shows it', () => {
   });
 
   describe('an artwork’s page', () => {
-    const piece = aicArtResponse.data[0];
+    const piece = museumResponses.aic.allArt.data[0];
 
     test('should carry the artwork’s title and its artist', async () => {
-      setupAICAllArtResponse(aicArtResponse);
-      setupAICArtPieceResponse(anAICPieceResponse(piece), piece.id);
+      standInMuseums.aic.answersAllArt(museumResponses.aic.allArt);
+      standInMuseums.aic.answersPiece(museumResponses.aic.aPiece(piece), piece.id);
       render(<TestApp at={Paths.artGallery}/>);
 
       await artGallery.openPiece(piece.title);
@@ -315,8 +309,8 @@ describe('each page is named where a search shows it', () => {
     });
 
     test('should leave the artist out when the museum names none', async () => {
-      setupAICAllArtResponse(aicArtResponse);
-      setupAICArtPieceResponse(anAICPieceResponse({...piece, artist_display: ''}), piece.id);
+      standInMuseums.aic.answersAllArt(museumResponses.aic.allArt);
+      standInMuseums.aic.answersPiece(museumResponses.aic.aPiece({...piece, artist_display: ''}), piece.id);
       render(<TestApp at={Paths.artGallery}/>);
 
       await artGallery.openPiece(piece.title);
@@ -326,8 +320,8 @@ describe('each page is named where a search shows it', () => {
     });
 
     test('should carry the gallery’s words until the museum answers', async () => {
-      setupAICAllArtResponse(aicArtResponse);
-      const answer = heldAICArtPieceResponse(anAICPieceResponse(piece), piece.id);
+      standInMuseums.aic.answersAllArt(museumResponses.aic.allArt);
+      const answer = standInMuseums.aic.holdsPiece(museumResponses.aic.aPiece(piece), piece.id);
       render(<TestApp at={Paths.artGallery}/>);
 
       await artGallery.openPiece(piece.title);

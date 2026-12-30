@@ -1,11 +1,6 @@
 import {TestApp} from '@__test_support/TestApp';
 import {render} from '@testing-library/react';
-import {
-  aicArtResponse,
-  heldAICAllArtResponse,
-  setupAICAllArtResponse,
-  setupAICEveryPage
-} from '@components/museums/__test_support';
+import {museumResponses, standInMuseums} from '@components/museums/__test_support';
 import {Paths} from '@navigation';
 import {artGallery} from '@pages/Gallery/ArtGallery/__test_support';
 import {limits} from '@pages/Gallery/limits';
@@ -13,11 +8,11 @@ import {allRequests} from '@__test_support/allRequests';
 import {appAddress} from '@__test_support/appAddress';
 import {galleryNav} from '../__test_support';
 
-const {total_pages: lastPage, limit} = aicArtResponse.pagination;
+const {total_pages: lastPage, limit} = museumResponses.aic.allArt.pagination;
 
 describe('Gallery Navigation', () => {
   test('no page is asked for until someone asks', async () => {
-    setupAICEveryPage(aicArtResponse);
+    standInMuseums.aic.answersEveryPage(museumResponses.aic.allArt);
     render(<TestApp at={Paths.artGallery}/>);
     await artGallery.framesAppear();
 
@@ -25,7 +20,7 @@ describe('Gallery Navigation', () => {
   });
 
   test('the next page is a page on', async () => {
-    setupAICEveryPage(aicArtResponse);
+    standInMuseums.aic.answersEveryPage(museumResponses.aic.allArt);
     render(<TestApp at={Paths.artGallery}/>);
     await artGallery.framesAppear();
 
@@ -35,7 +30,7 @@ describe('Gallery Navigation', () => {
   });
 
   test('there is no way back from the first page', async () => {
-    setupAICEveryPage(aicArtResponse);
+    standInMuseums.aic.answersEveryPage(museumResponses.aic.allArt);
     render(<TestApp at={Paths.artGallery}/>);
     await artGallery.framesAppear();
 
@@ -44,7 +39,7 @@ describe('Gallery Navigation', () => {
   });
 
   test('the last page offers only the way back', async () => {
-    setupAICEveryPage(aicArtResponse);
+    standInMuseums.aic.answersEveryPage(museumResponses.aic.allArt);
     render(<TestApp at={Paths.artGallery}/>);
     await artGallery.framesAppear();
 
@@ -58,7 +53,7 @@ describe('Gallery Navigation', () => {
   });
 
   test('the previous page is a page back', async () => {
-    setupAICEveryPage(aicArtResponse);
+    standInMuseums.aic.answersEveryPage(museumResponses.aic.allArt);
     render(<TestApp at={`${Paths.artGallery}?gallery-page=${lastPage}`}/>);
     await artGallery.framesAppear();
 
@@ -68,7 +63,7 @@ describe('Gallery Navigation', () => {
   });
 
   test('the previous page is the last page when the address\'s page is past it', async () => {
-    setupAICEveryPage(aicArtResponse);
+    standInMuseums.aic.answersEveryPage(museumResponses.aic.allArt);
     render(<TestApp at={`${Paths.artGallery}?gallery-page=99999`}/>);
     await artGallery.framesAppear();
 
@@ -78,7 +73,7 @@ describe('Gallery Navigation', () => {
   });
 
   test('the first page is one jump back from anywhere', async () => {
-    setupAICEveryPage(aicArtResponse);
+    standInMuseums.aic.answersEveryPage(museumResponses.aic.allArt);
     render(<TestApp at={`${Paths.artGallery}?gallery-page=${lastPage}`}/>);
     await artGallery.framesAppear();
 
@@ -88,7 +83,7 @@ describe('Gallery Navigation', () => {
   });
 
   test('a page change keeps the search that was made', async () => {
-    setupAICEveryPage(aicArtResponse);
+    standInMuseums.aic.answersEveryPage(museumResponses.aic.allArt);
     render(<TestApp at={`${Paths.artGallery}?gallery-search=q`}/>);
     await artGallery.framesAppear();
 
@@ -99,7 +94,7 @@ describe('Gallery Navigation', () => {
   });
 
   test('the pagination says which page it is, of how many', async () => {
-    setupAICEveryPage(aicArtResponse);
+    standInMuseums.aic.answersEveryPage(museumResponses.aic.allArt);
     render(<TestApp at={`${Paths.artGallery}?gallery-page=2&gallery-size=${limit}`}/>);
     await artGallery.framesAppear();
 
@@ -107,7 +102,10 @@ describe('Gallery Navigation', () => {
   });
 
   test('the pagination writes a long count the way the reader writes numbers', async () => {
-    setupAICEveryPage({...aicArtResponse, pagination: {...aicArtResponse.pagination, total_pages: 12412}});
+    standInMuseums.aic.answersEveryPage({
+      ...museumResponses.aic.allArt,
+      pagination: {...museumResponses.aic.allArt.pagination, total_pages: 12412}
+    });
     render(<TestApp at={`${Paths.artGallery}?gallery-page=1234`}/>);
     await artGallery.framesAppear();
 
@@ -115,7 +113,7 @@ describe('Gallery Navigation', () => {
   });
 
   test('the ways and the count read as separate words, even with the styles off', async () => {
-    setupAICEveryPage(aicArtResponse);
+    standInMuseums.aic.answersEveryPage(museumResponses.aic.allArt);
     render(<TestApp at={`${Paths.artGallery}?gallery-page=2&gallery-size=${limit}`}/>);
     await artGallery.framesAppear();
 
@@ -124,17 +122,17 @@ describe('Gallery Navigation', () => {
   });
 
   test('before any page has arrived, no count is said', () => {
-    heldAICAllArtResponse(aicArtResponse);
+    standInMuseums.aic.holdsAllArt(museumResponses.aic.allArt);
     render(<TestApp at={Paths.artGallery}/>);
 
     expect(galleryNav.pagination()).not.toHaveTextContent('of');
   });
 
   test('a museum with nothing to show says no count', async () => {
-    setupAICEveryPage({
-      ...aicArtResponse,
+    standInMuseums.aic.answersEveryPage({
+      ...museumResponses.aic.allArt,
       data: [],
-      pagination: {...aicArtResponse.pagination, total: 0, total_pages: 0}
+      pagination: {...museumResponses.aic.allArt.pagination, total: 0, total_pages: 0}
     });
     render(<TestApp at={Paths.artGallery}/>);
 
@@ -144,7 +142,7 @@ describe('Gallery Navigation', () => {
   });
 
   test('a museum that refuses leaves no count from the museum before it', async () => {
-    setupAICEveryPage(aicArtResponse);
+    standInMuseums.aic.answersEveryPage(museumResponses.aic.allArt);
     render(<TestApp at={`${Paths.artGallery}?gallery-page=1&gallery-size=${limit}`}/>);
     await artGallery.framesAppear();
     allRequests.failToConnect();
@@ -156,7 +154,7 @@ describe('Gallery Navigation', () => {
   });
 
   test('until the museum says where the end is, there is no way forward', async () => {
-    const artArrives = heldAICAllArtResponse(aicArtResponse);
+    const artArrives = standInMuseums.aic.holdsAllArt(museumResponses.aic.allArt);
     render(<TestApp at={Paths.artGallery}/>);
 
     expect(galleryNav.wayIfAny('next page')).not.toBeInTheDocument();
@@ -169,8 +167,8 @@ describe('Gallery Navigation', () => {
   });
 
   test('while the next page is on its way, the way forward and the count stay', async () => {
-    setupAICAllArtResponse(aicArtResponse);
-    heldAICAllArtResponse(aicArtResponse, {limit: limits.record, page: 2});
+    standInMuseums.aic.answersAllArt(museumResponses.aic.allArt);
+    standInMuseums.aic.holdsAllArt(museumResponses.aic.allArt, {limit: limits.record, page: 2});
     render(<TestApp at={Paths.artGallery}/>);
     await artGallery.framesAppear();
 
@@ -182,8 +180,8 @@ describe('Gallery Navigation', () => {
   });
 
   test('the way forward stays once the next page lands', async () => {
-    setupAICAllArtResponse(aicArtResponse);
-    const nextPageArrives = heldAICAllArtResponse(aicArtResponse, {limit: limits.record, page: 2});
+    standInMuseums.aic.answersAllArt(museumResponses.aic.allArt);
+    const nextPageArrives = standInMuseums.aic.holdsAllArt(museumResponses.aic.allArt, {limit: limits.record, page: 2});
     render(<TestApp at={Paths.artGallery}/>);
     await artGallery.framesAppear();
     await galleryNav.go('next page');

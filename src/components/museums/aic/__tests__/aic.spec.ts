@@ -1,35 +1,27 @@
 import {allRequests} from '@__test_support/allRequests';
-import {
-  aicArtOptions,
-  aicArtResponse,
-  anAICPieceResponse,
-  fromAICArt,
-  fromAICPiece,
-  options,
-  setupAICAllArtResponse
-} from '@components/museums/__test_support';
+import {museumResponses, museumArt, standInMuseums, suggestedTitles} from '@components/museums/__test_support';
 import {collections} from '@components/museums';
 import {Museum} from '@components/museums/museum';
 import {faker} from '@faker-js/faker';
 
 describe('art from AIC', () => {
-  const pieceResponse = anAICPieceResponse();
+  const pieceResponse = museumResponses.aic.aPiece();
 
   describe('a page of works', () => {
     test('turns an AIC page of works into art', async () => {
-      setupAICAllArtResponse(aicArtResponse, {limit: 12, page: 1});
+      standInMuseums.aic.answersAllArt(museumResponses.aic.allArt, {limit: 12, page: 1});
 
       const actual = await collections.pageOfWorks({page: 1, size: 12, museum: Museum.AIC}).orNull();
 
-      expect(actual).toEqual(fromAICArt);
+      expect(actual).toEqual(museumArt.aic.wall);
     });
 
     test('asks AIC for the works matching a search term', async () => {
-      setupAICAllArtResponse(aicArtResponse, {limit: 12, page: 1, search: 'rad'});
+      standInMuseums.aic.answersAllArt(museumResponses.aic.allArt, {limit: 12, page: 1, search: 'rad'});
 
       const actual = await collections.pageOfWorks({page: 1, size: 12, search: 'rad', museum: Museum.AIC}).orNull();
 
-      expect(actual).toEqual(fromAICArt);
+      expect(actual).toEqual(museumArt.aic.wall);
     });
   });
 
@@ -39,11 +31,11 @@ describe('art from AIC', () => {
 
       const actual = await collections.work({id: String(pieceResponse.data.id), museum: Museum.AIC}).orNull();
 
-      expect(actual).toEqual(fromAICPiece(pieceResponse));
+      expect(actual).toEqual(museumArt.aic.pieceFrom(pieceResponse));
     });
 
     test('an AIC piece without an image has no picture and no srcset', async () => {
-      const withoutImage = anAICPieceResponse({...pieceResponse.data, image_id: null});
+      const withoutImage = museumResponses.aic.aPiece({...pieceResponse.data, image_id: null});
       allRequests.answerWith(JSON.stringify(withoutImage));
 
       const actual = await collections.work({id: String(withoutImage.data.id), museum: Museum.AIC}).orNull();
@@ -56,11 +48,13 @@ describe('art from AIC', () => {
     const search = faker.lorem.word();
 
     test("reads the suggestions out of AIC's autocomplete", async () => {
-      allRequests.answerWith(JSON.stringify(aicArtOptions));
+      allRequests.answerWith(JSON.stringify(museumResponses.aic.suggestions));
 
-      const actual = await collections.suggestions({search, count: options.length, museum: Museum.AIC}).orNull();
+      const actual = await collections.suggestions({
+        search, count: suggestedTitles.length, museum: Museum.AIC
+      }).orNull();
 
-      expect(actual).toEqual(options);
+      expect(actual).toEqual(suggestedTitles);
     });
   });
 });

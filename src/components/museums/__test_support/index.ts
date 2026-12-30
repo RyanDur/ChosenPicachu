@@ -1,45 +1,5 @@
-export {
-  aicArtOptions,
-  aicArtResponse,
-  aicSuggestionsOf,
-  anAICPieceResponse,
-  aPiece,
-  clevelandArtOptions,
-  clevelandArtResponse,
-  clevelandPieceResponse,
-  clevelandPrintOnlyResponse,
-  fromAICArt,
-  fromAICPiece,
-  fromClevelandArt,
-  fromClevelandPrintOnly,
-  fromClevelandToPiece,
-  fromHarvardArt,
-  fromVAMArt,
-  fromVAMToPiece,
-  harvardArtOptions,
-  harvardArtResponse,
-  harvardPiece,
-  harvardPieceResponse,
-  options,
-  vamArtOptions,
-  vamArtResponse,
-  vamPieceResponse
-} from './fixtures';
-export {
-  harvardNeverAnswers,
-  heldAICAllArtResponse,
-  heldAICArtPieceResponse,
-  heldAICPictures,
-  heldAICSuggestions,
-  heldVAMAllArtResponse,
-  heldVAMPictures,
-  refuseAICPictures,
-  refuseVAMPictures,
-  setupAICAllArtResponse,
-  setupAICArtPieceResponse,
-  setupAICEveryPage,
-  setupClevelandAllArtResponse,
-  setupHarvardAllArtResponse,
-  setupVAMAllArtResponse,
-  setupVAMOptionsResponse
-} from './standInMuseums';
+export {aPiece} from './aPiece';
+export {museumArt} from './museumArt';
+export {museumResponses} from './museumResponses';
+export {standInMuseums} from './standInMuseums';
+export {suggestedTitles} from './suggestedTitles';

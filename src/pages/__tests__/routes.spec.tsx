@@ -11,7 +11,7 @@ import {demoTabs} from '@pages/Demos/DemoTabs/__test_support/demoTabs';
 import {practicePage} from '@pages/Practice/__test_support/practicePage';
 import {appAddress} from '@__test_support/appAddress';
 import {homePage} from '@pages/Home/__test_support/homePage';
-import {aicArtResponse, setupAICAllArtResponse} from '@components/museums/__test_support';
+import {museumResponses, standInMuseums} from '@components/museums/__test_support';
 import {ErrorBoundary as DemosLayoutBoundary, Room as DemosLayout} from '@pages/Demos/route';
 import {ErrorBoundary as PracticeBoundary} from '@pages/Practice/route';
 
@@ -430,7 +430,7 @@ describe('the rail opens each section where the reader left it', () => {
   });
 
   test('should open the Demos on the part the reader left for the Gallery, with their choices', async () => {
-    setupAICAllArtResponse(aicArtResponse);
+    standInMuseums.aic.answersAllArt(museumResponses.aic.allArt);
     render(<TestApp at={demosAt('tables/the-still-table', '?demos-world=vanilla')}/>);
     await site.followRail('Gallery');
     await site.arrivedAt('Gallery');
@@ -442,7 +442,7 @@ describe('the rail opens each section where the reader left it', () => {
   });
 
   test('should open the Demos on the part a shared Gallery link holds', async () => {
-    setupAICAllArtResponse(aicArtResponse);
+    standInMuseums.aic.answersAllArt(museumResponses.aic.allArt);
     render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&demos-place=tables%2Fthe-still-table`}/>);
 
     await site.nav();
@@ -451,7 +451,7 @@ describe('the rail opens each section where the reader left it', () => {
   });
 
   test('should open the Demos on their first tab when the place a link holds names no demo', async () => {
-    setupAICAllArtResponse(aicArtResponse);
+    standInMuseums.aic.answersAllArt(museumResponses.aic.allArt);
     render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&demos-place=tables%2Fno-such-part`}/>);
 
     await site.nav();

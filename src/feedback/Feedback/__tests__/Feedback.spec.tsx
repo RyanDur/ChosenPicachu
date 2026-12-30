@@ -8,12 +8,7 @@ import {demosAt} from '@pages/Demos/__test_support';
 import {demoTabs} from '@pages/Demos/DemoTabs/__test_support/demoTabs';
 import {standInGithub} from '../../__test_support/standInGithub';
 import {feedback} from '../__test_support/feedback';
-import {
-  aicArtResponse,
-  anAICPieceResponse,
-  setupAICAllArtResponse,
-  setupAICArtPieceResponse
-} from '@components/museums/__test_support';
+import {museumResponses, standInMuseums} from '@components/museums/__test_support';
 
 describe('Feedback opened and closed by its buttons', () => {
   beforeEach(() => {
@@ -40,7 +35,7 @@ describe('Feedback opened and closed by its buttons', () => {
   });
 
   test('should keep the words a reader wrote after they follow the rail to the gallery', async () => {
-    setupAICAllArtResponse(aicArtResponse);
+    standInMuseums.aic.answersAllArt(museumResponses.aic.allArt);
     render(<TestApp at="/"/>);
     await site.pageTitled();
     await feedback.open();
@@ -340,7 +335,7 @@ describe('Feedback about the page', () => {
   });
 
   test('should find the thread a museum already has, kept under the museum’s address from before it was renamed', async () => {
-    setupAICAllArtResponse(aicArtResponse);
+    standInMuseums.aic.answersAllArt(museumResponses.aic.allArt);
     standInGithub.hasAThread('Feedback: Gallery (/gallery/?tab=aic)');
     render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic`}/>);
 
@@ -349,7 +344,7 @@ describe('Feedback about the page', () => {
     expect(await feedback.pageThread()).toHaveAttribute('href', 'https://github.test/discussions/9');
   });
   test('should find a museum’s thread from the gallery’s address written without its last slash', async () => {
-    setupAICAllArtResponse(aicArtResponse);
+    standInMuseums.aic.answersAllArt(museumResponses.aic.allArt);
     standInGithub.hasAThread('Feedback: Gallery (/gallery/?tab=aic)');
     render(<TestApp at="/gallery?gallery-tab=aic"/>);
 
@@ -359,8 +354,8 @@ describe('Feedback about the page', () => {
   });
 
   test('should find the thread a piece already has, under the piece’s address as it is', async () => {
-    const piece = anAICPieceResponse();
-    setupAICArtPieceResponse(piece, piece.data.id);
+    const piece = museumResponses.aic.aPiece();
+    standInMuseums.aic.answersPiece(piece, piece.data.id);
     standInGithub.hasAThread(`Feedback: A piece (/gallery/${piece.data.id}?tab=aic)`);
     render(<TestApp at={`${Paths.artGallery}${piece.data.id}?gallery-tab=aic`}/>);
 
