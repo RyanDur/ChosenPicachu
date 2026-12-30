@@ -66,7 +66,7 @@ const ruleLocation = ((): Drawing<'wide' | 'stacked'> => {
   const ownSheets = ['Table.css', 'Header.css'] as const;
 
   type Column = {readonly x: number; readonly y: number; readonly width: number; readonly kind: Box['kind']};
-  type Wears = {readonly from: Point; readonly to: Point; readonly word: Point};
+  type ArrowPoints = {readonly from: Point; readonly to: Point; readonly word: Point};
 
   const row = (label: string, {x, y, width, kind}: Column, at: number): Box =>
     ({label, kind, x, y: y + at * 24, width, height: 18});
@@ -112,13 +112,13 @@ const ruleLocation = ((): Drawing<'wide' | 'stacked'> => {
   const styles = tree(6, 6);
   const wideComponent = component(252, 6, false);
   const wide: Box[] = [...styles.boxes, ...wideComponent.boxes];
-  const wideWears: Wears = {
+  const wideArrow: ArrowPoints = {
     from: rightMiddle(styles.surface), to: leftMiddle(wideComponent.sortMenu),
     word: {x: 218, y: 204}
   };
   const stackedComponent = component(6, 450, true);
   const stacked: Box[] = [...styles.boxes, ...stackedComponent.boxes];
-  const stackedWears: Wears = {
+  const stackedArrow: ArrowPoints = {
     from: rightMiddle(styles.surface), to: topMiddle(stackedComponent.sortMenu),
     word: {x: 132, y: 439}
   };
@@ -128,7 +128,7 @@ const ruleLocation = ((): Drawing<'wide' | 'stacked'> => {
     caption(box.label, {x: box.x + inset, y: box.y + inset}) +
     (box.label === styles.surface.label ? caption('raised-card', wordIn(box)) : '');
 
-  const frame = (boxes: Box[], {from, to, word}: Wears, siteStyle: string): string => framed('rule-location', sizeAround(boxes), siteStyle,
+  const frame = (boxes: Box[], {from, to, word}: ArrowPoints, siteStyle: string): string => framed('rule-location', sizeAround(boxes), siteStyle,
     boxes.map(drawnBox).join('') +
     `<line class="drawn drawn-line dashed-drawn" x1="${from.x}" y1="${from.y}" x2="${to.x}" y2="${to.y}"/>` +
     caption('wears', word));
@@ -136,7 +136,7 @@ const ruleLocation = ((): Drawing<'wide' | 'stacked'> => {
   return {
     sheet: 'src/pages/Practice/presentation/RuleLocationDrawing/RuleLocationDrawing.css',
     sizes: {wide: sizeAround(wide), stacked: sizeAround(stacked)},
-    frames: siteStyle => ({wide: frame(wide, wideWears, siteStyle), stacked: frame(stacked, stackedWears, siteStyle)})
+    frames: siteStyle => ({wide: frame(wide, wideArrow, siteStyle), stacked: frame(stacked, stackedArrow, siteStyle)})
   };
 })();
 

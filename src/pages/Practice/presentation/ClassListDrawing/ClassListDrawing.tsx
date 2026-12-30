@@ -9,7 +9,7 @@ type Run = {
 
 type Segment = string | Run;
 
-type Placed = {
+type PlacedSegment = {
   readonly segment: Segment;
   readonly x: number;
 };
@@ -34,7 +34,7 @@ const widthOf = (text: string): number => text.length * advance;
 const lengthOf = (segments: Segment[]): number =>
   segments.reduce((length, segment, at) => length + (at > 0 ? runSpacing : 0) + widthOf(textOf(segment)), 0);
 
-const placedAlong = (segments: Segment[]): Placed[] =>
+const placedAlong = (segments: Segment[]): PlacedSegment[] =>
   segments.map((segment, at) => ({
     segment,
     x: edgeSpace + (at > 0 ? lengthOf(segments.slice(0, at)) + runSpacing : 0)
