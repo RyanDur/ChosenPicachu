@@ -20,9 +20,9 @@ const runsOutOnLeaving = (milliseconds: number, leaving: AbortSignal): AbortSign
   return waiting.signal;
 };
 
-type LineHandler = (line: string) => void;
+type LineListener = (line: string) => void;
 
-type SilenceTimer = {readonly signal: AbortSignal; readonly whileListening: (takes: LineHandler) => LineHandler};
+type SilenceTimer = {readonly signal: AbortSignal; readonly whileListening: (takes: LineListener) => LineListener};
 
 const runsOutInSilence = (milliseconds: number, leaving: AbortSignal): SilenceTimer => {
   const waiting = untilLeaving(leaving);
