@@ -6,7 +6,7 @@ import {workersContainer} from '../../__test_support';
 const heard = () => {
   const outcomes: string[] = [];
   return {
-    reaching: {reached: () => outcomes.push('reached'), unreachable: () => outcomes.push('unreachable')},
+    handlers: {reached: () => outcomes.push('reached'), unreachable: () => outcomes.push('unreachable')},
     outcomes: () => outcomes
   };
 };
@@ -21,18 +21,18 @@ describe('reaching the users server', () => {
   });
 
   test('a page without service workers cannot reach the server, which only a worker serves', () => {
-    const {reaching, outcomes} = heard();
+    const {handlers, outcomes} = heard();
 
-    usersWorker.reach(nothing(), reaching);
+    usersWorker.reach(nothing(), handlers);
 
     expect(outcomes()).toEqual(['unreachable']);
   });
 
   test('a page the server already controls reaches it at once, without registering it again', () => {
     const container = workersContainer({controlled: true});
-    const {reaching, outcomes} = heard();
+    const {handlers, outcomes} = heard();
 
-    usersWorker.reach(some(container.workers), reaching);
+    usersWorker.reach(some(container.workers), handlers);
 
     expect(outcomes()).toEqual(['reached']);
     expect(container.registered()).toBe(0);
@@ -41,7 +41,7 @@ describe('reaching the users server', () => {
   test('a server registered but not yet in control is asked to claim the page', async () => {
     const container = workersContainer();
 
-    usersWorker.reach(some(container.workers), heard().reaching);
+    usersWorker.reach(some(container.workers), heard().handlers);
     await vi.advanceTimersByTimeAsync(0);
 
     expect(container.posted()).toEqual([usersServer.loadedUncontrolled]);
@@ -49,8 +49,8 @@ describe('reaching the users server', () => {
 
   test('a page the server takes control of within the wait reaches it, and only that', async () => {
     const container = workersContainer();
-    const {reaching, outcomes} = heard();
-    usersWorker.reach(some(container.workers), reaching);
+    const {handlers, outcomes} = heard();
+    usersWorker.reach(some(container.workers), handlers);
     await vi.advanceTimersByTimeAsync(3000);
 
     container.takeControl();
@@ -61,8 +61,8 @@ describe('reaching the users server', () => {
 
   test('a page the server never takes control of finds it unreachable after ten seconds', async () => {
     const container = workersContainer();
-    const {reaching, outcomes} = heard();
-    usersWorker.reach(some(container.workers), reaching);
+    const {handlers, outcomes} = heard();
+    usersWorker.reach(some(container.workers), handlers);
     await vi.advanceTimersByTimeAsync(9999);
     expect(outcomes()).toEqual([]);
 
@@ -73,8 +73,8 @@ describe('reaching the users server', () => {
 
   test('a server that takes control after the wait is still reached', async () => {
     const container = workersContainer();
-    const {reaching, outcomes} = heard();
-    usersWorker.reach(some(container.workers), reaching);
+    const {handlers, outcomes} = heard();
+    usersWorker.reach(some(container.workers), handlers);
     await vi.advanceTimersByTimeAsync(12_000);
 
     container.takeControl();
@@ -85,9 +85,9 @@ describe('reaching the users server', () => {
 
   test('a server that cannot be registered is unreachable, once', async () => {
     const container = workersContainer({registering: Promise.reject(new Error('refused'))});
-    const {reaching, outcomes} = heard();
+    const {handlers, outcomes} = heard();
 
-    usersWorker.reach(some(container.workers), reaching);
+    usersWorker.reach(some(container.workers), handlers);
     await vi.advanceTimersByTimeAsync(10_000);
 
     expect(outcomes()).toEqual(['unreachable']);
@@ -96,9 +96,9 @@ describe('reaching the users server', () => {
   test('a server whose registering fails after the wait is unreachable, once', async () => {
     const failsLate = new Promise((_, reject) => setTimeout(() => reject(new Error('refused')), 12_000));
     const container = workersContainer({registering: failsLate});
-    const {reaching, outcomes} = heard();
+    const {handlers, outcomes} = heard();
 
-    usersWorker.reach(some(container.workers), reaching);
+    usersWorker.reach(some(container.workers), handlers);
     await vi.advanceTimersByTimeAsync(12_000);
 
     expect(outcomes()).toEqual(['unreachable']);
@@ -106,8 +106,8 @@ describe('reaching the users server', () => {
 
   test('a server whose registering never answers is unreachable after ten seconds', async () => {
     const container = workersContainer({registering: new Promise(() => undefined)});
-    const {reaching, outcomes} = heard();
-    usersWorker.reach(some(container.workers), reaching);
+    const {handlers, outcomes} = heard();
+    usersWorker.reach(some(container.workers), handlers);
     await vi.advanceTimersByTimeAsync(9999);
     expect(outcomes()).toEqual([]);
 
@@ -118,8 +118,8 @@ describe('reaching the users server', () => {
 
   test('a wait that is stopped reports nothing', async () => {
     const container = workersContainer();
-    const {reaching, outcomes} = heard();
-    const stop = usersWorker.reach(some(container.workers), reaching);
+    const {handlers, outcomes} = heard();
+    const stop = usersWorker.reach(some(container.workers), handlers);
 
     stop();
     container.takeControl();
