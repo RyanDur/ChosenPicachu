@@ -9,8 +9,8 @@ import {useMarketRead} from '@components/market/Trading';
 import {DirectionWord} from '../DirectionWord';
 import {useColumnsKept, useOrderingKept, useRowsKept} from '../../keptArrangement';
 import {useSharesKept} from './useSharesKept';
-import '../still-table.css';
-import './widened-columns.css';
+import '../StillTable.css';
+import './WidenedColumnsTable.css';
 import '../Ticking.css';
 
 export const WidenedColumnsTable: FC<PropsWithChildren> = ({children}) => {

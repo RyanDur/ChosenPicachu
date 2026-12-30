@@ -86,7 +86,7 @@ describe('the code of the part Widen a column', () => {
       ['DragSortableTable/Column.tsx', `${onGitHub}/components/DragSortableTable/Column.tsx`],
       ['DragSortableTable/model/looks.ts', `${onGitHub}/components/DragSortableTable/model/looks.ts`],
       ['DragSortableTable/Table.css', `${onGitHub}/components/DragSortableTable/Table.css`],
-      ['Tables/builds/still-table.css', `${onGitHub}/pages/Demos/Tables/builds/still-table.css`]
+      ['Tables/builds/StillTable.css', `${onGitHub}/pages/Demos/Tables/builds/StillTable.css`]
     ]);
   });
 
@@ -119,7 +119,7 @@ describe('the code of the part Widen a column', () => {
       ['TableFrame/TableFrame.tsx', `${onGitHub}/pages/Demos/Tables/frame/TableFrame/TableFrame.tsx`],
       ['Tables/keptArrangement/useColumnShares.ts', `${onGitHub}/pages/Demos/Tables/keptArrangement/useColumnShares.ts`],
       ['DragSortableTable/Table.css', `${onGitHub}/components/DragSortableTable/Table.css`],
-      ['Tables/builds/still-table.css', `${onGitHub}/pages/Demos/Tables/builds/still-table.css`],
+      ['Tables/builds/StillTable.css', `${onGitHub}/pages/Demos/Tables/builds/StillTable.css`],
       ['WidenedColumnsTable/vanilla/widened-columns-table.html', `${onGitHub}/pages/Demos/Tables/builds/WidenedColumnsTable/vanilla/widened-columns-table.html`]
     ]);
   });

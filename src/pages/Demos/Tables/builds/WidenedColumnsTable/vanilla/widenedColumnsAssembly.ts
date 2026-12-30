@@ -1,8 +1,8 @@
 import rowGripCss from '@components/DragSortableTable/RowHeader/RowGrip/RowGrip.css?frame';
 import menuCss from '@components/Menu/Menu.css?frame';
 import {FeedSettings} from '@components/market';
-import stillCss from '../../still-table.css?frame';
-import widenedCss from '../widened-columns.css?frame';
+import stillCss from '../../StillTable.css?frame';
+import widenedCss from '../WidenedColumnsTable.css?frame';
 import tickingCss from '../../Ticking.css?frame';
 import widenedColumnsJs from './widenedColumns.main.ts?frame';
 import widenedColumnsHtml from './widened-columns-table.html?raw';
@@ -16,8 +16,8 @@ const sheets: readonly FrameStyleSheet[] = [
   ...movableTableStyleSheets,
   {name: 'RowGrip.css', css: rowGripCss},
   {name: 'Menu.css', css: menuCss},
-  {name: 'still-table.css', css: stillCss},
-  {name: 'widened-columns.css', css: widenedCss},
+  {name: 'StillTable.css', css: stillCss},
+  {name: 'WidenedColumnsTable.css', css: widenedCss},
   {name: 'Ticking.css', css: tickingCss}
 ];
 

@@ -6,7 +6,7 @@ import {cells, marketReads} from '@components/market';
 import {useMarketRead} from '@components/market/Trading';
 import {DirectionWord} from '../DirectionWord';
 import {useColumnsKept} from '../../keptArrangement';
-import '../still-table.css';
+import '../StillTable.css';
 import '../Ticking.css';
 
 export const ArrangedColumnsTable: FC<PropsWithChildren> = ({children}) => {
