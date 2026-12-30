@@ -8,7 +8,7 @@ export type NewGameClock = ClockChoices & {
   readonly chooses: (changed: Partial<ClockChoices>) => void;
   readonly typesTime: (typed: number) => void;
   readonly emptiesTime: () => void;
-  readonly typesWhatIsAdded: (typed: number) => void;
+  readonly typesAddedTime: (typed: number) => void;
   readonly leavesField: () => void;
 };
 
@@ -18,6 +18,6 @@ export const NewGameClockContext = createContext<NewGameClock>({
   chooses: () => undefined,
   typesTime: () => undefined,
   emptiesTime: () => undefined,
-  typesWhatIsAdded: () => undefined,
+  typesAddedTime: () => undefined,
   leavesField: () => undefined
 });

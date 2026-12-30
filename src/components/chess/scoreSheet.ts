@@ -81,7 +81,7 @@ const kindTaken = (placed: Placement, move: Move): Maybe<Kind> =>
     .or(() => placement.takenEnPassant(placed, move).mBind(square => placement.pieceOn(placed, square)))
     .map(({kind}) => kind);
 
-const asIfItMovedOne = (placed: Placement, move: Move): Placement => placement.takenEnPassant(placed, move)
+const oneStepPlacement = (placed: Placement, move: Move): Placement => placement.takenEnPassant(placed, move)
   .map(passed => placement.moved(placed, {from: passed, to: move.to}))
   .orElse(placed);
 
@@ -115,7 +115,7 @@ const threatAfter = (placed: Placement, {side}: Piece, move: Move): Maybe<Threat
     .map((answering): Threat => arbiter.hasMove(answering) ? 'check' : 'checkmate');
 
 const readingOf = (placed: Placement, piece: Piece, move: Move): MoveReading => {
-  const others = likePiecesFor(asIfItMovedOne(placed, move), piece, move);
+  const others = likePiecesFor(oneStepPlacement(placed, move), piece, move);
   const taken = kindTaken(placed, move);
   const enPassant = placement.takesEnPassant(placed, move);
   return {

@@ -38,7 +38,7 @@ const clearTraces = ({table}: MountedTable): void =>
   undressed([...table.rows].flatMap(row => [...row.cells])
     .filter(cell => traces.some(trace => isWearing(cell, trace))));
 
-const untilSettled = (cells: readonly HTMLTableCellElement[]): void =>
+const undressAfterSettling = (cells: readonly HTMLTableCellElement[]): void =>
   cells[0]?.addEventListener('animationend', () => undressed(cells), {once: true});
 
 const settling = (cells: readonly HTMLTableCellElement[], from: CellOffset): void => {
@@ -49,7 +49,7 @@ const settling = (cells: readonly HTMLTableCellElement[], from: CellOffset): voi
     cell.style.setProperty('--settle-drift-y', `${from.drift.y}px`);
     change(cell, {on: ['settling']});
   });
-  untilSettled(cells);
+  undressAfterSettling(cells);
 };
 
 const shoving = (cells: readonly HTMLTableCellElement[], {toward, by}: ColumnShove | RowShove): void => {
@@ -57,7 +57,7 @@ const shoving = (cells: readonly HTMLTableCellElement[], {toward, by}: ColumnSho
     cell.style.setProperty('--shoved-by', `${by}px`);
     change(cell, {off: shoves, on: [shoveLook[toward]]});
   });
-  untilSettled(cells);
+  undressAfterSettling(cells);
 };
 
 const settleColumn = (mounted: MountedTable, name: string, from: CellOffset): void =>

@@ -23,10 +23,10 @@ const keysChanged = (before: Texts, after: Texts): readonly string[] =>
 
 // Safari and Firefox bring a page back as its reader left it, and never tell it what other tabs wrote meanwhile
 const heardOn = (page: Page, tell: (write: StorageWrite) => void): () => void => {
-  const storedWhenLeft = store<Texts, PageLeft>({slice: {initial: nothingStored, reduce: (_, {stored}) => stored}});
-  const leaves = (): void => storedWhenLeft.dispatch(pageLeft({stored: storedOn(page)}));
+  const storedAtLeaving = store<Texts, PageLeft>({slice: {initial: nothingStored, reduce: (_, {stored}) => stored}});
+  const leaves = (): void => storedAtLeaving.dispatch(pageLeft({stored: storedOn(page)}));
   const comesBack = ({persisted}: PageTransitionEvent): void => {
-    if (persisted) keysChanged(storedWhenLeft.state, storedOn(page)).forEach(key => tell({key}));
+    if (persisted) keysChanged(storedAtLeaving.state, storedOn(page)).forEach(key => tell({key}));
   };
   page.addEventListener('storage', tell);
   page.addEventListener('pagehide', leaves);

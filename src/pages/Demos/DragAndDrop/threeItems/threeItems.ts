@@ -72,7 +72,7 @@ const orderAtEnd = ({order, orderAtStart, sent}: ThreeItems): readonly string[] 
 const slidesAtEnd = ({slideStarts: starts, slidesThisDragStarted, sent}: ThreeItems): SlideStarts =>
   maybe(sent.droppedOn).map(() => starts).orElse(slideStarts.stopped(starts, slidesThisDragStarted));
 
-const drawnWhereItIs = (order: readonly string[], neighbor: string, {drawnAt}: HoveredNeighbor): boolean =>
+const drawnInPlace = (order: readonly string[], neighbor: string, {drawnAt}: HoveredNeighbor): boolean =>
   order.indexOf(neighbor) === drawnAt;
 
 const comesFirst = (order: readonly string[], neighbor: string, held: string): boolean =>
@@ -83,7 +83,7 @@ const heldTradingWith = (
 ): Maybe<string> =>
   maybe(hoveredNeighbor).mBind(where => sentEvents.itemHeld(sent)
     .mBind(held => held !== neighbor
-    && drawnWhereItIs(order, neighbor, where)
+    && drawnInPlace(order, neighbor, where)
     && not(slideStarts.blockedBySlide(starts, order, held, neighbor))
     && crossing.pastQuarter(comesFirst(order, neighbor, held), where)
       ? some(held)

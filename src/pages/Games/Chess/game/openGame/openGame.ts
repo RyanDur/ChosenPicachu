@@ -109,7 +109,7 @@ const gameWithMoveOut = ({played: {moves: after}}: OpenGame, open: OpenGame): Op
 
 const playedOnLichess = (open: OpenGame, action: GameAction): OpenGame => gameWithMoveOut(open, playedOn(open, action));
 
-const endedWhereItStands = (open: OpenGame, {ending}: GameRecord): OpenGame => has(open.played.ending)
+const endedInPlace = (open: OpenGame, {ending}: GameRecord): OpenGame => has(open.played.ending)
   ? open
   : maybe(ending).map(recorded => playedOn(open, game.ended({ending: recorded}))).orElse(open);
 
@@ -119,7 +119,7 @@ const broughtUpTo = (open: OpenGame, record: GameRecord): OpenGame => {
   if (stillOut) return open;
   const settled = {...open, out: undefined};
   return game.areSameMoves(open.played.moves, record.moves)
-    ? endedWhereItStands(settled, record)
+    ? endedInPlace(settled, record)
     : playedOn(settled, game.playedOn({record}));
 };
 

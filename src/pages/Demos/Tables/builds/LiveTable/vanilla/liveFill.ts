@@ -14,7 +14,7 @@ const write = (table: HTMLTableElement, rows: readonly Measures[]): void =>
 const tellPage = (state: MarketState): void =>
   window.parent.postMessage(tradesHeldMessage.telling(tradesFacts.of(state)), window.origin);
 
-const tellPageIfChanged = (previous: MarketState, state: MarketState): void => {
+const tellPageOfChange = (previous: MarketState, state: MarketState): void => {
   if (not(tradesFacts.alike(tradesFacts.of(previous), tradesFacts.of(state)))) tellPage(state);
 };
 
@@ -30,7 +30,7 @@ const tableIn = (document: Document): Maybe<HTMLTableElement> =>
 const fill = (table: HTMLTableElement, status: Element, environment: FeedSettings): void => {
   const market = marketStore(exchange(environment, window, () => undefined));
   market.subscribe(previous => {
-    tellPageIfChanged(previous, market.state);
+    tellPageOfChange(previous, market.state);
     const trouble = marketTrouble.said(market.state);
     if (status.textContent !== trouble) status.textContent = trouble;
     if (marketReads.historyStatus(market.state) === 'waiting') return;

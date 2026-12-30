@@ -18,11 +18,11 @@ export const SortableItem: FC<Props> = ({item, className, onDragOver, ...li}) =>
   const dispatch = useDragSortDispatch();
   const paints = usePagePaints();
   const grippedHere = gripped.map(pressed => pressed === item).orElse(false);
-  const fadedWhileHeld = held.map(lifted => lifted.pictureTaken && lifted.item === item).orElse(false);
+  const isLeftBehind = held.map(lifted => lifted.pictureTaken && lifted.item === item).orElse(false);
 
   return <li {...li}
     className={classes.of('draggable', 'soft-cornered', 'field', 'hairline-outline', 'handle-raised',
-      fadedWhileHeld && 'left-behind', className)}
+      isLeftBehind && 'left-behind', className)}
     onDragStart={event => {
       if (event.target === event.currentTarget) {
         // Safari on a phone ends a drag that carries no data

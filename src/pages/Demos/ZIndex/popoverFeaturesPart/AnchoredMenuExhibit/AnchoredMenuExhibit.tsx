@@ -109,7 +109,7 @@ export const AnchoredMenuExhibit: FC = () => {
             <section key={`${step} ${parts}`} className="words-and-button wrapping-row plan-blue hairline-outline rounded-corners">
               <DemoButton type="button" id={sortById} popoverTarget={listId}
                 onClick={event => {
-                  if (anchored) sortList(page).closesOnceItsButtonLeaves(event);
+                  if (anchored) sortList(page).closesOnButtonExit(event);
                 }}
                 className="sort-by little-button button badged-pressable attentive">Sort
                 by</DemoButton>

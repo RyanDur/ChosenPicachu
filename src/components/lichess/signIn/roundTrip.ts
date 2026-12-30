@@ -78,7 +78,7 @@ const nobodyLeft: TripAnswer = {type: 'refused', wasSignedIn: false};
 
 const answeredTo = (
   {
-    secret, state, from, keep, wasSignedIn = false, permissions: asked = permissions.givenBeforeTheyWereKept
+    secret, state, from, keep, wasSignedIn = false, permissions: asked = permissions.originallyGiven
   }: DepartureRecord,
   answer: URLSearchParams
 ): TripAnswer => {

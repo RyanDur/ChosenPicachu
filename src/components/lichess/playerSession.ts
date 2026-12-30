@@ -55,16 +55,16 @@ const approving = (signInState: SignInState): SignInState => unions.someCaseOf(s
 }).orElse(signingIn);
 
 const rereadSignedIn = (
-  {who: before, isApproving}: SignedIn, signIn: Maybe<KeptSignIn>, goneWhileApproving: SignInState
+  {who: before, isApproving}: SignedIn, signIn: Maybe<KeptSignIn>, approvalFallback: SignInState
 ): SignInState => signIn
   .map((who): SignInState => ({type: 'signedIn', who, isApproving: isApproving && who.name === before.name}))
-  .orElse(isApproving ? goneWhileApproving : signedOut);
+  .orElse(isApproving ? approvalFallback : signedOut);
 
 const reread = (
-  held: SignInState, signIn: Maybe<KeptSignIn>, goneWhileApproving: SignInState
+  held: SignInState, signIn: Maybe<KeptSignIn>, approvalFallback: SignInState
 ): SignInState => unions.caseOf(held, {
   signingIn: (signInState): SignInState => signInState,
-  signedIn: (signInState): SignInState => rereadSignedIn(signInState, signIn, goneWhileApproving),
+  signedIn: (signInState): SignInState => rereadSignedIn(signInState, signIn, approvalFallback),
   signedOut: (): SignInState => signInStateFrom(signIn, signedOut),
   justSignedOut: (): SignInState => signInStateFrom(signIn, signedOut)
 });
@@ -175,7 +175,7 @@ export type PlayerSession = {
   readonly followsGame: (
     game: ShownGame & {readonly lichess: string}, tell: (news: GameNews) => void
   ) => () => void;
-  readonly readsChatWhileWaiting: (
+  readonly readsWaitingChat: (
     chat: WaitingChat & {readonly lichess: string}, tell: (news: GameNews) => void
   ) => () => void;
   readonly hearsChallenges: (
@@ -356,7 +356,7 @@ export const playerSession = (
     );
   };
 
-  const unlessSignedOut = (why: AccountFailure): SignInFailure => {
+  const signInFailureFrom = (why: AccountFailure): SignInFailure => {
     readAgain();
     if (has(keptSignIn.tokensIn(browser))) return why;
     return unions.someCaseOf(player.state.signInState, {
@@ -401,7 +401,7 @@ export const playerSession = (
       approved: ({code, secret, keep, permissions: given}): Result.Async<SignIn, Why | SignInFailure> => {
         player.dispatch(answer.wasSignedIn ? signInChange.approvalStarted() : signInChange.started());
         return account.signIn({lichess, code, secret, returnTo, permissions: given, now: Date.now()})
-          .or(why => asyncFailure<Why | SignInFailure, SignIn>(unlessSignedOut(why)))
+          .or(why => asyncFailure<Why | SignInFailure, SignIn>(signInFailureFrom(why)))
           .mBind((signIn): Result.Async<SignIn, Why | SignInFailure> => checks(lichess, signIn))
           .mBind((signIn): Result.Async<SignIn, Why | SignInFailure> => keeps(lichess, signIn, keep))
           .onComplete(() => {
@@ -484,7 +484,7 @@ export const playerSession = (
       isLast,
       tell
     }),
-    readsChatWhileWaiting: ({opponent, ...game}, tell) => unions.someCaseOf(player.state.signInState, {
+    readsWaitingChat: ({opponent, ...game}, tell) => unions.someCaseOf(player.state.signInState, {
       signedIn: ({who}): () => void => {
         const leaving = new AbortController();
         readsChatOnce({game, tell, leaving: leaving.signal}, {player: who.name, opponent});

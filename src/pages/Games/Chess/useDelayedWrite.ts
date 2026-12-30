@@ -1,14 +1,14 @@
 import {useEffect, useEffectEvent} from 'react';
 import {maybe} from '@ryandur/sand';
 
-const millisecondsUntilStill = 200;
+const stillnessMilliseconds = 200;
 
 export const useDelayedWrite = <Unwritten,>(writes: () => void, unwritten?: Unwritten): void => {
-  const writesOnceStill = useEffectEvent(writes);
+  const delayedWrite = useEffectEvent(writes);
 
   useEffect(() => {
     const still = maybe(unwritten)
-      .map(() => setTimeout(() => writesOnceStill(), millisecondsUntilStill))
+      .map(() => setTimeout(() => delayedWrite(), stillnessMilliseconds))
       .orElse(undefined);
     return () => clearTimeout(still);
   }, [unwritten]);

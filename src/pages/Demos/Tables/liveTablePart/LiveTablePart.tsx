@@ -241,7 +241,7 @@ const scriptPieces: Record<World, ReactNode> = {
     <li className="piece muted-rule-above">
       <pre className="snippet listing"><code><InkedLines label="TS" lines={[
         ...carve.unit(liveFillSource, 'const tellPage ='), lines.blank,
-        ...carve.unit(liveFillSource, 'const tellPageIfChanged ='), lines.blank,
+        ...carve.unit(liveFillSource, 'const tellPageOfChange ='), lines.blank,
         ...carve.unit(liveFillSource, 'const answersPage ='), lines.blank,
         ...carve.unit(liveFillSource, 'const fill =')
       ]}/></code></pre>

@@ -27,7 +27,7 @@ type FollowedChat = {
 
 type ChatTranscript = {
   readonly lines: readonly LearnedLine[];
-  readonly heardWhileAsking: readonly LearnedLine[];
+  readonly heardMeanwhile: readonly LearnedLine[];
   readonly nextOrder: number;
   readonly isAsking: boolean;
   readonly isOutdated: boolean;
@@ -37,7 +37,7 @@ type ChatTranscript = {
 };
 
 const initial: ChatTranscript = {
-  lines: [], heardWhileAsking: [], nextOrder: 0, isAsking: false, isOutdated: false, isWhole: false, isWithheld: false
+  lines: [], heardMeanwhile: [], nextOrder: 0, isAsking: false, isOutdated: false, isWhole: false, isWithheld: false
 };
 
 type LineMatch = {
@@ -53,7 +53,7 @@ const matchedWith = (transcript: ChatTranscript, answer: readonly NamedLine[]): 
         ({lines: [...lines, shown], unmatched: unmatched.filter(other => other !== shown), nextOrder}),
       (): LineMatch => ({lines: [...lines, {...line, orderLearned: nextOrder}], unmatched, nextOrder: nextOrder + 1})
     ),
-  {lines: [], unmatched: [...transcript.lines, ...transcript.heardWhileAsking], nextOrder: transcript.nextOrder}
+  {lines: [], unmatched: [...transcript.lines, ...transcript.heardMeanwhile], nextOrder: transcript.nextOrder}
 );
 
 const nextFreeOrder = (lines: readonly LearnedLine[], nextOrder: number): number =>
@@ -66,7 +66,7 @@ const reduce = reducers.from<ChatTranscript, ChatChange>({
     const heard: LearnedLine = {...line, orderLearned: transcript.nextOrder};
     const nextOrder = transcript.nextOrder + 1;
     return transcript.isAsking
-      ? {...transcript, heardWhileAsking: [...transcript.heardWhileAsking, heard], nextOrder}
+      ? {...transcript, heardMeanwhile: [...transcript.heardMeanwhile, heard], nextOrder}
       : {...transcript, lines: [...transcript.lines, heard], nextOrder};
   },
   answered: (transcript, {lines}): ChatTranscript => {
@@ -75,18 +75,18 @@ const reduce = reducers.from<ChatTranscript, ChatChange>({
       ...initial,
       isWhole: true,
       nextOrder,
-      lines: [...answered, ...unmatched.filter(line => transcript.heardWhileAsking.includes(line))]
+      lines: [...answered, ...unmatched.filter(line => transcript.heardMeanwhile.includes(line))]
     };
   },
   refused: (transcript, {missing}): ChatTranscript => ({
     ...initial,
-    lines: [...transcript.lines, ...transcript.heardWhileAsking],
+    lines: [...transcript.lines, ...transcript.heardMeanwhile],
     nextOrder: transcript.nextOrder,
     missing,
     isWithheld: not(has(missing))
   }),
-  keptWhileWaiting: (transcript, {lines}): ChatTranscript =>
-    is(transcript.lines.length || transcript.heardWhileAsking.length)
+  shownLinesKept: (transcript, {lines}): ChatTranscript =>
+    is(transcript.lines.length || transcript.heardMeanwhile.length)
       ? transcript
       : {...transcript, lines, nextOrder: nextFreeOrder(lines, transcript.nextOrder)}
 });
@@ -123,14 +123,14 @@ export const followedChat = ({reads, tell, withheld, leaving}: ChatSubscription)
 
   return {
     opened: shown => {
-      transcript.dispatch(chatChange.keptWhileWaiting({lines: shown}));
+      transcript.dispatch(chatChange.shownLinesKept({lines: shown}));
       asks();
     },
     hears: line => {
       transcript.dispatch(chatChange.heard({line}));
       if (transcript.state.isAsking || not(transcript.state.isWhole)) asks();
-      const {lines, heardWhileAsking, missing, isWithheld, isAsking} = transcript.state;
-      if (not(isWithheld)) tell({lines: [...lines, ...heardWhileAsking], missing, isAwaited: isAsking});
+      const {lines, heardMeanwhile, missing, isWithheld, isAsking} = transcript.state;
+      if (not(isWithheld)) tell({lines: [...lines, ...heardMeanwhile], missing, isAwaited: isAsking});
     }
   };
 };

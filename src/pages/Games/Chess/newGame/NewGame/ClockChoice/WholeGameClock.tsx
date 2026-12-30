@@ -16,7 +16,7 @@ const typedIn = ({value, valueAsNumber}: HTMLInputElement): Maybe<number> =>
 export const WholeGameClock: FC = () => {
   const {
     'games-time': amount, 'games-unit': unitChosen, 'games-added': secondsAdded,
-    limitsSaid, chooses, typesTime, emptiesTime, typesWhatIsAdded, leavesField
+    limitsSaid, chooses, typesTime, emptiesTime, typesAddedTime, leavesField
   } = useNewGameClock();
   const {enoughSaid} = useSpeedWarning();
   const unitId = useId();
@@ -26,7 +26,7 @@ export const WholeGameClock: FC = () => {
   const startsWith = ({currentTarget}: ChangeEvent<HTMLInputElement>): void =>
     typedIn(currentTarget).either(typesTime, emptiesTime);
   const adds = ({currentTarget}: ChangeEvent<HTMLInputElement>): void =>
-    typesWhatIsAdded(typedIn(currentTarget).orElse(0));
+    typesAddedTime(typedIn(currentTarget).orElse(0));
   const picksSeconds = ({currentTarget}: ChangeEvent<HTMLSelectElement>): void =>
     chooses({'games-time': Number(currentTarget.value)});
   const picksUnit = ({currentTarget}: ChangeEvent<HTMLSelectElement>): void => {

@@ -28,7 +28,7 @@ const written = schema.object({
 const signInOn = (shelf: () => Shelf): Maybe<SignIn> => attempt(() => shelf().getItem(storageKey))
   .mBind(text => maybe(text))
   .mBind(jsonText.readBy(written))
-  .map(({permissions: given = permissions.givenBeforeTheyWereKept, isAChilds, ...signIn}): SignIn =>
+  .map(({permissions: given = permissions.originallyGiven, isAChilds, ...signIn}): SignIn =>
     ({...signIn, permissions: given, isChildAccount: isAChilds}));
 
 const textOf = ({isChildAccount: isAChilds, ...signIn}: SignIn): string => JSON.stringify({...signIn, isAChilds});
