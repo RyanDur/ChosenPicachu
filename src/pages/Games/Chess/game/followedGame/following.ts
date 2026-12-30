@@ -2,12 +2,10 @@ import {maybe} from '@ryandur/sand';
 import {actions, reducers} from '@components/store';
 import {unions} from '@components/unions';
 import {GameActionFailure} from '@components/lichess';
-import {Chat, GameNews} from '@components/lichess/followedGame';
+import {Chat, GameNews, PositionNews} from '@components/lichess/followedGame';
 import {LineSent, Saying, saying} from './saying';
 
 type Asked = {readonly id: string; readonly player?: string};
-
-type PositionNews = Extract<GameNews, {type: 'position'}>;
 
 export type WhyBehind = Extract<GameNews, {type: 'fellBehind'}>['why'];
 

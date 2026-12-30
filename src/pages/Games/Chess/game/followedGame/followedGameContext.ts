@@ -1,10 +1,10 @@
 import {createContext} from 'react';
-import {Chat, GameNews} from '@components/lichess/followedGame';
+import {Chat, PositionNews} from '@components/lichess/followedGame';
 import {Refused, Unanswered, WhyBehind} from './following';
 
 export type FollowedGame = {
   readonly isOnLichess: boolean;
-  readonly position?: Extract<GameNews, {type: 'position'}>;
+  readonly position?: PositionNews;
   readonly chat?: Chat;
   readonly unanswered: Unanswered;
   readonly refused?: Refused;
