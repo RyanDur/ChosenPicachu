@@ -1,8 +1,7 @@
 import {createContext, Dispatch} from 'react';
-import {game, GameAction} from '@components/chess/game';
+import {GameAction} from '@components/chess/game';
 import {GameKind} from '../../gameKind';
-import {draws} from '../draws';
-import {OpenGame} from './openGame';
+import {OpenGame, openGame} from './openGame';
 import {PlayerChoice} from './playerChoice';
 
 type HeldOpenGame = OpenGame & {
@@ -17,7 +16,5 @@ export type GameInPlay = Pick<
 >;
 
 export const OpenGameContext = createContext<HeldOpenGame>({
-  id: '', kind: {type: 'local'}, played: game.start, movesMadeHere: 0, draws: draws.none, isResigning: false,
-  hasHeardFromLichess: false, everKept: false, newlyNotKept: false,
-  dispatch: () => undefined
+  ...openGame.begun(), id: '', kind: {type: 'local'}, dispatch: () => undefined
 });

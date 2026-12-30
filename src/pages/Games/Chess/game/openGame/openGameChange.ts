@@ -1,7 +1,7 @@
 import {actions} from '@components/store';
 import {TimeLeft} from '@components/chess/clock';
 import {Move} from '@components/chess';
-import {GameRecord} from '@components/chess/game';
+import {GameAction, GameRecord} from '@components/chess/game';
 import {GameActionFailure} from '@components/lichess';
 import {KeepFailure} from '../../keptGames';
 import {DrawRequest, DrawReport} from '../draws';
@@ -30,6 +30,8 @@ export type OpenGameChange =
   | PlayerChoice | KeepingTold | Followed | NotPlayed | NotResigned
   | DrawTaken | DrawNotTaken | DrawUnheard
   | TimePassed | Exited | PageHidden | Entered | TimeTold;
+
+export type OpenGameAction = GameAction | OpenGameChange;
 
 const change = actions.creatorsOf<OpenGameChange>();
 

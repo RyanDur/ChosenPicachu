@@ -2,7 +2,7 @@ import {asyncSuccess, success} from '@ryandur/sand';
 import {store} from '@components/store';
 import {game, gameChange} from '@components/chess/game';
 import {DrawRequest} from '../../draws';
-import {openGame} from '../openGame';
+import {openGameStore} from '../openGameStore';
 import {openGameChange} from '../openGameChange';
 import {playerChoice} from '../playerChoice';
 
@@ -13,7 +13,7 @@ describe('a draw the player offers on Lichess', () => {
     const sent = store<readonly DrawRequest[], DrawRequest>({
       slice: {initial: [], reduce: (all, asked) => [...all, asked]}
     });
-    const open = openGame({
+    const open = openGameStore({
       opened: game.start,
       isKept: true,
       keep: () => success(undefined),

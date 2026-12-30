@@ -10,9 +10,9 @@ import {recordedGame} from '../../recordedGame';
 import {useFollowedGame} from '../followedGame';
 import {useGameKind} from '../useGameKind';
 import {gameClock} from './gameClock';
-import {openGame} from './openGame';
 import {openGameChange} from './openGameChange';
 import {OpenGameContext} from './openGameContext';
+import {openGameStore} from './openGameStore';
 import {useRunningClock} from './useRunningClock';
 import {useUnheardDraw} from './useUnheardDraw';
 
@@ -24,7 +24,7 @@ export const OpenGameProvider: FC<PropsWithChildren<{id: string}>> = ({id, child
   const {'games-board': asked, keep: keepInAddress} = useDecodedSearchParams(chessPlaces.boardParam);
   const {clock} = useClockSetting();
   const [kind] = useState(() => kindOr({type: 'local', clock}));
-  const [store] = useState(() => openGame({
+  const [store] = useState(() => openGameStore({
     opened: recordedGame.of(kind, gameOn(id)
       .map((kept): GameRecord => kept)
       .or(() => maybe(position))),

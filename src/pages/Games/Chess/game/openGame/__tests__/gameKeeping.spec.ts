@@ -3,12 +3,12 @@ import {store} from '@components/store';
 import {game, gameChange, GameRecord} from '@components/chess/game';
 import {GameClock} from '../gameClock';
 import {keepFailures} from '../keepFailures';
-import {openGame} from '../openGame';
+import {openGameStore} from '../openGameStore';
 import {openGameChange} from '../openGameChange';
 
 describe('a game this browser has no room for', () => {
   const notKept = () => {
-    const open = openGame({opened: game.start, isKept: false, keep: () => failure('full')});
+    const open = openGameStore({opened: game.start, isKept: false, keep: () => failure('full')});
     open.dispatch(gameChange.pressed({square: 'e2'}));
     open.dispatch(gameChange.pressed({square: 'e4'}));
     return open;
@@ -37,7 +37,7 @@ const keptFrom = (moves: GameRecord['moves'], clock?: GameClock) => {
   const kept = store<readonly GameRecord[], GameRecord>({
     slice: {initial: [], reduce: (all, record) => [...all, record]}
   });
-  const open = openGame({
+  const open = openGameStore({
     opened: game.comeBackTo({moves}),
     isKept: false,
     clock,

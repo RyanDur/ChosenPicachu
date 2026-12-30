@@ -3,7 +3,7 @@ import {store} from '@components/store';
 import {TimeLeft} from '@components/chess/clock';
 import {Square} from '@components/chess';
 import {game, gameChange, gameReading} from '@components/chess/game';
-import {openGame} from '../openGame';
+import {openGameStore} from '../openGameStore';
 import {openGameChange} from '../openGameChange';
 
 const oneMinute = 60_000;
@@ -15,7 +15,7 @@ const keptWith = (moves: number, timeLeft?: TimeLeft): KeptClock => ({moves, tim
 const opened = ({secondsAdded = 0, left = {white: oneMinute, black: oneMinute}} = {}) => {
   const time = store<number, number>({slice: {initial: 0, reduce: (now, milliseconds) => now + milliseconds}});
   const written = store<readonly KeptClock[], KeptClock>({slice: {initial: [], reduce: (all, kept) => [...all, kept]}});
-  const open = openGame({
+  const open = openGameStore({
     opened: game.start,
     isKept: false,
     clock: {secondsAdded, left},
@@ -221,7 +221,7 @@ describe('an open game on the clock', () => {
 
 describe('an open game on Lichess’s clock', () => {
   test('should wait for Lichess to end the game when the time is gone', () => {
-    const open = openGame({
+    const open = openGameStore({
       opened: game.comeBackTo({
         moves: [{from: 'e2', to: 'e4'}, {from: 'e7', to: 'e5'}], judge: 'server'
       }),
@@ -240,7 +240,7 @@ describe('an open game on Lichess’s clock', () => {
     const written = store<readonly KeptClock[], KeptClock>({
       slice: {initial: [], reduce: (all, kept) => [...all, kept]}
     });
-    const open = openGame({
+    const open = openGameStore({
       opened: game.comeBackTo({
         moves: [{from: 'e2', to: 'e4'}, {from: 'e7', to: 'e5'}], judge: 'server'
       }),

@@ -1,12 +1,12 @@
 import {asyncSuccess, success} from '@ryandur/sand';
 import {game, gameChange} from '@components/chess/game';
-import {openGame} from '../openGame';
+import {openGameStore} from '../openGameStore';
 import {openGameChange} from '../openGameChange';
 
 const kingsPawn = {from: 'e2', to: 'e4'} as const;
 const answer = {from: 'e7', to: 'e5'} as const;
 
-const onLichess = () => openGame({
+const onLichess = () => openGameStore({
   opened: game.start,
   isKept: true,
   keep: () => success(undefined),

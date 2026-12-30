@@ -2,20 +2,20 @@ import {asyncFailure, asyncSuccess, success} from '@ryandur/sand';
 import {store} from '@components/store';
 import {game, gameChange, gameReading, Game} from '@components/chess/game';
 import {draws} from '../../draws';
-import {openGame} from '../openGame';
+import {openGameStore} from '../openGameStore';
 import {openGameChange} from '../openGameChange';
 import {playerChoice} from '../playerChoice';
 
 type GameMoves = Game['moves'];
 
-type MoveSender = Parameters<typeof openGame>[0]['plays'];
+type MoveSender = Parameters<typeof openGameStore>[0]['plays'];
 
 describe('an open game', () => {
   const opened = () => {
     const written = store<readonly GameMoves[], GameMoves>({
       slice: {initial: [], reduce: (all, moves) => [...all, moves]}
     });
-    const open = openGame({
+    const open = openGameStore({
       opened: game.start,
       isKept: false,
       keep: ({moves}) => {
@@ -81,7 +81,7 @@ describe('an open game on Lichess', () => {
     const written = store<readonly GameMoves[], GameMoves>({
       slice: {initial: [], reduce: (all, moves) => [...all, moves]}
     });
-    const open = openGame({
+    const open = openGameStore({
       opened: game.start,
       isKept: true,
       keep: ({moves}) => {
@@ -156,7 +156,7 @@ describe('a pawn on the last row of an open game on Lichess', () => {
   ];
 
   test('should still be asked about when Lichess sends the same position again', () => {
-    const open = openGame({
+    const open = openGameStore({
       opened: game.comeBackTo({moves: before}),
       isKept: true,
       keep: () => success(undefined),
@@ -178,7 +178,7 @@ describe('a decline Lichess did not answer', () => {
   const offered = {by: 'white', isPlayers: false} as const;
 
   const declinedInSilence = () => {
-    const open = openGame({
+    const open = openGameStore({
       opened: game.start,
       isKept: false,
       keep: () => success(undefined),
@@ -190,7 +190,7 @@ describe('a decline Lichess did not answer', () => {
     return open;
   };
 
-  const saidOf = ({state}: ReturnType<typeof openGame>) => draws.said(state.draws, state.played.moves, 'iris_mori');
+  const saidOf = ({state}: ReturnType<typeof openGameStore>) => draws.said(state.draws, state.played.moves, 'iris_mori');
 
   test('should be the player’s when Lichess sends the game without the offer', () => {
     const open = declinedInSilence();

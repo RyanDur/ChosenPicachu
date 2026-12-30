@@ -2,8 +2,9 @@ import {useEffect} from 'react';
 import {maybe} from '@ryandur/sand';
 import {usePage} from '@page/pageWindow';
 import {gameClock} from './gameClock';
-import {OpenGame, OpenGameStore} from './openGame';
+import {OpenGame} from './openGame';
 import {openGameChange} from './openGameChange';
+import {OpenGameStore} from './openGameStore';
 
 export const useRunningClock = (store: OpenGameStore, {clock, played}: OpenGame): void => {
   const page = usePage();
