@@ -2,7 +2,7 @@ import {useContext} from 'react';
 import {has, not} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {lichessPlayers, SearchFailure} from '@components/lichess/otherPlayers';
-import {FollowAttempt, friendBook, FriendBook, UnaddedReason} from './friendBook';
+import {FollowAttempt, FriendBook, friendBook, friendList, playerSearch, UnaddedReason} from './friendBook';
 import {FriendsContext} from './friendsContext';
 
 type FriendSearchField = {
@@ -45,29 +45,30 @@ const foundSaid = (known: FriendBook, search: string): string => {
   const players = found.length === 1 ? 'player' : 'players';
   if (has(found)) return `${found.length} ${players} on Lichess that you do not follow yet.`;
   if (friendBook.isOnlyOwnNameFound(known, search)) return 'The only player found on Lichess is you.';
-  if (has(friendBook.namesFound(known, search))) return friendBook.isOwnNameFound(known, search)
+  if (has(playerSearch.namesFound(known.finding, search))) return friendBook.isOwnNameFound(known, search)
     ? 'Everyone else found is already in your list.'
     : 'Everyone found is already in your list.';
   if (search.length < lichessPlayers.lettersToSearch) {
     return `Nobody on Lichess is named “${search}”. ${typeLetters} to search by how a name starts.`;
   }
-  return has(friendBook.matching(known, search).friends)
+  return has(friendList.matching(known.listing, search).friends)
     ? `Showing your list. Nobody else on Lichess has a name starting with “${search}”.`
     : `Nobody in your list or on Lichess has a name starting with “${search}”.`;
 };
 
 type ListSentences = {readonly list: string; readonly typeMore: string};
 
-const listSaid = (known: FriendBook, search: string): ListSentences => has(friendBook.matching(known, search).friends)
-  ? {list: 'Showing your list.', typeMore: `${typeLetters} to search all of Lichess too.`}
-  : {list: 'Nobody in your list matches.', typeMore: `${typeLetters} to search all of Lichess.`};
+const listSaid = (known: FriendBook, search: string): ListSentences =>
+  has(friendList.matching(known.listing, search).friends)
+    ? {list: 'Showing your list.', typeMore: `${typeLetters} to search all of Lichess too.`}
+    : {list: 'Nobody in your list matches.', typeMore: `${typeLetters} to search all of Lichess.`};
 
 const searchSaid = (known: FriendBook, search: string, isWritten: boolean): string => {
   if (not(has(search)) || known.listing.type !== 'listed') return '';
   const {list, typeMore} = listSaid(known, search);
   if (search.length < lichessPlayers.shortestName) return `${list} ${typeMore}`;
   if (not(lichessPlayers.canBeSearchedFor(search))) return list;
-  return friendBook.foundFor(known, search).map(answer => unions.caseOf(answer, {
+  return playerSearch.foundFor(known.finding, search).map(answer => unions.caseOf(answer, {
     found: (): string => foundSaid(known, search),
     notFound: ({why}): string => notFoundSaid[why]
   })).orElse(isWritten ? 'Searching Lichess.' : list);
@@ -75,7 +76,7 @@ const searchSaid = (known: FriendBook, search: string, isWritten: boolean): stri
 
 export const useFriendSearch = (): FriendSearchField => {
   const {known, typed, search, isWritten, follow, types, leavesSearch} = useContext(FriendsContext);
-  const {following, timesFollowed} = known;
+  const {following, searchField: {timesFollowed}} = known;
   return {
     typed,
     types,

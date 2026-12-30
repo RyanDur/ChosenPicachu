@@ -1,5 +1,6 @@
 import {FC, ReactNode} from 'react';
-import {FriendStatus, useFriends} from '../knownFriends';
+import {useFriends} from '../knownFriends';
+import type {FriendStatus} from '../knownFriends/friendBook';
 
 const said: Record<FriendStatus, ReactNode> = {
   playing: <><span className="friend-dot circular club-around"/>playing</>,
