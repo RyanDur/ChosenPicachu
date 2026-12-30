@@ -65,6 +65,14 @@ const ownBreakpoints = {
 
 const motionWithAReason = ['src/pages/Demos/Accordions/HandBuiltFoldMotion.css'];
 
+const sharedTokens = ['colors', 'spacing', 'timing', 'typography', 'chess']
+  .map(sheet => join(__dirname, 'src', 'styles', `${sheet}.css`));
+const boardCards = join(__dirname, 'src', 'pages', 'Games', 'Chess', 'BoardCards.css');
+const boardCardWearers = [
+  'src/pages/Games/Chess/boards/KeptBoards/KeptBoards.css',
+  'src/pages/Games/Chess/waitingChallenges/WaitingChallengeList/WaitingChallengeList.css'
+];
+
 const supportedBrowsers = ['last 2 Chrome versions', 'last 2 Edge versions', 'last 2 Firefox versions',
   'last 2 Safari versions', 'last 2 iOS versions', 'last 2 Samsung versions',
   // caniuse tracks only the latest Chrome and Firefox on Android, so each of these reads one version
@@ -108,6 +116,10 @@ module.exports = {
     {files: ['src/styles/typography.css'], rules: {'property-disallowed-list': [[...surface, swipeKept], {message: surfaceOrSwipe}]}},
     {files: ['src/styles/reset.css'], rules: {'property-disallowed-list': [[swipeKept], {message: typeOrSwipe}]}},
     {files: ['src/styles/reset.css'], rules: {'selector-max-type': null}},
+    {
+      files: boardCardWearers,
+      rules: {'csstools/value-no-unknown-custom-properties': [true, {importFrom: [...sharedTokens, boardCards]}]}
+    },
     {files: motionWithAReason, rules: {'chosen/compositor-motion': null, 'chosen/duration-token': null}}
   ],
   extends: ['stylelint-config-recommended'],
@@ -151,16 +163,7 @@ module.exports = {
     ],
     'property-no-vendor-prefix': true,
     'value-no-vendor-prefix': true,
-    'csstools/value-no-unknown-custom-properties': [true, {
-      importFrom: [
-        join(__dirname, 'src', 'styles', 'colors.css'),
-        join(__dirname, 'src', 'styles', 'spacing.css'),
-        join(__dirname, 'src', 'styles', 'timing.css'),
-        join(__dirname, 'src', 'styles', 'typography.css'),
-        join(__dirname, 'src', 'styles', 'chess.css'),
-        join(__dirname, 'src', 'pages', 'Games', 'Chess', 'BoardCards.css')
-      ]
-    }],
+    'csstools/value-no-unknown-custom-properties': [true, {importFrom: sharedTokens}],
     'scale-unlimited/declaration-strict-value': [
       [
         'font-size', '/^padding/', '/^margin/', '/gap$/',
