@@ -13,7 +13,7 @@ export const PopoverFeaturesPart: FC = () => <>
   <AnchoredMenuExhibit/>
   <p className="paragraph pretty-wrapped">We are going to build this site’s banner: the panel that carries the news,
     whatever the news is. Elsewhere on this site it reports real trouble. On this page a Save button in a little window
-    raises one, and the Raise a banner button by the recipe raises the real one so you can watch it work.</p>
+    raises one, and the Raise a banner button further down raises the real one so you can watch it work.</p>
   <BannerPlacementExhibit/>
   <figure className="quotation">
     <blockquote><p className="quote paragraph">

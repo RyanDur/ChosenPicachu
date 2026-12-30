@@ -6,7 +6,7 @@ const buildPage = 'demos/z-index/lets-build-this-feature/';
 
 const lessMotionEntrance = 'If your system asks for less motion, a new banner appears in place, whichever entrance you choose.';
 
-test('the recipe’s entrance step says where the banner starts, and that a new banner appears in place once the reader asks for less motion', async ({page}) => {
+test('the entrance step says where the banner starts, and that a new banner appears in place once the reader asks for less motion', async ({page}) => {
   await page.emulateMedia({reducedMotion: 'no-preference'});
   await page.goto(`${buildPage}?demos-enter=right`);
   await zIndexTab(page).opensTheStory('The user can have multiple banners');
