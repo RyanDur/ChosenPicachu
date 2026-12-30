@@ -5,17 +5,17 @@ import {worldBuild} from '../../world';
 import {WidenedColumnsTable} from './WidenedColumnsTable';
 import {widenedColumnsFrame} from './vanilla';
 import {
-  ReadyFrameGate, FrameHeardProvider, FrameSourceContext, PendingFrameGate, ReaderChoicesContext, useAddressedChoices
+  ReadyFrameGate, FrameReportProvider, FrameSourceContext, PendingFrameGate, ReaderChoicesContext, useAddressedChoices
 } from '../../frame';
 import {TableFrame} from '../../frame/TableFrame';
-import {orderedBy} from '../../ordering';
+import {columnSort} from '../../ordering';
 import {rowOrder} from '../../rowOrder';
-import {useOrderedBy, useRowOrder, useColumnShares} from '../../keptArrangement';
+import {useColumnSort, useRowOrder, useColumnShares} from '../../keptArrangement';
 import {columnShares} from '../../columnShares';
 
 export const WidenedColumnsTableBuild: FC<PropsWithChildren> = ({children}) => {
   const rows = rowOrder.writtenFrom(useRowOrder().order);
-  const ordered = useOrderedBy().ordering.map(orderedBy.writtenFrom).orElse(undefined);
+  const ordered = useColumnSort().ordering.map(columnSort.writtenFrom).orElse(undefined);
   const shares = useColumnShares().given.map(columnShares.writtenFrom).orElse(undefined);
   const addressedChoices = useAddressedChoices();
   const choices = useMemo(() => addressedChoices.map(chose => ({...chose, rows, ordered, shares})),
@@ -25,12 +25,12 @@ export const WidenedColumnsTableBuild: FC<PropsWithChildren> = ({children}) => {
     {worldBuild.of(useControls().world, {
       react: () => <WidenedColumnsTable>{children}</WidenedColumnsTable>,
       vanilla: () => <ReaderChoicesContext value={choices}><FrameSourceContext value={widenedColumnsFrame}>
-        <FrameHeardProvider>
+        <FrameReportProvider>
           <TableFrame>
             <PendingFrameGate><WidenedColumnsTable>{children}</WidenedColumnsTable></PendingFrameGate>
             <ReadyFrameGate>{children}</ReadyFrameGate>
           </TableFrame>
-        </FrameHeardProvider>
+        </FrameReportProvider>
       </FrameSourceContext></ReaderChoicesContext>
     })}
     <Explainer>

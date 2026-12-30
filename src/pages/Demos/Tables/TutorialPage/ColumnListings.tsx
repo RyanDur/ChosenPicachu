@@ -34,13 +34,13 @@ import placingSource from '@components/DragSortableTable/placing.ts?sample';
 import sortableCss from '@components/DragSortableTable/Sortable.css?sample';
 import marketReadsSource from '@components/market/marketReads.ts?sample';
 import arrangedColumnsTableSource from '../builds/ArrangedColumnsTable/ArrangedColumnsTable.tsx?sample';
-import columnsKeptSource from '../keptArrangement/useColumnsKept.ts?sample';
-import columnsTraversedSource from '../keptArrangement/useColumnsTraversed.ts?sample';
+import keptColumnsSource from '../keptArrangement/useKeptColumns.ts?sample';
+import columnTraversalSource from '../keptArrangement/useColumnTraversal.ts?sample';
 import tableBuildPath from '../builds/ArrangedColumnsTable/ArrangedColumnsTableBuild.tsx?path';
 import columnOrderPath from '../columnOrder/columnOrder.ts?path';
 import columnOrderHookPath from '../keptArrangement/useColumnOrder.ts?path';
 import landedEntryPath from '../keptArrangement/landedEntry.ts?path';
-import readerArrivedPath from '../keptArrangement/useReaderArrived.ts?path';
+import readerArrivalPath from '../keptArrangement/useReaderArrival.ts?path';
 import chosenColumnsPath from '../columnOrder/chosenColumns.ts?path';
 import choicesMessagePath from '../readerChoices/choicesMessage.ts?path';
 import choicesAppliedPath from '../readerChoices/choicesAppliedMessage.ts?path';
@@ -50,7 +50,7 @@ import addressedChoicesPath from '../frame/useAddressedChoices.ts?path';
 import frameColumnsSource from '../frame/vanilla/tableBehavior/columns.ts?sample';
 import framedColumnsSource from '../frame/vanilla/framedColumns.ts?sample';
 import frameHtml from '../builds/ArrangedColumnsTable/vanilla/arranged-columns-table.html?sample';
-import eagerSource from '../frame/vanilla/eager.ts?sample';
+import dragSortableSource from '../frame/vanilla/dragSortable.ts?sample';
 import carryPath from '../frame/vanilla/tableBehavior/carry.ts?path';
 import tableBuildCssPath from '../builds/TableBuild.css?path';
 import tableRoomCssPath from '../TableRoom.css?path';
@@ -59,7 +59,7 @@ import surfaceCssPath from '../../../../styles/surface.css?path';
 import bootSource from '../builds/ArrangedColumnsTable/vanilla/boot.ts?sample';
 import {Term} from '../Term';
 
-const livePart = tableParts.told('the-live-table-and-the-store').ordinal;
+const livePart = tableParts.overviewOf('the-live-table-and-the-store').ordinal;
 const sortMenuPart = tableTutorials.ordinalOf('menu');
 const rowPart = tableTutorials.ordinalOf('row');
 const widthPart = tableTutorials.ordinalOf('resize');
@@ -234,14 +234,15 @@ const scriptPieces: Record<World, ReactNode> = {
     </li>
     <li className="piece muted-rule-above">
       <pre className="snippet listing"><code><InkedLines label="HTML" lines={carve.between(arrangedColumnsTableSource,
-        '<Headers onColumnMoved={orderKept.moved} onColumnLanded={orderKept.landed}>',
-        '<Headers onColumnMoved={orderKept.moved} onColumnLanded={orderKept.landed}>')}/></code></pre>
+        '<Headers onColumnMoved={keptColumns.moved} onColumnLanded={keptColumns.landed}>',
+        '<Headers onColumnMoved={keptColumns.moved} onColumnLanded={keptColumns.landed}>')}/></code></pre>
       <PieceNote when="Runs each time a column changes places.">The page’s answer. When the table says a column moved,
-        the page passes the move to <code className="monospaced">orderKept.moved</code>. When the move lands, on the
-        drop or on the key, it passes the new order to <code className="monospaced">orderKept.landed</code>.</PieceNote>
+        the page passes the move to <code className="monospaced">keptColumns.moved</code>. When the move lands, on the
+        drop or on the key, it passes the new order
+        to <code className="monospaced">keptColumns.landed</code>.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(columnsKeptSource, 'export const useColumnsKept')}/></code></pre>
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(keptColumnsSource, 'export const useKeptColumns')}/></code></pre>
       <PieceNote when={'moved runs each time a column changes places, and landed when a move ends somewhere new. '
         + 'The effect runs each time the address changes, and the listener each time the reader goes Back or Forward.'}>
         The page hands each move to its store, the same one that holds the trades. When a move lands, it writes the new
@@ -255,7 +256,7 @@ const scriptPieces: Record<World, ReactNode> = {
     </li>
     <li className="piece muted-rule-above">
       <pre className="snippet listing"><code><InkedLines label="TS"
-        lines={carve.unit(columnsTraversedSource, 'export const useColumnsTraversed')}/></code></pre>
+        lines={carve.unit(columnTraversalSource, 'export const useColumnTraversal')}/></code></pre>
       <PieceNote when="Runs each time the reader goes Back or Forward.">The browser’s Back and Forward. <code
         className="monospaced">popstate</code> fires on every traversal, even one React never draws, so the page reads
         the order from the entry it lands on.</PieceNote>
@@ -281,7 +282,7 @@ const scriptPieces: Record<World, ReactNode> = {
     <CrossingPiece/>
     <li className="piece muted-rule-above">
       <pre className="snippet listing"><code><InkedLines label="TS" lines={[
-        ...carve.between(eagerSource, 'mountedTable.columnHeaders(table).forEach(th => {', '});'), lines.blank,
+        ...carve.between(dragSortableSource, 'mountedTable.columnHeaders(table).forEach(th => {', '});'), lines.blank,
         ...carve.unit(travelSource, 'const pointer = ('), lines.blank,
         ...carve.unit(arrowsSource, 'const column: Arrows')
       ]}/></code></pre>
@@ -299,7 +300,7 @@ const scriptPieces: Record<World, ReactNode> = {
         slide into their new seats.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.elided(carve.unit(eagerSource, 'const moved = (context'),
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.elided(carve.unit(dragSortableSource, 'const moved = (context'),
         'travel.eager(survey.rowUnder', '}', `// … the rows, from part ${rowPart}`)}/></code></pre>
       <PieceNote when="Runs on every move of the pointer while a header is held.">Each move of the held
         pointer. It records how far the pointer has drifted, then asks <code
@@ -310,11 +311,11 @@ const scriptPieces: Record<World, ReactNode> = {
     </li>
     <li className="piece muted-rule-above">
       <pre className="snippet listing"><code><InkedLines label="TS" lines={[
-        ...carve.between(eagerSource, 'const hand = tableStore();', 'const hand = tableStore();'), lines.blank,
-        ...carve.unit(eagerSource, 'const columnShoving = ('), lines.blank,
-        ...carve.unit(eagerSource, 'const columnTo = ('), lines.blank,
-        ...carve.unit(eagerSource, 'const columnBeside = ('), lines.blank,
-        ...carve.unit(eagerSource, 'const drop = (')
+        ...carve.between(dragSortableSource, 'const hand = tableStore();', 'const hand = tableStore();'), lines.blank,
+        ...carve.unit(dragSortableSource, 'const columnShoving = ('), lines.blank,
+        ...carve.unit(dragSortableSource, 'const columnTo = ('), lines.blank,
+        ...carve.unit(dragSortableSource, 'const columnBeside = ('), lines.blank,
+        ...carve.unit(dragSortableSource, 'const drop = (')
       ]}/></code></pre>
       <PieceNote when={'The store is built once, when the frame loads. The rest runs each time a column changes '
         + 'places, and once more when the pointer is let go.'}>When a neighbor gives
@@ -391,7 +392,7 @@ const markupPieces = <AnnotatedListing heading={listingHeadings.markup}>
       ]),
       lines.plain('</section>')
     ]}/></code></pre>
-    <PieceNote when="Never changes.">What this story adds to the HTML of part {tableParts.told('the-still-table')
+    <PieceNote when="Never changes.">What this story adds to the HTML of part {tableParts.overviewOf('the-still-table')
       .ordinal}. The table gets <code className="monospaced">sortable</code>, and <code
       className="monospaced">data-drag-sortable</code>, which tells the script this table’s columns move. <code
       className="monospaced">hide</code> says the carried column leaves nothing behind in its place, and <code
@@ -414,14 +415,14 @@ const sharedCode = [arrangementSource, marketReadsSource, liftSource, surveySour
 const workingCode: Record<World, readonly string[]> = {
   react: [...[...sharedCode, tableSource, ownSizesSource, measuresSource, draggableColumnSource].map(({path}) => path),
     selfMeasuresPath, selfMeasuredPath, tableMeasuresPath, tableNowPath, arrangedTableSource.path,
-    tableStatePath, reducerPath, arrangedColumnsTableSource.path, tableBuildPath, columnsKeptSource.path,
-    columnOrderHookPath, columnOrderPath, landedEntryPath, readerArrivedPath, columnsTraversedSource.path,
+    tableStatePath, reducerPath, arrangedColumnsTableSource.path, tableBuildPath, keptColumnsSource.path,
+    columnOrderHookPath, columnOrderPath, landedEntryPath, readerArrivalPath, columnTraversalSource.path,
     ...[rowSource, headersSource, placingSource, reportSource, sortableCss].map(({path}) => path),
     tableBuildCssPath, tableRoomCssPath, tickingCssPath],
   vanilla: [...[...sharedCode, ownSizesSource, byNameSource, surveyedTableSource].map(({path}) => path),
-    eagerSource.path, carryPath, bootSource.path, framedColumnsSource.path,
+    dragSortableSource.path, carryPath, bootSource.path, framedColumnsSource.path,
     chosenColumnsPath, choicesMessagePath, choicesAppliedPath, columnsMovedPath, tableBuildPath, tableFramePath,
-    columnOrderHookPath, landedEntryPath, columnsTraversedSource.path, addressedChoicesPath,
+    columnOrderHookPath, landedEntryPath, columnTraversalSource.path, addressedChoicesPath,
     columnOrderPath, frameColumnsSource.path,
     reportSource.path, sortableCss.path, tableBuildCssPath, tableRoomCssPath, tickingCssPath, frameHtml.path,
     surfaceCssPath]

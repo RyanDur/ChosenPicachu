@@ -3,7 +3,7 @@ import {empty, Maybe, maybe, nothing, some} from '@ryandur/sand';
 import type {OldLinks} from '../../oldLinks';
 import type {DecodedChoices} from '@navigation/searchParams';
 import {stations} from '../../headings';
-import {Asked, retiredTableChoices} from './retiredTableChoices';
+import {RetiredTableChoices, retiredTableChoices} from './retiredTableChoices';
 import {tableTutorials, Tutorial, TablePart, tableParts} from '../partPages';
 import {livingStories} from './livingStories';
 
@@ -27,7 +27,7 @@ const stationed = new Map<string, StationPlace>([
   ['#features-asked-for', theSlicesHeading]
 ]);
 
-const pageForNamedTutorial = (asked: Asked, hash: string): Maybe<Path> => {
+const pageForNamedTutorial = (asked: RetiredTableChoices, hash: string): Maybe<Path> => {
   const kept = stationed.has(hash) ? '' : tableTutorials.fragmentKept(hash);
   return asked.tutorial
     .mBind(name => tableTutorials.called(name, hash, asked.openedStories))
@@ -44,7 +44,7 @@ const pageForFragment = (hash: string): Maybe<string> =>
 const placeForStation = (hash: string): Maybe<Path> =>
   maybe(stationed.get(hash)).map(({pathname, hash: place}) => arrivingAt(place)(pathname));
 
-const pageForNamedStory = (asked: Asked, pathname: string, hash: string): Maybe<string> =>
+const pageForNamedStory = (asked: RetiredTableChoices, pathname: string, hash: string): Maybe<string> =>
   maybe(asked.namedStories.find(story => tellers.has(story)))
     .mBind(first => empty(hash) ? pageTelling(first) : maybe(pathname));
 

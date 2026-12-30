@@ -2,7 +2,7 @@ import {maybe} from '@ryandur/sand';
 import {survey} from '@components/DragSortableTable/model';
 import {MountedTable, mountedTable} from './tableState';
 import {orders} from './orders';
-import {keepingFocus} from './focus';
+import {keepingFocus} from './keepingFocus';
 import {columnWidths} from './resize';
 
 const shown = (table: HTMLTableElement): string[] => mountedTable.columnHeaders(table).map(mountedTable.columnOfHeader);

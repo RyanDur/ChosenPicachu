@@ -6,7 +6,7 @@ import type {Place} from '@navigation/searchParams';
 
 export type TablePart = keyof typeof tablePartListings;
 
-type Told = {
+type PartOverview = {
   name: string;
   says: string;
   ordinal: number;
@@ -42,7 +42,7 @@ const placeOf = (part: TablePart): PartPlace =>
   ({title: numbered(ordinalOf(part), titles[part]), to: addressOf(part)});
 
 export const tableParts = {
-  told: (part: TablePart): Told => ({
+  overviewOf: (part: TablePart): PartOverview => ({
     name: titles[part],
     ordinal: ordinalOf(part),
     says: tablePartListings[part].description

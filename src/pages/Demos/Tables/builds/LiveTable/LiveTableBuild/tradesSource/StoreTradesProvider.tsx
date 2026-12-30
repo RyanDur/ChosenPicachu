@@ -1,7 +1,7 @@
 import {FC, PropsWithChildren} from 'react';
 import {useMarketRead} from '@components/market/Trading';
-import {tradesHeld} from '../../../../tradesHeld';
-import {TradesHeldContext} from './tradesHeldContext';
+import {tradesReport} from '../../../../tradesReport';
+import {TradesReportContext} from './tradesReportContext';
 
 export const StoreTradesProvider: FC<PropsWithChildren> = ({children}) =>
-  <TradesHeldContext value={useMarketRead(tradesHeld.of)}>{children}</TradesHeldContext>;
+  <TradesReportContext value={useMarketRead(tradesReport.of)}>{children}</TradesReportContext>;

@@ -80,7 +80,7 @@ const OrderedRowsExhibit: FC = () =>
   </Exhibit>;
 
 const BuiltStoresNote: FC = () => {
-  const {ordinal, name} = tableParts.told('the-live-table-and-the-store');
+  const {ordinal, name} = tableParts.overviewOf('the-live-table-and-the-store');
   return <p className="paragraph">
     This tutorial starts with two stores already built. Part {ordinal} of the tables tab,
     “<DemoLink to={tableParts.addressOf('the-live-table-and-the-store')}>{name}</DemoLink>”, builds the page’s store,

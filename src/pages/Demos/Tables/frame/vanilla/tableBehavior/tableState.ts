@@ -14,12 +14,12 @@ export type MountedTable = {
   lanes: ReadonlyMap<string, HTMLTableRowElement>;
 };
 
-export type Given = {
+export type TableSource = {
   readonly columns: () => readonly TableColumn<Labeled>[];
   readonly rows: () => readonly Measures[];
 };
 
-export type Reconcile = (before: readonly TableColumn<Labeled>[]) => void;
+export type Reconciler = (before: readonly TableColumn<Labeled>[]) => void;
 
 const columnOfHeader = (th: Element): string => maybe(th.getAttribute('data-column')).either(
   column => column,

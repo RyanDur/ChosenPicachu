@@ -1,3 +1,3 @@
-export {orderedBy} from './orderedBy';
-export {orderedByMessage} from './orderedByMessage';
-export type {OrderedBy} from './orderedByMessage';
+export {columnSort} from './columnSort';
+export {columnSortMessage} from './columnSortMessage';
+export type {ColumnSorted} from './columnSortMessage';

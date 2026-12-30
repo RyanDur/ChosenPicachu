@@ -8,7 +8,7 @@ import liveHtml from '../LiveTable/vanilla/live-table.html?raw';
 import {liveFill} from '../LiveTable/vanilla';
 import {stillTable} from '../StillTable/__test_support/stillTable';
 import {ticked} from '../../__test_support/ticked';
-import {TradesHeld, tradesHeldMessage} from '../../tradesHeld';
+import {TradesReport, tradesHeldMessage} from '../../tradesReport';
 
 const now = 1700000000000;
 const refusal = 'The market didn’t answer. Reload to try again.';
@@ -151,7 +151,7 @@ describe('the live frame', () => {
   });
 
   describe('what it tells its page', () => {
-    const reports: TradesHeld[] = [];
+    const reports: TradesReport[] = [];
     const hearing = ({data}: MessageEvent): void => {
       tradesHeldMessage.heard(data).map(held => reports.push(held));
     };

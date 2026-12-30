@@ -6,12 +6,12 @@ import {marketReads} from '@components/market';
 import {cells} from '@components/market/lookbacks';
 import {useMarketRead} from '@components/market/Trading';
 import {DirectionWord} from '../DirectionWord';
-import {useColumnsKept} from '../../keptArrangement';
+import {useKeptColumns} from '../../keptArrangement';
 import '../TableBuild.css';
 import '../Ticking.css';
 
 export const ArrangedColumnsTable: FC<PropsWithChildren> = ({children}) => {
-  const orderKept = useColumnsKept();
+  const keptColumns = useKeptColumns();
   const rows = useMarketRead(marketReads.rowsInLookbackOrder);
   const sortable = useArrangedTable(useMarketRead(marketReads.columnsAsMoved), cells.seated(rows));
   return <DragSortableProvider value={sortable}>
@@ -19,7 +19,7 @@ export const ArrangedColumnsTable: FC<PropsWithChildren> = ({children}) => {
       <Table id="live-aggregations">
         <caption className="off-screen">Live totals by lookback</caption>
         <thead>
-          <Headers onColumnMoved={orderKept.moved} onColumnLanded={orderKept.landed}>
+          <Headers onColumnMoved={keptColumns.moved} onColumnLanded={keptColumns.landed}>
             <Column column="lookback" className="lookback"/>
             <DraggableColumn column="trades" className="trades numbers-lined-up"/>
             <DraggableColumn column="buys" className="buys numbers-lined-up"/>

@@ -1,12 +1,12 @@
 import {KeyboardEvent, MouseEvent} from 'react';
 import {classes} from '@components';
 import {Measures, NumberName} from '@components/market/lookbacks';
-import {numberCells, Pressing, pressedNumber} from '../../pressedNumber';
+import {numberCells, CellPress, pressedNumber} from '../../pressedNumber';
 import {usePressedNumber} from './usePressedNumber';
 
 export const useNumberCells = () => {
   const {pressed, inTheAddress, press} = usePressedNumber();
-  const pressing = (): Pressing => ({pressed: inTheAddress(), press});
+  const pressing = (): CellPress => ({pressed: inTheAddress(), press});
   const cellFor = ({lookback}: Measures, measure: NumberName) => {
     const number = {lookback: lookback.key, measure};
     return {

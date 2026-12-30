@@ -33,21 +33,21 @@ import arrangedRowsTableSource from '../builds/ArrangedRowsTable/ArrangedRowsTab
 import bootSource from '../builds/ArrangedRowsTable/vanilla/boot.ts?sample';
 import frameHtml from '../builds/ArrangedRowsTable/vanilla/arranged-rows-table.html?sample';
 import tableBuildPath from '../builds/ArrangedRowsTable/ArrangedRowsTableBuild.tsx?path';
-import rowsKeptSource from '../keptArrangement/useRowsKept.ts?sample';
-import rowsTraversedPath from '../keptArrangement/useRowsTraversed.ts?path';
+import keptRowsSource from '../keptArrangement/useKeptRows.ts?sample';
+import rowTraversalPath from '../keptArrangement/useRowTraversal.ts?path';
 import rowOrderHookPath from '../keptArrangement/useRowOrder.ts?path';
 import rowOrderPath from '../rowOrder/rowOrder.ts?path';
 import chosenRowsPath from '../rowOrder/chosenRows.ts?path';
 import rowsMovedPath from '../rowOrder/rowsMovedMessage.ts?path';
-import eagerSource from '../frame/vanilla/eager.ts?sample';
-import frameGripSource from '../frame/vanilla/tableBehavior/grip.ts?sample';
+import dragSortableSource from '../frame/vanilla/dragSortable.ts?sample';
+import frameRowGripSource from '../frame/vanilla/tableBehavior/rowGrip.ts?sample';
 import frameRowsSource from '../frame/vanilla/tableBehavior/rows.ts?sample';
-import focusPath from '../frame/vanilla/tableBehavior/focus.ts?path';
+import keepingFocusPath from '../frame/vanilla/tableBehavior/keepingFocus.ts?path';
 import carryPath from '../frame/vanilla/tableBehavior/carry.ts?path';
 import keyOfLookbackPath from '../frame/vanilla/keyOfLookbackNamed.ts?path';
 import framedRowOrderSource from '../frame/vanilla/framedRowOrder.ts?sample';
 
-const livePart = tableParts.told('the-live-table-and-the-store').ordinal;
+const livePart = tableParts.overviewOf('the-live-table-and-the-store').ordinal;
 const columnPart = tableTutorials.ordinalOf('column');
 const sortMenuPart = tableTutorials.ordinalOf('menu');
 const resizePart = tableTutorials.ordinalOf('resize');
@@ -210,7 +210,7 @@ const scriptPieces: Record<World, ReactNode> = {
       <pre className="snippet listing"><code><InkedLines label="TS" lines={[
         ...carve.elided(carve.between(arrangedRowsTableSource, '<Body onRowMoved', '</Body>'),
           '<Cell column="trades"', '</Row>', '{/* … one Cell for each measure */}'), lines.blank,
-        ...carve.between(rowsKeptSource, 'moved: ({row, to, standing}', 'landed: ({standing: landing}')
+        ...carve.between(keptRowsSource, 'moved: ({row, to, standing}', 'landed: ({standing: landing}')
       ]}/></code></pre>
       <PieceNote when={'The body is drawn each time the rows change. moved runs each time a row changes places, and ' +
         'landed when a move ends in a new place.'}>The body, and the page’s answer. The table draws one <code
@@ -228,8 +228,8 @@ const scriptPieces: Record<World, ReactNode> = {
     {crossingPiece}
     <li className="piece muted-rule-above">
       <pre className="snippet listing"><code><InkedLines label="TS" lines={[
-        ...carve.unit(frameGripSource, 'const gripping = ('), lines.blank,
-        ...carve.unit(frameGripSource, 'export const rowGrip = (')
+        ...carve.unit(frameRowGripSource, 'const gripping = ('), lines.blank,
+        ...carve.unit(frameRowGripSource, 'export const rowGrip = (')
       ]}/></code></pre>
       <PieceNote when="Runs once for each grip, when the page’s script starts.">Wires each grip. <code
         className="monospaced">rowGrip</code> finds the grip’s row with <code
@@ -241,9 +241,9 @@ const scriptPieces: Record<World, ReactNode> = {
     </li>
     <li className="piece muted-rule-above">
       <pre className="snippet listing"><code><InkedLines label="TS" lines={[
-        ...carve.elided(carve.unit(eagerSource, 'const moved = (context'), 'travel.eager(survey.columnUnder',
+        ...carve.elided(carve.unit(dragSortableSource, 'const moved = (context'), 'travel.eager(survey.columnUnder',
           '} else if', `// … the columns, from part ${columnPart}`), lines.blank,
-        ...carve.unit(eagerSource, 'const rowBeside = ('), lines.blank,
+        ...carve.unit(dragSortableSource, 'const rowBeside = ('), lines.blank,
         ...carve.unit(bootSource, "table.addEventListener('row-moved'")
       ]}/></code></pre>
       <PieceNote when={'moved runs on every move of the pointer while a grip is held, and rowBeside each time a ' +
@@ -316,12 +316,12 @@ const workingCode: Record<World, readonly string[]> = {
   react: [...sharedCode, rowGripSource.path, rowHeaderSource.path, selfMeasuredPath, tableMeasuresPath,
     selfMeasuresSource.path,
     ownSizesPath, measuresSource.path, tablePath, bodyPath, arrangedRowsTableSource.path,
-    tableBuildPath, rowsKeptSource.path, rowOrderHookPath, rowOrderPath, rowsTraversedPath, reportSource.path,
+    tableBuildPath, keptRowsSource.path, rowOrderHookPath, rowOrderPath, rowTraversalPath, reportSource.path,
     rowGripCss.path, sortableCssPath],
   vanilla: [...sharedCode, ownSizesPath, byNamePath, surveyedTableSource.path,
-    frameGripSource.path, carryPath, eagerSource.path,
+    frameRowGripSource.path, carryPath, dragSortableSource.path,
     bootSource.path, keyOfLookbackPath,
-    frameRowsSource.path, focusPath, framedRowOrderSource.path, chosenRowsPath, rowsMovedPath, tableBuildPath,
+    frameRowsSource.path, keepingFocusPath, framedRowOrderSource.path, chosenRowsPath, rowsMovedPath, tableBuildPath,
     rowOrderHookPath, rowOrderPath, reportSource.path, rowGripCss.path, sortableCssPath, frameHtml.path]
 };
 

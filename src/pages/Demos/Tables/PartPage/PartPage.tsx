@@ -28,7 +28,7 @@ const opensTheTab = (part: TablePart): boolean => part === tableParts.inOrder[0]
 
 export const PartPage: FC = () => {
   const part = useShownTablePart();
-  const {name, ordinal} = tableParts.told(part);
+  const {name, ordinal} = tableParts.overviewOf(part);
   const {previous, next} = tablesBookNeighbors.of(part);
   const place = `${demoTab.names[Tabs.tables]} · part ${ordinal} of ${tablesBook.inTheBook}`;
   const headingId = tableParts.headingIdOf(part);

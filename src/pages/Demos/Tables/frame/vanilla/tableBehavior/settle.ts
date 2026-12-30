@@ -7,11 +7,11 @@ const columnCells = (mounted: MountedTable, column: string): HTMLTableCellElemen
   return [...mounted.table.rows].map(row => row.cells[at]);
 };
 
-type Toward = ColumnShove['toward'] | RowShove['toward'];
+type ShoveDirection = ColumnShove['toward'] | RowShove['toward'];
 
-type Motion = 'carried' | 'settling' | `shoved-${Toward}`;
+type Motion = 'carried' | 'settling' | `shoved-${ShoveDirection}`;
 
-const shoveOf: {[T in Toward]: `shoved-${T}`} = {start: 'shoved-start', end: 'shoved-end', up: 'shoved-up', down: 'shoved-down'};
+const shoveOf: {[T in ShoveDirection]: `shoved-${T}`} = {start: 'shoved-start', end: 'shoved-end', up: 'shoved-up', down: 'shoved-down'};
 const shoves = Object.values(shoveOf);
 const traces: readonly Motion[] = ['settling', ...shoves];
 const motions: readonly Motion[] = ['carried', ...traces];

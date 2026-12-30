@@ -4,7 +4,7 @@ import {
 } from '@components/market/__test_support';
 import {vanillaFrame} from '../__test_support';
 import {blurFocusOnMoves} from '@__test_support/focus';
-import {orderedByMessage} from '../../ordering';
+import {columnSortMessage} from '../../ordering';
 import {rowsMovedMessage} from '../../rowOrder';
 import {rowsFactsMessage, type RowsFacts} from '../../tableFacts';
 import orderedRowsHtml from '../../builds/OrderedRowsTable/vanilla/ordered-rows-table.html?raw';
@@ -360,7 +360,7 @@ describe('the rows the reader arranged in the frame table', () => {
   const lastRowsFacts = (): RowsFacts => rowsFactsHeard[rowsFactsHeard.length - 1];
   const hearing = ({data}: MessageEvent): void => {
     rowsMovedMessage.heard(data).map(rows => rowsMoved.push(rows));
-    orderedByMessage.heard(data).map(ordering =>
+    columnSortMessage.heard(data).map(ordering =>
       orderingsTold.push(ordering.map(({column, direction}) => `${column}, ${direction}`).orElse('none')));
     rowsFactsMessage.heard(data).map(facts => rowsFactsHeard.push(facts));
   };

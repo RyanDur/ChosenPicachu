@@ -7,7 +7,7 @@ import {livingStories} from './livingStories';
 const tutorial = 'tut';
 const openedStories = 'sort';
 
-export type Asked = {
+export type RetiredTableChoices = {
   readonly tutorial: Maybe<string>;
   readonly openedStories: readonly string[];
   readonly namedStories: readonly string[];
@@ -15,7 +15,7 @@ export type Asked = {
 
 const listed = (value?: string): string[] => maybe(value).orElse('').split(',');
 
-const askedIn = (decoded: DecodedChoices): Asked => ({
+const askedIn = (decoded: DecodedChoices): RetiredTableChoices => ({
   tutorial: maybe(decoded[tutorial]),
   openedStories: listed(decoded[openedStories]),
   namedStories: listed(decoded[livingStories.param])

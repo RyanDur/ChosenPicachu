@@ -1,2 +1,2 @@
 export {TradePath} from './TradePath';
-export {tradePathSaid} from './tradePathSaid';
+export {tradePathSteps} from './tradePathSteps';
