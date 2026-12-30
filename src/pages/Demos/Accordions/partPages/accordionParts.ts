@@ -2,7 +2,7 @@ import {Maybe, maybe} from '@ryandur/sand';
 import {accordionPartListings} from './accordionPartListings';
 import {Tabs, demoTab} from '@pages/Demos/tab';
 import type {Place} from '@navigation/searchParams';
-import type {Language} from '@pages/Demos/PartsLayout';
+import type {Language, PartsEntry} from '@pages/Demos/PartsLayout';
 
 export type AccordionPart = keyof typeof accordionPartListings;
 
@@ -28,16 +28,14 @@ const titles: Record<BookPart, string> = {
 
 type HeadedPart = {heading: BookPart; languages: readonly Language[]};
 
-type Told = {heading: BookPart; name: string; ordinal: number; says: string};
-
-type Listed = Place & {title: string; says: string; languages: readonly Language[]};
+type PartOverview = {heading: BookPart; name: string; ordinal: number; says: string};
 
 type AccordionParts = {
-  told: (part: AccordionPart) => Told;
+  overviewOf: (part: AccordionPart) => PartOverview;
   addressOf: (part: AccordionPart) => string;
   shownAt: (pathname: string) => Maybe<AccordionPart>;
   whereIs: (heading: BookPart) => Place;
-  listed: (heading: BookPart) => Listed;
+  entryOf: (heading: BookPart) => PartsEntry;
   titleOf: (heading: BookPart) => string;
   numbered: (heading: BookPart) => string;
   previousOf: (part: AccordionPart) => Maybe<BookPart>;
@@ -45,7 +43,7 @@ type AccordionParts = {
   inTheBook: number;
 };
 
-const listings: Record<AccordionPart, HeadedPart> = {
+const headedParts: Record<AccordionPart, HeadedPart> = {
   'a-box-remembers-the-fold': {heading: 'remembers-heading', languages: ['HTML', 'CSS']},
   'the-max-height-guess': {heading: 'max-height-guess-heading', languages: ['HTML', 'CSS']},
   'the-measured-height': {heading: 'measured-heading', languages: ['HTML', 'CSS', 'JavaScript']},
@@ -53,7 +51,7 @@ const listings: Record<AccordionPart, HeadedPart> = {
   'how-a-sliding-fold-moves': {heading: 'motion-heading', languages: ['CSS']}
 };
 
-const htmlAlone: Pick<Listed, 'says' | 'languages'> = {
+const htmlAlone: Pick<PartsEntry, 'says' | 'languages'> = {
   says: 'The browser shows and hides a details element’s text and remembers whether it is open, with no CSS and no script.',
   languages: ['HTML']
 };
@@ -65,25 +63,25 @@ const addressOf = (part: AccordionPart): string => `${tabAddress}${part}/`;
 const placeOf = (heading: BookPart): number => bookParts.indexOf(heading);
 
 const neighborOf = (part: AccordionPart, step: number): Maybe<BookPart> =>
-  maybe(bookParts[placeOf(listings[part].heading) + step]);
+  maybe(bookParts[placeOf(headedParts[part].heading) + step]);
 
-const isPart = (name: string): name is AccordionPart => Object.keys(listings).includes(name);
+const isPart = (name: string): name is AccordionPart => Object.keys(headedParts).includes(name);
 
-const parts = Object.keys(listings).filter(isPart);
+const parts = Object.keys(headedParts).filter(isPart);
 
 const partWith = (heading: BookPart): Maybe<AccordionPart> =>
-  maybe(parts.find(part => listings[part].heading === heading));
+  maybe(parts.find(part => headedParts[part].heading === heading));
 
 const whereIs = (heading: BookPart): Place =>
   partWith(heading).either(
     part => ({to: addressOf(part)}),
     () => ({to: tabAddress, heading}));
 
-const listed = (heading: BookPart): Listed => ({
+const entryOf = (heading: BookPart): PartsEntry => ({
   ...whereIs(heading),
-  title: titles[heading],
+  name: titles[heading],
   ...partWith(heading).either(
-    part => ({says: accordionPartListings[part].description, languages: listings[part].languages}),
+    part => ({says: accordionPartListings[part].description, languages: headedParts[part].languages}),
     () => htmlAlone)
 });
 
@@ -93,8 +91,8 @@ const partAt = (pathname: string): Maybe<AccordionPart> => {
 };
 
 export const accordionParts: AccordionParts = {
-  told: part => {
-    const {heading} = listings[part];
+  overviewOf: part => {
+    const {heading} = headedParts[part];
     return {
       heading,
       name: titles[heading],
@@ -105,7 +103,7 @@ export const accordionParts: AccordionParts = {
   addressOf,
   shownAt: partAt,
   whereIs,
-  listed,
+  entryOf,
   titleOf: heading => titles[heading],
   numbered: heading => `${placeOf(heading) + 1}. ${titles[heading]}`,
   previousOf: part => neighborOf(part, -1),
