@@ -4,7 +4,7 @@ import {dragSort, dragSortChange, DragSortContext, crossing} from '../dragSort';
 import {itemSlide} from '../itemSlide';
 import {dropTarget} from './items';
 import {SortableItem} from './items/SortableItem';
-import '../SortableList.css';
+import './SortableList.css';
 
 type Props = {
   list: Set<string>;

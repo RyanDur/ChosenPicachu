@@ -11,7 +11,6 @@ import {dropReading} from './dropReading';
 import '@pages/Demos/LittleWindow.css';
 import '../../DragExhibit.css';
 import '../../LeftBehind.css';
-import '../../SortableList.css';
 
 const hoveredNeighbor = ({clientX, currentTarget}: DragEvent<HTMLElement>, drawnAt: number) => {
   const {left, width} = currentTarget.getBoundingClientRect();
