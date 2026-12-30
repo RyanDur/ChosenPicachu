@@ -1,7 +1,7 @@
 import {TestApp} from '@__test_support/TestApp';
 import {FC} from 'react';
 import {render} from '@testing-library/react';
-import {appAddress} from '@__test_support/address';
+import {appAddress} from '@__test_support/appAddress';
 import * as schema from 'schemawax';
 import {useDecodedSearchParams} from '@navigation/searchParams';
 import {numberParam} from '../numberParam';

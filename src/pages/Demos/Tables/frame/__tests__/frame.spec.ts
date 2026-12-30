@@ -3,7 +3,7 @@ import {
   broadcast, Feed, hangUpEveryFeed, listeningFeed, tradeFrame, feedIsSubscribed
 } from '@components/market/__test_support';
 import {vanillaFrame} from '../__test_support';
-import {blurFocusOnMoves} from '@__test_support/focus';
+import {blurFocusOnMoves} from '@__test_support/blurFocusOnMoves';
 import {columnSortMessage} from '../../ordering';
 import {rowsMovedMessage} from '../../rowOrder';
 import {rowsFactsMessage, type RowsFacts} from '../../tableFacts';

@@ -1,7 +1,7 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
-import {appAddress} from '@__test_support/address';
-import {outOfReadingOrder} from '@__test_support/readingOrder';
+import {appAddress} from '@__test_support/appAddress';
+import {readingOrder} from '@__test_support/readingOrder';
 import {chartPageAt, demosPage, demosAt} from '@pages/Demos/__test_support';
 import {partsPanel} from '@pages/Demos/PartsLayout/PartsPanel/__test_support/partsPanel';
 import {feedIsSubscribed, listeningFeed} from '@components/market/__test_support';
@@ -41,7 +41,7 @@ describe('the charts parts list', () => {
 
     const panel = await partsPanel.list();
 
-    expect(outOfReadingOrder([await chartDesk.size(), panel, await chartDrawingPart.opening()])).toEqual([]);
+    expect(readingOrder.breaks([await chartDesk.size(), panel, await chartDrawingPart.opening()])).toEqual([]);
   });
 
   test('should count its five parts alone on its tab, with no time', async () => {

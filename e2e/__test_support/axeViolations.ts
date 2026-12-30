@@ -10,7 +10,7 @@ export type Finding = {
   readonly sample?: string;
 };
 
-export const violationsOf = ({violations}: Results): Finding[] => violations.map(violation => ({
+export const axeViolations = ({violations}: Results): Finding[] => violations.map(violation => ({
   id: violation.id,
   impact: violation.impact,
   nodes: violation.nodes.length,

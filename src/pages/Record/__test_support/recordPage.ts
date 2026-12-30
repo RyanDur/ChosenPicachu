@@ -1,8 +1,8 @@
 import {is, maybe, not} from '@ryandur/sand';
 import {isInaccessible, screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import {itemHeadedBy} from '@__test_support/headedItem';
-import {paragraphOpening} from '@__test_support/paragraph';
+import {headedItem} from '@__test_support/headedItem';
+import {paragraphs} from '@__test_support/paragraphs';
 import {siteLinks} from '@__test_support/siteLinks';
 
 const research = (): HTMLElement => screen.getByRole('region', {name: 'The research'});
@@ -11,11 +11,11 @@ const story = (name: string): HTMLElement => screen.getByRole('region', {name});
 const epigraphOf = (name: string): HTMLElement => within(story(name)).getByRole('figure');
 const storyMoments = (name: string): HTMLElement => within(story(name)).getByRole('list', {name: `${name}, the moments it rests on`});
 const pressFullerStory = async (title: string): Promise<void> =>
-  userEvent.click(within(itemHeadedBy('the timeline', title)).getByText('the fuller story'));
+  userEvent.click(within(headedItem('the timeline', title)).getByText('the fuller story'));
 const timeline = (): HTMLElement => screen.getByRole('list', {name: 'the timeline'});
 const shelvedWorks = (): HTMLElement[] => within(research()).getAllByRole('listitem', {hidden: true});
 const momentLinkUnder = (heading: string, title: string, name: string): HTMLElement =>
-  within(itemHeadedBy(heading, title)).getByRole('link', {name, hidden: true});
+  within(headedItem(heading, title)).getByRole('link', {name, hidden: true});
 
 export const recordPage = {
   arrived: (): Promise<HTMLElement> => screen.findByRole('region', {name: 'The research'}),
@@ -24,7 +24,7 @@ export const recordPage = {
   momentsTold: async (): Promise<string | undefined> =>
     maybe(/one sentence said ([a-z-]+) ways/.exec((await screen.findByText(/one sentence said/)).textContent))
       .map(said => said[1]).orElse(undefined),
-  paragraphOpening,
+  paragraphOpening: paragraphs.opening,
   argument: (): HTMLElement => screen.getByText(/^The home page says what each language is for/),
   parts: (): HTMLElement => screen.getByText(/^The page supports that in four parts/),
   openingQuotation: (): HTMLElement => screen.getByText(/a web of nodes in which the user can browse at will/),
@@ -74,14 +74,14 @@ export const recordPage = {
   momentLink: (title: string, name: string): HTMLElement => momentLinkUnder('the timeline', title, name),
   momentLinkUnder,
   momentLinksUnder: (heading: string, title: string, name: string): HTMLElement[] =>
-    within(itemHeadedBy(heading, title)).getAllByRole('link', {name, hidden: true}),
+    within(headedItem(heading, title)).getAllByRole('link', {name, hidden: true}),
   followFromMoment: async (title: string, name: string): Promise<void> => {
     await pressFullerStory(title);
-    await userEvent.click(within(itemHeadedBy('the timeline', title)).getByRole('link', {name}));
+    await userEvent.click(within(headedItem('the timeline', title)).getByRole('link', {name}));
   },
   followFromMomentInYear: async (year: string, title: string, name: string): Promise<void> => {
     await pressFullerStory(year);
-    await userEvent.click(within(itemHeadedBy('the timeline', title)).getByRole('link', {name}));
+    await userEvent.click(within(headedItem('the timeline', title)).getByRole('link', {name}));
   },
   momentsOf: (year: string): (string | null)[][] => within(screen.getByRole('list', {name: year})).getAllByRole('listitem').map(moment => [
     within(moment).getByRole('time').getAttribute('datetime'),
@@ -95,7 +95,7 @@ export const recordPage = {
   tabOn: (): Promise<void> => userEvent.tab(),
   firstLinkOf: (paragraph: HTMLElement): HTMLElement => within(paragraph).getAllByRole('link')[0],
   tabStopsIn: async (story: string): Promise<Element[]> => {
-    const told = itemHeadedBy('the timeline', story);
+    const told = headedItem('the timeline', story);
     const reached: Element[] = [];
     within(told).getAllByRole('link')[0].focus();
     while (document.activeElement && told.contains(document.activeElement)) {

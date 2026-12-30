@@ -1,7 +1,7 @@
 import {render, waitFor} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
-import {appAddress} from '@__test_support/address';
-import {blurFocusOnMoves} from '@__test_support/focus';
+import {appAddress} from '@__test_support/appAddress';
+import {blurFocusOnMoves} from '@__test_support/blurFocusOnMoves';
 import {standInTradeHistory} from '@__test_support/standInTradeHistory';
 import {demosAt} from '@pages/Demos/__test_support';
 import {broadcast, listeningFeed, tradeFrame} from '@components/market/__test_support';

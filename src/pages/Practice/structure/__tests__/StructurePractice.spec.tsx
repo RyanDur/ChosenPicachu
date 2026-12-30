@@ -77,11 +77,11 @@ describe('the Structure practice tab', () => {
     expect(practicePage.linkUnder('The styles-off test', /^“Tests find what a reader finds/)).toHaveAttribute('href', repository.file('.claude/rules/tests.md'));
   });
 
-  test('should send outOfReadingOrder to its file', async () => {
+  test('should send readingOrder.breaks to its file', async () => {
     render(<TestApp at={practicePage.address('structure')}/>);
     await practicePage.arrivedOn('Structure');
 
-    expect(practicePage.linkUnder('The styles-off test', 'outOfReadingOrder'))
+    expect(practicePage.linkUnder('The styles-off test', 'readingOrder.breaks'))
       .toHaveAttribute('href', repository.file('src/__test_support/readingOrder.ts'));
   });
 

@@ -1,6 +1,6 @@
 import {waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
-import {appAddress} from '@__test_support/address';
+import {appAddress} from '@__test_support/appAddress';
 import {FreshBrowser} from '@__test_support/freshBrowser';
 import {chessGame} from '../../../ChessGame/__test_support/chessGame';
 import {chessDashboard} from '../../../ChessClub/ChessDashboard/__test_support/chessDashboard';

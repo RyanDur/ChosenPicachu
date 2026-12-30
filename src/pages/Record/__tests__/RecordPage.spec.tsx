@@ -1,13 +1,13 @@
 import {TestApp} from '@__test_support/TestApp';
-import {itemHeadedBy} from '@__test_support/headedItem';
+import {headedItem} from '@__test_support/headedItem';
 import {render, waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
-import {outOfReadingOrder} from '@__test_support/readingOrder';
+import {readingOrder} from '@__test_support/readingOrder';
 import {recordPage} from '@pages/Record/__test_support/recordPage';
 import {homePage} from '@pages/Home/__test_support/homePage';
 import {maybe, not} from '@ryandur/sand';
 import {practicePage} from '@pages/Practice/__test_support/practicePage';
-import {appAddress} from '@__test_support/address';
+import {appAddress} from '@__test_support/appAddress';
 import {Route} from 'react-router';
 import {RecordFooter} from '@pages/Record/RecordFooter';
 import {demosAt} from '@pages/Demos/__test_support';
@@ -133,7 +133,7 @@ describe('the 2013 moment', () => {
   test('should send the reader to the 2010 moment for the single-page application\'s shape', async () => {
     await recordPage.followFromMoment('Someone needs components', 'the 2010 moment');
 
-    await waitFor(() => expect(itemHeadedBy('the timeline', 'The application needs a frame')).toHaveFocus());
+    await waitFor(() => expect(headedItem('the timeline', 'The application needs a frame')).toHaveFocus());
   });
 
 });
@@ -593,7 +593,7 @@ describe('the record', () => {
   test('should carry the 2007 moment’s reader on to the 2011 moment’s tests, with focus there', async () => {
     await recordPage.followFromMoment('The defaults need to agree', 'the 2011 moment');
 
-    await waitFor(() => expect(itemHeadedBy('the timeline', 'The specification needs its tests')).toHaveFocus());
+    await waitFor(() => expect(headedItem('the timeline', 'The specification needs its tests')).toHaveFocus());
   });
 
   test('should link Sass’s variable to its documentation', () => {
@@ -619,7 +619,7 @@ describe('the record', () => {
   test('should carry the 2017 moment’s reader back to the 2013 moment’s components, with focus there', async () => {
     await recordPage.followFromMoment('The constants need a home', 'The 2013 moment');
 
-    await waitFor(() => expect(itemHeadedBy('the timeline', 'Someone needs components')).toHaveFocus());
+    await waitFor(() => expect(headedItem('the timeline', 'Someone needs components')).toHaveFocus());
   });
 
   test('should link the percentage width to the CSS1 test suite’s test5526c', () => {
@@ -631,7 +631,7 @@ describe('the record', () => {
   });
 
   test('should tell the concert after the timeline closes and before the Record’s footer', () => {
-    expect(outOfReadingOrder([
+    expect(readingOrder.breaks([
       recordPage.paragraphOpening(/^Read the titles again/),
       recordPage.concert(),
       recordPage.paragraphOpening(/^The Record ends here, and the practice begins/)
@@ -641,11 +641,11 @@ describe('the record', () => {
   test('should land the concert’s reader on the 1996 moment, with focus there', async () => {
     await recordPage.followConcertLink('the 1996 moment');
 
-    await waitFor(() => expect(itemHeadedBy('1996', 'The pages need to look the same')).toHaveFocus());
+    await waitFor(() => expect(headedItem('1996', 'The pages need to look the same')).toHaveFocus());
   });
 
   test('should open the year again for the concert’s reader who closed it, and land on the 1996 moment', async () => {
-    const moment = itemHeadedBy('1996', 'The pages need to look the same');
+    const moment = headedItem('1996', 'The pages need to look the same');
     await recordPage.followConcertLink('the 1996 moment');
     await waitFor(() => expect(moment).toHaveFocus());
     await recordPage.closeFullerStory('The pages need to look the same, and the style sheet needs a standard');
@@ -658,7 +658,7 @@ describe('the record', () => {
   });
 
   test('should open the year for a reader who follows a line in Structure’s story to a moment inside it', async () => {
-    const moment = itemHeadedBy('1995', 'The browsers’ tags need a standard');
+    const moment = headedItem('1995', 'The browsers’ tags need a standard');
     expect(moment).not.toBeVisible();
 
     await recordPage.followStoryLine('Structure', '1995 The browsers’ tags need a standard');
@@ -721,7 +721,7 @@ describe('arriving at a moment on the record', () => {
 
     await recordPage.findMomentTitle('The document needs to come first');
 
-    await waitFor(() => expect(itemHeadedBy('the timeline', 'The document needs to come first')).toHaveFocus());
+    await waitFor(() => expect(headedItem('the timeline', 'The document needs to come first')).toHaveFocus());
   });
 
   test('should take the keyboard to a moment whose title carries an apostrophe', async () => {
@@ -729,7 +729,7 @@ describe('arriving at a moment on the record', () => {
 
     await recordPage.findMomentTitle('The browsers’ tags need a standard');
 
-    await waitFor(() => expect(itemHeadedBy('1995', 'The browsers’ tags need a standard')).toHaveFocus());
+    await waitFor(() => expect(headedItem('1995', 'The browsers’ tags need a standard')).toHaveFocus());
   });
 });
 
@@ -767,7 +767,7 @@ describe('following a link to the record from Practice', () => {
     await practicePage.follow('2016 moment');
 
     await recordPage.arrived();
-    await waitFor(() => expect(itemHeadedBy('the timeline', 'The document needs to come first')).toHaveFocus());
+    await waitFor(() => expect(headedItem('the timeline', 'The document needs to come first')).toHaveFocus());
   });
 });
 
@@ -778,11 +778,11 @@ describe('the record\'s three stories', () => {
   });
 
   test('should open on the quotation, then the argument, then the four parts, then the three stories, Structure, Presentation, Behavior, then the timeline', () => {
-    expect(outOfReadingOrder([recordPage.openingQuotation(), recordPage.argument(), recordPage.parts(), recordPage.storyHeading('Structure'), recordPage.storyHeading('Presentation'), recordPage.storyHeading('Behavior'), recordPage.timelineHeading()])).toEqual([]);
+    expect(readingOrder.breaks([recordPage.openingQuotation(), recordPage.argument(), recordPage.parts(), recordPage.storyHeading('Structure'), recordPage.storyHeading('Presentation'), recordPage.storyHeading('Behavior'), recordPage.timelineHeading()])).toEqual([]);
   });
 
   test('should open Structure\'s story on html.com’s words on HTML, before the story itself', () => {
-    expect(outOfReadingOrder([recordPage.storyHeading('Structure'), recordPage.storyEpigraph('Structure'), ...recordPage.storyParagraphs('Structure')])).toEqual([]);
+    expect(readingOrder.breaks([recordPage.storyHeading('Structure'), recordPage.storyEpigraph('Structure'), ...recordPage.storyParagraphs('Structure')])).toEqual([]);
   });
 
   test('should send the source of Structure\'s opening words to html.com', () => {
@@ -802,7 +802,7 @@ describe('the record\'s three stories', () => {
   });
 
   test('should open Presentation\'s story on the W3C’s words on HTML and CSS, before the story itself', () => {
-    expect(outOfReadingOrder([recordPage.storyHeading('Presentation'), recordPage.storyEpigraph('Presentation'), ...recordPage.storyParagraphs('Presentation')])).toEqual([]);
+    expect(readingOrder.breaks([recordPage.storyHeading('Presentation'), recordPage.storyEpigraph('Presentation'), ...recordPage.storyParagraphs('Presentation')])).toEqual([]);
   });
 
   test('should send the source of Presentation\'s opening words to the Internet Archive’s copy of the W3C’s page', () => {
@@ -810,7 +810,7 @@ describe('the record\'s three stories', () => {
   });
 
   test('should open Behavior\'s story on Brendan Eich’s words on a livelier Web, before the story itself', () => {
-    expect(outOfReadingOrder([recordPage.storyHeading('Behavior'), recordPage.storyEpigraph('Behavior'), ...recordPage.storyParagraphs('Behavior')])).toEqual([]);
+    expect(readingOrder.breaks([recordPage.storyHeading('Behavior'), recordPage.storyEpigraph('Behavior'), ...recordPage.storyParagraphs('Behavior')])).toEqual([]);
   });
 
   test('should send the source of Behavior\'s opening words to the Internet Archive’s copy of Eich’s interview', () => {
@@ -1427,7 +1427,7 @@ describe('the 2025 moment', () => {
   test('should carry the 2025 moment’s reader back to the 2013 moment, where components began in script, with focus there', async () => {
     await recordPage.followFromMoment('The elements need to arrive', 'The 2013 moment');
 
-    await waitFor(() => expect(itemHeadedBy('the timeline', 'Someone needs components')).toHaveFocus());
+    await waitFor(() => expect(headedItem('the timeline', 'Someone needs components')).toHaveFocus());
   });
 });
 
@@ -1465,6 +1465,6 @@ describe('the 2014 moment of one direction', () => {
   test('should carry the 2014 moment’s reader back to the 2010 moment’s binding, with focus there', async () => {
     await recordPage.followFromMomentInYear('The data needs one direction, and the rules need writing down', 'The data needs one direction', 'The 2010 moment');
 
-    await waitFor(() => expect(itemHeadedBy('the timeline', 'The application needs a frame')).toHaveFocus());
+    await waitFor(() => expect(headedItem('the timeline', 'The application needs a frame')).toHaveFocus());
   });
 });

@@ -1,7 +1,7 @@
 import {FC, useEffect} from 'react';
 import {render, waitFor} from '@testing-library/react';
 import * as schema from 'schemawax';
-import {appAddress} from '@__test_support/address';
+import {appAddress} from '@__test_support/appAddress';
 import {TestApp} from '@__test_support/TestApp';
 import {useHydration} from '@components';
 import {RenamedNamesContext, useDecodedSearchParams} from '@navigation/searchParams';

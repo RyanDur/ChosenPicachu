@@ -1,6 +1,6 @@
 import {TestApp} from '@__test_support/TestApp';
-import {renderCrashedFrame} from '@__test_support/crashedFrame';
-import {renderFallbackPage} from '@__test_support/fallbackPage';
+import {renderCrashedFrame} from '@__test_support/renderCrashedFrame';
+import {renderFallbackPage} from '@__test_support/renderFallbackPage';
 import {render, waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
 import {Route} from 'react-router';
@@ -9,7 +9,7 @@ import {site} from '../__test_support';
 import {chartPageAt, demosAt} from '@pages/Demos/__test_support';
 import {demoTabs} from '@pages/Demos/DemoTabs/__test_support/demoTabs';
 import {practicePage} from '@pages/Practice/__test_support/practicePage';
-import {appAddress} from '@__test_support/address';
+import {appAddress} from '@__test_support/appAddress';
 import {homePage} from '@pages/Home/__test_support/homePage';
 import {aicArtResponse, setupAICAllArtResponse} from '@components/museums/__test_support';
 import {ErrorBoundary as DemosLayoutBoundary, Room as DemosLayout} from '@pages/Demos/route';

@@ -1,6 +1,6 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
-import {appAddress} from '@__test_support/address';
+import {appAddress} from '@__test_support/appAddress';
 import {Paths} from '@navigation';
 import {demosPage, demosAt} from '@pages/Demos/__test_support';
 import {partsPanel} from '@pages/Demos/PartsLayout/PartsPanel/__test_support/partsPanel';
@@ -11,7 +11,7 @@ import {paintOrderExhibit} from '@pages/Demos/ZIndex/paintOrderPart/PaintOrderEx
 import {zIndexTab} from '@pages/Demos/ZIndex/__test_support';
 import {site} from '@pages/__test_support';
 import {explanation} from '@pages/Demos/tutorial/__test_support';
-import {outOfReadingOrder} from '@__test_support/readingOrder';
+import {readingOrder} from '@__test_support/readingOrder';
 import {headingsOver} from '@__test_support/headingsOver';
 
 const thirdOnTop = 'z-index/why-third-is-on-top';
@@ -161,7 +161,7 @@ describe('a z-index part’s page', () => {
     const panel = await partsPanel.find();
     const exhibit = await nestedContextExhibit.find();
 
-    expect(outOfReadingOrder([panel, introduction, exhibit])).toEqual([]);
+    expect(readingOrder.breaks([panel, introduction, exhibit])).toEqual([]);
   });
 
   test('leaves the part’s first exhibit under the part’s own title, not under the parts', async () => {

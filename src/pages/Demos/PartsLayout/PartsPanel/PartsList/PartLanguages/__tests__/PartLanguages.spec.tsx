@@ -1,6 +1,6 @@
 import {isInaccessible, render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
-import {outOfReadingOrder} from '@__test_support/readingOrder';
+import {readingOrder} from '@__test_support/readingOrder';
 import {demosAt} from '@pages/Demos/__test_support';
 import {partsPanel} from '@pages/Demos/PartsLayout/PartsPanel/__test_support/partsPanel';
 
@@ -53,7 +53,7 @@ describe('the languages each part uses, in the parts list', () => {
 
     const panel = await partsPanel.find();
 
-    expect(outOfReadingOrder([
+    expect(readingOrder.breaks([
       partsPanel.linkIn(panel, 'How a sliding fold moves'),
       partsPanel.saying(panel, filledMarkMeans)
     ])).toEqual([]);

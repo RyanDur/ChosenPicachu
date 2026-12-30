@@ -1,9 +1,9 @@
 import {render, waitFor} from '@testing-library/react';
-import {appAddress} from '@__test_support/address';
+import {appAddress} from '@__test_support/appAddress';
 import {freshBrowser} from '@__test_support/freshBrowser';
 import {Paths} from '@navigation';
-import {outOfReadingOrder} from '@__test_support/readingOrder';
-import {paragraphOpening} from '@__test_support/paragraph';
+import {readingOrder} from '@__test_support/readingOrder';
+import {paragraphs} from '@__test_support/paragraphs';
 import {pageTakeover} from '@__test_support/pageTakeover';
 import {PrerenderedPage} from '@__test_support/PrerenderedPage';
 import {TestApp} from '@__test_support/TestApp';
@@ -157,14 +157,14 @@ describe('the stories of let’s build this feature', () => {
     render(<TestApp at={demosAt(buildThisFeature)}/>);
     await popoverFeaturesPart.findFeatureStories();
 
-    expect(explanation.linkNamed(paragraphOpening(/^A user story is a card, a conversation and a confirmation/), 'user story')).toHaveAttribute('href', 'https://initialcapacity.io/insights/user-story');
+    expect(explanation.linkNamed(paragraphs.opening(/^A user story is a card, a conversation and a confirmation/), 'user story')).toHaveAttribute('href', 'https://initialcapacity.io/insights/user-story');
   });
 
   test('should put the banner’s exhibit before the first story', async () => {
     render(<TestApp at={demosAt(buildThisFeature)}/>);
     const tutorial = await popoverFeaturesPart.findFeatureStories();
 
-    expect(outOfReadingOrder([
+    expect(readingOrder.breaks([
       await bannerPlacementExhibit.find(),
       tutorialFolds.fold(tutorial, 'The user sees the news over the page')
     ])).toEqual([]);

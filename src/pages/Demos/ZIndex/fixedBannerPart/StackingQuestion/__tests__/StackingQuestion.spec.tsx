@@ -1,5 +1,5 @@
 import {render} from '@testing-library/react';
-import {outOfReadingOrder} from '@__test_support/readingOrder';
+import {readingOrder} from '@__test_support/readingOrder';
 import {TestApp} from '@__test_support/TestApp';
 import {demosAt} from '@pages/Demos/__test_support';
 import {stackingQuestion} from '@pages/Demos/ZIndex/fixedBannerPart/StackingQuestion/__test_support/stackingQuestion';
@@ -26,7 +26,7 @@ describe('which card is on top, in why a fixed banner still loses', () => {
 
     await stackingQuestion.revealsTheAnswer();
 
-    expect(outOfReadingOrder([
+    expect(readingOrder.breaks([
       await stackingQuestion.wording(), await stackingQuestion.answer(), await stackingQuestion.drawing()
     ])).toEqual([]);
   });

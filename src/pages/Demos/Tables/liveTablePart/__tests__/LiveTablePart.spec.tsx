@@ -1,7 +1,7 @@
 import {render, waitFor} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {standInTradeHistory} from '@__test_support/standInTradeHistory';
-import {appAddress} from '@__test_support/address';
+import {appAddress} from '@__test_support/appAddress';
 import {chartPageAt, demosPage, demosAt, dials} from '@pages/Demos/__test_support';
 import {
   feedIsSubscribed, recentTradesNewestFirst, broadcast, listeningFeed, tradeFrame

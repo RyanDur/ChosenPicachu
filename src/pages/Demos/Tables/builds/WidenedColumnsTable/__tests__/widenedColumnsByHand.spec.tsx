@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {render, waitFor} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
-import {blurFocusOnMoves} from '@__test_support/focus';
+import {blurFocusOnMoves} from '@__test_support/blurFocusOnMoves';
 import {standInTradeHistory} from '@__test_support/standInTradeHistory';
 import {Column} from '@components/DragSortableTable';
 import {SortableTableProvider, useArrangedTable} from '@components/DragSortableTable/sortableTable';

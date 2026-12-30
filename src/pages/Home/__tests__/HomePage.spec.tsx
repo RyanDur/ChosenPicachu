@@ -1,9 +1,9 @@
 import {TestApp} from '@__test_support/TestApp';
-import {appAddress} from '@__test_support/address';
+import {appAddress} from '@__test_support/appAddress';
 import {render} from '@testing-library/react';
 import {Paths} from '@navigation';
 import {homePage} from '@pages/Home/__test_support/homePage';
-import {outOfReadingOrder} from '@__test_support/readingOrder';
+import {readingOrder} from '@__test_support/readingOrder';
 
 describe('the home page', () => {
   beforeEach(async () => {
@@ -12,11 +12,11 @@ describe('the home page', () => {
   });
 
   test('should come to its first paragraph before the drawing', () => {
-    expect(outOfReadingOrder([homePage.firstParagraph(), homePage.drawing()])).toEqual([]);
+    expect(readingOrder.breaks([homePage.firstParagraph(), homePage.drawing()])).toEqual([]);
   });
 
   test('should come to the page introductions after its words, and its words after the drawing', () => {
-    expect(outOfReadingOrder([
+    expect(readingOrder.breaks([
       homePage.firstParagraph(),
       homePage.drawing(),
       homePage.lastWordsParagraph(),

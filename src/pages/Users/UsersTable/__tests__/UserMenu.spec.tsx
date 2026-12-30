@@ -1,6 +1,6 @@
 import {TestApp} from '@__test_support/TestApp';
 import {render, waitFor} from '@testing-library/react';
-import {appAddress} from '@__test_support/address';
+import {appAddress} from '@__test_support/appAddress';
 import {Paths} from '@navigation';
 import {aUser, setupUsersResponse} from '@components/roster/__test_support';
 import {userMenu} from '@pages/Users/UsersTable/__test_support';

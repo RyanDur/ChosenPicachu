@@ -1,4 +1,4 @@
-import {appAddress} from '@__test_support/address';
+import {appAddress} from '@__test_support/appAddress';
 import {TestApp} from '@__test_support/TestApp';
 import {render} from '@testing-library/react';
 import {Image, pictureSizes} from '@pages/Gallery/Image';

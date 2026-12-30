@@ -1,6 +1,6 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
-import {outOfReadingOrder} from '@__test_support/readingOrder';
+import {readingOrder} from '@__test_support/readingOrder';
 import {demosAt} from '@pages/Demos/__test_support';
 import {partsPanel} from '@pages/Demos/PartsLayout/PartsPanel/__test_support/partsPanel';
 import {explanation} from '@pages/Demos/tutorial/__test_support';
@@ -36,7 +36,7 @@ describe('the tables parts list', () => {
 
     const panel = await partsPanel.list();
 
-    expect(outOfReadingOrder([await tablesTab.size(), panel, await tablesTab.findTabsOpening()])).toEqual([]);
+    expect(readingOrder.breaks([await tablesTab.size(), panel, await tablesTab.findTabsOpening()])).toEqual([]);
   });
 
   test('should say under the tutorial Order the rows by a measure what its part is about', async () => {

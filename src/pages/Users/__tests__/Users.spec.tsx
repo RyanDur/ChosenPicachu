@@ -1,7 +1,7 @@
 import {Paths} from '@navigation';
 import {TestApp} from '@__test_support/TestApp';
 import {site} from '@pages/__test_support';
-import {appAddress} from '@__test_support/address';
+import {appAddress} from '@__test_support/appAddress';
 import {heldClock} from '@__test_support/heldClock';
 import {render, waitFor} from '@testing-library/react';
 import {createSearchParams} from 'react-router';

@@ -1,9 +1,9 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {accordionPartListings, accordionParts} from '@pages/Demos/Accordions/partPages';
-import {appAddress} from '@__test_support/address';
+import {appAddress} from '@__test_support/appAddress';
 import {demosPage, demosAt} from '@pages/Demos/__test_support';
-import {outOfReadingOrder} from '@__test_support/readingOrder';
+import {readingOrder} from '@__test_support/readingOrder';
 import {explanation, listings} from '@pages/Demos/tutorial/__test_support';
 import {accordionsTab} from '@pages/Demos/Accordions/__test_support/accordionsTab';
 
@@ -93,7 +93,7 @@ describe('the parts panel', () => {
     const accordion = await accordionsTab.htmlAlone();
     const itsSource = await explanation.part(source);
 
-    expect(outOfReadingOrder([partsPanel, accordion, itsSource])).toEqual([]);
+    expect(readingOrder.breaks([partsPanel, accordion, itsSource])).toEqual([]);
   });
 
   test('should mark no part as the current page on the tab, though the accordion in HTML alone stands on it', async () => {
@@ -230,7 +230,7 @@ describe('the accordion in HTML alone', () => {
     const exhibit = await accordionsTab.htmlAlone();
     const foldType = accordionsTab.choiceIn(exhibit, 'fold type');
 
-    expect(outOfReadingOrder([await accordionsTab.firstFigure(), foldType])).toEqual([]);
+    expect(readingOrder.breaks([await accordionsTab.firstFigure(), foldType])).toEqual([]);
   });
 });
 

@@ -1,6 +1,6 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
-import {appAddress} from '@__test_support/address';
+import {appAddress} from '@__test_support/appAddress';
 import {chartPageAt, demosPage, demosAt} from '@pages/Demos/__test_support';
 import {listingHeadings} from '@pages/Demos/tutorial/AnnotatedListing';
 import {listings} from '@pages/Demos/tutorial/__test_support';

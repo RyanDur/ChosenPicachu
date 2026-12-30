@@ -4,10 +4,10 @@ import {test} from './__test_support/journey';
 import AxeBuilder from '@axe-core/playwright';
 import {HtmlValidate} from 'html-validate';
 import {pages} from './pages';
-import type {Finding} from './__test_support/axe';
+import type {Finding} from './__test_support/axeViolations';
 import {
   arrivalPatience, chartsPage, chessDashboard, chessGame, devices, friendsTab, gameChat, hydration, playerSeat,
-  recordPage, scrolling, siteFrame, standInChallenges, standInFriends, standInGames, standInLichess, violationsOf,
+  recordPage, scrolling, siteFrame, standInChallenges, standInFriends, standInGames, standInLichess, axeViolations,
   waitingChallengeList, wheel
 } from './__test_support';
 
@@ -31,7 +31,7 @@ type Scope = {readonly within?: string};
 
 const violations = async (page: Page, {within}: Scope = {}): Promise<Finding[]> => {
   const axe = new AxeBuilder({page}).withTags(standards);
-  return violationsOf(await maybe(within).map(scope => axe.include(scope)).orElse(axe).analyze());
+  return axeViolations(await maybe(within).map(scope => axe.include(scope)).orElse(axe).analyze());
 };
 
 const htmlFaults = async (page: Page): Promise<string[]> => {

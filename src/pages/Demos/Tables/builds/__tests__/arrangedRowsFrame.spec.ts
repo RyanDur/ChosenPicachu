@@ -1,5 +1,5 @@
 import {waitFor} from '@testing-library/react';
-import {blurFocusOnMoves} from '@__test_support/focus';
+import {blurFocusOnMoves} from '@__test_support/blurFocusOnMoves';
 import {
   feedIsSubscribed, broadcast, hangUpEveryFeed, listeningFeed, tradeFrame
 } from '@components/market/__test_support';

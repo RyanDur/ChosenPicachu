@@ -1,7 +1,7 @@
 import {render, waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
 import {environment} from '@transport';
-import {appAddress} from '@__test_support/address';
+import {appAddress} from '@__test_support/appAddress';
 import {FreshBrowser} from '@__test_support/freshBrowser';
 import {pageTakeover} from '@__test_support/pageTakeover';
 import {PrerenderedPage} from '@__test_support/PrerenderedPage';

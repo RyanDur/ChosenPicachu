@@ -1,4 +1,4 @@
-import {appAddress} from '@__test_support/address';
+import {appAddress} from '@__test_support/appAddress';
 import {TestApp} from '@__test_support/TestApp';
 import {allRequests} from '@__test_support/allRequests';
 import {requestLog} from '@__test_support/requestLog';

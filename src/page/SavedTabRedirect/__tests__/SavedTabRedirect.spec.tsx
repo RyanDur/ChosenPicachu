@@ -1,7 +1,7 @@
 import {render} from '@testing-library/react';
 import {Route} from 'react-router';
 import {TestApp} from '@__test_support/TestApp';
-import {appErrors} from '@__test_support/errors';
+import {appErrors} from '@__test_support/appErrors';
 import {SavedTabRedirect} from '../SavedTabRedirect';
 
 describe('the room at a section’s root', () => {

@@ -7,7 +7,7 @@ import {demosPage, demosAt} from '@pages/Demos/__test_support';
 import {partsHead} from '@pages/Demos/PartsLayout/PartsHead/__test_support/partsHead';
 import {partsPanel} from '@pages/Demos/PartsLayout/PartsPanel/__test_support/partsPanel';
 import {aggregations, tablesTab} from '@pages/Demos/Tables/__test_support';
-import {outOfReadingOrder} from '@__test_support/readingOrder';
+import {readingOrder} from '@__test_support/readingOrder';
 import {headingsOver} from '@__test_support/headingsOver';
 
 const sortMenu = 'tables/menu';
@@ -158,7 +158,7 @@ describe('the tables parts panel', () => {
     const panel = await partsPanel.find();
     const table = await tablesTab.stillTable();
 
-    expect(outOfReadingOrder([panel, title, table])).toEqual([]);
+    expect(readingOrder.breaks([panel, title, table])).toEqual([]);
   });
 
   test('should come before a tutorial’s title and its table', async () => {
@@ -168,7 +168,7 @@ describe('the tables parts panel', () => {
     const [title] = tablesTab.titles('Order the rows by a measure', 2);
     const table = await aggregations.framedBy('A table that keeps its rows in order');
 
-    expect(outOfReadingOrder([panel, title, table])).toEqual([]);
+    expect(readingOrder.breaks([panel, title, table])).toEqual([]);
   });
 
   test('should leave a part’s table’s exhibit under the part’s own title, not under the parts', async () => {

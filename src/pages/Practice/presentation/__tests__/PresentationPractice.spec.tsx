@@ -2,7 +2,7 @@ import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {Paths} from '@navigation';
 import {practicePage} from '@pages/Practice/__test_support/practicePage';
-import {outOfReadingOrder} from '@__test_support/readingOrder';
+import {readingOrder} from '@__test_support/readingOrder';
 
 const ruleLocationCaption = 'Where a rule lives. The shared words live in src/styles, by concern. A style sheet that ' +
   'only one component wears lives in that component’s directory. One that several wear sits above them, as Table.css ' +
@@ -163,7 +163,7 @@ describe('the Presentation practice tab', () => {
     render(<TestApp at={practicePage.address('presentation')}/>);
     await practicePage.arrivedOn('Presentation');
 
-    expect(outOfReadingOrder([
+    expect(readingOrder.breaks([
       practicePage.partHeading('Where a rule lives'),
       practicePage.figure(ruleLocationCaption),
       practicePage.partHeading('What a class is named for')
@@ -300,7 +300,7 @@ describe('the Presentation practice tab', () => {
 
     const figure = practicePage.figure('The trades column’s header from the Tables demo, its class list trimmed, read left to right: nouns, then needs, then states.');
 
-    expect(outOfReadingOrder([
+    expect(readingOrder.breaks([
       practicePage.partHeading('What a class is named for'),
       figure,
       practicePage.partHeading('What the style sheet owes the reader')
