@@ -12,7 +12,7 @@ import {chartsBook} from '@pages/Demos/Charts/partPages';
 import {PartLink} from '../partLinks';
 import '../../Passages.css';
 
-const workspace = chartsBook.address(chartsBook.workspace);
+const workspaceAddress = chartsBook.address(chartsBook.workspace);
 
 export const TopLayerPart: FC = () => <>
   <TopLayerExhibit/>
@@ -37,7 +37,7 @@ export const TopLayerPart: FC = () => <>
     <li className="passage">
       <p className="paragraph">The site’s other menus are built from one component, Menu, which writes a menu element.
         Inside it, each choice is an li, which is one item of a list, holding a button or a link.
-        The period menu in the <DemoLink to={workspace}>Charts tab’s workspace</DemoLink> is built this way,
+        The period menu in the <DemoLink to={workspaceAddress}>Charts tab’s workspace</DemoLink> is built this way,
         so you can press one there. This list is not a Menu, because Menu places its list under the
         button, and this exhibit places its list only against the window.</p>
       <p className="paragraph">Each choice’s button
@@ -75,7 +75,7 @@ export const TopLayerPart: FC = () => <>
         the <code className="monospaced">@position-try</code> rules define them: the foot of the window, then the
         middle, no taller than the window. There <code className="monospaced">overflow: auto</code> lets the reader
         scroll to the choices that don’t fit. Where a browser has no position-area, it centers the menu on the screen.
-        The period menu in the <DemoLink to={workspace}>Charts tab’s workspace</DemoLink> is placed this way.
+        The period menu in the <DemoLink to={workspaceAddress}>Charts tab’s workspace</DemoLink> is placed this way.
         In the style sheet the placement sits under <code className="monospaced">&amp;[popover]</code>, which reads as
         a menu that is also a popover. The placement is measured from an anchor, and a popover’s anchor is the button
         that opened it. A menu that is not a popover gets no anchor from the button that opens it, so
