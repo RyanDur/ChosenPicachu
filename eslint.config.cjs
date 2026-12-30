@@ -14,7 +14,7 @@ const {elements} = require('./scripts/lint/elements.mjs');
 const {tests} = require('./scripts/lint/tests.mjs');
 const {unions} = require('./scripts/lint/unions.mjs');
 
-const lookInAJourney = 'a journey tests what a reader does and meets, and a computed style is a look, which is the lead’s measurement (.claude/rules/journeys.md); e2e/looks reads looks';
+const lookInAJourney = 'a journey tests what a reader does and meets (.claude/rules/journeys.md), and a computed style is a look, which the lead measures (.claude/rules/tests.md); e2e/looks reads looks';
 const readByLocators = 'a journey reads the page through locators and web-first assertions, as Playwright’s best practices ask; what only the browser draws is the lead’s hand check (.claude/rules/journeys.md)';
 const looksRefused = ['getComputedStyle', 'computedStyleMap', 'toHaveCSS']
   .map(property => ({property, message: lookInAJourney}));
