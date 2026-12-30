@@ -3,17 +3,17 @@ import {TimeLeft} from '@components/chess/clock';
 import {Move, GameRecord} from '@components/chess';
 import {GameActionFailure} from '@components/lichess';
 import {NotKept} from '../../keptGames';
-import {DrawAsked, DrawHeard} from '../draws';
+import {DrawRequest, DrawReport} from '../draws';
 
 export type KeepingTold = {readonly type: 'keepingTold'; readonly notKept?: NotKept};
-export type Followed = {readonly type: 'followed'; readonly record: GameRecord; readonly offered?: DrawHeard['offered']};
+export type Followed = {readonly type: 'followed'; readonly record: GameRecord; readonly offered?: DrawReport['offered']};
 export type OutMove = {readonly move: Move; readonly after: readonly Move[]};
 type NotPlayed = {readonly type: 'notPlayed'; readonly out: OutMove; readonly why: GameActionFailure};
 type ResignationChosen = {readonly type: 'resignationChosen'};
 type NotResigned = {readonly type: 'notResigned'; readonly why: GameActionFailure};
-type AskedAboutADraw = {readonly type: 'askedAboutADraw'; readonly asked: DrawAsked};
-type DrawTaken = {readonly type: 'drawTaken'; readonly asked: DrawAsked};
-export type DrawNotTaken = {readonly type: 'drawNotTaken'; readonly asked: DrawAsked; readonly why: GameActionFailure};
+type AskedAboutADraw = {readonly type: 'askedAboutADraw'; readonly asked: DrawRequest};
+type DrawTaken = {readonly type: 'drawTaken'; readonly asked: DrawRequest};
+export type DrawNotTaken = {readonly type: 'drawNotTaken'; readonly asked: DrawRequest; readonly why: GameActionFailure};
 type DrawUnheard = {readonly type: 'drawUnheard'};
 
 type TimePassed = {readonly type: 'timePassed'; readonly at: number};

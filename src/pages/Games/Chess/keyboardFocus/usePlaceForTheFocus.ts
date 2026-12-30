@@ -1,12 +1,12 @@
 import {RefCallback, useState} from 'react';
 import {maybe} from '@ryandur/sand';
 
-export type PlaceForTheFocus = {
+export type FocusPlace = {
   readonly keeps: RefCallback<HTMLElement>;
   readonly takesTheFocus: () => void;
 };
 
-export const usePlaceForTheFocus = (how?: FocusOptions): PlaceForTheFocus => {
+export const usePlaceForTheFocus = (how?: FocusOptions): FocusPlace => {
   const [place, keeps] = useState<HTMLElement | null>(null);
   return {
     keeps,

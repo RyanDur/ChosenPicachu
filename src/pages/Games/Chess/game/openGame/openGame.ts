@@ -5,7 +5,7 @@ import {game, Game, GameAction, Move, GameRecord} from '@components/chess';
 import {TimeLeft} from '@components/chess/clock';
 import {GameActionFailure} from '@components/lichess';
 import {NotKept} from '../../keptGames';
-import {drawFailures, DrawAsked, Draws, draws, Unheard} from '../draws';
+import {drawFailures, DrawRequest, Draws, draws, UnheardRequest} from '../draws';
 import {GameClock, gameClock} from './gameClock';
 import {notPlayed} from './notPlayed';
 import {notResigned} from './notResigned';
@@ -28,7 +28,7 @@ export type OpenGame = {
   readonly clock?: GameClock;
 };
 
-type Opening = {
+type OpenGameOptions = {
   readonly opened: Game;
   readonly isKept: boolean;
   readonly keep: (
@@ -38,7 +38,7 @@ type Opening = {
   readonly now?: () => number;
   readonly plays?: (move: Move) => Result.Async<void, GameActionFailure>;
   readonly resigns?: () => Result.Async<void, GameActionFailure>;
-  readonly asksAboutADraw?: (asked: DrawAsked) => Result.Async<void, GameActionFailure>;
+  readonly asksAboutADraw?: (asked: DrawRequest) => Result.Async<void, GameActionFailure>;
 };
 
 export type OpenGameStore = Store<OpenGame, OpenGameAction> & {
@@ -175,7 +175,7 @@ const drawNotTaken = (open: OpenGame, {asked, why}: DrawNotTaken): OpenGame => o
   ? drawExplained(open, drawFailures.said(asked, why))
   : open;
 
-const whenUnheard: Readonly<Record<Unheard, (open: OpenGame) => OpenGame>> = {
+const whenUnheard: Readonly<Record<UnheardRequest, (open: OpenGame) => OpenGame>> = {
   offered: open => drawExplained(open, drawFailures.unheardSaid('offered')),
   accepted: open => {
     const told = draws.notTaken(open.draws);
@@ -188,11 +188,11 @@ const whenUnheard: Readonly<Record<Unheard, (open: OpenGame) => OpenGame>> = {
 const drawUnheard = (open: OpenGame): OpenGame =>
   draws.unheard(open.draws).map(unheard => whenUnheard[unheard](open)).orElse(open);
 
-type Reduced<Action> = (open: OpenGame, action: Action) => OpenGame;
+type OpenGameReducer<Action> = (open: OpenGame, action: Action) => OpenGame;
 
 const reducedWith = (
-  played: Reduced<GameAction>, caughtUp: Reduced<PlayedElsewhere>
-): Reduced<OpenGameAction> => reducers.from<OpenGame, OpenGameAction>({
+  played: OpenGameReducer<GameAction>, caughtUp: OpenGameReducer<PlayedElsewhere>
+): OpenGameReducer<OpenGameAction> => reducers.from<OpenGame, OpenGameAction>({
   keepingTold: (open, telling): OpenGame => told(open, telling),
   placeMoved: (open, playing): OpenGame => played(open, playing),
   slid: (open, playing): OpenGame => played(open, playing),
@@ -261,7 +261,7 @@ const readingTheClockFirst = (now: () => number): Middleware<OpenGame, OpenGameA
 };
 
 export const openGame = (
-  {opened, isKept, keep, plays, resigns, asksAboutADraw, clock, now = Date.now}: Opening
+  {opened, isKept, keep, plays, resigns, asksAboutADraw, clock, now = Date.now}: OpenGameOptions
 ): OpenGameStore => {
   const initial: OpenGame = {
     played: opened,

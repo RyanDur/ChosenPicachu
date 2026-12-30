@@ -1,6 +1,6 @@
 import {actions, reducers} from '@components/store';
 import {Square} from '@components/chess';
-import {FocusOnAnItem, KeyedFocus, keyedFocus} from './keyedFocus';
+import {ItemFocus, KeyedFocus, keyedFocus} from './keyedFocus';
 
 export type BoardFocus = KeyedFocus<Square>;
 
@@ -11,7 +11,7 @@ type BoardFocusChange =
 
 const initial: BoardFocus = {timesTo: {}};
 
-const on = (focus: BoardFocus, square: Square): FocusOnAnItem => keyedFocus.on(focus, square, square);
+const on = (focus: BoardFocus, square: Square): ItemFocus => keyedFocus.on(focus, square, square);
 
 const reduce = reducers.from<BoardFocus, BoardFocusChange>({
   stepped: (focus, {from, to}): BoardFocus => from === to ? focus : keyedFocus.sentTo(focus, to),

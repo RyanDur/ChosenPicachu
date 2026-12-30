@@ -2,9 +2,9 @@ import {createContext, Dispatch} from 'react';
 import {TimeLeft} from '@components/chess/clock';
 import {game, Game, GameAction, Reading, ScoreSheet, scoreSheet, Square} from '@components/chess';
 import {GameKind} from '../gameKind';
-import {PlaceForTheFocus} from '../keyboardFocus';
-import {FocusOnAnItem} from './gameFocus';
-import {GoTo} from './shownMove';
+import {FocusPlace} from '../keyboardFocus';
+import {ItemFocus} from './gameFocus';
+import {MoveJump} from './shownMove';
 
 type Draw = {
   readonly isOffered: boolean;
@@ -15,14 +15,14 @@ type Draw = {
   readonly declines: () => void;
 };
 
-type FocusInTheMoves = {
-  readonly on: (at: number) => FocusOnAnItem;
+type MovesFocusControls = {
+  readonly on: (at: number) => ItemFocus;
   readonly sends: (at: number) => void;
   readonly cameIn: () => void;
 };
 
-type FocusOnTheBoard = {
-  readonly on: (square: Square) => FocusOnAnItem;
+type BoardFocusControls = {
+  readonly on: (square: Square) => ItemFocus;
   readonly stepped: (from: Square, to: Square) => void;
   readonly sends: (square: Square) => void;
   readonly cameIn: () => void;
@@ -39,15 +39,15 @@ type HeldChessGame = {
   sheet: ScoreSheet;
   moveShown: number;
   heard: string;
-  goTo: GoTo;
-  slideTo: GoTo;
+  goTo: MoveJump;
+  slideTo: MoveJump;
   playing: boolean;
   playOrStop: () => void;
   pieceSlid: () => void;
-  focusInTheMoves: FocusInTheMoves;
-  focusOnTheBoard: FocusOnTheBoard;
-  region: PlaceForTheFocus;
-  chatHeading: PlaceForTheFocus;
+  focusInTheMoves: MovesFocusControls;
+  focusOnTheBoard: BoardFocusControls;
+  region: FocusPlace;
+  chatHeading: FocusPlace;
   warned: string;
   isResigning: boolean;
   resigns: () => void;

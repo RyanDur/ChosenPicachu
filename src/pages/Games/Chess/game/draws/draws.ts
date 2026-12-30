@@ -1,28 +1,28 @@
 import {has, maybe, Maybe, not, nothing, some} from '@ryandur/sand';
 import {Move, Side} from '@components/chess';
 
-type Offered = {readonly by: Side; readonly isPlayers: boolean};
+type DrawOffer = {readonly by: Side; readonly isPlayers: boolean};
 
-type DatedOffer = Offered & {readonly madeAt: number; readonly stands: boolean};
+type DatedOffer = DrawOffer & {readonly madeAt: number; readonly stands: boolean};
 
-export type DrawAsked = 'offering' | 'accepting' | 'declining';
+export type DrawRequest = 'offering' | 'accepting' | 'declining';
 
 // Lichess said ok, and no line of the game has shown what came of it
-export type Unheard = 'offered' | 'accepted';
+export type UnheardRequest = 'offered' | 'accepted';
 
-type Declined = {readonly by: 'player' | 'opponent'; readonly at: number};
+type DeclinedOffer = {readonly by: 'player' | 'opponent'; readonly at: number};
 
 type News = 'waiting' | 'theyDeclined' | 'youDeclined';
 
 export type Draws = {
   readonly offer?: DatedOffer;
-  readonly asked?: DrawAsked | Unheard;
+  readonly asked?: DrawRequest | UnheardRequest;
   readonly lastOfferedAt?: number;
-  readonly declined?: Declined;
+  readonly declined?: DeclinedOffer;
 };
 
-export type DrawHeard = {
-  readonly offered?: Offered;
+export type DrawReport = {
+  readonly offered?: DrawOffer;
   readonly moves: readonly Move[];
   readonly shown: readonly Move[];
 };
@@ -41,7 +41,7 @@ const moverOf = (at: number): Side => at % 2 === 0 ? 'white' : 'black';
 const isTurnedDownBy = ({by, madeAt}: DatedOffer, moves: readonly Move[]): boolean =>
   moves.slice(madeAt).some((_, later) => moverOf(madeAt + later) !== by);
 
-const offerIn = ({offer: known}: Draws, {offered, moves}: DrawHeard): Maybe<DatedOffer> =>
+const offerIn = ({offer: known}: Draws, {offered, moves}: DrawReport): Maybe<DatedOffer> =>
   maybe(offered).map((heard): DatedOffer => {
     const offer = maybe(known)
       .mBind(before => maybe(before.by === heard.by ? before : undefined))
@@ -53,11 +53,11 @@ const stands = ({offer}: Draws): boolean => maybe(offer).map(standing => standin
 
 // Lichess lets nobody take an offer back, so one that goes with no move after it was declined by the other side
 // (Drawer.no in Drawer.scala, lichess-org/lila)
-const declinedBy = ({offer: before}: Draws, {moves, shown}: DrawHeard): Maybe<Declined> => {
+const declinedBy = ({offer: before}: Draws, {moves, shown}: DrawReport): Maybe<DeclinedOffer> => {
   const at = shown.length;
   return maybe(before).mBind(offer => {
-    if (offer.isPlayers) return some<Declined>({by: 'opponent', at});
-    return isTurnedDownBy(offer, moves) ? nothing() : some<Declined>({by: 'player', at});
+    if (offer.isPlayers) return some<DeclinedOffer>({by: 'opponent', at});
+    return isTurnedDownBy(offer, moves) ? nothing() : some<DeclinedOffer>({by: 'player', at});
   });
 };
 
@@ -66,7 +66,7 @@ const withTheOffer = (draws: Draws, offer: DatedOffer): Draws => {
   return offer.isPlayers ? {...heard, asked: undefined, lastOfferedAt: offer.madeAt} : heard;
 };
 
-const heardFrom = (draws: Draws, heard: DrawHeard): Draws => {
+const heardFrom = (draws: Draws, heard: DrawReport): Draws => {
   const now = offerIn(draws, heard).map(offer => withTheOffer(draws, offer)).orElse({...draws, offer: undefined});
   if (stands(now) || not(stands(draws))) return now;
   return {
@@ -76,9 +76,9 @@ const heardFrom = (draws: Draws, heard: DrawHeard): Draws => {
   };
 };
 
-const asking = (draws: Draws, asked: DrawAsked): Draws => ({...draws, asked});
+const asking = (draws: Draws, asked: DrawRequest): Draws => ({...draws, asked});
 
-const whenTaken: Readonly<Record<DrawAsked, (draws: Draws, shown: readonly Move[]) => Draws>> = {
+const whenTaken: Readonly<Record<DrawRequest, (draws: Draws, shown: readonly Move[]) => Draws>> = {
   offering: draws => ({...draws, asked: 'offered'}),
   accepting: draws => ({...draws, asked: 'accepted'}),
   declining: (draws, shown) => ({
@@ -89,7 +89,7 @@ const whenTaken: Readonly<Record<DrawAsked, (draws: Draws, shown: readonly Move[
   })
 };
 
-const taken = (draws: Draws, asked: DrawAsked, shown: readonly Move[]): Draws =>
+const taken = (draws: Draws, asked: DrawRequest, shown: readonly Move[]): Draws =>
   draws.asked === asked ? whenTaken[asked](draws, shown) : draws;
 
 const notTaken = (draws: Draws): Draws => ({...draws, asked: undefined});
@@ -108,13 +108,13 @@ const mayOffer = (draws: Draws, {length}: readonly Move[]): boolean =>
   not(has(draws.asked) || stands(draws)) && length >= fewestMoves
   && maybe(draws.lastOfferedAt).map(last => length > last + movesBetweenOffers).orElse(true);
 
-const toSend = ({asked}: Draws): Maybe<DrawAsked> =>
+const toSend = ({asked}: Draws): Maybe<DrawRequest> =>
   maybe(asked === 'offered' || asked === 'accepted' ? undefined : asked);
 
-const unheard = ({asked}: Draws): Maybe<Unheard> =>
+const unheard = ({asked}: Draws): Maybe<UnheardRequest> =>
   maybe(asked === 'offered' || asked === 'accepted' ? asked : undefined);
 
-const whoDeclined: Readonly<Record<Declined['by'], News>> = {player: 'youDeclined', opponent: 'theyDeclined'};
+const whoDeclined: Readonly<Record<DeclinedOffer['by'], News>> = {player: 'youDeclined', opponent: 'theyDeclined'};
 
 const news = (draws: Draws, shown: readonly Move[]): Maybe<News> => isWaiting(draws)
   ? some<News>('waiting')

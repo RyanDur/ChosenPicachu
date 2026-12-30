@@ -10,15 +10,15 @@ import {Visit, visits} from './visits';
 type ShownMove = {
   readonly at: number;
   readonly replayPoint?: ReplayPoint;
-  readonly whenJustGoneTo: (said: string) => Maybe<string>;
-  readonly goTo: GoTo;
-  readonly slideTo: GoTo;
+  readonly whenJustReached: (said: string) => Maybe<string>;
+  readonly goTo: MoveJump;
+  readonly slideTo: MoveJump;
   readonly playing: boolean;
   readonly playOrStop: () => void;
   readonly slid: () => void;
 };
 
-export type GoTo = (move: number) => void;
+export type MoveJump = (move: number) => void;
 
 const millisecondsUntilStill = 200;
 
@@ -36,7 +36,7 @@ export const useShownMove = ({moves, lastHappening}: Game, ended: boolean): Show
   const visitFrom = (): Visit => ({
     key,
     asked,
-    goneTo: maybe(asked).mBind(move => maybe(ended && isAMove(move) ? move : undefined))
+    reached: maybe(asked).mBind(move => maybe(ended && isAMove(move) ? move : undefined))
       .map(upTo => ({upTo, steppedForward: false, saidByTheSlider: false, during: lastHappening}))
       .orElse(undefined)
   });
@@ -46,7 +46,7 @@ export const useShownMove = ({moves, lastHappening}: Game, ended: boolean): Show
   if (visit.key !== key) {
     dispatch(keepsTheMove ? visits.readdressed({key, asked}) : visits.visited({visit: visitFrom()}));
   }
-  const {goneTo} = visit;
+  const {reached} = visit;
   const at = visits.moveShown(visit, moves);
   const addressed = at === last ? undefined : at;
   const unwritten = ended && asked !== addressed;
@@ -83,8 +83,8 @@ export const useShownMove = ({moves, lastHappening}: Game, ended: boolean): Show
 
   return {
     at,
-    replayPoint: goneTo,
-    whenJustGoneTo: said => maybe(goneTo).mBind(gone => maybe(gone.during === lastHappening ? gone : undefined))
+    replayPoint: reached,
+    whenJustReached: said => maybe(reached).mBind(point => maybe(point.during === lastHappening ? point : undefined))
       .map(({saidByTheSlider}) => saidByTheSlider || playing ? '' : said),
     goTo: move => playersGoTo(move, false),
     slideTo: move => playersGoTo(move, true),
