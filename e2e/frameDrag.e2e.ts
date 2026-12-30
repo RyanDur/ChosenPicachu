@@ -13,7 +13,7 @@ test('the first and last columns hold their posts, in vanilla', async ({page}) =
   await expect.poll(trades.columnOrder).toEqual(['lookback', 'buys', 'trades', 'sells', 'volume', 'vwap', 'change']);
 });
 
-const asDealt = ['lookback', 'trades', 'buys', 'sells', 'volume', 'vwap', 'change'];
+const dealtOrder = ['lookback', 'trades', 'buys', 'sells', 'volume', 'vwap', 'change'];
 const tradesPastBuys = ['lookback', 'buys', 'trades', 'sells', 'volume', 'vwap', 'change'];
 
 for (const stage of tableWorlds.stages) {
@@ -40,7 +40,7 @@ for (const stage of tableWorlds.stages) {
     });
 
     await test.step('the mouse passes over the handle, and its column stays as wide as it was', async () => {
-      await movedWhileItsHandleIsHeld('ArrowLeft', asDealt);
+      await movedWhileItsHandleIsHeld('ArrowLeft', dealtOrder);
       const before = await table.announcedShare('trades');
 
       await table.hoverAcrossHandle('trades', 60);

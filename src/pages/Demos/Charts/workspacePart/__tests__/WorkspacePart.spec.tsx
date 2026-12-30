@@ -12,11 +12,11 @@ import {clipboards} from '../__test_support/clipboards';
 import {workspacePart} from '../__test_support/workspacePart';
 import {PrerenderedWorkspace} from '../__test_support/PrerenderedWorkspace';
 
-const theWorkspacePage = chartPageAt('the-workspace');
+const workspacePage = chartPageAt('the-workspace');
 
 describe('the workspace part', () => {
   test('should open on what the part says in the parts list', async () => {
-    render(<TestApp at={theWorkspacePage}/>);
+    render(<TestApp at={workspacePage}/>);
 
     expect(await workspacePart.opening()).toHaveTextContent(new RegExp(
       '^The trader reads several charts of the same trades together, because each one answers a different '
@@ -24,7 +24,7 @@ describe('the workspace part', () => {
   });
 
   test('should link the working code on the site', async () => {
-    render(<TestApp at={theWorkspacePage}/>);
+    render(<TestApp at={workspacePage}/>);
 
     expect(await workspacePart.workingCode()).toEqual([
       ['Charts/desk/desk.ts', repository.file('src/pages/Demos/Charts/desk/desk.ts')],
@@ -43,7 +43,7 @@ describe('the workspace part', () => {
   });
 
   test('should send the reader to the open a socket part, where Maybe is taught', async () => {
-    render(<TestApp at={theWorkspacePage}/>);
+    render(<TestApp at={workspacePage}/>);
 
     await workspacePart.followInListing('Open a socket part');
 
@@ -52,30 +52,30 @@ describe('the workspace part', () => {
   });
 
   test('should send the reader to the part that teaches bucketTrades, which the price line and the candles share', async () => {
-    render(<TestApp at={theWorkspacePage}/>);
+    render(<TestApp at={workspacePage}/>);
 
     await workspacePart.followInTelling('A desk of charts, kept in the address', 'part 4');
 
-    expect(await appAddress.movedOnFrom(theWorkspacePage)).toBe(chartPageAt('group-trades-into-buckets'));
+    expect(await appAddress.movedOnFrom(workspacePage)).toBe(chartPageAt('group-trades-into-buckets'));
   });
 
   test('should send the reader to the part that teaches mergeLive, which the price line and the candles share', async () => {
-    render(<TestApp at={theWorkspacePage}/>);
+    render(<TestApp at={workspacePage}/>);
 
     await workspacePart.followInTelling('A desk of charts, kept in the address', 'part 3');
 
-    expect(await appAddress.movedOnFrom(theWorkspacePage)).toBe(chartPageAt('join-the-past'));
+    expect(await appAddress.movedOnFrom(workspacePage)).toBe(chartPageAt('join-the-past'));
   });
 
   test('should link the z-index tab, where the reader built a menu', async () => {
-    render(<TestApp at={theWorkspacePage}/>);
+    render(<TestApp at={workspacePage}/>);
 
     expect(demosPage.linksToTabsIn(await workspacePart.find())).toContainEqual(['Z-index tab', demosAt('z-index')]);
   });
 
   describe('how a chart moves', () => {
     test('should be told by pointing to the drag sort tab and its last part', async () => {
-      render(<TestApp at={theWorkspacePage}/>);
+      render(<TestApp at={workspacePage}/>);
 
       expect(await workspacePart.movesTelling()).toHaveTextContent(new RegExp(
         'Each chart moves by its grip, as the items in the Drag sort tab do\\. The arrow keys and the report a screen '
@@ -83,14 +83,14 @@ describe('the workspace part', () => {
     });
 
     test('should first tell what the keyboard removes, before pointing on to the drag sort tab', async () => {
-      render(<TestApp at={theWorkspacePage}/>);
+      render(<TestApp at={workspacePage}/>);
 
       expect(await workspacePart.movesTelling())
         .toHaveTextContent(/Delete or Backspace removes the chart in focus.*Each chart moves by its grip/);
     });
 
     test('should send the reader to the drag sort tab', async () => {
-      render(<TestApp at={theWorkspacePage}/>);
+      render(<TestApp at={workspacePage}/>);
 
       await workspacePart.followInMovesTelling('Drag sort tab');
 
@@ -99,7 +99,7 @@ describe('the workspace part', () => {
     });
 
     test('should send the reader to the drag sort tab’s last part, which moves its items by the arrow keys', async () => {
-      render(<TestApp at={theWorkspacePage}/>);
+      render(<TestApp at={workspacePage}/>);
 
       await workspacePart.followInMovesTelling('its last part');
 
@@ -108,7 +108,7 @@ describe('the workspace part', () => {
     });
 
     test('should leave the paragraphs after it to where the page keeps the layout', async () => {
-      render(<TestApp at={theWorkspacePage}/>);
+      render(<TestApp at={workspacePage}/>);
 
       expect(await workspacePart.afterTheMovesTelling())
         .toHaveTextContent(/^What is new is where the page keeps the layout\./);
@@ -116,7 +116,7 @@ describe('the workspace part', () => {
   });
 
   test('should link the state it glosses to the z-index part that defines it', async () => {
-    render(<TestApp at={theWorkspacePage}/>);
+    render(<TestApp at={workspacePage}/>);
 
     const whyThePopoverWins = demosAt('z-index/why-the-popover-wins');
 
@@ -125,35 +125,35 @@ describe('the workspace part', () => {
   });
 
   test('should send the reader from the period menu’s piece to the z-index part that teaches the popover', async () => {
-    render(<TestApp at={theWorkspacePage}/>);
+    render(<TestApp at={workspacePage}/>);
 
     await workspacePart.followInListing('Why the popover wins');
 
-    expect(await appAddress.movedOnFrom(theWorkspacePage)).toBe(demosAt('z-index/why-the-popover-wins'));
+    expect(await appAddress.movedOnFrom(workspacePage)).toBe(demosAt('z-index/why-the-popover-wins'));
   });
 
   test('should send the reader, where the period menu’s piece glosses class, to the accordions part that teaches it', async () => {
-    render(<TestApp at={theWorkspacePage}/>);
+    render(<TestApp at={workspacePage}/>);
 
     await workspacePart.followInListing('A box remembers the fold, and a rule reads it');
 
-    expect(await appAddress.movedOnFrom(theWorkspacePage)).toBe(demosAt('accordions/a-box-remembers-the-fold'));
+    expect(await appAddress.movedOnFrom(workspacePage)).toBe(demosAt('accordions/a-box-remembers-the-fold'));
   });
 
   test('should link the dials it glosses to the accordions tab, which teaches them', async () => {
-    render(<TestApp at={theWorkspacePage}/>);
+    render(<TestApp at={workspacePage}/>);
 
     expect(demosPage.linksToTabsIn(await workspacePart.find())).toContainEqual(['dials', demosAt('accordions')]);
   });
 
   test('should hold the desk in a window whose bar says what to do in it', async () => {
-    render(<TestApp at={theWorkspacePage}/>);
+    render(<TestApp at={workspacePage}/>);
 
     expect(await workspacePart.chartsOnTheDesk()).toBeInTheDocument();
   });
 
   test('should announce nothing until the reader changes the desk', async () => {
-    render(<TestApp at={theWorkspacePage}/>);
+    render(<TestApp at={workspacePage}/>);
 
     expect(await workspacePart.reportOnTheDesk()).toBeEmptyDOMElement();
   });
@@ -170,14 +170,14 @@ describe('the workspace part', () => {
   });
 
   test('should show nothing yet in the desk report before the reader changes the desk', async () => {
-    render(<TestApp at={theWorkspacePage}/>);
+    render(<TestApp at={workspacePage}/>);
 
     expect(await workspacePart.lineLabeled('The desk report, which a screen reader announces:'))
       .toHaveTextContent(/^The desk report, which a screen reader announces: nothing yet$/);
   });
 
   test('should empty the desk report once Back brings another desk', async () => {
-    render(<TestApp cameFrom={theWorkspacePage} at={chartPageAt('the-workspace', '?demos-charts=price')}/>);
+    render(<TestApp cameFrom={workspacePage} at={chartPageAt('the-workspace', '?demos-charts=price')}/>);
     await chartDesk.findChart('Price line');
     await chartDesk.addChart('Candles');
     await waitFor(async () =>
@@ -198,7 +198,7 @@ describe('the workspace part', () => {
     });
 
     test('should name the desk before any of its code', async () => {
-      render(<TestApp at={theWorkspacePage}/>);
+      render(<TestApp at={workspacePage}/>);
 
       const caption = await workspacePart.caption();
 
@@ -242,7 +242,7 @@ describe('the workspace part', () => {
       const desk = 'https://reader.example/demos/charts/the-workspace/';
       const navigation = workspacePart.sessionEntries(
         [`${desk}?demos-charts=candles`, 'https://reader.example/demos/charts/', desk, `${desk}?demos-charts=pie`], 3);
-      render(<TestApp at={theWorkspacePage} environment={{navigation}}/>);
+      render(<TestApp at={workspacePage} environment={{navigation}}/>);
 
       expect(await workspacePart.lineLabeled('Back:')).toHaveTextContent(new RegExp('^Back: 1 earlier desk to go '
         + 'back to\\. An add, a removal, a move with the arrow keys and a chosen period each leave one\\. A drag leaves '
@@ -252,7 +252,7 @@ describe('the workspace part', () => {
     test('where the browser lists an earlier address with the same desk, should not count it for Back', async () => {
       const desk = 'https://reader.example/demos/charts/the-workspace/?demos-charts=pie';
       const navigation = workspacePart.sessionEntries([desk, `${desk}&demos-world=vanilla`], 1);
-      render(<TestApp at={theWorkspacePage} environment={{navigation}}/>);
+      render(<TestApp at={workspacePage} environment={{navigation}}/>);
 
       expect(await workspacePart.lineLabeled('Back:'))
         .toHaveTextContent(/^Back: no earlier desk yet\. Change the desk, then press Back\.$/);
@@ -261,7 +261,7 @@ describe('the workspace part', () => {
     test('where the browser lists two earlier desks, should count both for Back', async () => {
       const desk = 'https://reader.example/demos/charts/the-workspace/';
       const navigation = workspacePart.sessionEntries([desk, `${desk}?demos-charts=price,pie`, `${desk}?demos-charts=pie`], 2);
-      render(<TestApp at={theWorkspacePage} environment={{navigation}}/>);
+      render(<TestApp at={workspacePage} environment={{navigation}}/>);
 
       expect(await workspacePart.lineLabeled('Back:')).toHaveTextContent(/^Back: 2 earlier desks to go back to\. /);
     });
@@ -269,7 +269,7 @@ describe('the workspace part', () => {
     test('where the browser lists one earlier address on this desk, should count it alone for Back', async () => {
       const desk = 'https://reader.example/demos/charts/the-workspace/';
       const navigation = workspacePart.sessionEntries([desk, `${desk}?demos-charts=pie`], 1);
-      render(<TestApp at={theWorkspacePage} environment={{navigation}}/>);
+      render(<TestApp at={workspacePage} environment={{navigation}}/>);
 
       expect(await workspacePart.lineLabeled('Back:')).toHaveTextContent(/^Back: 1 earlier desk to go back to\. /);
     });
@@ -277,14 +277,14 @@ describe('the workspace part', () => {
     test('where the browser lists no earlier address on this desk, should ask for a change first', async () => {
       const desk = 'https://reader.example/demos/charts/the-workspace/';
       const navigation = workspacePart.sessionEntries(['https://reader.example/demos/charts/', desk], 1);
-      render(<TestApp at={theWorkspacePage} environment={{navigation}}/>);
+      render(<TestApp at={workspacePage} environment={{navigation}}/>);
 
       expect(await workspacePart.lineLabeled('Back:'))
         .toHaveTextContent(/^Back: no earlier desk yet\. Change the desk, then press Back\.$/);
     });
 
     test('where the browser does not list its history, should say which changes leave an earlier desk for Back', async () => {
-      render(<TestApp at={theWorkspacePage}/>);
+      render(<TestApp at={workspacePage}/>);
 
       expect(await workspacePart.lineLabeled('Back:')).toHaveTextContent(new RegExp('^Back: an add, a removal, a move '
         + 'with the arrow keys and a chosen period each leave an earlier desk to go back to\\. A drag leaves none\\.$'));
@@ -381,14 +381,14 @@ describe('the workspace part', () => {
   });
 
   test('should say its controls\' tab stop outright, so a browser that tabs only to fields still reaches them', async () => {
-    render(<TestApp at={theWorkspacePage} environment={{origin: 'https://reader.example'}}/>);
+    render(<TestApp at={workspacePage} environment={{origin: 'https://reader.example'}}/>);
 
     expect(await workspacePart.addButton()).toHaveAttribute('tabindex', '0');
     expect(await workspacePart.copyButton()).toHaveAttribute('tabindex', '0');
   });
 
   test('should say under each piece of the desk’s script what it means, and when it runs', async () => {
-    render(<TestApp at={theWorkspacePage}/>);
+    render(<TestApp at={workspacePage}/>);
 
     expect(await workspacePart.scriptSteps()).toEqual([
       ['The types', 'Never runs. Types are checked before the script runs, and are gone when it does.'],
@@ -510,13 +510,13 @@ describe('the workspace part', () => {
 
 describe('the live charts’ axes', () => {
   test('should name the price axes’ telling as a part of the page, by its heading', async () => {
-    render(<TestApp at={theWorkspacePage}/>);
+    render(<TestApp at={workspacePage}/>);
 
     expect(await demosPage.findExhibit('Label the prices and the time')).toBeInTheDocument();
   });
 
   test('should say under each piece of the axes’ script what it means, and when it runs', async () => {
-    render(<TestApp at={theWorkspacePage}/>);
+    render(<TestApp at={workspacePage}/>);
 
     expect(await workspacePart.axesSteps()).toEqual([
       ['The types', 'Never runs. Types are checked before the script runs, and are gone when it does.'],
@@ -528,7 +528,7 @@ describe('the live charts’ axes', () => {
   });
 
   test('should say under the axes’ style sheet what it means, and when it applies', async () => {
-    render(<TestApp at={theWorkspacePage}/>);
+    render(<TestApp at={workspacePage}/>);
 
     expect(await workspacePart.axesStyleSteps()).toEqual([
       ['The stage becomes a grid only when it holds price labels', 'Applies while the stage holds price labels.']
@@ -536,53 +536,53 @@ describe('the live charts’ axes', () => {
   });
 
   test('should name the candles’ telling as a part of the page, by its heading', async () => {
-    render(<TestApp at={theWorkspacePage}/>);
+    render(<TestApp at={workspacePage}/>);
 
     expect(await demosPage.findExhibit('Use the same axes')).toBeInTheDocument();
   });
 
   test('should link where it names the later-siblings combinator to the accordions part that teaches it', async () => {
-    render(<TestApp at={theWorkspacePage}/>);
+    render(<TestApp at={workspacePage}/>);
 
     await workspacePart.followInTelling('Label the prices and the time', 'A box remembers the fold, and a rule reads it');
 
-    expect(await appAddress.movedOnFrom(theWorkspacePage)).toBe(demosAt('accordions/a-box-remembers-the-fold'));
+    expect(await appAddress.movedOnFrom(workspacePage)).toBe(demosAt('accordions/a-box-remembers-the-fold'));
   });
 
   test('should send the reader from its React gloss to the z-index part that teaches it', async () => {
-    render(<TestApp at={theWorkspacePage}/>);
+    render(<TestApp at={workspacePage}/>);
 
     await workspacePart.followInTelling('Label the prices and the time', 'Why the popover wins');
 
-    expect(await appAddress.movedOnFrom(theWorkspacePage)).toBe(demosAt('z-index/why-the-popover-wins'));
+    expect(await appAddress.movedOnFrom(workspacePage)).toBe(demosAt('z-index/why-the-popover-wins'));
   });
 
   test('should send the reader to part 1’s pressure, where the pressure is defined', async () => {
-    render(<TestApp at={theWorkspacePage}/>);
+    render(<TestApp at={workspacePage}/>);
 
     await workspacePart.followInTelling('Label the prices and the time', 'The pressure');
 
-    expect(await appAddress.movedOnFrom(theWorkspacePage)).toBe(demosAt('charts', '?demos-builds=pressure'));
+    expect(await appAddress.movedOnFrom(workspacePage)).toBe(demosAt('charts', '?demos-builds=pressure'));
   });
 
   test('should send the reader to the open a socket part, where the Maybe the extent is kept in is taught', async () => {
-    render(<TestApp at={theWorkspacePage}/>);
+    render(<TestApp at={workspacePage}/>);
 
     await workspacePart.followInTelling('Label the prices and the time', 'Open a socket part');
 
-    expect(await appAddress.movedOnFrom(theWorkspacePage)).toBe(chartPageAt('open-a-socket'));
+    expect(await appAddress.movedOnFrom(workspacePage)).toBe(chartPageAt('open-a-socket'));
   });
 });
 
 describe('the workspace before its script runs', () => {
   test('should wait to offer the charts to add', async () => {
-    render(<TestApp at={theWorkspacePage}><PrerenderedWorkspace/></TestApp>);
+    render(<TestApp at={workspacePage}><PrerenderedWorkspace/></TestApp>);
 
     expect(await workspacePart.addButton()).toBeDisabled();
   });
 
   test('should add a chart the reader chooses once the script runs', async () => {
-    render(<TestApp at={theWorkspacePage}><PrerenderedWorkspace/></TestApp>);
+    render(<TestApp at={workspacePage}><PrerenderedWorkspace/></TestApp>);
     await pageTakeover.happens();
 
     await chartDesk.addChart('Candles');
@@ -591,13 +591,13 @@ describe('the workspace before its script runs', () => {
   });
 
   test('should wait to offer another period', async () => {
-    render(<TestApp at={theWorkspacePage}><PrerenderedWorkspace/></TestApp>);
+    render(<TestApp at={workspacePage}><PrerenderedWorkspace/></TestApp>);
 
     expect(await chartDesk.findPeriodShown('price', 'hour')).toBeDisabled();
   });
 
   test('should show the period the reader chooses once the script runs', async () => {
-    render(<TestApp at={theWorkspacePage}><PrerenderedWorkspace/></TestApp>);
+    render(<TestApp at={workspacePage}><PrerenderedWorkspace/></TestApp>);
     await pageTakeover.happens();
 
     await chartDesk.choosePeriod('price', 'week');
@@ -606,16 +606,16 @@ describe('the workspace before its script runs', () => {
   });
 
   test('should say the feed is connecting', async () => {
-    render(<TestApp at={theWorkspacePage}><PrerenderedWorkspace/></TestApp>);
+    render(<TestApp at={workspacePage}><PrerenderedWorkspace/></TestApp>);
     await workspacePart.find();
 
     expect(chartDesk.feedStatus()).toHaveTextContent(/^connecting to the live feed…$/);
   });
 
   test('should already show the link to this desk', async () => {
-    render(<TestApp at={theWorkspacePage}><PrerenderedWorkspace/></TestApp>);
+    render(<TestApp at={workspacePage}><PrerenderedWorkspace/></TestApp>);
 
-    expect(await workspacePart.deskLink()).toHaveAccessibleName(theWorkspacePage);
+    expect(await workspacePart.deskLink()).toHaveAccessibleName(workspacePage);
   });
 });
 

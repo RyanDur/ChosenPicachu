@@ -9,17 +9,17 @@ import {removalQuestion} from '../RemovalQuestion/__test_support/removalQuestion
 import {signIn} from '../../../seat/__test_support/signIn';
 import {KeptGame, keptGames} from '../../../keptGames';
 
-const afterOneMove: KeptGame = {type: 'local', id: 'one', lastPlayed: 1, moves: [{from: 'e2', to: 'e4'}]};
+const oneMoveGame: KeptGame = {type: 'local', id: 'one', lastPlayed: 1, moves: [{from: 'e2', to: 'e4'}]};
 
-const aBrowserHolding = (game: KeptGame): FreshBrowser => {
+const browserHolding = (game: KeptGame): FreshBrowser => {
   const browser = signIn.siteBrowser();
   keptGames.writeTo(browser.tab(), game);
   return browser;
 };
 
-const aBrowserHoldingTwo = (): FreshBrowser => {
-  const browser = aBrowserHolding(afterOneMove);
-  keptGames.writeTo(browser.tab(), {...afterOneMove, id: 'two', lastPlayed: 2});
+const browserHoldingTwo = (): FreshBrowser => {
+  const browser = browserHolding(oneMoveGame);
+  keptGames.writeTo(browser.tab(), {...oneMoveGame, id: 'two', lastPlayed: 2});
   return browser;
 };
 
@@ -37,16 +37,16 @@ const blocked = 'This browser does not let this site keep games. ' +
   'You can still play, but a game is gone when you leave it.';
 
 const copiesABoardJustRemoved = async (at: string = Paths.games): Promise<void> => {
-  const browser = aBrowserHolding(afterOneMove);
+  const browser = browserHolding(oneMoveGame);
   opensAsRyan(browser, at);
   await boardCopy.button();
-  browser.loses(keptGames.keyOf(afterOneMove.id));
+  browser.loses(keptGames.keyOf(oneMoveGame.id));
 
   await boardCopy.asksForOne();
 };
 
 const copiesABoardJustRemovedWhileAskedAboutAnother = async (): Promise<void> => {
-  const browser = aBrowserHoldingTwo();
+  const browser = browserHoldingTwo();
   opensAsRyan(browser);
   await removalQuestion.asksAbout(1);
   browser.loses(keptGames.keyOf('two'));
@@ -56,7 +56,7 @@ const copiesABoardJustRemovedWhileAskedAboutAnother = async (): Promise<void> =>
 
 describe('copying an anonymous board', () => {
   test('should list a copy under the player’s own boards, and go on listing the anonymous one', async () => {
-    opensAsRyan(aBrowserHolding(afterOneMove));
+    opensAsRyan(browserHolding(oneMoveGame));
 
     await boardCopy.asksForOne();
 
@@ -65,7 +65,7 @@ describe('copying an anonymous board', () => {
   });
 
   test('should tell a screen reader the board is copied, with the focus still on the button', async () => {
-    opensAsRyan(aBrowserHolding(afterOneMove));
+    opensAsRyan(browserHolding(oneMoveGame));
 
     await boardCopy.asksForOne();
 
@@ -74,7 +74,7 @@ describe('copying an anonymous board', () => {
   });
 
   test('should not say a board is copied to the next player who signs in', async () => {
-    const browser = aBrowserHolding(afterOneMove);
+    const browser = browserHolding(oneMoveGame);
     opensAsRyan(browser);
     await boardCopy.asksForOne();
     expect(chessDashboard.heard()).toEqual([copied]);
@@ -88,27 +88,27 @@ describe('copying an anonymous board', () => {
   });
 
   test('should describe the button by the game it copies', async () => {
-    opensAsRyan(aBrowserHolding(afterOneMove));
+    opensAsRyan(browserHolding(oneMoveGame));
 
     expect(await boardCopy.button()).toHaveAccessibleDescription('Black to move 1 move played.');
   });
 
   test('should not be offered while signed out', async () => {
-    signIn.gamesAt(Paths.games, signIn.asItIs, aBrowserHolding(afterOneMove));
+    signIn.gamesAt(Paths.games, signIn.asItIs, browserHolding(oneMoveGame));
     await chessDashboard.cards();
 
     expect(boardCopy.offersIfAny()).toEqual([]);
   });
 
   test('should not be offered for a board that is the player’s already', async () => {
-    opensAsRyan(aBrowserHolding({...afterOneMove, owner: 'Ryan_D'}));
+    opensAsRyan(browserHolding({...oneMoveGame, owner: 'Ryan_D'}));
     await chessDashboard.cards('Your boards');
 
     expect(boardCopy.offersIfAny()).toEqual([]);
   });
 
   test('should say so when the browser does not let the board be copied', async () => {
-    const browser = aBrowserHolding(afterOneMove);
+    const browser = browserHolding(oneMoveGame);
     opensAsRyan(browser);
     await boardCopy.button();
     browser.fillsUp();
@@ -119,7 +119,7 @@ describe('copying an anonymous board', () => {
   });
 
   test('should say it again when the browser refuses a second time', async () => {
-    const browser = aBrowserHolding(afterOneMove);
+    const browser = browserHolding(oneMoveGame);
     opensAsRyan(browser);
     await boardCopy.button();
     browser.fillsUp();
@@ -132,7 +132,7 @@ describe('copying an anonymous board', () => {
   });
 
   test('should leave the focus on the button when the browser does not let the board be copied', async () => {
-    const browser = aBrowserHolding(afterOneMove);
+    const browser = browserHolding(oneMoveGame);
     opensAsRyan(browser);
     await boardCopy.button();
     browser.fillsUp();
@@ -143,7 +143,7 @@ describe('copying an anonymous board', () => {
   });
 
   test('should leave the focus on the button when the browser still lets the boards be read', async () => {
-    opensAsRyan(aBrowserHolding(afterOneMove), Paths.games, signIn.keepsNothingMore);
+    opensAsRyan(browserHolding(oneMoveGame), Paths.games, signIn.keepsNothingMore);
 
     await boardCopy.asksForOne();
 
@@ -152,7 +152,7 @@ describe('copying an anonymous board', () => {
   });
 
   test('should no longer say a board is not kept once the browser blocks them all', async () => {
-    const browser = aBrowserHoldingTwo();
+    const browser = browserHoldingTwo();
     opensAsRyan(browser);
     await boardCopy.button();
     browser.loses(keptGames.keyOf('two'));
@@ -167,7 +167,7 @@ describe('copying an anonymous board', () => {
   });
 
   test('should say the browser keeps no games, from the Boards heading, once it blocks them all', async () => {
-    const browser = aBrowserHolding(afterOneMove);
+    const browser = browserHolding(oneMoveGame);
     opensAsRyan(browser);
     await boardCopy.button();
     browser.blocksStorage();
@@ -200,11 +200,11 @@ describe('copying an anonymous board', () => {
   });
 
   test('should go on saying whose game the address asks for while it says the board is not kept', async () => {
-    const browser = aBrowserHolding(afterOneMove);
-    keptGames.writeTo(browser.tab(), {...afterOneMove, id: 'graces', owner: 'Grace'});
+    const browser = browserHolding(oneMoveGame);
+    keptGames.writeTo(browser.tab(), {...oneMoveGame, id: 'graces', owner: 'Grace'});
     opensAsRyan(browser, `${Paths.games}?games-board=graces`);
     await boardCopy.button();
-    browser.loses(keptGames.keyOf(afterOneMove.id));
+    browser.loses(keptGames.keyOf(oneMoveGame.id));
 
     await boardCopy.asksForOne();
 
@@ -214,7 +214,7 @@ describe('copying an anonymous board', () => {
   });
 
   test('should stop saying it once the player asks to remove another board', async () => {
-    const browser = aBrowserHoldingTwo();
+    const browser = browserHoldingTwo();
     opensAsRyan(browser);
     await boardCopy.button();
     browser.loses(keptGames.keyOf('two'));
@@ -243,7 +243,7 @@ describe('copying an anonymous board', () => {
   });
 
   test('should leave a removal question open on one board while another is copied', async () => {
-    opensAsRyan(aBrowserHoldingTwo());
+    opensAsRyan(browserHoldingTwo());
     await removalQuestion.asksAbout(0);
 
     await boardCopy.asksForTheOneOffered();
@@ -253,20 +253,20 @@ describe('copying an anonymous board', () => {
   });
 
   test('should not go on asking about a removal once the browser blocks a copy, then lets the games be read again', async () => {
-    const browser = aBrowserHoldingTwo();
+    const browser = browserHoldingTwo();
     opensAsRyan(browser);
     await removalQuestion.asksAbout(1);
     browser.blocksStorage();
     await boardCopy.asksForTheOneOffered();
     browser.allowsStorageAgain();
 
-    keptGames.writeTo(browser.tab(), {...afterOneMove, id: 'three', lastPlayed: 3});
+    keptGames.writeTo(browser.tab(), {...oneMoveGame, id: 'three', lastPlayed: 3});
 
     expect(await removalQuestion.askedOn()).toEqual([false, false, false]);
   });
 
   test('should not say a board is copied again once a new game meets the block, then the games can be read again', async () => {
-    const browser = aBrowserHolding(afterOneMove);
+    const browser = browserHolding(oneMoveGame);
     opensAsRyan(browser);
     newGame.lichessStarts('started1');
     await newGame.forOnePlayer();
@@ -277,14 +277,14 @@ describe('copying an anonymous board', () => {
     expect(await chessDashboard.says(blocked)).toBeVisible();
     browser.allowsStorageAgain();
 
-    keptGames.writeTo(browser.tab(), {...afterOneMove, id: 'two', lastPlayed: 2});
+    keptGames.writeTo(browser.tab(), {...oneMoveGame, id: 'two', lastPlayed: 2});
     await boardCopy.button();
 
     expect(chessDashboard.saysIfAny(copied)).not.toBeInTheDocument();
   });
 
   test('should leave the focus on the Boards heading when the games can be read again, after a removal the reader turned down', async () => {
-    const browser = aBrowserHoldingTwo();
+    const browser = browserHoldingTwo();
     opensAsRyan(browser);
     await removalQuestion.asksAbout(1);
     await removalQuestion.keepsIt();
@@ -292,7 +292,7 @@ describe('copying an anonymous board', () => {
     await boardCopy.asksForOne();
     browser.allowsStorageAgain();
 
-    keptGames.writeTo(browser.tab(), {...afterOneMove, id: 'three', lastPlayed: 3});
+    keptGames.writeTo(browser.tab(), {...oneMoveGame, id: 'three', lastPlayed: 3});
     await boardCopy.button();
 
     expect(await chessDashboard.boardsHeading()).toHaveFocus();

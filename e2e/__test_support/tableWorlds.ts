@@ -112,13 +112,13 @@ const rowsToldLine = (page: Page, label: string): Locator => toldLineIn(page, 'A
 
 const widenedToldLine = (page: Page, label: string): Locator => toldLineIn(page, 'A column the trader can widen', label);
 
-const everyShareAddingUp = new RegExp(`^The shares the table holds: ${
+const fullSharesPattern = new RegExp(`^The shares the table holds: ${
   ['lookback', 'trades', 'buys', 'sells', 'volume', 'vwap', 'change'].map(name => `${name} \\d+(\\.\\d{1,2})?%`).join(', ')
 }\\. They add up to 100%\\.$`);
 
-const sharesWithStepsToGive = 'demos-shares=lookback:17,trades:14.5,buys:13.5,sells:11,volume:13,vwap:11.5,change:19.5';
+const steppableShares = 'demos-shares=lookback:17,trades:14.5,buys:13.5,sells:11,volume:13,vwap:11.5,change:19.5';
 
-const withStepsToGive = (stage: Stage): Stage => ({...stage, at: `${stage.at}&${sharesWithStepsToGive}`});
+const withStepsToGive = (stage: Stage): Stage => ({...stage, at: `${stage.at}&${steppableShares}`});
 
 const opened = async (page: Page, {at, holder}: Pick<Stage, 'at' | 'holder'>, {patience = assertionPatience} = {}) => {
   await page.goto(at);
@@ -146,7 +146,7 @@ export const tableWorlds = {
   rowPartInVanilla,
   rowsAsTold,
   toldLine,
-  everyShareAddingUp,
+  fullSharesPattern,
   movedRowsToldLine,
   rowsToldLine,
   widenedToldLine

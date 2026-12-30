@@ -3,11 +3,11 @@ import {TestApp} from '@__test_support/TestApp';
 import {demosPage, demosAt} from '@pages/Demos/__test_support';
 import {contextTriggersExhibit} from '@pages/Demos/ZIndex/contextTriggersPart/__test_support/contextTriggersExhibit';
 
-const whatElseForms = 'z-index/what-else-forms-a-stacking-context';
+const contextTriggersPath = 'z-index/what-else-forms-a-stacking-context';
 
 describe('the part on what else forms a stacking context', () => {
   test('should offer, in order, the five things card A can wear, with nothing chosen at first', async () => {
-    render(<TestApp at={demosAt(whatElseForms)}/>);
+    render(<TestApp at={demosAt(contextTriggersPath)}/>);
 
     const exhibit = await contextTriggersExhibit.find();
 
@@ -17,18 +17,18 @@ describe('the part on what else forms a stacking context', () => {
   });
 
   test('should write the wear into the address, and bring it back from there', async () => {
-    const {unmount} = render(<TestApp at={demosAt(whatElseForms)}/>);
+    const {unmount} = render(<TestApp at={demosAt(contextTriggersPath)}/>);
     await contextTriggersExhibit.putOn(await contextTriggersExhibit.find(), 'transform: rotate(-1deg)');
     expect(demosPage.urlSearch()).toHaveTextContent(/[?&]demos-wears=transform(&|$)/);
     unmount();
 
-    render(<TestApp at={demosAt(whatElseForms, '?demos-wears=transform')}/>);
+    render(<TestApp at={demosAt(contextTriggersPath, '?demos-wears=transform')}/>);
 
     expect(contextTriggersExhibit.wear(await contextTriggersExhibit.find(), 'transform: rotate(-1deg)')).toBeChecked();
   });
 
   test('should mark another part of the CSS once card A puts on opacity: 0.9', async () => {
-    render(<TestApp at={demosAt(whatElseForms)}/>);
+    render(<TestApp at={demosAt(contextTriggersPath)}/>);
     const exhibit = await contextTriggersExhibit.find();
     const wearingNothing = contextTriggersExhibit.markedWords(exhibit);
 
@@ -40,7 +40,7 @@ describe('the part on what else forms a stacking context', () => {
   });
 
   test('should say card A forms no stacking context while it wears nothing', async () => {
-    render(<TestApp at={demosAt(whatElseForms)}/>);
+    render(<TestApp at={demosAt(contextTriggersPath)}/>);
 
     const exhibit = await contextTriggersExhibit.find();
 
@@ -50,7 +50,7 @@ describe('the part on what else forms a stacking context', () => {
   });
 
   test('should say card A forms a stacking context once it puts on opacity: 0.9', async () => {
-    render(<TestApp at={demosAt(whatElseForms)}/>);
+    render(<TestApp at={demosAt(contextTriggersPath)}/>);
     const exhibit = await contextTriggersExhibit.find();
 
     await contextTriggersExhibit.putOn(exhibit, 'opacity: 0.9');

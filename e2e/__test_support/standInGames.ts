@@ -81,14 +81,14 @@ const streamed = async (context: BrowserContext, id: string, opponent: Opponent,
 };
 
 const positions = {
-  afterOneMove: 'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1',
-  afterTwoMoves: 'rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2'
+  oneMove: 'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1',
+  twoMoves: 'rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2'
 };
 
 type ListedGame = {readonly minutes?: number; readonly position?: keyof typeof positions};
 
 const listsOneGoing = async (
-  context: BrowserContext, against: keyof typeof listed, {minutes, position = 'afterOneMove'}: ListedGame = {}
+  context: BrowserContext, against: keyof typeof listed, {minutes, position = 'oneMove'}: ListedGame = {}
 ): Promise<void> => {
   const pace = maybe(minutes).map(each => ({speed: 'rapid', secondsLeft: each * 60})).orElse({speed: 'correspondence'});
   await context.route('**/lichess/api/account/playing?*', route => route.fulfill({json: {nowPlaying: [{

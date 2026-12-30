@@ -32,7 +32,7 @@ type ListRequest = {
   readonly asked: Record<string, string>;
 };
 
-const afterOneMove = 'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1';
+const oneMoveFen = 'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1';
 
 // the whole `fen` Lichess sends a blindfold player for a game still going
 const hiddenBoard = '8/8/8/8/8/8/8/8';
@@ -40,7 +40,7 @@ const hiddenBoard = '8/8/8/8/8/8/8/8';
 const player = {user: {name: 'Ryan_D', id: 'ryan_d'}, rating: 1500};
 
 const going = ({
-  id = 'Qw8FX7qv', level = 3, side = 'white', fen = afterOneMove, speed = 'correspondence', secondsLeft
+  id = 'Qw8FX7qv', level = 3, side = 'white', fen = oneMoveFen, speed = 'correspondence', secondsLeft
 }: OngoingGameFields = {}): LichessJson => ({
   gameId: id, fullId: `${id}eVKJ`, color: side, fen, hasMoved: true, isMyTurn: side === 'black', lastMove: 'e2e4',
   opponent: {ai: level, id: null, username: `Stockfish level ${level}`},
@@ -62,7 +62,7 @@ const goingAgainstSomeoneWithoutAnAccount = (): LichessJson =>
 
 const finished = ({
   id = 'iet0Heir', level = 3, side = 'white', status = 'mate', winner = side, lastMoveAt = 1,
-  lastFen = afterOneMove, moves = 'e4', timed
+  lastFen = oneMoveFen, moves = 'e4', timed
 }: FinishedGameFields = {}): LichessJson => ({
   ...timed,
   id, rated: false, variant: 'standard', speed: 'correspondence', perf: 'correspondence', createdAt: 1, lastMoveAt,

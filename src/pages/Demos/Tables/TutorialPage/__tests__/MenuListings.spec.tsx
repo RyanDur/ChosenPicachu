@@ -46,39 +46,39 @@ describe('the code of the part Order the rows by a measure', () => {
   });
 
   test('takes the reader from Maybe to the charts part that teaches it, on the build they chose', async () => {
-    const thePage = demosAt('tables/menu', '?demos-world=vanilla');
-    render(<TestApp at={thePage}/>);
+    const menuPage = demosAt('tables/menu', '?demos-world=vanilla');
+    render(<TestApp at={menuPage}/>);
 
     await tablesTab.follow('Charts part 2');
 
-    expect(await appAddress.movedOnFrom(thePage)).toBe(`${chartPageAt('open-a-socket')}?demos-world=vanilla`);
+    expect(await appAddress.movedOnFrom(menuPage)).toBe(`${chartPageAt('open-a-socket')}?demos-world=vanilla`);
   });
 
   test('takes the reader from the shared menu to the charts part that builds it', async () => {
-    const thePage = demosAt('tables/menu');
-    render(<TestApp at={thePage}/>);
+    const menuPage = demosAt('tables/menu');
+    render(<TestApp at={menuPage}/>);
 
     await tablesTab.follow('Charts part 5');
 
-    expect(await appAddress.movedOnFrom(thePage)).toBe(chartPageAt('the-workspace'));
+    expect(await appAddress.movedOnFrom(menuPage)).toBe(chartPageAt('the-workspace'));
   });
 
   test('takes the reader from the React menu’s popover to the z-index part that teaches it', async () => {
-    const thePage = demosAt('tables/menu');
-    render(<TestApp at={thePage}/>);
+    const menuPage = demosAt('tables/menu');
+    render(<TestApp at={menuPage}/>);
 
     await tablesTab.follow('Why the popover wins');
 
-    expect(await appAddress.movedOnFrom(thePage)).toBe(demosAt('z-index/why-the-popover-wins'));
+    expect(await appAddress.movedOnFrom(menuPage)).toBe(demosAt('z-index/why-the-popover-wins'));
   });
 
   test('takes the reader from the vanilla menu’s popover to the z-index part that teaches it', async () => {
-    const thePage = demosAt('tables/menu', '?demos-world=vanilla');
-    render(<TestApp at={thePage}/>);
+    const menuPage = demosAt('tables/menu', '?demos-world=vanilla');
+    render(<TestApp at={menuPage}/>);
 
     await tablesTab.follow('Why the popover wins');
 
-    expect(await appAddress.movedOnFrom(thePage)).toBe(demosAt('z-index/why-the-popover-wins', '?demos-world=vanilla'));
+    expect(await appAddress.movedOnFrom(menuPage)).toBe(demosAt('z-index/why-the-popover-wins', '?demos-world=vanilla'));
   });
 
   test('links the React build’s working code to its files on GitHub', async () => {

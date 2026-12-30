@@ -12,16 +12,16 @@ import {removalQuestion} from '../__test_support/removalQuestion';
 import {signIn} from '../../../../seat/__test_support/signIn';
 import {KeptGame, keptGames} from '../../../../keptGames';
 
-const afterOneMove: KeptGame = {type: 'local', id: 'one', lastPlayed: 1, moves: [{from: 'e2', to: 'e4'}]};
+const oneMoveGame: KeptGame = {type: 'local', id: 'one', lastPlayed: 1, moves: [{from: 'e2', to: 'e4'}]};
 
-const afterTwoMoves: KeptGame = {
+const twoMoveGame: KeptGame = {
   type: 'local', id: 'two', lastPlayed: 2, moves: [{from: 'd2', to: 'd4'}, {from: 'd7', to: 'd5'}]
 };
 
 const openWithTwoGames = (): Tab => {
   const page = freshBrowser().tab();
-  keptGames.writeTo(page, afterOneMove);
-  keptGames.writeTo(page, afterTwoMoves);
+  keptGames.writeTo(page, oneMoveGame);
+  keptGames.writeTo(page, twoMoveGame);
   render(<TestApp at={Paths.games} page={page}/>);
   return page;
 };
@@ -29,7 +29,7 @@ const openWithTwoGames = (): Tab => {
 const openWithOneGame = (): FreshBrowser => {
   const browser = freshBrowser();
   const page = browser.tab();
-  keptGames.writeTo(page, afterOneMove);
+  keptGames.writeTo(page, oneMoveGame);
   render(<TestApp at={Paths.games} page={page}/>);
   return browser;
 };
@@ -45,7 +45,7 @@ const openAsRyan = (game: KeptGame): FreshBrowser => {
 
 const openWhereNothingCanBeRemoved = (): void => {
   const page = freshBrowser().tab();
-  keptGames.writeTo(page, afterOneMove);
+  keptGames.writeTo(page, oneMoveGame);
   render(<TestApp at={Paths.games} page={blockedStorage.whenRemoving(page)}/>);
 };
 
@@ -124,11 +124,11 @@ describe('removing a kept game', () => {
     await removalQuestion.removesTheFirst();
 
     expect(await chessDashboard.diagrams()).toEqual(['The board after 1 move']);
-    expect(keptGames.readFrom(page).map(({games}) => games).orElse([])).toEqual([afterOneMove]);
+    expect(keptGames.readFrom(page).map(({games}) => games).orElse([])).toEqual([oneMoveGame]);
   });
 
   test('should leave the focus where the player put it when they are signed in again after a removal they turned down', async () => {
-    const browser = openAsRyan({...afterOneMove, owner: 'Ryan_D'});
+    const browser = openAsRyan({...oneMoveGame, owner: 'Ryan_D'});
     await removalQuestion.asksAbout(0, 'Your boards');
     await removalQuestion.keepsIt();
     signIn.signsOutInAnotherTab({browser});
@@ -142,7 +142,7 @@ describe('removing a kept game', () => {
   });
 
   test('should not go on asking about a player’s game once they have signed out and in again', async () => {
-    const browser = openAsRyan({...afterOneMove, owner: 'Ryan_D'});
+    const browser = openAsRyan({...oneMoveGame, owner: 'Ryan_D'});
     signIn.accessTaken();
     await removalQuestion.asksAbout(0, 'Your boards');
     await signIn.opensTheAccount();
@@ -155,7 +155,7 @@ describe('removing a kept game', () => {
   });
 
   test('should go on asking about an anonymous game when the player signs out in another tab', async () => {
-    const browser = openAsRyan(afterOneMove);
+    const browser = openAsRyan(oneMoveGame);
     await removalQuestion.asksAbout(0);
 
     signIn.signsOutInAnotherTab({browser});
@@ -209,7 +209,7 @@ describe('removing a kept game', () => {
 
   test('should open the next game at its last move when the removed one was open at an earlier move', async () => {
     const page = freshBrowser().tab();
-    keptGames.writeTo(page, {...afterTwoMoves, ending: {type: 'resigned', side: 'white'}});
+    keptGames.writeTo(page, {...twoMoveGame, ending: {type: 'resigned', side: 'white'}});
     render(<TestApp at={`${Paths.games}?games-board=removed&games-move=1`} page={page}/>);
     expect(await chessDashboard.says('That game is not kept in this browser.')).toBeVisible();
 
@@ -263,7 +263,7 @@ describe('removing a kept game', () => {
     await removalQuestion.removesIt();
     browser.allowsStorageAgain();
 
-    keptGames.writeTo(browser.tab(), afterTwoMoves);
+    keptGames.writeTo(browser.tab(), twoMoveGame);
 
     expect(await removalQuestion.askedOn()).toEqual([false, false]);
   });

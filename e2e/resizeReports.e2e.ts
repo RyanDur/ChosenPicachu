@@ -2,7 +2,7 @@ import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {paintWait, tableWorlds} from './__test_support';
 
-const asDealt = ['lookback', 'trades', 'buys', 'sells', 'volume', 'vwap', 'change'];
+const dealtOrder = ['lookback', 'trades', 'buys', 'sells', 'volume', 'vwap', 'change'];
 
 for (const stage of tableWorlds.stages) {
   test(`a mouse in ${stage.name} resizes columns: each drag says its share once, a flick doesn’t hold the next press back, a column keeps widening as its neighbor narrows, and a canceled finger stops`, {tag: '@desktop'}, async ({page}) => {
@@ -15,7 +15,7 @@ for (const stage of tableWorlds.stages) {
 
       await table.focusHandle('lookback');
 
-      await expect.soft(shares).toHaveText(tableWorlds.everyShareAddingUp);
+      await expect.soft(shares).toHaveText(tableWorlds.fullSharesPattern);
     });
 
     await test.step('a drag says nothing on the way, and its share once when it lands, even as the focus leaves or stays on another handle', async () => {
@@ -177,7 +177,7 @@ test('a keyboard in vanilla resizes columns by two points a press, and says each
 
     await expect.poll(() => table.announcedShare('lookback')).toBe(lookback - 2);
     await expect.poll(() => table.announcedShare('trades')).toBe(neighbor + 2);
-    expect(await table.columnOrder()).toEqual(asDealt);
+    expect(await table.columnOrder()).toEqual(dealtOrder);
   });
 
   await test.step('an arrow held through its repeats says the share once, when it is let go', async () => {

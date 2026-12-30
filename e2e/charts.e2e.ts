@@ -151,12 +151,12 @@ test('deleting a chart just moved by an arrow key leaves the next chart in view'
 
 test.describe('on a desk with every chart', () => {
   const everyChart = 'price,candles,pressure,pie';
-  const theDesk = `demos/charts/the-workspace/?demos-charts=${everyChart}`;
+  const fullDeskPage = `demos/charts/the-workspace/?demos-charts=${everyChart}`;
   const theFirstPartBuilding = (kind: string): RegExp =>
     new RegExp(`/demos/charts/\\?demos-charts=${everyChart}&demos-builds=${kind}$`);
 
   test('a press in the middle of the price line drawing opens the first part, building that chart', async ({page}) => {
-    await page.goto(theDesk);
+    await page.goto(fullDeskPage);
 
     await chartsPage(page).clickTheMiddleOfTheDrawing('Price line');
 
@@ -164,7 +164,7 @@ test.describe('on a desk with every chart', () => {
   });
 
   test('a press in the middle of the candles drawing opens the first part, building that chart', async ({page}) => {
-    await page.goto(theDesk);
+    await page.goto(fullDeskPage);
 
     await chartsPage(page).clickTheMiddleOfTheDrawing('Candles');
 
@@ -172,7 +172,7 @@ test.describe('on a desk with every chart', () => {
   });
 
   test('a press in the middle of the pressure drawing opens the first part, building that chart', async ({page}) => {
-    await page.goto(theDesk);
+    await page.goto(fullDeskPage);
 
     await chartsPage(page).clickTheMiddleOfTheDrawing('Pressure');
 
@@ -181,7 +181,7 @@ test.describe('on a desk with every chart', () => {
 
   test('a press in the middle of the pie drawing opens the first part, building that chart', {tag: ['@iPhone', '@desktop']}, async ({page, hasTouch}) => {
     const charts = chartsPage(page);
-    await page.goto(theDesk);
+    await page.goto(fullDeskPage);
 
     await (hasTouch ? charts.tapTheMiddleOfTheDrawing('Pie') : charts.clickTheMiddleOfTheDrawing('Pie'));
 

@@ -851,9 +851,9 @@ describe('going back through a finished game', () => {
   const finished = resigned(pressedIn(game.start, 'e2', 'e4', 'f7', 'f6', 'd1', 'h5', 'g7', 'g6'));
 
   test('should stand the pieces as they stood after the move shown', () => {
-    const afterTwoMoves = game.read(finished, {upTo: 2, steppedForward: false});
+    const twoMoveReading = game.read(finished, {upTo: 2, steppedForward: false});
 
-    expect((['e4', 'f6', 'd1', 'h5'] as const).map(square => afterTwoMoves.on(square).named()))
+    expect((['e4', 'f6', 'd1', 'h5'] as const).map(square => twoMoveReading.on(square).named()))
       .toEqual(['e4, white pawn', 'f6, black pawn', 'd1, white queen', 'h5, empty']);
   });
 

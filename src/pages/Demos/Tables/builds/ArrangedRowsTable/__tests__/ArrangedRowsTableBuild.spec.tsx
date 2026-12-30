@@ -7,8 +7,8 @@ import {demosAt} from '@pages/Demos/__test_support';
 import {standInFeed, feedFrames} from '@components/market/__test_support';
 import {aggregations} from '../../../__test_support';
 
-const moveARow = demosAt('tables/row', '?demos-world=react');
-const theTables = demosAt('tables', '?demos-world=react');
+const rowAddress = demosAt('tables/row', '?demos-world=react');
+const tablesAddress = demosAt('tables', '?demos-world=react');
 
 const tradersRows = ['this minute', 'last 5 minutes', 'last 15 minutes', 'this hour', 'session'];
 const sessionOverTheHour = ['this minute', 'last 5 minutes', 'last 15 minutes', 'session', 'this hour'];
@@ -18,7 +18,7 @@ describe('the table part 7 builds', () => {
 
   test('should move a row one place up on the up arrow, and keep the focus on its grip', async () => {
     blurFocusOnMoves();
-    render(<TestApp at={moveARow}/>);
+    render(<TestApp at={rowAddress}/>);
     await aggregations.arrived();
 
     await aggregations.moveRowByKey(5, '{ArrowUp}');
@@ -28,7 +28,7 @@ describe('the table part 7 builds', () => {
   });
 
   test('should move the first row one place down on the down arrow', async () => {
-    render(<TestApp at={moveARow}/>);
+    render(<TestApp at={rowAddress}/>);
     await aggregations.arrived();
 
     await aggregations.moveRowByKey(1, '{ArrowDown}');
@@ -40,7 +40,7 @@ describe('the table part 7 builds', () => {
   test('should keep a moved row where the reader put it when a trade arrives', async () => {
     const now = 1700000000000;
     const feed = await standInFeed.listens();
-    render(<TestApp at={moveARow} feed={feed}/>);
+    render(<TestApp at={rowAddress} feed={feed}/>);
     await aggregations.afterItsFirstTrade(feed, feedFrames.trade(50001, now));
     await aggregations.moveRowByKey(5, '{ArrowUp}');
 
@@ -51,7 +51,7 @@ describe('the table part 7 builds', () => {
   });
 
   test('should name a moved row’s grip for the place the row now stands in', async () => {
-    render(<TestApp at={moveARow}/>);
+    render(<TestApp at={rowAddress}/>);
     await aggregations.arrived();
 
     await aggregations.moveRowByKey(5, '{ArrowUp}{ArrowUp}{ArrowUp}{ArrowUp}');
@@ -60,7 +60,7 @@ describe('the table part 7 builds', () => {
   });
 
   test('should move a column one place to the right on the right arrow', async () => {
-    render(<TestApp at={moveARow}/>);
+    render(<TestApp at={rowAddress}/>);
     await aggregations.arrived();
 
     await aggregations.moveColumnByKey('trades', '{ArrowRight}');
@@ -69,7 +69,7 @@ describe('the table part 7 builds', () => {
   });
 
   test('should give each row a grip and no column a menu or a handle', async () => {
-    render(<TestApp at={moveARow}/>);
+    render(<TestApp at={rowAddress}/>);
 
     await aggregations.arrived();
 
@@ -81,17 +81,17 @@ describe('the order of the rows, as the address holds it on the part Move a row'
   beforeEach(() => standInTradeHistory.keepsQuiet());
 
   test('should keep a move in the address', async () => {
-    render(<TestApp at={moveARow}/>);
+    render(<TestApp at={rowAddress}/>);
     await aggregations.arrived();
 
     await aggregations.moveRowByKey(5, '{ArrowUp}');
 
-    expect(await appAddress.movedOnFrom(moveARow))
-      .toBe(`${moveARow}&demos-rows=minute,five-minutes,fifteen-minutes,session,hour`);
+    expect(await appAddress.movedOnFrom(rowAddress))
+      .toBe(`${rowAddress}&demos-rows=minute,five-minutes,fifteen-minutes,session,hour`);
   });
 
   test('should open a copied link with its rows in the reader’s order', async () => {
-    render(<TestApp at={`${moveARow}&demos-rows=session,minute,five-minutes,fifteen-minutes,hour`}/>);
+    render(<TestApp at={`${rowAddress}&demos-rows=session,minute,five-minutes,fifteen-minutes,hour`}/>);
     await aggregations.arrived();
 
     await waitFor(() => expect(aggregations.lookbacks())
@@ -99,10 +99,10 @@ describe('the order of the rows, as the address holds it on the part Move a row'
   });
 
   test('should put the rows back as they were when the reader goes back past a move', async () => {
-    render(<TestApp at={moveARow} cameFrom={theTables}/>);
+    render(<TestApp at={rowAddress} cameFrom={tablesAddress}/>);
     await aggregations.arrived();
     await aggregations.moveRowByKey(5, '{ArrowUp}');
-    await appAddress.movedOnFrom(moveARow);
+    await appAddress.movedOnFrom(rowAddress);
     expect(aggregations.lookbacks()).toEqual(sessionOverTheHour);
 
     await appAddress.back();
@@ -111,10 +111,10 @@ describe('the order of the rows, as the address holds it on the part Move a row'
   });
 
   test('should put the rows where an earlier move left them when the reader goes back to it', async () => {
-    render(<TestApp at={moveARow} cameFrom={theTables}/>);
+    render(<TestApp at={rowAddress} cameFrom={tablesAddress}/>);
     await aggregations.arrived();
     await aggregations.moveRowByKey(5, '{ArrowUp}');
-    const afterTheFirstMove = await appAddress.movedOnFrom(moveARow);
+    const afterTheFirstMove = await appAddress.movedOnFrom(rowAddress);
     await aggregations.moveRowByKey(1, '{ArrowDown}');
     await appAddress.movedOnFrom(afterTheFirstMove);
 
@@ -124,22 +124,22 @@ describe('the order of the rows, as the address holds it on the part Move a row'
   });
 
   test('should write nothing when a row is lifted and let go where it was', async () => {
-    render(<TestApp at={moveARow} cameFrom={theTables}/>);
+    render(<TestApp at={rowAddress} cameFrom={tablesAddress}/>);
     await aggregations.arrived();
     await aggregations.moveRowByKey(3, '{ArrowUp}');
-    const afterTheMove = await appAddress.movedOnFrom(moveARow);
+    const afterTheMove = await appAddress.movedOnFrom(rowAddress);
     const hand = aggregations.handOnGrip(3);
     await hand.press();
     await hand.letGo();
 
     await appAddress.back();
 
-    expect(await appAddress.movedOnFrom(afterTheMove)).toBe(moveARow);
+    expect(await appAddress.movedOnFrom(afterTheMove)).toBe(rowAddress);
   });
 
   test('should keep the ordering of part 8 when a row is lifted and let go where it was', async () => {
-    const orderedByVolume = `${moveARow}&demos-ordered=volume,descending`;
-    render(<TestApp at={orderedByVolume} cameFrom={theTables}/>);
+    const orderedByVolume = `${rowAddress}&demos-ordered=volume,descending`;
+    render(<TestApp at={orderedByVolume} cameFrom={tablesAddress}/>);
     await aggregations.arrived();
     const hand = aggregations.handOnGrip(3);
     await hand.press();

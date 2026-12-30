@@ -66,7 +66,7 @@ test('a signed-in player challenges a friend to a game of chess, plays and talks
   });
 
   await test.step('leaves for the dashboard, goes on with the game from there, and is answered again', async () => {
-    await standInGames.listsOneGoing(context, 'person', {position: 'afterTwoMoves'});
+    await standInGames.listsOneGoing(context, 'person', {position: 'twoMoves'});
     await chessGame.returnsToTheDashboard(page);
     await expect(chessDashboard.boards(page, 'Your boards')).toContainText(['You against iris_mori']);
     await expect(chessDashboard.boards(page, 'Your boards')).toContainText(['Your move']);

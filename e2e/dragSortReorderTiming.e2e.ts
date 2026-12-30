@@ -44,7 +44,7 @@ test('a list that makes room on the drop holds its shape as the item crosses, ta
   await expect.soft(list.eventsSent).toHaveText(/^Events the browser sent\s*none yet$/);
 });
 
-const whatDragoverRead = {
+const dragoverReadouts = {
   chromium: 'dragover read it and got nothing back. The lifted item, A, came from our own script.',
   firefox: 'dragover read “A” from it.',
   webkit: 'dragover read it and got nothing back. The lifted item, A, came from our own script.'
@@ -57,7 +57,7 @@ test('the payload line says what dragover could read in this browser, whether th
   await test.step('on the drop', async () => {
     await (await list.holdOver('A', 'C')).letGo();
 
-    await expect.soft(list.payload).toHaveText(`The payload during the drag: ${whatDragoverRead[browserName]}`);
+    await expect.soft(list.payload).toHaveText(`The payload during the drag: ${dragoverReadouts[browserName]}`);
   });
 
   await test.step('as we hover', async () => {
@@ -68,6 +68,6 @@ test('the payload line says what dragover could read in this browser, whether th
     await expect(list.order).toHaveText(['B', 'A', 'C']);
     await held.letGo();
 
-    await expect.soft(list.payload).toHaveText(`The payload during the drag: ${whatDragoverRead[browserName]}`);
+    await expect.soft(list.payload).toHaveText(`The payload during the drag: ${dragoverReadouts[browserName]}`);
   });
 });
