@@ -34,6 +34,15 @@ describe('art from AIC', () => {
       expect(actual).toEqual(museumArt.aic.pieceFrom(pieceResponse));
     });
 
+    test('describes an AIC piece by its terms when AIC sends no thumbnail', async () => {
+      const undescribed = {...pieceResponse.data, thumbnail: null, term_titles: ['graphite', 'pastel']};
+      allRequests.answerWith(JSON.stringify(museumResponses.aic.pieceAnswer(undescribed)));
+
+      const actual = await collections.work({id: String(undescribed.id), museum: Museum.AIC}).orNull();
+
+      expect(actual).toHaveProperty('altText', 'graphite pastel');
+    });
+
     test('an AIC piece without an image has no picture and no srcset', async () => {
       const withoutImage = museumResponses.aic.pieceAnswer({...pieceResponse.data, image_id: null});
       allRequests.answerWith(JSON.stringify(withoutImage));
