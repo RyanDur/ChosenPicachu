@@ -3,7 +3,8 @@ import {Maybe, not} from '@ryandur/sand';
 import {useHydration} from '@components';
 import {unions} from '@components/unions';
 import type {LichessBrowser} from './lichessBrowser';
-import {playerSession, type SignInState, type TripFailure} from './playerSession';
+import {playerSession, type TripFailure} from './playerSession';
+import type {SignInState} from './signIn';
 import {LichessPlayer, PlayerContext} from './playerContext';
 
 type LichessNeeds = {
