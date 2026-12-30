@@ -38,6 +38,7 @@ tester.run('has-index', structure.rules['has-index'], {
 tester.run('through-index', structure.rules['through-index'], {
   valid: [
     {name: 'should accept an import of the directory', code: "import {bannerChange} from '@banners';", filename: home},
+    {name: 'should accept an import of a directory inside another', code: "import {Banners} from '@banners/Banners';", filename: home},
     {name: 'should accept an import of a file from inside its own directory', code: "import {sideParam} from './params';", filename: withIndex},
     {name: 'should accept an import of a file named as read directly', code: "import {modifiers} from '@components/modifiers';", filename: home}
   ],
