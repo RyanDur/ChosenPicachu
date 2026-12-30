@@ -4,28 +4,7 @@ import {heldClock} from '@__test_support/heldClock';
 import {requestLog} from '@__test_support/requestLog';
 import {siteLinks} from '@__test_support/siteLinks';
 import {TestApp} from '@__test_support/TestApp';
-import {
-  aicArtResponse,
-  anAICPieceResponse,
-  clevelandArtResponse,
-  fromHarvardArt,
-  harvardArtResponse,
-  harvardNeverAnswers,
-  heldAICAllArtResponse,
-  heldAICArtPieceResponse,
-  heldAICPictures,
-  heldVAMAllArtResponse,
-  heldVAMPictures,
-  refuseAICPictures,
-  refuseVAMPictures,
-  setupAICAllArtResponse,
-  setupAICArtPieceResponse,
-  setupAICEveryPage,
-  setupClevelandAllArtResponse,
-  setupHarvardAllArtResponse,
-  setupVAMAllArtResponse,
-  vamArtResponse
-} from '@components/museums/__test_support';
+import {museumResponses, museumArt, standInMuseums} from '@components/museums/__test_support';
 import {render, waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
 import {environment} from '@transport';
@@ -39,10 +18,10 @@ import {artGallery} from '@pages/Gallery/ArtGallery/__test_support';
 
 const longerThanAReaderPauses = 2000;
 
-const firstPiece = aicArtResponse.data[0];
-const secondPiece = aicArtResponse.data[1];
+const firstPiece = museumResponses.aic.allArt.data[0];
+const secondPiece = museumResponses.aic.allArt.data[1];
 
-const aicArtPieceResponse = anAICPieceResponse(firstPiece);
+const aicArtPieceResponse = museumResponses.aic.aPiece(firstPiece);
 
 type LoadingSigns = {whileAsked: number; onceHung: number; onceTheOtherMuseumAnswers: number};
 
@@ -50,8 +29,10 @@ const pageIn = (address: string): number =>
   Number(siteLinks.searchOf(address).get('gallery-page') ?? openingChoices.page);
 
 const loadingSignsWhileOpening = async (address: string): Promise<LoadingSigns> => {
-  const wallArrives = heldAICAllArtResponse(aicArtResponse, {limit: limits.record, page: pageIn(address)});
-  const vamAnswers = heldVAMPictures();
+  const wallArrives = standInMuseums.aic.holdsAllArt(
+    museumResponses.aic.allArt, {limit: limits.record, page: pageIn(address)}
+  );
+  const vamAnswers = standInMuseums.vam.holdsPictures();
   render(<TestApp at={address}/>);
   await artGalleryPage.museumsAppear();
   const whileAsked = artGallery.loadingSigns().length;
@@ -67,19 +48,19 @@ const loadingSignsWhileOpening = async (address: string): Promise<LoadingSigns> 
 
 describe('The gallery.', () => {
   test('the wall hangs every work the museum gives for a full page', async () => {
-    setupAICAllArtResponse(aicArtResponse, {limit: limits.record, page: 1});
+    standInMuseums.aic.answersAllArt(museumResponses.aic.allArt, {limit: limits.record, page: 1});
     render(<TestApp at={Paths.artGallery}/>);
 
-    expect(await artGallery.framesAppear()).toHaveLength(aicArtResponse.data.length);
+    expect(await artGallery.framesAppear()).toHaveLength(museumResponses.aic.allArt.data.length);
     expect(artGallery.loadingSign()).not.toBeInTheDocument();
     expect(artGalleryPage.emptyWallIfAny()).not.toBeInTheDocument();
   });
 
   describe('when looking at an individual piece', () => {
     it('should allow a user to take a closer look at the art', async () => {
-      setupAICAllArtResponse(aicArtResponse);
+      standInMuseums.aic.answersAllArt(museumResponses.aic.allArt);
       render(<TestApp at={Paths.artGallery}/>);
-      setupAICArtPieceResponse(aicArtPieceResponse, firstPiece.id);
+      standInMuseums.aic.answersPiece(aicArtPieceResponse, firstPiece.id);
 
       await artGallery.openPiece(firstPiece.title);
 
@@ -88,9 +69,9 @@ describe('The gallery.', () => {
     });
 
     it('should update the header with the piece title', async () => {
-      setupAICAllArtResponse(aicArtResponse);
+      standInMuseums.aic.answersAllArt(museumResponses.aic.allArt);
       render(<TestApp at={Paths.artGallery}/>);
-      setupAICArtPieceResponse(aicArtPieceResponse, firstPiece.id);
+      standInMuseums.aic.answersPiece(aicArtPieceResponse, firstPiece.id);
 
       await artGallery.openPiece(firstPiece.title);
 
@@ -98,12 +79,12 @@ describe('The gallery.', () => {
     });
 
     it('opening a second piece leaves nothing of the first on the easel', async () => {
-      setupAICAllArtResponse(aicArtResponse);
+      standInMuseums.aic.answersAllArt(museumResponses.aic.allArt);
       render(<TestApp at={Paths.artGallery}/>);
-      setupAICArtPieceResponse(aicArtPieceResponse, firstPiece.id);
+      standInMuseums.aic.answersPiece(aicArtPieceResponse, firstPiece.id);
       await artGallery.openPiece(firstPiece.title);
       await artGalleryPage.headerShows(firstPiece.title);
-      const secondArrives = heldAICArtPieceResponse(anAICPieceResponse(secondPiece), secondPiece.id);
+      const secondArrives = standInMuseums.aic.holdsPiece(museumResponses.aic.aPiece(secondPiece), secondPiece.id);
 
       await site.followRail('Gallery');
       await artGallery.openPiece(secondPiece.title);
@@ -118,54 +99,54 @@ describe('The gallery.', () => {
   });
 
   test("choosing Harvard hangs Harvard's works on the wall", async () => {
-    setupAICAllArtResponse(aicArtResponse);
-    setupHarvardAllArtResponse(harvardArtResponse, limits.record);
+    standInMuseums.aic.answersAllArt(museumResponses.aic.allArt);
+    standInMuseums.harvard.answersAllArt(museumResponses.harvard.allArt, limits.record);
     render(<TestApp at={Paths.artGallery}/>);
 
     await artGalleryPage.enter('Harvard Art Museums');
 
-    await waitFor(() => expect(artGallery.frames()).toHaveLength(harvardArtResponse.records.length));
+    await waitFor(() => expect(artGallery.frames()).toHaveLength(museumResponses.harvard.allArt.records.length));
     expect(artGallery.loadingSign()).not.toBeInTheDocument();
     expect(artGalleryPage.emptyWallIfAny()).not.toBeInTheDocument();
   });
 
   test('choosing the Victoria and Albert hangs its works on the wall', async () => {
-    setupAICAllArtResponse(aicArtResponse);
-    setupVAMAllArtResponse(vamArtResponse, {limit: limits.record, page: 1});
+    standInMuseums.aic.answersAllArt(museumResponses.aic.allArt);
+    standInMuseums.vam.answersAllArt(museumResponses.vam.allArt, {limit: limits.record, page: 1});
     render(<TestApp at={Paths.artGallery}/>);
 
     await artGalleryPage.enter('The Victoria and Albert Museum');
 
-    await waitFor(() => expect(artGallery.frames()).toHaveLength(vamArtResponse.records.length));
+    await waitFor(() => expect(artGallery.frames()).toHaveLength(museumResponses.vam.allArt.records.length));
     expect(artGallery.loadingSign()).not.toBeInTheDocument();
     expect(artGalleryPage.emptyWallIfAny()).not.toBeInTheDocument();
   });
 
   test("choosing Cleveland hangs Cleveland's works on the wall", async () => {
-    setupAICAllArtResponse(aicArtResponse);
-    setupClevelandAllArtResponse(clevelandArtResponse, {limit: limits.record, page: 1});
+    standInMuseums.aic.answersAllArt(museumResponses.aic.allArt);
+    standInMuseums.cleveland.answersAllArt(museumResponses.cleveland.allArt, {limit: limits.record, page: 1});
     render(<TestApp at={Paths.artGallery}/>);
 
     await artGalleryPage.enter('The Cleveland Museum of Art');
 
-    await waitFor(() => expect(artGallery.frames()).toHaveLength(clevelandArtResponse.data.length));
+    await waitFor(() => expect(artGallery.frames()).toHaveLength(museumResponses.cleveland.allArt.data.length));
     expect(artGalleryPage.emptyWallIfAny()).not.toBeInTheDocument();
   });
 
   test('a museum whose pictures are refused has no tab', async () => {
-    setupAICAllArtResponse(aicArtResponse);
-    refuseAICPictures();
-    setupHarvardAllArtResponse(harvardArtResponse, limits.record);
+    standInMuseums.aic.answersAllArt(museumResponses.aic.allArt);
+    standInMuseums.aic.refusesPictures();
+    standInMuseums.harvard.answersAllArt(museumResponses.harvard.allArt, limits.record);
 
     render(<TestApp at={Paths.artGallery}/>);
 
-    await waitFor(() => expect(artGallery.frames()).toHaveLength(harvardArtResponse.records.length));
+    await waitFor(() => expect(artGallery.frames()).toHaveLength(museumResponses.harvard.allArt.records.length));
     expect(artGalleryPage.museum('Harvard Art Museums')).toBeInTheDocument();
     expect(artGalleryPage.museumIfAny('The Art Institute of Chicago')).not.toBeInTheDocument();
   });
 
   test('a gallery that crashes still offers the open museums in its settings', async () => {
-    setupHarvardAllArtResponse(harvardArtResponse);
+    standInMuseums.harvard.answersAllArt(museumResponses.harvard.allArt);
     const Boom = () => {
       throw new Error('boom');
     };
@@ -177,7 +158,7 @@ describe('The gallery.', () => {
   });
 
   test('a gallery that crashes before it names a museum asks the reader to choose one in its settings', async () => {
-    setupHarvardAllArtResponse(harvardArtResponse);
+    standInMuseums.harvard.answersAllArt(museumResponses.harvard.allArt);
     const Boom = () => {
       throw new Error('boom');
     };
@@ -189,7 +170,7 @@ describe('The gallery.', () => {
   });
 
   test('the search already shown, sent from the settings of a piece page that crashes, goes to the gallery', async () => {
-    setupHarvardAllArtResponse(harvardArtResponse);
+    standInMuseums.harvard.answersAllArt(museumResponses.harvard.allArt);
     const Boom = () => {
       throw new Error('boom');
     };
@@ -203,7 +184,7 @@ describe('The gallery.', () => {
   });
 
   test('a search made in the settings of a piece page that crashes goes to the gallery', async () => {
-    setupHarvardAllArtResponse(harvardArtResponse);
+    standInMuseums.harvard.answersAllArt(museumResponses.harvard.allArt);
     const Boom = () => {
       throw new Error('boom');
     };
@@ -218,7 +199,7 @@ describe('The gallery.', () => {
   });
 
   test('a piece page that crashes on a link saved with the old name for the museum offers that museum in its settings', async () => {
-    setupHarvardAllArtResponse(harvardArtResponse);
+    standInMuseums.harvard.answersAllArt(museumResponses.harvard.allArt);
     const Boom = () => {
       throw new Error('boom');
     };
@@ -230,7 +211,7 @@ describe('The gallery.', () => {
   });
 
   test('an address saved with the old name for the museum opens that museum, and reads with the new name', async () => {
-    setupHarvardAllArtResponse(harvardArtResponse);
+    standInMuseums.harvard.answersAllArt(museumResponses.harvard.allArt);
     render(<TestApp at={`${Paths.artGallery}?tab=harvard&page=1`}/>);
 
     await waitFor(() => expect(appAddress.search()).toHaveTextContent(/^\?gallery-tab=harvard&gallery-page=1$/));
@@ -238,7 +219,7 @@ describe('The gallery.', () => {
   });
 
   test('an address saved with the old names for the page, the size and the search reads with the new names', async () => {
-    setupHarvardAllArtResponse(harvardArtResponse);
+    standInMuseums.harvard.answersAllArt(museumResponses.harvard.allArt);
     render(<TestApp at={`${Paths.artGallery}?tab=harvard&page=2&size=30&search=roses`}/>);
 
     await waitFor(() => expect(appAddress.search())
@@ -246,21 +227,21 @@ describe('The gallery.', () => {
   });
 
   test('an address saved with the old names for the page and the size hangs the wall for that page and size', async () => {
-    setupAICAllArtResponse(aicArtResponse, {limit: 30, page: 2});
+    standInMuseums.aic.answersAllArt(museumResponses.aic.allArt, {limit: 30, page: 2});
     render(<TestApp at={`${Paths.artGallery}?tab=aic&page=2&size=30`}/>);
 
-    expect(await artGallery.framesAppear()).toHaveLength(aicArtResponse.data.length);
+    expect(await artGallery.framesAppear()).toHaveLength(museumResponses.aic.allArt.data.length);
   });
 
   test('an address saved with the old name for the search opens on that search', async () => {
-    setupHarvardAllArtResponse(harvardArtResponse);
+    standInMuseums.harvard.answersAllArt(museumResponses.harvard.allArt);
     render(<TestApp at={`${Paths.artGallery}?tab=harvard&search=roses`}/>);
 
     await waitFor(() => expect(search.bar.query()).toHaveValue('roses'));
   });
 
   test('an address naming the museum under both names opens the one under the new name', async () => {
-    setupAICAllArtResponse(aicArtResponse);
+    standInMuseums.aic.answersAllArt(museumResponses.aic.allArt);
     render(<TestApp at={`${Paths.artGallery}?tab=vam&gallery-tab=aic`}/>);
 
     await waitFor(() => expect(appAddress.search()).toHaveTextContent(/^\?gallery-tab=aic$/));
@@ -268,15 +249,15 @@ describe('The gallery.', () => {
   });
 
   test('should open the first page for an address whose page number is past the largest exact page', async () => {
-    setupAICAllArtResponse(aicArtResponse);
+    standInMuseums.aic.answersAllArt(museumResponses.aic.allArt);
     render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&gallery-page=9007199254740993`}/>);
 
-    expect(await artGallery.framesAppear()).toHaveLength(aicArtResponse.data.length);
+    expect(await artGallery.framesAppear()).toHaveLength(museumResponses.aic.allArt.data.length);
   });
 
   test('a museum chosen from the museum tabs opens on its first page', async () => {
-    setupHarvardAllArtResponse(harvardArtResponse);
-    heldVAMPictures();
+    standInMuseums.harvard.answersAllArt(museumResponses.harvard.allArt);
+    standInMuseums.vam.holdsPictures();
     render(<TestApp at={`${Paths.artGallery}?gallery-tab=vam&gallery-page=40`}/>);
 
     await artGalleryPage.enter('Harvard Art Museums');
@@ -286,7 +267,7 @@ describe('The gallery.', () => {
   });
 
   test('the tab of the museum shown keeps the reader on their page', async () => {
-    setupAICEveryPage(aicArtResponse);
+    standInMuseums.aic.answersEveryPage(museumResponses.aic.allArt);
     render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&gallery-page=40`}/>);
     await artGallery.framesAppear();
 
@@ -296,8 +277,8 @@ describe('The gallery.', () => {
   });
 
   test('a search made in the gallery settings opens on its first page', async () => {
-    setupHarvardAllArtResponse(harvardArtResponse);
-    heldVAMPictures();
+    standInMuseums.harvard.answersAllArt(museumResponses.harvard.allArt);
+    standInMuseums.vam.holdsPictures();
     render(<TestApp at={`${Paths.artGallery}?gallery-tab=vam&gallery-page=40`}/>);
     await artGalleryPage.opensSettings();
 
@@ -308,7 +289,7 @@ describe('The gallery.', () => {
   });
 
   test('words typed in the gallery settings stay unsent when the page loses focus', async () => {
-    setupAICEveryPage(aicArtResponse);
+    standInMuseums.aic.answersEveryPage(museumResponses.aic.allArt);
     render(<TestApp cameFrom={Paths.home} at={`${Paths.artGallery}?gallery-tab=aic`} pageHasFocus={() => false}/>);
     await artGallery.framesAppear();
     await artGalleryPage.opensSettings();
@@ -324,8 +305,8 @@ describe('The gallery.', () => {
   });
 
   test('a museum chosen in the gallery settings opens on its first page', async () => {
-    setupHarvardAllArtResponse(harvardArtResponse);
-    heldVAMPictures();
+    standInMuseums.harvard.answersAllArt(museumResponses.harvard.allArt);
+    standInMuseums.vam.holdsPictures();
     render(<TestApp at={`${Paths.artGallery}?gallery-tab=vam&gallery-page=40`}/>);
     await artGalleryPage.opensSettings();
     await waitFor(() => expect(artGalleryPage.museumsOffered()).toContain('Harvard Art Museums'));
@@ -337,7 +318,7 @@ describe('The gallery.', () => {
   });
 
   test('a search emptied in the gallery settings and sent with Enter clears the search and its page', async () => {
-    setupAICEveryPage(aicArtResponse);
+    standInMuseums.aic.answersEveryPage(museumResponses.aic.allArt);
     render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&gallery-search=cat&gallery-page=4`}/>);
     await artGallery.framesAppear();
     await artGalleryPage.opensSettings();
@@ -349,7 +330,7 @@ describe('The gallery.', () => {
   });
 
   test('the gallery settings show the first page once a search is sent there, after a page was sent from them', async () => {
-    setupAICEveryPage(aicArtResponse);
+    standInMuseums.aic.answersEveryPage(museumResponses.aic.allArt);
     render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic`}/>);
     await artGallery.framesAppear();
     await artGalleryPage.opensSettings();
@@ -363,8 +344,8 @@ describe('The gallery.', () => {
   });
 
   test('the gallery settings show the first page once a museum is chosen there, after a page was sent from them', async () => {
-    setupAICEveryPage(aicArtResponse);
-    setupHarvardAllArtResponse(harvardArtResponse);
+    standInMuseums.aic.answersEveryPage(museumResponses.aic.allArt);
+    standInMuseums.harvard.answersAllArt(museumResponses.harvard.allArt);
     render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic`}/>);
     await artGallery.framesAppear();
     await artGalleryPage.opensSettings();
@@ -378,7 +359,7 @@ describe('The gallery.', () => {
   });
 
   test('the page field in the gallery settings shows the last page and keeps the focus the reader moved there, when the size they left puts the page past the end', async () => {
-    setupAICEveryPage(aicArtResponse);
+    standInMuseums.aic.answersEveryPage(museumResponses.aic.allArt);
     render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&gallery-page=50`} pageHasFocus={() => true}/>);
     await artGallery.framesAppear();
     await artGalleryPage.opensSettings();
@@ -391,7 +372,7 @@ describe('The gallery.', () => {
   });
 
   test('a page size chosen in the gallery settings that puts the page past the end lands on the last page', async () => {
-    setupAICEveryPage(aicArtResponse);
+    standInMuseums.aic.answersEveryPage(museumResponses.aic.allArt);
     render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&gallery-page=50`}/>);
     await artGallery.framesAppear();
     await artGalleryPage.opensSettings();
@@ -403,7 +384,7 @@ describe('The gallery.', () => {
   });
 
   test('the gallery settings drop a page typed there on Back', async () => {
-    setupAICEveryPage(aicArtResponse);
+    standInMuseums.aic.answersEveryPage(museumResponses.aic.allArt);
     const tab = freshBrowser().tab();
     render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic`} page={tab} pageHasFocus={() => true}/>);
     await artGallery.framesAppear();
@@ -418,8 +399,8 @@ describe('The gallery.', () => {
   });
 
   test('the gallery settings show the address\'s museum as chosen while it is still asked', async () => {
-    setupHarvardAllArtResponse(harvardArtResponse);
-    heldVAMPictures();
+    standInMuseums.harvard.answersAllArt(museumResponses.harvard.allArt);
+    standInMuseums.vam.holdsPictures();
 
     render(<TestApp at={`${Paths.artGallery}?gallery-tab=vam`}/>);
     await artGalleryPage.opensSettings();
@@ -429,7 +410,7 @@ describe('The gallery.', () => {
   });
 
   test('should refuse a page in the gallery settings past the highest a field can hold exactly, before the museum answers', async () => {
-    heldAICAllArtResponse(aicArtResponse);
+    standInMuseums.aic.holdsAllArt(museumResponses.aic.allArt);
     render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic`}/>);
     await artGalleryPage.opensSettings();
     await waitFor(() => expect(artGalleryPage.museumsOffered()).toContain('The Art Institute of Chicago'));
@@ -440,10 +421,10 @@ describe('The gallery.', () => {
   });
 
   test('a page past the last of the old size is taken in the gallery settings while the museum answers for the new size', async () => {
-    setupAICEveryPage(aicArtResponse);
+    standInMuseums.aic.answersEveryPage(museumResponses.aic.allArt);
     render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic`}/>);
     await artGallery.framesAppear();
-    heldAICAllArtResponse(aicArtResponse, {limit: 4, page: 1});
+    standInMuseums.aic.holdsAllArt(museumResponses.aic.allArt, {limit: 4, page: 1});
     await artGalleryPage.opensSettings();
     await artGalleryPage.sizeInSettings(4);
     await waitFor(() => expect(appAddress.search()).toHaveTextContent('gallery-size=4'));
@@ -455,12 +436,13 @@ describe('The gallery.', () => {
 
   test('a page past the last of the new size is refused in the gallery settings while the museum answers for that size', async () => {
     const threeThousandWorks = {
-      ...aicArtResponse, pagination: {...aicArtResponse.pagination, total: 3000, limit: 30, total_pages: 100}
+      ...museumResponses.aic.allArt,
+      pagination: {...museumResponses.aic.allArt.pagination, total: 3000, limit: 30, total_pages: 100}
     };
-    setupAICEveryPage(threeThousandWorks);
+    standInMuseums.aic.answersEveryPage(threeThousandWorks);
     render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&gallery-size=30`}/>);
     await artGallery.framesAppear();
-    heldAICAllArtResponse(threeThousandWorks, {limit: 60, page: 1});
+    standInMuseums.aic.holdsAllArt(threeThousandWorks, {limit: 60, page: 1});
     await artGalleryPage.opensSettings();
     await artGalleryPage.sizeInSettings(60);
     await waitFor(() => expect(appAddress.search()).toHaveTextContent('gallery-size=60'));
@@ -471,7 +453,7 @@ describe('The gallery.', () => {
   });
 
   test('the Gallery settings button reads the museum the gallery shows', async () => {
-    setupVAMAllArtResponse(vamArtResponse);
+    standInMuseums.vam.answersAllArt(museumResponses.vam.allArt);
     render(<TestApp at={`${Paths.artGallery}?gallery-tab=vam`}/>);
     await artGallery.framesAppear();
 
@@ -479,7 +461,7 @@ describe('The gallery.', () => {
   });
 
   test('the Gallery settings button reads the searched word in quotes', async () => {
-    setupVAMAllArtResponse(vamArtResponse, {limit: limits.record, page: 1, search: '100%'});
+    standInMuseums.vam.answersAllArt(museumResponses.vam.allArt, {limit: limits.record, page: 1, search: '100%'});
     render(<TestApp at={`${Paths.artGallery}?gallery-tab=vam&gallery-search=100%25`}/>);
     await artGallery.framesAppear();
 
@@ -487,7 +469,7 @@ describe('The gallery.', () => {
   });
 
   test('the Gallery settings button is named with the museum and the word it shows', async () => {
-    setupVAMAllArtResponse(vamArtResponse, {limit: limits.record, page: 1, search: '100%'});
+    standInMuseums.vam.answersAllArt(museumResponses.vam.allArt, {limit: limits.record, page: 1, search: '100%'});
     render(<TestApp at={`${Paths.artGallery}?gallery-tab=vam&gallery-search=100%25`}/>);
     await artGallery.framesAppear();
 
@@ -496,7 +478,7 @@ describe('The gallery.', () => {
   });
 
   test('the gallery settings ask for no button to apply them', async () => {
-    setupAICEveryPage(aicArtResponse);
+    standInMuseums.aic.answersEveryPage(museumResponses.aic.allArt);
     render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic`}/>);
     await artGallery.framesAppear();
 
@@ -507,8 +489,8 @@ describe('The gallery.', () => {
   });
 
   test('a museum chosen in the gallery settings hangs its works, with the settings still open on the choice', async () => {
-    setupAICEveryPage(aicArtResponse);
-    setupClevelandAllArtResponse(clevelandArtResponse);
+    standInMuseums.aic.answersEveryPage(museumResponses.aic.allArt);
+    standInMuseums.cleveland.answersAllArt(museumResponses.cleveland.allArt);
     render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic`}/>);
     await artGallery.framesAppear();
     await artGalleryPage.opensSettings();
@@ -516,13 +498,13 @@ describe('The gallery.', () => {
 
     await artGalleryPage.chooseMuseum('The Cleveland Museum of Art');
 
-    expect(await artGallery.pieceAppears(clevelandArtResponse.data[0].title)).toBeInTheDocument();
+    expect(await artGallery.pieceAppears(museumResponses.cleveland.allArt.data[0].title)).toBeInTheDocument();
     expect(artGalleryPage.settings()).toBeInTheDocument();
     expect(artGalleryPage.museumInSettings()).toHaveFocus();
   });
 
   test('a search sent with Enter in the gallery settings leaves them open on the search', async () => {
-    setupAICEveryPage(aicArtResponse);
+    standInMuseums.aic.answersEveryPage(museumResponses.aic.allArt);
     render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic`}/>);
     await artGallery.framesAppear();
     await artGalleryPage.opensSettings();
@@ -535,7 +517,7 @@ describe('The gallery.', () => {
   });
 
   test('the gallery settings close on Back', async () => {
-    setupAICEveryPage(aicArtResponse);
+    standInMuseums.aic.answersEveryPage(museumResponses.aic.allArt);
     const tab = freshBrowser().tab();
     render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic`} page={tab}/>);
     await artGallery.framesAppear();
@@ -548,7 +530,7 @@ describe('The gallery.', () => {
   });
 
   test('the gallery settings open on the address\'s words after Back from a search made there', async () => {
-    setupAICEveryPage(aicArtResponse);
+    standInMuseums.aic.answersEveryPage(museumResponses.aic.allArt);
     const beforeTheSearch = `${Paths.artGallery}?gallery-tab=aic`;
     const tab = freshBrowser().tab();
     render(<TestApp cameFrom={Paths.home} at={beforeTheSearch} page={tab}/>);
@@ -567,7 +549,7 @@ describe('The gallery.', () => {
   });
 
   test('a page typed in the gallery settings is sent once the reader leaves the field, with the settings still open', async () => {
-    setupAICEveryPage(aicArtResponse);
+    standInMuseums.aic.answersEveryPage(museumResponses.aic.allArt);
     render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic`} pageHasFocus={() => true}/>);
     await artGallery.framesAppear();
     await artGalleryPage.opensSettings();
@@ -580,7 +562,7 @@ describe('The gallery.', () => {
   });
 
   test('a page field entered and left as it was in the gallery settings sends nothing', async () => {
-    setupAICEveryPage(aicArtResponse);
+    standInMuseums.aic.answersEveryPage(museumResponses.aic.allArt);
     render(<TestApp cameFrom={Paths.home} at={`${Paths.artGallery}?gallery-tab=aic`} pageHasFocus={() => true}/>);
     await artGallery.framesAppear();
     await artGalleryPage.opensSettings();
@@ -596,7 +578,7 @@ describe('The gallery.', () => {
   test('a page typed in the gallery settings waits while the reader stays in the field', async () => {
     heldClock.hold();
     onTestFinished(() => void vi.useRealTimers());
-    setupAICEveryPage(aicArtResponse);
+    standInMuseums.aic.answersEveryPage(museumResponses.aic.allArt);
     render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic`} pageHasFocus={() => true}/>);
     await artGallery.framesAppear();
     await artGalleryPage.opensSettings();
@@ -608,7 +590,7 @@ describe('The gallery.', () => {
   });
 
   test('a page typed in the gallery settings is not sent digit by digit', async () => {
-    setupAICEveryPage(aicArtResponse);
+    standInMuseums.aic.answersEveryPage(museumResponses.aic.allArt);
     render(<TestApp cameFrom={Paths.home} at={`${Paths.artGallery}?gallery-tab=aic`} pageHasFocus={() => true}/>);
     await artGallery.framesAppear();
     await artGalleryPage.opensSettings();
@@ -623,7 +605,7 @@ describe('The gallery.', () => {
   });
 
   test('a page sent with Enter in the gallery settings keeps the focus in the page field', async () => {
-    setupAICEveryPage(aicArtResponse);
+    standInMuseums.aic.answersEveryPage(museumResponses.aic.allArt);
     render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&gallery-page=3`}/>);
     await artGallery.framesAppear();
     await artGalleryPage.opensSettings();
@@ -635,7 +617,7 @@ describe('The gallery.', () => {
   });
 
   test('the gallery settings open again on the size sent from them with Enter', async () => {
-    setupAICEveryPage(aicArtResponse);
+    standInMuseums.aic.answersEveryPage(museumResponses.aic.allArt);
     render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&gallery-size=30`}/>);
     await artGallery.framesAppear();
     await artGalleryPage.opensSettings();
@@ -650,7 +632,7 @@ describe('The gallery.', () => {
   });
 
   test('the gallery settings open again on the page the pager moved to, after a page sent from them with Enter', async () => {
-    setupAICEveryPage(aicArtResponse);
+    standInMuseums.aic.answersEveryPage(museumResponses.aic.allArt);
     render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic`}/>);
     await artGallery.framesAppear();
     await artGalleryPage.opensSettings();
@@ -666,29 +648,29 @@ describe('The gallery.', () => {
   });
 
   test('the gallery settings offer the last page when the address\'s page is past it', async () => {
-    setupAICEveryPage(aicArtResponse);
-    render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&gallery-page=99999&gallery-size=${aicArtResponse.pagination.limit}`}/>);
+    standInMuseums.aic.answersEveryPage(museumResponses.aic.allArt);
+    render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&gallery-page=99999&gallery-size=${museumResponses.aic.allArt.pagination.limit}`}/>);
     await artGallery.framesAppear();
 
     await artGalleryPage.opensSettings();
 
-    expect(artGalleryPage.pageInSettings()).toHaveValue(aicArtResponse.pagination.total_pages);
+    expect(artGalleryPage.pageInSettings()).toHaveValue(museumResponses.aic.allArt.pagination.total_pages);
   });
 
   test('Enter on the last page the gallery settings offer goes there, when the address\'s page is past it', async () => {
-    setupAICEveryPage(aicArtResponse);
-    render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&gallery-page=99999&gallery-size=${aicArtResponse.pagination.limit}`}/>);
+    standInMuseums.aic.answersEveryPage(museumResponses.aic.allArt);
+    render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&gallery-page=99999&gallery-size=${museumResponses.aic.allArt.pagination.limit}`}/>);
     await artGallery.framesAppear();
     await artGalleryPage.opensSettings();
 
     await artGalleryPage.sendPageShownInSettings();
 
     await waitFor(() => expect(appAddress.search())
-      .toHaveTextContent(new RegExp(`(^|[?&])gallery-page=${aicArtResponse.pagination.total_pages}(&|$)`)));
+      .toHaveTextContent(new RegExp(`(^|[?&])gallery-page=${museumResponses.aic.allArt.pagination.total_pages}(&|$)`)));
   });
 
   test('a page past the last goes back to the page shown once the reader leaves the field in the gallery settings', async () => {
-    setupAICEveryPage(aicArtResponse);
+    standInMuseums.aic.answersEveryPage(museumResponses.aic.allArt);
     render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&gallery-page=3`} pageHasFocus={() => true}/>);
     await artGallery.framesAppear();
     await artGalleryPage.opensSettings();
@@ -701,8 +683,10 @@ describe('The gallery.', () => {
   });
 
   test('a page past the last goes back to the last page once the reader leaves the field in the gallery settings, when the museum answered while they were in it', async () => {
-    const wallArrives = heldAICAllArtResponse(aicArtResponse, {limit: aicArtResponse.pagination.limit, page: 99999});
-    render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&gallery-page=99999&gallery-size=${aicArtResponse.pagination.limit}`} pageHasFocus={() => true}/>);
+    const wallArrives = standInMuseums.aic.holdsAllArt(
+      museumResponses.aic.allArt, {limit: museumResponses.aic.allArt.pagination.limit, page: 99999}
+    );
+    render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&gallery-page=99999&gallery-size=${museumResponses.aic.allArt.pagination.limit}`} pageHasFocus={() => true}/>);
     await artGalleryPage.opensSettings();
     await waitFor(() => expect(artGalleryPage.museumsOffered()).toContain('The Art Institute of Chicago'));
     await artGalleryPage.moveIntoPageInSettings();
@@ -712,11 +696,11 @@ describe('The gallery.', () => {
 
     await artGalleryPage.leavesTheField();
 
-    expect(artGalleryPage.pageInSettings()).toHaveValue(aicArtResponse.pagination.total_pages);
+    expect(artGalleryPage.pageInSettings()).toHaveValue(museumResponses.aic.allArt.pagination.total_pages);
   });
 
   test('a page refused on Enter in the gallery settings stays in the field, with the gallery where it was', async () => {
-    setupAICEveryPage(aicArtResponse);
+    standInMuseums.aic.answersEveryPage(museumResponses.aic.allArt);
     render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&gallery-page=3`}/>);
     await artGallery.framesAppear();
     await artGalleryPage.opensSettings();
@@ -729,21 +713,21 @@ describe('The gallery.', () => {
   });
 
   test('a museum whose pictures are refused is not offered in the gallery settings', async () => {
-    setupAICAllArtResponse(aicArtResponse);
-    refuseAICPictures();
-    setupHarvardAllArtResponse(harvardArtResponse, limits.record);
+    standInMuseums.aic.answersAllArt(museumResponses.aic.allArt);
+    standInMuseums.aic.refusesPictures();
+    standInMuseums.harvard.answersAllArt(museumResponses.harvard.allArt, limits.record);
 
     render(<TestApp at={Paths.artGallery}/>);
 
-    await waitFor(() => expect(artGallery.frames()).toHaveLength(harvardArtResponse.records.length));
+    await waitFor(() => expect(artGallery.frames()).toHaveLength(museumResponses.harvard.allArt.records.length));
     await artGalleryPage.opensSettings();
     expect(artGalleryPage.museumsOffered()).toContain('Harvard Art Museums');
     expect(artGalleryPage.museumsOffered()).not.toContain('The Art Institute of Chicago');
   });
 
   test('a museum whose search finds no works has no tab: Harvard', async () => {
-    setupAICAllArtResponse(aicArtResponse);
-    setupHarvardAllArtResponse({...harvardArtResponse, records: []});
+    standInMuseums.aic.answersAllArt(museumResponses.aic.allArt);
+    standInMuseums.harvard.answersAllArt({...museumResponses.harvard.allArt, records: []});
 
     render(<TestApp at={Paths.artGallery}/>);
     await artGalleryPage.museumsAppear();
@@ -753,8 +737,8 @@ describe('The gallery.', () => {
   });
 
   test('a museum whose search finds no works has no tab: Cleveland', async () => {
-    setupAICAllArtResponse(aicArtResponse);
-    setupClevelandAllArtResponse({...clevelandArtResponse, data: []});
+    standInMuseums.aic.answersAllArt(museumResponses.aic.allArt);
+    standInMuseums.cleveland.answersAllArt({...museumResponses.cleveland.allArt, data: []});
 
     render(<TestApp at={Paths.artGallery}/>);
     await artGalleryPage.museumsAppear();
@@ -765,68 +749,68 @@ describe('The gallery.', () => {
 
   test('Harvard is asked whether it is open at the address its first wall is asked at when the wall is its opening size, so the browser can answer the second from the first', async () => {
     const asked = requestLog.asked(({href}) => href.startsWith(environment.harvardDomain) ? href : null);
-    setupAICAllArtResponse(aicArtResponse);
-    setupHarvardAllArtResponse(harvardArtResponse);
+    standInMuseums.aic.answersAllArt(museumResponses.aic.allArt);
+    standInMuseums.harvard.answersAllArt(museumResponses.harvard.allArt);
     render(<TestApp at={Paths.artGallery}/>);
     await artGalleryPage.museumAppears('Harvard Art Museums');
     const askedWhetherOpen = [...asked];
 
     await artGalleryPage.enter('Harvard Art Museums');
 
-    expect(await artGallery.pieceAppears(fromHarvardArt.pieces[0].title)).toBeInTheDocument();
+    expect(await artGallery.pieceAppears(museumArt.harvard.wall.pieces[0].title)).toBeInTheDocument();
     expect(new Set(askedWhetherOpen).size).toBe(1);
     expect(new Set(asked)).toEqual(new Set(askedWhetherOpen));
   });
 
   test('Cleveland is asked whether it is open at the address its first wall is asked at when the wall is its opening size, so the browser can answer the second from the first', async () => {
     const asked = requestLog.asked(({href}) => href.startsWith(environment.clevelandDomain) ? href : null);
-    setupAICAllArtResponse(aicArtResponse);
-    setupClevelandAllArtResponse(clevelandArtResponse);
+    standInMuseums.aic.answersAllArt(museumResponses.aic.allArt);
+    standInMuseums.cleveland.answersAllArt(museumResponses.cleveland.allArt);
     render(<TestApp at={Paths.artGallery}/>);
     await artGalleryPage.museumAppears('The Cleveland Museum of Art');
     const askedWhetherOpen = [...asked];
 
     await artGalleryPage.enter('The Cleveland Museum of Art');
 
-    expect(await artGallery.pieceAppears(clevelandArtResponse.data[0].title)).toBeInTheDocument();
+    expect(await artGallery.pieceAppears(museumResponses.cleveland.allArt.data[0].title)).toBeInTheDocument();
     expect(new Set(askedWhetherOpen).size).toBe(1);
     expect(new Set(asked)).toEqual(new Set(askedWhetherOpen));
   });
 
   test('the gallery passes over a closed museum and opens at an open one', async () => {
-    setupAICAllArtResponse(aicArtResponse);
-    refuseAICPictures();
-    setupHarvardAllArtResponse(harvardArtResponse, limits.record);
+    standInMuseums.aic.answersAllArt(museumResponses.aic.allArt);
+    standInMuseums.aic.refusesPictures();
+    standInMuseums.harvard.answersAllArt(museumResponses.harvard.allArt, limits.record);
 
     render(<TestApp at={Paths.artGallery}/>);
 
-    await waitFor(() => expect(artGallery.frames()).toHaveLength(harvardArtResponse.records.length));
+    await waitFor(() => expect(artGallery.frames()).toHaveLength(museumResponses.harvard.allArt.records.length));
     expect(artGalleryPage.urlSearch()).toHaveTextContent('gallery-tab=harvard');
   });
 
   test('an address that names a closed museum leads to an open one', async () => {
-    setupAICAllArtResponse(aicArtResponse);
-    refuseAICPictures();
-    setupHarvardAllArtResponse(harvardArtResponse, limits.record);
+    standInMuseums.aic.answersAllArt(museumResponses.aic.allArt);
+    standInMuseums.aic.refusesPictures();
+    standInMuseums.harvard.answersAllArt(museumResponses.harvard.allArt, limits.record);
 
     render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic`}/>);
 
     await waitFor(() => expect(artGalleryPage.urlSearch()).toHaveTextContent('gallery-tab=harvard'));
-    await waitFor(() => expect(artGallery.frames()).toHaveLength(harvardArtResponse.records.length));
+    await waitFor(() => expect(artGallery.frames()).toHaveLength(museumResponses.harvard.allArt.records.length));
   });
 
   test('an address that names no known museum leads to the first open one', async () => {
-    setupAICAllArtResponse(aicArtResponse, {limit: limits.record, page: 1});
+    standInMuseums.aic.answersAllArt(museumResponses.aic.allArt, {limit: limits.record, page: 1});
 
     render(<TestApp at={`${Paths.artGallery}?gallery-tab=bogus`}/>);
 
     await waitFor(() => expect(artGalleryPage.urlSearch()).toHaveTextContent('gallery-tab=aic'));
-    await waitFor(() => expect(artGallery.frames()).toHaveLength(aicArtResponse.data.length));
+    await waitFor(() => expect(artGallery.frames()).toHaveLength(museumResponses.aic.allArt.data.length));
   });
 
   test('the gallery opens at the first open museum, however quickly the museums answer', async () => {
-    setupAICAllArtResponse(aicArtResponse);
-    const aicAnswers = heldAICPictures();
+    standInMuseums.aic.answersAllArt(museumResponses.aic.allArt);
+    const aicAnswers = standInMuseums.aic.holdsPictures();
 
     render(<TestApp at={Paths.artGallery}/>);
     await artGalleryPage.museumAppears('The Victoria and Albert Museum');
@@ -838,9 +822,9 @@ describe('The gallery.', () => {
   });
 
   test('while the museums are asked there are no tabs, only the loading sign', async () => {
-    setupAICAllArtResponse(aicArtResponse);
-    heldAICPictures();
-    heldVAMPictures();
+    standInMuseums.aic.answersAllArt(museumResponses.aic.allArt);
+    standInMuseums.aic.holdsPictures();
+    standInMuseums.vam.holdsPictures();
 
     render(<TestApp at={Paths.artGallery}/>);
 
@@ -859,9 +843,9 @@ describe('The gallery.', () => {
   });
 
   test('switching museums while another is still asked keeps one thing loading until the new wall is hung', async () => {
-    setupAICAllArtResponse(aicArtResponse);
-    const vamWallArrives = heldVAMAllArtResponse(vamArtResponse);
-    harvardNeverAnswers();
+    standInMuseums.aic.answersAllArt(museumResponses.aic.allArt);
+    const vamWallArrives = standInMuseums.vam.holdsAllArt(museumResponses.vam.allArt);
+    standInMuseums.harvard.neverAnswers();
     render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic`}/>);
     await artGallery.framesAppear();
 
@@ -873,9 +857,9 @@ describe('The gallery.', () => {
   });
 
   test('the tabs appear once the museums answer', async () => {
-    setupAICAllArtResponse(aicArtResponse);
-    const aicAnswers = heldAICPictures();
-    const vamAnswers = heldVAMPictures();
+    standInMuseums.aic.answersAllArt(museumResponses.aic.allArt);
+    const aicAnswers = standInMuseums.aic.holdsPictures();
+    const vamAnswers = standInMuseums.vam.holdsPictures();
     render(<TestApp at={Paths.artGallery}/>);
 
     aicAnswers();
@@ -885,8 +869,8 @@ describe('The gallery.', () => {
   });
 
   test('when no museum is open the page says so', async () => {
-    refuseAICPictures();
-    refuseVAMPictures();
+    standInMuseums.aic.refusesPictures();
+    standInMuseums.vam.refusesPictures();
 
     render(<TestApp at={Paths.artGallery}/>);
 
@@ -896,15 +880,15 @@ describe('The gallery.', () => {
   });
 
   test('the count stays while the next page loads', async () => {
-    setupAICAllArtResponse(aicArtResponse);
-    const nextPageArrives = heldAICAllArtResponse(aicArtResponse, {limit: limits.record, page: 2});
+    standInMuseums.aic.answersAllArt(museumResponses.aic.allArt);
+    const nextPageArrives = standInMuseums.aic.holdsAllArt(museumResponses.aic.allArt, {limit: limits.record, page: 2});
     render(<TestApp at={Paths.artGallery}/>);
     await artGallery.framesAppear();
 
     await artGalleryPage.nextPage();
 
     await artGallery.loadingSignAppears();
-    expect(artGalleryPage.pagination()).toHaveTextContent(`Page 2 of ${aicArtResponse.pagination.total_pages}`);
+    expect(artGalleryPage.pagination()).toHaveTextContent(`Page 2 of ${museumResponses.aic.allArt.pagination.total_pages}`);
 
     nextPageArrives();
 
@@ -912,8 +896,8 @@ describe('The gallery.', () => {
   });
 
   test('while the next page is on its way the wall shows the loading sign and does not say the museum answered with nothing', async () => {
-    setupAICAllArtResponse(aicArtResponse);
-    const nextPageArrives = heldAICAllArtResponse(aicArtResponse, {limit: limits.record, page: 2});
+    standInMuseums.aic.answersAllArt(museumResponses.aic.allArt);
+    const nextPageArrives = standInMuseums.aic.holdsAllArt(museumResponses.aic.allArt, {limit: limits.record, page: 2});
     render(<TestApp at={Paths.artGallery}/>);
     await artGallery.framesAppear();
 

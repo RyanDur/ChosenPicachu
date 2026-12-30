@@ -6,11 +6,7 @@ import {environment} from '@transport';
 import {render, waitFor} from '@testing-library/react';
 import {ArtGallery} from '@pages/Gallery/ArtGallery';
 import {Museum} from '@components/museums/museum';
-import {
-  aicArtResponse,
-  heldAICAllArtResponse,
-  setupAICAllArtResponse
-} from '@components/museums/__test_support';
+import {museumResponses, standInMuseums} from '@components/museums/__test_support';
 import {test} from 'vitest';
 import {Paths} from '@navigation';
 import {site} from '@pages/__test_support';
@@ -19,7 +15,7 @@ import {artGallery} from '@pages/Gallery/ArtGallery/__test_support';
 describe('The gallery.', () => {
   test('loads the wall exactly once on mount', async () => {
     const wallsAsked = requestLog.answered(answered => answered.href.startsWith(`${environment.aicDomain}/search`) ? answered.href : null);
-    setupAICAllArtResponse(aicArtResponse);
+    standInMuseums.aic.answersAllArt(museumResponses.aic.allArt);
     render(<TestApp at={Paths.artGallery}/>);
 
     await artGallery.framesAppear();
@@ -28,7 +24,7 @@ describe('The gallery.', () => {
   });
 
   test('only the first rows race for the wire; the rest wait below the fold', async () => {
-    setupAICAllArtResponse(aicArtResponse);
+    standInMuseums.aic.answersAllArt(museumResponses.aic.allArt);
     render(<TestApp at={Paths.artGallery}/>);
 
     const pictures = await artGallery.pictures();
@@ -38,7 +34,7 @@ describe('The gallery.', () => {
   });
 
   test('only the first piece is asked for at high priority', async () => {
-    setupAICAllArtResponse(aicArtResponse);
+    standInMuseums.aic.answersAllArt(museumResponses.aic.allArt);
     render(<TestApp at={Paths.artGallery}/>);
 
     const pictures = await artGallery.pictures();
@@ -47,7 +43,7 @@ describe('The gallery.', () => {
   });
 
   test('the loading sign stands until the art arrives, and no frame before it', async () => {
-    const artArrives = heldAICAllArtResponse(aicArtResponse);
+    const artArrives = standInMuseums.aic.holdsAllArt(museumResponses.aic.allArt);
     render(<TestApp at={Paths.artGallery}/>);
 
     await artGallery.loadingSignAppears();
@@ -59,7 +55,7 @@ describe('The gallery.', () => {
   });
 
   test('a museum with nothing to show leaves the wall empty', async () => {
-    setupAICAllArtResponse({...aicArtResponse, data: []}, {page: 1, search: 'g', limit: 8});
+    standInMuseums.aic.answersAllArt({...museumResponses.aic.allArt, data: []}, {page: 1, search: 'g', limit: 8});
     render(<TestApp at={`${Paths.artGallery}?gallery-page=1&gallery-search=g&gallery-size=8&gallery-tab=${Museum.AIC}`}><GalleryProviders gallery={Paths.artGallery}><ArtGallery/></GalleryProviders></TestApp>);
 
     expect(await artGallery.standIn('the museum answered with nothing')).toBeInTheDocument();

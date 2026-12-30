@@ -1,7 +1,7 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {Paths} from '@navigation';
-import {aicArtResponse, setupAICAllArtResponse} from '@components/museums/__test_support';
+import {museumResponses, standInMuseums} from '@components/museums/__test_support';
 import {standInRoster} from '@components/roster/__test_support';
 import {landmarks} from '../__test_support';
 
@@ -19,7 +19,7 @@ describe('the frame’s landmarks a reader meets, in order', () => {
   });
 
   test('on the gallery, with its filters and its footer', async () => {
-    setupAICAllArtResponse(aicArtResponse);
+    standInMuseums.aic.answersAllArt(museumResponses.aic.allArt);
     render(<TestApp at={Paths.artGallery}/>);
     await landmarks.footerArrived();
 

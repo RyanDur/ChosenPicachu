@@ -5,24 +5,16 @@ import {render, waitFor} from '@testing-library/react';
 import {environment, HTTPError} from '@transport';
 import {Paths} from '@navigation';
 import {Museum} from '@components/museums/museum';
-import {
-  anAICPieceResponse,
-  fromVAMToPiece,
-  harvardPiece,
-  harvardPieceResponse,
-  heldAICArtPieceResponse,
-  setupAICArtPieceResponse,
-  vamPieceResponse
-} from '@components/museums/__test_support';
+import {museumResponses, museumArt, standInMuseums} from '@components/museums/__test_support';
 import {artPiece} from '@pages/Gallery/ArtPiece/__test_support';
 import {search} from '@pages/Gallery/settings/Search/__test_support';
 import {appAddress} from '@__test_support/appAddress';
 
 describe('viewing a piece', () => {
-  const pieceResponse = anAICPieceResponse();
+  const pieceResponse = museumResponses.aic.aPiece();
 
   test('shows a loading sign and a placeholder title until the piece arrives', async () => {
-    const pieceArrives = heldAICArtPieceResponse(pieceResponse, pieceResponse.data.id);
+    const pieceArrives = standInMuseums.aic.holdsPiece(pieceResponse, pieceResponse.data.id);
 
     render(<TestApp at={`${Paths.artGallery}${pieceResponse.data.id}?gallery-tab=${Museum.AIC}`}/>);
 
@@ -37,7 +29,7 @@ describe('viewing a piece', () => {
   });
 
   test('the header’s search, sent as the address holds it, goes to the gallery’s results for it', async () => {
-    setupAICArtPieceResponse(pieceResponse, pieceResponse.data.id);
+    standInMuseums.aic.answersPiece(pieceResponse, pieceResponse.data.id);
     render(<TestApp at={`${Paths.artGallery}${pieceResponse.data.id}?gallery-tab=${Museum.AIC}&gallery-search=cats`}/>);
     await waitFor(() => expect(artPiece.title()).toHaveTextContent(pieceResponse.data.title));
 
@@ -47,7 +39,7 @@ describe('viewing a piece', () => {
   });
 
   test('a reset of the header’s search over words never sent keeps the page the reader came from', async () => {
-    setupAICArtPieceResponse(pieceResponse, pieceResponse.data.id);
+    standInMuseums.aic.answersPiece(pieceResponse, pieceResponse.data.id);
     render(<TestApp at={`${Paths.artGallery}${pieceResponse.data.id}?gallery-tab=${Museum.AIC}&gallery-page=40`}/>);
     await search.bar.type('lil');
 
@@ -58,7 +50,7 @@ describe('viewing a piece', () => {
 
   test('Enter in the header’s search with nothing to clear keeps the reader on the piece', async () => {
     const piece = `${Paths.artGallery}${pieceResponse.data.id}`;
-    setupAICArtPieceResponse(pieceResponse, pieceResponse.data.id);
+    standInMuseums.aic.answersPiece(pieceResponse, pieceResponse.data.id);
     render(<TestApp cameFrom={Paths.home} at={`${piece}?gallery-tab=${Museum.AIC}&gallery-page=40`}/>);
     await waitFor(() => expect(artPiece.title()).toHaveTextContent(pieceResponse.data.title));
     await search.bar.sendWithEnter();
@@ -71,7 +63,7 @@ describe('viewing a piece', () => {
   });
 
   test('a piece opened with no museum in its address is shown from the Art Institute', async () => {
-    setupAICArtPieceResponse(pieceResponse, pieceResponse.data.id);
+    standInMuseums.aic.answersPiece(pieceResponse, pieceResponse.data.id);
 
     render(<TestApp at={`${Paths.artGallery}${pieceResponse.data.id}`}/>);
 
@@ -80,24 +72,24 @@ describe('viewing a piece', () => {
 
   test('a piece opened from another museum is never asked of the Art Institute', async () => {
     const asked = requestLog.asked(({href}) => href.startsWith(environment.aicDomain) ? href : null);
-    allRequests.answerWith(JSON.stringify(vamPieceResponse));
+    allRequests.answerWith(JSON.stringify(museumResponses.vam.piece));
 
-    render(<TestApp at={`${Paths.artGallery}${fromVAMToPiece.id}?gallery-tab=${Museum.VAM}`}/>);
+    render(<TestApp at={`${Paths.artGallery}${museumArt.vam.piece.id}?gallery-tab=${Museum.VAM}`}/>);
 
-    await waitFor(() => expect(artPiece.title()).toHaveTextContent(fromVAMToPiece.title));
+    await waitFor(() => expect(artPiece.title()).toHaveTextContent(museumArt.vam.piece.title));
     expect(asked).toEqual([]);
   });
 
   test('a piece saved with the old name for its museum opens from that museum, and reads with the new name', async () => {
-    allRequests.answerWith(JSON.stringify(vamPieceResponse));
-    render(<TestApp at={`${Paths.artGallery}${fromVAMToPiece.id}?tab=${Museum.VAM}&search=cats`}/>);
+    allRequests.answerWith(JSON.stringify(museumResponses.vam.piece));
+    render(<TestApp at={`${Paths.artGallery}${museumArt.vam.piece.id}?tab=${Museum.VAM}&search=cats`}/>);
 
     await waitFor(() => expect(appAddress.search()).toHaveTextContent(new RegExp(`^\\?gallery-tab=${Museum.VAM}&gallery-search=cats$`)));
-    await waitFor(() => expect(artPiece.title()).toHaveTextContent(fromVAMToPiece.title));
+    await waitFor(() => expect(artPiece.title()).toHaveTextContent(museumArt.vam.piece.title));
   });
 
   test('a piece opened with a museum the gallery does not know is shown from the Art Institute', async () => {
-    setupAICArtPieceResponse(pieceResponse, pieceResponse.data.id);
+    standInMuseums.aic.answersPiece(pieceResponse, pieceResponse.data.id);
 
     render(<TestApp at={`${Paths.artGallery}${pieceResponse.data.id}?gallery-tab=louvre`}/>);
 
@@ -105,19 +97,19 @@ describe('viewing a piece', () => {
   });
 
   test('says the artist is unknown when the museum names none', async () => {
-    allRequests.answerWith(JSON.stringify({...harvardPieceResponse, people: []}));
+    allRequests.answerWith(JSON.stringify({...museumResponses.harvard.piece, people: []}));
 
-    render(<TestApp at={`${Paths.artGallery}${harvardPiece.id}?gallery-tab=${Museum.HARVARD}`}/>);
+    render(<TestApp at={`${Paths.artGallery}${museumArt.harvard.piece.id}?gallery-tab=${Museum.HARVARD}`}/>);
 
     expect(await artPiece.artistAppears('Unknown')).toBeInTheDocument();
   });
 
   test('the picture on a piece’s own page is no link', async () => {
-    allRequests.answerWith(JSON.stringify(harvardPieceResponse));
+    allRequests.answerWith(JSON.stringify(museumResponses.harvard.piece));
 
-    render(<TestApp at={`${Paths.artGallery}${harvardPiece.id}?gallery-tab=${Museum.HARVARD}`}/>);
+    render(<TestApp at={`${Paths.artGallery}${museumArt.harvard.piece.id}?gallery-tab=${Museum.HARVARD}`}/>);
 
-    await waitFor(() => expect(artPiece.picture(harvardPiece.altText)).toBeInTheDocument());
+    await waitFor(() => expect(artPiece.picture(museumArt.harvard.piece.altText)).toBeInTheDocument());
     expect(artPiece.linkOnTheEaselIfAny()).not.toBeInTheDocument();
   });
 

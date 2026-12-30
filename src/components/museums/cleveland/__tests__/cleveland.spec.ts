@@ -1,16 +1,6 @@
 import {allRequests} from '@__test_support/allRequests';
 import {requestLog} from '@__test_support/requestLog';
-import {
-  clevelandArtOptions,
-  clevelandArtResponse,
-  clevelandPieceResponse,
-  clevelandPrintOnlyResponse,
-  fromClevelandArt,
-  fromClevelandPrintOnly,
-  fromClevelandToPiece,
-  options,
-  setupClevelandAllArtResponse
-} from '@components/museums/__test_support';
+import {museumResponses, museumArt, standInMuseums, suggestedTitles} from '@components/museums/__test_support';
 import {collections} from '@components/museums';
 import {Museum} from '@components/museums/museum';
 import {faker} from '@faker-js/faker';
@@ -18,61 +8,61 @@ import {faker} from '@faker-js/faker';
 describe('art from Cleveland', () => {
   describe('a page of works', () => {
     test('turns a Cleveland page of works into art', async () => {
-      allRequests.answerWith(JSON.stringify(clevelandArtResponse));
+      allRequests.answerWith(JSON.stringify(museumResponses.cleveland.allArt));
 
       const actual = await collections.pageOfWorks({page: 1, size: 8, museum: Museum.CLEVELAND}).orNull();
 
-      expect(actual).toEqual(fromClevelandArt);
+      expect(actual).toEqual(museumArt.cleveland.wall);
     });
 
     test('asks Cleveland for the works after the first page', async () => {
-      setupClevelandAllArtResponse(clevelandArtResponse, {limit: 8, page: 2});
+      standInMuseums.cleveland.answersAllArt(museumResponses.cleveland.allArt, {limit: 8, page: 2});
 
       const actual = await collections.pageOfWorks({page: 2, size: 8, museum: Museum.CLEVELAND}).orNull();
 
-      expect(actual).toEqual(fromClevelandArt);
+      expect(actual).toEqual(museumArt.cleveland.wall);
     });
 
     test('asks Cleveland for the works matching a search term', async () => {
-      setupClevelandAllArtResponse(clevelandArtResponse, {limit: 8, page: 1, search: 'rad'});
+      standInMuseums.cleveland.answersAllArt(museumResponses.cleveland.allArt, {limit: 8, page: 1, search: 'rad'});
 
       const actual = await collections.pageOfWorks({page: 1, size: 8, search: 'rad', museum: Museum.CLEVELAND}).orNull();
 
-      expect(actual).toEqual(fromClevelandArt);
+      expect(actual).toEqual(museumArt.cleveland.wall);
     });
   });
 
   describe('one piece', () => {
     test('turns a Cleveland piece into art', async () => {
-      allRequests.answerWith(JSON.stringify(clevelandPieceResponse));
+      allRequests.answerWith(JSON.stringify(museumResponses.cleveland.piece));
 
-      const actual = await collections.work({id: fromClevelandToPiece.id, museum: Museum.CLEVELAND}).orNull();
+      const actual = await collections.work({id: museumArt.cleveland.piece.id, museum: Museum.CLEVELAND}).orNull();
 
-      expect(actual).toEqual(fromClevelandToPiece);
+      expect(actual).toEqual(museumArt.cleveland.piece);
     });
 
     test('pictures a piece from its print when Cleveland has no web image', async () => {
-      allRequests.answerWith(JSON.stringify(clevelandPrintOnlyResponse));
+      allRequests.answerWith(JSON.stringify(museumResponses.cleveland.printOnly));
 
-      const actual = await collections.work({id: fromClevelandPrintOnly.id, museum: Museum.CLEVELAND}).orNull();
+      const actual = await collections.work({id: museumArt.cleveland.printOnly.id, museum: Museum.CLEVELAND}).orNull();
 
-      expect(actual).toEqual(fromClevelandPrintOnly);
+      expect(actual).toEqual(museumArt.cleveland.printOnly);
     });
 
     test('names no artist when Cleveland has no creator and no tombstone', async () => {
-      const {tombstone: _, ...untold} = clevelandPieceResponse.data;
+      const {tombstone: _, ...untold} = museumResponses.cleveland.piece.data;
       allRequests.answerWith(JSON.stringify({data: {...untold, creators: []}}));
 
-      const actual = await collections.work({id: fromClevelandToPiece.id, museum: Museum.CLEVELAND}).orNull();
+      const actual = await collections.work({id: museumArt.cleveland.piece.id, museum: Museum.CLEVELAND}).orNull();
 
       expect(actual).not.toHaveProperty('artistInfo');
     });
 
     test('names the artist from the creators that have a description', async () => {
       const creators = [{description: 'Ana'}, {description: ''}, {description: null}, {}, {description: 'Bo'}];
-      allRequests.answerWith(JSON.stringify({data: {...clevelandPieceResponse.data, creators}}));
+      allRequests.answerWith(JSON.stringify({data: {...museumResponses.cleveland.piece.data, creators}}));
 
-      const actual = await collections.work({id: fromClevelandToPiece.id, museum: Museum.CLEVELAND}).orNull();
+      const actual = await collections.work({id: museumArt.cleveland.piece.id, museum: Museum.CLEVELAND}).orNull();
 
       expect(actual).toHaveProperty('artistInfo', 'Ana, Bo');
     });
@@ -80,9 +70,9 @@ describe('art from Cleveland', () => {
     test('leaves the srcset out when Cleveland gives no image a width', async () => {
       const url = faker.internet.url();
       const images = {web: {url, width: ''}, print: {url}};
-      allRequests.answerWith(JSON.stringify({data: {...clevelandPieceResponse.data, images}}));
+      allRequests.answerWith(JSON.stringify({data: {...museumResponses.cleveland.piece.data, images}}));
 
-      const actual = await collections.work({id: fromClevelandToPiece.id, museum: Museum.CLEVELAND}).orNull();
+      const actual = await collections.work({id: museumArt.cleveland.piece.id, museum: Museum.CLEVELAND}).orNull();
 
       expect(actual).toHaveProperty('picture', {src: url});
     });
@@ -92,16 +82,18 @@ describe('art from Cleveland', () => {
     const search = faker.lorem.word();
 
     test("reads the suggestions out of Cleveland's answer", async () => {
-      allRequests.answerWith(JSON.stringify(clevelandArtOptions));
+      allRequests.answerWith(JSON.stringify(museumResponses.cleveland.suggestions));
 
-      const actual = await collections.suggestions({search, count: options.length, museum: Museum.CLEVELAND}).orNull();
+      const actual = await collections.suggestions({
+        search, count: suggestedTitles.length, museum: Museum.CLEVELAND
+      }).orNull();
 
-      expect(actual).toEqual(options);
+      expect(actual).toEqual(suggestedTitles);
     });
 
     test('asks Cleveland for as many suggestions as it was told', async () => {
       const countsAsked = requestLog.asked(({searchParams}) => searchParams.get('limit'));
-      allRequests.answerWith(JSON.stringify(clevelandArtOptions));
+      allRequests.answerWith(JSON.stringify(museumResponses.cleveland.suggestions));
 
       await collections.suggestions({search, count: 3, museum: Museum.CLEVELAND}).orNull();
 

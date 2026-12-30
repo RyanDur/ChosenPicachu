@@ -6,13 +6,7 @@ import {render, waitFor} from '@testing-library/react';
 import {Museum} from '@components/museums/museum';
 import {faker} from '@faker-js/faker';
 import {Paths} from '@navigation';
-import {
-  aicArtResponse,
-  aicSuggestionsOf,
-  heldAICSuggestions,
-  setupAICAllArtResponse,
-  setupAICEveryPage
-} from '@components/museums/__test_support';
+import {museumResponses, standInMuseums} from '@components/museums/__test_support';
 import {artGallery} from '@pages/Gallery/ArtGallery/__test_support';
 import {limits} from '@pages/Gallery/limits';
 import {galleryNav} from '@pages/Gallery/GalleryNav/__test_support';
@@ -21,7 +15,7 @@ import {HTTPError} from '@transport';
 
 describe('search', () => {
   test('words typed and never sent stay in the search on Back', async () => {
-    setupAICEveryPage(aicArtResponse);
+    standInMuseums.aic.answersEveryPage(museumResponses.aic.allArt);
     render(<TestApp cameFrom={`${Paths.artGallery}?gallery-search=tulips`} at={`${Paths.artGallery}?gallery-search=roses`}/>);
     await artGallery.framesAppear();
     await search.bar.type(' and lilies');
@@ -34,7 +28,7 @@ describe('search', () => {
 
   const searchWord = faker.lorem.word().toUpperCase();
   beforeEach(() => {
-    allRequests.answerWith(JSON.stringify(aicSuggestionsOf([searchWord])));
+    allRequests.answerWith(JSON.stringify(museumResponses.aic.suggestionsFor([searchWord])));
   });
 
   it('the search field holds the word searched for, 100% and all', async () => {
@@ -144,12 +138,15 @@ describe('search', () => {
   });
 
   describe('at a museum that answers every page', () => {
-    const twoPagesFound = {...aicArtResponse, pagination: {...aicArtResponse.pagination, total: 16, total_pages: 2}};
-    const ofAllPages = `of ${aicArtResponse.pagination.total_pages}`;
+    const twoPagesFound = {
+      ...museumResponses.aic.allArt,
+      pagination: {...museumResponses.aic.allArt.pagination, total: 16, total_pages: 2}
+    };
+    const ofAllPages = `of ${museumResponses.aic.allArt.pagination.total_pages}`;
 
     test('a search sent with Enter keeps the focus in the search', async () => {
-      setupAICEveryPage(aicArtResponse);
-      setupAICAllArtResponse(twoPagesFound, {limit: limits.record, page: 1, search: 'lilies'});
+      standInMuseums.aic.answersEveryPage(museumResponses.aic.allArt);
+      standInMuseums.aic.answersAllArt(twoPagesFound, {limit: limits.record, page: 1, search: 'lilies'});
       render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&gallery-page=2`}/>);
       await artGallery.framesAppear();
       await search.bar.type('lilies');
@@ -161,8 +158,8 @@ describe('search', () => {
     });
 
     test('a search emptied and sent with Enter shows every piece again from the first page', async () => {
-      setupAICEveryPage(aicArtResponse);
-      setupAICAllArtResponse(twoPagesFound, {limit: limits.record, page: 2, search: 'roses'});
+      standInMuseums.aic.answersEveryPage(museumResponses.aic.allArt);
+      standInMuseums.aic.answersAllArt(twoPagesFound, {limit: limits.record, page: 2, search: 'roses'});
       render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&gallery-search=roses&gallery-page=2`}/>);
       await waitFor(() => expect(galleryNav.pagination()).toHaveTextContent('Page 2 of 2'));
       await search.bar.rubOut();
@@ -174,8 +171,8 @@ describe('search', () => {
     });
 
     test('a search emptied and sent with its button shows every piece again from the first page', async () => {
-      setupAICEveryPage(aicArtResponse);
-      setupAICAllArtResponse(twoPagesFound, {limit: limits.record, page: 2, search: 'roses'});
+      standInMuseums.aic.answersEveryPage(museumResponses.aic.allArt);
+      standInMuseums.aic.answersAllArt(twoPagesFound, {limit: limits.record, page: 2, search: 'roses'});
       render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&gallery-search=roses&gallery-page=2`}/>);
       await waitFor(() => expect(galleryNav.pagination()).toHaveTextContent('Page 2 of 2'));
       await search.bar.rubOut();
@@ -187,8 +184,8 @@ describe('search', () => {
     });
 
     test('an emptied search sent with Enter keeps the focus in the search', async () => {
-      setupAICEveryPage(aicArtResponse);
-      setupAICAllArtResponse(twoPagesFound, {limit: limits.record, page: 1, search: 'roses'});
+      standInMuseums.aic.answersEveryPage(museumResponses.aic.allArt);
+      standInMuseums.aic.answersAllArt(twoPagesFound, {limit: limits.record, page: 1, search: 'roses'});
       render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&gallery-search=roses`}/>);
       await waitFor(() => expect(galleryNav.pagination()).toHaveTextContent('Page 1 of 2'));
       await search.bar.rubOut();
@@ -200,8 +197,8 @@ describe('search', () => {
     });
 
     test('the reset button keeps a keyboard reader\'s focus after it clears a search', async () => {
-      setupAICEveryPage(aicArtResponse);
-      setupAICAllArtResponse(twoPagesFound, {limit: limits.record, page: 1, search: 'lilies'});
+      standInMuseums.aic.answersEveryPage(museumResponses.aic.allArt);
+      standInMuseums.aic.answersAllArt(twoPagesFound, {limit: limits.record, page: 1, search: 'lilies'});
       render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&gallery-search=lilies`}/>);
       await waitFor(() => expect(galleryNav.pagination()).toHaveTextContent('Page 1 of 2'));
 
@@ -213,7 +210,7 @@ describe('search', () => {
     });
 
     test('one Back leaves the gallery after a reset over words never sent', async () => {
-      setupAICEveryPage(aicArtResponse);
+      standInMuseums.aic.answersEveryPage(museumResponses.aic.allArt);
       render(<TestApp cameFrom={Paths.home} at={`${Paths.artGallery}?gallery-tab=aic&gallery-page=2`}/>);
       await artGallery.framesAppear();
       await search.bar.type('lil');
@@ -225,7 +222,7 @@ describe('search', () => {
     });
 
     test('one Back leaves the gallery after Enter in a search with nothing to clear', async () => {
-      setupAICEveryPage(aicArtResponse);
+      standInMuseums.aic.answersEveryPage(museumResponses.aic.allArt);
       render(<TestApp cameFrom={Paths.home} at={`${Paths.artGallery}?gallery-tab=aic&gallery-page=3`}/>);
       await artGallery.framesAppear();
       await search.bar.sendWithEnter();
@@ -236,7 +233,7 @@ describe('search', () => {
     });
 
     test('Enter in a search with nothing to clear keeps the reader on their page', async () => {
-      setupAICEveryPage(aicArtResponse);
+      standInMuseums.aic.answersEveryPage(museumResponses.aic.allArt);
       render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&gallery-page=3`}/>);
       await artGallery.framesAppear();
 
@@ -247,7 +244,7 @@ describe('search', () => {
     });
 
     test('the search shows the address\'s words on Back and then Forward from a search sent with Enter', async () => {
-      setupAICEveryPage(aicArtResponse);
+      standInMuseums.aic.answersEveryPage(museumResponses.aic.allArt);
       render(<TestApp cameFrom={Paths.home} at={`${Paths.artGallery}?gallery-tab=aic`}/>);
       await artGallery.framesAppear();
       await search.bar.type('lilies');
@@ -262,7 +259,7 @@ describe('search', () => {
     });
 
     test('the search shows the words before on Back between two searches sent with Enter', async () => {
-      setupAICEveryPage(aicArtResponse);
+      standInMuseums.aic.answersEveryPage(museumResponses.aic.allArt);
       render(<TestApp cameFrom={Paths.home} at={`${Paths.artGallery}?gallery-tab=aic`}/>);
       await artGallery.framesAppear();
       await search.bar.type('roses');
@@ -296,7 +293,7 @@ describe('search', () => {
     });
 
     it('a title the museum suggests twice is offered once', async () => {
-      allRequests.answerWith(JSON.stringify(aicSuggestionsOf([searchWord, searchWord])));
+      allRequests.answerWith(JSON.stringify(museumResponses.aic.suggestionsFor([searchWord, searchWord])));
       const heldSearch = search.held();
       render(<TestApp at={`${Paths.artGallery}?gallery-tab=${Museum.AIC}`}/>);
 
@@ -346,8 +343,8 @@ describe('search', () => {
 
     it("the page gives up on an old word's answer, so it cannot land over the new word's suggestions", async () => {
       const wordsAsked = requestLog.asked(asked => asked.searchParams.get('query[term][title]'));
-      const monk = heldAICSuggestions('mon', aicSuggestionsOf(['MONK']));
-      const monet = heldAICSuggestions('monet', aicSuggestionsOf(['MONET']));
+      const monk = standInMuseums.aic.holdsSuggestions('mon', museumResponses.aic.suggestionsFor(['MONK']));
+      const monet = standInMuseums.aic.holdsSuggestions('monet', museumResponses.aic.suggestionsFor(['MONET']));
       const heldSearch = search.held();
       render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic`}/>);
 
