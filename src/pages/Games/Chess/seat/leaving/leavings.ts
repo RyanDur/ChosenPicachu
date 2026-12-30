@@ -1,12 +1,12 @@
 import {actions, reducers} from '@components/store';
 import {unions} from '@components/unions';
-import type {WhyNotLeft} from '@components/lichess/signIn';
+import type {DepartureFailure} from '@components/lichess/signIn';
 
-export type Leaving = {readonly type: 'notRefused'} | {readonly type: 'refused'; readonly why: WhyNotLeft};
+export type Leaving = {readonly type: 'notRefused'} | {readonly type: 'refused'; readonly why: DepartureFailure};
 
 export type LeavingChange =
   | {readonly type: 'tried'}
-  | {readonly type: 'refused'; readonly why: WhyNotLeft}
+  | {readonly type: 'refused'; readonly why: DepartureFailure}
   | {readonly type: 'closed'};
 
 const initial: Leaving = {type: 'notRefused'};
@@ -25,7 +25,7 @@ const closed = change('closed');
 
 const isRefused = ({type}: Leaving): boolean => type === 'refused';
 
-const said = (leaving: Leaving, reasons: Record<WhyNotLeft, string>): string =>
+const said = (leaving: Leaving, reasons: Record<DepartureFailure, string>): string =>
   unions.someCaseOf(leaving, {refused: ({why}): string => reasons[why]}).orElse('');
 
 export const leavings = {initial, reduce, tried, refused, closed, isRefused, said};

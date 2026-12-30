@@ -3,7 +3,7 @@ import {not} from '@ryandur/sand';
 import {classes} from '@components';
 import {Modal} from '@components/Modal';
 import {usePlayer} from '@components/lichess';
-import type {WhyNotLeft} from '@components/lichess/signIn';
+import type {DepartureFailure} from '@components/lichess/signIn';
 import {useEnvironment} from '@environment';
 import {leavings, useLeaving} from '../../leaving';
 import {signInNotKept} from '../../signInNotKept';
@@ -11,7 +11,7 @@ import './SignInDialog.css';
 
 const headingId = 'lichess-sign-in-heading';
 
-const notLeft: Record<WhyNotLeft, string> = {
+const notLeft: Record<DepartureFailure, string> = {
   ...signInNotKept,
   insecure: 'Signing in needs a secure page, one whose address starts with https.'
 };

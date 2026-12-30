@@ -12,7 +12,7 @@ import {playersAccess} from '../__test_support/playersAccess';
 import {sentChallenges} from '../__test_support/sentChallenges';
 import type {ChallengeNews} from '../challenges';
 import {GameNews} from '../followedGame';
-import {ChallengesHeard, PlayerSignIn} from '../playerSignIn';
+import {ChallengeStreamNews, PlayerSignIn} from '../playerSignIn';
 
 const lichess = 'https://lichess.test';
 
@@ -401,7 +401,7 @@ describe('hearing challenges', () => {
     playersAccess.keptByAnotherTab({browser}, name, 'lio_new');
     const streams = sentChallenges.streamsAt(lichess);
     sentChallenges.refuses(lichess, 'lio_old');
-    const heard: ChallengesHeard[] = [];
+    const heard: ChallengeStreamNews[] = [];
     onTestFinished(signIn.hearsChallenges({lichess}, news => void heard.push(news)));
     return {signIn, streams, heard};
   };
@@ -423,7 +423,7 @@ describe('hearing challenges', () => {
   });
 
   test('should hear nothing with nobody signed in', () => {
-    const heard: ChallengesHeard[] = [];
+    const heard: ChallengeStreamNews[] = [];
 
     signInHeldBy(freshBrowser().tab()).hearsChallenges({lichess}, news => void heard.push(news))();
 

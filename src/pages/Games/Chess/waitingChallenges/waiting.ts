@@ -1,6 +1,6 @@
 import {Maybe, maybe, not} from '@ryandur/sand';
 import {actions, reducers} from '@components/store';
-import type {ChallengesHeard} from '@components/lichess';
+import type {ChallengeStreamNews} from '@components/lichess';
 import type {DeclineReason, IncomingChallenge, AnswerFailure} from '@components/lichess/challenges';
 
 type Standing = 'asking' | 'busy' | 'silent';
@@ -24,7 +24,7 @@ export type Waiting = {
 type About = {readonly player?: string; readonly challenge: IncomingChallenge};
 
 export type WaitingChange =
-  | {readonly type: 'told'; readonly player?: string; readonly news: ChallengesHeard}
+  | {readonly type: 'told'; readonly player?: string; readonly news: ChallengeStreamNews}
   | {readonly type: 'playerLeft'; readonly player?: string}
   | About & {readonly type: 'asked'; readonly answer: Answer}
   | About & {readonly type: 'accepted'}
@@ -63,7 +63,7 @@ const without = (waiting: Waiting, id: string): Waiting => ({
 const opens = (waiting: Waiting, id: string): Waiting =>
   isAccepting(waiting, id) ? {...without(waiting, id), opened: id} : waiting;
 
-const hears = reducers.from<Waiting, ChallengesHeard>({
+const hears = reducers.from<Waiting, ChallengeStreamNews>({
   heardIn: (waiting, {tab}): Waiting => ({...initial(waiting.player), isHeardInAnotherTab: tab === 'another'}),
   challengesListed: (waiting, {challenges, arrived, started}): Waiting => {
     const heard = {

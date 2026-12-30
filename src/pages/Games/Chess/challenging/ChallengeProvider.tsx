@@ -1,6 +1,6 @@
 import {FC, PropsWithChildren, ReactNode, useEffect, useReducer} from 'react';
 import {not} from '@ryandur/sand';
-import {FriendAsked, usePlayer} from '@components/lichess';
+import {ChallengeTerms, usePlayer} from '@components/lichess';
 import {useListedFriends} from '../friends/knownFriends';
 import {challenges} from './challenges';
 import {ChallengeContext} from './challengeContext';
@@ -14,15 +14,15 @@ export const ChallengeProvider: FC<PropsWithChildren> = ({children}) => {
 
   useEffect(() => challenge.letsGo, [challenge.letsGo]);
 
-  const sends = (asked: FriendAsked): void => {
-    const friend = asked.friend.trim();
+  const sends = (terms: ChallengeTerms): void => {
+    const friend = terms.friend.trim();
     if (challenges.isAsking(challenge)) return;
     if (challenges.isOwnName(challenge, friend)) return dispatch(challenges.ownNameChosen());
     if (not(challenges.isAPlayersName(friend))) return dispatch(challenges.impossibleNameChosen({friend}));
-    if (areAllKnown && not(asked.isListed)) return dispatch(challenges.unlistedFriendChosen({friend}));
+    if (areAllKnown && not(terms.isListed)) return dispatch(challenges.unlistedFriendChosen({friend}));
     dispatch(challenges.asked({friend}));
     if (not(challenges.sends(challenge, friend))) return;
-    const letsGo = challengesAFriend({...asked, friend}, news => dispatch(challenges.heard({news})));
+    const letsGo = challengesAFriend({...terms, friend}, news => dispatch(challenges.heard({news})));
     dispatch(challenges.connected({letsGo}));
   };
 

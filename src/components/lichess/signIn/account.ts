@@ -15,7 +15,7 @@ export type SignedIn = {
   readonly isAChilds?: boolean;
 };
 
-export type NotSignedIn = 'busy' | 'silent' | 'refused';
+export type AccountFailure = 'busy' | 'silent' | 'refused';
 
 type Approval = {
   readonly lichess: string;
@@ -35,14 +35,14 @@ const player = schema.object({required: {username: schema.string}});
 // Lichess writes `kid` only for a child's account, and leaves it out of its documents
 const childs = schema.object({optional: {kid: schema.boolean}}).andThen(({kid = false}) => kid);
 
-type Named = Pick<SignedIn, 'name' | 'isAChilds'>;
+type AccountHolder = Pick<SignedIn, 'name' | 'isAChilds'>;
 
-const reasons: Partial<Record<HTTPError, NotSignedIn>> = {
+const reasons: Partial<Record<HTTPError, AccountFailure>> = {
   [HTTPError.TOO_MANY_REQUESTS]: 'busy',
   [HTTPError.NETWORK_ERROR]: 'silent'
 };
 
-const whyNot = (error: HTTPError): NotSignedIn => maybe(reasons[error]).orElse('refused');
+const accountFailure = (error: HTTPError): AccountFailure => maybe(reasons[error]).orElse('refused');
 
 const takenBack = (lichess: string, token: string, signal: AbortSignal): Result.Async<void, never> =>
   http.delete(`${lichess}/api/token`, {...bearing(token), signal}).either(
@@ -71,28 +71,28 @@ const isAChilds = ({lichessRequests, lichess, token}: PlayerRequest): Result.Asy
     .mBind(decoded.by(childs))
     .or(error => asyncFailure(readFailure.from(error)));
 
-const nameOf = (lichess: string, token: string, signal: AbortSignal): Result.Async<Named, HTTPError> =>
+const nameOf = (lichess: string, token: string, signal: AbortSignal): Result.Async<AccountHolder, HTTPError> =>
   accountOf(lichess, token, signal)
-    .mBind(answer => decoded.by(player)(answer).map(({username: name}): Named =>
+    .mBind(answer => decoded.by(player)(answer).map(({username: name}): AccountHolder =>
       ({name, isAChilds: maybe(childs.decode(answer)).orElse(undefined)})))
     .or(error => {
       signOut(lichess, [token]);
-      return asyncFailure<HTTPError, Named>(error);
+      return asyncFailure<HTTPError, AccountHolder>(error);
     });
 
 const signIn = (
   {lichess, code, secret, returnTo, permissions, now}: Approval
-): Result.Async<SignedIn, NotSignedIn> => {
+): Result.Async<SignedIn, AccountFailure> => {
   const signal = patience.runsOutAfter(patience.whenStaying);
   return http.postForm<unknown>(`${lichess}/api/token`, {
     grant_type: 'authorization_code', code, code_verifier: secret, redirect_uri: returnTo, client_id: clientId
   }, {signal})
     .mBind(decoded.by(tokenGiven))
     .mBind(({access_token: token, expires_in: seconds}) => nameOf(lichess, token, signal)
-      .map((named): SignedIn => ({
-        token, ...named, ends: now + seconds * millisecondsInASecond, permissions
+      .map((holder): SignedIn => ({
+        token, ...holder, ends: now + seconds * millisecondsInASecond, permissions
       })))
-    .or(error => asyncFailure(whyNot(error)));
+    .or(error => asyncFailure(accountFailure(error)));
 };
 
 export const account = {signIn, isAChilds, signOut, signOutToLeave};

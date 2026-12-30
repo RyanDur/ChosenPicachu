@@ -6,7 +6,8 @@ import {Clock} from '@components/chess/clock';
 import {Move} from '@components/chess';
 import type {Browser} from './browser';
 import {
-  account, NotSignedIn, SignedIn, KeptSignIn, keptSignIn, Permission, permissions, Back, roundTrip, WhyNotLeft
+  account, AccountFailure, SignedIn, KeptSignIn, keptSignIn, Permission, permissions, TripAnswer, roundTrip,
+  DepartureFailure
 } from './signIn';
 import {
   challenge, ChallengeNews, challengeAnswers, DeclineReason, AnswerFailure, ChallengesNews, incomingChallenges
@@ -73,40 +74,40 @@ const permissionIn = (seat: Seat, wanted: Permission): FriendsPermission => unio
   }
 }).orElse('notGiven');
 
-export type WhySignedOut = NotSignedIn | 'declined' | 'anotherPlayer' | 'signedOutMeanwhile' | StorageRefusal;
+export type ApprovalFailure = AccountFailure | 'declined' | 'anotherPlayer' | 'signedOutMeanwhile' | StorageRefusal;
 
-export type WhyNotSignedIn = Exclude<WhySignedOut, 'anotherPlayer'>;
+export type SignInFailure = Exclude<ApprovalFailure, 'anotherPlayer'>;
 
 type Lichess = {readonly lichess: string; readonly returnTo: string};
 
-export type GameAsked = {readonly level: number; readonly color: ColorChoice; readonly clock?: Clock};
+export type ComputerGameTerms = {readonly level: number; readonly color: ColorChoice; readonly clock?: Clock};
 
-export type FriendAsked = {
+export type ChallengeTerms = {
   readonly friend: string;
   readonly isListed: boolean;
   readonly color: ColorChoice;
   readonly clock?: Clock;
 };
 
-export type MoveMade = {readonly id: string; readonly move: Move};
+export type PlayersMove = {readonly id: string; readonly move: Move};
 
-export type LineSaid = {readonly id: string; readonly words: string};
+export type PlayersLine = {readonly id: string; readonly words: string};
 
-type GameNamed = {readonly id: string; readonly lichess: string};
+type GameAddress = {readonly id: string; readonly lichess: string};
 
 export type PlayersGame = StartedGame & {readonly player: string};
 
-export type GameFollowed = {readonly id: string; readonly shown: () => readonly ChatLine[]};
+export type ShownGame = {readonly id: string; readonly shown: () => readonly ChatLine[]};
 
-export type ChatAsked = {readonly id: string; readonly opponent: string};
+export type WaitingChat = {readonly id: string; readonly opponent: string};
 
-type NotAsked = 'signedOut' | 'signInEnded';
+type SignInLapse = 'signedOut' | 'signInEnded';
 
 type HeardIn = {readonly type: 'heardIn'; readonly tab: 'this' | 'another'};
 
-export type ChallengesHeard = ChallengesNews | HeardIn;
+export type ChallengeStreamNews = ChallengesNews | HeardIn;
 
-type Followed<News> = {
+type Subscription<News> = {
   readonly listens: (who: KeptSignIn, hears: (news: News) => void) => () => void;
   readonly isTheLast: (news: News) => boolean;
   readonly tell: (news: News) => void;
@@ -114,9 +115,9 @@ type Followed<News> = {
   readonly noMoreComes: () => void;
 };
 
-type Waiting = Pick<Followed<GameNews>, 'tell'> & {readonly following: GameNamed; readonly leaving: AbortSignal};
+type ChatFollower = Pick<Subscription<GameNews>, 'tell'> & {readonly game: GameAddress; readonly leaving: AbortSignal};
 
-type FollowedInTurn<News> = Pick<Followed<News>, 'listens' | 'isTheLast' | 'tell'> & {
+type QueuedSubscription<News> = Pick<Subscription<News>, 'listens' | 'isTheLast' | 'tell'> & {
   readonly turnOf: (who: KeptSignIn) => string;
   readonly inTab: (tab: 'this' | 'another') => void;
 };
@@ -135,14 +136,14 @@ const isTheLast = (news: GameNews): boolean => unions.caseOf(news, {
   signInEnded: (): boolean => true
 });
 
-export type TripFailed =
-  | {readonly type: 'signIn'; readonly why: WhyNotSignedIn}
-  | {readonly type: 'approval'; readonly why: WhySignedOut}
-  | {readonly type: 'notFromThisTab'; readonly why: WhySignedOut};
+export type TripFailure =
+  | {readonly type: 'signIn'; readonly why: SignInFailure}
+  | {readonly type: 'approval'; readonly why: ApprovalFailure}
+  | {readonly type: 'notFromThisTab'; readonly why: ApprovalFailure};
 
-type Arrived = {
+type ReturnedPlayer = {
   readonly from?: string;
-  readonly signedIn: Result.Async<SignedIn, TripFailed>;
+  readonly signedIn: Result.Async<SignedIn, TripFailure>;
 };
 
 export type PlayerSignIn = {
@@ -152,31 +153,31 @@ export type PlayerSignIn = {
   readonly now: () => Seat;
   readonly leaves: (
     trip: Lichess & {readonly from: string; readonly keep: boolean}
-  ) => Result.Async<string, WhyNotLeft>;
-  readonly comesBack: (search: string, lichess: Lichess) => Maybe<Arrived>;
+  ) => Result.Async<string, DepartureFailure>;
+  readonly comesBack: (search: string, lichess: Lichess) => Maybe<ReturnedPlayer>;
   readonly startsComputerGame: (
-    asked: GameAsked & {readonly lichess: string}
+    terms: ComputerGameTerms & {readonly lichess: string}
   ) => Result.Async<PlayersGame, StartFailure>;
-  readonly playsMove: (made: MoveMade & {readonly lichess: string}) => Result.Async<void, GameActionFailure>;
-  readonly resignsGame: (asked: GameNamed) => Result.Async<void, GameActionFailure>;
-  readonly agreesToADraw: (asked: GameNamed) => Result.Async<void, GameActionFailure>;
-  readonly declinesADraw: (asked: GameNamed) => Result.Async<void, GameActionFailure>;
-  readonly saysInTheGame: (said: LineSaid & {readonly lichess: string}) => Result.Async<void, GameActionFailure>;
+  readonly playsMove: (move: PlayersMove & {readonly lichess: string}) => Result.Async<void, GameActionFailure>;
+  readonly resignsGame: (address: GameAddress) => Result.Async<void, GameActionFailure>;
+  readonly agreesToADraw: (address: GameAddress) => Result.Async<void, GameActionFailure>;
+  readonly declinesADraw: (address: GameAddress) => Result.Async<void, GameActionFailure>;
+  readonly saysInTheGame: (line: PlayersLine & {readonly lichess: string}) => Result.Async<void, GameActionFailure>;
   readonly followsGame: (
-    asked: GameFollowed & {readonly lichess: string}, tell: (news: GameNews) => void
+    game: ShownGame & {readonly lichess: string}, tell: (news: GameNews) => void
   ) => () => void;
   readonly readsChatWhileWaiting: (
-    asked: ChatAsked & {readonly lichess: string}, tell: (news: GameNews) => void
+    chat: WaitingChat & {readonly lichess: string}, tell: (news: GameNews) => void
   ) => () => void;
   readonly hearsChallenges: (
-    asked: {readonly lichess: string}, tell: (news: ChallengesHeard) => void
+    asked: {readonly lichess: string}, tell: (news: ChallengeStreamNews) => void
   ) => () => void;
-  readonly acceptsChallenge: (asked: GameNamed) => Result.Async<void, AnswerFailure>;
+  readonly acceptsChallenge: (address: GameAddress) => Result.Async<void, AnswerFailure>;
   readonly declinesChallenge: (
-    asked: GameNamed & {readonly reason?: DeclineReason}
+    address: GameAddress & {readonly reason?: DeclineReason}
   ) => Result.Async<void, AnswerFailure>;
   readonly challengesAFriend: (
-    asked: FriendAsked & {readonly lichess: string}, tell: (news: ChallengeNews) => void
+    terms: ChallengeTerms & {readonly lichess: string}, tell: (news: ChallengeNews) => void
   ) => () => void;
   readonly listsGames: (
     asked: {readonly lichess: string; readonly leaving: AbortSignal}
@@ -232,8 +233,8 @@ export const playerSignIn = (browser: Browser, hearsOfStorage: (tell: () => void
     unions.someCaseOf(player.state.seat, {signedIn: ({who}): KeptSignIn => who})
       .mBind(who => maybe(who.name === name && who.token !== token ? who : undefined));
 
-  const followsAs = <News extends {readonly type: string}>(who: KeptSignIn, followed: Followed<News>): void => {
-    const {listens, isTheLast, tell, stopping, noMoreComes} = followed;
+  const followsAs = <News extends {readonly type: string}>(who: KeptSignIn, subscription: Subscription<News>): void => {
+    const {listens, isTheLast, tell, stopping, noMoreComes} = subscription;
     const hears = (news: News): void => {
       tell(news);
       if (isTheLast(news)) noMoreComes();
@@ -241,19 +242,19 @@ export const playerSignIn = (browser: Browser, hearsOfStorage: (tell: () => void
     const stops = listens(who, news => {
       if (news.type !== 'signInEnded') return hears(news);
       tokenRefused(who.token);
-      signedInAgain(who).either(again => followsAs(again, followed), () => hears(news));
+      signedInAgain(who).either(again => followsAs(again, subscription), () => hears(news));
     });
     stopping.addEventListener('abort', stops);
   };
 
   const followsInTurn = <News extends {readonly type: string}>(
-    {turnOf, inTab, ...followed}: FollowedInTurn<News>
+    {turnOf, inTab, ...subscription}: QueuedSubscription<News>
   ): () => void => unions.someCaseOf(player.state.seat, {
     signedIn: ({who}): () => void => oneTab.follows({locks: browser.navigator.locks, name: turnOf(who)}, {
       follow: noMoreComes => {
         const leaving = new AbortController();
         inTab('this');
-        followsAs(who, {...followed, stopping: leaving.signal, noMoreComes});
+        followsAs(who, {...subscription, stopping: leaving.signal, noMoreComes});
         return () => leaving.abort();
       },
       waits: () => inTab('another')
@@ -261,20 +262,20 @@ export const playerSignIn = (browser: Browser, hearsOfStorage: (tell: () => void
   }).orElse(() => undefined);
 
   const asThePlayer = <T, Why>(
-    asks: (who: KeptSignIn) => Result.Async<T, Why | NotAsked>
-  ): Result.Async<T, Why | NotAsked> => unions.someCaseOf(player.state.seat, {
-    signedIn: ({who}): Result.Async<T, Why | NotAsked> => asks(who).onFailure(why => {
+    asks: (who: KeptSignIn) => Result.Async<T, Why | SignInLapse>
+  ): Result.Async<T, Why | SignInLapse> => unions.someCaseOf(player.state.seat, {
+    signedIn: ({who}): Result.Async<T, Why | SignInLapse> => asks(who).onFailure(why => {
       if (why === 'signInEnded') tokenRefused(who.token);
     })
-  }).orElse(asyncFailure<Why | NotAsked, T>('signedOut'));
+  }).orElse(asyncFailure<Why | SignInLapse, T>('signedOut'));
 
   const readsAsThePlayer = <T, Why>(
-    asks: (who: KeptSignIn) => Result.Async<T, Why | NotAsked>
-  ): Result.Async<T, Why | NotAsked> => {
-    const readsAs = (who: KeptSignIn): Result.Async<T, Why | NotAsked> => asks(who).or(why => {
-      if (why !== 'signInEnded') return asyncFailure<Why | NotAsked, T>(why);
+    asks: (who: KeptSignIn) => Result.Async<T, Why | SignInLapse>
+  ): Result.Async<T, Why | SignInLapse> => {
+    const readsAs = (who: KeptSignIn): Result.Async<T, Why | SignInLapse> => asks(who).or(why => {
+      if (why !== 'signInEnded') return asyncFailure<Why | SignInLapse, T>(why);
       tokenRefused(who.token);
-      return signedInAgain(who).map(readsAs).orElse(asyncFailure<Why | NotAsked, T>(why));
+      return signedInAgain(who).map(readsAs).orElse(asyncFailure<Why | SignInLapse, T>(why));
     });
     return asThePlayer<T, Why>(readsAs);
   };
@@ -285,11 +286,11 @@ export const playerSignIn = (browser: Browser, hearsOfStorage: (tell: () => void
 
   const challengesAs = (
     who: KeptSignIn,
-    {color, ...asked}: FriendAsked & {readonly lichess: string},
+    {color, ...terms}: ChallengeTerms & {readonly lichess: string},
     tell: (news: ChallengeNews) => void
   ): () => void => {
     const side = sideToPlay.from(color, browser.crypto);
-    const letsGo = challenge.send({...asked, side, lichessRequests, token: who.token}, news => {
+    const letsGo = challenge.send({...terms, side, lichessRequests, token: who.token}, news => {
       if (news.type === 'notSent' && news.why === 'signInEnded') tokenRefused(who.token);
       tell(news);
     });
@@ -313,7 +314,7 @@ export const playerSignIn = (browser: Browser, hearsOfStorage: (tell: () => void
 
   // Lichess leaves chat out of a child's game stream; its /chat answer does not check
   const readsChat = (
-    {following: {id, lichess}, tell, leaving}: Waiting
+    {game: {id, lichess}, tell, leaving}: ChatFollower
   ): Result.Async<readonly NamedLine[], ChatReadFailure | 'withheld'> => isAChilds(lichess)
     .onSuccess(isTheChilds => {
       if (not(isTheChilds || leaving.aborted)) tell({type: 'chatAskedFor'});
@@ -323,82 +324,82 @@ export const playerSignIn = (browser: Browser, hearsOfStorage: (tell: () => void
       : readsAsThePlayer<readonly NamedLine[], ReadFailure>(({token}) =>
         gameChat.read({lichessRequests, lichess, token, id, leaving})));
 
-  const readsTheChatOnce = ({following, tell, leaving}: Waiting, names: Names): void => followedChat({
-    reads: () => readsChat({following, tell, leaving}),
-    tell: ({lines, ...heard}) => tell({type: 'chat', lines: gameChat.between(names, lines), ...heard}),
+  const readsTheChatOnce = ({game, tell, leaving}: ChatFollower, names: Names): void => followedChat({
+    reads: () => readsChat({game, tell, leaving}),
+    tell: ({lines, ...news}) => tell({type: 'chat', lines: gameChat.between(names, lines), ...news}),
     withheld: () => tell({type: 'chatWithheld'}),
     leaving
   }).opened([]);
 
-  const keeps = (lichess: string, signedIn: SignedIn, keep: boolean): Result.Async<SignedIn, WhyNotSignedIn> => {
+  const keeps = (lichess: string, signedIn: SignedIn, keep: boolean): Result.Async<SignedIn, SignInFailure> => {
     const replaced = keptSignIn.tokensIn(browser);
     return keptSignIn.writeTo(browser, signedIn, keep).either(
       () => {
         account.signOut(lichess, replaced);
-        return asyncSuccess<SignedIn, WhyNotSignedIn>(signedIn);
+        return asyncSuccess<SignedIn, SignInFailure>(signedIn);
       },
       why => {
         account.signOut(lichess, [signedIn.token]);
-        return asyncFailure<WhyNotSignedIn, SignedIn>(why);
+        return asyncFailure<SignInFailure, SignedIn>(why);
       }
     );
   };
 
-  const unlessSignedOut = (why: NotSignedIn): WhyNotSignedIn => {
+  const unlessSignedOut = (why: AccountFailure): SignInFailure => {
     readAgain();
     if (has(keptSignIn.tokensIn(browser))) return why;
     return unions.someCaseOf(player.state.seat, {
-      signedOut: (): WhyNotSignedIn => 'signedOutMeanwhile', justSignedOut: (): WhyNotSignedIn => 'signedOutMeanwhile'
+      signedOut: (): SignInFailure => 'signedOutMeanwhile', justSignedOut: (): SignInFailure => 'signedOutMeanwhile'
     }).orElse(why);
   };
 
-  const forTheSignIn = (lichess: string, signedIn: SignedIn): Result.Async<SignedIn, WhyNotSignedIn> => {
+  const forTheSignIn = (lichess: string, signedIn: SignedIn): Result.Async<SignedIn, SignInFailure> => {
     readAgain();
-    const signedOutMeanwhile = (): Result.Async<SignedIn, WhyNotSignedIn> => {
+    const signedOutMeanwhile = (): Result.Async<SignedIn, SignInFailure> => {
       account.signOut(lichess, [signedIn.token]);
       return asyncFailure('signedOutMeanwhile');
     };
     return unions.caseOf(player.state.seat, {
-      signingIn: (): Result.Async<SignedIn, WhyNotSignedIn> => asyncSuccess(signedIn),
-      signedIn: (): Result.Async<SignedIn, WhyNotSignedIn> => asyncSuccess(signedIn),
+      signingIn: (): Result.Async<SignedIn, SignInFailure> => asyncSuccess(signedIn),
+      signedIn: (): Result.Async<SignedIn, SignInFailure> => asyncSuccess(signedIn),
       signedOut: signedOutMeanwhile,
       justSignedOut: signedOutMeanwhile
     });
   };
 
-  const forTheSeat = (lichess: string, signedIn: SignedIn): Result.Async<SignedIn, WhySignedOut> => {
+  const forTheSeat = (lichess: string, signedIn: SignedIn): Result.Async<SignedIn, ApprovalFailure> => {
     readAgain();
-    const refused = (why: WhySignedOut): Result.Async<SignedIn, WhySignedOut> => {
+    const refused = (why: ApprovalFailure): Result.Async<SignedIn, ApprovalFailure> => {
       account.signOut(lichess, [signedIn.token]);
       return asyncFailure(why);
     };
     return unions.caseOf(player.state.seat, {
-      signingIn: (): Result.Async<SignedIn, WhySignedOut> => asyncSuccess(signedIn),
-      signedIn: ({who}): Result.Async<SignedIn, WhySignedOut> =>
+      signingIn: (): Result.Async<SignedIn, ApprovalFailure> => asyncSuccess(signedIn),
+      signedIn: ({who}): Result.Async<SignedIn, ApprovalFailure> =>
         who.name === signedIn.name ? asyncSuccess(signedIn) : refused('anotherPlayer'),
-      signedOut: (): Result.Async<SignedIn, WhySignedOut> => refused('signedOutMeanwhile'),
-      justSignedOut: (): Result.Async<SignedIn, WhySignedOut> => refused('signedOutMeanwhile')
+      signedOut: (): Result.Async<SignedIn, ApprovalFailure> => refused('signedOutMeanwhile'),
+      justSignedOut: (): Result.Async<SignedIn, ApprovalFailure> => refused('signedOutMeanwhile')
     });
   };
 
-  const answered = <Why extends WhySignedOut>(
-    back: Back, {lichess, returnTo}: Lichess,
+  const answered = <Why extends ApprovalFailure>(
+    answer: TripAnswer, {lichess, returnTo}: Lichess,
     seated: (lichess: string, signedIn: SignedIn) => Result.Async<SignedIn, Why>
-  ): Result.Async<SignedIn, Why | WhyNotSignedIn> =>
-    unions.caseOf(back, {
-      approved: ({code, secret, keep, permissions: given}): Result.Async<SignedIn, Why | WhyNotSignedIn> => {
-        player.dispatch(back.wasSignedIn ? seatChange.approvalStarted() : seatChange.signInStarted());
+  ): Result.Async<SignedIn, Why | SignInFailure> =>
+    unions.caseOf(answer, {
+      approved: ({code, secret, keep, permissions: given}): Result.Async<SignedIn, Why | SignInFailure> => {
+        player.dispatch(answer.wasSignedIn ? seatChange.approvalStarted() : seatChange.signInStarted());
         return account.signIn({lichess, code, secret, returnTo, permissions: given, now: Date.now()})
-          .or(why => asyncFailure<Why | WhyNotSignedIn, SignedIn>(unlessSignedOut(why)))
-          .mBind((signedIn): Result.Async<SignedIn, Why | WhyNotSignedIn> => seated(lichess, signedIn))
-          .mBind((signedIn): Result.Async<SignedIn, Why | WhyNotSignedIn> => keeps(lichess, signedIn, keep))
+          .or(why => asyncFailure<Why | SignInFailure, SignedIn>(unlessSignedOut(why)))
+          .mBind((signedIn): Result.Async<SignedIn, Why | SignInFailure> => seated(lichess, signedIn))
+          .mBind((signedIn): Result.Async<SignedIn, Why | SignInFailure> => keeps(lichess, signedIn, keep))
           .onComplete(() => {
             player.dispatch(seatChange.settled({signedIn: read()}));
             browser.dispatchEvent(new Event(lichessAnswered));
           });
       },
-      declined: ({type}): Result.Async<SignedIn, Why | WhyNotSignedIn> => asyncFailure(type),
-      refused: ({type}): Result.Async<SignedIn, Why | WhyNotSignedIn> => asyncFailure(type)
+      declined: ({type}): Result.Async<SignedIn, Why | SignInFailure> => asyncFailure(type),
+      refused: ({type}): Result.Async<SignedIn, Why | SignInFailure> => asyncFailure(type)
     });
 
   const tokensForgotten = (): readonly string[] => {
@@ -434,48 +435,48 @@ export const playerSignIn = (browser: Browser, hearsOfStorage: (tell: () => void
       () => roundTrip.leavingFrom(browser, {
         ...trip, player: unions.someCaseOf(player.state.seat, {signedIn: ({who}): string => who.name})
       }),
-      why => asyncFailure<WhyNotLeft, string>(why)
+      why => asyncFailure<DepartureFailure, string>(why)
     ),
     comesBack: (search, lichess) => maybe(search === player.state.answered ? undefined : search)
-      .mBind(answer => roundTrip.backTo(browser, answer))
-      .map(back => {
+      .mBind(newSearch => roundTrip.answerIn(browser, newSearch))
+      .map(answer => {
         player.dispatch(seatChange.answered({search}));
-        const fromThisTab = maybe(back.from).map((): boolean => true).orElse(false);
-        const signedIn = back.wasSignedIn
-          ? answered(back, lichess, forTheSeat).or(why => asyncFailure<TripFailed, SignedIn>(
+        const fromThisTab = maybe(answer.from).map((): boolean => true).orElse(false);
+        const signedIn = answer.wasSignedIn
+          ? answered(answer, lichess, forTheSeat).or(why => asyncFailure<TripFailure, SignedIn>(
             fromThisTab ? {type: 'approval', why} : {type: 'notFromThisTab', why}))
-          : answered(back, lichess, forTheSignIn).or(why => asyncFailure<TripFailed, SignedIn>(
+          : answered(answer, lichess, forTheSignIn).or(why => asyncFailure<TripFailure, SignedIn>(
             fromThisTab ? {type: 'signIn', why} : {type: 'notFromThisTab', why}));
-        return {from: back.from, signedIn};
+        return {from: answer.from, signedIn};
       }),
-    startsComputerGame: ({color, ...asked}) => asThePlayer<PlayersGame, StartFailure>(({token, name}) =>
+    startsComputerGame: ({color, ...terms}) => asThePlayer<PlayersGame, StartFailure>(({token, name}) =>
       onlineGame.startAgainstTheComputer({
-        ...asked, side: sideToPlay.from(color, browser.crypto), lichessRequests, token
+        ...terms, side: sideToPlay.from(color, browser.crypto), lichessRequests, token
       }).map((started): PlayersGame => ({...started, player: name}))),
-    playsMove: made => asThePlayer<void, GameActionFailure>(({token}) =>
-      onlineGame.play({...made, lichessRequests, token})),
-    resignsGame: asked => asThePlayer<void, GameActionFailure>(({token}) =>
-      onlineGame.resign({...asked, lichessRequests, token})),
-    agreesToADraw: asked => asThePlayer<void, GameActionFailure>(({token}) =>
-      onlineGame.agreesToADraw({...asked, lichessRequests, token})),
-    declinesADraw: asked => asThePlayer<void, GameActionFailure>(({token}) =>
-      onlineGame.declinesADraw({...asked, lichessRequests, token})),
-    saysInTheGame: said => asThePlayer<void, GameActionFailure>(({token}) =>
-      onlineGame.say({...said, lichessRequests, token})),
-    followsGame: (following, tell) => followsInTurn<GameNews>({
-      turnOf: () => `chess-game:${following.id}`,
+    playsMove: move => asThePlayer<void, GameActionFailure>(({token}) =>
+      onlineGame.play({...move, lichessRequests, token})),
+    resignsGame: address => asThePlayer<void, GameActionFailure>(({token}) =>
+      onlineGame.resign({...address, lichessRequests, token})),
+    agreesToADraw: address => asThePlayer<void, GameActionFailure>(({token}) =>
+      onlineGame.agreesToADraw({...address, lichessRequests, token})),
+    declinesADraw: address => asThePlayer<void, GameActionFailure>(({token}) =>
+      onlineGame.declinesADraw({...address, lichessRequests, token})),
+    saysInTheGame: line => asThePlayer<void, GameActionFailure>(({token}) =>
+      onlineGame.say({...line, lichessRequests, token})),
+    followsGame: (game, tell) => followsInTurn<GameNews>({
+      turnOf: () => `chess-game:${game.id}`,
       inTab: tab => tell({type: 'followedBy', tab}),
       listens: ({token, name}, hears) => gameStream.listen({
-        ...following, token, player: name, rest,
-        readsChat: leaving => readsChat({following, tell: hears, leaving})
+        ...game, token, player: name, rest,
+        readsChat: leaving => readsChat({game, tell: hears, leaving})
       }, hears),
       isTheLast,
       tell
     }),
-    readsChatWhileWaiting: ({opponent, ...following}, tell) => unions.someCaseOf(player.state.seat, {
+    readsChatWhileWaiting: ({opponent, ...game}, tell) => unions.someCaseOf(player.state.seat, {
       signedIn: ({who}): () => void => {
         const leaving = new AbortController();
-        readsTheChatOnce({following, tell, leaving: leaving.signal}, {player: who.name, opponent});
+        readsTheChatOnce({game, tell, leaving: leaving.signal}, {player: who.name, opponent});
         return () => leaving.abort();
       }
     }).orElse(() => undefined),
@@ -486,12 +487,12 @@ export const playerSignIn = (browser: Browser, hearsOfStorage: (tell: () => void
       isTheLast: ({type}) => type === 'signInEnded',
       tell
     }),
-    acceptsChallenge: asked => asThePlayer<void, AnswerFailure>(({token}) =>
-      challengeAnswers.accept({...asked, lichessRequests, token})),
-    declinesChallenge: asked => asThePlayer<void, AnswerFailure>(({token}) =>
-      challengeAnswers.decline({...asked, lichessRequests, token})),
-    challengesAFriend: (asked, tell) => unions.someCaseOf(player.state.seat, {
-      signedIn: ({who}): () => void => challengesAs(who, asked, tell)
+    acceptsChallenge: address => asThePlayer<void, AnswerFailure>(({token}) =>
+      challengeAnswers.accept({...address, lichessRequests, token})),
+    declinesChallenge: address => asThePlayer<void, AnswerFailure>(({token}) =>
+      challengeAnswers.decline({...address, lichessRequests, token})),
+    challengesAFriend: (terms, tell) => unions.someCaseOf(player.state.seat, {
+      signedIn: ({who}): () => void => challengesAs(who, terms, tell)
     }).either(letsGo => letsGo, () => {
       tell({type: 'notSent', why: 'signedOut'});
       return () => undefined;

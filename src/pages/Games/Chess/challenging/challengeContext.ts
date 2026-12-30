@@ -1,10 +1,10 @@
 import {createContext, ReactNode} from 'react';
-import type {FriendAsked} from '@components/lichess';
+import type {ChallengeTerms} from '@components/lichess';
 
 type HeldChallenge = {
   readonly isAsking: boolean;
   readonly said: string;
-  readonly sends: (asked: FriendAsked) => void;
+  readonly sends: (terms: ChallengeTerms) => void;
   readonly choosesAnotherGame: () => void;
   readonly choosesAFriend: () => void;
   readonly whenAccepted: (show: (id: string) => ReactNode) => ReactNode;

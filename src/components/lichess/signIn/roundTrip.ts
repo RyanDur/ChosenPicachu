@@ -23,12 +23,12 @@ type Approved = {
   readonly permissions: readonly string[];
 };
 
-export type Back = {readonly wasSignedIn: boolean} & (Approved | {readonly type: 'declined'; readonly from: string} | {
+export type TripAnswer = {readonly wasSignedIn: boolean} & (Approved | {readonly type: 'declined'; readonly from: string} | {
   readonly type: 'refused';
   readonly from?: string;
 });
 
-export type WhyNotLeft = StorageRefusal | 'insecure';
+export type DepartureFailure = StorageRefusal | 'insecure';
 
 const storageKey = 'lichess-round-trip';
 
@@ -37,9 +37,11 @@ const written = schema.object({
   optional: {permissions: schema.array(schema.string), wasSignedIn: schema.boolean}
 });
 
-type Left = Readonly<Omit<schema.Output<typeof written>, 'permissions'>> & {readonly permissions?: readonly string[]};
+type DepartureRecord = Readonly<Omit<schema.Output<typeof written>, 'permissions'>> & {
+  readonly permissions?: readonly string[];
+};
 
-const takenFrom = (browser: Pick<Browser, 'sessionStorage'>): Maybe<Left> => attempt(() => {
+const takenFrom = (browser: Pick<Browser, 'sessionStorage'>): Maybe<DepartureRecord> => attempt(() => {
   const text = browser.sessionStorage.getItem(storageKey);
   browser.sessionStorage.removeItem(storageKey);
   return text;
@@ -47,12 +49,12 @@ const takenFrom = (browser: Pick<Browser, 'sessionStorage'>): Maybe<Left> => att
 
 const leavingFrom = (
   browser: Pick<Browser, 'sessionStorage' | 'crypto'>, {lichess, returnTo, from, keep, player}: Trip
-): Result.Async<string, WhyNotLeft> => {
-  const left: Left = {
+): Result.Async<string, DepartureFailure> => {
+  const departure: DepartureRecord = {
     secret: proofKey.secret(browser.crypto), state: proofKey.secret(browser.crypto), from, keep,
     wasSignedIn: player.either(() => true, () => false), permissions: permissions.asked
   };
-  return proofKey.challengeFor(browser.crypto, left.secret).mBind(challenge => {
+  return proofKey.challengeFor(browser.crypto, departure.secret).mBind(challenge => {
     const address = `${lichess}/oauth?${new URLSearchParams({
       response_type: 'code',
       client_id: clientId,
@@ -60,34 +62,38 @@ const leavingFrom = (
       code_challenge_method: 'S256',
       code_challenge: challenge,
       scope: permissions.inWords(permissions.asked),
-      state: left.state,
+      state: departure.state,
       ...player.map((username): Record<string, string> => ({username})).orElse({})
     }).toString()}`;
-    return tryCatch(() => browser.sessionStorage.setItem(storageKey, JSON.stringify(left)), () => undefined).either(
+    return tryCatch(
+      () => browser.sessionStorage.setItem(storageKey, JSON.stringify(departure)), () => undefined
+    ).either(
       () => asyncSuccess<string, 'blocked'>(address),
       () => asyncFailure<'blocked', string>('blocked')
     );
   });
 };
 
-const nobodyLeft: Back = {type: 'refused', wasSignedIn: false};
+const nobodyLeft: TripAnswer = {type: 'refused', wasSignedIn: false};
 
 const answeredTo = (
-  {secret, state, from, keep, wasSignedIn = false, permissions: asked = permissions.givenBeforeTheyWereKept}: Left,
+  {
+    secret, state, from, keep, wasSignedIn = false, permissions: asked = permissions.givenBeforeTheyWereKept
+  }: DepartureRecord,
   answer: URLSearchParams
-): Back => {
+): TripAnswer => {
   if (answer.get('state') !== state) return {type: 'refused', from, wasSignedIn};
   if (answer.get('error') === 'access_denied') return {type: 'declined', from, wasSignedIn};
   return maybe(answer.get('code'))
-    .map((code): Back => ({type: 'approved', code, secret, from, keep, permissions: asked, wasSignedIn}))
+    .map((code): TripAnswer => ({type: 'approved', code, secret, from, keep, permissions: asked, wasSignedIn}))
     .orElse({type: 'refused', from, wasSignedIn});
 };
 
-const backTo = (browser: Pick<Browser, 'sessionStorage'>, search: string): Maybe<Back> => {
+const answerIn = (browser: Pick<Browser, 'sessionStorage'>, search: string): Maybe<TripAnswer> => {
   const answer = new URLSearchParams(search);
   return has(answer.get('code')) || has(answer.get('error'))
-    ? some(takenFrom(browser).map(left => answeredTo(left, answer)).orElse(nobodyLeft))
+    ? some(takenFrom(browser).map(departure => answeredTo(departure, answer)).orElse(nobodyLeft))
     : nothing();
 };
 
-export const roundTrip = {leavingFrom, backTo};
+export const roundTrip = {leavingFrom, answerIn};
