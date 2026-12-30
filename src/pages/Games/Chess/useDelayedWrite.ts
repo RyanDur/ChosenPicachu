@@ -1,7 +1,6 @@
 import {useEffect, useEffectEvent} from 'react';
 import {maybe} from '@ryandur/sand';
-
-const stillnessMilliseconds = 200;
+import {stillnessMilliseconds} from './stillnessMilliseconds';
 
 export const useDelayedWrite = <Unwritten,>(writes: () => void, unwritten?: Unwritten): void => {
   const delayedWrite = useEffectEvent(writes);
