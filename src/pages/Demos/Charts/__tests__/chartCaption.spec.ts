@@ -1,4 +1,4 @@
-import {Period} from '@components/market';
+import {Period} from '@components/market/candles';
 import {chartCaption} from '../chartCaption';
 
 describe('the chart caption', () => {

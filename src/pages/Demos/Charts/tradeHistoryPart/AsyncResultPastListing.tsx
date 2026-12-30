@@ -7,7 +7,7 @@ import {maybeTaughtAt} from '../maybeTaught';
 import {pieceRuns} from '../pieceRuns';
 import historySource from '@components/market/coinbaseHistory.ts?sample';
 import exchangeSource from '@components/market/exchange.ts?sample';
-import candlesSource from '@components/market/candles.ts?sample';
+import candlesSource from '@components/market/candles/candles.ts?sample';
 import httpSource from '@transport/http.ts?sample';
 import decodedSource from '@transport/decoded.ts?sample';
 

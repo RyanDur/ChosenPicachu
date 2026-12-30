@@ -1,5 +1,5 @@
 import {Maybe, maybe} from '@ryandur/sand';
-import {Candle} from '@components/market';
+import {Candle} from '@components/market/candles';
 
 type Bounds = {high: number; low: number; times: readonly [number, ...number[]]};
 

@@ -3,7 +3,7 @@ import {carve, lines} from '@components/samples';
 import {InkedLines} from '@components/samples/InkedLines';
 import {WorkingCode} from '../../../tutorial';
 import {AnnotatedListing, listingHeadings, PieceNote} from '../../../tutorial/AnnotatedListing';
-import candlesSource from '@components/market/candles.ts?sample';
+import candlesSource from '@components/market/candles/candles.ts?sample';
 import sparklineSource from '../../sparkline.ts?sample';
 import handDrawnSource from '../../chartDrawingPart/handDrawn.ts?sample';
 import shapesSource from '../../shapes.ts?sample';

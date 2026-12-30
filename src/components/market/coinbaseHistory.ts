@@ -1,9 +1,7 @@
 import * as schema from 'schemawax';
 import {is, maybe, not, Result} from '@ryandur/sand';
 import {decoded, http, HTTPError} from '@transport';
-import {Candle} from './candles';
-import {Period} from './period';
-import {periods} from './periods';
+import {Candle, Period, periods} from './candles';
 
 const CandleFields =
   schema.tuple(schema.number, schema.number, schema.number, schema.number, schema.number, schema.number);

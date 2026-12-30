@@ -6,7 +6,7 @@ import {coinbase} from './coinbase';
 import {coinbaseHistory} from './coinbaseHistory';
 import {batchedPerFrame} from './frameBatch';
 import type {Paints} from './paints';
-import {Period} from './period';
+import {Period} from './candles';
 import {recentTrades} from './recentTrades';
 import {MarketAction, marketActions} from './marketActions';
 import {MarketMiddleware} from './marketStore';

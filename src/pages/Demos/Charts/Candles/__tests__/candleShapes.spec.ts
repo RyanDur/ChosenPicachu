@@ -1,4 +1,4 @@
-import {candles, Period} from '@components/market';
+import {candles, Period} from '@components/market/candles';
 import {candleShapes} from '../candleShapes';
 
 describe('bucketTrades', () => {

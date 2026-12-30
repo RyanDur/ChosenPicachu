@@ -1,6 +1,7 @@
 import {Explainer} from '@pages/Demos/Explainer';
 import {FC, PropsWithChildren, useId} from 'react';
-import {money, periodHistory} from '@components/market';
+import {money} from '@components/market';
+import {periodHistory} from '@components/market/candles';
 import {candleShapes} from './candleShapes';
 import {chartCaption} from '../chartCaption';
 import {useShownCandles} from '../useShownCandles';

@@ -1,11 +1,10 @@
 import {http, HttpResponse} from 'msw';
 import {HISTORY, server} from '@__test_support/server';
 import {HTTPError} from '@transport';
-import {Candle} from '../candles';
+import {Candle, Period} from '../candles';
 import {FeedTrouble} from '../exchange';
 import {MarketAction, marketActions} from '../marketActions';
 import {historyWithTypeScriptAlone} from '../historyWithTypeScriptAlone';
-import {Period} from '../period';
 
 const candlesAt = `${HISTORY}/products/BTC-USD/candles`;
 const historyAnswers = (answer: () => Response): void => {

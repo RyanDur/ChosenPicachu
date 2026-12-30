@@ -1,7 +1,7 @@
 import {differenceInCalendarDays, eachDayOfInterval, eachMinuteOfInterval, getHours, getMinutes, Interval} from 'date-fns';
 import {millisecondsInHour, millisecondsInMinute} from 'date-fns/constants';
 import {empty} from '@ryandur/sand';
-import {Period, periods} from '@components/market';
+import {Period, periods} from '@components/market/candles';
 
 const bucketLabelOf = (period: Period): string => {
   const bucketMilliseconds = periods.bucketMilliseconds[period];

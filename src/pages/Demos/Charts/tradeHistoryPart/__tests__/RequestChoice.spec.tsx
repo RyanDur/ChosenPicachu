@@ -68,7 +68,7 @@ describe('the request, written', () => {
       ['components/market/historyWithTypeScriptAlone.ts',
         'https://github.com/RyanDur/ChosenPicachu/blob/main/src/components/market/historyWithTypeScriptAlone.ts'],
       ['transport/refusals.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/transport/refusals.ts'],
-      ['components/market/periods.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/components/market/periods.ts']
+      ['market/candles/periods.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/components/market/candles/periods.ts']
     ]);
   });
 

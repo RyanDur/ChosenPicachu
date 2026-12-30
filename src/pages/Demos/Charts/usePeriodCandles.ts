@@ -1,6 +1,7 @@
 import {useEffect} from 'react';
 import {useHydration} from '@components';
-import {Period, PeriodHistory, marketActions, marketReads} from '@components/market';
+import {marketActions, marketReads} from '@components/market';
+import {Period, PeriodHistory} from '@components/market/candles';
 import {useMarketDispatch, useMarketRead} from '@components/market/Trading';
 
 export const usePeriodCandles = (period: Period): PeriodHistory => {

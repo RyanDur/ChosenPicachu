@@ -3,8 +3,7 @@ import {http, HttpResponse, ws} from 'msw';
 import {WebSocketClientConnectionProtocol as Client} from '@mswjs/interceptors/WebSocket';
 import {HISTORY, server} from '@__test_support/server';
 import {paintsAtOnce, tradeFrame} from '../__test_support';
-import {Period} from '../period';
-import {periodHistory} from '../periodHistory';
+import {Period, periodHistory} from '../candles';
 import {FeedTrouble} from '../exchange';
 import {exchange, marketActions, marketReads, marketStore} from '..';
 
