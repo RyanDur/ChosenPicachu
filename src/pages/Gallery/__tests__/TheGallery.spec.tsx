@@ -31,7 +31,7 @@ import {Paths} from '@navigation';
 import {environment} from '@transport';
 import {limits} from '@pages/Gallery/limits';
 import {opening} from '@pages/Gallery/opening';
-import {artGalleryPage} from '../__test_support/artGalleryPage';
+import {artGalleryPage} from '../__test_support';
 import {site} from '@pages/__test_support';
 import {artPiece} from '@pages/Gallery/ArtPiece/__test_support';
 import {search} from '@pages/Gallery/settings/Search/__test_support';
