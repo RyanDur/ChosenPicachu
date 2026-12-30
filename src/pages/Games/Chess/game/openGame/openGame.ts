@@ -7,8 +7,8 @@ import {GameActionFailure} from '@components/lichess';
 import {KeepFailure} from '../../keptGames';
 import {drawFailures, DrawRequest, Draws, draws, UnheardRequest} from '../draws';
 import {GameClock, gameClock} from './gameClock';
-import {notPlayed} from './notPlayed';
-import {notResigned} from './notResigned';
+import {moveFailures} from './moveFailures';
+import {resignationFailures} from './resignationFailures';
 import {DrawNotTaken, Followed, KeepingTold, OpenGameChange, openGameChange, OutMove} from './openGameChange';
 
 type PlayedElsewhere = Extract<GameAction, {type: 'playedElsewhere'}>;
@@ -207,7 +207,7 @@ const reducedWith = (
   playedElsewhere: (open, elsewhere): OpenGame => caughtUp(open, elsewhere),
   followed: (open, following): OpenGame => followed(open, following),
   notPlayed: (open, {out, why}): OpenGame => open.out === out
-    ? {...playedOn(open, game.sentBack({moves: out.after, because: notPlayed.said(why)})), out: undefined}
+    ? {...playedOn(open, game.sentBack({moves: out.after, because: moveFailures.said(why)})), out: undefined}
     : open,
   askedAboutADraw: (open, {asked}): OpenGame => ({...open, draws: draws.asking(open.draws, asked)}),
   drawTaken: (open, {asked}): OpenGame => withDraws(open, open, draws.taken(open.draws, asked, open.played.moves)),
@@ -222,7 +222,7 @@ const reducedWith = (
   resignationChosen: (open): OpenGame => ({...open, isResigning: true}),
   notResigned: (open, {why}): OpenGame => has(open.played.ending)
     ? open
-    : {...playedOn(open, game.explained({because: notResigned.said(why)})), isResigning: false}
+    : {...playedOn(open, game.explained({because: resignationFailures.said(why)})), isResigning: false}
 });
 
 const reducedHere = reducedWith(playedOnTheClock, playedInAnotherTab);

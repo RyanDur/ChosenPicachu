@@ -7,11 +7,11 @@ import {game, pieces} from '@components/chess';
 import {usePlayer} from '@components/lichess';
 import {useChessGame} from '../../game';
 import {chessPlaces, useMovesCard} from '../../chessAddress';
-import {closesTheGameMenu} from './closesTheGameMenu';
+import {gameMenuCloseProps} from './gameMenuCloseProps';
 import {gameMenuId} from './gameMenuId';
 import {gameSetUp} from '../../gameSetUp';
 import {MenuPick, menuChoices, useMenuChoice} from '../menuChoice';
-import {useComputerGame} from '../../starting';
+import {useComputerGame} from '../../gameStart';
 import './GameMenu.css';
 
 const toggledTo = matchOn(['open', 'closed']);
@@ -57,25 +57,25 @@ export const GameMenu: FC = () => {
     <Menu key={shown ? 'shown' : 'hidden'} id={gameMenuId} tabIndex={-1} popover="auto"
       className="raised-card sub-title" aria-label="Game" onToggle={runsTheChoice}>
       {playedHere && reading.canClaimADraw() && <li>
-        <button {...closesTheGameMenu} type="button" className="choosable" onClick={chooses({type: 'claimsADraw'})}>Claim
+        <button {...gameMenuCloseProps} type="button" className="choosable" onClick={chooses({type: 'claimsADraw'})}>Claim
           a draw</button>
       </li>}
       {playedHere && not(reading.hasEnded()) && <>
         <li>
-          <button {...closesTheGameMenu} type="button" className="choosable"
+          <button {...gameMenuCloseProps} type="button" className="choosable"
             onClick={chooses({type: 'agreesADraw'})}>Agree a draw</button>
         </li>
         <li>
-          <button {...closesTheGameMenu} type="button" className="choosable"
+          <button {...gameMenuCloseProps} type="button" className="choosable"
             onClick={chooses({type: 'resigns'})}>{pieces.sideNamed(game.turn(played))} resigns</button>
         </li>
       </>}
       {draw.mayOffer && not(isResigning) && <li>
-        <button {...closesTheGameMenu} type="button" className="choosable" onClick={chooses({type: 'offersADraw'})}>Offer
+        <button {...gameMenuCloseProps} type="button" className="choosable" onClick={chooses({type: 'offersADraw'})}>Offer
           a draw</button>
       </li>}
       {not(playedHere || reading.hasEnded() || isResigning) && <li>
-        <button {...closesTheGameMenu} type="button" className="choosable" onClick={chooses({type: 'resignsOnline'})}>Resign</button>
+        <button {...gameMenuCloseProps} type="button" className="choosable" onClick={chooses({type: 'resignsOnline'})}>Resign</button>
       </li>}
       {reading.hasEnded() && unions.caseOf(kind, {
         local: ({clock}): ReactNode => <li>
@@ -84,7 +84,7 @@ export const GameMenu: FC = () => {
         </li>,
         online: ({opponent}): ReactNode => unions.someCaseOf(opponent, {
           computer: (): ReactNode => whenSignedIn(() => <li>
-            <button {...closesTheGameMenu} type="button" className="choosable" onClick={chooses({type: 'playsAgain'})}>Play again</button>
+            <button {...gameMenuCloseProps} type="button" className="choosable" onClick={chooses({type: 'playsAgain'})}>Play again</button>
           </li>)
         }).orElse('')
       })}

@@ -2,7 +2,7 @@ import {FC, SubmitEvent} from 'react';
 import {has, Maybe, maybe, not, Result} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {StorageRefusal} from '@transport';
-import {copyings, useCopying} from '../copying';
+import {gameCopies, useGameCopy} from '../gameCopy';
 import {KeepFailure, useKeptGames} from '../../keptGames';
 import {NoOnlineGamesProvider} from '../../onlineGames';
 import {removals, useRemoval} from '../removal';
@@ -10,7 +10,7 @@ import {AnonymousBoards} from './AnonymousBoards';
 import {OwnBoards} from './OwnBoards';
 import {chessPlaces, useBoardId} from '../../chessAddress';
 import {useFocusPlace} from '../../keyboardFocus';
-import {notKeptSaid} from './notKeptSaid';
+import {unkeptGameText} from './unkeptGameText';
 import {useUnopenedGame} from './useUnopenedGame';
 import {UnopenedGameNote} from './UnopenedGameNote';
 import '../../BoardCards.css';
@@ -31,10 +31,10 @@ export const KeptBoards: FC = () => {
   const {blocked, canBeRead, copy, remove, unreadable, whenRead} = useKeptGames();
   const {saysNotKept} = useUnopenedGame();
   const {removal, dispatch} = useRemoval();
-  const {copying, dispatch: dispatchCopying} = useCopying();
+  const {gameCopy, dispatch: dispatchGameCopy} = useGameCopy();
   const heading = useFocusPlace();
   const copiesTheGame = (id: string): void => {
-    const browserRefused = (): void => dispatchCopying(copyings.refused({id}));
+    const browserRefused = (): void => dispatchGameCopy(gameCopies.refused({id}));
     const answersNotKept: Record<KeepFailure, () => void> = {
       blocked: () => {
         if (canBeRead()) return browserRefused();
@@ -43,13 +43,13 @@ export const KeptBoards: FC = () => {
       full: browserRefused,
       removed: () => {
         heading.takesTheFocus();
-        dispatchCopying(copyings.gone());
+        dispatchGameCopy(gameCopies.gone());
       }
     };
-    copy(id).either(() => dispatchCopying(copyings.copied({id})), reason => answersNotKept[reason]());
+    copy(id).either(() => dispatchGameCopy(gameCopies.copied({id})), reason => answersNotKept[reason]());
   };
   const removesTheGame = (): void => {
-    dispatchCopying(copyings.removalConfirmed());
+    dispatchGameCopy(gameCopies.removalConfirmed());
     unions.someCaseOf(removal, {
       asking: ({id}): Result<void, StorageRefusal> => remove(id)
     }).map(result => result.either(
@@ -67,14 +67,14 @@ export const KeptBoards: FC = () => {
     event.preventDefault();
     gameToCopy(event).either(copiesTheGame, removesTheGame);
   };
-  const foundNoGame = copyings.foundNoGame(copying);
+  const foundNothing = gameCopies.foundNothing(gameCopy);
   const shownForTheAddress = has(asked) && saysNotKept();
   return whenRead(() => <section className="dashboard-part" aria-labelledby={chessPlaces.boardsHeading}
     onSubmit={answers}>
     <h3 ref={heading.keeps} className="serif-heading" id={chessPlaces.boardsHeading} tabIndex={-1}>Boards</h3>
     {has(asked) && <UnopenedGameNote/>}
-    <output className={foundNoGame && not(shownForTheAddress) ? 'paragraph bold' : 'off-screen'}>
-      {foundNoGame && <span key={copyings.times(copying)}>{notKeptSaid}</span>}
+    <output className={foundNothing && not(shownForTheAddress) ? 'paragraph bold' : 'off-screen'}>
+      {foundNothing && <span key={gameCopies.times(gameCopy)}>{unkeptGameText}</span>}
     </output>
     {has(unreadable) && <p className="caption">{unreadableSaid(unreadable.length)}</p>}
     <output className={blocked ? 'caption' : 'off-screen'}>{blocked && blockedSaid}</output>

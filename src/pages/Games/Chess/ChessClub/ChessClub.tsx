@@ -12,7 +12,7 @@ import {ChessDashboard} from './ChessDashboard';
 import {ChessGame} from '../ChessGame';
 import {MovesCardFold} from './MovesCardFold';
 import {chessPlaces, useBoardId, useMovesCard} from '../chessAddress';
-import {StartProvider} from '../starting';
+import {StartProvider} from '../gameStart';
 import {useNewGameId} from './useNewGameId';
 import {ChallengeArrival, ChallengeInboxProvider} from '../waitingChallenges';
 import './ChessClub.css';

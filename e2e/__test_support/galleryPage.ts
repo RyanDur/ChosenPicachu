@@ -6,7 +6,7 @@ import {boxOf} from './box';
 import {inTime} from './inTime';
 import {assertionPatience} from './patience';
 import {siteFrame} from './siteFrame';
-import {theArtInstitute} from './theArtInstitute';
+import {artInstitute} from './artInstitute';
 
 const stageAnswers = schema.array(schema.object({
   required: {key: schema.string, contentType: schema.string, body: schema.string}
@@ -114,9 +114,9 @@ export const galleryPage = (page: Page) => {
     },
     hangsASundayInTheArtInstitute: async (): Promise<void> => {
       await page.route(anyWallOfTheArtInstitute, route => route.fulfill({
-        json: {pagination: {total: 1, limit: 8, total_pages: 1}, data: [theArtInstitute.aSundayOnLaGrandeJatte]}
+        json: {pagination: {total: 1, limit: 8, total_pages: 1}, data: [artInstitute.aSundayOnLaGrandeJatte]}
       }));
-      await page.route(theArtInstitute.pictures, route => route.fulfill({
+      await page.route(artInstitute.pictures, route => route.fulfill({
         path: 'scripts/lighthouse/fixtures/assets/vam-0-800.jpg'
       }));
     },

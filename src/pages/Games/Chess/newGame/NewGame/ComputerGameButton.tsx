@@ -3,7 +3,7 @@ import {usePlayer} from '@components/lichess';
 import {useHeldFocus} from '../../keyboardFocus';
 import {useNewGameClock} from '../newGameClock';
 import {SignInButton} from './SignInButton';
-import {starts, useComputerGame} from '../../starting';
+import {starts, useComputerGame} from '../../gameStart';
 import {useNewGame} from '../../chessAddress';
 import {useSpeedWarning} from './useSpeedWarning';
 

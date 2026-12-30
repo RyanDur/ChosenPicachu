@@ -1,7 +1,7 @@
 import {DataRouter, Location, NavigationType, RouterState} from 'react-router';
 import {empty, Maybe, maybe, not, notEmpty} from '@ryandur/sand';
 import {store, Store} from '@components/store';
-import {settledIn} from '@navigation/settled';
+import {settledIn} from '@navigation/settledCheck';
 import {landing, TargetSighting, Watch} from './landing';
 
 export type Page =

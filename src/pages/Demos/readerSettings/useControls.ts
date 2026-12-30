@@ -1,5 +1,5 @@
 import {useDecodedSearchParams} from '@navigation/searchParams';
-import {Placement, unplaced} from '@banners';
+import {Placement, defaultPlacement} from '@banners';
 import {
   Address, CheckWay, Connection, FoldMotion, FoldType, ParentPosition, PartsVisibility, Past,
   Position, readerSettings, RequestWay, Widths, NumberSet, World, ContextTrigger
@@ -27,8 +27,8 @@ const defaults: Address = {
   'demos-world': 'react',
   'demos-fold-type': 'exclusive',
   'demos-fold-motion': 'reveal',
-  'demos-enter': unplaced.enter,
-  'demos-stack': unplaced.stack,
+  'demos-enter': defaultPlacement.enter,
+  'demos-stack': defaultPlacement.stack,
   'demos-wears': 'nothing',
   'demos-parts': 'shown',
   'demos-second-position': 'static',

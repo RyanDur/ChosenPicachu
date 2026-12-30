@@ -45,7 +45,7 @@ export const useChartTravel = ({seats, charts, onMovedByKey, onCarried, onPlaced
   };
   const movedByKey = unlessInMotion((from: number, to: number, chart: HTMLElement) => {
     // a scroll measures the chart where it is drawn, and the router draws the move in this step only because no route
-    // has a loader or middleware and its transitions are off (hydrateTheSite.tsx)
+    // has a loader or middleware and its transitions are off (hydrateSite.tsx)
     flushSync(() => onMovedByKey(from, to));
     chart.scrollIntoView({block: 'nearest'});
   });

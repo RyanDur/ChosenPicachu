@@ -2,10 +2,10 @@ import {useCallback} from 'react';
 import {NavigateOptions, useLocation, useNavigate} from 'react-router';
 import {maybe, not} from '@ryandur/sand';
 import * as schema from 'schemawax';
-import {useSearchParamsWithNewNames} from './useSearchParamsWithNewNames';
-import {useSearchParamsOnceHydrated} from './useSearchParamsOnceHydrated';
+import {useRenamedSearchParams} from './useRenamedSearchParams';
+import {useHydratedSearchParams} from './useHydratedSearchParams';
 import {addressQuery, Choices} from './addressQuery';
-import {keepingThePlace} from './keepingThePlace';
+import {keptScroll} from './keptScroll';
 
 export type DecodedValues = {[name: string]: string | number};
 
@@ -56,13 +56,13 @@ export function useDecodedSearchParams<T extends DecodedValues>(
   decoders: SearchParamDecoders<T>,
   defaults: Partial<T> = {}
 ): DecodedSearchParams<T, Record<never, never>> {
-  const searchParams = useSearchParamsWithNewNames();
+  const searchParams = useRenamedSearchParams();
   const navigate = useNavigate();
-  const shown = useSearchParamsOnceHydrated();
+  const shown = useHydratedSearchParams();
   const {hash} = useLocation();
   const goTo = useCallback((search: URLSearchParams, {to, ...options}: MoveOptions = {}) => void navigate(
     {pathname: to, search: addressQuery.fromParams(search)},
-    {...keepingThePlace, ...options}
+    {...keptScroll, ...options}
   ), [navigate]);
   const keep = useCallback((chosen: Partial<T>, {without: dropped = [], ...options}: KeepOptions = {}) =>
     goTo(keptAndSet([...addressQuery.without(dropped, searchParams)], chosen), options), [goTo, searchParams]);
@@ -70,7 +70,7 @@ export function useDecodedSearchParams<T extends DecodedValues>(
     goTo(addressQuery.without(names, searchParams), options), [goTo, searchParams]);
   const correctedWithout = useCallback((names: readonly string[]) => void navigate(
     {search: addressQuery.fromParams(addressQuery.without(names, searchParams)), hash},
-    {...keepingThePlace, replace: true}
+    {...keptScroll, replace: true}
   ), [searchParams, hash, navigate]);
 
   return {

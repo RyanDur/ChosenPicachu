@@ -1,7 +1,7 @@
 import {waitFor} from '@testing-library/react';
 import {maybe} from '@ryandur/sand';
 import {freshBrowser} from '@__test_support/freshBrowser';
-import {storageRefused} from '@__test_support/storageRefused';
+import {blockedStorage} from '@__test_support/blockedStorage';
 import type {Page} from '@page/pageWindow';
 import {KeptGame, keptGames} from '..';
 import {keptShelf} from '../keptShelf';
@@ -67,7 +67,7 @@ describe('the shelf of kept games', () => {
   });
 
   test('should list a game it keeps once the browser that refused its first reading lets it', () => {
-    const shelf = shelfOn(storageRefused.atFirst(freshBrowser().tab()));
+    const shelf = shelfOn(blockedStorage.atFirst(freshBrowser().tab()));
 
     shelf.keep(afterOneMove);
 
@@ -77,7 +77,7 @@ describe('the shelf of kept games', () => {
   test('should go on listing a game the browser does not let it remove', () => {
     const page = freshBrowser().tab();
     keptGames.writeTo(page, afterOneMove);
-    const shelf = shelfOn(storageRefused.whenRemoving(page));
+    const shelf = shelfOn(blockedStorage.whenRemoving(page));
 
     shelf.remove('one');
 
@@ -162,7 +162,7 @@ describe('the shelf of kept games', () => {
   });
 
   test('should say the browser blocks a game, not that it was removed, when it lets nothing be read', () => {
-    const shelf = shelfOn(storageRefused.altogether(freshBrowser().tab()));
+    const shelf = shelfOn(blockedStorage.altogether(freshBrowser().tab()));
 
     expect(shelf.keep(afterOneMove, {everKept: true}).either(() => 'kept', reason => reason)).toBe('blocked');
   });
@@ -267,7 +267,7 @@ describe('the shelf of kept games', () => {
   test('should say the browser blocks a copy, not that the game was removed, when it lets nothing be read', () => {
     const browser = freshBrowser();
     keptGames.writeTo(browser.tab(), afterOneMove);
-    const shelf = shelfOn(storageRefused.altogether(browser.tab()), 'Ryan_D');
+    const shelf = shelfOn(blockedStorage.altogether(browser.tab()), 'Ryan_D');
 
     expect(shelf.copy('one').either(() => 'copied', reason => reason)).toBe('blocked');
   });

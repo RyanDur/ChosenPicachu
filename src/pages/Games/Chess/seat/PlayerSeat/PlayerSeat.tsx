@@ -4,7 +4,7 @@ import {useHydration} from '@components';
 import {ModalOpener} from '@components/Modal';
 import {usePlayer} from '@components/lichess';
 import {AccountMenu} from './AccountMenu';
-import {LeavingProvider} from '../leaving';
+import {DepartureProvider} from '../departure';
 import {SignInDialog} from './SignInDialog';
 import {signInDialogId} from '../signInDialogId';
 import {useHeldFocus} from '../../keyboardFocus';
@@ -21,7 +21,7 @@ export const PlayerSeat: FC = () => {
       <ModalOpener commandfor={hydrated ? signInDialogId : undefined}
         className="player-seat path field hairline-outline paragraph bold attentive reachable"
         autoFocus={justNow || held} inert={not(hydrated)} {...watched}>Sign in</ModalOpener>
-      {hydrated && <LeavingProvider><SignInDialog id={signInDialogId} {...watched}/></LeavingProvider>}
+      {hydrated && <DepartureProvider><SignInDialog id={signInDialogId} {...watched}/></DepartureProvider>}
     </>)}
   </>;
 };

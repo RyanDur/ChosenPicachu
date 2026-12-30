@@ -1,12 +1,12 @@
 import {render} from '@testing-library/react';
 import {pageAheadOfTime} from '@__test_support/pageAheadOfTime';
 import {PageBuiltAheadOfTime} from '@__test_support/PageBuiltAheadOfTime';
-import {Feed, feedIsSubscribed, listeningFeed, paintsAtOnce} from '../__test_support';
+import {Feed, feedIsSubscribed, listeningFeed, instantPaints} from '../__test_support';
 import {Trading} from '../Trading';
 
 const needsOf = ({url}: Feed) => ({
   feed: {tradeFeed: url, tradeHistory: '', tradeProduct: 'BTC-USD'},
-  paints: paintsAtOnce,
+  paints: instantPaints,
   onTrouble: () => undefined
 });
 

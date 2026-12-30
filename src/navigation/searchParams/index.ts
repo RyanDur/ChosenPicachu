@@ -1,7 +1,7 @@
 export {useDecodedSearchParams, type SearchParamDecoders} from './useDecodedSearchParams';
 export {numberParam} from './numberParam';
 export {addressQuery} from './addressQuery';
-export {choicesAsWritten} from './choicesAsWritten';
+export {writtenChoices} from './writtenChoices';
 export {decodedChoices, type DecodedChoices} from './decodedChoices';
 export {useCarriedAddress} from './useCarriedAddress';
 export {places, type Place} from './places';

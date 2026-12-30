@@ -7,7 +7,7 @@ import {Paths} from '@navigation';
 import {environment} from '@transport';
 import {freshBrowser, FreshBrowser, Tab} from '@__test_support/freshBrowser';
 import {server} from '@__test_support/server';
-import {storageRefused} from '@__test_support/storageRefused';
+import {blockedStorage} from '@__test_support/blockedStorage';
 import {TestApp} from '@__test_support/TestApp';
 import {site} from '@pages/__test_support';
 import {playersAccess} from '@components/lichess/__test_support';
@@ -230,9 +230,9 @@ const reaches = (at: string): Promise<void> => waitFor(() => expect(address()).t
 
 export const signIn = {
   siteBrowser, gamesAt, gamesAfter, asItIs, notSecure, onAPhone, drawsBlack,
-  keepsNothing: storageRefused.altogether,
-  keepsOnlyForTheTab: storageRefused.onTheComputer, keepsNothingMore: storageRefused.whenWriting,
-  forgetsNothing: storageRefused.whenRemoving,
+  keepsNothing: blockedStorage.altogether,
+  keepsOnlyForTheTab: blockedStorage.onTheComputer, keepsNothingMore: blockedStorage.whenWriting,
+  forgetsNothing: blockedStorage.whenRemoving,
   answers, accessAskedFor, answersWith, keepsThePlayerWaiting, keepsTheNameBack,
   isOutOfReach, opener, openerIfAny, opens, dialog, keptBox, goesOn, leaves, leftBeforeThePublish,
   comesBack, comesBackAfter, goesTo, holdsItsAnswer,

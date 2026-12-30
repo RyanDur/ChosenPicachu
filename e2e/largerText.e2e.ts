@@ -1,6 +1,6 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {boxOf, chessDashboard, chessGame, feedbackOn, galleryPage, gameChat, github, openAChessGame, playerSeat, readersText, recordPage as theRecord, scrolling, siteFrame, standInGames, standInLichess, tablesDemo, threeItemsFigure, usersPage, stackingQuestion, zIndexTab} from './__test_support';
+import {boxOf, chessDashboard, chessGame, feedbackOn, galleryPage, gameChat, github, openChessGame, playerSeat, readersText, recordPage as theRecord, scrolling, siteFrame, standInGames, standInLichess, tablesDemo, threeItemsFigure, usersPage, stackingQuestion, zIndexTab} from './__test_support';
 
 test.use({
   launchOptions: [({browserName}, use, {project}) =>
@@ -259,7 +259,7 @@ test('a reader whose browser text is half again as large sets the chess clock on
 
 test('a reader whose browser text is half again as large makes a pawn a knight on a small phone held sideways', async ({page}) => {
   await page.setViewportSize(smallPhoneSideways);
-  await openAChessGame(page);
+  await openChessGame(page);
 
   await chessGame.whiteReachesTheLastRow(page);
 

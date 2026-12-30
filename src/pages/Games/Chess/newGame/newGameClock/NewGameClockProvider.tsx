@@ -1,8 +1,8 @@
 import {FC, PropsWithChildren, useReducer} from 'react';
 import {NavigationType, useLocation, useNavigationType} from 'react-router';
 import {maybe} from '@ryandur/sand';
-import {useSettledCheck} from '@navigation/settled';
-import {ClockChoices, clockInTheAddress, useClockSetting} from '../../chessAddress';
+import {useSettledCheck} from '@navigation/settledCheck';
+import {ClockChoices, addressClock, useClockSetting} from '../../chessAddress';
 import {useDelayedWrite} from '../../useDelayedWrite';
 import {amountsDraft} from './amountsDraft';
 import {NewGameClock, NewGameClockContext} from './newGameClockContext';
@@ -28,7 +28,7 @@ export const NewGameClockProvider: FC<PropsWithChildren> = ({children}) => {
 
   const newGameClock: NewGameClock = {
     ...chosen,
-    clock: clockInTheAddress.from(chosen).orElse(undefined),
+    clock: addressClock.from(chosen).orElse(undefined),
     limitsSaid: amountsDraft.limitsSaid(amounts),
     chooses: changed => {
       dispatch(amountsDraft.limitsCleared());

@@ -2,8 +2,8 @@ import {FC, SubmitEvent, useEffect, useEffectEvent, useId} from 'react';
 import {has, not} from '@ryandur/sand';
 import {useHydration} from '@components';
 import {usePlayer} from '@components/lichess';
-import {playersOnLichess} from '@components/lichess/otherPlayers';
-import {useChallenge} from '../../challenging';
+import {lichessPlayers} from '@components/lichess/otherPlayers';
+import {useChallenge} from '../../friendChallenge';
 import {useListedFriends} from '../../friends/knownFriends';
 import {useOpponentChoice, useNewGameFriend} from '../newGameFriend';
 import {useNewGame} from '../../chessAddress';
@@ -41,7 +41,7 @@ export const FriendField: FC<FriendFieldProps> = ({form, onEntered}) => {
       in.</span>}
     <input type="search" id={id} list={namesId} autoComplete="off" spellCheck={false}
       placeholder="Type a friend’s name" className="friend-named club-field ellipsis"
-      maxLength={playersOnLichess.longestName}
+      maxLength={lichessPlayers.longestName}
       required={against === 'friend'} enterKeyHint={isSendable ? 'send' : undefined}
       readOnly={not(isOpen)} aria-disabled={not(isOpen)}
       form={isSendable ? form : undefined}

@@ -4,14 +4,14 @@ import {bannerChange, useBannerDispatch} from '@banners';
 import {useEnvironment} from '@environment';
 import {Paths} from '@navigation';
 import {useCarriedAddress} from '@navigation/searchParams';
-import {addingLeaves} from './addingLeaves';
+import {openingNames} from './openingNames';
 import {Notice, UsersProvider} from '@components/roster';
 
 export const LiveRoster: FC<PropsWithChildren> = ({children}) => {
   const navigate = useNavigate();
   const dispatchBanner = useBannerDispatch();
   const {workers} = useEnvironment();
-  const adding = useCarriedAddress().without(addingLeaves).toward(Paths.users);
+  const adding = useCarriedAddress().without(openingNames).toward(Paths.users);
   const onSaved = (): void => void navigate(adding.address);
   const noticeOf = (sentence: string): Notice => {
     const raised = bannerChange.raised(sentence);

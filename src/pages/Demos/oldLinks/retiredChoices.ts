@@ -1,5 +1,5 @@
 import * as schema from 'schemawax';
-import {choicesAsWritten, SearchParamDecoders} from '@navigation/searchParams';
+import {writtenChoices, SearchParamDecoders} from '@navigation/searchParams';
 
 type RetiredDecoders = Readonly<Record<string, schema.Decoder<string>>>;
 
@@ -13,7 +13,7 @@ export type RetiredChoices = {
 const from = (decoders: RetiredDecoders): RetiredChoices => ({
   names: Object.keys(decoders),
   decoders,
-  asWritten: choicesAsWritten.decodersOf(Object.keys(decoders)),
+  asWritten: writtenChoices.decodersOf(Object.keys(decoders)),
   and: other => from({...decoders, ...other.decoders})
 });
 

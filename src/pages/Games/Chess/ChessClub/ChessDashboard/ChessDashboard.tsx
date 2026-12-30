@@ -1,8 +1,8 @@
 import {FC} from 'react';
-import {ChallengeProvider, useChallenge} from '../../challenging';
+import {ChallengeProvider, useChallenge} from '../../friendChallenge';
 import {chessPlaces} from '../../chessAddress';
 import {ClubTabs} from './ClubTabs';
-import {CopyingProvider} from '../../boards/copying';
+import {GameCopyProvider} from '../../boards/gameCopy';
 import {Friends} from '../../friends/Friends';
 import {ChallengeOfferProvider} from '../../friends/challengeOffer';
 import {FriendsProvider, useFriendsPlace} from '../../friends/knownFriends';
@@ -12,7 +12,7 @@ import {NewGameClockProvider} from '../../newGame/newGameClock';
 import {NewGameFriendProvider} from '../../newGame/newGameFriend';
 import {OnlineGamesProvider} from '../../onlineGames';
 import {RemovalProvider} from '../../boards/removal';
-import {StartProvider} from '../../starting';
+import {StartProvider} from '../../gameStart';
 import {WaitingChallengeList} from '../../waitingChallenges/WaitingChallengeList';
 import {NextAnswerProvider, useNextAnswer} from '../../waitingChallenges/nextAnswer';
 import '../../BoardCards.css';
@@ -29,7 +29,7 @@ const GamesTab: FC = () => {
       </NewGameFriendProvider></NewGameClockProvider></StartProvider>
     </section>
     <OnlineGamesProvider>
-      <RemovalProvider><CopyingProvider><KeptBoards/></CopyingProvider></RemovalProvider>
+      <RemovalProvider><GameCopyProvider><KeptBoards/></GameCopyProvider></RemovalProvider>
     </OnlineGamesProvider>
   </section>;
 };

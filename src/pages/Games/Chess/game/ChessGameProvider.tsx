@@ -3,7 +3,7 @@ import {has, maybe, not} from '@ryandur/sand';
 import {useDecodedSearchParams} from '@navigation/searchParams';
 import {game, scoreSheet, GameRecord, Square} from '@components/chess';
 import {LagReason, usePlayer} from '@components/lichess';
-import {clockInTheAddress, useClockSetting, chessPlaces} from '../chessAddress';
+import {addressClock, useClockSetting, chessPlaces} from '../chessAddress';
 import {recordedGame} from '../recordedGame';
 import {useKeptGames} from '../keptGames';
 import {gameSetUp} from '../gameSetUp';
@@ -47,7 +47,7 @@ export const ChessGameProvider: FC<PropsWithChildren<{id: string}>> = ({id, chil
   const open = useSyncExternalStore(store.subscribe, () => store.state, () => store.state);
   const nameTheGame = useEffectEvent(() => {
     if (asked !== chessPlaces.newGame) return;
-    keepInTheAddress({'games-board': id}, {replace: true, without: clockInTheAddress.names});
+    keepInTheAddress({'games-board': id}, {replace: true, without: addressClock.names});
   });
 
   useEffect(() => store.onKept(() => nameTheGame()), [store]);

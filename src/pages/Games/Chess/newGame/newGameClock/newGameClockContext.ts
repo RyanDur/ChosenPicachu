@@ -1,6 +1,6 @@
 import {createContext} from 'react';
 import {Clock} from '@components/chess/clock';
-import {ClockChoices, clockInTheAddress} from '../../chessAddress';
+import {ClockChoices, addressClock} from '../../chessAddress';
 
 export type NewGameClock = ClockChoices & {
   readonly clock?: Clock;
@@ -13,7 +13,7 @@ export type NewGameClock = ClockChoices & {
 };
 
 export const NewGameClockContext = createContext<NewGameClock>({
-  ...clockInTheAddress.atFirst,
+  ...addressClock.atFirst,
   limitsSaid: '',
   chooses: () => undefined,
   typesTheTime: () => undefined,

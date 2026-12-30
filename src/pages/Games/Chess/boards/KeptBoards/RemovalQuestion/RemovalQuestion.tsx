@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {useStillGame} from '../../../game/stillGame';
-import {copyings, useCopying} from '../../copying';
+import {gameCopies, useGameCopy} from '../../gameCopy';
 import {gameSetUp} from '../../../gameSetUp';
 import {removals, useRemoval} from '../../removal';
 import './RemovalQuestion.css';
@@ -8,9 +8,9 @@ import './RemovalQuestion.css';
 export const RemovalQuestion: FC = () => {
   const {kind} = useStillGame();
   const {removal, dispatch} = useRemoval();
-  const {dispatch: dispatchCopying} = useCopying();
+  const {dispatch: dispatchGameCopy} = useGameCopy();
   const keepsIt = (): void => {
-    dispatchCopying(copyings.removalTurnedDown());
+    dispatchGameCopy(gameCopies.removalTurnedDown());
     dispatch(removals.kept());
   };
   const refusals = removals.refusals(removal);

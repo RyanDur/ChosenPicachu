@@ -1,6 +1,6 @@
 import {waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
-import {tabFromBeforeThePublish} from '@__test_support/tabFromBeforeThePublish';
+import {outdatedTab} from '@__test_support/outdatedTab';
 import {environment} from '@transport';
 import {sentChallenges} from '@components/lichess/__test_support';
 import {waitingChallengeList} from '../WaitingChallengeList/__test_support/waitingChallengeList';
@@ -35,7 +35,7 @@ describe('challenges with this site open in two tabs', () => {
   });
 
   test('should leave them to a tab open since before the site was published', async () => {
-    await tabFromBeforeThePublish.holds(locks, 'chess-challenges:ryan_d');
+    await outdatedTab.holds(locks, 'chess-challenges:ryan_d');
     const {streams, opensATab} = signedIn();
 
     opensATab();

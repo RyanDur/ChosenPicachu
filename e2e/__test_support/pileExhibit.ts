@@ -6,9 +6,9 @@ import {pillSwitch} from './pillSwitch';
 import {siteFrame} from './siteFrame';
 
 export type Step = '1 · Block' | '2 · Inline' | '3 · Overlap' | '4 · Z-index';
-type HowTheCardsSit = 'down the page' | 'along a line' | 'overlapping' | 'neither';
+type CardArrangement = 'down the page' | 'along a line' | 'overlapping' | 'neither';
 
-const howTheySit = (boxes: Box[]): HowTheCardsSit => {
+const howTheySit = (boxes: Box[]): CardArrangement => {
   if (boxes.some((box, at) => boxes.slice(at + 1).some(other => drawingReads.meet([box, other])))) return 'overlapping';
   if (boxes.every(({y}) => Math.round(y) === Math.round(boxes[0].y))) return 'along a line';
   if (boxes.slice(1).every(({y}, at) => y >= boxes[at].y + boxes[at].height)) return 'down the page';
@@ -22,7 +22,7 @@ export const pileExhibit = (page: Page) => {
   return {
     isOnTop: (card: Card) => (): Promise<boolean> =>
       drawingReads.takesAPressWhereAllMeet(drawn(card), pileCards.map(drawn)),
-    howTheCardsSit: async (): Promise<HowTheCardsSit> => {
+    howTheCardsSit: async (): Promise<CardArrangement> => {
       const boxes = await drawingReads.boxesOnceAllDrawn(pileCards.map(drawn));
       return boxes.length === 0 ? 'neither' : howTheySit(boxes);
     },

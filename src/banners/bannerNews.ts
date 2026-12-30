@@ -1,5 +1,5 @@
 import {Banner, BannerChange} from './bannerChange';
-import {Placement, unplaced} from './placement';
+import {Placement, defaultPlacement} from './placement';
 import {reducers} from '@components/store';
 
 export type BannerNews = {
@@ -7,7 +7,7 @@ export type BannerNews = {
   readonly placement: Placement;
 };
 
-const initial: BannerNews = {banners: [], placement: unplaced};
+const initial: BannerNews = {banners: [], placement: defaultPlacement};
 
 const reduce = reducers.from<BannerNews, BannerChange>({
   raised: (news, {banner}): BannerNews => news.banners.some(({message}) => message === banner.message)
@@ -23,7 +23,7 @@ const reduce = reducers.from<BannerNews, BannerChange>({
     banners: news.banners.filter(shown => shown.message !== message)
   }),
   placed: (news, {placement}): BannerNews => ({...news, placement}),
-  unplaced: (news): BannerNews => ({...news, placement: unplaced})
+  unplaced: (news): BannerNews => ({...news, placement: defaultPlacement})
 });
 
 export const bannerNews = {initial, reduce};

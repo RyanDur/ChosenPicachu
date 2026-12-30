@@ -1,6 +1,6 @@
 import type {Page} from '@playwright/test';
 import {boxOf} from './box';
-import {inTheWindow} from './inTheWindow';
+import {browserWindow} from './browserWindow';
 import {pillSwitch} from './pillSwitch';
 import {siteFrame} from './siteFrame';
 import type {BarsEdge} from './siteBars';
@@ -23,7 +23,7 @@ export const anchoredMenuExhibit = (page: Page) => {
   const bars = siteBars(page);
   const wheelsSortByBeside = async (barsEdge: () => Promise<BarsEdge>, past: number): Promise<BarsEdge> => {
     await wheel.away(page, {
-      points: () => inTheWindow.pointsBesideWhatItHolds(page, exhibit),
+      points: () => browserWindow.pointsInsideTheEdgeOf(page, exhibit),
       stillToScroll: async () => {
         const [button, edge] = await Promise.all([boxOf(sortBy), barsEdge()]);
         return edge.side === 'bottom' ? button.y - (edge.at + past) : button.y + button.height - (edge.at - past);
@@ -33,19 +33,19 @@ export const anchoredMenuExhibit = (page: Page) => {
   };
   const bottomOfTheView = async (): Promise<number> => {
     const edge = await bars.edge();
-    return edge.side === 'bottom' ? edge.at : inTheWindow.heightOf(page);
+    return edge.side === 'bottom' ? edge.at : browserWindow.heightOf(page);
   };
   const bringSortByTo = async (aboveTheBottom: number, bottom: () => Promise<number>): Promise<void> => {
     await sortBy.scrollIntoViewIfNeeded();
     await wheel.away(page, {
-      points: () => inTheWindow.pointsBesideWhatItHolds(page, exhibit),
+      points: () => browserWindow.pointsInsideTheEdgeOf(page, exhibit),
       stillToScroll: async () => {
         const [{y, height}, at] = await Promise.all([boxOf(sortBy), bottom()]);
         return y + height - (at - aboveTheBottom);
       }
     });
   };
-  const bottomOfTheWindow = async (): Promise<number> => inTheWindow.heightOf(page);
+  const bottomOfTheWindow = async (): Promise<number> => browserWindow.heightOf(page);
   const sortByDownTheLittlePage = async (): Promise<number> => {
     const [button, holder] = await Promise.all([boxOf(sortBy), boxOf(littlePage)]);
     return button.y - holder.y;
@@ -120,6 +120,6 @@ export const anchoredMenuExhibit = (page: Page) => {
       const [button, shown] = [await boxOf(sortBy), await boxOf(list)];
       return Math.round(Math.abs(button.y - (shown.y + shown.height)));
     },
-    placeInTheWindow: () => inTheWindow.placeOf(page, list)
+    placeInTheWindow: () => browserWindow.placeOf(page, list)
   };
 };

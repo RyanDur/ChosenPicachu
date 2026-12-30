@@ -1,6 +1,6 @@
 import {createContext} from 'react';
-import {paintsAtOnce} from './paintsAtOnce';
+import {instantPaints} from './instantPaints';
 
 export type Paints = Pick<Window, 'requestAnimationFrame' | 'cancelAnimationFrame'>;
 
-export const PagePaintsContext = createContext<Paints>(paintsAtOnce);
+export const PagePaintsContext = createContext<Paints>(instantPaints);

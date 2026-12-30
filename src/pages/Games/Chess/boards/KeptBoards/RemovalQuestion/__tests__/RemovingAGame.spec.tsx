@@ -2,7 +2,7 @@ import {render} from '@testing-library/react';
 import {Paths} from '@navigation';
 import {environment} from '@transport';
 import {FreshBrowser, freshBrowser, Tab} from '@__test_support/freshBrowser';
-import {storageRefused} from '@__test_support/storageRefused';
+import {blockedStorage} from '@__test_support/blockedStorage';
 import {TestApp} from '@__test_support/TestApp';
 import {listedGames} from '@components/lichess/__test_support';
 import {chessDashboard} from '../../../../ChessClub/ChessDashboard/__test_support/chessDashboard';
@@ -46,7 +46,7 @@ const openAsRyan = (game: KeptGame): FreshBrowser => {
 const openWhereNothingCanBeRemoved = (): void => {
   const page = freshBrowser().tab();
   keptGames.writeTo(page, afterOneMove);
-  render(<TestApp at={Paths.games} page={storageRefused.whenRemoving(page)}/>);
+  render(<TestApp at={Paths.games} page={blockedStorage.whenRemoving(page)}/>);
 };
 
 describe('removing a kept game', () => {

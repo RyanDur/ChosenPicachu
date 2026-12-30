@@ -1,6 +1,6 @@
 import {expect, Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {chessGame, boxOf, openAChessGame, pressTab, withoutHttps} from './__test_support';
+import {chessGame, boxOf, openChessGame, pressTab, withoutHttps} from './__test_support';
 
 test('two players open a game on a page without https', async ({page, baseURL}) => {
   await page.goto(await withoutHttps.addressOf(page, new URL('games/?games-board=new', baseURL)));
@@ -9,7 +9,7 @@ test('two players open a game on a page without https', async ({page, baseURL}) 
 });
 
 test('a player at the keyboard is back on the Game button after agreeing a draw', async ({page}) => {
-  await openAChessGame(page);
+  await openChessGame(page);
   const opener = chessGame.offerOfTheMenu(page);
   await opener.press('Enter');
 
@@ -20,7 +20,7 @@ test('a player at the keyboard is back on the Game button after agreeing a draw'
 });
 
 test('a player whose pawn reaches the last row chooses what it becomes', async ({page}) => {
-  await openAChessGame(page);
+  await openChessGame(page);
   await chessGame.whiteReachesTheLastRow(page);
 
   await chessGame.becomes(page, 'Queen');
@@ -30,7 +30,7 @@ test('a player whose pawn reaches the last row chooses what it becomes', async (
 });
 
 test('a player takes back a pawn’s move to the last row, and is back on the pawn each way', async ({page}) => {
-  await openAChessGame(page);
+  await openChessGame(page);
   const pawn = chessGame.piece(page, 'b7, white pawn');
   await chessGame.whiteReachesTheLastRow(page);
 
@@ -49,7 +49,7 @@ test.describe('a move in words', () => {
   const inWords = 'Knight to King’s Bishop three';
 
   const afterAKnightMove = async (page: Page): Promise<void> => {
-    await openAChessGame(page);
+    await openChessGame(page);
     await chessGame.presses(page, 'g1', 'f3');
   };
 

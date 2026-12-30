@@ -2,7 +2,7 @@ import {useLocation} from 'react-router';
 import {useHydration} from '@components';
 import {empty, maybe} from '@ryandur/sand';
 import {addressQuery} from './addressQuery';
-import {useSearchParamsOnceHydrated} from './useSearchParamsOnceHydrated';
+import {useHydratedSearchParams} from './useHydratedSearchParams';
 import {placesKept} from './placesKept';
 
 const carriedWith = (shown: URLSearchParams, own: URLSearchParams): URLSearchParams =>
@@ -17,7 +17,7 @@ type CarriedAddressBuilder = AddressBuilder & {
 };
 
 export const useCarriedAddress = (): CarriedAddressBuilder => {
-  const shown = useSearchParamsOnceHydrated();
+  const shown = useHydratedSearchParams();
   const {pathname} = useLocation();
   const hydrated = useHydration();
   const carriedTo = (to: string, leaving: readonly string[] = []): string => {
