@@ -5,7 +5,7 @@ import {Direction, SortKey} from './sorting';
 import {Drift, PointerPosition, travel} from './travel';
 import {Grab} from './pointerLift';
 import {Survey, survey} from './survey';
-import {arrangements} from './arrangement';
+import {arrangements} from './arrangements';
 import {unions} from '@components/unions';
 
 export type ColumnShove = {

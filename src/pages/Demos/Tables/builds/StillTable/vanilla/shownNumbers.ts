@@ -4,7 +4,7 @@ import {Measures} from '@components/market/lookbacks';
 import {NumberSet} from '../../../../readerSettings';
 import {pressedNumber, PressedNumber} from '../../../pressedNumber';
 import {numberSets} from '../numberSets';
-import {marketSnapshot} from '../snapshot';
+import {marketSnapshot} from '../marketSnapshot';
 import {TableSnapshot} from '../tableSnapshotContext';
 
 export type ShownNumbers = {

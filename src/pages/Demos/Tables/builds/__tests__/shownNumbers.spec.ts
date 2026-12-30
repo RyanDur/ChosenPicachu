@@ -1,5 +1,5 @@
 import {shownNumbers} from '../StillTable/vanilla/shownNumbers';
-import {marketSnapshot} from '../StillTable/snapshot';
+import {marketSnapshot} from '../StillTable/marketSnapshot';
 
 const {initial, reduce} = shownNumbers.slice;
 

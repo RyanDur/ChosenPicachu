@@ -49,7 +49,7 @@ describe('the code of the part Move a row', () => {
     await tablesTab.place();
 
     expect(listings.workingCode(demosPage.part(movingARow))).toEqual([
-      ['DragSortableTable/model/arrangement.ts', `${onGitHub}/components/DragSortableTable/model/arrangement.ts`],
+      ['DragSortableTable/model/arrangements.ts', `${onGitHub}/components/DragSortableTable/model/arrangements.ts`],
       ['components/market/marketReads.ts', `${onGitHub}/components/market/marketReads.ts`],
       ['market/lookbacks/arrangedView.ts', `${onGitHub}/components/market/lookbacks/arrangedView.ts`],
       ['DragSortableTable/model/pointerLift.ts', `${onGitHub}/components/DragSortableTable/model/pointerLift.ts`],
@@ -84,7 +84,7 @@ describe('the code of the part Move a row', () => {
     await tablesTab.place();
 
     expect(listings.workingCode(demosPage.part(movingARow))).toEqual([
-      ['DragSortableTable/model/arrangement.ts', `${onGitHub}/components/DragSortableTable/model/arrangement.ts`],
+      ['DragSortableTable/model/arrangements.ts', `${onGitHub}/components/DragSortableTable/model/arrangements.ts`],
       ['components/market/marketReads.ts', `${onGitHub}/components/market/marketReads.ts`],
       ['market/lookbacks/arrangedView.ts', `${onGitHub}/components/market/lookbacks/arrangedView.ts`],
       ['DragSortableTable/model/pointerLift.ts', `${onGitHub}/components/DragSortableTable/model/pointerLift.ts`],

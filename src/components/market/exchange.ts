@@ -4,7 +4,7 @@ import {unions} from '@components/unions';
 import {HTTPError} from '@transport';
 import {coinbase} from './coinbase';
 import {coinbaseHistory} from './coinbaseHistory';
-import {batchedPerFrame} from './frameBatch';
+import {frameBatch} from './frameBatch';
 import type {Paints} from './paints';
 import {Period} from './candles';
 import {recentTrades} from './recentTrades';
@@ -73,7 +73,7 @@ export type Subscription = {
 };
 
 const streamOf = ({address, product}: Subscription, paints: Paints, dispatch: Dispatch, onTrouble: Trouble): Closer => {
-  const arriving = batchedPerFrame(paints, dispatch);
+  const arriving = frameBatch(paints, dispatch);
   const stream = streaming(address, (): FeedTrouble => ({type: 'handshakeRefused'}))
     .onOpen(socket => {
       socket.send(coinbase.subscribeTo(product));

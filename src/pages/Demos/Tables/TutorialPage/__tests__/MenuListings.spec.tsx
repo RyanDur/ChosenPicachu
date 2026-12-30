@@ -88,7 +88,7 @@ describe('the code of the part Order the rows by a measure', () => {
 
     expect(listings.workingCode(demosPage.part(orderingTheRows))).toEqual([
       ['DragSortableTable/model/sorting.ts', `${onGitHub}/components/DragSortableTable/model/sorting.ts`],
-      ['DragSortableTable/model/arrangement.ts', `${onGitHub}/components/DragSortableTable/model/arrangement.ts`],
+      ['DragSortableTable/model/arrangements.ts', `${onGitHub}/components/DragSortableTable/model/arrangements.ts`],
       ['market/lookbacks/cells.ts', `${onGitHub}/components/market/lookbacks/cells.ts`],
       ['market/lookbacks/arrangedView.ts', `${onGitHub}/components/market/lookbacks/arrangedView.ts`],
       ['components/market/marketReads.ts', `${onGitHub}/components/market/marketReads.ts`],
@@ -117,7 +117,7 @@ describe('the code of the part Order the rows by a measure', () => {
 
     expect(listings.workingCode(demosPage.part(orderingTheRows))).toEqual([
       ['DragSortableTable/model/sorting.ts', `${onGitHub}/components/DragSortableTable/model/sorting.ts`],
-      ['DragSortableTable/model/arrangement.ts', `${onGitHub}/components/DragSortableTable/model/arrangement.ts`],
+      ['DragSortableTable/model/arrangements.ts', `${onGitHub}/components/DragSortableTable/model/arrangements.ts`],
       ['market/lookbacks/cells.ts', `${onGitHub}/components/market/lookbacks/cells.ts`],
       ['market/lookbacks/arrangedView.ts', `${onGitHub}/components/market/lookbacks/arrangedView.ts`],
       ['components/market/marketReads.ts', `${onGitHub}/components/market/marketReads.ts`],

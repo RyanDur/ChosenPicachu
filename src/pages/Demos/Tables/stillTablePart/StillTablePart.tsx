@@ -14,7 +14,7 @@ import stillHtml from '../builds/StillTable/vanilla/still-table.html?sample';
 import tableBuildCss from '../builds/TableBuild.css?sample';
 import tableRoomCss from '../TableRoom.css?sample';
 import surfaceCss from '../../../../styles/surface.css?sample';
-import snapshotPath from '../builds/StillTable/snapshot.ts?path';
+import marketSnapshotPath from '../builds/StillTable/marketSnapshot.ts?path';
 import marketFillSource from '../builds/StillTable/vanilla/marketFill.ts?sample';
 import stillScriptPath from '../builds/StillTable/vanilla/still.main.ts?path';
 import pressedCellsSource from '../builds/StillTable/vanilla/pressedCells.ts?sample';
@@ -332,7 +332,7 @@ const scriptPieces: Record<World, ReactNode> = {
   </AnnotatedListing>
 };
 
-const fetchCode = [snapshotPath, recentTradesSource.path, tradeTotalsSource.path, cellsPath];
+const fetchCode = [marketSnapshotPath, recentTradesSource.path, tradeTotalsSource.path, cellsPath];
 
 const numberNoteCode = [numberNotePath, spokenWordsPath, spokenWordsContextPath, useSpokenWordsPath];
 

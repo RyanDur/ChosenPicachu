@@ -1,4 +1,4 @@
-export {array} from './arrays';
+export {arrays} from './arrays';
 export {classes} from './classes';
 export {ids} from './ids';
 export type {PropsWithClassName} from './propsWithClassName';

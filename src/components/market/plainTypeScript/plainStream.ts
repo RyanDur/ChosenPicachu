@@ -3,7 +3,7 @@ import {Track, tracks} from './tracks';
 import {coinbase} from '../coinbase';
 import {plainCoinbase} from './plainCoinbase';
 import {FeedTrouble, Subscription} from '../exchange';
-import {batchedPerFrame} from '../frameBatch';
+import {frameBatch} from '../frameBatch';
 import {MarketAction, marketActions} from '../marketActions';
 import type {Paints} from '../paints';
 
@@ -31,7 +31,7 @@ const socketAt = (address: string): Track<WebSocket> => {
 type ProductSocket = {socket: WebSocket; product: string};
 
 const streamOn = ({socket, product}: ProductSocket, paints: Paints, dispatch: Dispatch, onTrouble: Trouble) => {
-  const arriving = batchedPerFrame(paints, dispatch);
+  const arriving = frameBatch(paints, dispatch);
   const connection = store<SocketState, ConnectionChange>({slice: {initial: 'opening', reduce: connectionAfter}});
   socket.addEventListener('open', () => {
     const opens: Record<SocketState, () => void> = {
