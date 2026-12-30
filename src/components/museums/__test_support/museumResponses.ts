@@ -1,4 +1,3 @@
-import {nanoid} from 'nanoid';
 import {faker} from '@faker-js/faker';
 import {AICAllArtResponse, AICArt, AICArtResponse, AICSearchResponse} from '@components/museums/aic/aicSchema';
 import {
@@ -25,15 +24,15 @@ const pagination = {
   next_url: faker.internet.url()
 };
 
-const aicDescriptions: readonly Pick<AICArt, 'term_titles' | 'thumbnail'>[] = [
-  {thumbnail: {alt_text: 'A crowded park by a river'}, term_titles: ['oil on canvas', 'Pointillism']},
-  {thumbnail: null, term_titles: ['graphite', 'pastel']},
-  {thumbnail: {alt_text: 'A bowl of oranges'}, term_titles: ['still life']},
-  {thumbnail: null, term_titles: ['woodblock print']},
-  {thumbnail: {alt_text: 'Two dancers at a mirror'}, term_titles: ['charcoal', 'dance']},
-  {thumbnail: null, term_titles: ['bronze', 'horse']},
-  {thumbnail: {alt_text: 'Snow on a stone bridge'}, term_titles: ['winter']},
-  {thumbnail: null, term_titles: ['photograph', 'street', 'night']}
+const aicDescriptions: readonly Pick<AICArt, 'image_id' | 'term_titles' | 'thumbnail'>[] = [
+  {image_id: 'park', thumbnail: {alt_text: 'A crowded park by a river'}, term_titles: ['oil on canvas', 'Pointillism']},
+  {image_id: 'pastel', thumbnail: null, term_titles: ['graphite', 'pastel']},
+  {image_id: 'oranges', thumbnail: {alt_text: 'A bowl of oranges'}, term_titles: ['still life']},
+  {image_id: 'woodblock', thumbnail: null, term_titles: ['woodblock print']},
+  {image_id: 'dancers', thumbnail: {alt_text: 'Two dancers at a mirror'}, term_titles: ['charcoal', 'dance']},
+  {image_id: 'horse', thumbnail: null, term_titles: ['bronze', 'horse']},
+  {image_id: 'bridge', thumbnail: {alt_text: 'Snow on a stone bridge'}, term_titles: ['winter']},
+  {image_id: 'street', thumbnail: null, term_titles: ['photograph', 'street', 'night']}
 ];
 
 const aicAllArt = {
@@ -41,16 +40,15 @@ const aicAllArt = {
   data: aicDescriptions.map((description, index): AICArt => ({
     id: index,
     title: faker.lorem.sentence(),
-    image_id: nanoid(),
     artist_display: faker.lorem.sentence(),
     ...description
   }))
 } satisfies AICAllArtResponse;
 
 const aicPiece: AICArtResponse = {data: {
-  id: faker.number.int({max: 999_999}),
+  id: 27992,
   title: faker.lorem.words(),
-  image_id: nanoid(),
+  image_id: 'lighthouse',
   term_titles: ['oil on canvas'],
   artist_display: faker.lorem.sentence(),
   thumbnail: {alt_text: 'A lighthouse in fog'}
@@ -102,12 +100,14 @@ const vamPrimaryTitles = [
   '', 'The Garden Gate', 'Tea Service', 'Lady with a Fan', 'Winter Coat', 'Rose Pattern', 'The Fox and the Crane', 'Sea Chart'
 ];
 
+const vamPictureNames = ['teapot', 'gate', 'teaService', 'fan', 'coat', 'rose', 'fox', 'chart'];
+
 const vamSearchRecords = vamPrimaryTitles.map((title, index) => ({
   systemNumber: `O${index}`,
   _primaryTitle: title,
   objectType: 'Teapot',
   _primaryMaker: {name: faker.person.fullName()},
-  _images: {_iiif_image_base_url: `https://framemark.vam.ac.uk/collections/${faker.lorem.word()}${index}/`}
+  _images: {_iiif_image_base_url: `https://framemark.vam.ac.uk/collections/${vamPictureNames[index]}/`}
 }));
 
 const vamAllArt = {info: vamInfo, records: vamSearchRecords} satisfies VAMAllArtResponse;
@@ -118,7 +118,7 @@ const vamPiece = {
     objectType: faker.lorem.word(),
     titles: [{title: faker.lorem.words()}],
     artistMakerPerson: [{name: {text: faker.person.fullName()}}],
-    images: [faker.lorem.word()]
+    images: ['sword']
   }
 } satisfies VAMArtResponse;
 
@@ -133,14 +133,19 @@ const vamSuggestions: VAMAllArtResponse = {
   }))
 };
 
-const clevelandRecords = [...Array(worksOnAPage)].map((_, index) => ({
+const clevelandCreators = [
+  ['Ana Duarte', 'Bo Lindqvist'], ['Chidi Eze'], ['Dina Farouk'], ['Emil Novak'],
+  ['Fumiko Abe'], ['Gita Rao'], ['Hugo Martin'], ['Ines Costa']
+];
+
+const clevelandRecords = clevelandCreators.map((creators, index) => ({
   id: 1000 + index,
   title: faker.lorem.words(),
-  creators: [{description: faker.person.fullName()}],
+  creators: creators.map(description => ({description})),
   tombstone: faker.lorem.sentence(),
   images: {
-    web: {url: faker.internet.url(), width: '630', height: '893'},
-    print: {url: faker.internet.url(), width: '2398', height: '3400'}
+    web: {url: `https://cleveland.test/${1000 + index}/web.jpg`, width: '630', height: '893'},
+    print: {url: `https://cleveland.test/${1000 + index}/print.jpg`, width: '2398', height: '3400'}
   }
 }));
 
@@ -152,7 +157,7 @@ const clevelandPiece = {
     title: faker.lorem.words(),
     creators: [],
     tombstone: faker.lorem.sentence(),
-    images: {web: {url: faker.internet.url(), width: '600', height: '400'}}
+    images: {web: {url: 'https://cleveland.test/94979/web.jpg', width: '600', height: '400'}}
   }
 } satisfies ClevelandArtResponse;
 
@@ -161,7 +166,7 @@ const clevelandPrintOnly = {
     id: 94980,
     title: faker.lorem.words(),
     creators: [],
-    images: {web: null, print: {url: faker.internet.url(), width: '2398', height: '3400'}}
+    images: {web: null, print: {url: 'https://cleveland.test/94980/print.jpg', width: '2398', height: '3400'}}
   }
 } satisfies ClevelandArtResponse;
 
