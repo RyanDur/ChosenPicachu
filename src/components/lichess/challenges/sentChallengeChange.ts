@@ -1,14 +1,14 @@
 import {actions} from '@components/store';
-type Sent = {readonly type: 'sent'; readonly id: string};
+type Identified = {readonly type: 'identified'; readonly id: string};
 type Answered = {readonly type: 'answered'};
 type Ended = {readonly type: 'ended'};
 
-export type SentChallengeChange = Sent | Answered | Ended;
+export type SentChallengeChange = Identified | Answered | Ended;
 
 const change = actions.creatorsOf<SentChallengeChange>();
 
 export const sentChallengeChange = {
-  sent: change('sent'),
+  identified: change('identified'),
   answered: change('answered'),
   ended: change('ended')
 };
