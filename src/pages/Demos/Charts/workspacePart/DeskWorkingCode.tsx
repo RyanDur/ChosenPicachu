@@ -2,7 +2,7 @@ import {FC} from 'react';
 import {WorkingCode} from '../../tutorial';
 import deskPath from '../desk/desk.ts?path';
 import useDeskPath from '../desk/useDesk.ts?path';
-import periodMenuPath from '../PeriodMenu.tsx?path';
+import periodMenuPath from '../PeriodMenu/PeriodMenu.tsx?path';
 import chartDeskPath from '../ChartDesk/ChartDesk.tsx?path';
 import useChartTravelPath from '../ChartDesk/useChartTravel.ts?path';
 import axisExtentPath from '../Axes/axisExtent.ts?path';

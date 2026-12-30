@@ -5,7 +5,7 @@ import {render, waitFor} from '@testing-library/react';
 import {http, HttpResponse} from 'msw';
 import {HISTORY, server} from '@__test_support/server';
 import {format} from 'date-fns';
-import {chartDesk} from '../ChartDesk/__test_support/chartDesk';
+import {chartDesk} from '../../ChartDesk/__test_support/chartDesk';
 import {Period, periods} from '@components/market/candles';
 
 const HOUR_ALIGNED = 1699995600;

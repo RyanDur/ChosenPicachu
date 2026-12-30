@@ -1,0 +1,10 @@
+.period-toggle {
+  margin-left: auto;
+  width: auto;
+  height: var(--base-x-3);
+  padding: var(--base-x-0_25) var(--base);
+
+  &::after {
+    content: ' ▾';
+  }
+}
