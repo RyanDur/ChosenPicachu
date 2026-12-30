@@ -3,9 +3,9 @@ import {StepCountProvider} from './StepCountProvider';
 import {StepTally} from './StepTally';
 import '../../StorySteps.css';
 
-type Told = PropsWithChildren<{titleId: string; can: string; soThat: string}>;
+type Props = PropsWithChildren<{titleId: string; can: string; soThat: string}>;
 
-export const Story: FC<Told> = ({titleId, can, soThat, children}) =>
+export const Story: FC<Props> = ({titleId, can, soThat, children}) =>
   <li tabIndex={-1}>
     <details className="arc" aria-labelledby={titleId}>
       <StepCountProvider>

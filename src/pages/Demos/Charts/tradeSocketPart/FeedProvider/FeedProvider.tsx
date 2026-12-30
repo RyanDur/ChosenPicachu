@@ -7,11 +7,11 @@ import {FeedContext} from '../feedContext';
 import {useOpeningMessageCount} from './useOpeningMessageCount';
 
 export const FeedProvider: FC<PropsWithChildren> = ({children}) => {
-  const {connection, checksWritten} = useControls();
+  const {connection, checkWay} = useControls();
   const hydrated = useHydration();
-  const arriving = useReducer(feed.reduce, {count: useOpeningMessageCount(), checksWritten}, feed.startingWith);
+  const arriving = useReducer(feed.reduce, {count: useOpeningMessageCount(), checkWay}, feed.startingWith);
   const [, dispatch] = arriving;
-  const arrived = useEffectEvent(() => dispatch(feed.messageArrived({checksWritten})));
+  const arrived = useEffectEvent(() => dispatch(feed.messageArrived({checkWay})));
   useEffect(() => {
     if (not(hydrated)) return undefined;
     dispatch(feed.connectionChanged({connection}));

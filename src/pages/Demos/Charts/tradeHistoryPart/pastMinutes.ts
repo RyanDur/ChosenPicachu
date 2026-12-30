@@ -3,7 +3,7 @@ import {unions} from '@components/unions';
 import {coinbaseHistory} from '@components/market';
 import {plainHistory} from '@components/market/plainTypeScript';
 import {Candle, candles, Period, periods} from '@components/market/candles';
-import {Past, RequestWritten} from '../../readerSettings';
+import {Past, RequestWay} from '../../readerSettings';
 import {madeUpFeed} from '../tradeSocketPart';
 
 export type Minute = {
@@ -35,7 +35,7 @@ const madeUpHistory: unknown = [
   historyRow(-4, {open: 98, high: 101, low: 97, close: 100})
 ];
 
-const readWith: Record<RequestWritten, (body: unknown) => readonly Candle[]> = {
+const readWith: Record<RequestWay, (body: unknown) => readonly Candle[]> = {
   'async-result': body =>
     maybe(coinbaseHistory.rowsDecoder.decode(body)).map(coinbaseHistory.toCandles).orElse([]),
   'typescript-alone': body => unions.caseOf(plainHistory.rows(body), {
@@ -47,24 +47,24 @@ const readWith: Record<RequestWritten, (body: unknown) => readonly Candle[]> = {
 const liveCandlesFrom = (arrived: number): readonly Candle[] =>
   candles.bucketTrades(madeUpFeed.tradesAmong(arrived), bucketMilliseconds);
 
-const seedsWrittenWith = (requestWritten: RequestWritten): Record<Past, readonly Candle[]> =>
-  ({'fetched': readWith[requestWritten](madeUpHistory), 'not-fetched': []});
+const seedsWrittenWith = (requestWay: RequestWay): Record<Past, readonly Candle[]> =>
+  ({'fetched': readWith[requestWay](madeUpHistory), 'not-fetched': []});
 
-const seeds: Record<RequestWritten, Record<Past, readonly Candle[]>> = {
+const seeds: Record<RequestWay, Record<Past, readonly Candle[]>> = {
   'async-result': seedsWrittenWith('async-result'),
   'typescript-alone': seedsWrittenWith('typescript-alone')
 };
 
-const joinWith: Record<RequestWritten, typeof candles.mergeLive> = {
+const joinWith: Record<RequestWay, typeof candles.mergeLive> = {
   'async-result': candles.mergeLive,
   'typescript-alone': plainHistory.mergeLive
 };
 
-const joined = (past: Past, requestWritten: RequestWritten, arrived: number): JoinedHistory => {
-  const seed = seeds[requestWritten][past];
+const joined = (past: Past, requestWay: RequestWay, arrived: number): JoinedHistory => {
+  const seed = seeds[requestWay][past];
   const liveCandles = liveCandlesFrom(arrived);
   const meetAt = maybe(liveCandles[0]).map(({openedAt}) => openedAt);
-  const kept = joinWith[requestWritten](seed, liveCandles, thePeriod).slice(-shown);
+  const kept = joinWith[requestWay](seed, liveCandles, thePeriod).slice(-shown);
   const drawnAt = (openedAt: number): boolean => kept.some(candle => candle.openedAt === openedAt);
   const dropped = meetAt
     .map(firstLiveOpenedAt => seed.filter(({openedAt}) => openedAt >= firstLiveOpenedAt && drawnAt(openedAt)))

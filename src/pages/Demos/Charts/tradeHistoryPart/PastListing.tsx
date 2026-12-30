@@ -3,6 +3,6 @@ import {useControls} from '../../readerSettings/useControls';
 import {AsyncResultPastListing} from './AsyncResultPastListing';
 import {TypeScriptAlonePastListing} from './TypeScriptAlonePastListing';
 
-export const PastListing: FC = () => useControls().requestWritten === 'async-result'
+export const PastListing: FC = () => useControls().requestWay === 'async-result'
   ? <AsyncResultPastListing/>
   : <TypeScriptAlonePastListing/>;

@@ -4,12 +4,12 @@ import {classes} from '@components';
 import {Line, lines, Snippet} from '@components/samples';
 import {Exhibit} from '../../Exhibit';
 import {useControls} from '../../readerSettings/useControls';
-import {inOrder, Worn} from '../../readerSettings';
+import {settingValues, ContextTrigger} from '../../readerSettings';
 import '../ZIndex.css';
 
 type TriggerExplanation = {words: string; story: string; whereWeMeetIt: string; rule: string; wornAs: string};
 
-const explanations: Record<Worn, TriggerExplanation> = {
+const explanations: Record<ContextTrigger, TriggerExplanation> = {
   nothing: {
     words: 'nothing',
     story: 'Card A wears nothing. It forms no stacking context, so the browser compares the list’s 9999 with card B’s 1 in the page’s context.',
@@ -47,7 +47,8 @@ const explanations: Record<Worn, TriggerExplanation> = {
   }
 };
 
-const choices: Choice<Worn>[] = inOrder.worn.map(worn => ({words: explanations[worn].words, value: worn}));
+const choices: Choice<ContextTrigger>[] = settingValues.contextTriggers.map(trigger =>
+  ({words: explanations[trigger].words, value: trigger}));
 
 const markup: Line[] = [
   lines.plain('<section class="cards">'),
@@ -59,24 +60,24 @@ const markup: Line[] = [
   lines.plain('</section>')
 ];
 
-const rulesFor = (worn: Worn): Line[] => [
+const rulesFor = (trigger: ContextTrigger): Line[] => [
   lines.plain('.cards { display: grid; }'),
-  ...lines.marked([lines.plain(explanations[worn].rule)]),
+  ...lines.marked([lines.plain(explanations[trigger].rule)]),
   lines.plain('.b { position: relative; z-index: 1; }'),
   lines.plain('.list { position: absolute; z-index: 9999; }')
 ];
 
 export const ContextTriggersExhibit: FC = () => {
-  const {wears: worn, change} = useControls();
+  const {wears: trigger, change} = useControls();
   const drawingName = useId();
-  const {story, whereWeMeetIt, wornAs} = explanations[worn];
-  const formsAContext = worn !== 'nothing';
+  const {story, whereWeMeetIt, wornAs} = explanations[trigger];
+  const formsAContext = trigger !== 'nothing';
 
   return <Exhibit name="What card A wears">
     <figure className="code-beside-drawing field">
       <fieldset>
         <legend className="drawn-legend">Card A wears</legend>
-        <PillGlider name="wears" choices={choices} chosen={worn}
+        <PillGlider name="wears" choices={choices} chosen={trigger}
           onChosen={wears => change({wears})}/>
       </fieldset>
       <p className="paragraph">{story}</p>
@@ -86,7 +87,7 @@ export const ContextTriggersExhibit: FC = () => {
       </dl>
       <section className="beside">
         <Snippet label="HTML" lines={markup}/>
-        <Snippet label="CSS" lines={rulesFor(worn)} saysWritten/>
+        <Snippet label="CSS" lines={rulesFor(trigger)} saysWritten/>
       </section>
       <section className="beside">
         <p className="caption uppercase" id={drawingName}>What the browser draws</p>

@@ -2,7 +2,7 @@ import {attempt, Maybe, maybe, nothing} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {coinbase, Trade} from '@components/market';
 import {plainCoinbase} from '@components/market/plainTypeScript';
-import {ChecksWritten} from '../../readerSettings';
+import {CheckWay} from '../../readerSettings';
 
 type PlantedFault = 'notJson' | 'notAMatch' | 'noPrice' | 'priceNotANumber';
 
@@ -57,17 +57,17 @@ const checksPassedWithTypeScriptAlone = (text: string): number =>
     })
   });
 
-const checksPassedBy: Record<ChecksWritten, (text: string) => number> = {
+const checksPassedBy: Record<CheckWay, (text: string) => number> = {
   maybe: checksPassedWithMaybe,
   'typescript-alone': checksPassedWithTypeScriptAlone
 };
 
-const checksPassed = (text: string, checksWritten: ChecksWritten): number => checksPassedBy[checksWritten](text);
+const checksPassed = (text: string, checkWay: CheckWay): number => checksPassedBy[checkWay](text);
 
 const passedWords = ['parsed as JSON', 'has a match’s fields', 'its numbers are real'];
 
-const passesEveryCheck = (text: string, checksWritten: ChecksWritten): boolean =>
-  checksPassed(text, checksWritten) === passedWords.length;
+const passesEveryCheck = (text: string, checkWay: CheckWay): boolean =>
+  checksPassed(text, checkWay) === passedWords.length;
 
 const stoppedWords: Record<PlantedFault, string> = {
   notJson: 'did not parse as JSON',
@@ -83,23 +83,23 @@ const reasons: Record<PlantedFault, string> = {
   priceNotANumber: 'dropped: its price is not a number'
 };
 
-const kept = ({text}: MadeUpMessage, checksWritten: ChecksWritten): boolean => passesEveryCheck(text, checksWritten);
+const kept = ({text}: MadeUpMessage, checkWay: CheckWay): boolean => passesEveryCheck(text, checkWay);
 
-const saidOf = ({text, wrong}: MadeUpMessage, checksWritten: ChecksWritten): string =>
-  passesEveryCheck(text, checksWritten)
+const saidOf = ({text, wrong}: MadeUpMessage, checkWay: CheckWay): string =>
+  passesEveryCheck(text, checkWay)
     ? 'a trade'
     : maybe(wrong).map(dropped => reasons[dropped]).orElse('dropped');
 
-const stopOf = ({text, wrong}: MadeUpMessage, checksWritten: ChecksWritten): string[] =>
-  passesEveryCheck(text, checksWritten)
+const stopOf = ({text, wrong}: MadeUpMessage, checkWay: CheckWay): string[] =>
+  passesEveryCheck(text, checkWay)
     ? ['a trade']
     : [...maybe(wrong).map(dropped => [stoppedWords[dropped]]).orElse([]), 'nothing'];
 
-const traceOf = (message: MadeUpMessage, checksWritten: ChecksWritten): string =>
-  [...passedWords.slice(0, checksPassed(message.text, checksWritten)), ...stopOf(message, checksWritten)].join(' → ');
+const traceOf = (message: MadeUpMessage, checkWay: CheckWay): string =>
+  [...passedWords.slice(0, checksPassed(message.text, checkWay)), ...stopOf(message, checkWay)].join(' → ');
 
-const newestTraced = (newestFirst: readonly MadeUpMessage[], checksWritten: ChecksWritten): string =>
-  maybe(newestFirst[0]).map(message => traceOf(message, checksWritten)).orElse('');
+const newestTraced = (newestFirst: readonly MadeUpMessage[], checkWay: CheckWay): string =>
+  maybe(newestFirst[0]).map(message => traceOf(message, checkWay)).orElse('');
 
 const tradesAmong = (arrived: number): readonly Trade[] =>
   Array.from({length: arrived}, (_, at) => messageAt(at))

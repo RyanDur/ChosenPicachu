@@ -2,11 +2,11 @@ import {FC} from 'react';
 import {useControls} from '../../readerSettings/useControls';
 import {ResultNote} from '../../Exhibit';
 import {useFeed} from '../tradeSocketPart';
-import {RequestWritten} from '../../readerSettings';
+import {RequestWay} from '../../readerSettings';
 import {pastMinutes} from './pastMinutes';
 
-const fetchedSays = (arrived: number, requestWritten: RequestWritten): string => {
-  const {fetchedCount, liveCount, meetAt} = pastMinutes.joined('fetched', requestWritten, arrived);
+const fetchedSays = (arrived: number, requestWay: RequestWay): string => {
+  const {fetchedCount, liveCount, meetAt} = pastMinutes.joined('fetched', requestWay, arrived);
   const fetchedCandles = fetchedCount === 1 ? '1 fetched candle' : `${fetchedCount} fetched candles`;
   return fetchedCount === 0
     ? `The fetched candles have all left the drawing. All ${pastMinutes.shown} candles are live.`
@@ -14,16 +14,16 @@ const fetchedSays = (arrived: number, requestWritten: RequestWritten): string =>
       .map(openedAt => ` They meet at ${pastMinutes.clockTime(openedAt)}.`).orElse('')}`;
 };
 
-const notFetchedSays = (arrived: number, requestWritten: RequestWritten): string =>
-  `${pastMinutes.joined('not-fetched', requestWritten, arrived).liveCount} live candles. Nothing before them has been `
+const notFetchedSays = (arrived: number, requestWay: RequestWay): string =>
+  `${pastMinutes.joined('not-fetched', requestWay, arrived).liveCount} live candles. Nothing before them has been `
   + 'fetched.';
 
 const PastResultLine: FC = () => {
-  const {past, requestWritten} = useControls();
+  const {past, requestWay} = useControls();
   const [{arrived}] = useFeed();
   return <p className="paragraph bold">{past === 'fetched'
-    ? fetchedSays(arrived, requestWritten)
-    : notFetchedSays(arrived, requestWritten)}</p>;
+    ? fetchedSays(arrived, requestWay)
+    : notFetchedSays(arrived, requestWay)}</p>;
 };
 
 export const PastResult: FC = () => {
