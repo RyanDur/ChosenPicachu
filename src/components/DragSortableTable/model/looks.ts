@@ -1,7 +1,7 @@
 import {CSSProperties} from 'react';
 import {has, maybe, Maybe, not} from '@ryandur/sand';
 import {CellOffset} from './drags';
-import {ColumnShove, RowShove} from './tableState';
+import {ColumnShove, RowShove} from './traces';
 import {Drift} from './travel';
 
 const pixels = (length: number): `${number}px` => `${length}px`;

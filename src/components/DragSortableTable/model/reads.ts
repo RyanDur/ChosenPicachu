@@ -3,8 +3,9 @@ import {CellOffset, ColumnDrag, RowDrag, drags} from './drags';
 import {Report} from './report';
 import {maybe, Maybe, not, nothing, some} from '@ryandur/sand';
 import {shares} from './shares';
-import {TableColumn, ColumnShove, ColumnLabel, Traces, RowShove, TableView} from './tableState';
+import {TableColumn, ColumnLabel, TableView} from './tableState';
 import {survey} from './survey';
+import {ColumnShove, RowShove, Trace} from './traces';
 import {Drift} from './travel';
 
 const order = ({columns}: TableView): readonly string[] => columns.map(({name}) => name);
@@ -22,10 +23,10 @@ const widthOfColumn = (name: string) => ({state}: TableView): Maybe<number> =>
 const namedShareOfColumn = (name: string) => ({state}: TableView): Maybe<number> =>
   columnResizes.namedShare(state, name);
 
-const columnTraces = (name: string) => ({state}: TableView): Traces<ColumnShove> =>
+const columnTraces = (name: string) => ({state}: TableView): Trace<ColumnShove> =>
   maybe(state.columnTraces[name]).orElse({});
 
-const rowTraces = (key: string) => ({state}: TableView): Traces<RowShove> => maybe(state.rowTraces[key]).orElse({});
+const rowTraces = (key: string) => ({state}: TableView): Trace<RowShove> => maybe(state.rowTraces[key]).orElse({});
 
 const positionOfColumn = (name: string) => (view: TableView): number => order(view).indexOf(name);
 
