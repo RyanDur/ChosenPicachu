@@ -439,7 +439,10 @@ module.exports = [
   {
     files: ['src/**/*.{ts,tsx}', 'src/**/*.html/*.htmlclasses'],
     plugins: {classes},
-    rules: {'classes/class-defined': 'error', 'classes/own-class-first': 'error', 'classes/no-list-held': 'error'}
+    rules: {
+      'classes/class-defined': 'error', 'classes/own-class-first': 'error', 'classes/no-list-held': 'error',
+      'classes/record-named-look': 'error'
+    }
   },
   {
     files: ['src/**/*.html'],

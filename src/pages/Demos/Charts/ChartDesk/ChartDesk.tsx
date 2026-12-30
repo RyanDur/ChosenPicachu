@@ -78,7 +78,7 @@ export const ChartDesk: FC = () => {
   return <>
     <header className="desk-controls veiled-rule-below">
       <p className="paragraph bold ink">{`Bitcoin, live: every ${tradeProduct} trade on Coinbase`}</p>
-      <output className={classes.of('status', 'muted-ink', 'tracked', feedStatus.lamp[status])} aria-label="feed">{feedStatus.words[status]}</output>
+      <output className={classes.of('status', 'muted-ink', 'tracked', feedStatus.lampLook[status])} aria-label="feed">{feedStatus.words[status]}</output>
       {has(absentKinds) &&
           <>
             <DemoButton type="button" className="add-chart rounded-corners button secondary circular round-glyph"

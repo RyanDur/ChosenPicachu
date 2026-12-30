@@ -6,8 +6,8 @@ type ShoveDirection = ColumnShove['toward'] | RowShove['toward'];
 
 type Motion = 'carried' | 'settling' | `shoved-${ShoveDirection}`;
 
-const shoveOf: {[T in ShoveDirection]: `shoved-${T}`} = {start: 'shoved-start', end: 'shoved-end', up: 'shoved-up', down: 'shoved-down'};
-const shoves = Object.values(shoveOf);
+const shoveLook: {[T in ShoveDirection]: `shoved-${T}`} = {start: 'shoved-start', end: 'shoved-end', up: 'shoved-up', down: 'shoved-down'};
+const shoves = Object.values(shoveLook);
 const traces: readonly Motion[] = ['settling', ...shoves];
 const motions: readonly Motion[] = ['carried', ...traces];
 
@@ -55,7 +55,7 @@ const settling = (cells: readonly HTMLTableCellElement[], from: CellOffset): voi
 const shoving = (cells: readonly HTMLTableCellElement[], {toward, by}: ColumnShove | RowShove): void => {
   cells.forEach(cell => {
     cell.style.setProperty('--shoved-by', `${by}px`);
-    change(cell, {off: shoves, on: [shoveOf[toward]]});
+    change(cell, {off: shoves, on: [shoveLook[toward]]});
   });
   untilSettled(cells);
 };

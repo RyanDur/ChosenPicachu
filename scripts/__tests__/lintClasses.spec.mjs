@@ -1,3 +1,4 @@
+import parser from '@babel/eslint-parser';
 import {ESLint, RuleTester} from 'eslint';
 import {mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
@@ -12,6 +13,10 @@ const besideTheDrawings = join(process.cwd(), 'src/pages/Practice/Probe.tsx');
 
 const tester = new RuleTester({languageOptions: {parserOptions: {ecmaFeatures: {jsx: true}}}});
 const unread = name => ({messageId: 'undefined', data: {name}});
+
+const typed = {parser, parserOptions: {
+  requireConfigFile: false, babelOptions: {presets: ['@babel/preset-typescript'], filename: 'Probe.ts'}
+}};
 
 tester.run('class-defined', classes.rules['class-defined'], {
   valid: [
@@ -41,6 +46,7 @@ tester.run('class-defined', classes.rules['class-defined'], {
     {name: 'should read what an html class attribute wears', code: "__htmlClass('muted-ink no-such-word');", filename: fancyField, errors: [unread('no-such-word')]},
     {name: 'should read what a look constant holds', code: "const cardLook = 'muted-ink no-such-word';", filename: fancyField, errors: [unread('no-such-word')]},
     {name: 'should read each value a look record holds', code: "const cardLook = {quiet: 'muted-ink', loud: 'no-such-word'};", filename: fancyField, errors: [unread('no-such-word')]},
+    {name: 'should read a look record checked by satisfies', code: "const cardLook = {quiet: 'muted-ink', loud: 'no-such-word'} satisfies Record<string, string>;", filename: fancyField, languageOptions: typed, errors: [unread('no-such-word')]},
     {name: 'should read a look constant built by classes.of', code: "const cardLook = classes.of('muted-ink', on && 'no-such-word');", filename: fancyField, errors: [unread('no-such-word')]},
     {name: 'should read both sides of || and ??', code: "const p = <p className={classes.of('no-such-word' || 'nor-this', 'nor-that' ?? 'nor-these')}/>;", filename: fancyField, errors: [unread('no-such-word'), unread('nor-this'), unread('nor-that'), unread('nor-these')]}
   ]
@@ -223,5 +229,30 @@ tester.run('no-list-held', classes.rules['no-list-held'], {
     {name: 'should refuse one worn when nothing else is', code: "const card = 'card lifted';\nconst p = <li className={card || other}/>;", errors: [{messageId: 'held', data: {name: 'card'}}]},
     {name: 'should refuse one kept in an object', code: "const looks = {runs: 'runs card'};\nconst p = <ol className={looks.runs}/>;", errors: [{messageId: 'held', data: {name: 'looks.runs'}}]},
     {name: 'should refuse a name picked from an imported object, saying the same', code: "import {looks} from './looks';\nconst p = <ol className={looks.runs}/>;", errors: [{messageId: 'unseen', data: {name: 'looks.runs'}}]}
+  ]
+});
+
+tester.run('record-named-look', classes.rules['record-named-look'], {
+  valid: [
+    {name: 'should accept a record of classes named for a look', code: "const boardLook = {white: 'light-wood', black: 'dark-wood'};"},
+    {name: 'should accept a typed one', code: "const boardLook = {white: 'light-wood', black: 'dark-wood'} as const;", languageOptions: typed},
+    {name: 'should accept those kept in a look\'s own list', code: "const stepLook = [{white: 'light-wood', black: 'dark-wood'}];"},
+    {name: 'should accept one kept in a look\'s own record', code: "const boardLook = {wood: {light: 'light-wood', dark: 'dark-wood'}, turned: 'black-at-the-bottom'};"},
+    {name: 'should accept a control\'s props, whose words are also classes', code: "const p = <PillGlider choices={[{words: 'closed', value: 'closed'}]}/>;"},
+    {name: 'should accept a sample\'s record with a word beside its classes', code: "const needs = {classes: 'ruled-heading focus-ringed', word: 'needs', look: 'paper-filled'};"},
+    {name: 'should accept words no sheet reads', code: "const failures = {closed: 'feed-closed', late: 'feed-late'};"},
+    {name: 'should accept a class beside something that is not one', code: "const wood = {light: 'light-wood', sides: 2};"},
+    {name: 'should accept one class on its own', code: "const places = {game: 'chess-game'};"},
+    {name: 'should accept a record of empty words', code: "const said = {white: '', black: ''};"}
+  ],
+  invalid: [
+    {name: 'should refuse a record from a state to its class', code: "const lamp = {connecting: 'lamp-dim-before', streaming: 'lamp-lit-before'};", errors: [{messageId: 'unnamed'}]},
+    {name: 'should refuse one handed to a call', code: "paint({white: 'light-wood', black: 'dark-wood'});", errors: [{messageId: 'unnamed'}]},
+    {name: 'should refuse one a general word names', code: "const looks = {white: 'light-wood', black: 'dark-wood'};", errors: [{messageId: 'unnamed'}]},
+    {name: 'should refuse one whose names are the classes\' own', code: "export const slideClasses = {first: 'sliding-in', again: 'sliding-in-again'} as const;", languageOptions: typed, errors: [{messageId: 'unnamed'}]},
+    {name: 'should refuse one with a type that names each class', code: "const shoveOf: {[T in 'up' | 'down']: `shoved-${T}`} = {up: 'shoved-up', down: 'shoved-down'};", languageOptions: typed, errors: [{messageId: 'unnamed'}]},
+    {name: 'should refuse one with several classes to a state, and none to another', code: "const offers = {canMove: 'open-to-move move-dotted', none: ''};", errors: [{messageId: 'unnamed'}]},
+    {name: 'should refuse one kept in another record as a look, since class-defined reads only constants', code: "const feedStatus = {lampLook: {connecting: 'lamp-dim-before', streaming: 'lamp-lit-before'}};", errors: [{messageId: 'unnamed'}]},
+    {name: 'should refuse one kept in another record, under the name it has there', code: "const feedStatus = {lamp: {connecting: 'lamp-dim-before', streaming: 'lamp-lit-before'}};", errors: [{messageId: 'unnamed'}]}
   ]
 });
