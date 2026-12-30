@@ -1,7 +1,7 @@
 import type {Locator} from '@playwright/test';
-import {slideClasses} from '../../src/pages/Demos/DragAndDrop/itemSlide/slideClasses';
+import {slideLook} from '../../src/pages/Demos/DragAndDrop/itemSlide/slideLook';
 
-const holdsASlidingItem = `:has(.${slideClasses.first}, .${slideClasses.again})`;
+const holdsASlidingItem = `:has(.${slideLook.first}, .${slideLook.again})`;
 
 // a carry that runs past the edge of the view scrolls the page under the pointer, which no hand can do, and a finger's
 // tap lands below its target's center, where the view's edge or a stuck bar can be

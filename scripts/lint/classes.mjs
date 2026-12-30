@@ -84,6 +84,8 @@ const wornClasses = (node, wear) => {
         .forEach(property => wornClasses(property.value, wear));
       return;
     case 'TSAsExpression':
+    case 'TSSatisfiesExpression':
+    case 'TSNonNullExpression':
       wornClasses(node.expression, wear);
       return;
     case 'ArrowFunctionExpression':
@@ -201,6 +203,28 @@ const namesHeld = (node, scope, followed = []) => {
     default:
       return '';
   }
+};
+
+/**
+ * @param {any} record an object written out
+ * @returns {readonly string[]} the words of a record that holds only strings, two or more, and none for any other
+ */
+const wordsKept = record => {
+  /** @type {readonly any[]} */
+  const kept = record.properties.map(({type, value}) => type === 'Property' ? value : undefined);
+  const texts = kept.flatMap(value => value?.type === 'Literal' && typeof value.value === 'string' ? [value.value] : []);
+  return texts.length > 1 && texts.length === kept.length ? texts.flatMap(wordsOf) : [];
+};
+
+/**
+ * @param {any} record an object written out
+ * @returns {boolean} whether a constant named for a look holds it, however deep
+ */
+const isInALook = ({parent}) => {
+  if (parent.type === 'VariableDeclarator') return looksName.test(parent.id.name ?? '');
+  const isPartOfAValue = typedWrappers.has(parent.type)
+    || ['Property', 'ObjectExpression', 'ArrayExpression'].includes(parent.type);
+  return isPartOfAValue ? isInALook(parent) : false;
 };
 
 const holdsSeveral = (node, scope) => wordsOf(namesHeld(node, scope)).length > 1;
@@ -409,8 +433,32 @@ export const classesOver = src => {
     }
   };
 
+  const recordNamedLook = {
+    meta: {type: 'problem', messages: {
+      unnamed: 'a record of classes goes in a constant whose name ends in Look, so class-defined reads it (.claude/rules/components.md)'
+    }},
+    create: context => {
+      const {own, shared} = sheetClasses();
+      /**
+       * @param {string} word one with no dash can be a class and an everyday word at once, as closed is
+       * @returns {boolean}
+       */
+      const isPlainlyAClass = word => word.includes('-') && (own.has(word) || shared.has(word));
+      return {
+        ObjectExpression: node => {
+          const words = wordsKept(node);
+          const holdsClasses = words.length > 0 && words.every(isPlainlyAClass);
+          if (holdsClasses && not(isInALook(node))) context.report({node, messageId: 'unnamed'});
+        }
+      };
+    }
+  };
+
   return {
-    rules: {'class-defined': classDefined, 'own-class-first': ownClassFirst, 'no-list-held': noListHeld},
+    rules: {
+      'class-defined': classDefined, 'own-class-first': ownClassFirst, 'no-list-held': noListHeld,
+      'record-named-look': recordNamedLook
+    },
     processors: {html}
   };
 };

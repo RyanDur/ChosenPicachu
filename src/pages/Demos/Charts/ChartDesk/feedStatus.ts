@@ -6,10 +6,10 @@ const words: Record<LiveTradesState['status'], string> = {
   failed: 'live feed unavailable'
 };
 
-const lamp: Record<LiveTradesState['status'], string> = {
+const lampLook: Record<LiveTradesState['status'], string> = {
   connecting: 'lamp-dim-before',
   streaming: 'lamp-lit-before',
   failed: 'lamp-alarm-before'
 };
 
-export const feedStatus = {words, lamp};
+export const feedStatus = {words, lampLook};
