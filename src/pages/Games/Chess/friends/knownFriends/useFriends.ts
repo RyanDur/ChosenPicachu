@@ -44,18 +44,18 @@ const reasons: Record<UnansweredReason, string> = {
 
 const inAList = new Intl.ListFormat('en-US', {type: 'conjunction'});
 
-type MissingAnswers = Pick<FriendBook, 'whyNotSeen' | 'whyNotRated' | 'whyStopped' | 'unanswered'>;
+type MissingAnswers = Pick<FriendBook, 'presenceFailure' | 'ratingFailure' | 'stopReason' | 'unanswered'>;
 
-const onAPhone = ({whyNotSeen, unanswered}: FriendBook): MissingAnswers =>
-  ({whyNotSeen, unanswered, whyNotRated: nothing(), whyStopped: nothing()});
+const onAPhone = ({presenceFailure, unanswered}: FriendBook): MissingAnswers =>
+  ({presenceFailure, unanswered, ratingFailure: nothing(), stopReason: nothing()});
 
 const unansweredSaid = (
-  {whyNotSeen, whyNotRated, whyStopped, unanswered}: MissingAnswers, found: readonly Friend[]
+  {presenceFailure, ratingFailure, stopReason, unanswered}: MissingAnswers, found: readonly Friend[]
 ): string => {
-  const notSeen = whyNotSeen.map(why => reasons[why]).orElse('');
-  const notRated = has(found) ? whyNotRated.map(why => reasons[why]).orElse('') : '';
-  const stopped = whyStopped.map(why => reasons[why]).orElse('');
-  const given: Record<FriendsQuestion, string> = {whoIsOnline: notSeen, ratings: notRated, lastPlayed: stopped};
+  const notSeen = presenceFailure.map(why => reasons[why]).orElse('');
+  const notRated = has(found) ? ratingFailure.map(why => reasons[why]).orElse('') : '';
+  const stopped = stopReason.map(why => reasons[why]).orElse('');
+  const given: Record<FriendsQuestion, string> = {presence: notSeen, ratings: notRated, lastPlayed: stopped};
   const missing = inAList.format([
     has(notSeen) ? 'who is online' : '',
     has(notRated) ? 'the ratings of the players found' : '',
@@ -78,7 +78,7 @@ export const useFriends = (): FriendsView => {
   const {known, page, search} = useContext(FriendsContext);
   const {friendsPermission} = usePlayer();
   const isPhone = useIsPhone();
-  const {listing, lastPlayed, whyStopped, seen, whyNotSeen} = known;
+  const {listing, lastPlayed, stopReason, seen, presenceFailure} = known;
   const wasRefused = unions.someCaseOf(listing, {
     notListed: ({why}): boolean => why === 'notPermitted'
   }).orElse(false);
@@ -98,11 +98,11 @@ export const useFriends = (): FriendsView => {
       friendBook.matching(known, search), page, has(search) ? ' in your list that match' : ''
     ),
     found,
-    stoppedAsking: whyStopped.either(() => true, () => false),
+    stoppedAsking: stopReason.either(() => true, () => false),
     whenRated: (name, {rated, notKnown, unrated}) => maybe(friendBook.ratingOf(known, name).rapid)
       .map(rating => rating === 'notKnown' ? notKnown() : rated(rating)).orElse(unrated()),
     whenSeen: (name, show) => maybe(seen.get(name))
-      .or(() => whyNotSeen.map((): FriendStatus => 'notKnown')).map(show).orElse(null),
+      .or(() => presenceFailure.map((): FriendStatus => 'notKnown')).map(show).orElse(null),
     whenHeard: (name, show, unheard) => maybe(lastPlayed.get(name)).map(show).orElse(unheard())
   };
 };

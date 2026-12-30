@@ -79,13 +79,13 @@ describe('a line the player says in a followed game', () => {
   test('should say why Lichess did not take it', () => {
     const refused = followedGameState.reduce(sent, followedGameState.lineNotTaken({asked: here, line, why: 'busy'}));
 
-    expect(chatComposer.whyNot(refused.composer).orNull()).toBe('busy');
+    expect(chatComposer.unsaidReason(refused.composer).orNull()).toBe('busy');
   });
 
   test('should be unheard when the wait for it runs out', () => {
     const unheard = followedGameState.reduce(answered, followedGameState.lineUnheard({asked: here}));
 
-    expect(chatComposer.whyNot(unheard.composer).orNull()).toBe('unheard');
+    expect(chatComposer.unsaidReason(unheard.composer).orNull()).toBe('unheard');
   });
 
   test('should stay out when a move is played', () => {

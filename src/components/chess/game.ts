@@ -227,7 +227,7 @@ const pressedEmptyHanded = (standing: GameStanding, square: Square): Change =>
     refusal => turnedAway({square, refusal})
   );
 
-const whatAPressDoes = (played: Game, square: Square): Change => {
+const pressChange = (played: Game, square: Square): Change => {
   const standing = gameStandingOf(played);
   return maybe(played.picked).either(
     from => pressedHolding(standing, from, square),
@@ -235,7 +235,7 @@ const whatAPressDoes = (played: Game, square: Square): Change => {
   );
 };
 
-const whatAChoiceDoes = (played: Game, becomes: Promoted): Change =>
+const promotionChange = (played: Game, becomes: Promoted): Change =>
   maybe(played.promoting).map((move): Change => put({move: {...move, becomes}})).orElse(letGo());
 
 const claimIsOpen = (played: Game): boolean => not(hasEnded(played)) && positions.timesSeen(played.moves) >= 3;
@@ -244,11 +244,11 @@ const isClaim = (action: GameAction): boolean => unions.someCaseOf(action, {
   ended: ({ending}): boolean => unions.someCaseOf(ending, {drawClaimed: (): boolean => true}).orElse(false)
 }).orElse(false);
 
-const whatAnActionDoes = (played: Game, action: GameAction): Change => unions.caseOf(action, {
+const actionChange = (played: Game, action: GameAction): Change => unions.caseOf(action, {
   placeMoved: (moved): Change => moved,
   slid: (sliding): Change => sliding,
-  pressed: ({square}): Change => whatAPressDoes(played, square),
-  became: ({kind}): Change => whatAChoiceDoes(played, kind),
+  pressed: ({square}): Change => pressChange(played, square),
+  became: ({kind}): Change => promotionChange(played, kind),
   letGo: (escaped): Change => escaped,
   ended: (ending): Change => ending,
   playedElsewhere: (elsewhere): Change => elsewhere,
@@ -259,7 +259,7 @@ const whatAnActionDoes = (played: Game, action: GameAction): Change => unions.ca
 });
 
 const reduce = (played: Game, action: GameAction): Game =>
-  isClaim(action) && not(claimIsOpen(played)) ? played : changed(played, whatAnActionDoes(played, action));
+  isClaim(action) && not(claimIsOpen(played)) ? played : changed(played, actionChange(played, action));
 
 const offerSaid: Readonly<Record<Offer, string>> = {
   canMove: ', your piece can move here',
@@ -301,7 +301,7 @@ const pieceSaid = (played: Game, square: Square): string => placement.pieceOn(pl
 
 const moveHeard = (played: Game, voice: Voice): string => lastMove(played)
   .mBind(move => moveSaid(beforeTheLastMove(played), move, voice))
-  .map(theMove => `${theMove}. ${voice.standing}`)
+  .map(saidMove => `${saidMove}. ${voice.standing}`)
   .orElse(voice.standing);
 
 const bySide = (standing: string): Voice => ({

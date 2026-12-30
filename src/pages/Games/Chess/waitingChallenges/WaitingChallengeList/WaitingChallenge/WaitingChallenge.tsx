@@ -35,12 +35,12 @@ export const WaitingChallenge: FC = () => {
     if (isNext) takesTheFocus();
   }, [isNext]);
 
-  const whoId = useId();
+  const challengerNameId = useId();
   return <li className="board-card club-called-out rounded-corners card">
     {color === 'either'
       ? <BoardDiagram atTheBottom="white"/>
       : <BoardDiagram atTheBottom={color} aria-label={yourColorBelow}/>}
-    <h4 className="board-title paragraph bold" id={whoId}>{challengeInbox.sentBy(challenge)}</h4>
+    <h4 className="board-title paragraph bold" id={challengerNameId}>{challengeInbox.sentBy(challenge)}</h4>
     <ul className="board-tags" aria-label="The game they propose">
       <li className="board-tag club-tagged">online</li>
       <li className="board-tag club-tagged"><span className="off-screen">you play </span>{color}</li>
@@ -49,11 +49,11 @@ export const WaitingChallenge: FC = () => {
     </ul>
     {has(unplayableReason) && <p className="not-played-here paragraph">{notPlayedSaid[unplayableReason]}</p>}
     <section className="waiting-answers" {...watched}>
-      {canBePlayedHere && <button ref={firstAnswer.keeps} type="button" aria-describedby={whoId}
+      {canBePlayedHere && <button ref={firstAnswer.keeps} type="button" aria-describedby={challengerNameId}
         aria-disabled={isAcceptHeld} onClick={accepts} className="waiting-answer club-dimmable club-pressable">Accept</button>}
-      <button ref={canBePlayedHere ? undefined : firstAnswer.keeps} type="button" aria-describedby={whoId}
+      <button ref={canBePlayedHere ? undefined : firstAnswer.keeps} type="button" aria-describedby={challengerNameId}
         aria-disabled={isAsking} onClick={() => declines()} className="waiting-answer club-dimmable card-pressable attentive paragraph">Decline</button>
-      <DeclineReasons describedBy={whoId}/>
+      <DeclineReasons describedBy={challengerNameId}/>
     </section>
     <output className="waiting-said paragraph muted-ink">{said}</output>
   </li>;

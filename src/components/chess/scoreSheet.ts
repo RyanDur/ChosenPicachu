@@ -98,7 +98,7 @@ const couldTakeElsewhere = (placed: Placement, piece: Piece, taken: Kind, to: Sq
   [...placed].some(([square, {side, kind}]) => square !== to && side !== piece.side && kind === taken
     && has(ableToReach(placed, piece, square)));
 
-const whichOne = (from: Square, others: readonly Square[]): string => {
+const disambiguation = (from: Square, others: readonly Square[]): string => {
   if (not(has(others))) return '';
   if (others.every(other => fileOf(other) !== fileOf(from))) return fileOf(from);
   return others.every(other => rankOf(other) !== rankOf(from)) ? rankOf(from) : from;
@@ -106,8 +106,8 @@ const whichOne = (from: Square, others: readonly Square[]): string => {
 
 const pawnsFile = (placed: Placement, move: Move): string => placement.takes(placed, move) ? fileOf(move.from) : '';
 
-const whereFrom = (placed: Placement, piece: Piece, move: Move, others: readonly Square[]): string =>
-  piece.kind === 'pawn' ? pawnsFile(placed, move) : whichOne(move.from, others);
+const originMark = (placed: Placement, piece: Piece, move: Move, others: readonly Square[]): string =>
+  piece.kind === 'pawn' ? pawnsFile(placed, move) : disambiguation(move.from, others);
 
 const threatAfter = (placed: Placement, {side}: Piece, move: Move): Maybe<Threat> =>
   maybe({placed: placement.moved(placed, move), moves: [move], turn: pieces.otherSide(side)},
@@ -121,7 +121,7 @@ const readingOf = (placed: Placement, piece: Piece, move: Move): MoveReading => 
   return {
     ...move,
     ...piece,
-    cameFrom: whereFrom(placed, piece, move, others),
+    cameFrom: originMark(placed, piece, move, others),
     anotherCould: has(others),
     takesOneOfSeveral: not(enPassant)
       && taken.map(kind => couldTakeElsewhere(placed, piece, kind, move.to)).orElse(false),

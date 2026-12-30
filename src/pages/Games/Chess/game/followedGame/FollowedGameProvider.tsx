@@ -67,7 +67,7 @@ export const FollowedGameProvider: FC<PropsWithChildren> = ({children}) => {
     typed: composer.typed,
     sendWaits,
     canBeSent,
-    notSaid: chatComposer.whyNot(composer).map(unsaidReasons.said).orElse(''),
+    notSaid: chatComposer.unsaidReason(composer).map(unsaidReasons.said).orElse(''),
     types: (words: string) => dispatch(followedGameState.lineTyped({asked: {id, player}, typed: words})),
     says
   };

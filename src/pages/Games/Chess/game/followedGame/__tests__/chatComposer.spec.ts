@@ -97,7 +97,7 @@ describe('a line sent while earlier lines may be missing', () => {
   test('should come back late, counted from the answer for the earlier lines', () => {
     const late = chatComposer.heard(chatComposer.unheard(answered), {lines: [mine('good luck'), mine('good luck')]});
 
-    expect(chatComposer.whyNot(late).orNull()).toBeNull();
+    expect(chatComposer.unsaidReason(late).orNull()).toBeNull();
   });
 
   test('should not be back when Lichess says ok after it answered for the earlier lines', () => {
@@ -113,7 +113,7 @@ describe('a line Lichess did not take', () => {
   });
 
   test('should say why', () => {
-    expect(chatComposer.whyNot(chatComposer.notTaken(sent, line, 'busy')).orNull()).toBe('busy');
+    expect(chatComposer.unsaidReason(chatComposer.notTaken(sent, line, 'busy')).orNull()).toBe('busy');
   });
 
   test('should no longer be out, so it can be sent again', () => {
@@ -123,7 +123,7 @@ describe('a line Lichess did not take', () => {
   test('should no longer say why while it is sent again', () => {
     const again = chatComposer.sending(chatComposer.notTaken(sent, line, 'busy'), line);
 
-    expect(chatComposer.whyNot(again).orNull()).toBeNull();
+    expect(chatComposer.unsaidReason(again).orNull()).toBeNull();
   });
 });
 
@@ -159,7 +159,7 @@ describe('a line Lichess did not answer for', () => {
   test('should come back after all when it is late', () => {
     const late = chatComposer.heard(chatComposer.notTaken(sent, line, 'silent'), {lines: [mine('hi'), mine('good luck')]});
 
-    expect(chatComposer.whyNot(late).orNull()).toBeNull();
+    expect(chatComposer.unsaidReason(late).orNull()).toBeNull();
     expect(late.typed).toBe('');
   });
 });
@@ -174,14 +174,14 @@ describe('a line Lichess said ok to and never showed', () => {
   });
 
   test('should be unheard when the wait runs out', () => {
-    expect(chatComposer.whyNot(unheard).orNull()).toBe('unheard');
+    expect(chatComposer.unsaidReason(unheard).orNull()).toBe('unheard');
     expect(chatComposer.isOut(unheard)).toBe(false);
   });
 
   test('should come back after all when it is late', () => {
     const late = chatComposer.heard(unheard, {lines: [mine('hi'), mine('good luck')]});
 
-    expect(chatComposer.whyNot(late).orNull()).toBeNull();
+    expect(chatComposer.unsaidReason(late).orNull()).toBeNull();
     expect(late.typed).toBe('');
   });
 
@@ -198,7 +198,7 @@ describe('an answer that comes after its line did', () => {
   const next = chatComposer.lineAfter({lines: [mine('hi'), mine('good luck')]}, 'have fun');
 
   test('should change nothing when no other line is out', () => {
-    expect(chatComposer.whyNot(chatComposer.notTaken(back, line, 'silent')).orNull()).toBeNull();
+    expect(chatComposer.unsaidReason(chatComposer.notTaken(back, line, 'silent')).orNull()).toBeNull();
   });
 
   test('should say nothing of the next line', () => {

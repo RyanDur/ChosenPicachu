@@ -78,7 +78,7 @@ const heardFrom = (draws: Draws, heard: DrawReport): Draws => {
 
 const asking = (draws: Draws, asked: DrawRequest): Draws => ({...draws, asked});
 
-const whenTaken: Readonly<Record<DrawRequest, (draws: Draws, shown: readonly Move[]) => Draws>> = {
+const requestOutcomes: Readonly<Record<DrawRequest, (draws: Draws, shown: readonly Move[]) => Draws>> = {
   offering: draws => ({...draws, asked: 'offered'}),
   accepting: draws => ({...draws, asked: 'accepted'}),
   declining: (draws, shown) => ({
@@ -90,7 +90,7 @@ const whenTaken: Readonly<Record<DrawRequest, (draws: Draws, shown: readonly Mov
 };
 
 const taken = (draws: Draws, asked: DrawRequest, shown: readonly Move[]): Draws =>
-  draws.asked === asked ? whenTaken[asked](draws, shown) : draws;
+  draws.asked === asked ? requestOutcomes[asked](draws, shown) : draws;
 
 const notTaken = (draws: Draws): Draws => ({...draws, asked: undefined});
 
@@ -114,12 +114,12 @@ const toSend = ({asked}: Draws): Maybe<DrawRequest> =>
 const unheard = ({asked}: Draws): Maybe<UnheardRequest> =>
   maybe(asked === 'offered' || asked === 'accepted' ? asked : undefined);
 
-const whoDeclined: Readonly<Record<DeclinedOffer['by'], News>> = {player: 'youDeclined', opponent: 'theyDeclined'};
+const declineNews: Readonly<Record<DeclinedOffer['by'], News>> = {player: 'youDeclined', opponent: 'theyDeclined'};
 
 const news = (draws: Draws, shown: readonly Move[]): Maybe<News> => isWaiting(draws)
   ? some<News>('waiting')
   : maybe(draws.declined).mBind(({by, at}) => maybe(at === shown.length ? by : undefined))
-    .map((by): News => whoDeclined[by]);
+    .map((by): News => declineNews[by]);
 
 const said = (draws: Draws, shown: readonly Move[], opponent: string): string => {
   const sentences: Record<News, string> = {

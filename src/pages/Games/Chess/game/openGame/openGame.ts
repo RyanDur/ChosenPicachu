@@ -176,7 +176,7 @@ const drawNotTaken = (open: OpenGame, {asked, why}: DrawNotTaken): OpenGame => o
   ? drawExplained(open, drawFailures.said(asked, why))
   : open;
 
-const whenUnheard: Readonly<Record<UnheardRequest, (open: OpenGame) => OpenGame>> = {
+const unheardOutcomes: Readonly<Record<UnheardRequest, (open: OpenGame) => OpenGame>> = {
   offered: open => drawExplained(open, drawFailures.unheardSaid('offered')),
   accepted: open => {
     const told = draws.notTaken(open.draws);
@@ -187,7 +187,7 @@ const whenUnheard: Readonly<Record<UnheardRequest, (open: OpenGame) => OpenGame>
 };
 
 const drawUnheard = (open: OpenGame): OpenGame =>
-  draws.unheard(open.draws).map(unheard => whenUnheard[unheard](open)).orElse(open);
+  draws.unheard(open.draws).map(unheard => unheardOutcomes[unheard](open)).orElse(open);
 
 type OpenGameReducer<Action> = (open: OpenGame, action: Action) => OpenGame;
 

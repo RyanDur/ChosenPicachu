@@ -81,7 +81,7 @@ const promotes = (placed: Placement, {from, to}: Move): boolean => placement.pie
   .map(({side, kind}) => kind === 'pawn' && squares.onRank(lastRanks[side]).includes(to))
   .orElse(false);
 
-const howItMoves: Readonly<Record<Kind, string>> = {
+const movementRules: Readonly<Record<Kind, string>> = {
   rook: ' A rook moves along its row or its column, and stops at the first piece in its way.',
   bishop: ' A bishop moves along a diagonal, and stops at the first piece in its way.',
   queen: ' A queen moves along a row, a column or a diagonal, and stops at the first piece in its way.',
@@ -95,7 +95,7 @@ const reasonFor = (refusal: Refusal): string => unions.caseOf(refusal, {
   gameOver: (): string => 'The game is over, so no piece can move.',
   otherSidesPiece: ({side}): string =>
     `That piece is ${pieces.sideNamed(side)}’s, and it is ${pieces.sideNamed(pieces.otherSide(side))}’s move.`,
-  outOfReach: (refused): string => `That move was turned away.${howItMoves[refused.kind]}`,
+  outOfReach: (refused): string => `That move was turned away.${movementRules[refused.kind]}`,
   cannotCastle: (): string => 'That move was turned away. '
     + 'To castle, the king and that rook must not have moved, the squares between them must be empty, '
     + 'and the king must not be in check or cross an attacked square.',
