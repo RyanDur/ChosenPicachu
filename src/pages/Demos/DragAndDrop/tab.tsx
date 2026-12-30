@@ -1,8 +1,7 @@
 import {FC} from 'react';
-import {DragSortIntroduction} from './Introduction';
-import {DraggableItemPart} from './DraggableItemPart';
-import {dragSortBook} from './dragSortBook';
-import {draggableItemHeadingId} from './draggableItemHeadingId';
+import {DragSortIntroduction} from './DragSortIntroduction';
+import {DraggableItemPart} from './draggableItemPart';
+import {dragSortBook, draggableItemHeadingId} from './partPages';
 import {CurrentPartContext, PartSection} from '../part';
 import {PartFoot} from '../part/PartFoot';
 

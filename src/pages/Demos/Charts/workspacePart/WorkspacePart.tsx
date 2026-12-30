@@ -24,7 +24,7 @@ import {SharedAxes} from './SharedAxes';
 import '../../PartPage.css';
 import '@pages/Demos/LittleWindow.css';
 import './WorkspacePart.css';
-import {dragSortBook} from '@pages/Demos/DragAndDrop';
+import {dragSortBook} from '@pages/Demos/DragAndDrop/partPages';
 import {DemoLink} from '@pages/Demos/DemoLink';
 
 const keyboardReorderAddress = dragSortBook.keyboardReorderPart.address;

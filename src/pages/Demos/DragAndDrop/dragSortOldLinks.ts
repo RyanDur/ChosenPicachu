@@ -4,11 +4,10 @@ import {maybe, Maybe, nothing, some} from '@ryandur/sand';
 import {addressQuery, DecodedChoices} from '@navigation/searchParams';
 import {designHeading, stations, storiesHeading} from '@pages/Demos/headings';
 import {retiredChoices, type OldLinks} from '../oldLinks';
-import {dragSortBook} from './dragSortBook';
-import {draggableItemHeadingId} from './draggableItemHeadingId';
-import {ReorderTiming, reorderTimingSetting} from './parts/reorderTiming';
-import {ReorderAnimation, reorderAnimationSetting} from './parts/reorderAnimation';
-import {DragSourceFading, dragSourceSetting} from './parts/dragSource';
+import {dragSortBook, draggableItemHeadingId} from './partPages';
+import {ReorderTiming, reorderTimingSetting} from './reorderTimingPart';
+import {ReorderAnimation, reorderAnimationSetting} from './reorderAnimationPart';
+import {DragSourceFading, dragSourceSetting} from './dragSourcePart';
 
 const key = 'demos-pace';
 

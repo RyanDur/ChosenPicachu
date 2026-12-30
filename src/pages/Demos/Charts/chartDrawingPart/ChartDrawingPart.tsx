@@ -20,7 +20,7 @@ import {DrawnPie} from './DrawnPie';
 import {drawnCharts} from './drawnCharts';
 import {TabLink} from '@pages/Demos/TabLink';
 import {Tabs} from '@pages/Demos/tab';
-import {dragSortBook} from '@pages/Demos/DragAndDrop';
+import {dragSortBook} from '@pages/Demos/DragAndDrop/partPages';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import '../../PartPage.css';
 

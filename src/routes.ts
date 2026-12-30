@@ -2,7 +2,7 @@ import {FC} from 'react';
 import {NonIndexRouteObject, RouteObject} from 'react-router';
 import {Paths} from '@navigation';
 import {demoTabListings} from '@pages/Demos/tab';
-import {dragSortPartListings} from '@pages/Demos/DragAndDrop';
+import {dragSortPartListings} from '@pages/Demos/DragAndDrop/partPages';
 import {GalleryPaths} from '@pages/Gallery';
 import {ErrorBoundary, Root} from './root';
 import {ClosedRoom} from '@page/closedRoom/ClosedRoom';
@@ -33,12 +33,12 @@ const demoTabs: Record<keyof typeof demoTabListings, string> = {
 };
 
 const dragSortParts: Record<keyof typeof dragSortPartListings, string> = {
-  'where-it-may-land': 'pages/Demos/DragAndDrop/parts/dropAcceptance/route.tsx',
-  'the-order-changes': 'pages/Demos/DragAndDrop/parts/dropReorder/route.tsx',
-  'making-room': 'pages/Demos/DragAndDrop/parts/reorderTiming/route.tsx',
-  'the-item-left-behind': 'pages/Demos/DragAndDrop/parts/dragSource/route.tsx',
-  'sliding-the-neighbors': 'pages/Demos/DragAndDrop/parts/reorderAnimation/route.tsx',
-  'the-same-moves-from-the-keyboard': 'pages/Demos/DragAndDrop/parts/keyboardReorder/route.tsx'
+  'where-it-may-land': 'pages/Demos/DragAndDrop/dropAcceptancePart/route.tsx',
+  'the-order-changes': 'pages/Demos/DragAndDrop/dropReorderPart/route.tsx',
+  'making-room': 'pages/Demos/DragAndDrop/reorderTimingPart/route.tsx',
+  'the-item-left-behind': 'pages/Demos/DragAndDrop/dragSourcePart/route.tsx',
+  'sliding-the-neighbors': 'pages/Demos/DragAndDrop/reorderAnimationPart/route.tsx',
+  'the-same-moves-from-the-keyboard': 'pages/Demos/DragAndDrop/keyboardReorderPart/route.tsx'
 };
 
 export const siteHolding = (rooms: RouteObject[]): NonIndexRouteObject => ({

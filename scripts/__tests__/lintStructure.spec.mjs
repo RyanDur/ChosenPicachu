@@ -20,7 +20,7 @@ tester.run('one-export', structure.rules['one-export'], {
   valid: [
     {name: 'should accept one module', code: 'export const banners = {};', filename: withIndex},
     {name: 'should accept a module built by a function, and its types', code: 'export const banners = () => ({}); export type Side = string;', filename: withIndex},
-    {name: 'should count no exports in a route module that a page address is mapped to', code: 'export const Room = 1; export const ErrorBoundary = 2;', filename: inTheCheckout('src/pages/Demos/DragAndDrop/parts/dropAcceptance/route.tsx')}
+    {name: 'should count no exports in a route module that a page address is mapped to', code: 'export const Room = 1; export const ErrorBoundary = 2;', filename: inTheCheckout('src/pages/Demos/DragAndDrop/dropAcceptancePart/route.tsx')}
   ],
   invalid: [
     {name: 'should refuse a second exported value', code: 'export const one = 1; export const two = 2;', filename: withIndex, errors: 1}
