@@ -16,7 +16,7 @@ A word goes here when someone has mistaken it, or when a rename retires it. The 
 | passage | Demos | A stretch of a page's explaining words, with or without the code it explains. |
 | world | Tables | Which build a page shows, with its listings and its words: `react`, or `vanilla` for plain script. |
 | plain script | Demos | A build with no React in it, which the `vanilla` world shows. |
-| plain TypeScript | Market | The feed's checks, history and socket written with no library, in `plainTypeScript`. |
+| TypeScript alone | Market | The feed's checks, history and socket written with no library. A page says “TypeScript alone”, and the code is in `plainTypeScript`. |
 | bucket | Market | A stretch of time that trades are grouped by. |
 | candle | Market | The trades of one bucket, folded into an opening, high, low and closing price and a volume. |
 | lookback | Market | How far back from the newest trade a table's row counts. The `session` lookback counts every trade. |
