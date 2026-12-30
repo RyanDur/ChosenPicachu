@@ -6,14 +6,7 @@ import {render, waitFor} from '@testing-library/react';
 import {site} from '@pages/__test_support';
 import {demosAt} from '@pages/Demos/__test_support';
 import {demoTabs} from '@pages/Demos/DemoTabs/__test_support/demoTabs';
-import {
-  githubAnsweringThatThePageHasNoThread,
-  githubFindingNoThread,
-  githubHoldingAThread,
-  githubHoldingItsAnswer,
-  githubLosingThePageThread,
-  githubTakingOneNote
-} from '../../__test_support/github';
+import {standInGithub} from '../../__test_support/standInGithub';
 import {feedback} from '../__test_support/feedback';
 import {
   aicArtResponse,
@@ -24,7 +17,7 @@ import {
 
 describe('Feedback opened and closed by its buttons', () => {
   beforeEach(() => {
-    githubFindingNoThread();
+    standInGithub.findsNoThread();
   });
 
   test('should open the dialog from the Feedback button', async () => {
@@ -83,7 +76,7 @@ describe('Feedback without a token', () => {
 
 describe('Feedback while a note is on its way', () => {
   test('should say the note is on its way and hold Send until GitHub answers', async () => {
-    const github = githubHoldingItsAnswer();
+    const github = standInGithub.holdsItsAnswer();
     render(<TestApp at="/"/>);
     await site.pageTitled();
     await feedback.open();
@@ -98,7 +91,7 @@ describe('Feedback while a note is on its way', () => {
   });
 
   test('should say in the note the live page it was sent from', async () => {
-    const github = githubHoldingItsAnswer();
+    const github = standInGithub.holdsItsAnswer();
     render(<TestApp at="/record/?moment=concert"/>);
     await site.pageTitled();
     await feedback.open();
@@ -111,7 +104,7 @@ describe('Feedback while a note is on its way', () => {
   });
 
   test('should send a note once however often Enter is pressed before GitHub answers', async () => {
-    const github = githubHoldingItsAnswer();
+    const github = standInGithub.holdsItsAnswer();
     render(<TestApp at="/"/>);
     await site.pageTitled();
     await feedback.open();
@@ -126,7 +119,7 @@ describe('Feedback while a note is on its way', () => {
   });
 
   test('should send a note once when Feedback is canceled and reopened before GitHub answers', async () => {
-    const github = githubHoldingItsAnswer();
+    const github = standInGithub.holdsItsAnswer();
     render(<TestApp at="/"/>);
     await site.pageTitled();
     await feedback.open();
@@ -140,7 +133,7 @@ describe('Feedback while a note is on its way', () => {
   });
 
   test('should keep a new note when the reply to an earlier one arrives', async () => {
-    const github = githubHoldingItsAnswer();
+    const github = standInGithub.holdsItsAnswer();
     render(<TestApp at="/"/>);
     await site.pageTitled();
     await feedback.open();
@@ -155,7 +148,7 @@ describe('Feedback while a note is on its way', () => {
   });
 
   test('should free Send when the reply to a note sent before a reopening arrives', async () => {
-    const github = githubHoldingItsAnswer();
+    const github = standInGithub.holdsItsAnswer();
     render(<TestApp at="/"/>);
     await site.pageTitled();
     await feedback.open();
@@ -167,7 +160,7 @@ describe('Feedback while a note is on its way', () => {
   });
 
   test('should say in the dialog that the note was sent when GitHub answers after Feedback is reopened', async () => {
-    const github = githubHoldingItsAnswer();
+    const github = standInGithub.holdsItsAnswer();
     render(<TestApp at="/"/>);
     await site.pageTitled();
     await feedback.open();
@@ -180,7 +173,7 @@ describe('Feedback while a note is on its way', () => {
   });
 
   test('should clear the sent note from the field when GitHub answers after Feedback is reopened', async () => {
-    const github = githubHoldingItsAnswer();
+    const github = standInGithub.holdsItsAnswer();
     render(<TestApp at="/"/>);
     await site.pageTitled();
     await feedback.open();
@@ -193,7 +186,7 @@ describe('Feedback while a note is on its way', () => {
   });
 
   test('should keep a changed way to reach the reader when the reply to an earlier note arrives', async () => {
-    const github = githubHoldingItsAnswer();
+    const github = standInGithub.holdsItsAnswer();
     render(<TestApp at="/"/>);
     await site.pageTitled();
     await feedback.open();
@@ -208,7 +201,7 @@ describe('Feedback while a note is on its way', () => {
   });
 
   test('should clear the way to reach the reader with the sent note when GitHub answers after Feedback is reopened', async () => {
-    const github = githubHoldingItsAnswer();
+    const github = standInGithub.holdsItsAnswer();
     render(<TestApp at="/"/>);
     await site.pageTitled();
     await feedback.open();
@@ -222,7 +215,7 @@ describe('Feedback while a note is on its way', () => {
   });
 
   test('should make a new line on Shift and Enter, and send nothing', async () => {
-    const github = githubHoldingItsAnswer();
+    const github = standInGithub.holdsItsAnswer();
     render(<TestApp at="/"/>);
     await site.pageTitled();
     await feedback.open();
@@ -236,7 +229,7 @@ describe('Feedback while a note is on its way', () => {
   });
 
   test('should send nothing while the note is empty, and then only the note the reader writes', async () => {
-    const github = githubHoldingItsAnswer();
+    const github = standInGithub.holdsItsAnswer();
     render(<TestApp at="/"/>);
     await site.pageTitled();
     await feedback.open();
@@ -254,7 +247,7 @@ describe('Feedback while a note is on its way', () => {
   });
 
   test('should send the note on Enter in the way to reach the reader', async () => {
-    const github = githubHoldingItsAnswer();
+    const github = standInGithub.holdsItsAnswer();
     render(<TestApp at="/"/>);
     await site.pageTitled();
     await feedback.open();
@@ -268,7 +261,7 @@ describe('Feedback while a note is on its way', () => {
   });
 
   test('should send a note once on Enter on Send', async () => {
-    const github = githubHoldingItsAnswer();
+    const github = standInGithub.holdsItsAnswer();
     render(<TestApp at="/"/>);
     await site.pageTitled();
     await feedback.open();
@@ -282,7 +275,7 @@ describe('Feedback while a note is on its way', () => {
   });
 
   test('should close on Enter on Cancel, and keep the words unsent', async () => {
-    const github = githubHoldingItsAnswer();
+    const github = standInGithub.holdsItsAnswer();
     render(<TestApp at="/"/>);
     await site.pageTitled();
     await feedback.open();
@@ -300,7 +293,7 @@ describe('Feedback while a note is on its way', () => {
 
 describe('Feedback about the page', () => {
   test('should name the page in the About line once its header names it', async () => {
-    githubFindingNoThread();
+    standInGithub.findsNoThread();
     render(<TestApp at={demosAt('tables')}/>);
 
     await feedback.open();
@@ -309,7 +302,7 @@ describe('Feedback about the page', () => {
   });
 
   test('should name a part’s page in the About line by the part, not only its tab', async () => {
-    githubFindingNoThread();
+    standInGithub.findsNoThread();
     render(<TestApp at={demosAt('z-index/why-9999-still-loses')}/>);
 
     await feedback.open();
@@ -318,7 +311,7 @@ describe('Feedback about the page', () => {
   });
 
   test('should link to the Discussions page from a page with no thread yet', async () => {
-    const search = githubAnsweringThatThePageHasNoThread();
+    const search = standInGithub.tellsWhenItFindsNoThread();
     render(<TestApp at="/record/"/>);
     await site.pageTitled();
 
@@ -329,7 +322,7 @@ describe('Feedback about the page', () => {
   });
 
   test('should find the thread a demos tab already has, kept under the tab\'s own address', async () => {
-    githubHoldingAThread('Feedback: Demos Tables (/demos/tables/)');
+    standInGithub.hasAThread('Feedback: Demos Tables (/demos/tables/)');
     render(<TestApp at={demosAt('tables')}/>);
 
     await feedback.open();
@@ -338,7 +331,7 @@ describe('Feedback about the page', () => {
   });
 
   test('should find a demos tab’s own thread when the address still holds the museum the reader chose', async () => {
-    githubHoldingAThread('Feedback: Demos Tables (/demos/tables/)');
+    standInGithub.hasAThread('Feedback: Demos Tables (/demos/tables/)');
     render(<TestApp at={demosAt('tables', '?gallery-tab=harvard')}/>);
 
     await feedback.open();
@@ -348,7 +341,7 @@ describe('Feedback about the page', () => {
 
   test('should find the thread a museum already has, kept under the museum’s address from before it was renamed', async () => {
     setupAICAllArtResponse(aicArtResponse);
-    githubHoldingAThread('Feedback: Gallery (/gallery/?tab=aic)');
+    standInGithub.hasAThread('Feedback: Gallery (/gallery/?tab=aic)');
     render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic`}/>);
 
     await feedback.open();
@@ -357,7 +350,7 @@ describe('Feedback about the page', () => {
   });
   test('should find a museum’s thread from the gallery’s address written without its last slash', async () => {
     setupAICAllArtResponse(aicArtResponse);
-    githubHoldingAThread('Feedback: Gallery (/gallery/?tab=aic)');
+    standInGithub.hasAThread('Feedback: Gallery (/gallery/?tab=aic)');
     render(<TestApp at="/gallery?gallery-tab=aic"/>);
 
     await feedback.open();
@@ -368,7 +361,7 @@ describe('Feedback about the page', () => {
   test('should find the thread a piece already has, under the piece’s address as it is', async () => {
     const piece = anAICPieceResponse();
     setupAICArtPieceResponse(piece, piece.data.id);
-    githubHoldingAThread(`Feedback: A piece (/gallery/${piece.data.id}?tab=aic)`);
+    standInGithub.hasAThread(`Feedback: A piece (/gallery/${piece.data.id}?tab=aic)`);
     render(<TestApp at={`${Paths.artGallery}${piece.data.id}?gallery-tab=aic`}/>);
 
     await feedback.open();
@@ -379,7 +372,7 @@ describe('Feedback about the page', () => {
 
 describe('Feedback when GitHub refuses', () => {
   test('should say in its status line why GitHub refused a note after it closed, and keep the words', async () => {
-    const github = githubHoldingItsAnswer();
+    const github = standInGithub.holdsItsAnswer();
     render(<TestApp at="/"/>);
     await site.pageTitled();
     await feedback.open();
@@ -396,7 +389,7 @@ describe('Feedback when GitHub refuses', () => {
   });
 
   test('should say GitHub has nothing at that address when the page’s thread is gone, and keep the words', async () => {
-    githubLosingThePageThread();
+    standInGithub.losesThePageThread();
     render(<TestApp at="/"/>);
     await site.pageTitled();
     await feedback.open();
@@ -412,7 +405,7 @@ describe('Feedback when GitHub refuses', () => {
 
 describe('Feedback when GitHub refuses a note after taking one', () => {
   test('should offer Cancel again, with no link left to the first note', async () => {
-    githubTakingOneNote();
+    standInGithub.takesOneNote();
     render(<TestApp at="/"/>);
     await site.pageTitled();
     await feedback.open();
@@ -432,7 +425,7 @@ describe('Feedback when GitHub refuses a note after taking one', () => {
 
 describe('Feedback once GitHub has its note', () => {
   test('should stay open and say in its status line where the note is on GitHub', async () => {
-    const github = githubHoldingItsAnswer();
+    const github = standInGithub.holdsItsAnswer();
     render(<TestApp at="/"/>);
     await site.pageTitled();
     await feedback.open();
@@ -446,7 +439,7 @@ describe('Feedback once GitHub has its note', () => {
   });
 
   test('should say in its status line where a note sent after it closed is on GitHub', async () => {
-    const github = githubHoldingItsAnswer();
+    const github = standInGithub.holdsItsAnswer();
     render(<TestApp at="/"/>);
     await site.pageTitled();
     await feedback.open();
@@ -462,7 +455,7 @@ describe('Feedback once GitHub has its note', () => {
   });
 
   test('should say where a note is on GitHub to a reader who went Back while it was sending', async () => {
-    const github = githubHoldingItsAnswer();
+    const github = standInGithub.holdsItsAnswer();
     render(<TestApp at={demosAt('z-index')} cameFrom={demosAt('accordions')}/>);
     await site.pageTitled();
     await feedback.open();
@@ -478,7 +471,7 @@ describe('Feedback once GitHub has its note', () => {
   });
 
   test('should drop the link to a note read on another tab once Feedback has opened twice since', async () => {
-    const github = githubHoldingItsAnswer();
+    const github = standInGithub.holdsItsAnswer();
     render(<TestApp at={demosAt('tables')}/>);
     await site.pageTitled();
     await feedback.open();
@@ -499,7 +492,7 @@ describe('Feedback once GitHub has its note', () => {
   });
 
   test('should offer Close where it offered Cancel', async () => {
-    const github = githubHoldingItsAnswer();
+    const github = standInGithub.holdsItsAnswer();
     render(<TestApp at="/"/>);
     await site.pageTitled();
     await feedback.open();
