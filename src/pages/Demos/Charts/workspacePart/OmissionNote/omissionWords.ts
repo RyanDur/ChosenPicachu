@@ -11,10 +11,10 @@ const sentenceOf = (omission: DeskOmission): string => unions.caseOf(omission, {
   noneSeated: (): string => 'No chart was left, so the page shows the price line.'
 });
 
-type Omissions = {
-  said: (leftOut: readonly DeskOmission[]) => string;
+type OmissionWords = {
+  said: (omissions: readonly DeskOmission[]) => string;
 };
 
-export const omissions: Omissions = {
-  said: leftOut => leftOut.map(sentenceOf).join(' ')
+export const omissionWords: OmissionWords = {
+  said: omissions => omissions.map(sentenceOf).join(' ')
 };

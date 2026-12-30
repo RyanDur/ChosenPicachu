@@ -11,7 +11,7 @@ const sheets: readonly FrameStyleSheet[] = [
   ...siteStyleSheets, {name: 'TableBuild.css', css: tableBuildCss}, {name: 'StillTableSizing.css', css: sizingCss}
 ];
 
-export const stillFrame = {
+export const stillTableAssembly = {
   sheets,
   document: (environment: FeedSettings): string =>
     frameScaffold.document({

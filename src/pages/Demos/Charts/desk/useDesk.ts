@@ -13,7 +13,7 @@ export const useDesk = () => {
   return {
     seats,
     charts,
-    leftOut: desk.leftOut(charts),
+    omissions: desk.omissions(charts),
     absentKinds: desk.absent(seats),
     periodOf: (kind: ChartKind): Period =>
       maybe(seats.find(seat => seat.kind === kind)).map(({period}) => period).orElse(Period.hour),

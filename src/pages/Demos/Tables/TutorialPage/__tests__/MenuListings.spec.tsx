@@ -121,7 +121,7 @@ describe('the code of the part Order the rows by a measure', () => {
       ['market/lookbacks/cells.ts', `${onGitHub}/components/market/lookbacks/cells.ts`],
       ['market/lookbacks/arrangedView.ts', `${onGitHub}/components/market/lookbacks/arrangedView.ts`],
       ['components/market/marketReads.ts', `${onGitHub}/components/market/marketReads.ts`],
-      ['vanilla/tableBehavior/menus.ts', `${onGitHub}/pages/Demos/Tables/frame/vanilla/tableBehavior/menus.ts`],
+      ['vanilla/tableBehavior/sortMenus.ts', `${onGitHub}/pages/Demos/Tables/frame/vanilla/tableBehavior/sortMenus.ts`],
       ['vanilla/ordering/orderingBoot.ts', `${onGitHub}/pages/Demos/Tables/frame/vanilla/ordering/orderingBoot.ts`],
       ['frame/vanilla/dragSortable.ts', `${onGitHub}/pages/Demos/Tables/frame/vanilla/dragSortable.ts`],
       ['vanilla/tableBehavior/rows.ts', `${onGitHub}/pages/Demos/Tables/frame/vanilla/tableBehavior/rows.ts`],

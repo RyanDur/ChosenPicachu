@@ -14,7 +14,7 @@ const widthsWords: Record<Widths, string> = {sized: 'sized by what is in them', 
 type Parts = {page: Page; world: string; holder: Page | FrameLocator; shown: Locator};
 
 const frameTitle = 'the still table, in vanilla';
-const stillFrameAssemblyScript = /\/stillFrame-[^/]*\.js$/;
+const stillTableAssemblyScript = /\/stillTableAssembly-[^/]*\.js$/;
 const tableIn = (holder: Page | FrameLocator): Locator => holder.getByRole('table', {name: 'Totals by lookback'});
 
 // Firefox takes no focus inside a frame that is visibility: hidden
@@ -79,7 +79,7 @@ export const stillTables = {
       drawnInThePage: tableIn(page),
       assemblyHeld: async (): Promise<{letGo: () => void}> => {
         const held = Promise.withResolvers<void>();
-        await page.route(stillFrameAssemblyScript, async route => {
+        await page.route(stillTableAssemblyScript, async route => {
           await held.promise;
           await route.continue();
         });

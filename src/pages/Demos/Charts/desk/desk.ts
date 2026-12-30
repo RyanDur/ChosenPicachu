@@ -65,7 +65,7 @@ const dealt = (charts: string): readonly Seat[] => {
   return has(seats) ? seats : [{kind: 'price', period: Period.hour}];
 };
 
-const leftOut = (charts: string): readonly DeskOmission[] => {
+const omissions = (charts: string): readonly DeskOmission[] => {
   const {seats, omitted} = reading(charts);
   return has(omitted) && not(has(seats)) ? [...omitted, {type: 'noneSeated'}] : omitted;
 };
@@ -94,4 +94,4 @@ const atAfterRemoval = (at: number, standing: number): Maybe<number> =>
 
 const unwritten = 'price';
 
-export const desk = {unwritten, dealt, added, without, seated, periodChosen, absent, atAfterRemoval, leftOut};
+export const desk = {unwritten, dealt, added, without, seated, periodChosen, absent, atAfterRemoval, omissions};

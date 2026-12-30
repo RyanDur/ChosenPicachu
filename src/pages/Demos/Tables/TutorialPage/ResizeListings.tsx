@@ -14,7 +14,7 @@ import measuringRefSource from '@components/DragSortableTable/sortableTable/useM
 import arrangedTablePath from '@components/DragSortableTable/sortableTable/useArrangedTable.ts?path';
 import tableMeasuresPath from '@components/DragSortableTable/sortableTable/useTableMeasures.ts?path';
 import sortMenuPath from '@components/DragSortableTable/SortMenu.tsx?path';
-import byNamePath from '../frame/vanilla/tableBehavior/byName.ts?path';
+import namedSizesPath from '../frame/vanilla/tableBehavior/namedSizes.ts?path';
 import measuredTableSource from '../frame/vanilla/tableBehavior/measuredTable.ts?sample';
 import stateSource from '@components/DragSortableTable/model/tableState.ts?sample';
 import modifiersSource from '@components/modifiers.ts?sample';
@@ -85,8 +85,8 @@ const sizesTaken: Record<World, ReactNode> = {
     <PieceNote when={'Runs each time the trader focuses or presses a handle, on every arrow key, and when a link ' +
       'brings shares.'}>The script measures the table when it needs the
       sizes. <code className="monospaced">of</code> takes the headers in the order they stand and asks each for its
-      sizes: the header and its buttons. <code className="monospaced">byName</code> files each answer under its column’s
-      name. <code className="monospaced">controls</code> tells the two buttons apart by the handle’s <code
+      sizes: the header and its buttons. <code className="monospaced">namedSizes</code> files each answer under its
+      column’s name. <code className="monospaced">controls</code> tells the two buttons apart by the handle’s <code
         className="monospaced">data-resize-handle</code> attribute. <code className="monospaced">firstCellUnder</code> finds the cell under a header in the first row of the body, and <code className="monospaced">grippedCellUnder</code> looks in it for the grip that moves the row. A column without a grip has nothing written for it, and counts 0. The answer has the sizes the arithmetic reads
       from the React world’s measures store, so both worlds share the arithmetic that follows.</PieceNote>
   </li>
@@ -425,7 +425,7 @@ const workingCode: Record<World, readonly string[]> = {
     sortMenuPath, resizeDispatchSource.path, useResizeDispatchPath, keptSharesSource.path, columnSharesHookPath,
     shareTraversalPath, columnSharesPath, widenedColumnsTablePath, tableBuildPath, draggableColumnPath,
     columnSource.path, looksSource.path, tableCss.path, tableBuildCssPath],
-  vanilla: [...sharedCode, frameResizeHandleSource.path, byNamePath, measuredTableSource.path,
+  vanilla: [...sharedCode, frameResizeHandleSource.path, namedSizesPath, measuredTableSource.path,
     frameColumnWidthsSource.path, wirePartsPath,
     dragSortableSource.path, framedSharesSource.path, chosenSharesPath, columnsResizedMessagePath,
     sharesForgottenMessagePath, columnSharesPath, tableBuildPath, tableFramePath, columnSharesHookPath, tableCss.path,

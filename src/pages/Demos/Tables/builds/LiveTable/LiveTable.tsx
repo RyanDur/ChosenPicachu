@@ -2,7 +2,7 @@ import {FC} from 'react';
 import {DirectionWord} from '../DirectionWord';
 import {useTableSnapshot} from '../StillTable';
 import '../TableBuild.css';
-import '../Ticking.css';
+import '../TickedCell.css';
 
 export const LiveTable: FC = () => {
   const {rows, busy} = useTableSnapshot();

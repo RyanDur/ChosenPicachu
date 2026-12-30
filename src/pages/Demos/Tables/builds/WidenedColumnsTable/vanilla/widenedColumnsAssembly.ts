@@ -3,7 +3,7 @@ import menuCss from '@components/Menu/Menu.css?frame';
 import {FeedSettings} from '@components/market';
 import tableBuildCss from '../../TableBuild.css?frame';
 import widenedCss from '../WidenedColumnsTable.css?frame';
-import tickingCss from '../../Ticking.css?frame';
+import tickedCellCss from '../../TickedCell.css?frame';
 import widenedColumnsJs from './widenedColumns.main.ts?frame';
 import widenedColumnsHtml from './widened-columns-table.html?raw';
 import {FrameStyleSheet, siteStyleSheets} from '../../../frame/siteStyleSheets';
@@ -18,7 +18,7 @@ const sheets: readonly FrameStyleSheet[] = [
   {name: 'Menu.css', css: menuCss},
   {name: 'TableBuild.css', css: tableBuildCss},
   {name: 'WidenedColumnsTable.css', css: widenedCss},
-  {name: 'Ticking.css', css: tickingCss}
+  {name: 'TickedCell.css', css: tickedCellCss}
 ];
 
 export const widenedColumnsAssembly = {

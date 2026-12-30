@@ -6,7 +6,7 @@ import {useDragSortDispatch} from './useDragSortDispatch';
 import {Grip} from './Grip';
 import {dropTarget} from '../dropTarget';
 import './SortableItem.css';
-import '../../../LeftBehind.css';
+import '../../../LeftBehindItem.css';
 
 type Props = Omit<ComponentProps<'li'>, 'onDragOver'> & {
   item: string;
