@@ -6,7 +6,7 @@ const opener = (): Promise<HTMLElement> => screen.findByRole('button', {name: /^
 
 const menuIfOpen = (): HTMLElement | null => screen.queryByRole('region', {name: 'Clock'});
 
-const clockControl = (role: string, name: string): HTMLElement =>
+const inClockMenu = (role: string, name: string): HTMLElement =>
   within(screen.getByRole('region', {name: 'Clock'})).getByRole(role, {name});
 
 const opens = async (): Promise<void> => {
@@ -19,16 +19,16 @@ const onceOpen = async (act: () => Promise<void>): Promise<void> => {
   await act();
 };
 
-const startingWithField = (): HTMLElement => clockControl('spinbutton', 'Each player starts with');
+const startingWithField = (): HTMLElement => inClockMenu('spinbutton', 'Each player starts with');
 
 const types = (label: string, typed: string): Promise<void> => onceOpen(async () => {
-  const field = clockControl('spinbutton', label);
+  const field = inClockMenu('spinbutton', label);
   await userEvent.clear(field);
   await userEvent.type(field, typed);
 });
 
 const picks = (label: string, option: string): Promise<void> =>
-  onceOpen(() => userEvent.selectOptions(clockControl('combobox', label), option));
+  onceOpen(() => userEvent.selectOptions(inClockMenu('combobox', label), option));
 
 const deletesDigits = (count: number): Promise<void> =>
   onceOpen(() => userEvent.type(startingWithField(), '{Backspace}'.repeat(count)));
@@ -43,16 +43,16 @@ const goesBackWhileTyping = async (): Promise<void> => {
 export const clockChoice = {
   opener,
   opens,
-  title: (): HTMLElement => clockControl('heading', 'Clock'),
+  title: (): HTMLElement => inClockMenu('heading', 'Clock'),
   ofKind: (kind: 'no clock' | 'whole game' | 'each move'): Promise<void> =>
-    onceOpen(() => userEvent.click(clockControl('radio', kind))),
+    onceOpen(() => userEvent.click(inClockMenu('radio', kind))),
   startingWith: (typed: string): Promise<void> => types('Each player starts with', typed),
   startingWithField,
   empties: (): Promise<void> => onceOpen(() => userEvent.clear(startingWithField())),
   deletesDigit: (): Promise<void> => deletesDigits(1),
   deletesDigits,
   typesOn: (typed: string): Promise<void> => onceOpen(() => userEvent.type(startingWithField(), typed)),
-  addsNothing: (): Promise<void> => onceOpen(() => userEvent.clear(clockControl('spinbutton', 'Added after each move'))),
+  addsNothing: (): Promise<void> => onceOpen(() => userEvent.clear(inClockMenu('spinbutton', 'Added after each move'))),
   goesBackWhileTyping,
   leavesField: (): Promise<void> => userEvent.tab(),
   startingWithSeconds: (seconds: string): Promise<void> => picks('Each player starts with', seconds),
