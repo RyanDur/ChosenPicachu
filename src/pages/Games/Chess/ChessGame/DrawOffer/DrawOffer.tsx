@@ -1,10 +1,12 @@
 import {FC} from 'react';
 import {useChessGame} from '../../game';
+import {useGameFocus} from '../../game/gameFocus';
 import {gameWords} from '../../gameWords';
 import './DrawOffer.css';
 
 export const DrawOffer: FC = () => {
-  const {kind, draw, region} = useChessGame();
+  const {kind, draw} = useChessGame();
+  const {region} = useGameFocus();
   const answers = (answer: () => void) => (): void => {
     answer();
     region.takesFocus();

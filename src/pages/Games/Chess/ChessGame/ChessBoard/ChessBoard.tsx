@@ -6,6 +6,7 @@ import {Square, squares} from '@components/chess';
 import {gameChange, Offer} from '@components/chess/game';
 import {pieces, Side} from '@components/chess/pieces';
 import {useChessGame} from '../../game';
+import {useGameFocus} from '../../game/gameFocus';
 import {arrowSteps} from './arrowSteps';
 import {gameKind} from '../../gameKind';
 import {pieceLook, squareLook} from '../../boardLook';
@@ -22,7 +23,8 @@ const offerLook: Readonly<Record<Offer, string>> = {
 const turnedLook: Readonly<Record<Side, string>> = {white: 'white-at-the-bottom', black: 'black-at-the-bottom'};
 
 export const ChessBoard: FC = () => {
-  const {kind, played, reading, hasCaughtUp, pieceSlid, focusOnBoard, dispatch} = useChessGame();
+  const {kind, played, reading, hasCaughtUp, pieceSlid, dispatch} = useChessGame();
+  const {focusOnBoard} = useGameFocus();
   const {place} = played;
   const playedHere = gameKind.isPlayedHere(kind);
   const mayMove = gameKind.mayMove(kind, reading, hasCaughtUp);

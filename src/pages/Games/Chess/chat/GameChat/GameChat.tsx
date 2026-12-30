@@ -2,7 +2,7 @@ import {FC} from 'react';
 import {has, is, maybe, not} from '@ryandur/sand';
 import {classes} from '@components';
 import {Chat, MissingLinesReason} from '@components/lichess/followedGame';
-import {useChessGame} from '../../game';
+import {useGameFocus} from '../../game/gameFocus';
 import {ChatForm} from './ChatForm';
 import {useGameChat} from '../useGameChat';
 import './GameChat.css';
@@ -29,7 +29,7 @@ const elsewhere = 'New lines arrive in the other tab where this game is open.';
 
 export const GameChat: FC = () => {
   const {hasField, isFollowedInAnotherTab, whenItCanBeRead} = useGameChat();
-  const {chatHeading} = useChessGame();
+  const {chatHeading} = useGameFocus();
   return whenItCanBeRead(({opponent, lines, missing, isNotReadYet}) =>
     <section className="game-chat card club-outlined rounded-corners" aria-labelledby="chess-chat-name">
       <h3 ref={chatHeading.keeps} id="chess-chat-name" className="serif-heading" tabIndex={-1}>Chat</h3>
