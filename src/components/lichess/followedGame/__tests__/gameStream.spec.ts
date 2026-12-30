@@ -12,11 +12,11 @@ import {minuteOfRest, requests} from '../../requestQueue';
 
 const lichess = 'https://lichess.test';
 
-type ReadsChat = () => Result.Async<readonly NamedLine[], 'withheld'>;
+type ChatReader = () => Result.Async<readonly NamedLine[], 'withheld'>;
 
-const withheld: ReadsChat = () => asyncFailure('withheld');
+const withheld: ChatReader = () => asyncFailure('withheld');
 
-const notYetAnswered: ReadsChat = () =>
+const notYetAnswered: ChatReader = () =>
   asyncResult(new Promise<readonly NamedLine[]>(() => undefined)).or(() => withheld());
 
 const follows = (rest = minuteOfRest(), readsChat = notYetAnswered) => {
@@ -555,7 +555,7 @@ describe('following a game on Lichess', () => {
   describe('what is said in it', () => {
     const saysBefore = (...lines: readonly NamedLine[]) => {
       const asked: string[] = [];
-      const readsChat: ReadsChat = () => {
+      const readsChat: ChatReader = () => {
         asked.push('asked');
         return asyncSuccess(lines);
       };
@@ -566,7 +566,7 @@ describe('following a game on Lichess', () => {
 
     const chatIn = (news: readonly GameNews[]): readonly GameNews[] => news.filter(({type}) => type === 'chat');
 
-    const opensAgainstAPerson = async (readsChat: ReadsChat, told: Parameters<typeof lichessGame.full>[1] = {}) => {
+    const opensAgainstAPerson = async (readsChat: ChatReader, told: Parameters<typeof lichessGame.full>[1] = {}) => {
       const streams = lichessGame.streamsAt(lichess);
       const {news, stops} = follows(minuteOfRest(), readsChat);
       const stream = await streams.opens(1);

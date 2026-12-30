@@ -1,13 +1,13 @@
 import {describe, expect, test} from 'vitest';
 import {actions} from '@components/store';
 
-type Counting =
+type CountAction =
   | {readonly type: 'added'; readonly by: number; readonly note?: string}
   | {readonly type: 'cleared'}
   | {readonly type: 'told'; readonly note?: string}
   | {readonly type: 'paused' | 'resumed'; readonly at: number};
 
-const change = actions.creatorsOf<Counting>();
+const change = actions.creatorsOf<CountAction>();
 
 describe('an action creator made from an action’s type', () => {
   test('should build the action from its fields', () => {

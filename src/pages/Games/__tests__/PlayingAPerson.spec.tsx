@@ -1,7 +1,7 @@
 import {waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
 import {environment} from '@transport';
-import {lichessGame, listedGames} from '@components/lichess/__test_support';
+import {GameFields, lichessGame, listedGames} from '@components/lichess/__test_support';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
 import {chessDashboard} from '../Chess/ChessClub/ChessDashboard/__test_support/chessDashboard';
 import {keptGames} from '../Chess/keptGames';
@@ -13,9 +13,7 @@ const board = `${Paths.games}?games-board=Xe0KZgVJ#chess-game`;
 
 const oneMoveEach = 'e2e4 e7e5';
 
-type Seated = Parameters<typeof lichessGame.full>[1];
-
-const opensTheBoard = async (moves: string, seated: Seated = {}) => {
+const opensTheBoard = async (moves: string, seated: GameFields = {}) => {
   const browser = signIn.siteBrowser();
   signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_madeUp');
   const streams = lichessGame.streamsAt(lichess);

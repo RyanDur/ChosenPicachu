@@ -2,9 +2,9 @@ import {maybe} from '@ryandur/sand';
 import {onTestFinished} from 'vitest';
 import {server} from './server';
 
-type Picked = (request: URL) => string | null;
+type RequestReader = (request: URL) => string | null;
 
-const notedOn = (moment: 'request:start' | 'response:mocked') => (picked: Picked): readonly string[] => {
+const notedOn = (moment: 'request:start' | 'response:mocked') => (picked: RequestReader): readonly string[] => {
   const notes: string[] = [];
   const note = ({request}: {request: Request}): void => {
     maybe(picked(new URL(request.url))).map(pick => notes.push(pick));

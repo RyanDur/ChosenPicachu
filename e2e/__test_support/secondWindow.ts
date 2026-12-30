@@ -1,9 +1,9 @@
 import type {Locator, Page} from '@playwright/test';
 
-type Told = {readonly widths: 'sized' | 'dealt'; readonly numbers: 'market' | 'set-1' | 'set-2' | 'set-3'};
+type TableChoices = {readonly widths: 'sized' | 'dealt'; readonly numbers: 'market' | 'set-1' | 'set-2' | 'set-3'};
 
 export const secondWindow = (page: Page) => ({
-  tells: async (frame: Locator, chose: Told): Promise<void> => {
+  tells: async (frame: Locator, chose: TableChoices): Promise<void> => {
     const title = await frame.getAttribute('title');
     const [other] = await Promise.all([page.waitForEvent('popup'), page.evaluate(() => {
       window.open('');

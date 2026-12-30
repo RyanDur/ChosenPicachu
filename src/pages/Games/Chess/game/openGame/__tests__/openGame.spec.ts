@@ -5,13 +5,15 @@ import {draws} from '../../draws';
 import {openGame} from '../openGame';
 import {openGameChange} from '../openGameChange';
 
-type Moves = Game['moves'];
+type GameMoves = Game['moves'];
 
-type Plays = Parameters<typeof openGame>[0]['plays'];
+type MoveSender = Parameters<typeof openGame>[0]['plays'];
 
 describe('an open game', () => {
   const opened = () => {
-    const written = store<readonly Moves[], Moves>({slice: {initial: [], reduce: (all, moves) => [...all, moves]}});
+    const written = store<readonly GameMoves[], GameMoves>({
+      slice: {initial: [], reduce: (all, moves) => [...all, moves]}
+    });
     const open = openGame({
       opened: game.start,
       isKept: false,
@@ -74,8 +76,10 @@ describe('an open game on Lichess', () => {
   const kingsPawn = {from: 'e2', to: 'e4'} as const;
   const knight = {from: 'g8', to: 'f6'} as const;
 
-  const opened = (plays: Plays = () => asyncSuccess(undefined)) => {
-    const written = store<readonly Moves[], Moves>({slice: {initial: [], reduce: (all, moves) => [...all, moves]}});
+  const opened = (plays: MoveSender = () => asyncSuccess(undefined)) => {
+    const written = store<readonly GameMoves[], GameMoves>({
+      slice: {initial: [], reduce: (all, moves) => [...all, moves]}
+    });
     const open = openGame({
       opened: game.start,
       isKept: true,
@@ -145,7 +149,7 @@ describe('an open game on Lichess', () => {
 });
 
 describe('a pawn on the last row of an open game on Lichess', () => {
-  const before: Moves = [
+  const before: GameMoves = [
     {from: 'a2', to: 'a4'}, {from: 'b7', to: 'b5'}, {from: 'a4', to: 'b5'}, {from: 'a7', to: 'a6'},
     {from: 'b5', to: 'a6'}, {from: 'c8', to: 'b7'}, {from: 'a6', to: 'b7'}, {from: 'b8', to: 'c6'}
   ];

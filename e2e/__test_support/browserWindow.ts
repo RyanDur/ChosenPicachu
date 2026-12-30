@@ -6,16 +6,16 @@ const aPixelOffTheMiddle = 2;
 
 const besideAnEdge = 24;
 
-type Sits<Edge> = Edge | 'middle' | 'neither';
+type EdgePlace<Edge> = Edge | 'middle' | 'neither';
 
-const sits = <Edge extends string>(first: Edge, last: Edge, toTheFirst: number, toTheLast: number): Sits<Edge> => {
+const sits = <Edge extends string>(first: Edge, last: Edge, toTheFirst: number, toTheLast: number): EdgePlace<Edge> => {
   if (Math.round(Math.min(toTheFirst, toTheLast)) < 0) return 'neither';
   if (Math.abs(toTheFirst - toTheLast) <= aPixelOffTheMiddle) return 'middle';
   if (toTheFirst <= besideAnEdge) return first;
   return toTheLast <= besideAnEdge ? last : 'neither';
 };
 
-type Place = {down: Sits<'top' | 'bottom'>; across: Sits<'left' | 'right'>};
+type Place = {down: EdgePlace<'top' | 'bottom'>; across: EdgePlace<'left' | 'right'>};
 
 const heightOf = (page: Page): number => maybe(page.viewportSize()).map(({height}) => height).orElse(0);
 

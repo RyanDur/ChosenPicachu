@@ -2,9 +2,9 @@ import {waitFor} from '@testing-library/react';
 import {http, HttpResponse, PathParams} from 'msw';
 import {server} from '@__test_support/server';
 
-type Sent = {readonly params: PathParams; readonly form: string};
+type SentForm = {readonly params: PathParams; readonly form: string};
 
-const holds = (address: string, heardIn: (sent: Sent) => string) => {
+const holds = (address: string, heardIn: (sent: SentForm) => string) => {
   const sent: string[] = [];
   const forms: string[] = [];
   const answers: ((answer: Response) => void)[] = [];

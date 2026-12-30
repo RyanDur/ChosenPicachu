@@ -10,7 +10,7 @@ import {stepToNewOrder} from './stepToNewOrder';
 import type {Point} from './point';
 import {middleOf} from './middleOf';
 
-type HeldOver = {
+type HoveringItem = {
   readonly carryBack: () => Promise<void>;
   readonly letGoBesideTheItems: () => Promise<void>;
   readonly letGo: () => Promise<void>;
@@ -33,7 +33,7 @@ export const threeItemsFigure = (page: Page, name: ExhibitName) => {
   const eventsSent = theFigure.getByRole('paragraph').filter({hasText: /^Events the browser sent/});
   const middleOfItem = async (item: Locator): Promise<Point> => middleOf(await boxOf(item, 'the item never stood'));
 
-  const holdAcross = async (item: string, onto: string): Promise<HeldOver> => {
+  const holdAcross = async (item: string, onto: string): Promise<HoveringItem> => {
     // the pre-render draws the figure for the default choice, and hydration redraws it for the address's choice
     await siteFrame(page).hydrated();
     await theFigure.scrollIntoViewIfNeeded();
@@ -77,7 +77,7 @@ export const threeItemsFigure = (page: Page, name: ExhibitName) => {
     named: itemNamed,
     atRest: (): Promise<boolean> => dragReadings.itemsAtRest(theList),
     holdAcross,
-    holdOver: async (item: string, onto: string): Promise<HeldOver> => {
+    holdOver: async (item: string, onto: string): Promise<HoveringItem> => {
       const held = await holdAcross(item, onto);
       await expect(eventsSent).toContainText(`dragover on ${onto}`);
       return held;

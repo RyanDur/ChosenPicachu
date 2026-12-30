@@ -4,7 +4,7 @@ import {Paths} from '@navigation';
 import {environment} from '@transport';
 import {heldClock} from '@__test_support/heldClock';
 import {outdatedTab} from '@__test_support/outdatedTab';
-import {lichessGame} from '@components/lichess/__test_support';
+import {GameFields, lichessGame} from '@components/lichess/__test_support';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
 import {drawOffer} from '../Chess/ChessGame/DrawOffer/__test_support/drawOffer';
 import {signIn} from '../Chess/seat/__test_support/signIn';
@@ -34,9 +34,7 @@ const keptAfterOneMoveEach: KeptGame = {
   owner: 'Ryan_D', moves: [{from: 'e2', to: 'e4'}, {from: 'e7', to: 'e5'}]
 };
 
-type Seated = Parameters<typeof lichessGame.full>[1];
-
-const opensTheBoard = async (moves = oneMoveEach, seated: Seated = {}) => {
+const opensTheBoard = async (moves = oneMoveEach, seated: GameFields = {}) => {
   const browser = signIn.siteBrowser();
   signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_madeUp');
   const streams = lichessGame.streamsAt(lichess);
@@ -49,13 +47,13 @@ const opensTheBoard = async (moves = oneMoveEach, seated: Seated = {}) => {
   return {streams, stream, answering};
 };
 
-const offersADraw = async (seated: Seated = {}) => {
+const offersADraw = async (seated: GameFields = {}) => {
   const opened = await opensTheBoard(oneMoveEach, seated);
   await chessGame.chooseFromTheMenu('Offer a draw');
   return opened;
 };
 
-const waitsForThem = async (seated: Seated = {}) => {
+const waitsForThem = async (seated: GameFields = {}) => {
   const opened = await offersADraw(seated);
   await opened.answering.takes();
   opened.stream.sends(lichessGame.offersADraw(oneMoveEach, 'white'));

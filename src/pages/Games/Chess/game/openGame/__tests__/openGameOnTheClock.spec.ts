@@ -7,13 +7,13 @@ import {openGameChange} from '../openGameChange';
 
 const oneMinute = 60_000;
 
-type Kept = {readonly moves: number; readonly timeLeft?: TimeLeft};
+type KeptClock = {readonly moves: number; readonly timeLeft?: TimeLeft};
 
-const keptWith = (moves: number, timeLeft?: TimeLeft): Kept => ({moves, timeLeft});
+const keptWith = (moves: number, timeLeft?: TimeLeft): KeptClock => ({moves, timeLeft});
 
 const opened = ({secondsAdded = 0, left = {white: oneMinute, black: oneMinute}} = {}) => {
   const time = store<number, number>({slice: {initial: 0, reduce: (now, milliseconds) => now + milliseconds}});
-  const written = store<readonly Kept[], Kept>({slice: {initial: [], reduce: (all, kept) => [...all, kept]}});
+  const written = store<readonly KeptClock[], KeptClock>({slice: {initial: [], reduce: (all, kept) => [...all, kept]}});
   const open = openGame({
     opened: game.start,
     isKept: false,
@@ -236,7 +236,9 @@ describe('an open game on Lichess’s clock', () => {
   });
 
   test('should leave the times to Lichess when the page is hidden', () => {
-    const written = store<readonly Kept[], Kept>({slice: {initial: [], reduce: (all, kept) => [...all, kept]}});
+    const written = store<readonly KeptClock[], KeptClock>({
+      slice: {initial: [], reduce: (all, kept) => [...all, kept]}
+    });
     const open = openGame({
       opened: game.comeBackTo({
         moves: [{from: 'e2', to: 'e4'}, {from: 'e7', to: 'e5'}], judge: 'server'

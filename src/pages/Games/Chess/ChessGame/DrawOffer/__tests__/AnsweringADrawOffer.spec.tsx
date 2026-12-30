@@ -3,7 +3,7 @@ import {millisecondsInSecond} from 'date-fns/constants';
 import {Paths} from '@navigation';
 import {environment} from '@transport';
 import {heldClock} from '@__test_support/heldClock';
-import {lichessGame} from '@components/lichess/__test_support';
+import {GameFields, lichessGame} from '@components/lichess/__test_support';
 import {chessGame} from '../../__test_support/chessGame';
 import {drawOffer} from '../__test_support/drawOffer';
 import {signIn} from '../../../seat/__test_support/signIn';
@@ -20,9 +20,7 @@ const behind = 'Lichess stopped answering, so this board may be behind. Trying a
 
 const afterTheKnight = `${oneMoveEach} g1f3`;
 
-type Seated = Parameters<typeof lichessGame.full>[1];
-
-const opensTheBoard = async (seated: Seated = {}, at = board) => {
+const opensTheBoard = async (seated: GameFields = {}, at = board) => {
   const browser = signIn.siteBrowser();
   signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_madeUp');
   const streams = lichessGame.streamsAt(lichess);
@@ -35,7 +33,7 @@ const opensTheBoard = async (seated: Seated = {}, at = board) => {
   return {streams, stream, moving, answering};
 };
 
-const isOfferedADraw = async (seated: Seated = {}, at = board) => {
+const isOfferedADraw = async (seated: GameFields = {}, at = board) => {
   const opened = await opensTheBoard(seated, at);
   opened.stream.sends(lichessGame.offersADraw(oneMoveEach, 'black'));
   await waitFor(async () => expect(await drawOffer.saidOnTheCard()).not.toHaveLength(0));
