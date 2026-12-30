@@ -2,7 +2,7 @@ import {readFileSync} from 'node:fs';
 import {maybe} from '@ryandur/sand';
 import {describe, expect, it} from 'vitest';
 import {customMedia} from '../customMedia.mjs';
-import {cssForSiteBrowsers} from '../frameCss.cjs';
+import {cssForSiteBrowsers} from '../cssForSiteBrowsers.cjs';
 
 const phone = maybe(/@custom-media --phone ([^;]+);/.exec(readFileSync(customMedia.definedIn, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '')))
   .map(([, query]) => query).orElse('');
