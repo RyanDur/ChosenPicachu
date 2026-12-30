@@ -107,7 +107,6 @@ const ruleLocation = ((): Drawing<'wide' | 'stacked'> => {
   const wordIn = (surface: Box): Point => ({x: surface.x + surface.width - 66, y: surface.y + inset});
   const rightMiddle = ({x, y, width, height}: Box): Point => ({x: x + width, y: y + height / 2});
   const leftMiddle = ({x, y, height}: Box): Point => ({x, y: y + height / 2});
-  const topMiddle = ({x, y, width}: Box): Point => ({x: x + width / 2, y});
 
   const styles = tree(6, 6);
   const wideComponent = component(252, 6, false);
@@ -119,8 +118,8 @@ const ruleLocation = ((): Drawing<'wide' | 'stacked'> => {
   const stackedComponent = component(6, 450, true);
   const stacked: Box[] = [...styles.boxes, ...stackedComponent.boxes];
   const stackedArrow: ArrowPoints = {
-    from: rightMiddle(styles.surface), to: topMiddle(stackedComponent.sortMenu),
-    word: {x: 132, y: 439}
+    from: rightMiddle(styles.surface), to: rightMiddle(stackedComponent.sortMenu),
+    word: {x: 168, y: 439}
   };
 
   const drawnBox = (box: Box): string =>
