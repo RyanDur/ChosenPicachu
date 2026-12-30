@@ -1,22 +1,24 @@
-import {format} from 'date-fns';
-import {millisecondsInHour, millisecondsInMinute} from 'date-fns/constants';
-import {readerZone} from '@__test_support/readerZone';
+import {timeLengths} from '@components/dates';
+import {zonedTime} from '@components/dates/zonedTime';
 import {Period} from '@components/market/candles';
 import {periodDisplay} from '../periodDisplay';
 
 const every = (count: number, stepMilliseconds: number, from: string): number[] =>
   Array.from({length: count}, (_, index) => Date.parse(from) + index * stepMilliseconds);
 
-const ticksShown = (period: Period, times: readonly number[]): string[] =>
-  periodDisplay.ticks[period](times).map(at => format(at, 'MMM d HH:mm'));
+const {millisecondsInHour, millisecondsInMinute} = timeLengths;
+
+const ticksIn = (timeZone: string) => (period: Period, times: readonly number[]): string[] =>
+  periodDisplay.ticks[period](times, timeZone)
+    .map(at => `${zonedTime.monthAndDay(at, timeZone)} ${zonedTime.hourAndMinute(at, timeZone)}`);
 
 describe('the hour', () => {
   test('has no ticks in an empty window', () => {
-    expect(ticksShown(Period.hour, [])).toEqual([]);
+    expect(ticksIn('UTC')(Period.hour, [])).toEqual([]);
   });
 
   describe('five and a half hours ahead of UTC', () => {
-    readerZone.setTo('Asia/Kolkata');
+    const ticksShown = ticksIn('Asia/Kolkata');
 
     test('ticks every ten minutes of the reader\'s clock', () => {
       expect(ticksShown(Period.hour, every(60, millisecondsInMinute, '2023-11-14T21:00:00Z'))).toEqual([
@@ -32,7 +34,7 @@ describe('the hour', () => {
   });
 
   describe('five and three quarter hours ahead of UTC', () => {
-    readerZone.setTo('Asia/Kathmandu');
+    const ticksShown = ticksIn('Asia/Kathmandu');
 
     test('ticks the reader\'s tens of minutes, not UTC\'s', () => {
       expect(ticksShown(Period.hour, every(60, millisecondsInMinute, '2023-11-14T21:00:00Z'))).toEqual([
@@ -42,7 +44,7 @@ describe('the hour', () => {
   });
 
   describe('five hours behind UTC', () => {
-    readerZone.setTo('America/New_York');
+    const ticksShown = ticksIn('America/New_York');
 
     test('ticks each pass of the hour that falls back', () => {
       expect(ticksShown(Period.hour, every(60, millisecondsInMinute, '2023-11-05T05:30:00Z'))).toEqual([
@@ -54,11 +56,11 @@ describe('the hour', () => {
 
 describe('the day', () => {
   test('has no ticks in an empty window', () => {
-    expect(ticksShown(Period.day, [])).toEqual([]);
+    expect(ticksIn('UTC')(Period.day, [])).toEqual([]);
   });
 
   describe('five hours behind UTC', () => {
-    readerZone.setTo('America/New_York');
+    const ticksShown = ticksIn('America/New_York');
 
     test('ticks every fourth hour of the reader\'s day, on the hour', () => {
       expect(ticksShown(Period.day, every(24, millisecondsInHour, '2023-11-14T21:00:00Z'))).toEqual([
@@ -78,7 +80,7 @@ describe('the day', () => {
   });
 
   describe('five and a half hours ahead of UTC', () => {
-    readerZone.setTo('Asia/Kolkata');
+    const ticksShown = ticksIn('Asia/Kolkata');
 
     test('ticks the reader\'s hours where no candle starts', () => {
       expect(ticksShown(Period.day, every(24, millisecondsInHour, '2023-11-14T21:00:00Z'))).toEqual([
@@ -88,7 +90,7 @@ describe('the day', () => {
   });
 
   describe('where the clocks move half an hour', () => {
-    readerZone.setTo('Australia/Lord_Howe');
+    const ticksShown = ticksIn('Australia/Lord_Howe');
 
     test('ticks on the hour after the clocks jump forward', () => {
       expect(ticksShown(Period.day, every(8, millisecondsInHour, '2023-09-30T13:30:00Z')))
@@ -106,11 +108,11 @@ describe('the week', () => {
   const quarterDay = 6 * millisecondsInHour;
 
   test('has no ticks in an empty window', () => {
-    expect(ticksShown(Period.week, [])).toEqual([]);
+    expect(ticksIn('UTC')(Period.week, [])).toEqual([]);
   });
 
   describe('five hours behind UTC', () => {
-    readerZone.setTo('America/New_York');
+    const ticksShown = ticksIn('America/New_York');
 
     test('ticks every second midnight of the reader\'s calendar', () => {
       expect(ticksShown(Period.week, every(28, quarterDay, '2023-11-15T00:00:00Z')))
@@ -124,7 +126,7 @@ describe('the week', () => {
   });
 
   describe('five and a half hours ahead of UTC', () => {
-    readerZone.setTo('Asia/Kolkata');
+    const ticksShown = ticksIn('Asia/Kolkata');
 
     test('ticks the reader\'s midnights where no candle starts', () => {
       expect(ticksShown(Period.week, every(28, quarterDay, '2023-11-15T00:00:00Z')))
@@ -133,7 +135,7 @@ describe('the week', () => {
   });
 
   describe('where the clocks jump forward at midnight', () => {
-    readerZone.setTo('America/Havana');
+    const ticksShown = ticksIn('America/Havana');
 
     test('ticks the start of each day, at midnight again once the jump has passed', () => {
       expect(ticksShown(Period.week, every(28, quarterDay, '2023-03-10T05:00:00Z')))

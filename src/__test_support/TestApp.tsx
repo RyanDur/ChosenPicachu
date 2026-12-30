@@ -16,6 +16,7 @@ import {arrival, ArrivalContext} from '@navigation/arrival';
 import {SettledCheckContext, settledIn} from '@navigation/settledCheck';
 import {PageFocusContext} from '@page';
 import {PagePaintsContext} from '@page/pagePaints';
+import {PageTime, pageTime, PageTimeContext} from '@page/pageTime';
 import {PageContext} from '@page/pageWindow';
 import {SiteProviders} from '../SiteProviders';
 import {Opener, RoomModule, roomsOpenedBy, siteHolding} from '../routes';
@@ -32,7 +33,10 @@ type Props = PropsWithChildren<{
   readonly environment?: Partial<Environment>;
   readonly pageHasFocus?: () => boolean;
   readonly page?: Tab;
+  readonly time?: PageTime;
 }>;
+
+const timeInUTC = pageTime.from({now: () => Date.now(), timeZone: 'UTC'});
 
 const Probes: FC<{backable: boolean; page: Tab}> = ({backable, page}) => {
   const {pathname, search, hash} = useLocation();
@@ -85,7 +89,8 @@ const routesAt = (at: string, children: ReactNode): RouteObject[] =>
       .orElse([{path: pathOf(at), element: children}]);
 
 export const TestApp: FC<Props> = ({
-  at = '/', cameFrom, feed, environment: overrides = {}, pageHasFocus = () => document.hasFocus(), page: given, children
+  at = '/', cameFrom, feed, environment: overrides = {}, pageHasFocus = () => document.hasFocus(), page: given,
+  time = timeInUTC, children
 }) => {
   const [page] = useState(() => openedAt(maybe(given).orElse(freshBrowser().tab()), at));
   const backable = has(cameFrom);
@@ -110,11 +115,13 @@ export const TestApp: FC<Props> = ({
         <ArrivalContext.Provider value={arrived}>
           <PageFocusContext.Provider value={pageHasFocus}>
             <PagePaintsContext.Provider value={window}>
-              <PageContext.Provider value={page}>
-                <SettledCheckContext.Provider value={settledAt}>
-                  <RouterProvider router={memory} useTransitions={false} onError={report}/>
-                </SettledCheckContext.Provider>
-              </PageContext.Provider>
+              <PageTimeContext.Provider value={time}>
+                <PageContext.Provider value={page}>
+                  <SettledCheckContext.Provider value={settledAt}>
+                    <RouterProvider router={memory} useTransitions={false} onError={report}/>
+                  </SettledCheckContext.Provider>
+                </PageContext.Provider>
+              </PageTimeContext.Provider>
             </PagePaintsContext.Provider>
           </PageFocusContext.Provider>
         </ArrivalContext.Provider>

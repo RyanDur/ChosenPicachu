@@ -6,6 +6,7 @@ import {Arrival, arrival, ArrivalContext} from '@navigation/arrival';
 import {SettledCheckContext, settledIn} from '@navigation/settledCheck';
 import {LastHistoryStepContext, PageFocusContext} from '@page';
 import {PagePaintsContext} from '@page/pagePaints';
+import {pageTime, PageTimeContext} from '@page/pageTime';
 import {PageContext} from '@page/pageWindow';
 import {Site} from './Site';
 
@@ -20,6 +21,7 @@ const lastHistoryStepReduce = reducers.from<NavigationType, PageMoved>({
 });
 
 const pageHasFocus = (): boolean => document.hasFocus();
+const readerTime = pageTime.from({now: () => Date.now(), timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone});
 const logError = (error: unknown): void => console.error(error);
 
 const RoutedSite: FC<RoutedSiteProps> = ({router, arrived}) => {
@@ -31,13 +33,15 @@ const RoutedSite: FC<RoutedSiteProps> = ({router, arrived}) => {
   return <LastHistoryStepContext.Provider value={lastHistoryStep}><Site><ArrivalContext.Provider value={arrived}>
     <PageFocusContext.Provider value={pageHasFocus}>
       <PagePaintsContext.Provider value={window}>
-        <PageContext.Provider value={window}>
-          <SettledCheckContext.Provider value={settledAt}>
-            {/* every update a live feed sends throws away a move drawn in a transition,
-              so a busy page could hold the old one for seconds */}
-            <RouterProvider router={router} useTransitions={false} onError={logError}/>
-          </SettledCheckContext.Provider>
-        </PageContext.Provider>
+        <PageTimeContext.Provider value={readerTime}>
+          <PageContext.Provider value={window}>
+            <SettledCheckContext.Provider value={settledAt}>
+              {/* every update a live feed sends throws away a move drawn in a transition,
+                so a busy page could hold the old one for seconds */}
+              <RouterProvider router={router} useTransitions={false} onError={logError}/>
+            </SettledCheckContext.Provider>
+          </PageContext.Provider>
+        </PageTimeContext.Provider>
       </PagePaintsContext.Provider>
     </PageFocusContext.Provider>
   </ArrivalContext.Provider></Site></LastHistoryStepContext.Provider>;

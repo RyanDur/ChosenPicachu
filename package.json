@@ -22,6 +22,7 @@
     "postinstall": "patch-package"
   },
   "dependencies": {
+    "@date-fns/tz": "1.5.0",
     "@react-router/node": "7.18.8",
     "@ryandur/sand": "^10.0.0",
     "date-fns": "4.1.0",

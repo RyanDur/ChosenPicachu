@@ -7,7 +7,7 @@ import {render, waitFor} from '@testing-library/react';
 import {chartDial} from '../../ChartPartSection/ChartDial/__test_support/chartDial';
 import {chartDesk} from '../__test_support/chartDesk';
 import {workspacePart} from '../../workspacePart/__test_support/workspacePart';
-import {format} from 'date-fns';
+import {zonedTime} from '@components/dates/zonedTime';
 import {standInTradeHistory} from '@__test_support/standInTradeHistory';
 import {blurFocusOnMoves} from '@__test_support/blurFocusOnMoves';
 import {appAddress} from '@__test_support/appAddress';
@@ -661,7 +661,7 @@ describe('live trades', () => {
     expect(chartDesk.onPriceCard('5 candles · 1m each')).toBeVisible();
     const ticks = chartDesk.priceTicks();
     expect(ticks.map(tick => tick.textContent))
-      .toEqual([0, 1, 2, 3, 4].map(step => format(firstTradedAt + step * tenMinutes, 'HH:mm')));
+      .toEqual([0, 1, 2, 3, 4].map(step => zonedTime.hourAndMinute(firstTradedAt + step * tenMinutes, 'UTC')));
   });
 
   test('a feed that dies mid-stream tells the user, keeping the last trades', async () => {

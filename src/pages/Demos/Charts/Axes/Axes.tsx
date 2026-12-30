@@ -1,7 +1,7 @@
 import {FC, PropsWithChildren} from 'react';
-import {format} from 'date-fns';
 import {periodDisplay} from '../period';
 import {useDesk} from '../desk';
+import {usePageTime} from '@page/pageTime';
 import {useChartAxes} from './useChartAxes';
 import './Axes.css';
 
@@ -17,9 +17,10 @@ const placed = (
 
 export const Axes: FC<PropsWithChildren> = ({children}) => {
   const {kind, extent, headroomMilliseconds, scaleText} = useChartAxes();
+  const {timeZone} = usePageTime();
   const period = useDesk().periodOf(kind);
   const ticksOf = periodDisplay.ticks[period];
-  const timePattern = periodDisplay.timePattern[period];
+  const timeText = periodDisplay.timeText[period];
   return <>
     <p className="y-labels caption">{extent.labeled(({high, low}) => <>
       <data value={high}>{scaleText(high)}</data>
@@ -28,11 +29,11 @@ export const Axes: FC<PropsWithChildren> = ({children}) => {
     </>)}</p>
     {children}
     <p className="x-labels caption">{extent.labeled(({times}) =>
-      placed(times, ticksOf(times), headroomMilliseconds).map(tick =>
+      placed(times, ticksOf(times, timeZone), headroomMilliseconds).map(tick =>
         <time key={tick.at}
           className="tick"
           dateTime={new Date(tick.at).toISOString()}
-          style={{'--along': `${tick.along}%`}}>{format(tick.at, timePattern)}</time>
+          style={{'--along': `${tick.along}%`}}>{timeText(tick.at, timeZone)}</time>
       ))}</p>
   </>;
 };

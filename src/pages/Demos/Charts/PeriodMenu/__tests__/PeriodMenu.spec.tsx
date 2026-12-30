@@ -1,11 +1,11 @@
 import {TestApp} from '@__test_support/TestApp';
-import {readerZone} from '@__test_support/readerZone';
 import {chartPageAt} from '@pages/Demos/__test_support';
 import {render, waitFor} from '@testing-library/react';
 import {http, HttpResponse} from 'msw';
 import {server} from '@__test_support/server';
 import {standInAddresses} from '@__test_support/standInAddresses';
-import {format} from 'date-fns';
+import {zonedTime} from '@components/dates/zonedTime';
+import {readerTime} from '@page/pageTime/__test_support';
 import {chartDesk} from '../../ChartDesk/__test_support/chartDesk';
 import {Period, periods} from '@components/market/candles';
 
@@ -29,9 +29,9 @@ const flatRows = (count: number, stepSeconds: number): number[][] =>
   Array.from({length: count}, (_, index) => [HOUR_ALIGNED + index * stepSeconds, 49990, 50010, 50000, 50005, 1])
     .reverse();
 
-const chartsWithHistory = async (stepSeconds: number): Promise<void> => {
+const chartsWithHistory = async (stepSeconds: number, time = readerTime.in('UTC')): Promise<void> => {
   server.use(http.get(`${standInAddresses.history}/products/BTC-USD/candles`, () => HttpResponse.json(rowsSpaced(stepSeconds))));
-  render(<TestApp at={chartPageAt('the-workspace', '?demos-charts=price,candles')}/>);
+  render(<TestApp at={chartPageAt('the-workspace', '?demos-charts=price,candles')} time={time}/>);
   await chartDesk.findChart('Candles');
 };
 
@@ -131,7 +131,7 @@ describe('the chart periods', () => {
     expect(await chartDesk.findOnChart('Candles', '5 candles · 1m each')).toBeVisible();
     expect(chartDesk.onChart('Candles', '$50,010')).toBeVisible();
     expect(chartDesk.onChart('Candles', '$49,970')).toBeVisible();
-    expect(chartDesk.ticksOn('Candles')).toEqual([format(HOUR_ALIGNED * 1000, 'HH:mm')]);
+    expect(chartDesk.ticksOn('Candles')).toEqual([zonedTime.hourAndMinute(HOUR_ALIGNED * 1000, 'UTC')]);
   });
 
   test('choosing the day draws the price line from history closes', async () => {
@@ -254,18 +254,18 @@ describe('the chart periods', () => {
   });
 
   describe('five hours behind UTC', () => {
-    readerZone.setTo('America/New_York');
+    const inNewYork = readerTime.in('America/New_York');
 
     test('the candles mark the day by the reader\'s own clock', async () => {
       server.use(http.get(`${standInAddresses.history}/products/BTC-USD/candles`, () => HttpResponse.json(flatRows(24, 3600))));
-      render(<TestApp at={chartPageAt('the-workspace', '?demos-charts=candles:day')}/>);
+      render(<TestApp at={chartPageAt('the-workspace', '?demos-charts=candles:day')} time={inNewYork}/>);
       await chartDesk.findOnChart('Candles', '24 candles · 1h each');
 
       expect(chartDesk.ticksOn('Candles')).toEqual(['16:00', '20:00', '00:00', '04:00', '08:00', '12:00']);
     });
 
     test('the price line marks the day by the reader\'s own clock', async () => {
-      await chartsWithHistory(3600);
+      await chartsWithHistory(3600, inNewYork);
 
       await chartDesk.choosePeriod('price', 'day');
 

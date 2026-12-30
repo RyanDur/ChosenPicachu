@@ -39,6 +39,7 @@ const scriptedMarket = async (page: Page, prices: number[]): Promise<Trades> => 
 export const chartsPage = (page: Page) => {
   const linkToThisDesk = page.getByRole('paragraph').filter({hasText: 'The link to this desk:'}).getByRole('link');
   const priceCard = page.getByRole('region', {name: 'Price line'});
+  const timeMarks = priceCard.getByRole('time');
   const periodMenu = page.getByLabel('price period by');
   const seat = (region: string): Locator => page.getByRole('listitem').filter({has: page.getByRole('region', {name: region, exact: true})});
   const report = page.getByRole('status', {name: 'The desk report, which a screen reader announces:'});
@@ -102,6 +103,8 @@ export const chartsPage = (page: Page) => {
     }};
   };
   return {
+    firstTimeMark: timeMarks.first(),
+    firstTimeMarked: async (): Promise<Date> => new Date(String(await timeMarks.first().getAttribute('datetime'))),
     scriptedMarket: (prices: number[]): Promise<Trades> => scriptedMarket(page, prices),
     seat,
     lastSeatRegion: (region: string): Locator => page.getByRole('list', {name: 'charts', exact: true}).getByRole('listitem')
