@@ -1,8 +1,8 @@
-import {FC, Fragment, useId} from 'react';
+import {FC, Fragment, ReactElement, useId} from 'react';
 import {classes, PropsWithClassName} from '@components';
 import {edgeBox} from './edgeBox';
 import {plateFrame} from './plateFrame';
-import {motions, TurnHead} from './motions';
+import {matchMotion, Ripple, Turn, TurnHead} from './motions';
 import {Spot, drawnPage} from './drawnPage';
 import './Plate.css';
 
@@ -24,9 +24,12 @@ export const BehaviorPlate: FC<PropsWithClassName> = ({className}) => {
       const wordsAcross = rightward ? spark.u + besideTheSpark : spark.u - besideTheSpark;
       const anchor = rightward ? 'start' : 'end';
       const nameLine = spark.v + sparkRadius;
-      const Moving = motions[motion];
       return <Fragment key={word}>
-        <Moving cx={spark.u} cy={spark.v} rx={sparkRadius} ry={sparkRadius} markerEnd={`url(#${turnHead})`}/>
+        {matchMotion(motion, {
+          turning: (): ReactElement => <Turn cx={spark.u} cy={spark.v} rx={sparkRadius} ry={sparkRadius}
+            markerEnd={`url(#${turnHead})`}/>,
+          rippling: (): ReactElement => <Ripple cx={spark.u} cy={spark.v} rx={sparkRadius} ry={sparkRadius}/>
+        }).orNull()}
         <circle className="markup-attribute-filled" cx={spark.u} cy={spark.v} r={sparkRadius}/>
         <text className="monospaced markup-attribute-filled" lengthAdjust="spacingAndGlyphs"
           x={wordsAcross} y={nameLine} fontSize={eventNameSize}

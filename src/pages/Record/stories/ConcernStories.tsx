@@ -1,5 +1,5 @@
-import {FC} from 'react';
-import {PropsWithClassName} from '@components';
+import {FC, ReactElement} from 'react';
+import {matchOn} from '@ryandur/sand';
 import {BehaviorPlate, PresentationPlate, StructurePlate} from '@pages/Home/plates';
 import {Concern, concerns} from '../concerns';
 import {calendar} from '../calendar';
@@ -9,25 +9,21 @@ import {PresentationStory} from './PresentationStory';
 import {BehaviorStory} from './BehaviorStory';
 import {CarriedLink} from '@navigation/carriedLink';
 
-const stories: Record<Concern, FC> = {
-  'Structure': StructureStory,
-  'Presentation': PresentationStory,
-  'Behavior': BehaviorStory
-};
+const matchConcern = matchOn([...concerns.inOrder]);
 
-const plates: Record<Concern, FC<PropsWithClassName>> = {
-  'Structure': StructurePlate,
-  'Presentation': PresentationPlate,
-  'Behavior': BehaviorPlate
-};
-
-const ConcernStory: FC<{concern: Concern}> = ({concern}) => {
-  const Essay = stories[concern];
-  const Plate = plates[concern];
-  return <section className="story trim-rule-above" aria-labelledby={concerns.idOf(concern)} tabIndex={-1}>
-    <Plate className="story-plate"/>
+const ConcernStory: FC<{concern: Concern}> = ({concern}) =>
+  <section className="story trim-rule-above" aria-labelledby={concerns.idOf(concern)} tabIndex={-1}>
+    {matchConcern(concern, {
+      Structure: (): ReactElement => <StructurePlate className="story-plate"/>,
+      Presentation: (): ReactElement => <PresentationPlate className="story-plate"/>,
+      Behavior: (): ReactElement => <BehaviorPlate className="story-plate"/>
+    }).orNull()}
     <h2 className="record-title title" id={concerns.idOf(concern)}>{concern}</h2>
-    <Essay/>
+    {matchConcern(concern, {
+      Structure: (): ReactElement => <StructureStory/>,
+      Presentation: (): ReactElement => <PresentationStory/>,
+      Behavior: (): ReactElement => <BehaviorStory/>
+    }).orNull()}
     <h3 className="sub-title">the moments it rests on</h3>
     <ol className="story-moments" aria-label={`${concern}, the moments it rests on`}>
       {calendar.inOrder.filter(key => concerns.moments[concern].includes(key)).map(key =>
@@ -40,7 +36,6 @@ const ConcernStory: FC<{concern: Concern}> = ({concern}) => {
         </li>)}
     </ol>
   </section>;
-};
 
 export const ConcernStories: FC = () =>
   <>

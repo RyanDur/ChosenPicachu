@@ -1,5 +1,5 @@
-import {FC} from 'react';
-import {some} from '@ryandur/sand';
+import {FC, ReactElement} from 'react';
+import {matchOn, some} from '@ryandur/sand';
 import {
   BehaviorBorn,
   BrowsersAgree,
@@ -32,32 +32,7 @@ import {
 import {MomentKey, calendar, SharedYear} from './calendar';
 import {concerns} from './concerns';
 
-const momentComponents: Record<MomentKey, FC> = {
-  need: Need,
-  structureArrives: StructureArrives,
-  webGoesPublic: WebGoesPublic,
-  presentationLeavesHome: PresentationLeavesHome,
-  behaviorBorn: BehaviorBorn,
-  htmlTwo: HtmlTwo,
-  needOutrunsStandards: NeedOutrunsStandards,
-  cssOne: CssOne,
-  ecmaScript: EcmaScript,
-  browsersAgree: BrowsersAgree,
-  wiredRedesign: WiredRedesign,
-  zenGarden: ZenGarden,
-  browsersTakePen: BrowsersTakePen,
-  pageBecomesApplication: PageBecomesApplication,
-  defaultsAgree: DefaultsAgree,
-  esFive: EsFive,
-  frameworks: Frameworks,
-  cssTwoOne: CssTwoOne,
-  someoneNeedsComponents: SomeoneNeedsComponents,
-  oneDirection: OneDirection,
-  html5SaysIt: Html5SaysIt,
-  documentComesBack: DocumentComesBack,
-  constantsNeedHome: ConstantsNeedHome,
-  elementsArrive: ElementsArrive
-};
+const matchMoment = matchOn([...calendar.inOrder]);
 
 type Entry = {readonly type: 'moment'; readonly key: MomentKey}
   | {
@@ -81,10 +56,33 @@ const entries = calendar.inOrder.reduce<readonly Entry[]>((entriesSoFar, key) =>
     }];
 }, []);
 
-const TimelineMoment: FC<{moment: MomentKey}> = ({moment}) => {
-  const MomentComponent = momentComponents[moment];
-  return <MomentComponent/>;
-};
+const TimelineMoment: FC<{moment: MomentKey}> = ({moment}) =>
+  matchMoment(moment, {
+    need: (): ReactElement => <Need/>,
+    structureArrives: (): ReactElement => <StructureArrives/>,
+    webGoesPublic: (): ReactElement => <WebGoesPublic/>,
+    presentationLeavesHome: (): ReactElement => <PresentationLeavesHome/>,
+    behaviorBorn: (): ReactElement => <BehaviorBorn/>,
+    htmlTwo: (): ReactElement => <HtmlTwo/>,
+    needOutrunsStandards: (): ReactElement => <NeedOutrunsStandards/>,
+    cssOne: (): ReactElement => <CssOne/>,
+    ecmaScript: (): ReactElement => <EcmaScript/>,
+    browsersAgree: (): ReactElement => <BrowsersAgree/>,
+    wiredRedesign: (): ReactElement => <WiredRedesign/>,
+    zenGarden: (): ReactElement => <ZenGarden/>,
+    browsersTakePen: (): ReactElement => <BrowsersTakePen/>,
+    pageBecomesApplication: (): ReactElement => <PageBecomesApplication/>,
+    defaultsAgree: (): ReactElement => <DefaultsAgree/>,
+    esFive: (): ReactElement => <EsFive/>,
+    frameworks: (): ReactElement => <Frameworks/>,
+    cssTwoOne: (): ReactElement => <CssTwoOne/>,
+    someoneNeedsComponents: (): ReactElement => <SomeoneNeedsComponents/>,
+    oneDirection: (): ReactElement => <OneDirection/>,
+    html5SaysIt: (): ReactElement => <Html5SaysIt/>,
+    documentComesBack: (): ReactElement => <DocumentComesBack/>,
+    constantsNeedHome: (): ReactElement => <ConstantsNeedHome/>,
+    elementsArrive: (): ReactElement => <ElementsArrive/>
+  }).orNull();
 
 const momentCount = calendar.inOrder.length;
 

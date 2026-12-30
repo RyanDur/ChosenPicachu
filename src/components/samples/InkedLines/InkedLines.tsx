@@ -32,15 +32,16 @@ export const InkedLines: FC<Props> = ({label, lines}) => {
   const inked = excerpts.tokensOf(label, lines.map((line, at) => ({...line, text: indented[at].code})));
   return <>{lines.map(({dim = false, marked = false, noteNumbers = []}, at) => {
     const {indent} = indented[at];
-    const Holder = marked ? 'mark' : 'span';
-    return <Holder className={classes.of('line', dim && 'comment-ink italic', marked && 'code-marked-filled inverse-ink')}
-      key={at}>
+    const written = <>
       {has(indent) && <span className="indent">{indent}</span>}
       {marked ? indented[at].code : inked[at].map(({text: piece, kind}, part) =>
         kind === 'plain' ? piece : <span className={inkLook[kind]} key={part}>{piece}</span>)}
       {has(noteNumbers) && <span className="note-numbers" aria-hidden="true">
         {noteNumbers.map(number => <span className="number-mark inked-pill" key={number}>{number}</span>)}</span>}
       {'\n'}
-    </Holder>;
+    </>;
+    return marked
+      ? <mark className={classes.of('line code-marked-filled inverse-ink', dim && 'comment-ink italic')} key={at}>{written}</mark>
+      : <span className={classes.of('line', dim && 'comment-ink italic')} key={at}>{written}</span>;
   })}</>;
 };

@@ -1,4 +1,5 @@
-import {FC} from 'react';
+import {FC, ReactElement} from 'react';
+import {matchOn} from '@ryandur/sand';
 import {PartSection, PartBody, CurrentPartContext, PartOpening} from '@pages/Demos/part';
 import {PartFoot} from '@pages/Demos/part/PartFoot';
 import {Tabs, demoTab} from '@pages/Demos/tab';
@@ -21,12 +22,7 @@ import {TableNotes, WidenedTableNotes, RowsNotes, MovedRowsNotes} from './tableN
 import {WidenedColumnsTableBuild} from '../builds/WidenedColumnsTable';
 import {TableFigure} from '../TableFigure';
 
-const listings: Record<Tutorial, FC> = {
-  column: ColumnListings,
-  row: RowListings,
-  menu: MenuListings,
-  resize: ResizeListings
-};
+const matchTutorial = matchOn([...tableTutorials.all()]);
 
 const introductions: Record<Tutorial, string> = {
   column: 'The third story, built all the way through.',
@@ -83,13 +79,6 @@ const OrderedRowsExhibit: FC = () =>
       store, and reset gives the trader’s order back.</p>
   </Exhibit>;
 
-const tables: Record<Tutorial, FC> = {
-  column: ArrangedColumnsExhibit,
-  row: ArrangedRowsExhibit,
-  menu: OrderedRowsExhibit,
-  resize: WidenedColumnsExhibit
-};
-
 const BuiltStoresNote: FC = () => {
   const {ordinal, name} = tableParts.told('the-live-table-and-the-store');
   return <p className="paragraph">
@@ -101,18 +90,8 @@ const BuiltStoresNote: FC = () => {
   </p>;
 };
 
-const openings: Record<Tutorial, FC> = {
-  column: ColumnOpening,
-  row: RowOpening,
-  menu: BuiltStoresNote,
-  resize: BuiltStoresNote
-};
-
 export const TutorialPage: FC = () =>
   useTutorialOnThePage().whenShown(tutorial => {
-    const Listings = listings[tutorial];
-    const Opening = openings[tutorial];
-    const Table = tables[tutorial];
     const ordinal = tableTutorials.ordinalOf(tutorial);
     const place = `${demoTab.names[Tabs.tables]} · part ${ordinal} of ${tablesBook.inTheBook}`;
     const part = {
@@ -127,10 +106,25 @@ export const TutorialPage: FC = () =>
         <PartStory/>
         <AcceptanceExamples/>
         <section className="part-demo">
-          <Table/>
+          {matchTutorial(tutorial, {
+            column: (): ReactElement => <ArrangedColumnsExhibit/>,
+            row: (): ReactElement => <ArrangedRowsExhibit/>,
+            menu: (): ReactElement => <OrderedRowsExhibit/>,
+            resize: (): ReactElement => <WidenedColumnsExhibit/>
+          }).orNull()}
           <WorldDial/>
-          <Opening/>
-          <Listings/>
+          {matchTutorial(tutorial, {
+            column: (): ReactElement => <ColumnOpening/>,
+            row: (): ReactElement => <RowOpening/>,
+            menu: (): ReactElement => <BuiltStoresNote/>,
+            resize: (): ReactElement => <BuiltStoresNote/>
+          }).orNull()}
+          {matchTutorial(tutorial, {
+            column: (): ReactElement => <ColumnListings/>,
+            row: (): ReactElement => <RowListings/>,
+            menu: (): ReactElement => <MenuListings/>,
+            resize: (): ReactElement => <ResizeListings/>
+          }).orNull()}
         </section>
         <TraderPreview/>
         <PartFoot/>
