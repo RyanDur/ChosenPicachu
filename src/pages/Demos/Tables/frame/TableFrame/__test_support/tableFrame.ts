@@ -1,4 +1,4 @@
-import {choicesMessage} from '../../../choicesMessage';
+import {choicesMessage} from '../../../readerChoices';
 import {historyTraversedMessage} from '../../../historyTraversedMessage';
 import {titledFrame} from '../../__test_support/titledFrame';
 

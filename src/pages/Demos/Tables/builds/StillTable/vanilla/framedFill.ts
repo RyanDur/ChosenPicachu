@@ -1,8 +1,7 @@
 import {maybe, some} from '@ryandur/sand';
 import {Store, store} from '@components/store';
 import {FeedSettings} from '@components/market';
-import {ReaderChoices, choicesMessage} from '../../../choicesMessage';
-import {choicesAppliedMessage} from '../../../choicesAppliedMessage';
+import {ReaderChoices, choicesMessage, choicesAppliedMessage} from '../../../readerChoices';
 import {numberPressedMessage, numberSaidMessage, Pressing} from '../../../pressedNumber';
 import {marketRefusal} from '../..';
 import {TableSnapshot} from '../tableSnapshotContext';

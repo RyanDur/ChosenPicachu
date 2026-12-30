@@ -1,6 +1,6 @@
 import {arrangements} from '@components/DragSortableTable/model';
 import {MarketStore} from '@components/market';
-import {choicesAppliedMessage} from '../../choicesAppliedMessage';
+import {choicesAppliedMessage} from '../../readerChoices';
 import {chosenColumns, columnOrder, columnsMovedMessage} from '../../columnOrder';
 import {framesPage} from './framesPage';
 

@@ -1,7 +1,7 @@
 import {useMemo} from 'react';
 import {Maybe, some} from '@ryandur/sand';
 import {useControls} from '../readerSettings/useControls';
-import {ReaderChoices} from './choicesMessage';
+import {ReaderChoices} from './readerChoices';
 import {columnOrder} from './columnOrder';
 import {useColumnOrder} from './useColumnOrder';
 

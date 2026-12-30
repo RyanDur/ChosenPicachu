@@ -1,5 +1,5 @@
 import type {Locator} from '@playwright/test';
-import {choicesAppliedMessage} from '../../src/pages/Demos/Tables/choicesAppliedMessage';
+import {choicesAppliedMessage} from '../../src/pages/Demos/Tables/readerChoices/choicesAppliedMessage';
 import {arrivalPatience} from './patience';
 
 // Firefox's This Frame > Reload Frame reloads a frame's document from its context menu, which Playwright cannot open,
