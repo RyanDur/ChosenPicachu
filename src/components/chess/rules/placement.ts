@@ -29,10 +29,10 @@ const startsOn = ({side, kind}: Piece, square: Square): boolean =>
   pieceOn(starting, square).map(first => first.side === side && first.kind === kind).orElse(false);
 
 const on = (placed: Placement, square: Square): BoardSquare => {
-  const standing = pieceOn(placed, square);
+  const piece = pieceOn(placed, square);
   return {
-    named: () => `${square}, ${standing.map(pieces.named).orElse('empty')}`,
-    whenOccupied: draw => standing.map(draw).orNull()
+    named: () => `${square}, ${piece.map(pieces.named).orElse('empty')}`,
+    whenOccupied: draw => piece.map(draw).orNull()
   };
 };
 
