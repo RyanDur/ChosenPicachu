@@ -1,7 +1,7 @@
 import {FC, useEffect} from 'react';
 import {Image, pictureSizes} from '@pages/Gallery/Image';
 import {useGallery} from '@pages/Gallery/wall';
-import {useGalleryLinks} from '@pages/Gallery/useGalleryLinks';
+import {useGalleryLinks} from '@pages/Gallery/galleryLinks';
 import {empty, maybe} from '@ryandur/sand';
 import {bannerChange, useBannerDispatch} from '@banners';
 import {trouble} from '@transport';

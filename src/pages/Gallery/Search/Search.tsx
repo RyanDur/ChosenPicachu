@@ -1,12 +1,11 @@
 import {FC, SubmitEvent, useId} from 'react';
 import {has, maybe} from '@ryandur/sand';
-import {useGalleryLinks} from '@pages/Gallery/useGalleryLinks';
+import {useGalleryLinks, useOnTheGallery} from '@pages/Gallery/galleryLinks';
 import {classes, PropsWithClassName} from '@components';
 import {useGallery} from '@pages/Gallery/wall';
 import {useSuggestions} from './useSuggestions';
 import {opening} from '@pages/Gallery/opening';
 import {useFollowsTheAddress} from '@pages/Gallery/useFollowsTheAddress';
-import {useOnTheGallery} from '@pages/Gallery/useOnTheGallery';
 import './Search.css';
 import searchIcon from '../../../assets/icons/search.svg?url';
 import resetIcon from '../../../assets/icons/reset.svg?url';

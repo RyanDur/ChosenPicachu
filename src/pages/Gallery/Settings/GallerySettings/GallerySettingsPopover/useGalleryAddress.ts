@@ -1,6 +1,6 @@
 import {NavigateOptions} from 'react-router';
 import {useGallery} from '@pages/Gallery/wall';
-import {useGalleryLinks} from '@pages/Gallery/useGalleryLinks';
+import {useGalleryLinks} from '@pages/Gallery/galleryLinks';
 
 export const useGalleryAddress = () => {
   const {gallery} = useGalleryLinks();

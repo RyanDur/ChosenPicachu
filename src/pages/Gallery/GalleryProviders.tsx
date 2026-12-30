@@ -1,5 +1,5 @@
 import {FC, PropsWithChildren} from 'react';
-import {GalleryLinksContext} from './galleryLinksContext';
+import {GalleryLinksContext} from './galleryLinks';
 import {WallProvider} from './wall';
 import {EaselProvider} from './ArtPiece/easel';
 
