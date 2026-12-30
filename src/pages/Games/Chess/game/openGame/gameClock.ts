@@ -10,9 +10,9 @@ export type GameClock = {
   readonly readAt?: number;
 };
 
-const movesBeforeTheClocksRun = 2;
+const untimedMoveCount = 2;
 
-const runsAfter = ({moves}: Pick<Game, 'moves'>): boolean => moves.length >= movesBeforeTheClocksRun;
+const runsAfter = ({moves}: Pick<Game, 'moves'>): boolean => moves.length >= untimedMoveCount;
 
 const isRunning = (played: Game): boolean => runsAfter(played) && not(game.hasEnded(played));
 
@@ -22,7 +22,7 @@ const from = (clock?: Clock, left?: TimeLeft): Maybe<GameClock> => maybe(clock)
       ({secondsAdded: whole.secondsAdded, left: maybe(left).orElse(timeLeft.atFirst(whole))})
   }));
 
-const millisecondsToTheNextSecond = ({left}: GameClock, played: Game): Maybe<number> => {
+const nextSecondMilliseconds = ({left}: GameClock, played: Game): Maybe<number> => {
   const milliseconds = left[game.turn(played)];
   return isRunning(played) && milliseconds > 0
     ? some(milliseconds % millisecondsInSecond || millisecondsInSecond)
@@ -37,10 +37,10 @@ const readAgain = (clock: GameClock, played: Game, at: number): GameClock => may
   }))
   .orElse(clock);
 
-const afterAMove = (clock: GameClock, before: Game): GameClock => runsAfter(before)
+const afterMove = (clock: GameClock, before: Game): GameClock => runsAfter(before)
   ? {...clock, left: timeLeft.added(clock.left, game.turn(before), clock.secondsAdded)}
   : clock;
 
 const hasRunOut = ({left}: GameClock, played: Game): boolean => isRunning(played) && left[game.turn(played)] === 0;
 
-export const gameClock = {from, isRunning, millisecondsToTheNextSecond, readAgain, afterAMove, hasRunOut};
+export const gameClock = {from, isRunning, nextSecondMilliseconds, readAgain, afterMove, hasRunOut};

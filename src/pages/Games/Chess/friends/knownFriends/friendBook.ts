@@ -112,7 +112,7 @@ const isNamed = (name: string) => (other: {readonly name: string}): boolean =>
 const isThePlayer = ({player}: FriendBook, name: string): boolean =>
   maybe(player).map(signedIn => isNamed(signedIn)({name})).orElse(false);
 
-const withTheNewFriend = (known: FriendBook, name: string): FriendBook => {
+const bookWithFriend = (known: FriendBook, name: string): FriendBook => {
   const friend: Friend = maybe(known.rated.get(name)).orElse({name, rapid: 'notKnown'});
   return {...known, listing: unions.someCaseOf(known.listing, {
     listed: ({listed: {friends, isWhole}}): Listing =>
@@ -121,7 +121,7 @@ const withTheNewFriend = (known: FriendBook, name: string): FriendBook => {
 };
 
 const followed = (known: FriendBook, name: string): FriendBook => ({
-  ...withTheNewFriend(known, name),
+  ...bookWithFriend(known, name),
   ...unions.someCaseOf(known.following, {
     asking: ({isTypedOver}): Partial<FriendBook> => ({
       following: {type: 'followed', name}, ratingFailure: nothing(),
@@ -135,7 +135,7 @@ const followed = (known: FriendBook, name: string): FriendBook => ({
 const keptThroughItsOwnWrite = ({unwritten, writing}: SearchField, written: string): Pick<SearchField, 'unwritten'> =>
   writing === written ? {unwritten} : {};
 
-const afterARefusal: Record<RefusalReason, (name: string) => FollowAttempt> = {
+const refusalOutcomes: Record<RefusalReason, (name: string) => FollowAttempt> = {
   notPermitted: () => ({type: 'needsApproval'}),
   busy: name => ({type: 'notAdded', name, why: 'busy'}),
   tooManyLately: name => ({type: 'notAdded', name, why: 'tooManyLately'}),
@@ -146,7 +146,7 @@ const afterARefusal: Record<RefusalReason, (name: string) => FollowAttempt> = {
   signedOut: () => nobodyFollowed
 };
 
-const answersAFollow: ReadonlySet<Change['type']> = new Set<Change['type']>([
+const followChanges: ReadonlySet<Change['type']> = new Set<Change['type']>([
   'followApprovalNeeded', 'followAsked', 'followRefused', 'followed'
 ]);
 
@@ -170,7 +170,7 @@ const changed = reducers.from<FriendBook, Change>({
   notRated: (known, {why}): FriendBook => ({...known, ratingFailure: some(why), unanswered: newest(known, 'ratings')}),
   followApprovalNeeded: (known): FriendBook => ({...known, following: {type: 'needsApproval'}}),
   followAsked: (known, {name}): FriendBook => ({...known, following: {type: 'asking', name, isTypedOver: false}}),
-  followRefused: (known, {name, why}): FriendBook => ({...known, following: afterARefusal[why](name)}),
+  followRefused: (known, {name, why}): FriendBook => ({...known, following: refusalOutcomes[why](name)}),
   followed: (known, {name}): FriendBook => followed(known, name),
   typed: (known, {text}): FriendBook => ({
     ...known, searchField: {...known.searchField, unwritten: text},
@@ -185,7 +185,7 @@ const changed = reducers.from<FriendBook, Change>({
 });
 
 const reduce = (held: FriendBook, {player, change: friendChange}: FriendsChange): FriendBook =>
-  held.player !== player && answersAFollow.has(friendChange.type) ? held : changed(about(held, player), friendChange);
+  held.player !== player && followChanges.has(friendChange.type) ? held : changed(about(held, player), friendChange);
 
 const listedIn = ({listing}: FriendBook): FriendList =>
   unions.someCaseOf(listing, {listed: ({listed}): FriendList => listed}).orElse(nobody);

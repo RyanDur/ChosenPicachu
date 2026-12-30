@@ -20,7 +20,7 @@ const offerLook: Readonly<Record<Offer, string>> = {
 const turnedLook: Readonly<Record<Side, string>> = {white: 'white-at-the-bottom', black: 'black-at-the-bottom'};
 
 export const ChessBoard: FC = () => {
-  const {kind, played, reading, hasCaughtUp, pieceSlid, focusOnTheBoard, dispatch} = useChessGame();
+  const {kind, played, reading, hasCaughtUp, pieceSlid, focusOnBoard, dispatch} = useChessGame();
   const {place} = played;
   const playedHere = gameKind.isPlayedHere(kind);
   const mayMove = gameKind.mayMove(kind, reading, hasCaughtUp);
@@ -32,10 +32,10 @@ export const ChessBoard: FC = () => {
       event.preventDefault();
       const to = squares.stepped(place, step);
       placeMoved(to);
-      focusOnTheBoard.stepped(place, to);
+      focusOnBoard.stepped(place, to);
     });
   };
-  return <fieldset onKeyDown={keyPressed} onFocus={focusOnTheBoard.cameIn} aria-describedby="chess-board-keys"
+  return <fieldset onKeyDown={keyPressed} onFocus={focusOnBoard.cameIn} aria-describedby="chess-board-keys"
     className={classes.of('chess-board wood-framed rounded-corners borderless',
       gameKind.playersSide(kind).map(side => turnedLook[side]).orElse(undefined))}>
     <legend className="off-screen">The board</legend>
@@ -45,22 +45,22 @@ export const ChessBoard: FC = () => {
         : 'Arrow keys move between squares.'}
     </p>
     {squares.inOrder.map(square => {
-      const onTheSquare = reading.on(square);
-      const asksWhatItBecomes = takesAPress && onTheSquare.promotes();
-      const slide = pieceSlide(onTheSquare.cameFrom(), square);
-      const focus = focusOnTheBoard.on(square);
+      const squareReading = reading.on(square);
+      const asksWhatItBecomes = takesAPress && squareReading.promotes();
+      const slide = pieceSlide(squareReading.cameFrom(), square);
+      const focus = focusOnBoard.on(square);
       return <button type="button" key={focus.focusKey()} autoFocus={focus.takesTheFocus()}
         className={classes.of('chess-square borderless wood-focus-ringed', squareLook.on(square),
-          square === played.picked ? 'picked-ringed' : '', offerLook[onTheSquare.offer()],
-          onTheSquare.isInCheck() ? 'king-in-check check-ringed' : '')}
-        tabIndex={square === place ? 0 : -1} aria-label={onTheSquare.named()} aria-disabled={not(mayMove)}
+          square === played.picked ? 'picked-ringed' : '', offerLook[squareReading.offer()],
+          squareReading.isInCheck() ? 'king-in-check check-ringed' : '')}
+        tabIndex={square === place ? 0 : -1} aria-label={squareReading.named()} aria-disabled={not(mayMove)}
         commandfor={asksWhatItBecomes ? promotionId : undefined}
         command={asksWhatItBecomes ? 'show-modal' : undefined}
         onFocus={() => placeMoved(square)} onClick={event => {
           dispatch(takesAPress ? game.pressed({square}) : game.placeMoved({to: square}));
           event.currentTarget.focus();
         }}>
-        {onTheSquare.whenOccupied(piece =>
+        {squareReading.whenOccupied(piece =>
           // CSS starts an animation when an element arrives
           <span key={piece.side} className={classes.of(pieceLook.of(piece.side), slide.className())}
             style={slide.startingPlace()} onAnimationEnd={pieceSlid} aria-hidden="true">

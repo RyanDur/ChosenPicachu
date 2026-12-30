@@ -10,7 +10,7 @@ export const useRunningClock = (store: OpenGameStore, {clock, played}: OpenGame)
 
   useEffect(() => {
     const next = maybe(clock)
-      .mBind(running => gameClock.millisecondsToTheNextSecond(running, played))
+      .mBind(running => gameClock.nextSecondMilliseconds(running, played))
       .map(milliseconds => setTimeout(() => store.dispatch(openGameChange.timePassed({at: Date.now()})), milliseconds))
       .orElse(undefined);
     return () => clearTimeout(next);

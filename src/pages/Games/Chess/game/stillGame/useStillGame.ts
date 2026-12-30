@@ -29,13 +29,13 @@ export const useStillGame = (): StillGameReading => {
   return {
     id,
     kind,
-    tags: [...gameWords.tagsBesideTheClock(kind), ...(isClockUntold ? [] : [clocks.said(kind.clock)])],
+    tags: [...gameWords.tagsBesideClock(kind), ...(isClockUntold ? [] : [clocks.said(kind.clock)])],
     movesPlayed,
     hasEnded,
     said: hasEnded ? endingSaid : gameWords.toMove(kind, turn),
     timeLeftSaid: maybe(playersTimeLeft)
-      .map(left => gameKind.isOpponentsMove(kind, turn) ? '' : timeLeftText.ofThePlayer(left))
-      .or(() => maybe(kind.clock).map(clock => timeLeftText.onACard(clock, turn, timeLeft))).orElse(''),
+      .map(left => gameKind.isOpponentsMove(kind, turn) ? '' : timeLeftText.ofPlayer(left))
+      .or(() => maybe(kind.clock).map(clock => timeLeftText.onCard(clock, turn, timeLeft))).orElse(''),
     on: square => placement.on(placed, square)
   };
 };

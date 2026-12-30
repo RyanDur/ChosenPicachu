@@ -33,5 +33,5 @@ export const SideClock: FC<{side: Side}> = ({side}) => {
   return has(clock) && <span role="timer" aria-label={gameWords.clockNamed(kind, side)}
     className={classes.of('side-clock rounded-corners steady-figures',
       clockLook[standing(millisecondsOn(clock, side, timeLeft))])}>{
-      timeLeftText.onTheClock(clock, side, timeLeft)}</span>;
+      timeLeftText.onClock(clock, side, timeLeft)}</span>;
 };

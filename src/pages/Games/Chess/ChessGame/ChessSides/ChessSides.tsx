@@ -17,7 +17,7 @@ export const ChessSides: FC = () => {
   const {kind, reading} = useChessGame();
   const {signedInAs} = usePlayer();
   const {shown} = useMovesCard();
-  const besideTheName = (side: Side): string => {
+  const nameNote = (side: Side): string => {
     if (reading.isToMove(side)) return toMove;
     if (shown) return '';
     if (reading.isWonBy(side)) return 'wins';
@@ -25,7 +25,7 @@ export const ChessSides: FC = () => {
   };
   return <ul className="chess-sides" aria-label="The two sides">
     {gameWords.seats(kind, signedInAs().orElse('You')).map(({side, name, color}) => {
-      const beside = besideTheName(side);
+      const beside = nameNote(side);
       const standing = has(beside) && <> <span
         className={classes.of('chess-standing club-marked caption', reading.hasEnded() && 'card-stand-in')}>{beside}</span></>;
       return <li key={side} className="chess-side bold">{unions.caseOf(kind, {

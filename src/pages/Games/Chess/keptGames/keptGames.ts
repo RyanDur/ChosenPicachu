@@ -74,11 +74,11 @@ const leftOut = {ending, clock, timeLeft, owner: schema.string};
 type UnkeyedGame = Omit<LocalGame, 'id'> | Omit<OnlineGame, 'id'>;
 
 // schemawax reads the fields in this order, so a game of another kind is refused before its moves are read
-const againstTheComputer = schema.object({
+const computerGameSchema = schema.object({
   required: {type: schema.literal('computer'), ...played, level: schema.number, side}, optional: leftOut
 }).andThen(({type, level, ...online}): UnkeyedGame => ({...online, type: 'online', opponent: {type, level}}));
 
-const againstAPerson = schema.object({
+const personGameSchema = schema.object({
   required: {type: schema.literal('person'), ...played, side}, optional: {...leftOut, name: schema.string}
 }).andThen(({type, name, ...online}): UnkeyedGame => ({...online, type: 'online', opponent: {type, name}}));
 
@@ -86,7 +86,7 @@ const againstAPerson = schema.object({
 const onThisScreen = schema.object({required: played, optional: {...leftOut, type: schema.literal('local')}})
   .andThen((local): UnkeyedGame => ({...local, type: 'local'}));
 
-const written = schema.oneOf(againstTheComputer, againstAPerson, onThisScreen);
+const written = schema.oneOf(computerGameSchema, personGameSchema, onThisScreen);
 
 const gameIn = (id: string, text: string): Maybe<KeptGame> =>
   jsonText.readBy(written)(text).map((game): KeptGame => ({...game, id}));

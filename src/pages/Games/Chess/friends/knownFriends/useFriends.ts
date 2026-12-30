@@ -42,11 +42,11 @@ const reasons: Record<UnansweredReason, string> = {
   unreadable: 'Lichess sent something unreadable'
 };
 
-const inAList = new Intl.ListFormat('en-US', {type: 'conjunction'});
+const listFormat = new Intl.ListFormat('en-US', {type: 'conjunction'});
 
 type MissingAnswers = Pick<FriendBook, 'presenceFailure' | 'ratingFailure' | 'stopReason' | 'unanswered'>;
 
-const onAPhone = ({presenceFailure, unanswered}: FriendBook): MissingAnswers =>
+const phoneMissingAnswers = ({presenceFailure, unanswered}: FriendBook): MissingAnswers =>
   ({presenceFailure, unanswered, ratingFailure: nothing(), stopReason: nothing()});
 
 const unansweredSaid = (
@@ -56,7 +56,7 @@ const unansweredSaid = (
   const notRated = has(found) ? ratingFailure.map(why => reasons[why]).orElse('') : '';
   const stopped = stopReason.map(why => reasons[why]).orElse('');
   const given: Record<FriendsQuestion, string> = {presence: notSeen, ratings: notRated, lastPlayed: stopped};
-  const missing = inAList.format([
+  const missing = listFormat.format([
     has(notSeen) ? 'who is online' : '',
     has(notRated) ? 'the ratings of the players found' : '',
     has(stopped) ? 'when you last played' : ''
@@ -82,7 +82,7 @@ export const useFriends = (): FriendsView => {
   const wasRefused = unions.someCaseOf(listing, {
     notListed: ({why}): boolean => why === 'notPermitted'
   }).orElse(false);
-  const saidOfTheList = unions.caseOf(listing, {
+  const listStatus = unions.caseOf(listing, {
     asking: (): string => 'Asking Lichess who you follow.',
     listed: ({listed}): string => listedSaid(listed),
     notListed: ({why}): string => missingSaid[why]
@@ -91,7 +91,7 @@ export const useFriends = (): FriendsView => {
   const needsApproval: Record<FriendsPermission, boolean> = {given: wasRefused, notGiven: true, beingGiven: false};
   return {
     needsApproval: needsApproval[friendsPermission('follow:read')],
-    said: saidOfTheList || unansweredSaid(isPhone ? onAPhone(known) : known, found),
+    said: listStatus || unansweredSaid(isPhone ? phoneMissingAnswers(known) : known, found),
     isListed: listing.type === 'listed',
     search,
     opened: friendPages.opened(

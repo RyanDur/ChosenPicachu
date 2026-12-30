@@ -119,7 +119,7 @@ const finishedIn = (line: string, player: string): Maybe<FinishedGame> =>
       .and(endedAt(lastFen, moves)).mBind(([playing, position]) =>
         maybe(reportedEnding.from({status, winner, toMove: position.turn}))
           .map((ending): FinishedGame => ({
-            id, ...playing, clock: lichessClock.ofAFinishedGame(timed).orElse(undefined), position, ending, lastPlayed
+            id, ...playing, clock: lichessClock.ofFinishedGame(timed).orElse(undefined), position, ending, lastPlayed
           }))));
 
 const ongoingGames = (

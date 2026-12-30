@@ -181,7 +181,7 @@ const standingOf = (played: Game): Standing =>
 
 const endingOf = (played: Game): Maybe<Ending> =>
   maybe<Ending>(played.ending)
-    .or(() => played.judge === 'server' ? nothing() : endings.reachedOnTheBoard(standingOf(played)));
+    .or(() => played.judge === 'server' ? nothing() : endings.onBoard(standingOf(played)));
 
 const hasEnded = (played: Game): boolean => endingOf(played).map(() => true).orElse(false);
 
@@ -274,10 +274,10 @@ const offerFor = (standing: GameStanding, move: Move): Offer => {
 
 const lastMove = (played: Game): Maybe<Move> => maybe(played.moves[played.moves.length - 1]);
 
-const beforeTheLastMove = (played: Game): Placement => placementAfter(played.moves.slice(0, -1));
+const placementBeforeLastMove = (played: Game): Placement => placementAfter(played.moves.slice(0, -1));
 
 const piecesMovedHere = (played: Game): readonly Move[] => maybe(played.movedHere)
-  .map(move => placement.everyPieceMoved(beforeTheLastMove(played), move))
+  .map(move => placement.everyPieceMoved(placementBeforeLastMove(played), move))
   .orElse([]);
 
 const takingSaid = (before: Placement, move: Move): string =>
@@ -300,7 +300,7 @@ const pieceSaid = (played: Game, square: Square): string => placement.pieceOn(pl
   .orElse(square);
 
 const moveHeard = (played: Game, voice: Voice): string => lastMove(played)
-  .mBind(move => moveSaid(beforeTheLastMove(played), move, voice))
+  .mBind(move => moveSaid(placementBeforeLastMove(played), move, voice))
   .map(saidMove => `${saidMove}. ${voice.standing}`)
   .orElse(voice.standing);
 
@@ -364,19 +364,19 @@ const read = (played: Game, replayPoint?: ReplayPoint): Reading => {
     canClaimADraw: () => canClaimADraw,
     claimSaid: () => claimSaid,
     on: square => {
-      const onTheSquare = placement.on(placed, square);
+      const squareReading = placement.on(placed, square);
       const offer = maybe(played.picked).map(from => offerFor(gameStanding, {from, to: square})).orElse('none');
       const promotes = offer !== 'none'
         && maybe(played.picked).map(from => arbiter.promotes(placed, {from, to: square})).orElse(false);
       const isInCheck = attackedKing.map(king => king === square).orElse(false);
       return {
         named: () => [
-          onTheSquare.named(),
+          squareReading.named(),
           played.picked === square ? ', picked up' : '',
           isInCheck ? ', in check' : '',
           offerSaid[offer]
         ].join(''),
-        whenOccupied: onTheSquare.whenOccupied,
+        whenOccupied: squareReading.whenOccupied,
         offer: () => offer,
         promotes: () => promotes,
         isInCheck: () => isInCheck,

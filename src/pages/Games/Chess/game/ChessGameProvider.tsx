@@ -103,12 +103,12 @@ export const ChessGameProvider: FC<PropsWithChildren<{id: string}>> = ({id, chil
       slid();
       store.dispatch(game.slid());
     },
-    focusInTheMoves: {
+    focusInMoves: {
       on: (at: number) => movesFocus.on(movesFocused, at),
       sends: (at: number) => dispatchMovesFocus(movesFocus.sent({at})),
       cameIn: () => dispatchMovesFocus(movesFocus.cameIn())
     },
-    focusOnTheBoard: {
+    focusOnBoard: {
       on: (square: Square) => boardFocus.on(boardFocused, square),
       stepped: (from: Square, to: Square) => dispatchBoardFocus(boardFocus.stepped({from, to})),
       sends: (square: Square) => dispatchBoardFocus(boardFocus.sent({square})),

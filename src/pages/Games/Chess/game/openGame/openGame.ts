@@ -85,10 +85,10 @@ const playedOn = (open: OpenGame, action: GameAction): OpenGame => {
   };
 };
 
-const playedOnTheClock = (open: OpenGame, action: GameAction): OpenGame => {
+const playedWithClock = (open: OpenGame, action: GameAction): OpenGame => {
   const after = playedOn(open, action);
   return after.played.moves.length > open.played.moves.length
-    ? {...after, clock: maybe(open.clock).map(clock => gameClock.afterAMove(clock, open.played)).orElse(undefined)}
+    ? {...after, clock: maybe(open.clock).map(clock => gameClock.afterMove(clock, open.played)).orElse(undefined)}
     : after;
 };
 
@@ -102,13 +102,12 @@ const readAt = (open: OpenGame, at: number): OpenGame => maybe(open.clock).map((
 const withClock = (open: OpenGame, told: Partial<GameClock>): OpenGame =>
   maybe(open.clock).map((clock): OpenGame => ({...open, clock: {...clock, ...told}})).orElse(open);
 
-const withTheMoveOut = ({played: {moves: after}}: OpenGame, open: OpenGame): OpenGame => {
+const gameWithMoveOut = ({played: {moves: after}}: OpenGame, open: OpenGame): OpenGame => {
   const {moves} = open.played;
   return moves.length > after.length ? {...open, out: {move: moves[moves.length - 1], after}} : open;
 };
 
-const playedOnLichess = (open: OpenGame, action: GameAction): OpenGame =>
-  withTheMoveOut(open, playedOn(open, action));
+const playedOnLichess = (open: OpenGame, action: GameAction): OpenGame => gameWithMoveOut(open, playedOn(open, action));
 
 const endedWhereItStands = (open: OpenGame, {ending}: GameRecord): OpenGame => has(open.played.ending)
   ? open
@@ -226,7 +225,7 @@ const reducedWith = (
     : {...playedOn(open, game.explained({because: resignationFailures.said(why)})), isResigning: false}
 });
 
-const reducedHere = reducedWith(playedOnTheClock, playedInAnotherTab);
+const reducedHere = reducedWith(playedWithClock, playedInAnotherTab);
 
 const reducedOnLichess = reducedWith(playedOnLichess, (open, {record}) => broughtUpTo(open, record));
 
@@ -256,7 +255,7 @@ const bringsItsOwnTime = (action: OpenGameAction): boolean => unions.someCaseOf(
   playedElsewhere: (): boolean => true
 }).orElse(false);
 
-const readingTheClockFirst = (now: () => number): Middleware<OpenGame, OpenGameAction> => open => next => action => {
+const clockMiddleware = (now: () => number): Middleware<OpenGame, OpenGameAction> => open => next => action => {
   if (has(open.state.clock) && not(bringsItsOwnTime(action))) next(openGameChange.timePassed({at: now()}));
   next(action);
 };
@@ -276,7 +275,7 @@ export const openGame = (
   };
   const held = store<OpenGame, OpenGameAction>({
     slice: {initial, reduce: has(plays) ? reducedOnLichess : reducedHere},
-    middleware: [readingTheClockFirst(now)]
+    middleware: [clockMiddleware(now)]
   });
   held.subscribe((previous, current, dispatch, action) => {
     const open = current();

@@ -22,11 +22,11 @@ const standingOf = ({moves, ending}: Game): string =>
   `${moves.length} ${maybe(ending).map(({type}) => type).orElse('going on')}`;
 
 export const ChessGame: FC = () => {
-  const {kind, played, heard, focusOnTheBoard, region, dispatch} = useChessGame();
+  const {kind, played, heard, focusOnBoard, region, dispatch} = useChessGame();
   const takesTheMoveBack = (): void => {
     maybe(played.promoting).map(({from}) => {
       dispatch(game.letGo());
-      focusOnTheBoard.sends(from);
+      focusOnBoard.sends(from);
     });
   };
   return <section ref={region.keeps}
