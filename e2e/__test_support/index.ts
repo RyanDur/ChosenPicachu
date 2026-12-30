@@ -45,7 +45,7 @@ export {fixedBannerExhibit} from './fixedBannerExhibit';
 export {positionExhibit} from './positionExhibit';
 export {zIndexTab} from './zIndexTab';
 export {partFoot} from './partFoot';
-export {contextTriggersExhibit, type ContextTrigger} from './contextTriggersExhibit';
+export {contextTriggersExhibit, type TriggerLabel} from './contextTriggersExhibit';
 export {pressTab, tabsTo} from './keyboard';
 export {seedRandom} from './random';
 export {terms} from './terms';

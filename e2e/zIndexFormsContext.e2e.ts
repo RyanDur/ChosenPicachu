@@ -1,10 +1,10 @@
 import {expect} from '@playwright/test';
 import {not} from '@ryandur/sand';
 import {test} from './__test_support/journey';
-import {contextTriggersExhibit, type ContextTrigger} from './__test_support';
+import {contextTriggersExhibit, type TriggerLabel} from './__test_support';
 
 const address = 'demos/z-index/what-else-forms-a-stacking-context/';
-const formsAContext: ContextTrigger[] = ['z-index: 1', 'opacity: 0.9', 'transform: rotate(-1deg)', 'isolation: isolate'];
+const formsAContext: TriggerLabel[] = ['z-index: 1', 'opacity: 0.9', 'transform: rotate(-1deg)', 'isolation: isolate'];
 
 test('every property card A can wear drops its list under card B', async ({page}) => {
   const exhibit = contextTriggersExhibit(page);
