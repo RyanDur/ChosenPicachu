@@ -41,6 +41,24 @@ describe('art from Harvard', () => {
       expect(actual).toEqual(museumArt.harvard.piece);
     });
 
+    test('names the artist when Harvard first lists whom the work is after', async () => {
+      const people = [{role: 'Artist after', displayname: 'Ana'}, {role: 'Artist', displayname: 'Bo'}];
+      allRequests.answerWith(JSON.stringify({...museumResponses.harvard.piece, people}));
+
+      const actual = await collections.work({id: museumArt.harvard.piece.id, museum: Museum.HARVARD}).orNull();
+
+      expect(actual).toHaveProperty('artistInfo', 'Bo');
+    });
+
+    test('names no artist when Harvard lists only whom the work is after', async () => {
+      const people = [{role: 'Artist after', displayname: 'Ana'}];
+      allRequests.answerWith(JSON.stringify({...museumResponses.harvard.piece, people}));
+
+      const actual = await collections.work({id: museumArt.harvard.piece.id, museum: Museum.HARVARD}).orNull();
+
+      expect(actual).not.toHaveProperty('artistInfo');
+    });
+
     test('names no artist when Harvard credits none', async () => {
       allRequests.answerWith(JSON.stringify({...museumResponses.harvard.piece, people: []}));
 
