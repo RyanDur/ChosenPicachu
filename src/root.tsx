@@ -1,4 +1,5 @@
-import {BannerNewsProvider, Banners} from '@banners';
+import {BannerNewsProvider} from '@banners';
+import {Banners} from '@banners/Banners';
 import {NavigationType, Outlet} from 'react-router';
 import {FC, PropsWithChildren} from 'react';
 import './index.css';

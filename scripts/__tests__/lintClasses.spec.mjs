@@ -5,7 +5,7 @@ import {dirname, join} from 'node:path';
 import {classes, classesOver} from '../lint/classes.mjs';
 
 const fancyField = join(process.cwd(), 'src/pages/Users/fancyFields/Probe.tsx');
-const banners = join(process.cwd(), 'src/banners/Probe.tsx');
+const banners = join(process.cwd(), 'src/banners/Banners/Probe.tsx');
 const frameBuild = join(process.cwd(), 'src/pages/Demos/Tables/frame/Probe.ts');
 const candle = join(process.cwd(), 'src/pages/Demos/Charts/Candles/Probe.tsx');
 const besideTheDrawings = join(process.cwd(), 'src/pages/Practice/Probe.tsx');

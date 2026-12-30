@@ -37,12 +37,12 @@ tester.run('has-index', structure.rules['has-index'], {
 
 tester.run('through-index', structure.rules['through-index'], {
   valid: [
-    {name: 'should accept an import of the directory', code: "import {Banners} from '@banners';", filename: home},
+    {name: 'should accept an import of the directory', code: "import {bannerChange} from '@banners';", filename: home},
     {name: 'should accept an import of a file from inside its own directory', code: "import {sideParam} from './params';", filename: withIndex},
     {name: 'should accept an import of a file named as read directly', code: "import {modifiers} from '@components/modifiers';", filename: home}
   ],
   invalid: [
-    {name: 'should refuse an import past another directory\'s index', code: "import {Banners} from '@banners/Banners';", filename: home, errors: 1},
+    {name: 'should refuse an import past another directory\'s index', code: "import {bannerNews} from '@banners/bannerNews';", filename: home, errors: 1},
     {name: 'should refuse an import of a file beside one named as read directly', code: "import {ids} from '@components/ids';", filename: home, errors: 1}
   ]
 });

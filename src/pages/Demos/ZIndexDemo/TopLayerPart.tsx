@@ -6,7 +6,7 @@ import exhibitSource from './TopLayerExhibit/TopLayerExhibit.tsx?sample';
 import menuCss from '@components/Menu/Menu.css?sample';
 import placementCss from '../../../styles/placement.css?sample';
 import surfaceCss from '../../../styles/surface.css?sample';
-import bannersSource from '@banners/Banners.tsx?sample';
+import bannersSource from '@banners/Banners/Banners.tsx?sample';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {chartsBook} from '@pages/Demos/Charts';
 import {PartLink} from './PartLink';
