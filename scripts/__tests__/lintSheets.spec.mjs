@@ -1,7 +1,7 @@
 import {join} from 'node:path';
 import stylelint from 'stylelint';
 import {describe, expect, it} from 'vitest';
-import {sheetImported} from '../lint/sheets.mjs';
+import {sheetImported, sheetName} from '../lint/sheets.mjs';
 
 const importedIn = join(import.meta.dirname, 'fixtures', 'sheets');
 
@@ -61,5 +61,28 @@ describe('chosen/sheet-imported', () => {
 
   it('should refuse a sheet only named by its path', async () => {
     expect(await warningsFor('Named.css')).toHaveLength(1);
+  });
+});
+
+const namesRefusedIn = async sheet => {
+  const {results: [{warnings}]} = await stylelint.lint({
+    code: '.a { margin: 0; }',
+    codeFilename: join(importedIn, sheet),
+    config: {plugins: [sheetName], rules: {'chosen/sheet-name': true}}
+  });
+  return warnings.map(({text}) => text);
+};
+
+describe('chosen/sheet-name', () => {
+  it('should accept a sheet named in PascalCase', async () => {
+    expect(await namesRefusedIn('ChessGame.css')).toEqual([]);
+  });
+
+  it('should refuse a sheet that starts with a small letter', async () => {
+    expect(await namesRefusedIn('chessGame.css')).toEqual([expect.stringContaining('chessGame.css')]);
+  });
+
+  it('should refuse a sheet named with a dash', async () => {
+    expect(await namesRefusedIn('Chess-Game.css')).toEqual([expect.stringContaining('Chess-Game.css')]);
   });
 });

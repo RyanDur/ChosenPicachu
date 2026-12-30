@@ -2,7 +2,7 @@ const {join} = require('node:path');
 const {namedBreakpointsPlugin} = require('./scripts/lint/media.mjs');
 const {motion} = require('./scripts/lint/motion.mjs');
 const {reducedMotionOnce} = require('./scripts/lint/reducedMotion.mjs');
-const {sheetImported} = require('./scripts/lint/sheets.mjs');
+const {sheetImported, sheetName} = require('./scripts/lint/sheets.mjs');
 const {durationToken, tokenRead} = require('./scripts/lint/tokens.mjs');
 
 const swipeKept = '/^overscroll-behavior/';
@@ -97,7 +97,10 @@ module.exports = {
         }]
       }
     },
-    {files: ['src/styles/**/*.css', 'src/index.css'], rules: {'property-allowed-list': null}},
+    {
+      files: ['src/styles/**/*.css', 'src/index.css'],
+      rules: {'property-allowed-list': null, 'chosen/sheet-name': null}
+    },
     {files: ['src/styles/**/*.css'], rules: {'property-disallowed-list': [[...type, swipeKept], {message: typeOrSwipe}]}},
     {files: ['src/styles/surface.css'], rules: {'property-disallowed-list': [type, {message: typeOrSwipe}]}},
     {files: ['src/styles/typography.css'], rules: {'property-disallowed-list': [[...surface, swipeKept], {message: surfaceOrSwipe}]}},
@@ -112,6 +115,7 @@ module.exports = {
     reducedMotionOnce,
     tokenRead,
     sheetImported,
+    sheetName,
     durationToken,
     'stylelint-declaration-strict-value',
     'stylelint-value-no-unknown-custom-properties',
@@ -127,6 +131,7 @@ module.exports = {
     'chosen/reduced-motion-once': true,
     'chosen/token-read': true,
     'chosen/sheet-imported': true,
+    'chosen/sheet-name': true,
     'chosen/duration-token': true,
     'selector-disallowed-list': [
       ['/(^|[\\s>+~,])(applet|acronym|big|blink|center|font|marquee|strike|tt)(?![\\w-])/'],
