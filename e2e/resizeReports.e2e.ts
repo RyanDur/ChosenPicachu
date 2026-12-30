@@ -26,7 +26,7 @@ for (const stage of tableWorlds.stages) {
       await hold.carryTo(40);
       await expect.poll(() => table.drawnWidth('lookback')).toBeGreaterThan(width);
       await paintWait.twoFrames(page);
-      expect(await table.whatTheMoveReportSaid()).toEqual([]);
+      expect(await table.saidMoveReports()).toEqual([]);
       expect(await table.announcedShare('lookback')).toBe(before);
       await hold.letGo();
       await expect.poll(() => table.announcedShare('lookback')).toBeGreaterThan(before);
@@ -41,7 +41,7 @@ for (const stage of tableWorlds.stages) {
 
       await expect.poll(() => table.announcedShare('vwap')).toBeGreaterThan(vwapBefore);
       const vwap = await table.announcedShare('vwap');
-      await expect.poll(table.whatTheMoveReportSaid)
+      await expect.poll(table.saidMoveReports)
         .toEqual([`lookback resized to ${lookback}%`, `vwap resized to ${vwap}%`]);
     });
 
@@ -103,7 +103,7 @@ for (const stage of tableWorlds.stages) {
 
       await expect.poll(() => table.announcedShare('vwap')).toBeGreaterThan(before);
       const share = await table.announcedShare('vwap');
-      await expect.poll(table.whatTheMoveReportSaid).toEqual([`vwap resized to ${share}%`]);
+      await expect.poll(table.saidMoveReports).toEqual([`vwap resized to ${share}%`]);
       await expect.poll(() => table.drawnWidth('vwap')).toBeGreaterThan(width);
       await expect.poll(() => table.drawnWidth('change')).toBeLessThan(neighborWidth);
     });
@@ -170,7 +170,7 @@ test('a keyboard in vanilla resizes columns by two points a press, and says each
     await expect.poll(() => table.announcedShare('trades')).toBe(neighbor - 2);
     await expect.poll(() => table.drawnWidth('lookback')).toBeGreaterThan(width);
     await expect.poll(() => table.drawnWidth('trades')).toBeLessThan(neighborWidth);
-    await expect.poll(table.whatTheMoveReportSaid).toEqual([`lookback resized to ${lookback + 2}%`]);
+    await expect.poll(table.saidMoveReports).toEqual([`lookback resized to ${lookback + 2}%`]);
 
     await page.keyboard.press('ArrowLeft');
     await page.keyboard.press('ArrowLeft');
@@ -190,10 +190,10 @@ test('a keyboard in vanilla resizes columns by two points a press, and says each
     await page.keyboard.down('ArrowRight');
     await page.keyboard.down('ArrowRight');
     await expect.poll(() => table.drawnWidth('vwap')).toBeGreaterThan(width);
-    expect(await table.whatTheMoveReportSaid()).toEqual([]);
+    expect(await table.saidMoveReports()).toEqual([]);
     await page.keyboard.up('ArrowRight');
 
-    await expect.poll(table.whatTheMoveReportSaid).toEqual([`vwap resized to ${vwap + 6}%`]);
+    await expect.poll(table.saidMoveReports).toEqual([`vwap resized to ${vwap + 6}%`]);
   });
 
   await test.step('an arrow still held as the focus leaves says the share then', async () => {
@@ -204,7 +204,7 @@ test('a keyboard in vanilla resizes columns by two points a press, and says each
     await page.keyboard.down('ArrowRight');
     await page.keyboard.press('Tab');
 
-    await expect.poll(table.whatTheMoveReportSaid).toEqual([`lookback resized to ${lookback + 2}%`]);
+    await expect.poll(table.saidMoveReports).toEqual([`lookback resized to ${lookback + 2}%`]);
     await page.keyboard.up('ArrowRight');
   });
 

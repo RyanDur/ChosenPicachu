@@ -30,7 +30,7 @@ for (const stage of tableWorlds.stages) {
 
       await hold.letGoOutsideThePage();
 
-      await expect.poll(trades.whatTheMoveReportSaid).toEqual(['buys moved to column 5 of 7']);
+      await expect.poll(trades.saidMoveReports).toEqual(['buys moved to column 5 of 7']);
       expect(await trades.columnOrder()).toEqual(['lookback', 'sells', 'volume', 'vwap', 'buys', 'trades', 'change']);
     });
   });
