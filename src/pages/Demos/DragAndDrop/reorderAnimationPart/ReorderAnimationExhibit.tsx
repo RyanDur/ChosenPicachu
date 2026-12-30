@@ -141,7 +141,7 @@ const scripts: Record<ReorderTiming, Record<ReorderAnimation, Line[]>> = {
 const useReorderAnimation = () => useExhibitStep(reorderAnimationSetting.key, choices, 'slides');
 
 const theCodeBehind: string[] =
-  ['src/pages/Demos/DragAndDrop/SortableList.css', 'src/pages/Demos/DragAndDrop/itemSlide/slideStarts.ts'];
+  ['src/pages/Demos/DragAndDrop/itemSlide/ItemSlide.css', 'src/pages/Demos/DragAndDrop/itemSlide/slideStarts.ts'];
 
 export const ReorderAnimationExhibit: FC = () => {
   const {step: animation, choose} = useReorderAnimation();

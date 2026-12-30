@@ -1,0 +1,30 @@
+@property --starts-places-right {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+
+.sliding-in {
+  animation-name: slide-in;
+}
+
+.sliding-in-again {
+  animation-name: slide-in-again;
+}
+
+:is(.sliding-in, .sliding-in-again) {
+  animation-duration: var(--swap-slide-duration);
+  animation-timing-function: ease-out;
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateX(calc(var(--starts-places-right) * (100% + var(--base))));
+  }
+}
+
+@keyframes slide-in-again {
+  from {
+    transform: translateX(calc(var(--starts-places-right) * (100% + var(--base))));
+  }
+}

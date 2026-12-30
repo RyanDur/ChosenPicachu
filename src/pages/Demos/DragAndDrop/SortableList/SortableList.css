@@ -1,0 +1,14 @@
+.sortable-list {
+  display: flex;
+  gap: var(--base);
+  height: fit-content;
+
+  .item {
+    width: 100%;
+    position: relative;
+  }
+
+  @media (--phone-width) {
+    overflow-x: auto;
+  }
+}

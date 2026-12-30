@@ -1,6 +1,7 @@
 import {CSSProperties} from 'react';
 import {SlideStarts, slideStarts} from './slideStarts';
 import {slideClasses} from './slideClasses';
+import './ItemSlide.css';
 
 type ItemSlide = {
   readonly className: () => string;

@@ -256,7 +256,7 @@ describe('the neighbor that slides', () => {
     render(<TestApp at={demosAt(reorderAnimationAt)}/>);
 
     expect(await reorderAnimationExhibit.workingCode()).toEqual([
-      ['DragAndDrop/SortableList.css', repository.file('src/pages/Demos/DragAndDrop/SortableList.css')],
+      ['DragAndDrop/itemSlide/ItemSlide.css', repository.file('src/pages/Demos/DragAndDrop/itemSlide/ItemSlide.css')],
       ['DragAndDrop/itemSlide/slideStarts.ts', repository.file('src/pages/Demos/DragAndDrop/itemSlide/slideStarts.ts')]
     ]);
   });
