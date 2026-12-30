@@ -2,7 +2,7 @@ import {FC, PropsWithChildren} from 'react';
 import {PropsWithClassName} from '@components';
 import {shapes} from './shapes';
 import {barDepth} from './barDepth';
-import './shape.css';
+import '../Shape.css';
 
 type Props = PropsWithClassName<{
   x: number;
