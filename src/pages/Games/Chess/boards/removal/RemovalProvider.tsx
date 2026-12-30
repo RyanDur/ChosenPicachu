@@ -9,7 +9,7 @@ export const RemovalProvider: FC<PropsWithChildren> = ({children}) => {
   const {blocked, isKept} = useKeptGames();
   const isBoardGone = removals.boardOf(removal).map(id => not(isKept(id))).orElse(false);
   if (blocked && removal !== removals.initial) dispatch(removals.storageBlocked());
-  if (isBoardGone) dispatch(removals.boardLeftPage());
+  if (isBoardGone) dispatch(removals.boardGoneFromPage());
   const heldRemoval = useMemo(() => ({removal, dispatch}), [removal]);
   return <RemovalContext.Provider value={heldRemoval}>{children}</RemovalContext.Provider>;
 };
