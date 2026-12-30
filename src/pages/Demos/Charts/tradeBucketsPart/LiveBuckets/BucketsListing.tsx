@@ -5,7 +5,7 @@ import {WorkingCode} from '../../../tutorial';
 import {AnnotatedListing, listingHeadings, PieceNote} from '../../../tutorial/AnnotatedListing';
 import candlesSource from '@components/market/candles/candles.ts?sample';
 import sparklineSource from '../../PriceChart/sparkline.ts?sample';
-import handDrawnSource from '../../chartDrawingPart/drawings/handDrawn.ts?sample';
+import handDrawnLineSource from '../../chartDrawingPart/drawings/handDrawnLine.ts?sample';
 import shapesSource from '../../Bar/shapes.ts?sample';
 import pieSource from '../../Pie/pieShapes.ts?sample';
 import tallySource from '../../tally.ts?sample';
@@ -42,7 +42,7 @@ const LinePlaces: FC = () => <>
       When every price is the same, the line runs across the middle.</PieceNote>
   </li>
   <li className="piece muted-rule-above">
-    <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(handDrawnSource, 'const pointsText = ')}/></code></pre>
+    <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(handDrawnLineSource, 'const pointsText = ')}/></code></pre>
     <PieceNote when="Runs each time a trade arrives.">Joins the points into the text the polyline reads. In <DemoLink
       to={chartsBook.address(drawingPart)}>part {chartsBook.ordinalOf(drawingPart)}</DemoLink> a few
       lines worked that text out from buckets we made up, each time we added one.</PieceNote>
@@ -236,7 +236,7 @@ export const BucketsListing: FC = () => {
   <HtmlListing/>
   {chosenChart.pick({
     price: () =>
-      <WorkingCode paths={[candlesSource.path, sparklineSource.path, handDrawnSource.path, lineFigurePath]}/>,
+      <WorkingCode paths={[candlesSource.path, sparklineSource.path, handDrawnLineSource.path, lineFigurePath]}/>,
     candles: () =>
       <WorkingCode paths={[candlesSource.path, candleShapesSource.path, bucketPlacesSource.path, shapesSource.path,
         barPath, candlesChartSource.path, useShapedCandlesSource.path, candlesticksSource.path]}/>,

@@ -420,7 +420,7 @@ describe('the working code', () => {
     expect(await tradeBucketsPart.workingCode()).toEqual([
       candles,
       ['PriceChart/sparkline.ts', repository.file('src/pages/Demos/Charts/PriceChart/sparkline.ts')],
-      ['chartDrawingPart/drawings/handDrawn.ts', repository.file('src/pages/Demos/Charts/chartDrawingPart/drawings/handDrawn.ts')],
+      ['chartDrawingPart/drawings/handDrawnLine.ts', repository.file('src/pages/Demos/Charts/chartDrawingPart/drawings/handDrawnLine.ts')],
       ['Charts/chartDrawingPart/LineFigure.tsx', repository.file('src/pages/Demos/Charts/chartDrawingPart/LineFigure.tsx')]
     ]);
   });

@@ -10,7 +10,7 @@ import {Exhibit, ResultNote} from '../../Exhibit';
 import {chartsBook, chartsBookPlace} from '../partPages';
 import {useChosenChart} from '../chosenChart';
 import {ChartPartSection} from '../ChartPartSection';
-import {Drawing, handDrawn, PrintedPoint, ChartDrawingsContext} from './drawings';
+import {Drawing, handDrawnLine, PrintedPoint, ChartDrawingsContext} from './drawings';
 import {sideOf} from '../sides';
 import {useBuckets} from './useBuckets';
 import {BucketButtons} from './BucketButtons';
@@ -34,8 +34,8 @@ const pointsLines = (points: readonly PrintedPoint[]): string[] => {
   const shownFirst = points.slice(0, pointsShownOnTheFirstLine);
   const rest = points.slice(pointsShownOnTheFirstLine);
   return [
-    `    points="${handDrawn.pointsText(shownFirst)}`,
-    has(rest) ? `            ${handDrawn.pointsText(rest)}"/>` : '    "/>'
+    `    points="${handDrawnLine.pointsText(shownFirst)}`,
+    has(rest) ? `            ${handDrawnLine.pointsText(rest)}"/>` : '    "/>'
   ];
 };
 
@@ -65,7 +65,7 @@ const HtmlListing: FC = () => {
     </li>
     <li className="piece muted-rule-above">
       <pre className="snippet listing"><code><InkedLines label="HTML" lines={listingLines.plain([
-        `     viewBox="0 0 ${handDrawn.width} ${handDrawn.height}"`,
+        `     viewBox="0 0 ${handDrawnLine.width} ${handDrawnLine.height}"`,
         '     preserveAspectRatio="none">'
       ])}/></code></pre>
       <PieceNote when={neverChanges}><code className="monospaced">viewBox</code> gives the drawing its own
@@ -76,7 +76,7 @@ const HtmlListing: FC = () => {
     <li className="piece muted-rule-above">
       <pre className="snippet listing"><code><InkedLines label="HTML" lines={listingLines.plain([
         '  <line class="first-close"',
-        `        x1="0" x2="${handDrawn.width}"`,
+        `        x1="0" x2="${handDrawnLine.width}"`,
         `        y1="${first.y}" y2="${first.y}"/>`
       ])}/></code></pre>
       <PieceNote when="Changes when the highest or the lowest close changes.">A straight line from one point to
@@ -218,7 +218,7 @@ const LineDrawingSection: FC = () => {
     <ResultNote label="Script:">a few lines work out every number above from the closes, each time a bucket is
       added. The listing shows what they wrote for the buckets drawn now.</ResultNote>
     <WorkingCode paths={[
-      'src/pages/Demos/Charts/chartDrawingPart/drawings/handDrawn.ts',
+      'src/pages/Demos/Charts/chartDrawingPart/drawings/handDrawnLine.ts',
       'src/pages/Demos/Charts/chartDrawingPart/drawings/printed.ts',
       'src/pages/Demos/Charts/PriceChart/sparkline.ts'
     ]}/>

@@ -1,7 +1,7 @@
 export {ChartDrawingsContext} from './chartDrawingsContext';
 export type {ChartDrawings} from './chartDrawingsContext';
-export {handDrawn} from './handDrawn';
-export type {Drawing, PrintedPoint} from './handDrawn';
+export {handDrawnLine} from './handDrawnLine';
+export type {Drawing, PrintedPoint} from './handDrawnLine';
 export {handDrawnCandles} from './handDrawnCandles';
 export type {CandlesDrawing} from './handDrawnCandles';
 export {handDrawnPie} from './handDrawnPie';

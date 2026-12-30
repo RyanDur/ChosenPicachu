@@ -6,7 +6,7 @@ import {thePast} from '../../tradeHistoryPart';
 import {PressureBucket, pressureShapes} from '../../Pressure';
 import {pieShapes} from '../../Pie';
 import {
-  ChartDrawings, handDrawn, handDrawnCandles, handDrawnPie, handDrawnPressure
+  ChartDrawings, handDrawnLine, handDrawnCandles, handDrawnPie, handDrawnPressure
 } from '../../chartDrawingPart/drawings';
 
 const shown = 6;
@@ -41,7 +41,7 @@ const drawnAfter = (arrived: number): ChartDrawings => {
   const pressures = drawn.map(({openedAt}) =>
     maybe(livePressures.find(pressure => pressure.openedAt === openedAt)).orElse(noSides(openedAt)));
   return {
-    line: handDrawn.ofCloses(drawn.map(({close}) => close)),
+    line: handDrawnLine.ofCloses(drawn.map(({close}) => close)),
     candles: handDrawnCandles.of(drawn, bucketMilliseconds),
     pressure: handDrawnPressure.of(pressures, bucketMilliseconds),
     pie: handDrawnPie.ofTotals(pieShapes.sideTotals(trades))

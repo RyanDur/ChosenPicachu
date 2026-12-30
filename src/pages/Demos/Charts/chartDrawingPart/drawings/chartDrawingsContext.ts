@@ -1,5 +1,5 @@
 import {createContext} from 'react';
-import {Drawing} from './handDrawn';
+import {Drawing} from './handDrawnLine';
 import {CandlesDrawing} from './handDrawnCandles';
 import {PressureDrawing} from './handDrawnPressure';
 import {PieDrawing} from './handDrawnPie';
