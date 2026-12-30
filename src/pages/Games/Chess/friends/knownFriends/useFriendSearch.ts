@@ -44,8 +44,8 @@ const foundSaid = (known: FriendBook, search: string): string => {
   const found = friendBook.notFollowedYet(known, search);
   const players = found.length === 1 ? 'player' : 'players';
   if (has(found)) return `${found.length} ${players} on Lichess that you do not follow yet.`;
-  if (friendBook.onlyFoundOwnName(known, search)) return 'The only player found on Lichess is you.';
-  if (has(friendBook.namesFound(known, search))) return friendBook.foundOwnName(known, search)
+  if (friendBook.isOnlyOwnNameFound(known, search)) return 'The only player found on Lichess is you.';
+  if (has(friendBook.namesFound(known, search))) return friendBook.isOwnNameFound(known, search)
     ? 'Everyone else found is already in your list.'
     : 'Everyone found is already in your list.';
   if (search.length < lichessPlayers.lettersToSearch) {

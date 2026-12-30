@@ -33,7 +33,7 @@ test.describe('a game of chess on a phone held upright', () => {
     await chessGame.presses(page,
       'g1', 'f3', 'g8', 'f6', 'f3', 'g1', 'f6', 'g8', 'g1', 'f3', 'g8', 'f6', 'f3', 'g1', 'f6', 'g8');
 
-    await expect(chessGame.saysInGame(page, claim)).toHaveText(claim, {useInnerText: true});
+    await expect(chessGame.says(page, claim)).toHaveText(claim, {useInnerText: true});
     await expect(chessGame.announced(page))
       .toHaveText(`Black knight, f6 to g8. White to move. ${claim}`, {useInnerText: true});
 
@@ -71,7 +71,7 @@ test.describe('a game of chess on a phone held upright', () => {
     await chessGame.presses(page, 'e2', 'e4');
 
     await expect(chessGame.saysOnTheMovesCard(page, notKept)).toBeVisible();
-    await expect(chessGame.saysInGame(page, notKept)).toHaveCount(1);
+    await expect(chessGame.says(page, notKept)).toHaveCount(1);
   });
 
   test('a player who picks a pawn up and then widens the window plays it with the arrows as drawn there', async ({page}) => {

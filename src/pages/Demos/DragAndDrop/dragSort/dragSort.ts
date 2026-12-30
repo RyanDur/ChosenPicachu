@@ -61,7 +61,7 @@ const tradedPast = (sort: DragSort, item: string, at: number): DragSort => {
 const crossed = (sort: DragSort, at: number): DragSort => {
   const neighbor = sort.order[at];
   return sort.held
-    .map(({item}) => neighbor === item || slideStarts.blockedBySlide(sort.slideStarts, sort.order, item, neighbor)
+    .map(({item}) => neighbor === item || slideStarts.isBlocked(sort.slideStarts, sort.order, item, neighbor)
       ? sort
       : tradedPast(sort, item, at))
     .orElse(sort);

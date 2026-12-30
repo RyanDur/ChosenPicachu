@@ -28,7 +28,7 @@ test('two players play a game of chess on one screen, leave it, and come back to
   await test.step('White opens, and it is Black’s turn', async () => {
     await chessGame.whiteOpens(page);
 
-    await expect(chessGame.saysInGame(page, /^Black to move$/)).toBeVisible();
+    await expect(chessGame.says(page, /^Black to move$/)).toBeVisible();
   });
 
   await test.step('go Back to their one game among the boards, with the time still set, and Forward into it', async () => {

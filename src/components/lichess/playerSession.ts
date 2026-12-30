@@ -317,7 +317,7 @@ export const playerSession = (
   const isChildAccount = (lichess: string): Result.Async<boolean, ReadFailure | 'signedOut'> =>
     readsAsPlayer<boolean, ReadFailure>(({token, isChildAccount: known}) => maybe(known).either(
       answer => asyncSuccess<boolean, ReadFailure>(answer),
-      () => account.isChildAccount({lichessRequests, lichess, token}).onSuccess(answer => {
+      () => account.isChild({lichessRequests, lichess, token}).onSuccess(answer => {
         keptSignIn.learnIn(browser, {token, isChildAccount: answer});
         readAgain();
       })

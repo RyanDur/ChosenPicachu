@@ -43,10 +43,10 @@ describe('a time left, written down', () => {
   });
 
   test('should say the days for a move', () => {
-    expect(timeLeftText.forMove(2)).toBe('2 days');
+    expect(timeLeftText.ofDays(2)).toBe('2 days');
   });
 
   test('should say one day for a move', () => {
-    expect(timeLeftText.forMove(1)).toBe('1 day');
+    expect(timeLeftText.ofDays(1)).toBe('1 day');
   });
 });

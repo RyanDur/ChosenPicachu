@@ -208,10 +208,10 @@ const notFollowedYet = (known: FriendBook, search: string): readonly Friend[] =>
     .map((name): Friend => maybe(known.rated.get(name)).orElse({name, rapid: 'notKnown'}));
 };
 
-const foundOwnName = (known: FriendBook, search: string): boolean =>
+const isOwnNameFound = (known: FriendBook, search: string): boolean =>
   namesFound(known, search).some(name => isOwnName(known, name));
 
-const onlyFoundOwnName = (known: FriendBook, search: string): boolean => {
+const isOnlyOwnNameFound = (known: FriendBook, search: string): boolean => {
   const names = namesFound(known, search);
   return has(names) && names.every(name => isOwnName(known, name));
 };
@@ -248,8 +248,8 @@ export const friendBook = {
   matching,
   foundFor,
   namesFound,
-  foundOwnName,
-  onlyFoundOwnName,
+  isOwnNameFound,
+  isOnlyOwnNameFound,
   notFollowedYet,
   ratingOf,
   yetToRate,

@@ -7,7 +7,7 @@ export type KeyedFocus<Item extends PropertyKey> = {
   readonly timesTo: Readonly<Partial<Record<Item, number>>>;
 };
 
-export type ItemFocus = {readonly focusKey: () => string; readonly takesFocus: () => boolean};
+export type ItemFocus = {readonly focusKey: () => string; readonly isArriving: () => boolean};
 
 const timesSentTo = <Item extends PropertyKey>({timesTo}: KeyedFocus<Item>, item: Item) => maybe<number>(timesTo[item]);
 
@@ -23,7 +23,7 @@ const cameIn = <Item extends PropertyKey>(focus: KeyedFocus<Item>): KeyedFocus<I
 
 const on = <Item extends PropertyKey>(focus: KeyedFocus<Item>, item: Item, named: string): ItemFocus => ({
   focusKey: () => timesSentTo(focus, item).map(times => `${named} sent ${times}`).orElse(named),
-  takesFocus: () => maybe(focus.sentTo)
+  isArriving: () => maybe(focus.sentTo)
     .mBind(sent => maybe(sent.to === item ? sent : undefined))
     .map(({arrived}) => not(arrived))
     .orElse(false)

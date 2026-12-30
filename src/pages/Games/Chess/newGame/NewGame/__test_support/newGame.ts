@@ -96,7 +96,7 @@ export const newGame = {
   gameLinkIfAny: (): HTMLElement | null => screen.queryByRole('link', {name: 'Go to the game.'}),
   gameLinkSaid: async (): Promise<HTMLElement> =>
     within(within(await card()).getByRole('status')).findByRole('link', {name: 'Go to the game.'}),
-  goesToGame: async (): Promise<void> =>
+  goesToBoard: async (): Promise<void> =>
     userEvent.click(await within(await card()).findByRole('link', {name: 'Go to the game.'})),
   said: async (): Promise<string | null> => within(await card()).getByRole('status').textContent,
   says: async (words: string): Promise<HTMLElement> => within(await card()).findByText(words),

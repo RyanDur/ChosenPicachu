@@ -581,7 +581,7 @@ describe('a challenge that waits for a friend', () => {
     body.sends({done: 'accepted'});
 
     expect(await newGame.says('Sent to iris_mori. They accepted.')).toBeVisible();
-    await newGame.goesToGame();
+    await newGame.goesToBoard();
     expect(signIn.address()).toBe(`${Paths.games}?games-board=Xe0KZgVJ#chess-game`);
   });
 

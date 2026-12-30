@@ -33,7 +33,7 @@ const showsPage = (sentFrom: HTMLElement, page: number): void => {
     .map(field => numberField.shows(field, page));
 };
 
-const reportsRefusal = (field: HTMLInputElement): boolean => field.reportValidity();
+const reportsValidity = (field: HTMLInputElement): boolean => field.reportValidity();
 
 const refusedGoesBackTo = (shown: number) => (field: HTMLInputElement): boolean => {
   if (field.checkValidity()) return true;
@@ -125,7 +125,7 @@ const SizeRow: FC = () => {
     <label className="settings-label field bold" htmlFor={fieldId}>Per page</label>
     <input type="number" id={fieldId} min={limits.fewestPerPage} max={limits.mostPerPage} required enterKeyHint="go"
       className="settings-field bare card borderless" defaultValue={size}
-      onKeyDown={whenEntered(sending(reportsRefusal))}
+      onKeyDown={whenEntered(sending(reportsValidity))}
       onBlur={whenLeft(sending(refusedGoesBackTo(size)))}/>
   </>;
 };
@@ -143,7 +143,7 @@ const PageRow: FC = () => {
     <input type="number" id={fieldId} name="gallery-page" min={limits.firstPage}
       max={pages.lastFor(size, pagination)}
       required enterKeyHint="go" className="settings-field bare card borderless" defaultValue={shown}
-      onKeyDown={whenEntered(sendingNumber(page, goTo)(reportsRefusal))}
+      onKeyDown={whenEntered(sendingNumber(page, goTo)(reportsValidity))}
       onBlur={whenLeft(sendingNumber(shown, goTo)(refusedGoesBackTo(shown)))}/>
   </>;
 };
