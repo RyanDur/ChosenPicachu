@@ -4,7 +4,7 @@ import {clocks} from '@components/chess/clock';
 import type {UnplayableReason} from '@components/lichess/challenges';
 import {BoardDiagram} from '../../../BoardDiagram';
 import {turnedBoard} from '../../../boardLook';
-import {useFocusHandedOn, usePlaceForTheFocus} from '../../../keyboardFocus';
+import {useFocusHandoff, useFocusPlace} from '../../../keyboardFocus';
 import {DeclineReasons} from './DeclineReasons';
 import {useWaitingChallenge} from './useWaitingChallenge';
 import {useNextAnswer} from '../../nextAnswer';
@@ -22,8 +22,8 @@ export const WaitingChallenge: FC = () => {
   const {challenge, at, isAsking, isAcceptHeld, said, accepts, declines} = useWaitingChallenge();
   const {color, clock, isRated, unplayableReason} = challenge;
   const {isOn, goesOnFrom} = useNextAnswer();
-  const firstAnswer = usePlaceForTheFocus();
-  const {holds, watched} = useFocusHandedOn(() => goesOnFrom(at));
+  const firstAnswer = useFocusPlace();
+  const {holds, watched} = useFocusHandoff(() => goesOnFrom(at));
   const canBePlayedHere = not(has(unplayableReason));
   const isNext = isOn(challenge.id);
   // a browser fires no focus event while the player is in another window, so the card given the focus says it holds it

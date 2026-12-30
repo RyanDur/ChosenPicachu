@@ -4,7 +4,7 @@ import {modifiers} from '@components/modifiers';
 import {useChessGame} from '../../../game';
 import {PlayedMove} from './PlayedMove';
 import {useGameChat} from '../../../chat';
-import {useListAtTheMoveShown} from './useListAtTheMoveShown';
+import {useMoveListRefs} from './useMoveListRefs';
 import './MoveList.css';
 
 type MoveAttributes = ComponentProps<typeof PlayedMove>;
@@ -29,7 +29,7 @@ export const MoveList: FC = () => {
   const ended = reading.hasEnded();
   const newest = moves.length - 1;
   const stepsBack = moves.length - moveShown;
-  const {list, head, row: rowRef} = useListAtTheMoveShown(stepsBack, useGameChat().canBeRead);
+  const {list, head, row: rowRef} = useMoveListRefs(stepsBack, useGameChat().canBeRead);
   const moveShownsRow = Math.floor(Math.max(0, moveShown - 1) / 2);
   const [lastFocused, setLastFocused] = useState<{at: number; stepsBack: number}>();
   const stop = maybe(lastFocused)

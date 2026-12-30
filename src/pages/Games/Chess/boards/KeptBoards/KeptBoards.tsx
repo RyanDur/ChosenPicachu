@@ -8,8 +8,8 @@ import {NoOnlineGamesProvider} from '../../onlineGames';
 import {removals, useRemoval} from '../removal';
 import {AnonymousBoards} from './AnonymousBoards';
 import {OwnBoards} from './OwnBoards';
-import {chessPlaces, useBoardAsked} from '../../chessAddress';
-import {usePlaceForTheFocus} from '../../keyboardFocus';
+import {chessPlaces, useBoardId} from '../../chessAddress';
+import {useFocusPlace} from '../../keyboardFocus';
 import {notKeptSaid} from './notKeptSaid';
 import {useUnopenedGame} from './useUnopenedGame';
 import {UnopenedGameNote} from './UnopenedGameNote';
@@ -25,12 +25,12 @@ const gameToCopy = ({nativeEvent: {submitter}}: SubmitEvent): Maybe<string> =>
   maybe(submitter).mBind(pressed => maybe(pressed.getAttribute('value')));
 
 export const KeptBoards: FC = () => {
-  const asked = useBoardAsked();
+  const asked = useBoardId();
   const {blocked, canBeRead, copy, remove, unreadable, whenRead} = useKeptGames();
   const {saysNotKept} = useUnopenedGame();
   const {removal, dispatch} = useRemoval();
   const {copying, dispatch: dispatchCopying} = useCopying();
-  const heading = usePlaceForTheFocus();
+  const heading = useFocusPlace();
   const copiesTheGame = (id: string): void => {
     const browserRefused = (): void => dispatchCopying(copyings.refused({id}));
     const answersNotKept: Record<KeepFailure, () => void> = {

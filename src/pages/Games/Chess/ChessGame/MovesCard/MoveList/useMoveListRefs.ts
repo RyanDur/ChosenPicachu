@@ -15,7 +15,7 @@ const hiddenBy = (list: Element, head: Element, row: Element): number => {
   return below >= 1 ? Math.ceil(below) : 0;
 };
 
-export const useListAtTheMoveShown = (stepsBack: number, chatIsIn: boolean): MoveListRefs => {
+export const useMoveListRefs = (stepsBack: number, chatIsIn: boolean): MoveListRefs => {
   const list = useRef<HTMLElement>(null);
   const head = useRef<HTMLTableCellElement>(null);
   const row = useRef<HTMLTableRowElement>(null);

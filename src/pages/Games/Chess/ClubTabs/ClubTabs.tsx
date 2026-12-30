@@ -4,7 +4,7 @@ import {Paths} from '@navigation';
 import {CarriedLink} from '@navigation/carriedLink';
 import {usePlayer} from '@components/lichess';
 import {chessPlaces} from '../chessAddress';
-import {useFriendsAsked} from '../friends/knownFriends';
+import {useFriendsPlace} from '../friends/knownFriends';
 import {useChallengeInbox, challengeInbox} from '../waitingChallenges';
 import './ClubTabs.css';
 
@@ -12,7 +12,7 @@ const leaving = [...chessPlaces.tabNames, ...chessPlaces.gameNames];
 
 export const ClubTabs: FC = () => {
   const {whenSignedIn} = usePlayer();
-  const {isShown} = useFriendsAsked();
+  const {isShown} = useFriendsPlace();
   const {held: {challenges}} = useChallengeInbox();
   const count = challenges.length;
   return whenSignedIn(() => <nav aria-label="Chess club" className="tabs backdrop-strip">

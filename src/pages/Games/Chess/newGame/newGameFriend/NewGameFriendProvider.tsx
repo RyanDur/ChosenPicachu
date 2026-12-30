@@ -3,7 +3,7 @@ import {useLocation} from 'react-router';
 import {maybe} from '@ryandur/sand';
 import {useSettledCheck} from '@navigation/settled';
 import {useNewGame} from '../../chessAddress';
-import {useWrittenOnceStill} from '../../useWrittenOnceStill';
+import {useDelayedWrite} from '../../useDelayedWrite';
 import {friendNameDraft} from './friendNameDraft';
 import {NewGameFriendContext} from './newGameFriendContext';
 
@@ -23,7 +23,7 @@ export const NewGameFriendProvider: FC<PropsWithChildren> = ({children}) => {
   const writes = (): void => {
     if (settledAt(location)) maybe(unwritten).map(writesTheAddress);
   };
-  useWrittenOnceStill(writes, unwritten);
+  useDelayedWrite(writes, unwritten);
 
   return <NewGameFriendContext.Provider value={{
     friend: maybe(unwritten).orElse(written),

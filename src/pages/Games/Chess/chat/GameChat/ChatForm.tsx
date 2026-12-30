@@ -1,7 +1,7 @@
 import {FC, SubmitEvent, useId} from 'react';
 import {useChessGame} from '../../game';
 import {useChatDraft} from '../../game/followedGame';
-import {useFocusHandedOn} from '../../keyboardFocus';
+import {useFocusHandoff} from '../../keyboardFocus';
 
 // Lichess turns a longer line away (Line.textMaxSize, lichess-org/lila)
 const longestLine = 140;
@@ -9,7 +9,7 @@ const longestLine = 140;
 export const ChatForm: FC = () => {
   const id = useId();
   const {chatHeading} = useChessGame();
-  const {watched} = useFocusHandedOn(chatHeading.takesTheFocus);
+  const {watched} = useFocusHandoff(chatHeading.takesTheFocus);
   const {typed, sendWaits, notSaid, types, says} = useChatDraft();
   const sends = (event: SubmitEvent<HTMLFormElement>): void => {
     event.preventDefault();

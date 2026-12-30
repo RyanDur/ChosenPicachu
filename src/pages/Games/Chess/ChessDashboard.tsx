@@ -5,7 +5,7 @@ import {ClubTabs} from './ClubTabs';
 import {CopyingProvider} from './boards/copying';
 import {Friends} from './friends/Friends';
 import {ChallengeOfferProvider} from './friends/challengeOffer';
-import {FriendsProvider, useFriendsAsked} from './friends/knownFriends';
+import {FriendsProvider, useFriendsPlace} from './friends/knownFriends';
 import {KeptBoards} from './boards/KeptBoards';
 import {NewGame} from './newGame/NewGame';
 import {NewGameClockProvider} from './newGame/newGameClock';
@@ -35,7 +35,7 @@ const GamesTab: FC = () => {
 
 const ShownTab: FC = () => {
   const {choosesAFriend} = useChallenge();
-  return useFriendsAsked().isShown
+  return useFriendsPlace().isShown
     ? <ChallengeOfferProvider onChallenged={choosesAFriend}><Friends/></ChallengeOfferProvider>
     : <NextAnswerProvider><GamesTab/></NextAnswerProvider>;
 };

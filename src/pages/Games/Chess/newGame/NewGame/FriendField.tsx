@@ -5,7 +5,7 @@ import {usePlayer} from '@components/lichess';
 import {playersOnLichess} from '@components/lichess/otherPlayers';
 import {useChallenge} from '../../challenging';
 import {useListedFriends} from '../../friends/knownFriends';
-import {useAgainst, useNewGameFriend} from '../newGameFriend';
+import {useOpponentChoice, useNewGameFriend} from '../newGameFriend';
 import {useNewGame} from '../../chessAddress';
 
 type FriendFieldProps = {readonly form: string; readonly onEntered: () => void};
@@ -19,7 +19,7 @@ export const FriendField: FC<FriendFieldProps> = ({form, onEntered}) => {
   const {friend, types, leavesTheField} = useNewGameFriend();
   const {choosesAnotherGame} = useChallenge();
   const {signedInAs} = usePlayer();
-  const against = useAgainst();
+  const against = useOpponentChoice();
   const isHydrated = useHydration();
   const isSignedIn = isHydrated && signedInAs().map(() => true).orElse(false);
   const isSignedOut = isHydrated && not(isSignedIn);

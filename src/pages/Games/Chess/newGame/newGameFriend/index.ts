@@ -1,3 +1,3 @@
 export {NewGameFriendProvider} from './NewGameFriendProvider';
-export {useAgainst} from './useAgainst';
+export {useOpponentChoice} from './useOpponentChoice';
 export {useNewGameFriend} from './useNewGameFriend';
