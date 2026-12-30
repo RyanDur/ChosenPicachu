@@ -34,7 +34,7 @@ const whenOpened = (start: Start, opens: (id: string) => void): void => {
   unions.someCaseOf(start, {opened: ({id}): void => opens(id)});
 };
 
-const keptWhere = 'The game is kept in this browser and on Lichess.';
+const keepingNote = 'The game is kept in this browser and on Lichess.';
 
 const couldNotStart = 'Lichess could not start the game. Try again in a minute.';
 
@@ -53,7 +53,7 @@ const reasonFor = (why: StartFailure): Maybe<string> => reasons[why];
 const said = (start: Start): string => unions.someCaseOf(start, {
   asking: (): Maybe<string> => some(askingSaid),
   failed: ({why}): Maybe<string> => reasonFor(why)
-}).mBind(heard => heard).orElse(keptWhere);
+}).mBind(heard => heard).orElse(keepingNote);
 
 export const starts = {
   initial, reduce, asked, opened, failed, isAsking, whenOpened, askingSaid, reasonFor, said

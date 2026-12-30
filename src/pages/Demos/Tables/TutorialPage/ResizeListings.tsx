@@ -54,7 +54,7 @@ const awakenCalled: Record<World, ReactNode> = {
   vanilla: <><code className="monospaced">awaken</code> is what a handle calls.</>
 };
 
-const awakenWhen = 'Runs each time the trader focuses or presses a handle, and on every arrow key.';
+const awakenTiming = 'Runs each time the trader focuses or presses a handle, and on every arrow key.';
 
 const sizesTaken: Record<World, ReactNode> = {
   react: <li className="piece muted-rule-above">
@@ -92,7 +92,7 @@ const sizesTaken: Record<World, ReactNode> = {
   </li>
 };
 
-const widthsWhen =
+const widthsTiming =
   'The answer is kept the first time the trader focuses or presses a handle while the store has no shares.';
 
 const sizesReported: Record<World, ReactNode> = {
@@ -104,7 +104,7 @@ const sizesReported: Record<World, ReactNode> = {
     headers’ widths from there.</>
 };
 
-const floorsWhen = 'floors runs each time the trader focuses or presses a handle, on every arrow key, and when a link '
+const floorsTiming = 'floors runs each time the trader focuses or presses a handle, on every arrow key, and when a link '
   + 'brings shares. floorOf runs on every trade.';
 
 const SharedPieces: FC = () => {
@@ -135,7 +135,7 @@ const SharedPieces: FC = () => {
         ...carve.unit(measuresSource, 'const tableWidth = '), lines.blank,
         ...carve.unit(measuresSource, 'const widths = ')
       ]}/></code></pre>
-      <PieceNote when={widthsWhen}>The first measurement as
+      <PieceNote when={widthsTiming}>The first measurement as
         shares. <code className="monospaced">widths</code> turns each header’s width into a share: a percentage of all
         of them together. Until the store has shares, from here or from a link that carries them, the widths are the
         style sheet’s, and the script knows none of them. A share still fits when the window changes size. Widths in
@@ -146,7 +146,7 @@ const SharedPieces: FC = () => {
         ...carve.unit(stateSource, 'const measure = '), lines.blank,
         ...carve.unit(awakenSource[world], 'const awaken = ')
       ]}/></code></pre>
-      <PieceNote when={awakenWhen}>Keeps the
+      <PieceNote when={awakenTiming}>Keeps the
         measurement. <code className="monospaced">measure</code> puts the shares and the floors, how narrow each
         column may go, into the table’s own small store, the one that holds a drag. {awakenCalled[world]} When the store
         already has shares it keeps them and takes only the new floors, so a second press does not measure over the
@@ -176,7 +176,7 @@ const SharedPieces: FC = () => {
         ...carve.unit(measuresSource, 'const sharesAndFloors = '), lines.blank,
         ...carve.unit(sharesSource, 'const floorOf = ')
       ]}/></code></pre>
-      <PieceNote when={floorsWhen}>How narrow a column may go. <code
+      <PieceNote when={floorsTiming}>How narrow a column may go. <code
         className="monospaced">controlsWidth</code> adds up the widths of a header’s buttons. The grip that moves a row
         is a button of its column too, and <code className="monospaced">roomForRowGrip</code> adds its width to the
         padding before it. The grip sits below the header, never beside its buttons,

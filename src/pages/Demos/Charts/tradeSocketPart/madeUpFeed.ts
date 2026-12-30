@@ -14,22 +14,22 @@ export type MadeUpMessage = {
 
 const inTurn: readonly PlantedFault[] = ['notJson', 'notAMatch', 'noPrice', 'priceNotANumber'];
 
-const theOpening = Date.UTC(2026, 11, 3, 9);
+const openingMilliseconds = Date.UTC(2026, 11, 3, 9);
 
-const aMatch = (at: number): Record<string, string | number> => ({
+const matchMessage = (at: number): Record<string, string | number> => ({
   type: 'match',
   trade_id: at + 1,
   price: `${100 + Math.round(5 * Math.sin(at / 2.5)) + at % 3}.00`,
   size: `${1 + at % 3}`,
   side: at * 7 % 3 === 0 ? 'buy' : 'sell',
-  time: new Date(theOpening + at * 20_000).toISOString()
+  time: new Date(openingMilliseconds + at * 20_000).toISOString()
 });
 
 const written: Record<PlantedFault, (at: number) => string> = {
   notJson: () => '<html lang="en">502 Bad Gateway</html>',
   notAMatch: () => JSON.stringify({type: 'subscriptions', channels: []}),
-  noPrice: at => JSON.stringify({...aMatch(at), price: undefined}),
-  priceNotANumber: at => JSON.stringify({...aMatch(at), price: 'n/a'})
+  noPrice: at => JSON.stringify({...matchMessage(at), price: undefined}),
+  priceNotANumber: at => JSON.stringify({...matchMessage(at), price: 'n/a'})
 };
 
 const wrongAt = (at: number): Maybe<PlantedFault> =>
@@ -37,7 +37,7 @@ const wrongAt = (at: number): Maybe<PlantedFault> =>
 
 const messageAt = (at: number): MadeUpMessage => wrongAt(at)
   .map((wrong): MadeUpMessage => ({at, text: written[wrong](at), wrong}))
-  .orElse({at, text: JSON.stringify(aMatch(at))});
+  .orElse({at, text: JSON.stringify(matchMessage(at))});
 
 const checksPassedWithMaybe = (text: string): number => attempt((): unknown => JSON.parse(text))
   .map(json => maybe(coinbase.MatchDecoder.decode(json))
@@ -105,4 +105,4 @@ const tradesAmong = (arrived: number): readonly Trade[] =>
   Array.from({length: arrived}, (_, at) => messageAt(at))
     .flatMap(({text}) => coinbase.decodeTrade(text).map(trade => [trade]).orElse([]));
 
-export const madeUpFeed = {opening: theOpening, messageAt, tradesAmong, kept, saidOf, traceOf, newestTraced};
+export const madeUpFeed = {openingMilliseconds, messageAt, tradesAmong, kept, saidOf, traceOf, newestTraced};

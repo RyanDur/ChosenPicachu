@@ -11,7 +11,7 @@ const pages: Record<ChartPage, ReactElement> = {
   [chartsBook.openASocket]: <TradeSocketPart/>,
   [chartsBook.joinThePast]: <TradeHistoryPart/>,
   [chartsBook.groupTradesIntoBuckets]: <TradeBucketsPart/>,
-  [chartsBook.theWorkspace]: <WorkspacePart/>
+  [chartsBook.workspace]: <WorkspacePart/>
 };
 
 export const Room: FC = () => useShownPart().partOrFirst(pages, <ChartDrawingPart/>);

@@ -12,7 +12,7 @@ import {TradesHeldCount} from './TradesHeldCount';
 import {TableFigure} from '../../../TableFigure';
 import {useLiveSnapshot} from './useLiveSnapshot';
 
-const theTableIsMarked = 'a number the newest trade raised is green, and one it lowered is orange';
+const tableInstruction = 'a number the newest trade raised is green, and one it lowered is orange';
 
 const ReactLiveTable: FC = () =>
   <TableSnapshotContext value={useLiveSnapshot()}>
@@ -22,7 +22,7 @@ const ReactLiveTable: FC = () =>
 export const LiveTableBuild: FC = () => worldBuild.of(useControls().world, {
   react: () => <StoreTradesProvider>
     <TradePath/>
-    <TableFigure instruction={theTableIsMarked}>
+    <TableFigure instruction={tableInstruction}>
       <ReactLiveTable/>
     </TableFigure>
     <TradesHeldCount/>
@@ -31,7 +31,7 @@ export const LiveTableBuild: FC = () => worldBuild.of(useControls().world, {
     <FrameFactsProvider>
       <FrameTradesProvider>
         <TradePath/>
-        <TableFigure instruction={theTableIsMarked}>
+        <TableFigure instruction={tableInstruction}>
           <TableFrame><PendingFrameGate><LiveTable/></PendingFrameGate></TableFrame>
         </TableFigure>
         <TradesHeldCount/>
