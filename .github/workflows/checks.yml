@@ -37,10 +37,10 @@ jobs:
             if ! grep -qvE '^docs/|\.md$' <<< "$files"; then
               site=false
             fi
-            made='^(src|public|backend|patches|e2e|scripts/(lighthouse|node|playwright))/'
+            made='^(src|public|backend|patches|e2e|scripts/(lighthouse|playwright))/'
             made+='|^(package|package-lock|lighthouserc|tsconfig|tsconfig\.app|tsconfig\.backend|tsconfig\.node)\.json$|^(vite|playwright)\.config\.cjs$'
             made+='|^scripts/[^/]+\.[cm]?js$|^\.(env\.test|nvmrc|npmrc)$|^\.github/workflows/checks\.yml$'
-            unwalked='^(src|scripts|backend)/(.*/)?(__tests__|__test_support)/|\.md$|^scripts/(pagesSummary|rulesByFile)\.mjs$'
+            unwalked='^(src|scripts|backend)/(.*/)?(__tests__|__test_support)/|\.md$|^scripts/(looksBaseline|pagesSummary|rulesByFile)\.mjs$'
             if ! grep -vE "$unwalked" <<< "$files" | grep -qE "$made"; then
               browsed=false
             fi
@@ -322,7 +322,7 @@ jobs:
       - name: Name the pages the pull request changes
         id: audited
         run: |
-          every() { node --import ./scripts/node/importsLikeVite.mjs scripts/lighthouse/audited.mjs; }
+          every() { node --import ./scripts/importsLikeVite.mjs scripts/lighthouse/audited.mjs; }
           changes() {
             if [ -z "$BASE" ]; then
               echo "A run outside a pull request audits every page" >> "$GITHUB_STEP_SUMMARY"
@@ -343,7 +343,7 @@ jobs:
             cp -al "$PWD/node_modules" "$base/node_modules" || return 1
             (cd "$base" && npm run build > "$RUNNER_TEMP/base-build.log" 2>&1) \
               || { tail -n 20 "$RUNNER_TEMP/base-build.log" >&2; return 1; }
-            timeout 20m node --import ./scripts/node/importsLikeVite.mjs scripts/lighthouse/changed.mjs "$PWD/build/client" "$base/build/client"
+            timeout 20m node --import ./scripts/importsLikeVite.mjs scripts/lighthouse/changed.mjs "$PWD/build/client" "$base/build/client"
           }
           matrix=$(changes) || { echo "The pages could not be compared with the base's, so every page is audited" >> "$GITHUB_STEP_SUMMARY"; matrix=$(every); }
           echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
@@ -417,7 +417,7 @@ jobs:
           pattern: lighthouse-*
           path: lighthouse-reports
       - name: Read the scores in the run
-        run: node --import ./scripts/node/importsLikeVite.mjs scripts/lighthouse/summary.mjs lighthouse-reports >> "$GITHUB_STEP_SUMMARY"
+        run: node --import ./scripts/importsLikeVite.mjs scripts/lighthouse/summary.mjs lighthouse-reports >> "$GITHUB_STEP_SUMMARY"
 
   review:
     needs: [changes, build]

@@ -1,7 +1,7 @@
 import {execFileSync} from 'node:child_process';
 
 const outputUnderHook = code => execFileSync(process.execPath,
-  ['--import', './scripts/node/importsLikeVite.mjs', '--input-type=module', '-e', code],
+  ['--import', './scripts/importsLikeVite.mjs', '--input-type=module', '-e', code],
   {encoding: 'utf8'});
 
 describe('node with the vite-like import hook', () => {

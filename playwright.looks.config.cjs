@@ -2,7 +2,7 @@ const {defineConfig} = require('@playwright/test');
 const {maybe} = require('@ryandur/sand');
 
 const unnamed = () => {
-  throw new Error('LOOKS_BEFORE names the build to compare against: node scripts/looks/before.mjs main');
+  throw new Error('LOOKS_BEFORE names the build to compare against: node scripts/looksBaseline.mjs main');
 };
 
 const before = maybe(process.env.LOOKS_BEFORE).or(unnamed).orElse('');

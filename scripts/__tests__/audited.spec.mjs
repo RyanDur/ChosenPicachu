@@ -23,7 +23,7 @@ describe('the pages under a performance budget', () => {
   });
 
   test('node with the vite-like import hook runs the script and prints the same matrix', () => {
-    const printed = execFileSync(process.execPath, ['--import', './scripts/node/importsLikeVite.mjs', 'scripts/lighthouse/audited.mjs'], {encoding: 'utf8'});
+    const printed = execFileSync(process.execPath, ['--import', './scripts/importsLikeVite.mjs', 'scripts/lighthouse/audited.mjs'], {encoding: 'utf8'});
     expect(JSON.parse(printed)).toEqual(audited());
   });
 

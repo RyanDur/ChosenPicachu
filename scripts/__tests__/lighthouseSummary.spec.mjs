@@ -75,7 +75,7 @@ describe('the lighthouse summary', () => {
     mkdirSync(join(reports, 'lighthouse-demos'));
     writeFileSync(join(reports, 'lighthouse-demos', 'manifest.json'), JSON.stringify(runs));
 
-    const printed = execFileSync(process.execPath, ['--import', './scripts/node/importsLikeVite.mjs', 'scripts/lighthouse/summary.mjs', reports], {encoding: 'utf8'});
+    const printed = execFileSync(process.execPath, ['--import', './scripts/importsLikeVite.mjs', 'scripts/lighthouse/summary.mjs', reports], {encoding: 'utf8'});
 
     expect(printed).toContain('| demos | 92 | 100 | 100 | 100 |');
     expect(printed).toContain('| home | the audit did not run |  |  |  |');
