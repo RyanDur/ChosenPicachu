@@ -10,8 +10,8 @@ const sorryYoureScrewed = 'http://1997.webhistory.org/www.lists/www-talk.1994q1/
 const lieThesis = 'https://www.wiumlie.no/2006/phd/#ch-postweb';
 const w3cHistory = 'https://www.w3.org/History.html';
 
-export const PresentationLeavesHome: FC = () =>
-  <YearMoment heading={calendar.headings.presentationLeavesHome}>
+export const CascadeDraft: FC = () =>
+  <YearMoment heading={calendar.headings.cascadeDraft}>
     <p className="moment-summary paragraph in-brief">Håkon Wium Lie <a className="signpost" href={lieProposal}>drafted
       Cascading HTML Style Sheets</a> in October 1994, encouraged by Dave Raggett, who had realized HTML
       should <a className="signpost" href={cssSaga}>never become a page-description language</a>. The draft gave the

@@ -7,8 +7,8 @@ import {CarriedLink} from '@navigation/carriedLink';
 
 const {sassVariables, usingCssCustomProperties, wathan, tailwindTheme} = presentationSources;
 
-export const ConstantsNeedHome: FC = () =>
-  <YearMoment heading={calendar.headings.constantsNeedHome}>
+export const CustomProperties: FC = () =>
+  <YearMoment heading={calendar.headings.customProperties}>
     <p className="moment-summary paragraph in-brief">A design’s constants, its colors, sizes and fonts, lived outside
       the style sheet, in a preprocessor’s variables. CSS could not yet name a value. In 2017 it could, in every engine,
       and the same year Adam Wathan made the case for a fixed set of single-purpose classes.</p>
@@ -22,7 +22,7 @@ export const ConstantsNeedHome: FC = () =>
           represent specific values to be reused throughout a document”</a>, and they have been in every engine since
         April 2017. A value named once on the root is read by every rule that asks for it, and a change to the value
         changes the page with no
-        build. <CarriedLink className="signpost" to={`#${calendar.headings.someoneNeedsComponents.id}`}>The 2013
+        build. <CarriedLink className="signpost" to={`#${calendar.headings.scriptComponents.id}`}>The 2013
           moment</CarriedLink> records custom properties taking over the theme variables that script had held.</p>
       <p className="paragraph in-brief">The same year Adam Wathan’s
         essay <a className="signpost" href={wathan.address}>CSS Utility Classes and “Separation of Concerns”</a> asked

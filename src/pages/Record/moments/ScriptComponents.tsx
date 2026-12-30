@@ -11,8 +11,8 @@ const shadowDom = 'https://developer.mozilla.org/en-US/docs/Web/API/Web_componen
 const customElements = 'https://html.spec.whatwg.org/multipage/custom-elements.html';
 const scopeAtRule = 'https://developer.mozilla.org/en-US/docs/Web/CSS/@scope';
 
-export const SomeoneNeedsComponents: FC = () =>
-  <YearMoment heading={calendar.headings.someoneNeedsComponents}>
+export const ScriptComponents: FC = () =>
+  <YearMoment heading={calendar.headings.scriptComponents}>
     <p className="moment-summary paragraph in-brief">Interfaces had grown into applications, and their builders needed
       components: self-contained pieces that carry structure, style, and behavior together, and styles
       that stay where they are put. The platform did not have them yet, so JavaScript built

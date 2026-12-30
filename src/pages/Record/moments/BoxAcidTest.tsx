@@ -10,8 +10,8 @@ const cssSaga = 'https://www.w3.org/Style/LieBos2e/history/Overview.html';
 const cssLookBack = 'https://thehistoryoftheweb.com/look-back-history-css/';
 const ieForMac = 'https://en.wikipedia.org/wiki/Internet_Explorer_for_Mac';
 
-export const BrowsersAgree: FC = () =>
-  <YearMoment heading={calendar.headings.browsersAgree}>
+export const BoxAcidTest: FC = () =>
+  <YearMoment heading={calendar.headings.boxAcidTest}>
     <p className="moment-summary paragraph in-brief">In 1998 the standards were ahead of every browser. Todd Fahrner
       wrote a page, <a className="signpost" href={boxAcidTest}>The Box Acid Test</a>, that a correct CSS1 browser
       renders to the pixel, and no browser that year did. The browsers took a decade to catch up, pushed by tests, hacks

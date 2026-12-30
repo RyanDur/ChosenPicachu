@@ -11,8 +11,8 @@ const html32Recommendation = 'https://www.w3.org/TR/REC-html32';
 const infoworldInterview = 'https://www.infoworld.com/article/2653798/javascript-creator-ponders-past--future.html';
 const computerworldInterview = 'https://web.archive.org/web/20191215100745/https://www.computerworld.com/article/3458282/the-a-z-of-programming-languages-javascript.html';
 
-export const NeedOutrunsStandards: FC = () =>
-  <MonthMoment heading={calendar.headings.needOutrunsStandards}>
+export const VendorTags: FC = () =>
+  <MonthMoment heading={calendar.headings.vendorTags}>
     <p className="moment-summary paragraph in-brief">Markup carried presentation for years because nothing else could,
       columns and fonts written as tags, and in the chaotic years of mixed browser
       support <a className="signpost" href={riseOfCss}>designers leaned on tables and spacer gifs</a>: vendor tags on

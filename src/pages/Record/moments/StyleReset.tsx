@@ -7,8 +7,8 @@ import {CarriedLink} from '@navigation/carriedLink';
 
 const {resetReasoning, resetReloaded, resetCss, aboutNormalizeCss, normalizeTags} = presentationSources;
 
-export const DefaultsAgree: FC = () =>
-  <YearMoment heading={calendar.headings.defaultsAgree}>
+export const StyleReset: FC = () =>
+  <YearMoment heading={calendar.headings.styleReset}>
     <p className="moment-summary paragraph in-brief">Every browser shipped its own defaults for margins, line heights
       and headings, and no two agreed, so the same style sheet drew a different page in each. Authors answered with a
       reset, a style sheet that zeroed the defaults before their own began; the platform answered later, with tests of

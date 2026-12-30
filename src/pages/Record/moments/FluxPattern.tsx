@@ -7,8 +7,8 @@ const fluxOverview = 'https://facebookarchive.github.io/flux/docs/in-depth-overv
 const elmArchitecture = 'https://guide.elm-lang.org/architecture/';
 const reduxPrinciples = 'https://redux.js.org/understanding/thinking-in-redux/three-principles';
 
-export const OneDirection: FC = () =>
-  <MonthMoment heading={calendar.headings.oneDirection}>
+export const FluxPattern: FC = () =>
+  <MonthMoment heading={calendar.headings.fluxPattern}>
     <p className="moment-summary paragraph in-brief">Two-way binding let a change in the page change the model and a
       change in the model change the page. Facebook found that it led to cascading updates. Its answer was Flux, a
       pattern in which data moves one way only, and Flux’s code went public in July 2014.</p>

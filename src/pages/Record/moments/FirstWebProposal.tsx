@@ -5,8 +5,8 @@ import {calendar} from '../calendar';
 
 const informationManagementProposal = 'https://www.w3.org/History/1989/proposal.html';
 
-export const CernNeedsToShare: FC = () =>
-  <YearMoment heading={calendar.headings.cernNeedsToShare}>
+export const FirstWebProposal: FC = () =>
+  <YearMoment heading={calendar.headings.firstWebProposal}>
     <p className="moment-summary paragraph in-brief">Several thousand people at CERN, two-year stays, and what one
       project learned <a className="signpost" href={informationManagementProposal}>“sometimes lost forever, or only
         recovered after a detective investigation in an emergency”</a>. Tim

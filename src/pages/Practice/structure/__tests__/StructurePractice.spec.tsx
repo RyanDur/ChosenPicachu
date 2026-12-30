@@ -34,7 +34,7 @@ describe('the Structure practice tab', () => {
       ['search', 'https://developer.mozilla.org/en-US/docs/Web/HTML/Element/search'],
       ['progress', 'https://developer.mozilla.org/en-US/docs/Web/HTML/Element/progress'],
       ['output', 'https://developer.mozilla.org/en-US/docs/Web/HTML/Element/output'],
-      ['October 2014 moment', practicePage.leftFrom('structure', recordAddress.ofMoment('html5SaysIt'))]
+      ['October 2014 moment', practicePage.leftFrom('structure', recordAddress.ofMoment('htmlFive'))]
     ]));
   });
 
@@ -170,7 +170,7 @@ describe('the Structure practice tab', () => {
     expect(practicePage.linksUnder('The skeleton, and a name where a landmark repeats')).toEqual(expect.arrayContaining([
       ['Authoring Practices', 'https://www.w3.org/WAI/ARIA/apg/practices/landmark-regions/'],
       ['“If a specific landmark role is used more than once on a page, provide each instance of that landmark with a unique label.”', 'https://www.w3.org/WAI/ARIA/apg/practices/landmark-regions/'],
-      ['2004 moment', practicePage.leftFrom('structure', recordAddress.ofMoment('browsersTakePen'))]
+      ['2004 moment', practicePage.leftFrom('structure', recordAddress.ofMoment('whatwgFounding'))]
     ]));
   });
 

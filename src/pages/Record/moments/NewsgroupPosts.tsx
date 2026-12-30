@@ -7,8 +7,8 @@ const altHypertextReply = 'https://www.w3.org/People/Berners-Lee/1991/08/art-648
 const altHypertextSummary = 'https://www.w3.org/People/Berners-Lee/1991/08/art-6487.txt';
 const w3cHistory = 'https://www.w3.org/History.html';
 
-export const WebGoesPublic: FC = () =>
-  <YearMoment heading={calendar.headings.webGoesPublic}>
+export const NewsgroupPosts: FC = () =>
+  <YearMoment heading={calendar.headings.newsgroupPosts}>
     <p className="moment-summary paragraph in-brief">On 6 August 1991 Berners-Lee answered a question on the
       alt.hypertext newsgroup, and an hour later posted a summary of the project. Both gave the address of info.cern.ch,
       where the browser, the editor, the server and the documentation sat for anyone to fetch. HTML left the lab before

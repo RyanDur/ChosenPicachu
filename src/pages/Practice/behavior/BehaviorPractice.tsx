@@ -70,7 +70,7 @@ export const BehaviorPractice: FC = () =>
       Back. <code className="monospaced">marketReads.columns</code> works out the columns on screen from the store’s
       order, so the screen is drawn from one place.</p>
     <p className="paragraph">AngularJS, in the <MomentLink to="frameworks">2010 moment</MomentLink>, bound model and
-      view both ways. I keep one direction, the <MomentLink to="oneDirection">July 2014 moment</MomentLink>’s
+      view both ways. I keep one direction, the <MomentLink to="fluxPattern">July 2014 moment</MomentLink>’s
       answer.</p>
     <OneDirectionLoop/>
     <h3 className="paragraph bold">Code that reads as sentences</h3>
@@ -112,7 +112,7 @@ export const BehaviorPractice: FC = () =>
     <p className="paragraph">Not every event starts at the pointer. A reply from a server or a price
       arriving over a socket is an event like any other: it says what happened somewhere else, and the state still
       decides what is true when it arrives.
-      The <MomentLink to="pageBecomesApplication">2005 moment</MomentLink> is where that pattern got its name, Ajax, and
+      The <MomentLink to="ajaxNaming">2005 moment</MomentLink> is where that pattern got its name, Ajax, and
       became ordinary.</p>
     <p className="paragraph">The shell is where the world comes in. A middleware is code the store lets stand
       between an event and the reducer:</p>
@@ -192,7 +192,7 @@ export const BehaviorPractice: FC = () =>
         element</CarriedLink> lists what the elements do on their own. A details opens and shuts, a modal dialog holds
       focus, a popover closes on Escape, and a form refuses an empty required field, so I don’t script any of it. The
       browser also provides the back button, scroll restoration and focus order. Rebuilding them in script means
-      getting them right a second time, and the <MomentLink to="someoneNeedsComponents">2013 moment</MomentLink> lists
+      getting them right a second time, and the <MomentLink to="scriptComponents">2013 moment</MomentLink> lists
       what that cost when pages rebuilt the back button and scroll restoration by hand.</p>
     <p className="paragraph">I give no fallback to a feature every major browser has shipped. Invoker commands, which
       open and close the site’s modal dialogs, have been in all of them since December 2025.
@@ -232,7 +232,7 @@ export const BehaviorPractice: FC = () =>
       true without the page open beside it, behavior has leaked into presentation. The other two languages take the
       same test: the HTML makes sense with the styles off, and the class list says what the element needs. Each
       language tells its whole story alone.
-      The <MomentLink to="documentComesBack">2016 moment</MomentLink> ends on the same point: the work moves, the three
+      The <MomentLink to="serverRendering">2016 moment</MomentLink> ends on the same point: the work moves, the three
       responsibilities do not.</p>
     <p className="paragraph">Nobody checks the state test by eye. Three gates hold the site to it, and ESLint holds one
       more rule.</p>

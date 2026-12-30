@@ -7,8 +7,8 @@ const eichPopularity = 'https://brendaneich.com/2008/04/popularity/';
 const infoworldInterview = 'https://www.infoworld.com/article/2653798/javascript-creator-ponders-past--future.html';
 const hamToHamster = 'https://adactio.com/journal/1595';
 
-export const BehaviorBorn: FC = () =>
-  <MonthMoment heading={calendar.headings.behaviorBorn}>
+export const ScriptingLanguage: FC = () =>
+  <MonthMoment heading={calendar.headings.scriptingLanguage}>
     <p className="moment-summary paragraph in-brief">Brendan
       Eich <a className="signpost" href={computerworldInterview}>wrote the interpreter in about ten days</a> in May
       1995, for a scripting language that could <a className="signpost" href={computerworldInterview}>“touch elements of
