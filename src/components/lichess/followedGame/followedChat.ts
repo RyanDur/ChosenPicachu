@@ -1,14 +1,14 @@
 import {has, is, maybe, not, Result} from '@ryandur/sand';
 import {reducers, store} from '@components/store';
 import {ChatChange, chatChange} from './chatChange';
-import {gameChat, NumberedLine, NamedLine} from './gameChat';
+import {gameChat, LearnedLine, NamedLine} from './gameChat';
 import {missingLinesReason, MissingLinesReason} from './missingLinesReason';
 import {ReadFailure} from '../readFailure';
 
 export type ChatReadFailure = ReadFailure | 'signedOut';
 
 export type ChatNews = {
-  readonly lines: readonly NumberedLine[];
+  readonly lines: readonly LearnedLine[];
   readonly missing?: MissingLinesReason;
   readonly isAwaited?: boolean;
 };
@@ -21,14 +21,14 @@ type ChatHandlers = {
 };
 
 type FollowedChat = {
-  readonly opened: (shown: readonly NumberedLine[]) => void;
+  readonly opened: (shown: readonly LearnedLine[]) => void;
   readonly hears: (line: NamedLine) => void;
 };
 
 type ChatProgress = {
-  readonly lines: readonly NumberedLine[];
-  readonly heardWhileAsking: readonly NumberedLine[];
-  readonly nextNumber: number;
+  readonly lines: readonly LearnedLine[];
+  readonly heardWhileAsking: readonly LearnedLine[];
+  readonly nextOrder: number;
   readonly isAsking: boolean;
   readonly isOutdated: boolean;
   readonly isWhole: boolean;
@@ -37,57 +37,57 @@ type ChatProgress = {
 };
 
 const initial: ChatProgress = {
-  lines: [], heardWhileAsking: [], nextNumber: 0, isAsking: false, isOutdated: false, isWhole: false, isWithheld: false
+  lines: [], heardWhileAsking: [], nextOrder: 0, isAsking: false, isOutdated: false, isWhole: false, isWithheld: false
 };
 
 type LineMatch = {
-  readonly lines: readonly NumberedLine[];
-  readonly unmatched: readonly NumberedLine[];
-  readonly nextNumber: number;
+  readonly lines: readonly LearnedLine[];
+  readonly unmatched: readonly LearnedLine[];
+  readonly nextOrder: number;
 };
 
 const matchedWith = (progress: ChatProgress, answer: readonly NamedLine[]): LineMatch => answer.reduce(
-  ({lines, unmatched, nextNumber}: LineMatch, line): LineMatch =>
+  ({lines, unmatched, nextOrder}: LineMatch, line): LineMatch =>
     maybe(unmatched.find(shown => gameChat.isSame(shown, line))).either(
       (shown): LineMatch =>
-        ({lines: [...lines, shown], unmatched: unmatched.filter(other => other !== shown), nextNumber}),
-      (): LineMatch => ({lines: [...lines, {...line, number: nextNumber}], unmatched, nextNumber: nextNumber + 1})
+        ({lines: [...lines, shown], unmatched: unmatched.filter(other => other !== shown), nextOrder}),
+      (): LineMatch => ({lines: [...lines, {...line, orderLearned: nextOrder}], unmatched, nextOrder: nextOrder + 1})
     ),
-  {lines: [], unmatched: [...progress.lines, ...progress.heardWhileAsking], nextNumber: progress.nextNumber}
+  {lines: [], unmatched: [...progress.lines, ...progress.heardWhileAsking], nextOrder: progress.nextOrder}
 );
 
-const afterTheLast = (lines: readonly NumberedLine[], nextNumber: number): number =>
-  Math.max(nextNumber, ...lines.map(({number}) => number + 1));
+const afterTheLast = (lines: readonly LearnedLine[], nextOrder: number): number =>
+  Math.max(nextOrder, ...lines.map(({orderLearned}) => orderLearned + 1));
 
 const reduce = reducers.from<ChatProgress, ChatChange>({
   asked: (progress): ChatProgress => ({...progress, isAsking: true, isOutdated: false}),
   outdated: (progress): ChatProgress => ({...progress, isOutdated: true}),
   heard: (progress, {line}): ChatProgress => {
-    const heard: NumberedLine = {...line, number: progress.nextNumber};
-    const nextNumber = progress.nextNumber + 1;
+    const heard: LearnedLine = {...line, orderLearned: progress.nextOrder};
+    const nextOrder = progress.nextOrder + 1;
     return progress.isAsking
-      ? {...progress, heardWhileAsking: [...progress.heardWhileAsking, heard], nextNumber}
-      : {...progress, lines: [...progress.lines, heard], nextNumber};
+      ? {...progress, heardWhileAsking: [...progress.heardWhileAsking, heard], nextOrder}
+      : {...progress, lines: [...progress.lines, heard], nextOrder};
   },
   answered: (progress, {lines}): ChatProgress => {
-    const {lines: answered, unmatched, nextNumber} = matchedWith(progress, lines);
+    const {lines: answered, unmatched, nextOrder} = matchedWith(progress, lines);
     return {
       ...initial,
       isWhole: true,
-      nextNumber,
+      nextOrder,
       lines: [...answered, ...unmatched.filter(line => progress.heardWhileAsking.includes(line))]
     };
   },
   refused: (progress, {missing}): ChatProgress => ({
     ...initial,
     lines: [...progress.lines, ...progress.heardWhileAsking],
-    nextNumber: progress.nextNumber,
+    nextOrder: progress.nextOrder,
     missing,
     isWithheld: not(has(missing))
   }),
   keptWhileWaiting: (progress, {lines}): ChatProgress => is(progress.lines.length || progress.heardWhileAsking.length)
     ? progress
-    : {...progress, lines, nextNumber: afterTheLast(lines, progress.nextNumber)}
+    : {...progress, lines, nextOrder: afterTheLast(lines, progress.nextOrder)}
 });
 
 export const followedChat = ({reads, tell, withheld, leaving}: ChatHandlers): FollowedChat => {

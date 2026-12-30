@@ -75,7 +75,7 @@ describe('who said a line', () => {
   const players = {player: 'Ryan_D', opponent: 'iris_mori'};
 
   const heard = (name: string, opponent = players.opponent): unknown =>
-    gameChat.between({...players, opponent}, [{name, text: 'hi', number: 0}]).map(({by, text}) => ({by, text}));
+    gameChat.between({...players, opponent}, [{name, text: 'hi', orderLearned: 0}]).map(({by, text}) => ({by, text}));
 
   test('should be the player, however Lichess writes their name', () => {
     expect(heard('ryan_d')).toEqual([{by: 'player', text: 'hi'}]);
