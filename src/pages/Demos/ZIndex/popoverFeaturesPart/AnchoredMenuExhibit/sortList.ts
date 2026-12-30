@@ -9,6 +9,7 @@ const marginLeavingOutTheBars = (reachAtTheButton: ReturnType<Page['getComputedS
   `-${reachAtTheButton.getPropertyValue('--bars-reach-end-length')} 0px`;
 
 const watches = (page: PageParts, Watcher: typeof IntersectionObserver, list: HTMLElement, button: Element): void => {
+  if (not(button.isConnected)) return;
   const watching = new AbortController();
   const stops = (): void => {
     watching.abort();
