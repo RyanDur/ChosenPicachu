@@ -1,2 +1,2 @@
-export {liveFill} from './fill';
+export {liveFill} from './liveFill';
 export {liveTableFrame} from './liveTableFrame';

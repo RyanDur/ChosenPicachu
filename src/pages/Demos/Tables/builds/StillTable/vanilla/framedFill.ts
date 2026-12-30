@@ -5,7 +5,7 @@ import {ReaderChoices, choicesMessage, choicesAppliedMessage} from '../../../rea
 import {numberPressedMessage, numberSaidMessage, CellPress} from '../../../pressedNumber';
 import {marketRefusal} from '../../marketRefusal';
 import {TableSnapshot} from '../tableSnapshotContext';
-import {marketFill} from './fill';
+import {marketFill} from './marketFill';
 import {pressedCells} from './pressedCells';
 import {ShownNumbers, ShownNumbersAction, shownNumbers} from './shownNumbers';
 
