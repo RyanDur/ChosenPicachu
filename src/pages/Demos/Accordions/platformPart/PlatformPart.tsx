@@ -9,7 +9,7 @@ import {IntrinsicHeightDiagram} from './IntrinsicHeightDiagram';
 import {SummaryMergeDiagram} from './SummaryMergeDiagram';
 import {PlatformExhibit} from '../PlatformExhibit';
 import {RememberedFoldLink} from '../partLinks';
-import {customPropertiesTaughtAt} from '../partPages';
+import {customPropertiesDefinitionAddress} from '../partPages';
 import {DemoLink} from '@pages/Demos/DemoLink';
 
 import exclusiveToggleAccordionSource from '../PlatformExhibit/ExclusiveToggleAccordion.tsx?sample';
@@ -104,9 +104,9 @@ export const PlatformPart: FC = () => {
                 drawer: ' With the drawer, the row moves on the same 300 milliseconds and sets the text at its bottom, so the text’s bottom edge stays on the fold’s edge as it slides down from under the bar. Content-visibility hides the closed content and has no values between on and off; allow-discrete lets it switch at the end of a close and at the start of an open, which keeps the text visible for the whole slide.',
                 static: ' With static, the part a details hides has no transition, so the fold opens at once, in every browser.'
               }[foldMotion]}{foldMotion !== 'static' && <> The time is
-                a <DemoLink to={customPropertiesTaughtAt}>custom property</DemoLink>, a value named once and read back
-                by name: <code className="monospaced">--fold-duration</code> is named in the site’s timing.css,
-                and <code
+                a <DemoLink to={customPropertiesDefinitionAddress}>custom property</DemoLink>, a value named once and
+                read back by name: <code className="monospaced">--fold-duration</code> is named in the site’s
+                timing.css, and <code
                 className="monospaced">var()</code> reads it here.</>}</p>
               <Snippet label="CSS" lines={[
                 ...foldMotion === 'static' ? [] : [...carve.between(timingCss, '--fold-duration:', '--fold-duration:'), lines.blank],

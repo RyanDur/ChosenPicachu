@@ -2,7 +2,7 @@ import {FC, Fragment, useId} from 'react';
 import {Tabs} from '@pages/Demos/tab';
 import {TabLink} from '@pages/Demos/TabLink';
 import {DemoLink} from '@pages/Demos/DemoLink';
-import {chartsBook, maybeTaughtAt} from '@pages/Demos/Charts/partPages';
+import {chartsBook, maybeDefinitionAddress} from '@pages/Demos/Charts/partPages';
 import {PartLink as ZIndexPartLink} from '@pages/Demos/ZIndex/partLinks';
 import './TraderNeed.css';
 import {dragSortBook} from '@pages/Demos/DragAndDrop/partPages';
@@ -49,7 +49,7 @@ export const TraderNeed: FC = () => {
       <p className="paragraph">Most of what this table needs is already built, so this tab points to it and does not go
         through it again. The live feed and the trades are from the <TabLink to={Tabs.charts}>charts
           tab</TabLink>, and Maybe and <code className="monospaced">reducers.fromSome</code> from
-        its <DemoLink to={maybeTaughtAt}>Open a socket part</DemoLink>.
+        its <DemoLink to={maybeDefinitionAddress}>Open a socket part</DemoLink>.
         The grip and its arrow keys are from the <DemoLink to={keyboardReorderAddress}>drag sort tab</DemoLink>. The
         popover, the top layer, and React with its component, state and event are from
         the <TabLink to={Tabs.zIndex}>z-index tab</TabLink>. So is reading what someone said for what it

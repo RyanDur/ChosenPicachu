@@ -9,7 +9,7 @@ import {barDepth} from '../../barDepth';
 import {handDrawnPressure} from '../drawings';
 import {useBuckets, BucketButtons, BucketCountsCaption} from '../buckets';
 import {listingLines, listingNotes, ShapeCssListing, scriptInTenths} from '../listing';
-import {customPropertiesTaughtAt} from '@pages/Demos/Accordions/partPages';
+import {customPropertiesDefinitionAddress} from '@pages/Demos/Accordions/partPages';
 import {DemoLink} from '@pages/Demos/DemoLink';
 
 const {changesWithTheBucket, neverChanges} = listingNotes;
@@ -94,9 +94,9 @@ export const DrawnPressure: FC = () => {
       each bucket. What was bought rises above a line across the middle, and what was sold falls below it.</p>
     <p className="paragraph">The bars are rects, the SVG element for a rectangle, each one unit wide and one unit tall.
       CSS moves each bar to its place and stretches it to its size with a transform, which moves and scales a shape
-      without moving anything around it, and <DemoLink to={customPropertiesTaughtAt}>custom properties</DemoLink> carry
-      the numbers. Both sides share one scale: the tallest side of any bucket gets half the height, and every other bar
-      is its share of that.</p>
+      without moving anything around it, and <DemoLink to={customPropertiesDefinitionAddress}>custom
+        properties</DemoLink> carry the numbers. Both sides share one scale: the tallest side of any bucket gets half
+      the height, and every other bar is its share of that.</p>
     <BucketButtons><BucketCountsCaption/></BucketButtons>
     <PressureFigure/>
     <HtmlListing/>

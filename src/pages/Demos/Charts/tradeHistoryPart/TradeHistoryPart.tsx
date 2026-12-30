@@ -4,7 +4,7 @@ import {PartFoot} from '@pages/Demos/part/PartFoot';
 import {Exhibit} from '@pages/Demos/Exhibit';
 import {MdnLink} from '@components/MdnLink';
 import {DemoLink} from '@pages/Demos/DemoLink';
-import {candleDefinedAt} from './candleDefined';
+import {candleDefinitionAddress} from './candleDefinitionAddress';
 import {chartsBook, chartsBookPlace} from '../partPages';
 import {useControls} from '../../readerSettings/useControls';
 import {ConnectionChoice, FeedAnnouncement, OpeningMessageCountContext} from '../tradeSocketPart';
@@ -31,8 +31,8 @@ const PastSection: FC = () =>
     <p className="paragraph">The exchange also answers plain requests over <MdnLink
       path="Web/API/Fetch_API">HTTP</MdnLink>. Trades are grouped into equal buckets of time, and each bucket becomes
       one <DemoLink
-      to={candleDefinedAt}>candle</DemoLink>, its open, high, low and close. The chart shows one period, <DemoLink
-      to={chartsBook.address(chartsBook.joinThePast)}
+      to={candleDefinitionAddress}>candle</DemoLink>, its open, high, low and close. The chart shows one
+      period, <DemoLink to={chartsBook.address(chartsBook.joinThePast)}
       heading={periodListingHeadingId}>the last hour, day or week</DemoLink>, as the trader chooses. We ask the exchange
       for the chosen period’s recent candles when the page’s script starts and each time the reader chooses a period,
       and check them as <DemoLink

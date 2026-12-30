@@ -8,9 +8,9 @@ import {carve, lines} from '@components/samples';
 import {InkedLines} from '@components/samples/InkedLines';
 import {MdnLink} from '@components/MdnLink';
 import {AnnotatedListing, listingHeadings, PieceNote} from '../../../tutorial/AnnotatedListing';
-import {maybeTaughtAt} from '../../partPages';
+import {maybeDefinitionAddress} from '../../partPages';
 import {pieceRuns} from '../../pieceRuns';
-import {pressureDefinedAt} from './pressureDefined';
+import {pressureDefinitionAddress} from './pressureDefinitionAddress';
 import priceSource from '../../PriceChart/PriceChart.tsx?sample';
 import axesSource from '../../Axes/Axes.tsx?sample';
 import axisExtentSource from '../../Axes/axisExtent.ts?sample';
@@ -51,9 +51,9 @@ export const AxesListing: FC = () => <section aria-labelledby={axesHeadingId} cl
       <PieceNote when={runsOnEveryDraw}>What there is to label. Before the first candle arrives there is nothing. The
         extent holds the times, the high and the low that the labels are drawn from, and <code
         className="monospaced">ofCandles</code> reads them off the candles. The first time can be missing, so the
-        extent keeps them in a Maybe, as the <DemoLink to={maybeTaughtAt}>Open a socket part</DemoLink> explains, and
-        its <code className="monospaced">labeled</code> writes the labels and the marks only once it holds them. Until
-        then it writes nothing.</PieceNote>
+        extent keeps them in a Maybe, as the <DemoLink to={maybeDefinitionAddress}>Open a socket
+          part</DemoLink> explains, and its <code className="monospaced">labeled</code> writes the labels and the marks
+        only once it holds them. Until then it writes nothing.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
       <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(chartAxesContextSource, 'export const ChartAxesContext')}/></code></pre>
@@ -75,7 +75,7 @@ export const AxesListing: FC = () => <section aria-labelledby={axesHeadingId} cl
         className="monospaced">Axes</code> reads it with <code className="monospaced">useChartAxes</code>, a hook: a
         function a component calls to read something React holds, such as a context. When no chart wraps <code
         className="monospaced">Axes</code> in <code className="monospaced">ChartAxesContext</code>, the hook throws
-        rather than draw empty axes. <DemoLink to={pressureDefinedAt}>The pressure</DemoLink> hands <code
+        rather than draw empty axes. <DemoLink to={pressureDefinitionAddress}>The pressure</DemoLink> hands <code
         className="monospaced">Axes</code> its own label function, <code className="monospaced">money.bitcoin</code>,
         so its scale reads in bitcoin rather than dollars.</PieceNote>
     </li>

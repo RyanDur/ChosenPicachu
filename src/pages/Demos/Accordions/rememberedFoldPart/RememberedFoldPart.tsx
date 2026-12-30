@@ -11,7 +11,7 @@ import {FoldType} from '../../readerSettings';
 import {carve, Line, lines, Snippet} from '@components/samples';
 import {MdnLink} from '@components/MdnLink';
 import {dealtFolds, foldInput, matchFoldType} from '../folds';
-import {customPropertiesTaughtAt} from '../partPages';
+import {customPropertiesDefinitionAddress} from '../partPages';
 import {ExclusiveAccordion} from './ExclusiveAccordion';
 import {InclusiveAccordion} from './InclusiveAccordion';
 import {FocusRingDiagram} from './FocusRingDiagram';
@@ -188,7 +188,7 @@ export const RememberedFoldPart: FC = () => {
                 laying the page out again, so it is cheap.
               {foldMotion === 'static'
                 ? ' With static the turn has no transition, so the corner turns at once.'
-                : ' With reveal and the drawer, a transition sits on every bar, not on one state, so opening and closing both turn the arrow over 500 milliseconds with ease, a timing that starts slowly, speeds up, and slows again at the end.'}{foldMotion !== 'static' && <> The time is a <DemoLink to={customPropertiesTaughtAt}>custom property</DemoLink>, a value
+                : ' With reveal and the drawer, a transition sits on every bar, not on one state, so opening and closing both turn the arrow over 500 milliseconds with ease, a timing that starts slowly, speeds up, and slows again at the end.'}{foldMotion !== 'static' && <> The time is a <DemoLink to={customPropertiesDefinitionAddress}>custom property</DemoLink>, a value
                   named once and read back by
                   name: <code className="monospaced">--accordion-arrow-turn-duration</code> is named in the site’s
                   timing.css, and <code className="monospaced">var()</code> reads it here.</>}</p>

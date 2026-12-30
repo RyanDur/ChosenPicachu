@@ -7,7 +7,7 @@ import {ResultNote} from '../../../Exhibit';
 import {pieMeasures, pieShapes, SideWedge} from '../../Pie';
 import {useBuckets, BucketButtons, BucketCountsCaption} from '../buckets';
 import {scriptInTenths, listingLines, listingNotes} from '../listing';
-import {customPropertiesTaughtAt} from '@pages/Demos/Accordions/partPages';
+import {customPropertiesDefinitionAddress} from '@pages/Demos/Accordions/partPages';
 import {printedNumber} from '../drawings';
 import {DemoLink} from '@pages/Demos/DemoLink';
 
@@ -54,7 +54,7 @@ const HtmlListing: FC = () => {
       ])}/></code></pre>
       <PieceNote when={changesWithTheBucket}>One wedge. Its side class sets its colors. Its style attribute carries
         the push that parts it from the other wedge, out from the center along its own middle, as
-        two <DemoLink to={customPropertiesTaughtAt}>custom properties</DemoLink>.</PieceNote>
+        two <DemoLink to={customPropertiesDefinitionAddress}>custom properties</DemoLink>.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
       <pre className="snippet listing"><code><InkedLines label="HTML" lines={listingLines.plain([

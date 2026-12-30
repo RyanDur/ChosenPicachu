@@ -9,7 +9,7 @@ import {sideOf} from '../../sides';
 import {handDrawnCandles, MadeUpBucket} from '../drawings';
 import {useBuckets, BucketButtons} from '../buckets';
 import {listingLines, listingNotes, ShapeCssListing, scriptInTenths} from '../listing';
-import {customPropertiesTaughtAt} from '@pages/Demos/Accordions/partPages';
+import {customPropertiesDefinitionAddress} from '@pages/Demos/Accordions/partPages';
 import {DemoLink} from '@pages/Demos/DemoLink';
 
 const {changesWithTheBucket, neverChanges} = listingNotes;
@@ -104,7 +104,7 @@ export const DrawnCandles: FC = () => {
       low.</p>
     <p className="paragraph">Every bar on these charts is the same rect, the SVG element for a rectangle, one unit wide
       and one unit tall. CSS moves it to its place and stretches it to its size with a transform, which moves and
-      scales a shape without moving anything around it, and four <DemoLink to={customPropertiesTaughtAt}>custom
+      scales a shape without moving anything around it, and four <DemoLink to={customPropertiesDefinitionAddress}>custom
         properties</DemoLink> carry the numbers. Because the size is a transform, the browser slides a bar to its
       new size when a bucket is added. A second rect, set a little down and to the right, gives the bar its depth.</p>
     <BucketButtons><p className="caption monospaced">open, high, low, close, volume: {buckets
