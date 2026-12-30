@@ -1,16 +1,17 @@
 import {FC, PropsWithChildren} from 'react';
 import {maybe} from '@ryandur/sand';
 import {game} from '@components/chess';
-import {keptGame, useKeptGames} from '../../keptGames';
+import {gameSoFar} from '../../gameSoFar';
+import {gameKind, useKeptGames} from '../../keptGames';
 import {useOnlineGames} from '../../onlineGames';
 import {StillGame, StillGameContext} from './stillGameContext';
 
 export const StillGameProvider: FC<PropsWithChildren<{id: string}>> = ({id, children}) => {
   const kept = useKeptGames().gameOn(id);
-  const kind = keptGame.kindOf(kept);
+  const kind = gameKind.of(kept);
   const timeLeft = kept.mBind(found => maybe(found.timeLeft)).orElse(undefined);
   const still = useOnlineGames().gameOn(id).map(({kind: listed, ...stands}): Omit<StillGame, 'id'> => ({
     ...stands, kind: {...listed, clock: maybe(listed.clock).or(() => maybe(kind.clock)).orElse(undefined)}
-  })).orElse({kind, ...game.still(keptGame.opened(kind, kept))});
+  })).orElse({kind, ...game.still(gameSoFar.of(kind, kept))});
   return <StillGameContext.Provider value={{id, timeLeft, ...still}}>{children}</StillGameContext.Provider>;
 };

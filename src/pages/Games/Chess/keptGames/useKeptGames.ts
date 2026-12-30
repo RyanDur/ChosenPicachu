@@ -1,7 +1,8 @@
 import {ReactElement, useContext} from 'react';
 import {has, Maybe, maybe, not} from '@ryandur/sand';
 import {usePlayer} from '@components/lichess';
-import {GameKind, KeptGame, Shelf} from './keptGames';
+import {GameKind} from './gameKind';
+import {KeptGame, Shelf} from './keptGames';
 import {ownership} from './ownership';
 import {HeldKeptGames, KeptGamesContext} from './keptGamesContext';
 

@@ -1,0 +1,18 @@
+import {not, some} from '@ryandur/sand';
+import {game} from '@components/chess';
+import {GamesListed, noneListed} from '@components/lichess/listedGames';
+import {gameSoFar} from '../../gameSoFar';
+import {KeptGame} from '../../keptGames';
+
+const hasEnded = (kept: KeptGame): boolean => game.read(gameSoFar.of(kept, some(kept))).hasEnded();
+
+export const boardOrder = {
+  stillGoingFirst: (
+    kept: readonly KeptGame[], {going, finished}: Pick<GamesListed, 'going' | 'finished'> = noneListed
+  ): readonly string[] => {
+    const listed = [...going, ...finished];
+    const onlyKept = kept.filter(({id}) => listed.every(online => online.id !== id));
+    const ended = [...finished, ...onlyKept.filter(hasEnded)].sort((one, other) => other.lastPlayed - one.lastPlayed);
+    return [...going, ...onlyKept.filter(found => not(hasEnded(found))), ...ended].map(({id}) => id);
+  }
+};
