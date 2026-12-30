@@ -6,18 +6,14 @@ import {ArrangedColumnsTableBuild} from '../builds/ArrangedColumnsTable';
 import {ArrangedRowsTableBuild} from '../builds/ArrangedRowsTable';
 import {OrderedRowsTableBuild} from '../builds/OrderedRowsTable';
 import {Tutorial, tableTutorials, tableParts, tablesBook, tablesBookNeighbors} from '../partPages';
-import {
-  ColumnListings,
-  ColumnOpening,
-  AcceptanceExamples,
-  MenuListings,
-  ResizeListings,
-  RowOpening,
-  RowListings,
-  PartStory,
-  TraderPreview
-} from '../recipe';
+import {AcceptanceExamples, PartStory, TraderPreview} from '../recipe';
 import {DemoLink} from '@pages/Demos/DemoLink';
+import {ColumnListings} from './ColumnListings';
+import {ColumnOpening} from './ColumnOpening';
+import {MenuListings} from './MenuListings';
+import {ResizeListings} from './ResizeListings';
+import {RowListings} from './RowListings';
+import {RowOpening} from './RowOpening';
 import {useTutorialOnThePage} from './useTutorialOnThePage';
 import {WorldDial} from '../WorldDial';
 import {Exhibit} from '../../Exhibit';

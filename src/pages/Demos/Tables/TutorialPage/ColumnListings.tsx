@@ -57,7 +57,7 @@ import tableRoomCssPath from '../table-room.css?path';
 import tickingCssPath from '../builds/Ticking.css?path';
 import surfaceCssPath from '../../../../styles/surface.css?path';
 import bootSource from '../builds/ArrangedColumnsTable/vanilla/boot.ts?sample';
-import {Term} from './Term';
+import {Term} from '../Term';
 
 const livePart = tableParts.told('the-live-table-and-the-store').ordinal;
 const sortMenuPart = tableTutorials.ordinalOf('menu');
