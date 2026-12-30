@@ -1,6 +1,6 @@
 import {ComponentProps, FC, useState} from 'react';
 import {has, maybe, nothing} from '@ryandur/sand';
-import {modifiers} from '@components/modifiers';
+import {modifierKeys} from '@components/modifierKeys';
 import {useChessGame} from '../../../game';
 import {PlayedMove} from './PlayedMove';
 import {useGameChat} from '../../../chat';
@@ -44,7 +44,7 @@ export const MoveList: FC = () => {
     'aria-current': moveShown === at + 1 ? 'step' : undefined,
     onClick: () => goTo(at + 1),
     onKeyDown: event => {
-      (modifiers.leftToTheBrowser(event) ? nothing() : maybe(destinations[event.key])).map(destination => {
+      (modifierKeys.leftToTheBrowser(event) ? nothing() : maybe(destinations[event.key])).map(destination => {
         event.preventDefault();
         const to = destination(at, newest);
         if (to !== at && to >= 0 && to <= newest) {

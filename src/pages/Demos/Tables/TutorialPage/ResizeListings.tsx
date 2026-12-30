@@ -17,7 +17,7 @@ import sortMenuPath from '@components/DragSortableTable/SortMenu.tsx?path';
 import namedSizesPath from '../frame/vanilla/tableBehavior/namedSizes.ts?path';
 import measuredTableSource from '../frame/vanilla/tableBehavior/measuredTable.ts?sample';
 import stateSource from '@components/DragSortableTable/model/tableState.ts?sample';
-import modifiersSource from '@components/modifiers.ts?sample';
+import modifierKeysSource from '@components/modifierKeys.ts?sample';
 import reportSource from '@components/DragSortableTable/model/report.ts?sample';
 import reducerSource from '@components/DragSortableTable/model/reducer.ts?sample';
 import reducersSource from '@components/store/reducers.ts?sample';
@@ -228,7 +228,7 @@ const SharedPieces: FC = () => {
       <pre className="snippet listing"><code><InkedLines label="TS" lines={[
         ...carve.between(sharesSource, 'const step = 2;', 'const step = 2;'), lines.blank,
         ...carve.unit(sharesSource, 'const arrowTrades'), lines.blank,
-        ...carve.unit(modifiersSource, 'const leftToTheBrowser = '), lines.blank,
+        ...carve.unit(modifierKeysSource, 'const leftToTheBrowser = '), lines.blank,
         ...carve.unit(sharesSource, 'const resizeArrows = '), lines.blank,
         ...carve.unit(sharesSource, 'const resizeArrowLifted = ')
       ]}/></code></pre>
@@ -415,7 +415,7 @@ const markupPieces = <AnnotatedListing heading={listingHeadings.markup}>
 </AnnotatedListing>;
 
 const sharedCode = [
-  sharesSource, measuresSource, ownSizesSource, stateSource, reducerSource, reducersSource, modifiersSource,
+  sharesSource, measuresSource, ownSizesSource, stateSource, reducerSource, reducersSource, modifierKeysSource,
   reportSource
 ].map(({path}) => path);
 

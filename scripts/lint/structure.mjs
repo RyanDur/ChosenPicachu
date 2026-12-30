@@ -150,7 +150,7 @@ const everyDirectoryHasAnIndex = ruleWith('every directory with code directly in
 // each is left out of the index beside it, for the reason above it
 const readDirectly = new Set([
   // the plain-script tables read these two, and the components' index would bring React into their frames
-  'src/components/modifiers.ts',
+  'src/components/modifierKeys.ts',
   'src/components/unions.ts',
   // the rail reads it through the Gallery's opening on every page, and the museums' index would bring the museums along
   'src/components/museums/museum.ts',
