@@ -1,5 +1,5 @@
 import {maybe, Maybe, nothing} from '@ryandur/sand';
-import {shares, tableState} from '@components/DragSortableTable/model';
+import {shares, heldWidths, columnResizes} from '@components/DragSortableTable/model';
 import {MountedTable, mountedTable} from './mountedTable';
 
 const labelHandle = (header: HTMLElement, column: string, named: Maybe<number>): void => {
@@ -24,10 +24,10 @@ const undressColumn = (table: HTMLTableElement, column: string): void => {
 };
 
 const dress = ({table, store, order}: Pick<MountedTable, 'table' | 'store' | 'order'>): void => {
-  tableState.widthsOf(store.state).either(widths => {
+  heldWidths.of(store.state).either(widths => {
     table.classList.add('apportioned');
     order().forEach(column =>
-      dressColumn(table, column, widths[column], tableState.namedShare(store.state, column)));
+      dressColumn(table, column, widths[column], columnResizes.namedShare(store.state, column)));
   }, () => order().forEach(column => undressColumn(table, column)));
 };
 

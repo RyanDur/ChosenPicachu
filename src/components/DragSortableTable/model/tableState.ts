@@ -1,11 +1,10 @@
-import {Report} from './report';
-import {has, maybe, Maybe, not, nothing, some} from '@ryandur/sand';
-import {ColumnWidths, Grip, shares} from './shares';
+import {has, maybe, Maybe, nothing, some} from '@ryandur/sand';
 import {Direction, SortKey} from './sorting';
 import {Drift, PointerPosition, travel} from './travel';
 import {Grab} from './pointerLift';
 import {Survey, survey} from './survey';
 import {arrangements} from './arrangements';
+import {ResizableColumns} from './columnResizes';
 import {unions} from '@components/unions';
 
 export type ColumnShove = {
@@ -56,137 +55,18 @@ export type CellOffset = {
   readonly drift: Drift;
 };
 
-export type Resized = {readonly column: string; readonly shares: ColumnWidths};
-
-type ColumnResize =
-  | {readonly type: 'keyed'; readonly column: string; readonly from: number}
-  | {
-    readonly type: 'gripped'; readonly column: string; readonly from: number; readonly grip: Grip;
-    readonly pointerId: number; readonly began: ColumnWidths;
-  };
-
-export type PointerResize = Exclude<ColumnResize, {type: 'keyed'}>;
-
-export type GripPointer = {readonly clientX: number; readonly pointerId: number};
-
 export type Traces<Shove> = {
   readonly settlingFrom?: CellOffset;
   readonly shoved?: Shove;
 };
 
-export type TableState = {
-  readonly widths?: ColumnWidths;
-  readonly floors: ColumnWidths;
+export type TableState = ResizableColumns & {
   readonly columnTraces: Readonly<Record<string, Traces<ColumnShove>>>;
   readonly rowTraces: Readonly<Record<string, Traces<RowShove>>>;
   readonly drag?: Drag;
-  readonly columnResize?: ColumnResize;
-  readonly report?: Report;
 };
 
 const resting: TableState = {columnTraces: {}, rowTraces: {}, floors: {}};
-
-const measure = (state: TableState, widths: ColumnWidths, floors: ColumnWidths): TableState =>
-  ({...state, widths, floors});
-
-const awaken = (state: TableState, widths: ColumnWidths, floors: ColumnWidths): TableState =>
-  has(state.widths) ? {...state, floors} : measure(state, widths, floors);
-
-const give = (state: TableState, widths: ColumnWidths, floors: ColumnWidths): TableState =>
-  measure(state, shares.raisedToFloors(floors)(widths), floors);
-
-const sameFloors = (held: ColumnWidths, measured: ColumnWidths): boolean =>
-  Object.keys(held).length === Object.keys(measured).length
-  && Object.entries(measured).every(([column, floor]) => held[column] === floor);
-
-const takeFloors = (state: TableState, floors: ColumnWidths): TableState =>
-  has(state.widths) && not(sameFloors(state.floors, floors)) ? {...state, floors} : state;
-
-const forget = ({widths: _forgotten, ...state}: TableState): TableState => state;
-
-const widthsOf = ({widths}: TableState): Maybe<ColumnWidths> => maybe(widths);
-
-const trade = (state: TableState, column: string, neighbor: string, delta: number): TableState =>
-  maybe(state.widths)
-    .map(previous => measure(state, shares.traded(column, neighbor, delta, state.floors)(previous), state.floors))
-    .orElse(state);
-
-const endColumnResize = ({columnResize, ...state}: TableState): TableState =>
-  maybe(columnResize)
-    .mBind(({column, from}) => maybe(state.widths).mBind(widths => maybe(widths[column]))
-      .map((share): TableState => shares.wholePercent(share) === shares.wholePercent(from) ? state : {...state, report: {type: 'share', name: column, share}}))
-    .orElse(state);
-
-const resized = (before: TableState, after: TableState): Maybe<Resized> =>
-  maybe(after.report)
-    .mBind(report => report !== before.report && report.type === 'share' ? some(report.name) : nothing())
-    .mBind(column => maybe(after.widths).map((shares): Resized => ({column, shares})));
-
-const ownColumnResize = (state: TableState, column: string): Maybe<ColumnResize> =>
-  maybe(state.columnResize).mBind(columnResize => columnResize.column === column ? some(columnResize) : nothing());
-
-const endOtherColumnResize = (state: TableState, column: string): TableState =>
-  ownColumnResize(state, column).either(() => state, () => endColumnResize(state));
-
-const startedAt = (state: TableState, column: string): Maybe<number> =>
-  ownColumnResize(state, column).map(({from}) => from)
-    .or(() => maybe(state.widths).mBind(widths => maybe(widths[column])));
-
-const tradeBy = (state: TableState, column: string, neighbor: string, delta: number): TableState => {
-  const ours = endOtherColumnResize(state, column);
-  return startedAt(ours, column)
-    .map((from): TableState => trade({
-      ...ours,
-      columnResize: maybe(ours.columnResize).orElse<ColumnResize>({type: 'keyed', column, from})
-    }, column, neighbor, delta))
-    .orElse(ours);
-};
-
-const pointerColumnResize = (columnResize: ColumnResize): Maybe<PointerResize> =>
-  columnResize.type === 'keyed' ? nothing() : some(columnResize);
-
-const gripFor = (state: TableState, column: string, at: Grip, pointerId: number): TableState => {
-  const ours = endOtherColumnResize(state, column);
-  return startedAt(ours, column)
-    .mBind(from => widthsOf(ours)
-      .map((began): TableState => ({...ours, columnResize: {type: 'gripped', column, from, grip: at, pointerId, began}})))
-    .orElse(ours);
-};
-
-const heldByAnother = (state: TableState, pointerId: number): Maybe<PointerResize> =>
-  maybe(state.columnResize).mBind(pointerColumnResize)
-    .mBind(columnResize => columnResize.pointerId === pointerId ? nothing() : some(columnResize));
-
-const grip = (state: TableState, column: string, at: Grip, pointerId: number): TableState =>
-  heldByAnother(state, pointerId).either(() => state, () => gripFor(state, column, at, pointerId));
-
-const gripOf = (state: TableState, column: string, pointerId: number): Maybe<PointerResize> =>
-  ownColumnResize(state, column).mBind(pointerColumnResize)
-    .mBind(columnResize => columnResize.pointerId === pointerId ? some(columnResize) : nothing());
-
-const pointerHolder = (state: TableState): Maybe<PointerResize> => maybe(state.columnResize).mBind(pointerColumnResize);
-
-const pointerHolds = (state: TableState, column: string): boolean =>
-  ownColumnResize(state, column).mBind(pointerColumnResize).map(() => true).orElse(false);
-
-const dragHandle = (
-  state: TableState, column: string, neighbor: string, {clientX, pointerId}: GripPointer
-): TableState =>
-  gripOf(state, column, pointerId)
-    .map(({grip, began}): TableState =>
-      measure(state, shares.traded(column, neighbor, shares.sought(grip, clientX), state.floors)(began), state.floors))
-    .orElse(state);
-
-const ungripOf = (state: TableState, column: string, pointerId: number): TableState =>
-  gripOf(state, column, pointerId).map(() => endColumnResize(state)).orElse(state);
-
-const endKeyedColumnResizeOf = (state: TableState, column: string): TableState =>
-  ownColumnResize(state, column)
-    .map(columnResize => columnResize.type === 'keyed' ? endColumnResize(state) : state)
-    .orElse(state);
-
-const namedShare = (state: TableState, column: string): Maybe<number> =>
-  startedAt(state, column);
 
 const untraced = (state: TableState): TableState => ({...state, columnTraces: {}, rowTraces: {}});
 
@@ -300,21 +180,6 @@ export type TableView = {
 
 export const tableState = {
   resting,
-  measure,
-  awaken,
-  widthsOf,
-  give,
-  takeFloors,
-  forget,
-  resized,
-  tradeBy,
-  grip,
-  pointerHolder,
-  pointerHolds,
-  dragHandle,
-  ungripOf,
-  endKeyedColumnResizeOf,
-  namedShare,
   unsettle,
   offsetWithoutDrift,
   settle,

@@ -16,7 +16,8 @@ import tableMeasuresPath from '@components/DragSortableTable/sortableTable/useTa
 import sortMenuPath from '@components/DragSortableTable/SortMenu.tsx?path';
 import namedSizesPath from '../frame/vanilla/tableBehavior/namedSizes.ts?path';
 import measuredTableSource from '../frame/vanilla/tableBehavior/measuredTable.ts?sample';
-import stateSource from '@components/DragSortableTable/model/tableState.ts?sample';
+import heldWidthsSource from '@components/DragSortableTable/model/heldWidths.ts?sample';
+import columnResizesSource from '@components/DragSortableTable/model/columnResizes.ts?sample';
 import modifierKeysSource from '@components/modifierKeys.ts?sample';
 import reportSource from '@components/DragSortableTable/model/report.ts?sample';
 import reducerSource from '@components/DragSortableTable/model/reducer.ts?sample';
@@ -46,7 +47,7 @@ import dragSortableSource from '../frame/vanilla/dragSortable.ts?sample';
 import framedSharesSource from '../frame/vanilla/framedShares.ts?sample';
 import tableFramePath from '../frame/TableFrame/TableFrame.tsx?path';
 
-const awakenSource = {react: stateSource, vanilla: frameResizeHandleSource};
+const awakenSource = {react: heldWidthsSource, vanilla: frameResizeHandleSource};
 
 const awakenCalled: Record<World, ReactNode> = {
   react: <>A handle dispatches <code className="monospaced">awoken</code>, and the store answers
@@ -143,14 +144,18 @@ const SharedPieces: FC = () => {
     </li>
     <li className="piece muted-rule-above">
       <pre className="snippet listing"><code><InkedLines label="TS" lines={[
-        ...carve.unit(stateSource, 'const measure = '), lines.blank,
+        ...carve.unit(heldWidthsSource, 'const measure = '), lines.blank,
         ...carve.unit(awakenSource[world], 'const awaken = ')
       ]}/></code></pre>
       <PieceNote when={awakenTiming}>Keeps the
         measurement. <code className="monospaced">measure</code> puts the shares and the floors, how narrow each
-        column may go, into the table’s own small store, the one that holds a drag. {awakenCalled[world]} When the store
-        already has shares it keeps them and takes only the new floors, so a second press does not measure over the
-        widths the trader has set.</PieceNote>
+        column may go, into the table’s own small store, the one that holds a drag. <code
+        className="monospaced">State</code> is the type of whatever state <code className="monospaced">measure</code> is
+        given. <code className="monospaced">{'<State extends HeldWidths>'}</code> says that state must hold the shares
+        and the floors, so those are all <code className="monospaced">measure</code> can read. It answers with a copy
+        that holds the new ones, and the rest as it came. {awakenCalled[world]} When the store already has shares it
+        keeps them and takes only the new floors, so a second press does not measure over the widths the trader has
+        set.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
       <pre className="snippet listing"><code><InkedLines label="TS" lines={[
@@ -205,16 +210,19 @@ const SharedPieces: FC = () => {
     <li className="piece muted-rule-above">
       <pre className="snippet listing"><code><InkedLines label="TS" lines={[
         ...carve.unit(sharesSource, 'const grippedAt = '), lines.blank,
-        ...carve.unit(stateSource, 'const gripFor = '), lines.blank,
-        ...carve.unit(stateSource, 'const heldByAnother = '), lines.blank,
-        ...carve.unit(stateSource, 'const grip = '), lines.blank,
+        ...carve.unit(columnResizesSource, 'const gripFor = '), lines.blank,
+        ...carve.unit(columnResizesSource, 'const heldByAnother = '), lines.blank,
+        ...carve.unit(columnResizesSource, 'const grip = '), lines.blank,
         ...carve.unit(sharesSource, 'const sought = '), lines.blank,
-        ...carve.unit(stateSource, 'const gripOf = '), lines.blank,
-        ...carve.unit(stateSource, 'const dragHandle = ')
+        ...carve.unit(columnResizesSource, 'const gripOf = '), lines.blank,
+        ...carve.unit(columnResizesSource, 'const dragHandle = ')
       ]}/></code></pre>
       <PieceNote when={'grippedAt and grip run once for each press. sought and dragHandle run on every move of the ' +
-        'pointer.'}>The handle, held by a pointer. <code className="monospaced">grippedAt</code> notes where the pointer
-        went down and how many pixels one share is: <code className="monospaced">tableWidth</code> over 100. <code
+        'pointer.'}>The handle, held by a pointer. <code
+          className="monospaced">ResizableColumns</code> is the shares, the floors, the resize under way and the last
+        report, and those are all these functions can read. <code className="monospaced">grippedAt</code> notes where
+        the pointer went down and how many pixels one share is: <code className="monospaced">tableWidth</code> over
+        100. <code
           className="monospaced">gripFor</code> keeps that, the pointer’s id, and the shares as they were, <code
           className="monospaced">began</code>. <code className="monospaced">sought</code> turns the pointer’s distance
         from where it went down into shares, and <code className="monospaced">dragHandle</code> trades that whole
@@ -241,12 +249,12 @@ const SharedPieces: FC = () => {
     </li>
     <li className="piece muted-rule-above">
       <pre className="snippet listing"><code><InkedLines label="TS" lines={[
-        ...carve.unit(stateSource, 'const endColumnResize = '), lines.blank,
+        ...carve.unit(columnResizesSource, 'const endColumnResize = '), lines.blank,
         ...carve.between(reportSource, 'const move = (', 'shares.wholePercent(share)}%`,'), lines.blank,
         ...carve.unit(sharesSource, 'const withoutFloatNoise = '), lines.blank,
         ...carve.unit(sharesSource, 'const wholePercent = '), lines.blank,
-        ...carve.unit(stateSource, 'const startedAt = '), lines.blank,
-        ...carve.unit(stateSource, 'const namedShare = '), lines.blank,
+        ...carve.unit(columnResizesSource, 'const startedAt = '), lines.blank,
+        ...carve.unit(columnResizesSource, 'const namedShare = '), lines.blank,
         ...carve.unit(sharesSource, 'const resizeLabel = ')
       ]}/></code></pre>
       <PieceNote when={'endColumnResize runs when the handle is let go, the key comes up, or the focus leaves. resizeLabel ' +
@@ -308,10 +316,10 @@ const scriptPieces: Record<World, ReactNode> = {
     </li>
     <li className="piece muted-rule-above">
       <pre className="snippet listing"><code><InkedLines label="TS" lines={[
-        ...carve.unit(stateSource, 'const resized = '), lines.blank,
+        ...carve.unit(columnResizesSource, 'const finished = '), lines.blank,
         ...carve.unit(resizeDispatchSource, 'const reporting = '), lines.blank,
         ...carve.unit(keptSharesSource, 'export const useKeptShares'), lines.blank,
-        ...carve.unit(stateSource, 'const give = ')
+        ...carve.unit(heldWidthsSource, 'const give = ')
       ]}/></code></pre>
       <PieceNote when={'reporting runs on every dispatch from a handle. giveShares runs when the page arrives, when the ' +
         'shares in the address change, and when the reader goes Back or Forward.'}>The page’s answer. <code
@@ -363,10 +371,10 @@ const scriptPieces: Record<World, ReactNode> = {
     <li className="piece muted-rule-above">
       <pre className="snippet listing"><code><InkedLines label="TS" lines={[
         ...carve.unit(framedSharesSource, 'const connectsToPage = '), lines.blank,
-        ...carve.unit(stateSource, 'const resized = '), lines.blank,
-        ...carve.between(dragSortableSource, 'hand.subscribe((previous, current) =>\n    tableState.resized',
+        ...carve.unit(columnResizesSource, 'const finished = '), lines.blank,
+        ...carve.between(dragSortableSource, 'hand.subscribe((previous, current) =>\n    columnResizes.finished',
           'hand.dispatch(tableActions.widthsForgotten()));'), lines.blank,
-        ...carve.unit(stateSource, 'const give = ')
+        ...carve.unit(heldWidthsSource, 'const give = ')
       ]}/></code></pre>
       <PieceNote when={'Runs when the page sends its choices, when the reader goes Back or Forward, and each time a ' +
         'resize ends with a new share.'}>The frame’s half. When a resize ends with a new report, the frame tells the
@@ -415,8 +423,8 @@ const markupPieces = <AnnotatedListing heading={listingHeadings.markup}>
 </AnnotatedListing>;
 
 const sharedCode = [
-  sharesSource, measuresSource, ownSizesSource, stateSource, reducerSource, reducersSource, modifierKeysSource,
-  reportSource
+  sharesSource, measuresSource, ownSizesSource, heldWidthsSource, columnResizesSource, reducerSource, reducersSource,
+  modifierKeysSource, reportSource
 ].map(({path}) => path);
 
 const workingCode: Record<World, readonly string[]> = {

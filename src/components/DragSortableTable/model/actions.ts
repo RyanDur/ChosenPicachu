@@ -1,8 +1,9 @@
 import {actions} from '@components/store';
 import {Maybe} from '@ryandur/sand';
+import {GripPointer} from './columnResizes';
 import {Direction} from './sorting';
 import {ColumnWidths, Grip} from './shares';
-import {Carry, ColumnShove, GripPointer, RowShove, CellOffset} from './tableState';
+import {Carry, ColumnShove, RowShove, CellOffset} from './tableState';
 import {PointerPosition} from './travel';
 import {PixelSizes} from './survey';
 import {Grab} from './pointerLift';

@@ -1,5 +1,5 @@
 import {has, maybe, Maybe} from '@ryandur/sand';
-import {arrangements, arrows, Grab, ColumnLabel, PointerPosition, PixelSizes, RowNudge, TableColumn, Carry, TableState, tableStore, tableActions, tableState, survey, travel, pointerLift, measures} from '@components/DragSortableTable/model';
+import {arrangements, arrows, Grab, ColumnLabel, PointerPosition, PixelSizes, RowNudge, TableColumn, Carry, TableState, tableStore, tableActions, tableState, survey, travel, pointerLift, measures, columnResizes} from '@components/DragSortableTable/model';
 import {
   headerShares,
   TableSource,
@@ -176,7 +176,7 @@ const wired = (context: TableContext): void => {
   const {table, store: hand, order, standing} = context;
   hand.subscribe((previous, current) => dress(context, previous, current()));
   hand.subscribe((previous, current) =>
-    tableState.resized(previous, current()).map(resized => tableEvents.tell(table, 'column-resized', resized)));
+    columnResizes.finished(previous, current()).map(resized => tableEvents.tell(table, 'column-resized', resized)));
   table.addEventListener('shares-given', ({detail}) =>
     hand.dispatch(tableActions.widthsGiven({
       widths: detail, floors: measures.floors(measuredTable.of(table, order()), order()).orElse({})
