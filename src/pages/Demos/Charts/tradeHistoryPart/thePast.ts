@@ -1,7 +1,7 @@
 import {Maybe, maybe} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {coinbaseHistory} from '@components/market';
-import {historyWithTypeScriptAlone} from '@components/market/plainTypeScript';
+import {plainHistory} from '@components/market/plainTypeScript';
 import {Candle, candles, Period, periods} from '@components/market/candles';
 import {Past, RequestWritten} from '../../readerSettings';
 import {madeUpFeed} from '../tradeSocketPart';
@@ -38,7 +38,7 @@ const madeUpHistory: unknown = [
 const readWith: Record<RequestWritten, (body: unknown) => readonly Candle[]> = {
   'async-result': body =>
     maybe(coinbaseHistory.rowsDecoder.decode(body)).map(coinbaseHistory.toCandles).orElse([]),
-  'typescript-alone': body => unions.caseOf(historyWithTypeScriptAlone.rows(body), {
+  'typescript-alone': body => unions.caseOf(plainHistory.rows(body), {
     succeeded: ({value}): readonly Candle[] => coinbaseHistory.toCandles(value),
     failed: (): readonly Candle[] => []
   })
@@ -57,7 +57,7 @@ const seeds: Record<RequestWritten, Record<Past, readonly Candle[]>> = {
 
 const joinWith: Record<RequestWritten, typeof candles.mergeLive> = {
   'async-result': candles.mergeLive,
-  'typescript-alone': historyWithTypeScriptAlone.mergeLive
+  'typescript-alone': plainHistory.mergeLive
 };
 
 const joined = (past: Past, requestWritten: RequestWritten, arrived: number): Joined => {

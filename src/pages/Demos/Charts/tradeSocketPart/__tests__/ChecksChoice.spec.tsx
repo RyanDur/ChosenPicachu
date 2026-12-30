@@ -87,8 +87,8 @@ describe('the three checks, written with TypeScript alone', () => {
     expect(await tradeSocketPart.workingCode()).toEqual([
       ['components/market/coinbase.ts',
         'https://github.com/RyanDur/ChosenPicachu/blob/main/src/components/market/coinbase.ts'],
-      ['market/plainTypeScript/coinbaseWithTypeScriptAlone.ts',
-        'https://github.com/RyanDur/ChosenPicachu/blob/main/src/components/market/plainTypeScript/coinbaseWithTypeScriptAlone.ts'],
+      ['market/plainTypeScript/plainCoinbase.ts',
+        'https://github.com/RyanDur/ChosenPicachu/blob/main/src/components/market/plainTypeScript/plainCoinbase.ts'],
       ['components/market/exchange.ts',
         'https://github.com/RyanDur/ChosenPicachu/blob/main/src/components/market/exchange.ts'],
       ['components/market/frameBatch.ts',

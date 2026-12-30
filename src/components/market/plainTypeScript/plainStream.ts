@@ -1,7 +1,7 @@
 import {store} from '@components/store';
 import {Track, tracks} from './tracks';
 import {coinbase} from '../coinbase';
-import {coinbaseWithTypeScriptAlone} from './coinbaseWithTypeScriptAlone';
+import {plainCoinbase} from './plainCoinbase';
 import {FeedTrouble, Subscription} from '../exchange';
 import {batchedPerFrame} from '../frameBatch';
 import {MarketAction, marketActions} from '../marketActions';
@@ -46,7 +46,7 @@ const streamOn = ({socket, product}: Opened, paints: Paints, dispatch: Dispatch,
     opens[connection.state]();
   });
   socket.addEventListener('message', event => {
-    const track = coinbaseWithTypeScriptAlone.decodeTrade(event.data);
+    const track = plainCoinbase.decodeTrade(event.data);
     if (track.type === 'passed') arriving.hold(track.held);
   });
   socket.addEventListener('close', () => {
@@ -81,4 +81,4 @@ const open = ({address, product}: Subscription, paints: Paints, dispatch: Dispat
   return streamOn({socket: socket.held, product}, paints, dispatch, onTrouble);
 };
 
-export const streamWithTypeScriptAlone = {open};
+export const plainStream = {open};

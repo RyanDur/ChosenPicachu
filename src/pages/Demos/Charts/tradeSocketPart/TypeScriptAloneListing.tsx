@@ -3,8 +3,8 @@ import {carve, lines} from '@components/samples';
 import {InkedLines} from '@components/samples/InkedLines';
 import {AnnotatedListing} from '../../tutorial/AnnotatedListing';
 import tracksSource from '@components/market/plainTypeScript/tracks.ts?sample';
-import coinbaseWithTypeScriptAloneSource from '@components/market/plainTypeScript/coinbaseWithTypeScriptAlone.ts?sample';
-import streamSource from '@components/market/plainTypeScript/streamWithTypeScriptAlone.ts?sample';
+import plainCoinbaseSource from '@components/market/plainTypeScript/plainCoinbase.ts?sample';
+import streamSource from '@components/market/plainTypeScript/plainStream.ts?sample';
 
 export const TypeScriptAloneListing: FC = () => <AnnotatedListing heading="Script · the steps, in order">
   <li className="piece muted-rule-above">
@@ -31,20 +31,20 @@ export const TypeScriptAloneListing: FC = () => <AnnotatedListing heading="Scrip
   <li className="piece muted-rule-above">
     <pre className="snippet listing"><code><InkedLines label="TS" lines={[
       ...carve.unit(streamSource, "socket.addEventListener('message'"), lines.blank,
-      ...carve.unit(coinbaseWithTypeScriptAloneSource, 'const decodeTrade')
+      ...carve.unit(plainCoinbaseSource, 'const decodeTrade')
     ]}/></code></pre>
     <p className="note paragraph">Receive.</p>
   </li>
   <li className="piece muted-rule-above">
-    <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(coinbaseWithTypeScriptAloneSource, 'const parsed')}/></code></pre>
+    <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(plainCoinbaseSource, 'const parsed')}/></code></pre>
     <p className="note paragraph">Check 1: is it JSON?</p>
   </li>
   <li className="piece muted-rule-above">
-    <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(coinbaseWithTypeScriptAloneSource, 'const matched')}/></code></pre>
+    <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(plainCoinbaseSource, 'const matched')}/></code></pre>
     <p className="note paragraph">Check 2: is it a match?</p>
   </li>
   <li className="piece muted-rule-above">
-    <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(coinbaseWithTypeScriptAloneSource, 'const toTrade')}/></code></pre>
+    <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(plainCoinbaseSource, 'const toTrade')}/></code></pre>
     <p className="note paragraph">Check 3: are its numbers real?</p>
   </li>
   <li className="piece muted-rule-above">

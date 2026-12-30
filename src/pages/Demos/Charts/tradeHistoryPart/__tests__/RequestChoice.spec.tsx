@@ -65,8 +65,8 @@ describe('the request, written', () => {
     expect(await tradeHistoryPart.workingCode()).toEqual([
       ['components/market/coinbaseHistory.ts',
         'https://github.com/RyanDur/ChosenPicachu/blob/main/src/components/market/coinbaseHistory.ts'],
-      ['market/plainTypeScript/historyWithTypeScriptAlone.ts',
-        'https://github.com/RyanDur/ChosenPicachu/blob/main/src/components/market/plainTypeScript/historyWithTypeScriptAlone.ts'],
+      ['market/plainTypeScript/plainHistory.ts',
+        'https://github.com/RyanDur/ChosenPicachu/blob/main/src/components/market/plainTypeScript/plainHistory.ts'],
       ['transport/refusals.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/transport/refusals.ts'],
       ['market/candles/periods.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/components/market/candles/periods.ts']
     ]);
