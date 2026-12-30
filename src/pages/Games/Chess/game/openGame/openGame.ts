@@ -55,21 +55,11 @@ const told = (open: OpenGame, {notKept}: KeepingTold): OpenGame => ({
 });
 
 const madeHere = (action: OpenGameAction): boolean => unions.someCaseOf(action, {
-  keepingTold: (): boolean => false,
-  followed: (): boolean => false,
-  notPlayed: (): boolean => false,
-  resignationChosen: (): boolean => false,
-  notResigned: (): boolean => false,
-  drawAsked: (): boolean => false,
-  drawTaken: (): boolean => false,
-  drawNotTaken: (): boolean => false,
-  drawUnheard: (): boolean => false,
-  entered: (): boolean => false,
-  timeTold: (): boolean => false,
-  playedElsewhere: (): boolean => false,
-  playedOn: (): boolean => false,
-  standingTold: (): boolean => false
-}).orElse(true);
+  pressed: (): boolean => true,
+  became: (): boolean => true,
+  ended: (): boolean => true,
+  timePassed: (): boolean => true
+}).orElse(false);
 
 const settledMoves = ({out, played}: OpenGame): readonly Move[] =>
   maybe(out).map(({after}) => after).orElse(played.moves);
