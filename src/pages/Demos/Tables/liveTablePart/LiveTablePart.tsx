@@ -26,7 +26,7 @@ import useExchangeSource from '@components/market/Trading/useExchange.ts?sample'
 import marketContextPath from '@components/market/Trading/marketContext.ts?path';
 import marketReadPath from '@components/market/Trading/useMarketRead.ts?path';
 import marketRefusalPath from '../builds/marketRefusal.ts?path';
-import marketTroublePath from '../builds/marketTrouble.ts?path';
+import marketTroublePath from '../builds/LiveTable/vanilla/marketTrouble.ts?path';
 import stillSnapshotPath from '../builds/StillTable/snapshot.ts?path';
 import tableSnapshotContextPath from '../builds/StillTable/tableSnapshotContext.ts?path';
 import useTableSnapshotPath from '../builds/StillTable/useTableSnapshot.ts?path';

@@ -1,5 +1,5 @@
 import {marketReads, MarketState} from '@components/market';
-import {marketRefusal} from './marketRefusal';
+import {marketRefusal} from '../../marketRefusal';
 
 const feedStopped = 'The feed stopped. Reload to try again.';
 
