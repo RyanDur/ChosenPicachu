@@ -5,7 +5,7 @@ import {game, Game} from '@components/chess';
 import {useChessGame} from '../game';
 import {gameSetUp} from '../gameSetUp';
 import {ChessSides} from './ChessSides';
-import {CardStandIn} from './CardStandIn';
+import {MovesCardStandIn} from './MovesCardStandIn';
 import {ChessBoard} from './ChessBoard';
 import {PromotionChoice} from './PromotionChoice';
 import {promotionId} from './promotionId';
@@ -33,7 +33,7 @@ export const ChessGame: FC = () => {
     <ChessSides/>
     <ChessBoard/>
     <GameStepper/>
-    <CardStandIn/>
+    <MovesCardStandIn/>
     <ChessNote/>
     <section id={gameDetailsId} className="game-details">
       <MovesCard/>

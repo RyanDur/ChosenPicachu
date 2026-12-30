@@ -7,7 +7,7 @@ import {usePageName} from '@pageName';
 import {useHydration} from '@components';
 import {Paths} from '@navigation';
 import {useDecodedSearchParams} from '@navigation/searchParams';
-import {trouble} from '@transport';
+import {errorPhrases} from '@transport';
 import {unions} from '@components/unions';
 import {github} from '../github';
 import {feedbackChange} from '../feedbackChange';
@@ -35,7 +35,7 @@ const focusedOnOpening = (field: HTMLTextAreaElement | null): void => {
 const refusal = ({type}: Sending): boolean => type === 'refused' || type === 'refusedBefore';
 
 const refusalSaid = ({why}: Extract<Sending, {type: 'refused' | 'refusedBefore'}>): ReactNode =>
-  `${trouble.with('GitHub')(why)}. Your words are still here.`;
+  `${errorPhrases.with('GitHub')(why)}. Your words are still here.`;
 
 const SentNoteLink: FC = () => {
   const [{sentNote}] = useFeedbackDraft();

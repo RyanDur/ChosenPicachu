@@ -6,7 +6,7 @@ import './index.css';
 import './BasePage.css';
 import {environment} from '@transport';
 import {Frame} from '@frame';
-import {PageRenaming} from '@frame/PageRenaming';
+import {AddressRenaming} from '@frame/AddressRenaming';
 import {Header, useLastMove} from '@page';
 import {closedListings, PageError} from '@page/closedRoom';
 import {classes} from '@components';
@@ -48,4 +48,4 @@ export const ErrorBoundary: FC = () =>
     <Banners/>
   </BannerNewsProvider>;
 
-export const Root: FC = () => <PageRenaming><Frame><Outlet/></Frame></PageRenaming>;
+export const Root: FC = () => <AddressRenaming><Frame><Outlet/></Frame></AddressRenaming>;

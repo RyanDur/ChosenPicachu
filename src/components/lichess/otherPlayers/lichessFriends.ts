@@ -1,11 +1,11 @@
 import {asyncFailure, asyncResult, asyncSuccess, has, maybe, Maybe, not, nothing, Result, some} from '@ryandur/sand';
 import * as schema from 'schemawax';
 import {store} from '@components/store';
-import {bodyLines, decoded, http, HTTPError, jsonText, refusals} from '@transport';
-import {bearing} from '../bearing';
+import {bodyLines, decoded, http, HTTPError, jsonText, errorsByStatus} from '@transport';
+import {tokenHeader} from '../tokenHeader';
 import {lichessIds} from '../lichessIds';
 import {PlayerRequest} from '../playerRequest';
-import {patience} from '../requestQueue';
+import {requestTimeouts} from '../requestQueue';
 import {ReadFailure, readFailure} from '../readFailure';
 import {PublicRequest} from './publicRequest';
 import {Friend, writtenPlayer} from './writtenPlayer';
@@ -51,9 +51,9 @@ const linesAt = (
 ): Result.Async<readonly string[], PartialFailure> => {
   const taken = store<readonly string[], string>({slice: {initial: [], reduce: (before, line) => [...before, line]}});
   const arrived = (): readonly string[] => taken.state.filter(line => has(line));
-  const {headers} = bearing(token);
+  const {headers} = tokenHeader.with(token);
   return lichessRequests.ask(() => {
-    const {signal, whileListening} = patience.runsOutInSilence(patience.whenStaying, leaving);
+    const {signal, whileListening} = requestTimeouts.inSilence(requestTimeouts.whenStaying, leaving);
     return http.body(address, {headers: {...headers, accept: 'application/x-ndjson'}, signal})
       .mBind(bodyLines.each(whileListening(taken.dispatch)));
   }).map(arrived).or(error => asyncFailure({error, arrived: arrived()}));
@@ -109,7 +109,7 @@ const followLimitIn = (said: string): Maybe<FollowFailure> =>
 
 const limitOn = (answer: Response): Result.Async<Maybe<FollowFailure>, HTTPError> => {
   if (answer.ok) return asyncSuccess(nothing());
-  if (answer.status !== 429) return asyncFailure(maybe(refusals[answer.status]).orElse(HTTPError.UNKNOWN));
+  if (answer.status !== 429) return asyncFailure(maybe(errorsByStatus[answer.status]).orElse(HTTPError.UNKNOWN));
   return asyncResult(answer.text()).or(() => asyncFailure<HTTPError, string>(HTTPError.NETWORK_ERROR))
     .mBind(said => followLimitIn(said)
       .map(why => asyncSuccess<Maybe<FollowFailure>, HTTPError>(some(why)))
@@ -119,7 +119,7 @@ const limitOn = (answer: Response): Result.Async<Maybe<FollowFailure>, HTTPError
 const follow = (
   {lichessRequests, lichess, token, name}: PlayerRequest & {readonly name: string}
 ): Result.Async<void, FollowFailure> => {
-  const asThePlayer = () => ({...bearing(token), signal: patience.runsOutAfter(patience.whenStaying)});
+  const asThePlayer = () => ({...tokenHeader.with(token), signal: requestTimeouts.after(requestTimeouts.whenStaying)});
   // Lichess answers ok when the other player has blocked this one or takes no followers, and follows nobody
   const isFollowed = (): Result.Async<void, FollowFailure> => lichessRequests
     .ask(() => http.get<unknown>(`${lichess}/api/user/${name}?profile=false`, asThePlayer()))
@@ -149,7 +149,7 @@ const see = (
   const everyone = new URLSearchParams({ids: names.map(lichessIds.of).join()}).toString();
   return lichessRequests.ask(() => http.get<unknown>(
     `${lichess}/api/users/status?${everyone}`,
-    {signal: patience.runsOutOnLeaving(patience.whenStaying, leaving)}
+    {signal: requestTimeouts.onLeaving(requestTimeouts.whenStaying, leaving)}
   ))
     .mBind(decoded.by(around))
     .map((answered): FriendPresences => new Map(names.flatMap(name =>

@@ -164,7 +164,7 @@ const readDirectly = new Set([
   // a component only the routes draw, and the root reads the closedRoom index on every page
   'src/page/closedRoom/ClosedRoom.tsx',
   // two pages read it, and every page reads the searchParams index
-  'src/navigation/searchParams/bounded.ts',
+  'src/navigation/searchParams/boundedNumber.ts',
   // the rail reads it through Practice on every page, and the Record's index would bring the moments along
   'src/pages/Record/concerns.ts',
   // the rail reads it through Drag sort's book on every page, and the part's index exports components

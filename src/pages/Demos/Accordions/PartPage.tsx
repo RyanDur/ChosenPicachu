@@ -2,7 +2,7 @@ import {FC, ReactNode} from 'react';
 import {PartSection, PartBody, CurrentPartContext, PartOpening} from '@pages/Demos/part';
 import {PartFoot} from '@pages/Demos/part/PartFoot';
 import {Neighbor, neighbors} from '@pages/Demos/part/neighbors';
-import {places} from '@navigation/searchParams';
+import {placeAddress} from '@navigation/searchParams';
 import {demoTab, Tabs} from '@pages/Demos/tab';
 import {useShownPart} from './useShownPart';
 import {AccordionPart, accordionParts, BookPart} from './partPages';
@@ -49,7 +49,7 @@ const partContents: Record<AccordionPart, PartContents> = {
 
 export const PartPage: FC = () => useShownPart().whenShown(part => {
   const asNeighbor = (neighbor: BookPart): Neighbor =>
-    ({type: 'part', title: accordionParts.numbered(neighbor), address: places.address(accordionParts.whereIs(neighbor))});
+    ({type: 'part', title: accordionParts.numbered(neighbor), address: placeAddress.of(accordionParts.whereIs(neighbor))});
   const {name, ordinal} = accordionParts.overviewOf(part);
   const before = neighbors.before(Tabs.accordions, accordionParts.previousOf(part).map(asNeighbor));
   const after = neighbors.after(Tabs.accordions, accordionParts.nextOf(part).map(asNeighbor));

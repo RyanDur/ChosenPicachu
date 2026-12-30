@@ -14,7 +14,7 @@ import {useNewGameClock} from '../newGameClock';
 import {useOpponentChoice, useNewGameFriend} from '../newGameFriend';
 import {SignInGate} from './SignInGate';
 import {ComputerGameButton} from './ComputerGameButton';
-import {starts, useStart} from '../../gameStart';
+import {starts, useStart} from '../../computerGameStart';
 import {turnedBoard} from '../../boardLook';
 import {useSpeedWarning} from './useSpeedWarning';
 import './NewGame.css';

@@ -12,7 +12,7 @@ import {draws} from './draws';
 import {useFollowedGame} from './followedGame';
 import {boardFocus, movesFocus} from './gameFocus';
 import {gameClock, keepFailures, openGame, openGameChange, useRunningClock, useUnheardDraw} from './openGame';
-import {sentences} from './sentences';
+import {joinedSentences} from './joinedSentences';
 import {ChessGameContext} from './chessGameContext';
 import {useGameKind} from './useGameKind';
 import {useShownMove} from './shownMove';
@@ -90,9 +90,9 @@ export const ChessGameProvider: FC<PropsWithChildren<{id: string}>> = ({id, chil
     reading,
     sheet,
     moveShown: at,
-    heard: sentences.joined(
+    heard: joinedSentences.of(
       whenJustReplayed(sheet.after(at).said).orElse(gameSetUp.heard(kind, reading, drawSaid)),
-      sentences.joined(keepFailures.heard(open, keptSoFar), mayBeBehind)
+      joinedSentences.of(keepFailures.heard(open, keptSoFar), mayBeBehind)
     ),
     goTo,
     slideTo,
@@ -115,7 +115,7 @@ export const ChessGameProvider: FC<PropsWithChildren<{id: string}>> = ({id, chil
     },
     region,
     chatHeading,
-    warned: sentences.joined(keepFailures.said(open, keptSoFar), mayBeBehind),
+    warned: joinedSentences.of(keepFailures.said(open, keptSoFar), mayBeBehind),
     isResigning: open.isResigning,
     resigns: () => store.dispatch(openGameChange.resignationChosen()),
     draw: {

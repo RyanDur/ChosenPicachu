@@ -11,7 +11,7 @@ import {gameMenuCloseProps} from './gameMenuCloseProps';
 import {gameMenuId} from './gameMenuId';
 import {gameSetUp} from '../../gameSetUp';
 import {MenuPick, menuChoices, useMenuChoice} from '../menuChoice';
-import {useComputerGame} from '../../gameStart';
+import {useComputerGame} from '../../computerGameStart';
 import './GameMenu.css';
 
 const toggledTo = matchOn(['open', 'closed']);

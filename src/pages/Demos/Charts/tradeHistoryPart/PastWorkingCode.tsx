@@ -9,11 +9,11 @@ import plainHistoryPath from '@components/market/plainTypeScript/plainHistory.ts
 import periodsPath from '@components/market/candles/periods.ts?path';
 import httpPath from '@transport/http.ts?path';
 import decodedPath from '@transport/decoded.ts?path';
-import refusalsPath from '@transport/refusals.ts?path';
+import errorsByStatusPath from '@transport/errorsByStatus.ts?path';
 
 const pathsWritten: Record<RequestWay, readonly string[]> = {
-  'async-result': [candlesPath, historyPath, exchangePath, httpPath, refusalsPath, decodedPath, periodsPath],
-  'typescript-alone': [historyPath, plainHistoryPath, refusalsPath, periodsPath]
+  'async-result': [candlesPath, historyPath, exchangePath, httpPath, errorsByStatusPath, decodedPath, periodsPath],
+  'typescript-alone': [historyPath, plainHistoryPath, errorsByStatusPath, periodsPath]
 };
 
 export const PastWorkingCode: FC = () => <WorkingCode paths={pathsWritten[useControls().requestWay]}/>;

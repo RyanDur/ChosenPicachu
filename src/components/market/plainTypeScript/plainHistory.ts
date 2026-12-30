@@ -1,4 +1,4 @@
-import {HTTPError, refusals} from '@transport';
+import {HTTPError, errorsByStatus} from '@transport';
 import {Candle, Period, periods} from '../candles';
 import {coinbaseHistory, HistoryRow} from '../coinbaseHistory';
 import type {FeedTrouble} from '../exchange';
@@ -23,7 +23,7 @@ const requested = (uri: string, signal: AbortSignal): Promise<FetchResult<Respon
   fetch(uri, {mode: 'cors', signal}).then(succeeded, () => failed(HTTPError.NETWORK_ERROR));
 
 const answered = (response: Response): FetchResult<Response> =>
-  response.status === 200 ? succeeded(response) : failed(refusals[response.status] ?? HTTPError.UNKNOWN);
+  response.status === 200 ? succeeded(response) : failed(errorsByStatus[response.status] ?? HTTPError.UNKNOWN);
 
 const body = (response: Response): Promise<FetchResult<unknown>> =>
   response.json().then(succeeded, () => failed(HTTPError.JSON_BODY_ERROR));

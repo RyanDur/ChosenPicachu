@@ -8,7 +8,7 @@ import {ArtGallery} from '@pages/Gallery/ArtGallery';
 import {Museum} from '@components/museums/museum';
 import {availability, MuseumsAvailability, useMuseumsAvailability} from '@components/museums/availability';
 import missingWall from '../../assets/icons/missing-wall.svg?url';
-import {opening} from '@pages/Gallery/opening';
+import {openingChoices} from '@pages/Gallery/openingChoices';
 import {useGallery} from '@pages/Gallery/wall';
 import './ArtGalleryPage.css';
 import './StandIn.css';
@@ -49,7 +49,7 @@ export const ArtGalleryPage: FC = () => {
           <CarriedLink className="path" preventScrollReset aria-current={offered.museum === museum ? 'page' : undefined}
             to={addressWith({
               'gallery-tab': offered.museum,
-              'gallery-page': offered.museum === museum ? undefined : opening.page
+              'gallery-page': offered.museum === museum ? undefined : openingChoices.page
             }, pathname)}>{offered.display}</CarriedLink>
         </li>)}
       </ul>

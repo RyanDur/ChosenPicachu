@@ -4,7 +4,7 @@ import {unions} from '@components/unions';
 import {StorageRefusal} from '@transport';
 import {Clock} from '@components/chess/clock';
 import {Move} from '@components/chess';
-import type {Browser} from './browser';
+import type {LichessBrowser} from './lichessBrowser';
 import {
   account, AccountFailure, SignIn, KeptSignIn, keptSignIn, Permission, permissions, TripAnswer, roundTrip,
   DepartureFailure
@@ -20,7 +20,7 @@ import {
 } from './otherPlayers';
 import {GameListFailure, lichessGames, GameList} from './listedGames';
 import {minuteOfRest, requests} from './requestQueue';
-import {oneTab} from './oneTab';
+import {streamTab} from './streamTab';
 import {SignInChange, signInChange} from './signInChange';
 import {ColorChoice, sideToPlay} from './sideToPlay';
 import {ReadFailure} from './readFailure';
@@ -214,7 +214,9 @@ export type PlayerSession = {
   readonly signsOutToLeave: (lichess: string) => Result.Async<void, never>;
 };
 
-export const playerSession = (browser: Browser, hearsOfStorage: (tell: () => void) => () => void): PlayerSession => {
+export const playerSession = (
+  browser: LichessBrowser, hearsOfStorage: (tell: () => void) => () => void
+): PlayerSession => {
   const read = (): Maybe<KeptSignIn> => keptSignIn.readFrom(browser, Date.now());
   const player = store<Player, SignInChange>({slice: {
     initial: {signInState: signInStateFrom(read(), signedOut)},
@@ -259,7 +261,7 @@ export const playerSession = (browser: Browser, hearsOfStorage: (tell: () => voi
   const followsInTurn = <News extends {readonly type: string}>(
     {turnOf, inTab, ...subscription}: QueuedSubscription<News>
   ): () => void => unions.someCaseOf(player.state.signInState, {
-    signedIn: ({who}): () => void => oneTab.follows({locks: browser.navigator.locks, name: turnOf(who)}, {
+    signedIn: ({who}): () => void => streamTab.follows({locks: browser.navigator.locks, name: turnOf(who)}, {
       follow: noMoreComes => {
         const leaving = new AbortController();
         inTab('this');

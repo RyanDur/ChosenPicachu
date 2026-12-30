@@ -17,7 +17,7 @@ import {
   FullerStory,
   Html5SaysIt,
   HtmlTwo,
-  Need,
+  CernNeedsToShare,
   NeedOutrunsStandards,
   OneDirection,
   PageBecomesApplication,
@@ -58,7 +58,7 @@ const entries = calendar.inOrder.reduce<readonly Entry[]>((entriesSoFar, key) =>
 
 const TimelineMoment: FC<{moment: MomentKey}> = ({moment}) =>
   matchMoment(moment, {
-    need: (): ReactElement => <Need/>,
+    cernNeedsToShare: (): ReactElement => <CernNeedsToShare/>,
     structureArrives: (): ReactElement => <StructureArrives/>,
     webGoesPublic: (): ReactElement => <WebGoesPublic/>,
     presentationLeavesHome: (): ReactElement => <PresentationLeavesHome/>,

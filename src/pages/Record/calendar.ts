@@ -2,7 +2,7 @@ import {maybe} from '@ryandur/sand';
 import {unions} from '@components/unions';
 
 const inOrder = [
-  'need',
+  'cernNeedsToShare',
   'structureArrives',
   'webGoesPublic',
   'presentationLeavesHome',
@@ -72,7 +72,7 @@ const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 
 const monthOf = (date: MonthDate): string => months[date.month - 1];
 
 const headings = {
-  need: inYear('1989', 'CERN needs to share what it knows'),
+  cernNeedsToShare: inYear('1989', 'CERN needs to share what it knows'),
   structureArrives: inYear('1990', 'The information needs one interface'),
   webGoesPublic: inYear('1991', 'The web needs collaborators'),
   presentationLeavesHome: inYear('1994', 'Authors need control of the look'),

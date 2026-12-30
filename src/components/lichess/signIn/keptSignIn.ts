@@ -2,10 +2,10 @@ import {attempt, maybe, Maybe, not, Result, tryCatch} from '@ryandur/sand';
 import * as schema from 'schemawax';
 import {jsonText, StorageRefusal, storageRefusal} from '@transport';
 import {SignIn} from './account';
-import type {Browser} from '../browser';
+import type {LichessBrowser} from '../lichessBrowser';
 import {permissions} from './permissions';
 
-type Shelves = Pick<Browser, 'sessionStorage' | 'localStorage'>;
+type Shelves = Pick<LichessBrowser, 'sessionStorage' | 'localStorage'>;
 
 type Shelf = Shelves['localStorage'];
 

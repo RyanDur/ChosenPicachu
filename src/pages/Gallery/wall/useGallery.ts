@@ -2,7 +2,7 @@ import * as schema from 'schemawax';
 import {useDecodedSearchParams} from '@navigation/searchParams';
 import {addressNumbers} from './addressNumbers';
 import {museumReply, museumDecoder} from '@components/museums';
-import {opening} from '@pages/Gallery/opening';
+import {openingChoices} from '@pages/Gallery/openingChoices';
 import {useWall} from './useWall';
 
 const address = {
@@ -11,7 +11,7 @@ const address = {
   'gallery-tab': museumDecoder,
   'gallery-search': schema.string
 };
-const firstShown = {'gallery-page': opening.page, 'gallery-size': opening.size};
+const firstShown = {'gallery-page': openingChoices.page, 'gallery-size': openingChoices.size};
 
 export const useGallery = () => {
   const {wall, dispatch} = useWall();

@@ -1,11 +1,11 @@
 import {useReducer} from 'react';
 import {useLocation} from 'react-router';
 import {chessPlaces} from '../chessAddress';
-import {sittings} from './sittings';
+import {newGameIds} from './newGameIds';
 
 export const useNewGameId = (): string => {
   const {key: visit, hash} = useLocation();
-  const [sitting, dispatch] = useReducer(sittings.reduce, visit, sittings.atFirst);
-  if (chessPlaces.landsOnTheGame(hash) && sitting.visit !== visit) dispatch(sittings.satDown(visit));
+  const [sitting, dispatch] = useReducer(newGameIds.reduce, visit, newGameIds.atFirst);
+  if (chessPlaces.landsOnTheGame(hash) && sitting.visit !== visit) dispatch(newGameIds.satDown(visit));
   return sitting.newGameId;
 };

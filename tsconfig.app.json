@@ -9,7 +9,7 @@
       "@feedback": ["./src/feedback"],
       "@feedback/Feedback": ["./src/feedback/Feedback"],
       "@frame": ["./src/frame"],
-      "@frame/PageRenaming": ["./src/frame/PageRenaming"],
+      "@frame/AddressRenaming": ["./src/frame/AddressRenaming"],
       "@page": ["./src/page"],
       "@page/*": ["./src/page/*"],
       "@pageName": ["./src/pageName"],

@@ -2,8 +2,8 @@ import {maybe} from '@ryandur/sand';
 import {store} from '@components/store';
 import {unions} from '@components/unions';
 import {bodyLines, http, HTTPError} from '@transport';
-import {bearing} from './bearing';
-import {Rest, patience} from './requestQueue';
+import {tokenHeader} from './tokenHeader';
+import {Rest, requestTimeouts} from './requestQueue';
 import {OpenStreamChange, openStreamChange} from './openStreamChange';
 
 export type LagReason = 'busy' | 'silent';
@@ -105,8 +105,8 @@ const listen = <Refusal>(
   const opens = (): void => {
     if (isFinished()) return;
     if (rest.isOn()) return rests();
-    const {signal, whileListening} = patience.runsOutInSilence(silenceInMilliseconds, lettingGo.signal);
-    http.body(address, {...bearing(token), signal})
+    const {signal, whileListening} = requestTimeouts.inSilence(silenceInMilliseconds, lettingGo.signal);
+    http.body(address, {...tokenHeader.with(token), signal})
       .mBind(bodyLines.each(whileListening(line => connection.dispatch(changeAfter[hears(line)]))))
       .onSuccess(() => dropped(HTTPError.NETWORK_ERROR))
       .onFailure(dropped);

@@ -1,5 +1,5 @@
 import {maybe} from '@ryandur/sand';
-import {oneTab} from '../oneTab';
+import {streamTab} from '../streamTab';
 
 // jsdom has no locks, and Node's are the same Web Locks a browser has
 const {locks} = await vi.importActual<{locks: LockManager}>('node:worker_threads');
@@ -17,7 +17,7 @@ const heardLater = (beforeItHears: () => void = () => undefined) => new Proxy(lo
 const aTab = (name: string, browser: {locks?: LockManager} = {locks}) => {
   const heard: string[] = [];
   const givingUp: (() => void)[] = [];
-  const leaves = oneTab.follows({locks: browser.locks, name}, {
+  const leaves = streamTab.follows({locks: browser.locks, name}, {
     follow: givesUpTheTurn => {
       givingUp.push(givesUpTheTurn);
       heard.push('follows');

@@ -15,7 +15,7 @@ const pages: readonly (readonly [string, ReadonlyMap<string, string>])[] = [
 
 const pageHolding = (pathname: string) => pages.find(([page]) => is(matchPath({path: page, end: false}, pathname)));
 
-export const pageRenames = {
+export const addressRenames = {
   under: (pathname: string): ReadonlyMap<string, string> =>
     maybe(pageHolding(pathname)).map(([, renamed]) => renamed).orElse(nothingRenamed)
 };

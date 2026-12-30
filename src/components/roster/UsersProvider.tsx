@@ -1,5 +1,5 @@
 import {FC, PropsWithChildren, useEffect, useEffectEvent, useState, useSyncExternalStore} from 'react';
-import {HTTPError, trouble, Workers} from '@transport';
+import {HTTPError, errorPhrases, Workers} from '@transport';
 import {maybe} from '@ryandur/sand';
 import {usersApi, usersWorker} from './usersServer';
 import {syncing} from './syncing';
@@ -22,7 +22,7 @@ type RosterNeeds = {
 
 type UsersProviderProps = PropsWithChildren<{readonly needs: RosterNeeds}>;
 
-const said = trouble.with('the users server');
+const said = errorPhrases.with('the users server');
 
 export const UsersProvider: FC<UsersProviderProps> = ({needs, children}) => {
   const {workers} = needs;

@@ -4,7 +4,7 @@ export {addressQuery} from './addressQuery';
 export {writtenChoices} from './writtenChoices';
 export {decodedChoices, type DecodedChoices} from './decodedChoices';
 export {useCarriedAddress} from './useCarriedAddress';
-export {places, type Place} from './places';
+export {placeAddress, type Place} from './placeAddress';
 export {placesKept} from './placesKept';
 export {usePlaceLeftIn} from './usePlaceLeftIn';
 export {useRenamedAddress} from './useRenamedAddress';

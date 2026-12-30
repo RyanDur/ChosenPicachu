@@ -33,4 +33,4 @@ const inTurn = (locks: Locks, name: string, {follow, waits}: Turn): () => void =
 const follows = ({locks, name}: {readonly locks?: Locks; readonly name: string}, turn: Turn): () => void =>
   maybe(locks).either(held => inTurn(held, name, turn), () => turn.follow(() => undefined));
 
-export const oneTab = {follows};
+export const streamTab = {follows};

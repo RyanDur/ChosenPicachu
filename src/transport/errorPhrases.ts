@@ -13,10 +13,10 @@ const phrases: Record<HTTPError, string> = {
   [HTTPError.UNKNOWN]: 'failed'
 };
 
-type Trouble = {
+type ErrorPhrases = {
   with: (subject: string) => (error: HTTPError) => string;
 };
 
-export const trouble: Trouble = {
+export const errorPhrases: ErrorPhrases = {
   with: subject => error => `${subject} ${phrases[error]}`
 };
