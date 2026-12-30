@@ -1,8 +1,10 @@
+import type {Friend, FriendList} from '@components/lichess/otherPlayers';
 import {friendPages} from '../friendPages';
 
-const named = (howMany: number): readonly string[] => Array.from({length: howMany}, (_, at) => `friend ${at + 1}`);
+const named = (howMany: number): readonly Friend[] =>
+  Array.from({length: howMany}, (_, at) => ({name: `friend ${at + 1}`}));
 
-const friends = (howMany: number, isWhole = true) => ({friends: named(howMany), isWhole});
+const friends = (howMany: number, isWhole = true): FriendList => ({friends: named(howMany), isWhole});
 
 describe('the pages of the players someone follows', () => {
   test('should open on the first eight', () => {
@@ -15,7 +17,8 @@ describe('the pages of the players someone follows', () => {
   test('should end with those left over', () => {
     const {shown, said} = friendPages.opened(friends(23), 3);
 
-    expect(shown).toEqual(['friend 17', 'friend 18', 'friend 19', 'friend 20', 'friend 21', 'friend 22', 'friend 23']);
+    expect(shown.map(({name}) => name))
+      .toEqual(['friend 17', 'friend 18', 'friend 19', 'friend 20', 'friend 21', 'friend 22', 'friend 23']);
     expect(said).toBe('Showing 17 to 23 of 23.');
   });
 
