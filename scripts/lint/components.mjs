@@ -453,6 +453,16 @@ const importsAWhole = ({node, parent}) => node.type === 'ImportNamespaceSpecifie
   || node.type === 'ImportDefaultSpecifier' && parent.source.value === 'react';
 
 /**
+ * @param {any} loaded what a loader gives back
+ * @returns {boolean} whether it is the import of a path written out, or what a then makes of one
+ */
+const importsAWrittenPath = loaded => {
+  if (loaded.type === 'ImportExpression') return loaded.source.type === 'Literal';
+  return loaded.type === 'CallExpression' && loaded.callee.type === 'MemberExpression'
+    && calledAs(loaded.callee) === 'then' && importsAWrittenPath(loaded.callee.object);
+};
+
+/**
  * @param {any} scope
  * @param {string} name
  * @returns {any} the variable a name means in a scope or the nearest scope around it
@@ -488,6 +498,7 @@ const namedWhereWritten = {
       if (name === 'createContext') return true;
       const inner = unwrapped(value.arguments[0]);
       if (empty(inner) || not(name === 'lazy' || wrapsAComponent(value.callee))) return false;
+      if (name === 'lazy' && functionTypes.has(inner.type)) return importsAWrittenPath(inner.body);
       if (inner.type !== 'Identifier') return isWrittenHere(inner, passed);
       const wrappedDefinition = definitionNamedBy(inner);
       return has(wrappedDefinition) && not(lookedUp(wrappedDefinition, passed));
