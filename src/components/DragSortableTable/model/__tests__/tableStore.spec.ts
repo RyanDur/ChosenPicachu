@@ -299,6 +299,18 @@ describe('a held column', () => {
 });
 
 describe('a resize', () => {
+  test('keeps the shares and takes the new floors when a handle is pressed again', () => {
+    const pressedAgain = after(
+      tableActions.awoken({widths: threeColumnShares(40, 30), floors: noFloors}),
+      tableActions.awoken({widths: threeColumnShares(20, 50), floors: {lookback: 35}})
+    );
+
+    const narrowed = tableReducer(pressedAgain, tableActions.tradedBy({column: 'lookback', neighbor: 'trades', delta: -20}));
+
+    expect(widths(pressedAgain)).toEqual([40, 30, 30]);
+    expect(widths(narrowed)).toEqual([35, 35, 30]);
+  });
+
   test('says nothing when it ends on the whole percent it began at, however far the fractions drifted', () => {
     const ended = after(
       tableActions.measured({
