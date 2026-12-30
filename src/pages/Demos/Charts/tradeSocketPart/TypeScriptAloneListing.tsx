@@ -2,9 +2,9 @@ import {FC} from 'react';
 import {carve, lines} from '@components/samples';
 import {InkedLines} from '@components/samples/InkedLines';
 import {AnnotatedListing} from '../../tutorial/AnnotatedListing';
-import tracksSource from '@components/market/tracks.ts?sample';
-import coinbaseWithTypeScriptAloneSource from '@components/market/coinbaseWithTypeScriptAlone.ts?sample';
-import streamSource from '@components/market/streamWithTypeScriptAlone.ts?sample';
+import tracksSource from '@components/market/plainTypeScript/tracks.ts?sample';
+import coinbaseWithTypeScriptAloneSource from '@components/market/plainTypeScript/coinbaseWithTypeScriptAlone.ts?sample';
+import streamSource from '@components/market/plainTypeScript/streamWithTypeScriptAlone.ts?sample';
 
 export const TypeScriptAloneListing: FC = () => <AnnotatedListing heading="Script · the steps, in order">
   <li className="piece muted-rule-above">

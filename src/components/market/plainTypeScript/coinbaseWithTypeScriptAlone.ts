@@ -1,5 +1,5 @@
 import {Track, tracks} from './tracks';
-import {coinbase, Trade, TradeRow} from './coinbase';
+import {coinbase, Trade, TradeRow} from '../coinbase';
 
 const parsed = (raw: unknown): Track<unknown> => {
   try {

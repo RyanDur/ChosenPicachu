@@ -1,6 +1,7 @@
 import {attempt, Maybe, maybe, nothing} from '@ryandur/sand';
 import {unions} from '@components/unions';
-import {coinbase, coinbaseWithTypeScriptAlone, Trade} from '@components/market';
+import {coinbase, Trade} from '@components/market';
+import {coinbaseWithTypeScriptAlone} from '@components/market/plainTypeScript';
 import {ChecksWritten} from '../../readerSettings';
 
 type WrongOnPurpose = 'notJson' | 'notAMatch' | 'noPrice' | 'priceNotANumber';

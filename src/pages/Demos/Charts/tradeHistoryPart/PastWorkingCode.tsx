@@ -5,7 +5,7 @@ import {RequestWritten} from '../../readerSettings';
 import candlesPath from '@components/market/candles/candles.ts?path';
 import historyPath from '@components/market/coinbaseHistory.ts?path';
 import exchangePath from '@components/market/exchange.ts?path';
-import historyWithTypeScriptAlonePath from '@components/market/historyWithTypeScriptAlone.ts?path';
+import historyWithTypeScriptAlonePath from '@components/market/plainTypeScript/historyWithTypeScriptAlone.ts?path';
 import periodsPath from '@components/market/candles/periods.ts?path';
 import httpPath from '@transport/http.ts?path';
 import decodedPath from '@transport/decoded.ts?path';

@@ -1,6 +1,6 @@
-import {nonTradeFrame, tradeFrame, tradeFrameWith} from '../__test_support';
+import {nonTradeFrame, tradeFrame, tradeFrameWith} from '../../__test_support';
 import {Track} from '../tracks';
-import {coinbase, Trade} from '../coinbase';
+import {coinbase, Trade} from '../../coinbase';
 import {coinbaseWithTypeScriptAlone} from '../coinbaseWithTypeScriptAlone';
 
 const keptWithTypeScriptAlone = (track: Track<Trade>): Trade | null =>
