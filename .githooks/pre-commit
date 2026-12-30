@@ -1,0 +1,8 @@
+#!/bin/sh
+# Work is committed on main (AGENTS.md; the session-start hook knows its own copy by these words). A commit on no branch leaves the person's editor and dev server on a bare number, and nothing holds the commit once HEAD moves
+[ -n "$CI" ] && exit 0
+git symbolic-ref -q HEAD >/dev/null && exit 0
+own=$(git rev-parse --git-dir)
+[ -d "$own/rebase-merge" ] || [ -d "$own/rebase-apply" ] && exit 0
+echo "Refused: this checkout is on no branch. If main holds nothing you still need (git log --oneline HEAD..main), git switch -C main brings it here, and the commit can follow. If it does, git switch main goes back to it with your changes. In a worktree, where main is out elsewhere, git switch -c <name> names a branch (AGENTS.md)." >&2
+exit 1
