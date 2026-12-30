@@ -355,6 +355,7 @@ tester.run('named-where-written', components.rules['named-where-written'], {
     {name: 'should accept a provider of an imported context', code: 'import {RankContext} from "./rankContext";\nconst page = <RankContext.Provider value={4}/>;'},
     {name: 'should accept memo around a component named elsewhere', code: 'import {PlainRow} from "./PlainRow";\nconst Row = memo(PlainRow);\nconst list = <Row/>;'},
     {name: 'should accept memo around a component wrapped by forwardRef', code: 'const Row = memo(forwardRef((props, ref) => <li ref={ref}/>));\nconst list = <Row/>;'},
+    {name: 'should accept a member of React imported by its default', code: 'import React from "react";\nconst page = <React.Suspense/>;'},
     {name: 'should accept a tag whose name a value in the file has too', code: 'const Heading = ({title}) => <title>{title}</title>;'},
     {name: 'should accept a member of a module imported whole', code: 'import * as React from "react";\nconst page = <React.Suspense/>;'},
     {name: 'should accept a tag', code: 'const page = <section><h3>title</h3></section>;'},
@@ -368,6 +369,21 @@ tester.run('named-where-written', components.rules['named-where-written'], {
       name: 'should refuse a member of an imported record',
       code: 'import {builds} from "./builds";\nconst page = <builds.Accordion/>;',
       errors: [{messageId: 'picked', data: {name: 'builds.Accordion'}}]
+    },
+    {
+      name: 'should refuse a provider of a context picked from a record',
+      code: 'import {contexts} from "./contexts";\nconst page = <contexts.Rank.Provider value={4}/>;',
+      errors: [{messageId: 'picked', data: {name: 'contexts.Rank.Provider'}}]
+    },
+    {
+      name: 'should refuse a member of a record imported by its default',
+      code: 'import builds from "./builds";\nconst page = <builds.Accordion/>;',
+      errors: [{messageId: 'picked', data: {name: 'builds.Accordion'}}]
+    },
+    {
+      name: 'should refuse two components that only wrap each other',
+      code: 'const First = memo(Second);\nconst Second = memo(First);\nconst page = <First/>;',
+      errors: [{messageId: 'picked', data: {name: 'First'}}]
     },
     {
       name: 'should refuse memo around a component taken as a prop',
