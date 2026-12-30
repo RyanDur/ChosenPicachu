@@ -55,7 +55,7 @@ const moveLines: Line[] = lines.marked([
   lines.plain('};')
 ]);
 
-const itemDrawingLines: Line[] = [
+const drawOpeningLines: Line[] = [
   lines.plain('const draw = () => list.replaceChildren(...order.map(name => {'),
   lines.plain('  const item = document.createElement(\'li\');'),
   lines.plain('  item.draggable = true;'),
@@ -68,10 +68,13 @@ const liftLines: Line[] = lines.marked([
   lines.plain('  };')
 ]);
 
-const landingLines: Line[] = [
+const hoverLines: Line[] = [
   lines.plain('  item.ondragover = (event) => {'),
   lines.plain('    event.preventDefault();'),
-  lines.plain('  };'),
+  lines.plain('  };')
+];
+
+const dropOpeningLines: Line[] = [
   lines.plain('  item.ondrop = (event) => {'),
   lines.plain('    event.preventDefault();')
 ];
@@ -81,19 +84,26 @@ const nameReadLines: Line[] = lines.marked([
   lines.plain('    move(lifted, item.textContent);')
 ]);
 
-const drawingLines: Line[] = [
-  lines.plain('  };'),
+const dropClosingLines: Line[] = [lines.plain('  };')];
+
+const drawClosingLines: Line[] = [
   lines.plain('  return item;'),
-  lines.plain('}));'),
+  lines.plain('}));')
+];
+
+const firstDrawLines: Line[] = [
   lines.blank,
   lines.plain('draw();')
 ];
 
 const scripts: Record<DropOutcome, Line[]> = {
-  ignored: [...orderLines, ...itemDrawingLines, ...landingLines, ...drawingLines],
+  ignored: [
+    ...orderLines, ...drawOpeningLines, ...hoverLines, ...dropOpeningLines, ...dropClosingLines, ...drawClosingLines,
+    ...firstDrawLines
+  ],
   moves: [
-    ...orderLines, ...moveLines, lines.blank, ...itemDrawingLines, ...liftLines, ...landingLines, ...nameReadLines,
-    ...drawingLines
+    ...orderLines, ...moveLines, lines.blank, ...drawOpeningLines, ...liftLines, ...hoverLines, ...dropOpeningLines,
+    ...nameReadLines, ...dropClosingLines, ...drawClosingLines, ...firstDrawLines
   ]
 };
 
