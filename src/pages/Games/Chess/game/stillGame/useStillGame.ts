@@ -4,7 +4,7 @@ import {clocks, timeLeftWritten} from '@components/chess/clock';
 import {Square} from '@components/chess';
 import {OnASquare, placement} from '@components/chess/rules';
 import {gameSetUp} from '../../gameSetUp';
-import {GameKind} from '../../keptGames';
+import {GameKind} from '../../gameKind';
 import {StillGameContext} from './stillGameContext';
 
 type StillGameReading = {

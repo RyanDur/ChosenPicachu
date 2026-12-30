@@ -5,7 +5,7 @@ import {jsonText, StorageRefusal, storageRefusal} from '@transport';
 import {TimeLeft} from '@components/chess/clock';
 import {Game, Square, squares} from '@components/chess';
 import type {Opponent} from '@components/lichess';
-import {GameKind} from './gameKind';
+import {GameKind} from '../gameKind';
 
 export type PlayedGame = GameKind & Pick<Game, 'moves' | 'ending'> & {
   readonly id: string;

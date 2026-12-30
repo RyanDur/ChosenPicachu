@@ -1,6 +1,7 @@
 import {maybe, some} from '@ryandur/sand';
 import {gameSetUp} from '../gameSetUp';
-import {GameKind, gameKind, useKeptGames} from '../keptGames';
+import {GameKind, gameKind} from '../gameKind';
+import {useKeptGames} from '../keptGames';
 import {useFollowedGame} from './followedGame';
 
 type KindOfGame = {

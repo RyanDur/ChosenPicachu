@@ -2,7 +2,8 @@ import {FC, PropsWithChildren} from 'react';
 import {maybe} from '@ryandur/sand';
 import {game} from '@components/chess';
 import {gameSoFar} from '../../gameSoFar';
-import {gameKind, useKeptGames} from '../../keptGames';
+import {gameKind} from '../../gameKind';
+import {useKeptGames} from '../../keptGames';
 import {useOnlineGames} from '../../onlineGames';
 import {StillGame, StillGameContext} from './stillGameContext';
 

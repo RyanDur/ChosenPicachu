@@ -1,7 +1,7 @@
 import {Maybe} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {game, Game, SoFar} from '@components/chess';
-import {GameKind} from './keptGames';
+import {GameKind} from './gameKind';
 
 const judgeOf = (kind: GameKind, soFar: SoFar): Game['judge'] => unions.caseOf(kind, {
   local: (): Game['judge'] => undefined,
