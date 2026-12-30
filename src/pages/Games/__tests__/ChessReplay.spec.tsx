@@ -248,6 +248,8 @@ describe('the address of a move', () => {
     await chessReplay.presses('Forward one move');
 
     expect(chessReplay.address()).toBe('?games-board=aFinishedGame');
+    await heldClock.moves(stepPauseWaitMilliseconds);
+    expect(chessReplay.address()).toBe('?games-board=aFinishedGame&games-move=3');
   });
 
   test('should name no move at the last one', async () => {
