@@ -3,7 +3,7 @@ import {Maybe, not} from '@ryandur/sand';
 import {useHydration} from '@components';
 import {unions} from '@components/unions';
 import type {Browser} from './browser';
-import {playerSignIn, type SignInState, type TripFailure} from './playerSignIn';
+import {playerSession, type SignInState, type TripFailure} from './playerSession';
 import {LichessPlayer, PlayerContext} from './playerContext';
 
 type LichessNeeds = {
@@ -27,7 +27,7 @@ const signedInOnceSettled = (phase: SignInState): Maybe<boolean> => unions.someC
 export const PlayerProvider: FC<PlayerProviderProps> = ({needs, children}) => {
   const {browser, lichess, returnTo, from, search} = needs;
   const hydrated = useHydration();
-  const [session] = useState(() => playerSignIn(browser, needs.hearsOfStorage));
+  const [session] = useState(() => playerSession(browser, needs.hearsOfStorage));
   const phase = useSyncExternalStore(session.subscribe, session.now, session.now);
   const signInEnded = useEffectEvent(() => needs.onSignInEnded());
 

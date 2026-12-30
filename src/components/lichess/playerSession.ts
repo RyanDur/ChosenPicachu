@@ -151,7 +151,7 @@ type TripOutcome = {
   readonly signIn: Result.Async<SignIn, TripFailure>;
 };
 
-export type PlayerSignIn = {
+export type PlayerSession = {
   readonly subscribe: (changed: () => void) => () => void;
   readonly onSignedOut: (heard: () => void) => () => void;
   readonly onSignInEnded: (heard: () => void) => () => void;
@@ -210,7 +210,7 @@ export type PlayerSignIn = {
   readonly signsOutToLeave: (lichess: string) => Result.Async<void, never>;
 };
 
-export const playerSignIn = (browser: Browser, hearsOfStorage: (tell: () => void) => () => void): PlayerSignIn => {
+export const playerSession = (browser: Browser, hearsOfStorage: (tell: () => void) => () => void): PlayerSession => {
   const read = (): Maybe<KeptSignIn> => keptSignIn.readFrom(browser, Date.now());
   const player = store<Player, SignInChange>({slice: {
     initial: {phase: phaseFrom(read(), signedOut)},

@@ -11,7 +11,7 @@ import {KeptSignIn, Permission, DepartureFailure} from './signIn';
 import {
   ChallengeStreamNews, WaitingChat, ChallengeTerms, FriendsPermission, ComputerGameTerms, ShownGame, PlayersLine,
   PlayersMove, PlayersGame
-} from './playerSignIn';
+} from './playerSession';
 import {ReadFailure} from './readFailure';
 
 type PlayerIdentity = Pick<KeptSignIn, 'name' | 'kept'>;
