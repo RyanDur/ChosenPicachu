@@ -1,4 +1,4 @@
-import {Minute} from '../tradeHistory';
+import {Minute} from '../pastMinutes';
 
 export const minuteLook: Record<Minute['kind'], string> = {
   fetched: 'hairline-outline',

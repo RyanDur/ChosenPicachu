@@ -3,19 +3,19 @@ import {useControls} from '../../readerSettings/useControls';
 import {ResultNote} from '../../Exhibit';
 import {useFeed} from '../tradeSocketPart';
 import {RequestWritten} from '../../readerSettings';
-import {tradeHistory} from './tradeHistory';
+import {pastMinutes} from './pastMinutes';
 
 const fetchedSays = (arrived: number, requestWritten: RequestWritten): string => {
-  const {fetchedCount, liveCount, meetAt} = tradeHistory.joined('fetched', requestWritten, arrived);
+  const {fetchedCount, liveCount, meetAt} = pastMinutes.joined('fetched', requestWritten, arrived);
   const fetchedCandles = fetchedCount === 1 ? '1 fetched candle' : `${fetchedCount} fetched candles`;
   return fetchedCount === 0
-    ? `The fetched candles have all left the drawing. All ${tradeHistory.shown} candles are live.`
+    ? `The fetched candles have all left the drawing. All ${pastMinutes.shown} candles are live.`
     : `${fetchedCandles}, then ${liveCount} live ones.${meetAt
-      .map(openedAt => ` They meet at ${tradeHistory.clockTime(openedAt)}.`).orElse('')}`;
+      .map(openedAt => ` They meet at ${pastMinutes.clockTime(openedAt)}.`).orElse('')}`;
 };
 
 const notFetchedSays = (arrived: number, requestWritten: RequestWritten): string =>
-  `${tradeHistory.joined('not-fetched', requestWritten, arrived).liveCount} live candles. Nothing before them has been `
+  `${pastMinutes.joined('not-fetched', requestWritten, arrived).liveCount} live candles. Nothing before them has been `
   + 'fetched.';
 
 const PastResultLine: FC = () => {
@@ -35,7 +35,7 @@ export const PastResult: FC = () => {
       : 'The drawing holds only live candles.'}</output>
     {pastFetched
       ? <p className="paragraph">A fetched candle that opened at or after the first live one is dropped, so no minute
-        is counted twice. The dashed boxes are those. The drawing then keeps the newest {tradeHistory.shown}, so the
+        is counted twice. The dashed boxes are those. The drawing then keeps the newest {pastMinutes.shown}, so the
         oldest candles leave from the left as new ones arrive.</p>
       : <p className="paragraph">Until the past is fetched, the drawing holds only live candles.</p>}
     <p className="paragraph">Both ways send the same request, make the same four checks and keep the same candles.</p>

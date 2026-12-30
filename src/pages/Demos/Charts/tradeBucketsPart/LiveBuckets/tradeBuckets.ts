@@ -2,7 +2,7 @@ import {maybe} from '@ryandur/sand';
 import {Trade} from '@components/market';
 import {Candle, candles, Period, periods} from '@components/market/candles';
 import {madeUpFeed} from '../../tradeSocketPart';
-import {tradeHistory} from '../../tradeHistoryPart';
+import {pastMinutes} from '../../tradeHistoryPart';
 import {PressureBucket, pressureShapes} from '../../Pressure';
 import {pieShapes} from '../../Pie';
 import {
@@ -36,7 +36,7 @@ const countedAfter = (arrived: number): ArrivalCounts => {
 
 const drawnAfter = (arrived: number): ChartDrawings => {
   const {trades, live} = liveBucketsAfter(arrived);
-  const drawn = candles.mergeLive(tradeHistory.seeds['async-result'].fetched, live, Period.hour).slice(-shown);
+  const drawn = candles.mergeLive(pastMinutes.seeds['async-result'].fetched, live, Period.hour).slice(-shown);
   const livePressures = pressureShapes.buckets(trades, bucketMilliseconds);
   const pressures = drawn.map(({openedAt}) =>
     maybe(livePressures.find(pressure => pressure.openedAt === openedAt)).orElse(noSides(openedAt)));

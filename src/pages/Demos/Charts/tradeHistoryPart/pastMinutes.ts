@@ -81,4 +81,4 @@ const joined = (past: Past, requestWritten: RequestWritten, arrived: number): Jo
 const clockTime = (openedAt: number): string =>
   new Date(openedAt).toLocaleTimeString('en-US', {hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'UTC'});
 
-export const tradeHistory = {seeds, shown, joined, clockTime};
+export const pastMinutes = {seeds, shown, joined, clockTime};
