@@ -3,7 +3,7 @@ import {classes} from '@components';
 import {Modal} from '@components/Modal';
 import {game, gameChange} from '@components/chess/game';
 import {pieces} from '@components/chess/pieces';
-import {useChessGame} from '../../game';
+import {useOpenGame} from '../../game/openGame';
 import {pieceLook} from '../../boardLook';
 import './PromotionChoice.css';
 
@@ -13,7 +13,7 @@ type PromotionChoiceProps = {
 };
 
 export const PromotionChoice: FC<PromotionChoiceProps> = ({id, onClose}) => {
-  const {played, dispatch} = useChessGame();
+  const {played, dispatch} = useOpenGame();
   const piece = classes.of(pieceLook.of(game.turn(played)), 'choice-sized');
   const asked = `${id}-asked`;
   return <Modal id={id} className="chess-promotion-panel raised-card veiled ink" aria-labelledby={asked}

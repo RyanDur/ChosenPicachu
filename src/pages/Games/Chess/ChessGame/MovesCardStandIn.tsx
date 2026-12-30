@@ -1,11 +1,13 @@
 import {FC} from 'react';
 import {has, not} from '@ryandur/sand';
-import {useChessGame} from '../game';
+import {useDraw} from '../game';
+import {useWarning} from '../game/notices';
 import {DrawOffer} from './DrawOffer';
 import {useMovesCard} from '../chessAddress';
 
 export const MovesCardStandIn: FC = () => {
-  const {warned, draw} = useChessGame();
+  const {said: warned} = useWarning();
+  const draw = useDraw();
   const {shown} = useMovesCard();
   return not(shown) && (has(warned) || draw.isOffered) && <section className="card-stand-in">
     {has(warned) && <p className="paragraph muted-ink">{warned}</p>}

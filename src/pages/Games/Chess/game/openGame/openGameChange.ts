@@ -27,9 +27,11 @@ type PageHidden = {readonly type: 'pageHidden'; readonly at: number};
 type Entered = {readonly type: 'entered'; readonly at: number};
 type TimeTold = {readonly type: 'timeTold'; readonly left: TimeLeft; readonly at: number};
 
+export type PlayerChoice = ResignationChosen | DrawAsked;
+
 export type OpenGameChange =
-  | KeepingTold | Followed | NotPlayed | ResignationChosen | NotResigned
-  | DrawAsked | DrawTaken | DrawNotTaken | DrawUnheard
+  | PlayerChoice | KeepingTold | Followed | NotPlayed | NotResigned
+  | DrawTaken | DrawNotTaken | DrawUnheard
   | TimePassed | Exited | PageHidden | Entered | TimeTold;
 
 const change = actions.creatorsOf<OpenGameChange>();

@@ -1,3 +1,3 @@
 export {ChessGameProvider} from './ChessGameProvider';
-export {useChessGame} from './useChessGame';
+export {useDraw} from './useDraw';
 export {useGameKind} from './useGameKind';

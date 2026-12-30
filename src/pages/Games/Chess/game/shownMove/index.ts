@@ -1,2 +1,2 @@
+export {ShownMoveProvider} from './ShownMoveProvider';
 export {useShownMove} from './useShownMove';
-export type {MoveJump} from './useShownMove';

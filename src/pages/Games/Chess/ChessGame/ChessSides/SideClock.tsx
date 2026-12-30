@@ -4,9 +4,10 @@ import {classes} from '@components';
 import {unions} from '@components/unions';
 import {Clock, TimeLeft, timeLeftText} from '@components/chess/clock';
 import {Side} from '@components/chess/pieces';
-import {useChessGame} from '../../game';
-import {gameClock} from '../../game/openGame';
+import {useGameReading} from '../../game/gameReading';
+import {gameClock, useOpenGame} from '../../game/openGame';
 import {gameWords} from '../../gameWords';
+import {useTimeLeft} from './useTimeLeft';
 
 type Standing = 'waiting' | 'running' | 'low' | 'out';
 
@@ -23,8 +24,10 @@ const millisecondsOn = (clock: Clock, side: Side, timeLeft?: TimeLeft): number =
   maybe(timeLeft).mBind(left => unions.someCaseOf(clock, {wholeGame: (): number => left[side]})).orElse(Infinity);
 
 export const SideClock: FC<{side: Side}> = ({side}) => {
-  const {kind, played, reading, timeLeft} = useChessGame();
+  const {kind, played} = useOpenGame();
+  const reading = useGameReading();
   const {clock} = kind;
+  const timeLeft = useTimeLeft().orElse(undefined);
   const standing = (milliseconds: number): Standing => {
     if (reading.hasEnded()) return milliseconds === 0 ? 'out' : 'waiting';
     if (not(reading.isToMove(side) && gameClock.isRunning(played))) return 'waiting';
