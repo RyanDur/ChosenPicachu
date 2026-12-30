@@ -2,7 +2,7 @@ import {ComponentProps, FC} from 'react';
 import {classes} from '@components';
 import {useTableRead} from './arranging';
 import {tableReads, looks} from './model';
-import './motion.css';
+import './Motion.css';
 
 export const Cell: FC<ComponentProps<'td'> & {column: string; row: string}> = ({column, row, className, children, ...td}) => {
   const {settlingFrom: columnFrom, shoved: columnShove} = useTableRead(tableReads.columnTraces(column));

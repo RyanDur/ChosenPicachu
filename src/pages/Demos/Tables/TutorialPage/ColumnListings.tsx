@@ -31,7 +31,7 @@ import draggableColumnSource from '@components/DragSortableTable/DraggableColumn
 import rowSource from '@components/DragSortableTable/Row.tsx?sample';
 import headersSource from '@components/DragSortableTable/Headers.tsx?sample';
 import placingSource from '@components/DragSortableTable/placing.ts?sample';
-import sortableCss from '@components/DragSortableTable/sortable.css?sample';
+import sortableCss from '@components/DragSortableTable/Sortable.css?sample';
 import marketReadsSource from '@components/market/marketReads.ts?sample';
 import arrangedColumnsTableSource from '../builds/ArrangedColumnsTable/ArrangedColumnsTable.tsx?sample';
 import columnsKeptSource from '../keptArrangement/useColumnsKept.ts?sample';
