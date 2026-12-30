@@ -1,4 +1,4 @@
-import {sparkline} from '../sparkline';
+import {sparkline} from '../PriceChart';
 import {sideOf} from '../sides';
 import {printed} from './printed';
 import {madeUpBuckets} from './madeUpBuckets';
