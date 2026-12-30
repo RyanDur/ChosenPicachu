@@ -51,10 +51,9 @@ const linesAt = (
 ): Result.Async<readonly string[], PartialFailure> => {
   const taken = store<readonly string[], string>({slice: {initial: [], reduce: (before, line) => [...before, line]}});
   const arrived = (): readonly string[] => taken.state.filter(line => has(line));
-  const {headers} = tokenHeader.with(token);
   return lichessRequests.ask(() => {
-    const {signal, whileListening} = requestTimeouts.inSilence(requestTimeouts.whenStaying, leaving);
-    return http.body(address, {headers: {...headers, accept: 'application/x-ndjson'}, signal})
+    const {signal, whileListening} = requestTimeouts.afterSilence(requestTimeouts.whenStaying, leaving);
+    return http.body(address, {headers: {...tokenHeader.with(token), accept: 'application/x-ndjson'}, signal})
       .mBind(bodyLines.each(whileListening(taken.dispatch)));
   }).map(arrived).or(error => asyncFailure({error, arrived: arrived()}));
 };
@@ -119,7 +118,9 @@ const limitOn = (answer: Response): Result.Async<Maybe<FollowFailure>, HTTPError
 const follow = (
   {lichessRequests, lichess, token, name}: PlayerRequest & {readonly name: string}
 ): Result.Async<void, FollowFailure> => {
-  const asThePlayer = () => ({...tokenHeader.with(token), signal: requestTimeouts.after(requestTimeouts.whenStaying)});
+  const asThePlayer = () => ({
+    headers: tokenHeader.with(token), signal: requestTimeouts.after(requestTimeouts.whenStaying)
+  });
   // Lichess answers ok when the other player has blocked this one or takes no followers, and follows nobody
   const isFollowed = (): Result.Async<void, FollowFailure> => lichessRequests
     .ask(() => http.get<unknown>(`${lichess}/api/user/${name}?profile=false`, asThePlayer()))
@@ -149,7 +150,7 @@ const see = (
   const everyone = new URLSearchParams({ids: names.map(lichessIds.of).join()}).toString();
   return lichessRequests.ask(() => http.get<unknown>(
     `${lichess}/api/users/status?${everyone}`,
-    {signal: requestTimeouts.onLeaving(requestTimeouts.whenStaying, leaving)}
+    {signal: requestTimeouts.after(requestTimeouts.whenStaying, leaving)}
   ))
     .mBind(decoded.by(around))
     .map((answered): FriendPresences => new Map(names.flatMap(name =>

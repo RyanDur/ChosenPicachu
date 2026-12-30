@@ -1,3 +1,3 @@
 export const tokenHeader = {
-  with: (token: string) => ({headers: {authorization: `Bearer ${token}`}})
+  with: (token: string) => ({authorization: `Bearer ${token}`})
 };

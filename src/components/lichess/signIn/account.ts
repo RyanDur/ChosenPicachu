@@ -45,7 +45,7 @@ const reasons: Partial<Record<HTTPError, AccountFailure>> = {
 const accountFailure = (error: HTTPError): AccountFailure => maybe(reasons[error]).orElse('refused');
 
 const takenBack = (lichess: string, token: string, signal: AbortSignal): Result.Async<void, never> =>
-  http.delete(`${lichess}/api/token`, {...tokenHeader.with(token), signal}).either(
+  http.delete(`${lichess}/api/token`, {headers: tokenHeader.with(token), signal}).either(
     () => asyncSuccess<void, never>(undefined),
     () => asyncSuccess<void, never>(undefined)
   );
@@ -63,11 +63,11 @@ const signOutToLeave = (lichess: string, tokens: readonly string[]): Result.Asyn
   oneAfterAnother(tokens, token => takenBack(lichess, token, requestTimeouts.after(requestTimeouts.whenLeaving)));
 
 const accountOf = (lichess: string, token: string, signal: AbortSignal): Result.Async<unknown, HTTPError> =>
-  http.get<unknown>(`${lichess}/api/account`, {...tokenHeader.with(token), signal});
+  http.get<unknown>(`${lichess}/api/account`, {headers: tokenHeader.with(token), signal});
 
 const isAChilds = ({lichessRequests, lichess, token}: PlayerRequest): Result.Async<boolean, ReadFailure> =>
   lichessRequests
-    .askGivingWay(cutInto => accountOf(lichess, token, requestTimeouts.onLeaving(requestTimeouts.whenStaying, cutInto)))
+    .askGivingWay(cutInto => accountOf(lichess, token, requestTimeouts.after(requestTimeouts.whenStaying, cutInto)))
     .mBind(decoded.by(childs))
     .or(error => asyncFailure(readFailure.from(error)));
 
