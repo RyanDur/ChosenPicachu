@@ -1,5 +1,5 @@
 import type {Tab} from '@__test_support/freshBrowser';
 import {storageHeardIn} from '@__test_support/storageHeardIn';
-import {playerSignIn, type PlayerSignIn} from '../playerSignIn';
+import {playerSession, type PlayerSession} from '../playerSession';
 
-export const sessionHeldBy = (tab: Tab): PlayerSignIn => playerSignIn(tab, storageHeardIn(tab));
+export const sessionHeldBy = (tab: Tab): PlayerSession => playerSession(tab, storageHeardIn(tab));

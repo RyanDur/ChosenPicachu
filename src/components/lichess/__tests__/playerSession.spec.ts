@@ -12,7 +12,7 @@ import {playersAccess} from '../__test_support/playersAccess';
 import {sentChallenges} from '../__test_support/sentChallenges';
 import type {ChallengeNews} from '../challenges';
 import {GameNews} from '../followedGame';
-import {ChallengeStreamNews, PlayerSignIn} from '../playerSignIn';
+import {ChallengeStreamNews, PlayerSession} from '../playerSession';
 
 const lichess = 'https://lichess.test';
 
@@ -341,7 +341,7 @@ describe('the chat of a game another tab follows', () => {
     return {chat, news, stops, session};
   };
 
-  const aRequestAfterTheRest = async (session: PlayerSignIn): Promise<void> => {
+  const aRequestAfterTheRest = async (session: PlayerSession): Promise<void> => {
     server.use(http.get(`${lichess}/api/rel/following`, () => followedPlayers.linesOf([])));
     await session.listsFriends({lichess, leaving: new AbortController().signal}).value;
   };
