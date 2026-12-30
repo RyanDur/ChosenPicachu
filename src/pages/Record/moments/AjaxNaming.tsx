@@ -12,8 +12,8 @@ const xmlHttpRequest = 'https://en.wikipedia.org/wiki/XMLHttpRequest';
 const googleMaps = 'https://en.wikipedia.org/wiki/Google_Maps';
 const prototypeArticle = 'https://en.wikipedia.org/wiki/Prototype_JavaScript_Framework';
 
-export const PageBecomesApplication: FC = () =>
-  <YearMoment heading={calendar.headings.pageBecomesApplication}>
+export const AjaxNaming: FC = () =>
+  <YearMoment heading={calendar.headings.ajaxNaming}>
     <p className="moment-summary paragraph in-brief">Ajax let a page fetch data and rewrite itself without reloading.
       Garrett named the approach and pointed at Google’s newest products as its highest-profile examples. Prototype and
       jQuery smoothed over the differences between the browsers, and then the frameworks came.</p>

@@ -9,8 +9,8 @@ const islandsArchitecture = 'https://jasonformat.com/islands-architecture/';
 const reactServerComponents = 'https://legacy.reactjs.org/blog/2020/12/21/data-fetching-with-react-server-components.html';
 const nextThirteenFour = 'https://nextjs.org/blog/next-13-4';
 
-export const DocumentComesBack: FC = () =>
-  <YearMoment heading={calendar.headings.documentComesBack}>
+export const ServerRendering: FC = () =>
+  <YearMoment heading={calendar.headings.serverRendering}>
     <p className="moment-summary paragraph in-brief">The question this time was where the page is rendered. In October
       2016 Next.js opened as a framework for server-rendered pages, sending real HTML first and attaching behavior
       after; static generation (pages rendered once, at build time), islands and server components refine it: the

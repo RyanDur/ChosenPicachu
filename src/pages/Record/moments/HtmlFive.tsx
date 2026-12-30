@@ -9,8 +9,8 @@ const html5Recommendation = 'https://www.w3.org/TR/2014/REC-html5-20141028/';
 const htmlParsing = 'https://html.spec.whatwg.org/multipage/parsing.html';
 const htmlSyntax = 'https://html.spec.whatwg.org/multipage/syntax.html';
 
-export const Html5SaysIt: FC = () =>
-  <MonthMoment heading={calendar.headings.html5SaysIt}>
+export const HtmlFive: FC = () =>
+  <MonthMoment heading={calendar.headings.htmlFive}>
     <p className="moment-summary paragraph in-brief">The W3C’s HTML working group published
       its <a className="signpost" href={htmlDesignPrinciples}>HTML Design Principles</a> as a working draft on 26
       November 2007, with its priority of constituencies, <a className="signpost" href={htmlDesignPrinciples}>“users

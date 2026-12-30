@@ -49,7 +49,7 @@ export const Concert: FC = () =>
         content and presentation.”</a> HTML allowed it once there was a language to separate presentation into.</p>
     <p id={concertParagraphs.styleInScript} className="paragraph hyphenated" tabIndex={-1}>Script covered for style
       twice. The first time was Navigator 4, which ran CSS as script,
-      as <CarriedLink className="signpost" to={`#${calendar.headings.needOutrunsStandards.id}`}>the 1996
+      as <CarriedLink className="signpost" to={`#${calendar.headings.vendorTags.id}`}>the 1996
         moment</CarriedLink> tells, and also let developers write JavaScript Style Sheets, bypassing CSS entirely.
       JavaScript Style Sheets did not survive the browser. The second time was 2014, when Christopher Chedeau listed
       Facebook’s <a className="signpost"

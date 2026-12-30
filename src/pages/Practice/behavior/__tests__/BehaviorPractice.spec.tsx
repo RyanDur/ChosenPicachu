@@ -36,7 +36,7 @@ describe('the Behavior practice tab', () => {
     render(<TestApp at={practicePage.address('behavior')}/>);
     await practicePage.arrivedOn('Behavior');
 
-    expect(practicePage.link('July 2014 moment')).toHaveAttribute('href', practicePage.leftFrom('behavior', recordAddress.ofMoment('oneDirection')));
+    expect(practicePage.link('July 2014 moment')).toHaveAttribute('href', practicePage.leftFrom('behavior', recordAddress.ofMoment('fluxPattern')));
   });
 
   test('should open the Behavior tab from its address', async () => {

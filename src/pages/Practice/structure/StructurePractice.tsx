@@ -77,7 +77,7 @@ export const StructurePractice: FC = () =>
       name is no landmark, so a screen reader passes over it; on this site such a section groups what its parent lays
       out together, carries a look or a sticky panel, or has a role no element has, as the banners do below. The
       landmark elements, header, main, footer and nav, come from the standard the browser makers began writing
-      themselves in the <MomentLink to="browsersTakePen">2004 moment</MomentLink>.</p>
+      themselves in the <MomentLink to="whatwgFounding">2004 moment</MomentLink>.</p>
     <LandmarkMap/>
     <p className="paragraph">One region on every page is a role and not an element, and that is the element rule from
       its other side: I write a role only where no element does the job. The banners are a section with
@@ -93,7 +93,7 @@ export const StructurePractice: FC = () =>
       href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/progress">progress</a> element,
       an <a className="signpost" href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/output">output</a> for
       a computed result. The answer to "what is this?" is usually an element’s name.
-      Semantic markup is the first objective listed in the <MomentLink to="html5SaysIt">October 2014
+      Semantic markup is the first objective listed in the <MomentLink to="htmlFive">October 2014
         moment</MomentLink>.</p>
     <p className="paragraph">The element is the name. It tells the browser, a screen reader and the next developer at
       once
@@ -195,7 +195,7 @@ export const StructurePractice: FC = () =>
       saying, <a className="signpost" href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA">“No ARIA
         is better than bad ARIA”</a>: WebAIM found pages using ARIA
       had <a className="signpost" href="https://webaim.org/projects/million/">41 percent more detected errors</a> than
-      pages without. The <MomentLink to="someoneNeedsComponents">2013 moment</MomentLink> records what that rebuilding
+      pages without. The <MomentLink to="scriptComponents">2013 moment</MomentLink> records what that rebuilding
       cost: links became
       components and the back button became state.</p>
     <p className="paragraph">A div is for when I want an element that says nothing. Sometimes that is
@@ -205,7 +205,7 @@ export const StructurePractice: FC = () =>
       through a long page by its headings, and a page built of divs gives them nothing to move by. Everywhere else the
       element says what it is. A figure has its caption, a list is a list, and a button is a button even when it looks
       like a link. The standard that calls a div a last resort is the one the browser makers wrote themselves, from
-      the <MomentLink to="browsersTakePen">2004 moment</MomentLink> on.</p>
+      the <MomentLink to="whatwgFounding">2004 moment</MomentLink> on.</p>
     <p className="paragraph">Here is what ARIA last looks like on this site. Every role it writes can be read in a
       minute. The banners are a section with role <code className="monospaced">alert</code>, and a chess game’s
       offer of a draw carries it too. The popover menu in the z-index
@@ -247,7 +247,7 @@ export const StructurePractice: FC = () =>
     <p className="paragraph">The test is to read the page with the styles turned off. It should still say
       everything it means, in order, because that is what search engines, reader modes and assistive technology
       read. If the meaning only appears once the CSS loads, it is in the wrong language.
-      That is the <MomentLink to="documentComesBack">2016 moment</MomentLink>’s test: the document first, the program
+      That is the <MomentLink to="serverRendering">2016 moment</MomentLink>’s test: the document first, the program
       only where the page needs one.</p>
     <p className="paragraph">The styles-off test is not read by eye. Four gates hold the site to it before a change
       to the code can merge. Each is a few lines in the repository. The review, which reads the words and the code of

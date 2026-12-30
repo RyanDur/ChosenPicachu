@@ -91,7 +91,7 @@ export const PresentationPractice: FC = () =>
       has its own paragraph below. CSS in script put it in the component, with a build that scopes the
       names: <a className="signpost" href={cssModules.address}>CSS Modules</a> from 2015
       and <a className="signpost" href={styledComponents.address}>styled-components</a> from 2016; the
-      Record’s <MomentLink to="someoneNeedsComponents">2013 moment</MomentLink> tells how that began. Utilities put the
+      Record’s <MomentLink to="scriptComponents">2013 moment</MomentLink> tells how that began. Utilities put the
       theme in the class name: Adam Wathan’s essay of 2017, <a className="signpost" href={wathan.address}>CSS Utility
         Classes and “Separation of Concerns”</a>, and Tailwind after it.</p>
     <p className="paragraph">The platform has since put the values, the order and the scoping in the style sheet itself,
@@ -185,7 +185,7 @@ export const PresentationPractice: FC = () =>
     <p className="paragraph">I write inline only the values the code works out at runtime, mostly
       as <a className="signpost" href={usingCssCustomProperties.address}>custom properties</a> the
       style sheet already reads: a measured height, a position after a drag, the direction of a slide. Custom
-      properties are the <MomentLink to="someoneNeedsComponents">2013 moment</MomentLink>’s lesson: they took over the
+      properties are the <MomentLink to="scriptComponents">2013 moment</MomentLink>’s lesson: they took over the
       theme variables that script had held.</p>
     <p className="paragraph">Then the vocabulary, by
       concern: <a className="signpost" href={sheet('button')}>button</a>, <a className="signpost" href={sheet('typography')}>typography</a>, <a className="signpost" href={sheet('surface')}>surface</a>, <a className="signpost" href={sheet('drawing')}>drawing</a>, <a className="signpost" href={sheet('placement')}>placement</a>, <a className="signpost" href={sheet('glide')}>glide</a>, <a className="signpost" href={sheet('tabs')}>tabs</a>, <a className="signpost" href={sheet('loading')}>loading</a>, <a className="signpost" href={sheet('quotation')}>quotation</a> and <a className="signpost" href={sheet('sample')}>sample</a>.
@@ -234,7 +234,7 @@ export const PresentationPractice: FC = () =>
       value, so a reader who knows the system sees what the element looks like, and a change of design is a change to
       every element. Mine name the need: <code className="monospaced">lifted</code> says why the style is there, and the
       style sheet says what lifted means today, through a token. Change the token and every lifted element follows; the
-      markup never held the value. That is the separation the <MomentLink to="presentationLeavesHome">1994
+      markup never held the value. That is the separation the <MomentLink to="cascadeDraft">1994
         draft</MomentLink> argued for, the look leaving the markup for a style sheet. That separation keeps the style
       sheet restyleable, which is what the Zen Garden in the <MomentLink to="zenGarden">2003 moment</MomentLink> showed
       it is for, and it keeps the constraint where Wathan wants it, in one place.</p>
@@ -271,7 +271,7 @@ export const PresentationPractice: FC = () =>
       changes it. Select options had no such way round, and now they need none: they can be styled
       with <a className="signpost" href={customizableSelect.address}>appearance: base-select</a> in Chromium, and a
       browser without it will <a className="signpost" href={customizableSelect.address}>“fall back to a classic select
-        experience”</a>. That is the record’s pattern since the <MomentLink to="needOutrunsStandards">1996
+        experience”</a>. That is the record’s pattern since the <MomentLink to="vendorTags">1996
           moment</MomentLink>: a workaround, and then the platform.</p>
     <h3 className="paragraph bold">The test a class list has to pass</h3>
     <p className="paragraph">The test is to read a class list on its own. If it does not say what the element is and
