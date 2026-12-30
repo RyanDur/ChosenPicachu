@@ -9,7 +9,7 @@ import {chartCaption, useShownCandles} from '../period';
 import {PeriodMenu} from '../PeriodMenu';
 import {sparkline} from '../sparkline';
 import {Axes, axisExtent, ChartAxesContext} from '../Axes';
-import '../chart-card.css';
+import '../ChartCard.css';
 import './PriceChart.css';
 import {chartKinds} from '../chartKinds';
 import {ChartHeading} from '../ChartHeading';

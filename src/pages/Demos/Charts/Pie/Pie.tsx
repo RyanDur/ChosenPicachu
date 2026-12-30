@@ -7,7 +7,7 @@ import {useMarketRead} from '@components/market/Trading';
 import {pieShapes} from './pieShapes';
 import {PieWedges} from './PieWedges';
 import {ShapedPieContext} from './shapedPieContext';
-import '../chart-card.css';
+import '../ChartCard.css';
 import './Pie.css';
 import {sideOf} from '../sides';
 import {chartKinds} from '../chartKinds';

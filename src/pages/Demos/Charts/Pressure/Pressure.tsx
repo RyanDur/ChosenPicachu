@@ -8,7 +8,7 @@ import {Axes, axisExtent, ChartAxesContext} from '../Axes';
 import {pressureShapes} from './pressureShapes';
 import {PressureBars} from './PressureBars';
 import {ShapedPressureContext} from './shapedPressureContext';
-import '../chart-card.css';
+import '../ChartCard.css';
 import {chartKinds} from '../chartKinds';
 import {ChartHeading} from '../ChartHeading';
 import {useDesk} from '../desk';
