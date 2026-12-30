@@ -1,3 +1,4 @@
+import {columnResizes} from './columnResizes';
 import {Report} from './report';
 import {maybe, Maybe, not, nothing, some} from '@ryandur/sand';
 import {shares} from './shares';
@@ -18,7 +19,7 @@ const widthOfColumn = (name: string) => ({state}: TableView): Maybe<number> =>
   maybe(state.widths).mBind(widths => maybe(widths[name]));
 
 const namedShareOfColumn = (name: string) => ({state}: TableView): Maybe<number> =>
-  tableState.namedShare(state, name);
+  columnResizes.namedShare(state, name);
 
 const columnTraces = (name: string) => ({state}: TableView): Traces<ColumnShove> =>
   maybe(state.columnTraces[name]).orElse({});
@@ -44,7 +45,7 @@ const rowDrag = (key: string) => ({state}: TableView): Maybe<RowDrag> =>
 
 const columnHeld = (name: string) => (view: TableView): boolean => not(columnDrag(name)(view).isNothing);
 
-const columnGripped = (name: string) => ({state}: TableView): boolean => tableState.pointerHolds(state, name);
+const columnGripped = (name: string) => ({state}: TableView): boolean => columnResizes.pointerHolds(state, name);
 
 const report = ({state}: TableView): Maybe<Report> => maybe(state.report);
 

@@ -1,6 +1,6 @@
 import {Dispatch} from 'react';
 import {maybe} from '@ryandur/sand';
-import {Resized, TableAction, TableState, tableState} from '../model';
+import {Resized, TableAction, TableState, columnResizes} from '../model';
 
 const reporting = (
   dispatchToTable: Dispatch<TableAction>,
@@ -9,7 +9,7 @@ const reporting = (
 ) => (action: TableAction): void => {
   const before = tableNow();
   dispatchToTable(action);
-  tableState.resized(before, tableNow()).map(resized => maybe(onColumnResized).map(tell => tell(resized)));
+  columnResizes.finished(before, tableNow()).map(resized => maybe(onColumnResized).map(tell => tell(resized)));
 };
 
 export const resizeDispatch = {reporting};

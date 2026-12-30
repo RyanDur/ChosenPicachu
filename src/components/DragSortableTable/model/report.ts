@@ -9,6 +9,10 @@ export type Report =
   | {readonly type: 'share'; readonly name: string; readonly share: number}
   | {readonly type: 'sort'; readonly name: string; readonly direction: Maybe<Direction>};
 
+export type CurrentReport = {
+  readonly report?: Report;
+};
+
 const move = (report: Report): string => unions.caseOf(report, {
   column: ({name, landedAt, outOf}): string => `${name} moved to column ${landedAt + 1} of ${outOf}`,
   row: ({name, landedAt, outOf}): string => `${name} moved to ${landedAt + 1} of ${outOf}`,

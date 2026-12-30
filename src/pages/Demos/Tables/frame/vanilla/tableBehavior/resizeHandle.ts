@@ -1,5 +1,5 @@
 import {maybe, not} from '@ryandur/sand';
-import {measures, shares, tableActions, tableState} from '@components/DragSortableTable/model';
+import {measures, shares, tableActions, heldWidths, columnResizes} from '@components/DragSortableTable/model';
 import {MountedTable, mountedTable} from './mountedTable';
 import {measuredTable} from './measuredTable';
 
@@ -7,7 +7,7 @@ type ResizableTable = Pick<MountedTable, 'table' | 'store' | 'order'>;
 
 const awaken = ({table, store, order}: ResizableTable): void => {
   const measured = measuredTable.of(table, order());
-  measures.sharesAndFloors(measured, order()).map(({widths, floors}) => store.dispatch(tableState.widthsOf(store.state)
+  measures.sharesAndFloors(measured, order()).map(({widths, floors}) => store.dispatch(heldWidths.of(store.state)
     .map(() => tableActions.floorsMeasured({floors}))
     .orElse(tableActions.measured({widths, floors}))));
 };
@@ -22,7 +22,7 @@ const resizing = (context: ResizableTable, column: string, handle: HTMLElement):
       .map(grip => context.store.dispatch(tableActions.gripped({column, grip, pointerId: event.pointerId})));
     handle.setPointerCapture(event.pointerId);
   });
-  handle.addEventListener('pointermove', event => not(tableState.pointerHolds(context.store.state, column))
+  handle.addEventListener('pointermove', event => not(columnResizes.pointerHolds(context.store.state, column))
     ? undefined
     : context.store.dispatch(event.buttons === 0
       ? tableActions.handleReleased({column, pointerId: event.pointerId})

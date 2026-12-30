@@ -1,13 +1,11 @@
 import {maybe} from '@ryandur/sand';
 import {Reducer, reducers} from '@components/store';
 import {ForeignAction, TableAction, tableActions} from './actions';
+import {columnResizes} from './columnResizes';
+import {heldWidths} from './heldWidths';
 import {Landing, tableReports} from './report';
 import {PixelSizes, survey} from './survey';
-import {
-  Carry,
-  TableState,
-  tableState
-} from './tableState';
+import {Carry, TableState, tableState} from './tableState';
 
 export type TableReducer = Reducer<TableState, ForeignAction>;
 
@@ -104,18 +102,18 @@ const dragging = reducers.fromSome<TableState, TableAction>({
 });
 
 const widths = reducers.fromSome<TableState, TableAction>({
-  measured: (state, {widths, floors}): TableState => tableState.measure(state, widths, floors),
-  awoken: (state, {widths, floors}): TableState => tableState.awaken(state, widths, floors),
-  widthsGiven: (state, {widths, floors}): TableState => tableState.give(state, widths, floors),
-  floorsMeasured: (state, {floors}): TableState => tableState.takeFloors(state, floors),
-  widthsForgotten: (state): TableState => tableState.forget(state),
-  tradedBy: (state, {column, neighbor, delta}): TableState => tableState.tradeBy(state, column, neighbor, delta),
-  arrowLifted: (state, {column}): TableState => tableState.endKeyedColumnResizeOf(state, column),
-  handleLeft: (state, {column}): TableState => tableState.endKeyedColumnResizeOf(state, column),
-  gripped: (state, {column, grip, pointerId}): TableState => tableState.grip(state, column, grip, pointerId),
+  measured: (state, {widths, floors}): TableState => heldWidths.measure(state, widths, floors),
+  awoken: (state, {widths, floors}): TableState => heldWidths.awaken(state, widths, floors),
+  widthsGiven: (state, {widths, floors}): TableState => heldWidths.give(state, widths, floors),
+  floorsMeasured: (state, {floors}): TableState => heldWidths.takeFloors(state, floors),
+  widthsForgotten: (state): TableState => heldWidths.forget(state),
+  tradedBy: (state, {column, neighbor, delta}): TableState => columnResizes.tradeBy(state, column, neighbor, delta),
+  arrowLifted: (state, {column}): TableState => columnResizes.endKeyedOf(state, column),
+  handleLeft: (state, {column}): TableState => columnResizes.endKeyedOf(state, column),
+  gripped: (state, {column, grip, pointerId}): TableState => columnResizes.grip(state, column, grip, pointerId),
   handleDragged: (state, {column, neighbor, pointer}): TableState =>
-    tableState.dragHandle(state, column, neighbor, pointer),
-  handleReleased: (state, {column, pointerId}): TableState => tableState.ungripOf(state, column, pointerId)
+    columnResizes.dragHandle(state, column, neighbor, pointer),
+  handleReleased: (state, {column, pointerId}): TableState => columnResizes.ungripOf(state, column, pointerId)
 });
 
 const sorting = reducers.fromSome<TableState, TableAction>({

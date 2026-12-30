@@ -3,7 +3,7 @@ import {maybe, not, nothing, some} from '@ryandur/sand';
 import {useHydration} from '@components';
 import '../Table.css';
 import {useTableRead, useHeaderEvents, useTableNow, useTableMeasures} from '../sortableTable';
-import {measures, shares, tableActions, tableReads, tableState} from '../model';
+import {measures, shares, tableActions, tableReads, columnResizes} from '../model';
 import {useResizeDispatch} from './useResizeDispatch';
 import {selfMeasures} from '../measurement';
 
@@ -27,7 +27,7 @@ export const ResizeHandle: FC<{column: string}> = ({column}) => {
     };
   }, [measure, column]);
   const releaseLostHold = useEffectEvent((button: HTMLButtonElement): void => {
-    tableState.pointerHolder(now()).mBind(holder =>
+    columnResizes.pointerHolder(now()).mBind(holder =>
       holder.column === column && not(button.hasPointerCapture(holder.pointerId)) ? some(holder) : nothing())
       .map(lost => dispatch(tableActions.handleReleased({column, pointerId: lost.pointerId})));
   });
