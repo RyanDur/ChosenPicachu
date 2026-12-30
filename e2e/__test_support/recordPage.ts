@@ -16,14 +16,14 @@ const showsAParagraphOrAList = (fold: Locator): Promise<boolean> =>
     .then(() => true, () => false);
 
 const untappableFolds = async (page: Page): Promise<string[]> => {
-  const shut: string[] = [];
+  const untappable: string[] = [];
   for (const fold of [...await timelineStoriesOn(page).all(), researchFoldOn(page)]) {
     await finger.tapTheWordsOf(page, fold);
     if (not(await showsAParagraphOrAList(fold))) {
-      shut.push(maybe(await finger.wordsOf(fold).textContent()).orElse(''));
+      untappable.push(maybe(await finger.wordsOf(fold).textContent()).orElse(''));
     }
   }
-  return shut;
+  return untappable;
 };
 
 export const recordPage = (page: Page) => ({
