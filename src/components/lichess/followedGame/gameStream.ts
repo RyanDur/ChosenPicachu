@@ -120,7 +120,7 @@ const listen = (
       .map(said => chat.hears(said));
     const heard = followed.state.pairing.and(gameLines.nextIn(line))
       .map(([pairing, standing]) => stands(pairing, standing));
-    followed.state.pairing.and(gameLines.whoDeclinedIn(line)).map(([pairing, by]) => declined(pairing, by));
+    followed.state.pairing.and(gameLines.decliningSide(line)).map(([pairing, by]) => declined(pairing, by));
     return heard.orElse('goes on');
   };
 

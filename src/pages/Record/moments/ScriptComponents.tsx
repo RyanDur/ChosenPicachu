@@ -4,7 +4,7 @@ import {FullerStory} from './FullerStory';
 import {calendar} from '../calendar';
 import {CarriedLink} from '@navigation/carriedLink';
 
-const whyReact = 'https://legacy.reactjs.org/blog/2013/06/05/why-react.html';
+const huntPost = 'https://legacy.reactjs.org/blog/2013/06/05/why-react.html';
 const chedeauTalk = 'https://blog.vjeux.com/2014/javascript/react-css-in-js-nationjs.html';
 const cssSaga = 'https://www.w3.org/Style/LieBos2e/history/Overview.html';
 const shadowDom = 'https://developer.mozilla.org/en-US/docs/Web/API/Web_components/Using_shadow_DOM';
@@ -19,11 +19,11 @@ export const ScriptComponents: FC = () =>
       them first.</p>
     <FullerStory>
       <p className="paragraph in-brief">Script built the components first, and React said what a component
-        was. Pete Hunt’s post of June 2013, <a className="signpost" href={whyReact}>“Why did we build React?”</a>, opens
-        with what it is not, <a className="signpost" href={whyReact}>“React isn’t an MVC framework”</a>, and then what
-        it is: <a className="signpost" href={whyReact}>“React is a library for building composable user interfaces. It
+        was. Pete Hunt’s post of June 2013, <a className="signpost" href={huntPost}>“Why did we build React?”</a>, opens
+        with what it is not, <a className="signpost" href={huntPost}>“React isn’t an MVC framework”</a>, and then what
+        it is: <a className="signpost" href={huntPost}>“React is a library for building composable user interfaces. It
           encourages the creation of reusable UI components which present data that changes over time.”</a> A
-        component’s render returns <a className="signpost" href={whyReact}>“neither a string nor a DOM node — it’s a
+        component’s render returns <a className="signpost" href={huntPost}>“neither a string nor a DOM node — it’s a
           lightweight description of what the DOM should look like”</a>, and React redraws the page from it.
         Components arrived in script, and the single-page application, the shape
         of <CarriedLink className="signpost" to={`#${calendar.headings.frameworks.id}`}>the 2010 moment</CarriedLink>,

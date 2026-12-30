@@ -45,7 +45,7 @@ const startAgainstTheComputer = (
   lichessRequests.ask(() => http.postForm<unknown>(
     `${lichess}/api/challenge/ai`,
     {level: String(level), color: side, ...lichessClock.fields(clock)},
-    {headers: tokenHeader.with(token), signal: requestTimeouts.after(requestTimeouts.whenStaying)}
+    {headers: tokenHeader.with(token), signal: requestTimeouts.after(requestTimeouts.stayingMilliseconds)}
   ))
     .mBind(decoded.by(given))
     .map(({id}): StartedGame => ({id, side}))
@@ -61,7 +61,7 @@ const actionFailures: Partial<Record<HTTPError, GameActionFailure>> = {
 
 const tellsTheGame = (
   {ask, lichess, token, id}: QueuedGameRequest, what: string,
-  {fields = {}, waits = requestTimeouts.whenStaying}: PostOptions = {}
+  {fields = {}, waits = requestTimeouts.stayingMilliseconds}: PostOptions = {}
 ): Result.Async<void, GameActionFailure> =>
   ask(() => http.postForm<unknown>(
     `${lichess}/api/board/game/${id}/${what}`,
@@ -85,7 +85,7 @@ const declinesADraw = (game: GameRequest): Result.Async<void, GameActionFailure>
 
 const say = ({words, lichessRequests, ...game}: ChatLineRequest): Result.Async<void, GameActionFailure> => tellsTheGame(
   {...game, ask: request => lichessRequests.ask(request)}, 'chat',
-  {fields: {room: 'player', text: words}, waits: requestTimeouts.whenAMoveMayWait}
+  {fields: {room: 'player', text: words}, waits: requestTimeouts.chatLineMilliseconds}
 );
 
 export const onlineGame = {startAgainstTheComputer, play, resign, agreesToADraw, declinesADraw, say};

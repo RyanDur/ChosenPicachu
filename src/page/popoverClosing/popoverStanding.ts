@@ -32,11 +32,11 @@ export const popoverStanding = {
   opened: change('opened'),
   sentAway: change('sentAway'),
   closed: change('closed'),
-  whenFoundOpen: (popover: PopoverStanding): Maybe<HTMLElement> =>
+  elementFoundOpen: (popover: PopoverStanding): Maybe<HTMLElement> =>
     unions.someCaseOf(popover, {foundOpen: ({element}): HTMLElement => element}),
-  whenOpen: (popover: PopoverStanding): Maybe<HTMLElement> =>
+  elementOpen: (popover: PopoverStanding): Maybe<HTMLElement> =>
     unions.someCaseOf(popover, {open: ({element}): HTMLElement => element}),
-  whenLeaving: (popover: PopoverStanding): Maybe<HTMLElement> =>
+  elementLeaving: (popover: PopoverStanding): Maybe<HTMLElement> =>
     unions.someCaseOf(popover, {leaving: ({element}): HTMLElement => element}),
   isLeaving: (popover: PopoverStanding): boolean =>
     unions.someCaseOf(popover, {leaving: (): boolean => true}).orElse(false)

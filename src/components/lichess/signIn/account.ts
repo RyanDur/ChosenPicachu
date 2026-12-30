@@ -56,17 +56,20 @@ const oneAfterAnother = (
   tokens.reduce((before, token) => before.mBind(() => takeBack(token)), asyncSuccess<void, never>(undefined));
 
 const signOut = (lichess: string, tokens: readonly string[]): Result.Async<void, never> =>
-  oneAfterAnother(tokens, token => takenBack(lichess, token, requestTimeouts.after(requestTimeouts.whenStaying)));
+  oneAfterAnother(tokens, token =>
+    takenBack(lichess, token, requestTimeouts.after(requestTimeouts.stayingMilliseconds)));
 
 const signOutToLeave = (lichess: string, tokens: readonly string[]): Result.Async<void, never> =>
-  oneAfterAnother(tokens, token => takenBack(lichess, token, requestTimeouts.after(requestTimeouts.whenLeaving)));
+  oneAfterAnother(tokens, token =>
+    takenBack(lichess, token, requestTimeouts.after(requestTimeouts.leavingMilliseconds)));
 
 const accountOf = (lichess: string, token: string, signal: AbortSignal): Result.Async<unknown, HTTPError> =>
   http.get<unknown>(`${lichess}/api/account`, {headers: tokenHeader.with(token), signal});
 
 const isAChilds = ({lichessRequests, lichess, token}: PlayerRequest): Result.Async<boolean, ReadFailure> =>
   lichessRequests
-    .askGivingWay(cutInto => accountOf(lichess, token, requestTimeouts.after(requestTimeouts.whenStaying, cutInto)))
+    .askGivingWay(cutInto =>
+      accountOf(lichess, token, requestTimeouts.after(requestTimeouts.stayingMilliseconds, cutInto)))
     .mBind(decoded.by(childs))
     .or(error => asyncFailure(readFailure.from(error)));
 
@@ -82,7 +85,7 @@ const nameOf = (lichess: string, token: string, signal: AbortSignal): Result.Asy
 const signIn = (
   {lichess, code, secret, returnTo, permissions, now}: Approval
 ): Result.Async<SignIn, AccountFailure> => {
-  const signal = requestTimeouts.after(requestTimeouts.whenStaying);
+  const signal = requestTimeouts.after(requestTimeouts.stayingMilliseconds);
   return http.postForm<unknown>(`${lichess}/api/token`, {
     grant_type: 'authorization_code', code, code_verifier: secret, redirect_uri: returnTo, client_id: clientId
   }, {signal})

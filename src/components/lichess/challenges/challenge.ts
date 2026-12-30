@@ -85,7 +85,7 @@ const send = (
   const waitsForTheAnswer = (): void => {
     setTimeout(() => {
       if (not(attempt.state.isAnswered)) connection.abort();
-    }, requestTimeouts.whenStaying);
+    }, requestTimeouts.stayingMilliseconds);
   };
 
   const isAnswered = (): void => attempt.dispatch(challengeAttemptChange.answered());
@@ -104,7 +104,7 @@ const send = (
   // Lichess refuses a name nobody has and a friend who takes no challenges with the same 400
   const looksThePlayerUp = (): void => {
     lichessRequests.ask(() => http.get<unknown>(
-      `${lichess}/api/user/${encodeURIComponent(friend)}`, {signal: requestTimeouts.after(requestTimeouts.whenStaying, connection.signal)}
+      `${lichess}/api/user/${encodeURIComponent(friend)}`, {signal: requestTimeouts.after(requestTimeouts.stayingMilliseconds, connection.signal)}
     ))
       .onSuccess(() => isNotSent('refused'))
       .onFailure(error => isNotSent(maybe(notLookedUp[error]).orElse('silent')));

@@ -32,7 +32,7 @@ const read = (
 ): Result.Async<readonly NamedLine[], ReadFailure> =>
   lichessRequests.askGivingWay(cutInto => http.get<unknown>(`${lichess}/api/board/game/${id}/chat`, {
     headers: tokenHeader.with(token),
-    signal: requestTimeouts.after(requestTimeouts.whenStaying, AbortSignal.any([leaving, cutInto]))
+    signal: requestTimeouts.after(requestTimeouts.stayingMilliseconds, AbortSignal.any([leaving, cutInto]))
   }).mBind(decoded.by(saidBefore))).or(error => asyncFailure(readFailure.from(error)));
 
 const saidIn = (line: string): Maybe<NamedLine> =>
