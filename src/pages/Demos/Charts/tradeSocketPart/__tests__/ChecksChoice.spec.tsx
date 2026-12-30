@@ -87,8 +87,8 @@ describe('the three checks, written with TypeScript alone', () => {
     expect(await tradeSocketPart.workingCode()).toEqual([
       ['components/market/coinbase.ts',
         'https://github.com/RyanDur/ChosenPicachu/blob/main/src/components/market/coinbase.ts'],
-      ['components/market/coinbaseWithTypeScriptAlone.ts',
-        'https://github.com/RyanDur/ChosenPicachu/blob/main/src/components/market/coinbaseWithTypeScriptAlone.ts'],
+      ['market/plainTypeScript/coinbaseWithTypeScriptAlone.ts',
+        'https://github.com/RyanDur/ChosenPicachu/blob/main/src/components/market/plainTypeScript/coinbaseWithTypeScriptAlone.ts'],
       ['components/market/exchange.ts',
         'https://github.com/RyanDur/ChosenPicachu/blob/main/src/components/market/exchange.ts'],
       ['components/market/frameBatch.ts',
@@ -97,8 +97,8 @@ describe('the three checks, written with TypeScript alone', () => {
         'https://github.com/RyanDur/ChosenPicachu/blob/main/src/components/market/liveTrades.ts'],
       ['components/market/marketSlice.ts',
         'https://github.com/RyanDur/ChosenPicachu/blob/main/src/components/market/marketSlice.ts'],
-      ['components/market/tracks.ts',
-        'https://github.com/RyanDur/ChosenPicachu/blob/main/src/components/market/tracks.ts']
+      ['market/plainTypeScript/tracks.ts',
+        'https://github.com/RyanDur/ChosenPicachu/blob/main/src/components/market/plainTypeScript/tracks.ts']
     ]);
   });
 

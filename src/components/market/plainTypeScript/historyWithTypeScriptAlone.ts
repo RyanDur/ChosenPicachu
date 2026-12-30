@@ -1,8 +1,8 @@
 import {HTTPError, refusals} from '@transport';
-import {Candle, Period, periods} from './candles';
-import {coinbaseHistory, HistoryRow} from './coinbaseHistory';
-import type {FeedTrouble} from './exchange';
-import {MarketAction, marketActions} from './marketActions';
+import {Candle, Period, periods} from '../candles';
+import {coinbaseHistory, HistoryRow} from '../coinbaseHistory';
+import type {FeedTrouble} from '../exchange';
+import {MarketAction, marketActions} from '../marketActions';
 
 export type Fetched<T> =
   | {readonly type: 'succeeded'; readonly value: T}

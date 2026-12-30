@@ -3,7 +3,7 @@ import {carve, lines} from '@components/samples';
 import {InkedLines} from '@components/samples/InkedLines';
 import {AnnotatedListing} from '../../tutorial/AnnotatedListing';
 import historySource from '@components/market/coinbaseHistory.ts?sample';
-import aloneSource from '@components/market/historyWithTypeScriptAlone.ts?sample';
+import aloneSource from '@components/market/plainTypeScript/historyWithTypeScriptAlone.ts?sample';
 
 export const TypeScriptAlonePastListing: FC = () => <AnnotatedListing heading="Script · the steps, in order">
   <li className="piece muted-rule-above">

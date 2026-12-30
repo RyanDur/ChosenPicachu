@@ -1,9 +1,9 @@
 import {http, HttpResponse} from 'msw';
 import {HISTORY, server} from '@__test_support/server';
 import {HTTPError} from '@transport';
-import {Candle, Period} from '../candles';
-import {FeedTrouble} from '../exchange';
-import {MarketAction, marketActions} from '../marketActions';
+import {Candle, Period} from '../../candles';
+import {FeedTrouble} from '../../exchange';
+import {MarketAction, marketActions} from '../../marketActions';
 import {historyWithTypeScriptAlone} from '../historyWithTypeScriptAlone';
 
 const candlesAt = `${HISTORY}/products/BTC-USD/candles`;

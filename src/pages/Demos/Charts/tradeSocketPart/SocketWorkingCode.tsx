@@ -7,8 +7,8 @@ import frameBatchPath from '@components/market/frameBatch.ts?path';
 import coinbasePath from '@components/market/coinbase.ts?path';
 import liveTradesPath from '@components/market/liveTrades.ts?path';
 import marketSlicePath from '@components/market/marketSlice.ts?path';
-import coinbaseWithTypeScriptAlonePath from '@components/market/coinbaseWithTypeScriptAlone.ts?path';
-import tracksPath from '@components/market/tracks.ts?path';
+import coinbaseWithTypeScriptAlonePath from '@components/market/plainTypeScript/coinbaseWithTypeScriptAlone.ts?path';
+import tracksPath from '@components/market/plainTypeScript/tracks.ts?path';
 
 const pathsWritten: Record<ChecksWritten, readonly string[]> = {
   maybe: [coinbasePath, exchangePath, frameBatchPath, liveTradesPath, marketSlicePath],

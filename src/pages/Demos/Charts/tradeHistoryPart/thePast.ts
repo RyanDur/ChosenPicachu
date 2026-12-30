@@ -1,6 +1,7 @@
 import {Maybe, maybe} from '@ryandur/sand';
 import {unions} from '@components/unions';
-import {coinbaseHistory, historyWithTypeScriptAlone} from '@components/market';
+import {coinbaseHistory} from '@components/market';
+import {historyWithTypeScriptAlone} from '@components/market/plainTypeScript';
 import {Candle, candles, Period, periods} from '@components/market/candles';
 import {Past, RequestWritten} from '../../readerSettings';
 import {madeUpFeed} from '../tradeSocketPart';
