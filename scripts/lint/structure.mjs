@@ -7,6 +7,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const src = join(root, 'src');
 const aliases = {'@components': 'src/components', '@navigation': 'src/navigation', '@banners': 'src/banners', '@feedback': 'src/feedback', '@environment': 'src/environment', '@frame': 'src/frame', '@page': 'src/page', '@pageName': 'src/pageName', '@pages': 'src/pages', '@transport': 'src/transport', '@__test_support': 'src/__test_support'};
 const code = /\.(ts|tsx)$/;
+const styleSheet = /\.css$/;
 const indexNames = ['index.ts', 'index.tsx'];
 
 const routeModules = new Set([
@@ -44,7 +45,7 @@ const resolved = (specifier, fromFile) => {
   if (specifier.includes('?') || base === '') return {};
   if (isDirectory(base)) return {directory: base};
   const file = maybe(['.ts', '.tsx'].map(extension => base + extension).find(existsSync))
-    .or(() => code.test(base) && existsSync(base) ? some(base) : nothing()).orElse('');
+    .or(() => (code.test(base) || styleSheet.test(base)) && existsSync(base) ? some(base) : nothing()).orElse('');
   if (not(has(file))) return {};
   return isIndex(file) ? {directory: dirname(file)} : {file};
 };
@@ -91,7 +92,7 @@ const noteWhatLeaves = (into, file) => importsIn(file).forEach(({names, specifie
 const wantedFrom = directory => {
   if (not(has(wanted))) {
     wanted = new Map();
-    sourceFiles(src).forEach(file => noteWhatLeaves(wanted, file));
+    [src, join(root, 'backend')].flatMap(sourceFiles).forEach(file => noteWhatLeaves(wanted, file));
   }
   return maybe(wanted.get(directory)).orElse(new Set());
 };
@@ -99,12 +100,13 @@ const wantedFrom = directory => {
 /**
  * @param {string} description
  * @param {(file: string, report: (node: object, why: string) => void) => Record<string, Function>} check
+ * @param {string[]} places the directories whose files it reads
  */
-const ruleWith = (description, check) => ({
+const ruleWith = (description, check, places = ['src/']) => ({
   meta: {type: 'problem', docs: {description}, schema: [], messages: {broken: '{{why}}'}},
   create: context => {
     const file = fromRoot(context.filename);
-    if (not(file.startsWith('src/')) || file.endsWith('.d.ts')) return {};
+    if (not(places.some(place => file.startsWith(place))) || file.endsWith('.d.ts')) return {};
     return check(file, (node, why) => context.report({node, messageId: 'broken', data: {why}}));
   }
 });
@@ -165,17 +167,28 @@ const readDirectly = new Set([
   'src/pages/Demos/Tables/partPages/tablesPartsIndex.ts'
 ]);
 
-const throughIndex = ruleWith('code outside a directory imports from the directory, never from a file inside it', (file, report) => {
+const readDirectlyByTheBackend = new Set([
+  ...readDirectly,
+  // the stand-in users server reads its types, and the roster's index would bring React and the sortable table into its
+  // worker's type check, which then fails
+  'src/components/roster/profile.ts'
+]);
+
+const throughIndex = ruleWith('code outside a directory imports from the directory, never from a file inside it, and wears no sheet of it', (file, report) => {
   const at = join(root, file);
+  const direct = file.startsWith('backend/') ? readDirectlyByTheBackend : readDirectly;
   /** @param {any} node */
   const reach = node => {
-    if (not(has(node.source))) return;
+    if (typeof node.source?.value !== 'string') return;
     const target = resolved(node.source.value, at);
-    if (not(has(target.file)) || inside(dirname(target.file), at) || readDirectly.has(fromRoot(target.file))) return;
-    report(node, `${node.source.value} reaches past the index of ${fromRoot(dirname(target.file))}; import from the directory`);
+    if (not(has(target.file)) || inside(dirname(target.file), at) || direct.has(fromRoot(target.file))) return;
+    const directory = fromRoot(dirname(target.file));
+    report(node, styleSheet.test(target.file)
+      ? `${node.source.value} is in ${directory}, which doesn’t hold this file; a sheet several components wear sits in a directory above them all (.claude/rules/styles.md)`
+      : `${node.source.value} is inside ${directory}; import it from the directory, through its index (.claude/rules/architecture.md)`);
   };
-  return {ImportDeclaration: reach, ExportNamedDeclaration: reach, ExportAllDeclaration: reach};
-});
+  return {'ImportDeclaration, ExportNamedDeclaration, ExportAllDeclaration, ImportExpression': reach};
+}, ['src/', 'backend/']);
 
 /**
  * @param {string} file

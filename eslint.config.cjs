@@ -639,11 +639,16 @@ module.exports = [
     plugins: {structure},
     rules: {
       'structure/one-export': 'error',
-      'structure/through-index': 'error',
       'structure/index-top-level': 'error',
       'structure/by-feature': 'error',
       'structure/directory-earned': 'error'
     }
+  },
+  {
+    files: ['{src,backend}/**/*.{ts,tsx}'],
+    ignores: ['**/__tests__/**', '**/__test_support/**', '**/*.d.ts'],
+    plugins: {structure},
+    rules: {'structure/through-index': 'error'}
   },
   {
     files: ['src/**/*.tsx'],

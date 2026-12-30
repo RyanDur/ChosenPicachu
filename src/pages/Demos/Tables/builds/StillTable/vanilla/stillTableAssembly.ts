@@ -1,6 +1,6 @@
 import {FeedSettings} from '@components/market';
 import tableBuildCss from '../../TableBuild.css?frame';
-import sizingCss from '../StillTableSizing.css?frame';
+import sizingCss from '../../../StillTableSizing.css?frame';
 import stillHtml from './still-table.html?raw';
 import stillJs from './still.main.ts?frame';
 import {FrameStyleSheet, siteStyleSheets} from '../../../frame/siteStyleSheets';
