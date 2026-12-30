@@ -3,14 +3,14 @@ import {CheckWay} from '../../readerSettings';
 import {Way, WaysTable} from '../WaysTable';
 
 const socketWays: readonly Way<CheckWay>[] = [{
-  written: 'maybe',
-  way: 'With Maybe',
+  setting: 'maybe',
+  label: 'With Maybe',
   gives: 'The checks read top to bottom as one chain. The first starts the Maybe, and each check after it reaches the ' +
     'value through mBind, which runs only while the Maybe holds one.',
   expect: 'New words to read: Maybe, attempt, map and mBind.'
 }, {
-  written: 'typescript-alone',
-  way: 'With TypeScript alone',
+  setting: 'typescript-alone',
+  label: 'With TypeScript alone',
   gives: 'Only the language: a union type whose cases each carry a type field that names the case. The compiler will ' +
     'not let us read the value until we have asked which case we hold.',
   expect: 'The chain reads from the inside out, because bind is a function we call and not a method on the value. We ' +
