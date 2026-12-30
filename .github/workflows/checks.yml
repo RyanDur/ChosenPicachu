@@ -37,9 +37,6 @@ jobs:
             if ! grep -qvE '^docs/|\.md$' <<< "$files"; then
               site=false
             fi
-            # the journeys walk production code: what the built site is made from, and the journeys and the stage they
-            # walk it on. This workflow builds the site that ships, so it counts. The specs beside that code never
-            # reach a browser, and neither do the two scripts that only report
             made='^(src|public|backend|patches|e2e|scripts/(lighthouse|node|playwright))/'
             made+='|^(package|package-lock|lighthouserc|tsconfig|tsconfig\.app)\.json$|^(vite|playwright)\.config\.cjs$'
             made+='|^scripts/[^/]+\.[cm]?js$|^\.(env\.test|nvmrc|npmrc)$|^\.github/workflows/checks\.yml$'
