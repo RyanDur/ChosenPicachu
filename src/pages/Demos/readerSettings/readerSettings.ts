@@ -9,9 +9,9 @@ export type RaisedCard = typeof settingValues.raisedCards[number];
 export type ContextTrigger = typeof settingValues.contextTriggers[number];
 export type PartsVisibility = 'shown' | 'hidden';
 export type Connection = 'open' | 'closed';
-export type CheckWay = 'maybe' | 'typescript-alone';
+export type CheckWay = typeof settingValues.checkWays[number];
 export type Past = 'fetched' | 'not-fetched';
-export type RequestWay = 'async-result' | 'typescript-alone';
+export type RequestWay = typeof settingValues.requestWays[number];
 export type Widths = 'sized' | 'dealt';
 export type NumberSet = 'market' | 'set-1' | 'set-2' | 'set-3';
 export type Position = typeof settingValues.positions[number];
@@ -46,9 +46,9 @@ const decoders: {[K in keyof Address]: schema.Decoder<Address[K]>} = {
   'demos-second-position': schema.literalUnion(...settingValues.positions),
   'demos-parent-position': schema.literalUnion(...settingValues.parentPositions),
   'demos-connection': schema.literalUnion('open', 'closed'),
-  'demos-checks': schema.literalUnion('maybe', 'typescript-alone'),
+  'demos-checks': schema.literalUnion(...settingValues.checkWays),
   'demos-past': schema.literalUnion('fetched', 'not-fetched'),
-  'demos-request': schema.literalUnion('async-result', 'typescript-alone'),
+  'demos-request': schema.literalUnion(...settingValues.requestWays),
   'demos-widths': schema.literalUnion('sized', 'dealt'),
   'demos-numbers': schema.literalUnion('market', 'set-1', 'set-2', 'set-3')
 };
