@@ -2,7 +2,7 @@ import {Report} from './report';
 import {has, maybe, Maybe, not, nothing, some} from '@ryandur/sand';
 import {ColumnWidths, Grip, shares} from './shares';
 import {Direction, SortKey} from './sorting';
-import {Drift, Moving, travel} from './travel';
+import {Drift, PointerPosition, travel} from './travel';
 import {Grab} from './lift';
 import {Survey, survey} from './survey';
 import {arrangements} from './arrangement';
@@ -18,7 +18,7 @@ export type RowShove = {
   readonly by: number;
 };
 
-export type Labeled = {
+export type ColumnLabel = {
   readonly label: string;
 };
 
@@ -28,7 +28,7 @@ export type TableColumn<C> = {
   readonly sorted?: Direction;
 };
 
-export type Seated = {
+export type TableRow = {
   readonly key: string;
   readonly values: Readonly<Partial<Record<string, SortKey>>>;
 };
@@ -37,7 +37,7 @@ export type Carry =
   | {readonly type: 'column'; readonly held: string}
   | {readonly type: 'row'; readonly held: string};
 
-type Flying = {
+type Flight = {
   readonly survey: Survey;
   readonly stoodAt: number;
   readonly origin: Drift;
@@ -45,8 +45,8 @@ type Flying = {
 };
 
 export type Drag =
-  | Flying & {readonly type: 'column'; readonly held: string; readonly orderInHand: readonly string[]}
-  | Flying & {readonly type: 'row'; readonly held: string};
+  | Flight & {readonly type: 'column'; readonly held: string; readonly orderInHand: readonly string[]}
+  | Flight & {readonly type: 'row'; readonly held: string};
 
 export type ColumnDrag = Extract<Drag, {type: 'column'}>;
 export type RowDrag = Extract<Drag, {type: 'row'}>;
@@ -67,7 +67,7 @@ type Sizing =
 
 export type PointerSizing = Exclude<Sizing, {type: 'keyed'}>;
 
-export type PointerAt = {readonly clientX: number; readonly pointerId: number};
+export type GripPointer = {readonly clientX: number; readonly pointerId: number};
 
 export type Traces<Shove> = {
   readonly settlingFrom?: Settling;
@@ -164,7 +164,9 @@ const pointerHolder = (state: TableState): Maybe<PointerSizing> => maybe(state.s
 const pointerHolds = (state: TableState, column: string): boolean =>
   ownSizing(state, column).mBind(pointerSizing).map(() => true).orElse(false);
 
-const dragHandle = (state: TableState, column: string, neighbor: string, {clientX, pointerId}: PointerAt): TableState =>
+const dragHandle = (
+  state: TableState, column: string, neighbor: string, {clientX, pointerId}: GripPointer
+): TableState =>
   gripOf(state, column, pointerId)
     .map(({grip, began}): TableState =>
       measure(state, shares.traded(column, neighbor, shares.sought(grip, clientX), state.floors)(began), state.floors))
@@ -216,7 +218,7 @@ const columnsSurveyed = ({columnWidths}: Survey): readonly string[] => Object.ke
 
 const rowsSurveyed = ({rowHeights}: Survey): readonly string[] => Object.keys(rowHeights);
 
-const flying = (grab: Grab): Flying => ({
+const flying = (grab: Grab): Flight => ({
   survey: grab.survey, stoodAt: grab.stoodAt, origin: grab.at, drift: travel.still
 });
 
@@ -233,8 +235,8 @@ const dragOf = (carry: Carry, grab: Grab): Drag => unions.caseOf(carry, {
 const lift = (state: TableState, carry: Carry, grab: Grab): TableState =>
   ({...untraced(state), drag: dragOf(carry, grab), report: undefined});
 
-const drift = (state: TableState, moving: Moving): TableState =>
-  has(state.drag) ? {...state, drag: {...state.drag, drift: travel.drifted(moving, state.drag.origin)}} : state;
+const drift = (state: TableState, position: PointerPosition): TableState =>
+  has(state.drag) ? {...state, drag: {...state.drag, drift: travel.drifted(position, state.drag.origin)}} : state;
 
 const orderAtLift = (drag: Drag): readonly string[] => unions.caseOf(drag, {
   column: (lifted): readonly string[] => columnsSurveyed(lifted.survey),
@@ -285,8 +287,8 @@ const settlingAt = (state: TableState, order: readonly string[], standing: reado
 
 export type TableView = {
   readonly state: TableState;
-  readonly columns: readonly TableColumn<Labeled>[];
-  readonly rows: readonly Seated[];
+  readonly columns: readonly TableColumn<ColumnLabel>[];
+  readonly rows: readonly TableRow[];
 };
 
 export const tableState = {

@@ -1,7 +1,7 @@
 import {useContext} from 'react';
-import {DragSortable, DragSortableContext} from './dragSortableContext';
+import {SortableTable, SortableTableContext} from './sortableTableContext';
 
-export const useTableMeasures = (): Pick<DragSortable, 'measure' | 'measured'> => {
-  const {measure, measured} = useContext(DragSortableContext);
+export const useTableMeasures = (): Pick<SortableTable, 'measure' | 'measured'> => {
+  const {measure, measured} = useContext(SortableTableContext);
   return {measure, measured};
 };

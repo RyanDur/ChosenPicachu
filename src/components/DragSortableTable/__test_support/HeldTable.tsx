@@ -1,6 +1,6 @@
 import {FC, useEffect, useState} from 'react';
 import {Column, DraggableColumn, Headers} from '@components/DragSortableTable';
-import {DragSortableProvider, useArrangedTable, useTableMeasures} from '@components/DragSortableTable/arranging';
+import {SortableTableProvider, useArrangedTable, useTableMeasures} from '@components/DragSortableTable/arranging';
 import {ResizeHandle} from '@components/DragSortableTable/ResizeHandle';
 import {measures} from '@components/DragSortableTable/model';
 
@@ -16,7 +16,7 @@ const HeaderMeasures: FC<HeldTableProps> = ({order}) => {
 export const HeldTable: FC<HeldTableProps> = ({order}) => {
   const sortable = useArrangedTable(order.map(name => ({name, data: {label: name}})), []);
   const [told, setTold] = useState('');
-  return <DragSortableProvider value={sortable}>
+  return <SortableTableProvider value={sortable}>
     <HeaderMeasures order={order}/>
     <table>
       <thead>
@@ -28,5 +28,5 @@ export const HeldTable: FC<HeldTableProps> = ({order}) => {
       </thead>
     </table>
     <output aria-label="resize told">{told}</output>
-  </DragSortableProvider>;
+  </SortableTableProvider>;
 };

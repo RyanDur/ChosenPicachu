@@ -1,6 +1,6 @@
 import {maybe} from '@ryandur/sand';
 import {Reducer, reducers} from '@components/store';
-import {Foreign, TableAction, tableActions} from './actions';
+import {ForeignAction, TableAction, tableActions} from './actions';
 import {Landing, tableReports} from './report';
 import {PixelSizes, survey} from './survey';
 import {
@@ -9,7 +9,7 @@ import {
   tableState
 } from './tableState';
 
-export type TableReducer = Reducer<TableState, Foreign>;
+export type TableReducer = Reducer<TableState, ForeignAction>;
 
 const landed = (state: TableState, carry: Carry, landing: Landing): TableState =>
   maybe(state.drag)
@@ -17,9 +17,9 @@ const landed = (state: TableState, carry: Carry, landing: Landing): TableState =
     .map(report => ({...state, report}))
     .orElse(state);
 
-type ColumnBeside = Extract<TableAction, {type: 'columnMovedBeside'}>;
+type ColumnCrossing = Extract<TableAction, {type: 'columnMovedBeside'}>;
 type ColumnWalk = Extract<TableAction, {type: 'columnWalkedTo'}>;
-type RowBeside = Extract<TableAction, {type: 'rowMovedBeside'}>;
+type RowCrossing = Extract<TableAction, {type: 'rowMovedBeside'}>;
 type RowWalk = Extract<TableAction, {type: 'rowWalkedTo'}>;
 type ColumnPassage = {
   readonly name: string;
@@ -49,18 +49,18 @@ const rowsShoved = (state: TableState, {row, heights, standing, to}: RowPassage)
 const neighborAfter = (arranged: readonly string[], name: string, neighbor: string): boolean =>
   arranged.indexOf(neighbor) > arranged.indexOf(name);
 
-const crossedAlready = (state: TableState, {name, neighbor, order}: ColumnBeside): boolean =>
+const crossedAlready = (state: TableState, {name, neighbor, order}: ColumnCrossing): boolean =>
   tableState.dragOfColumn(state, name)
     .map(({orderInHand}) => neighborAfter(orderInHand, name, neighbor) !== neighborAfter(order, name, neighbor))
     .orElse(false);
 
-const columnBeside = (state: TableState, beside: ColumnBeside): TableState => {
-  if (crossedAlready(state, beside)) {
+const columnBeside = (state: TableState, crossing: ColumnCrossing): TableState => {
+  if (crossedAlready(state, crossing)) {
     return state;
   }
-  const {name, neighbor, order} = beside;
+  const {name, neighbor, order} = crossing;
   const carried = tableState.carried(state, name, inHand => survey.interior(inHand.indexOf(neighbor), inHand.length));
-  return columnsShoved(carried, {...beside, to: survey.interior(order.indexOf(neighbor), order.length)});
+  return columnsShoved(carried, {...crossing, to: survey.interior(order.indexOf(neighbor), order.length)});
 };
 
 const columnWalked = (state: TableState, walk: ColumnWalk): TableState => {
@@ -72,8 +72,8 @@ const columnWalked = (state: TableState, walk: ColumnWalk): TableState => {
   return tableState.unsettle(shoved, {type: 'column', held: name}, tableState.settlingFromSeat({x: to > from ? -over : over, y: 0}));
 };
 
-const rowBeside = (state: TableState, beside: RowBeside): TableState =>
-  rowsShoved(state, {...beside, to: beside.standing.indexOf(beside.neighbor)});
+const rowBeside = (state: TableState, crossing: RowCrossing): TableState =>
+  rowsShoved(state, {...crossing, to: crossing.standing.indexOf(crossing.neighbor)});
 
 const rowWalked = (state: TableState, walk: RowWalk): TableState => {
   const {row, label, to, heights, standing} = walk;
@@ -90,15 +90,15 @@ const motion = reducers.fromSome<TableState, TableAction>({
   settled: (state, {carry}): TableState => tableState.settle(state, carry),
   shovedColumns: (state, {names, shove}): TableState => tableState.shoveColumns(state, names, shove),
   shovedRows: (state, {keys, shove}): TableState => tableState.shoveRows(state, keys, shove),
-  columnMovedBeside: (state, beside): TableState => columnBeside(state, beside),
+  columnMovedBeside: (state, crossing): TableState => columnBeside(state, crossing),
   columnWalkedTo: (state, walk): TableState => columnWalked(state, walk),
-  rowMovedBeside: (state, beside): TableState => rowBeside(state, beside),
+  rowMovedBeside: (state, crossing): TableState => rowBeside(state, crossing),
   rowWalkedTo: (state, walk): TableState => rowWalked(state, walk)
 });
 
 const dragging = reducers.fromSome<TableState, TableAction>({
   lifted: (state, {carry, grab}): TableState => tableState.lift(state, carry, grab),
-  drifted: (state, {moving}): TableState => tableState.drift(state, moving),
+  drifted: (state, {position}): TableState => tableState.drift(state, position),
   released: (state): TableState => tableState.ground(state),
   dropped: (state): TableState => tableState.ground(state)
 });
@@ -113,8 +113,8 @@ const widths = reducers.fromSome<TableState, TableAction>({
   arrowLifted: (state, {column}): TableState => tableState.endKeyedSizingOf(state, column),
   handleLeft: (state, {column}): TableState => tableState.endKeyedSizingOf(state, column),
   gripped: (state, {column, grip, pointerId}): TableState => tableState.grip(state, column, grip, pointerId),
-  handleDragged: (state, {column, neighbor, pointerAt}): TableState =>
-    tableState.dragHandle(state, column, neighbor, pointerAt),
+  handleDragged: (state, {column, neighbor, pointer}): TableState =>
+    tableState.dragHandle(state, column, neighbor, pointer),
   handleReleased: (state, {column, pointerId}): TableState => tableState.ungripOf(state, column, pointerId)
 });
 
@@ -125,5 +125,5 @@ const sorting = reducers.fromSome<TableState, TableAction>({
 
 const answering: Reducer<TableState, TableAction> = reducers.combined(motion, widths, dragging, sorting);
 
-export const tableReducer = (state: TableState, action: Foreign): TableState =>
+export const tableReducer = (state: TableState, action: ForeignAction): TableState =>
   tableActions.recognizes(action) ? answering(state, action) : state;

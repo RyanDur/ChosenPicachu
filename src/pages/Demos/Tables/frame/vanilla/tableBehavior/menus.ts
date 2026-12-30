@@ -1,5 +1,5 @@
 import {has, maybe, Maybe} from '@ryandur/sand';
-import {Direction, Labeled, TableColumn, sorting, tableActions} from '@components/DragSortableTable/model';
+import {Direction, ColumnLabel, TableColumn, sorting, tableActions} from '@components/DragSortableTable/model';
 import {MountedTable, mountedTable} from './tableState';
 import {tableEvents} from './events';
 
@@ -13,10 +13,10 @@ const announce = (table: HTMLTableElement, column: string, sorted?: Direction): 
   });
 };
 
-const sortOf = (columns: readonly TableColumn<Labeled>[]): string =>
+const sortOf = (columns: readonly TableColumn<ColumnLabel>[]): string =>
   columns.map(({name, sorted}) => has(sorted) ? `${name} ${sorted}` : '').join('');
 
-const announceChanged = ({table, columns}: Pick<MountedTable, 'table' | 'columns'>, before: readonly TableColumn<Labeled>[]): void => {
+const announceChanged = ({table, columns}: Pick<MountedTable, 'table' | 'columns'>, before: readonly TableColumn<ColumnLabel>[]): void => {
   if (sortOf(before) !== sortOf(columns())) {
     columns().forEach(({name, sorted}) => announce(table, name, sorted));
   }

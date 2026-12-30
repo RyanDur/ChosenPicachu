@@ -1,4 +1,4 @@
-export {DragSortableProvider} from './dragSortableProvider';
+export {SortableTableProvider} from './sortableTableProvider';
 export {BodyEventsContext} from './bodyEventsContext';
 export type {BodyEvents, RowCarriedHome, RowLanded, RowMoved} from './bodyEventsContext';
 export {HeaderEventsContext} from './headerEventsContext';

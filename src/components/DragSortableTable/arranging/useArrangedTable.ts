@@ -1,11 +1,11 @@
 import {useEffect, useState, useSyncExternalStore} from 'react';
-import {DragSortable} from './dragSortableContext';
-import {Labeled, measures, Seated, TableColumn, tableActions, tableState, tableStore} from '../model';
+import {SortableTable} from './sortableTableContext';
+import {ColumnLabel, measures, TableRow, TableColumn, tableActions, tableState, tableStore} from '../model';
 
-export const useArrangedTable = <C extends Labeled>(
+export const useArrangedTable = <C extends ColumnLabel>(
   columns: readonly TableColumn<C>[],
-  rows: readonly Seated[]
-): DragSortable => {
+  rows: readonly TableRow[]
+): SortableTable => {
   const [hand] = useState(() => tableStore());
   const [sizes] = useState(() => measures.store());
   const now = () => hand.state;

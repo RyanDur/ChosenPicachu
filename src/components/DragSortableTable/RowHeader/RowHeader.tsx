@@ -3,8 +3,8 @@ import {maybe} from '@ryandur/sand';
 import {classes} from '@components';
 import {useBodyEvents, useTableDispatch, useTableMeasures, useTableRead, useSelfMeasured} from '../arranging';
 import {
-  Grab, Moving, PixelSizes, arrangements, arrows, RowDrag, Survey, tableActions, tableReads, tableState, survey, looks,
-  travel, lifting, measures
+  Grab, PointerPosition, PixelSizes, arrangements, arrows, RowDrag, Survey, tableActions, tableReads, tableState,
+  survey, looks, travel, lifting, measures
 } from '../model';
 import {RowGrip} from './RowGrip';
 import {selfMeasures} from '../measuring';
@@ -51,9 +51,9 @@ export const RowHeader: FC<ComponentProps<'th'> & {column: string; row: string; 
   };
 
   const lift = (grab: Grab): void => dispatch(tableActions.lifted({carry: {type: 'row', held: row}, grab}));
-  const moved = (held: RowDrag) => (moving: Moving): void => {
-    dispatch(tableActions.drifted(moving));
-    travel.eager(survey.rowUnder(standing, held.survey), row, neighbor => beside(neighbor, held.survey))(moving);
+  const moved = (held: RowDrag) => (pointer: PointerPosition): void => {
+    dispatch(tableActions.drifted(pointer));
+    travel.eager(survey.rowUnder(standing, held.survey), row, neighbor => beside(neighbor, held.survey))(pointer);
   };
   const release = (): void => {
     drag.map(held => tableState.rowLanding(held, standing).either(landed, carriedHome));

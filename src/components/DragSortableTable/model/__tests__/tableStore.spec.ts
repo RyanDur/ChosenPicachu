@@ -318,7 +318,7 @@ describe('a sizing', () => {
       tableActions.measured({widths: {lookback: 26, vwap: 12.5, change: 61.5}, floors: noFloors}),
       tableActions.gripped({column: 'vwap', grip: {fromX: home, pxPerShare: 6.2400001}, pointerId: 1}),
       ...[1, 2, 3, 4, 5, 6, 7, 8, 7, 6, 5, 4, 3, 2, 1, 0]
-        .map(step => tableActions.handleDragged({column: 'vwap', neighbor: 'change', pointerAt: {clientX: home + 5 * step, pointerId: 1}})),
+        .map(step => tableActions.handleDragged({column: 'vwap', neighbor: 'change', pointer: {clientX: home + 5 * step, pointerId: 1}})),
       tableActions.handleReleased({column: 'vwap', pointerId: 1}));
 
     expect(ended.report).toBeUndefined();
@@ -328,8 +328,8 @@ describe('a sizing', () => {
     const dragged = after(
       tableActions.measured({widths: {lookback: 40, vwap: 12, change: 48}, floors: {change: 44}}),
       tableActions.gripped({column: 'vwap', grip: {fromX: 500, pxPerShare: 10}, pointerId: 1}),
-      tableActions.handleDragged({column: 'vwap', neighbor: 'change', pointerAt: {clientX: 560, pointerId: 1}}),
-      tableActions.handleDragged({column: 'vwap', neighbor: 'change', pointerAt: {clientX: 500, pointerId: 1}}));
+      tableActions.handleDragged({column: 'vwap', neighbor: 'change', pointer: {clientX: 560, pointerId: 1}}),
+      tableActions.handleDragged({column: 'vwap', neighbor: 'change', pointer: {clientX: 500, pointerId: 1}}));
 
     expect(tableState.widthsOf(dragged).orNull()).toEqual({lookback: 40, vwap: 12, change: 48});
   });
@@ -412,7 +412,7 @@ describe('a sizing', () => {
       tableActions.gripped({column: 'lookback', grip: {fromX: 100, pxPerShare: 10}, pointerId: 1}),
       tableActions.tradedBy({column: 'lookback', neighbor: 'trades', delta: 1}),
       tableActions.arrowLifted({column: 'lookback'}),
-      tableActions.handleDragged({column: 'lookback', neighbor: 'trades', pointerAt: {clientX: 120, pointerId: 1}}));
+      tableActions.handleDragged({column: 'lookback', neighbor: 'trades', pointer: {clientX: 120, pointerId: 1}}));
 
     expect(tableState.widthsOf(dragged).mBind(({lookback}) => maybe(lookback)).orNull()).toBe(15);
   });
@@ -421,7 +421,7 @@ describe('a sizing', () => {
     const keyed = after(
       tableActions.measured({widths: {lookback: 13, trades: 40, buys: 47}, floors: noFloors}),
       tableActions.tradedBy({column: 'lookback', neighbor: 'trades', delta: 1}),
-      tableActions.handleDragged({column: 'lookback', neighbor: 'trades', pointerAt: {clientX: 200, pointerId: 1}}));
+      tableActions.handleDragged({column: 'lookback', neighbor: 'trades', pointer: {clientX: 200, pointerId: 1}}));
 
     expect(tableState.widthsOf(keyed).mBind(({lookback}) => maybe(lookback)).orNull()).toBe(14);
   });
@@ -430,7 +430,7 @@ describe('a sizing', () => {
     const elsewhere = after(
       tableActions.measured({widths: {lookback: 13, trades: 40, buys: 47}, floors: noFloors}),
       tableActions.gripped({column: 'lookback', grip: {fromX: 100, pxPerShare: 10}, pointerId: 1}),
-      tableActions.handleDragged({column: 'trades', neighbor: 'buys', pointerAt: {clientX: 120, pointerId: 1}}));
+      tableActions.handleDragged({column: 'trades', neighbor: 'buys', pointer: {clientX: 120, pointerId: 1}}));
 
     expect(tableState.widthsOf(elsewhere).orNull()).toEqual({lookback: 13, trades: 40, buys: 47});
   });
@@ -440,7 +440,7 @@ describe('a sizing', () => {
       tableActions.measured({widths: {lookback: 13, trades: 40, buys: 47}, floors: noFloors}),
       tableActions.gripped({column: 'lookback', grip: {fromX: 100, pxPerShare: 10}, pointerId: 1}),
       tableActions.handleReleased({column: 'trades', pointerId: 1}),
-      tableActions.handleDragged({column: 'lookback', neighbor: 'trades', pointerAt: {clientX: 120, pointerId: 1}}));
+      tableActions.handleDragged({column: 'lookback', neighbor: 'trades', pointer: {clientX: 120, pointerId: 1}}));
 
     expect(tableState.widthsOf(dragged).mBind(({lookback}) => maybe(lookback)).orNull()).toBe(15);
   });
@@ -449,9 +449,9 @@ describe('a sizing', () => {
     const released = after(
       tableActions.measured({widths: {lookback: 13, trades: 40, buys: 47}, floors: noFloors}),
       tableActions.gripped({column: 'lookback', grip: {fromX: 100, pxPerShare: 10}, pointerId: 1}),
-      tableActions.handleDragged({column: 'lookback', neighbor: 'trades', pointerAt: {clientX: 120, pointerId: 1}}),
+      tableActions.handleDragged({column: 'lookback', neighbor: 'trades', pointer: {clientX: 120, pointerId: 1}}),
       tableActions.handleReleased({column: 'lookback', pointerId: 1}),
-      tableActions.handleDragged({column: 'lookback', neighbor: 'trades', pointerAt: {clientX: 200, pointerId: 1}}));
+      tableActions.handleDragged({column: 'lookback', neighbor: 'trades', pointer: {clientX: 200, pointerId: 1}}));
 
     expect(tableState.widthsOf(released).mBind(({lookback}) => maybe(lookback)).orNull()).toBe(15);
     expect(released.report).toEqual({type: 'share', name: 'lookback', share: 15});
@@ -462,7 +462,7 @@ describe('a sizing', () => {
       tableActions.measured({widths: {lookback: 13, trades: 40, buys: 47}, floors: noFloors}),
       tableActions.gripped({column: 'lookback', grip: {fromX: 100, pxPerShare: 10}, pointerId: 1}),
       tableActions.gripped({column: 'trades', grip: {fromX: 300, pxPerShare: 10}, pointerId: 2}),
-      tableActions.handleDragged({column: 'lookback', neighbor: 'trades', pointerAt: {clientX: 120, pointerId: 1}}));
+      tableActions.handleDragged({column: 'lookback', neighbor: 'trades', pointer: {clientX: 120, pointerId: 1}}));
 
     expect(tableState.widthsOf(dragged).mBind(({lookback}) => maybe(lookback)).orNull()).toBe(15);
   });
@@ -471,9 +471,9 @@ describe('a sizing', () => {
     const regripped = after(
       tableActions.measured({widths: {lookback: 13, trades: 40, buys: 47}, floors: noFloors}),
       tableActions.gripped({column: 'lookback', grip: {fromX: 100, pxPerShare: 10}, pointerId: 1}),
-      tableActions.handleDragged({column: 'lookback', neighbor: 'trades', pointerAt: {clientX: 120, pointerId: 1}}),
+      tableActions.handleDragged({column: 'lookback', neighbor: 'trades', pointer: {clientX: 120, pointerId: 1}}),
       tableActions.gripped({column: 'trades', grip: {fromX: 300, pxPerShare: 10}, pointerId: 1}),
-      tableActions.handleDragged({column: 'trades', neighbor: 'buys', pointerAt: {clientX: 320, pointerId: 1}}));
+      tableActions.handleDragged({column: 'trades', neighbor: 'buys', pointer: {clientX: 320, pointerId: 1}}));
 
     expect(regripped.report).toEqual({type: 'share', name: 'lookback', share: 15});
     expect(tableState.widthsOf(regripped).orNull()).toEqual({lookback: 15, trades: 40, buys: 45});
@@ -485,7 +485,7 @@ describe('a sizing', () => {
       tableActions.gripped({column: 'lookback', grip: {fromX: 100, pxPerShare: 10}, pointerId: 1}),
       tableActions.handleReleased({column: 'lookback', pointerId: 1}),
       tableActions.gripped({column: 'trades', grip: {fromX: 300, pxPerShare: 10}, pointerId: 2}),
-      tableActions.handleDragged({column: 'trades', neighbor: 'buys', pointerAt: {clientX: 320, pointerId: 2}}));
+      tableActions.handleDragged({column: 'trades', neighbor: 'buys', pointer: {clientX: 320, pointerId: 2}}));
 
     expect(tableState.widthsOf(takenOver).orNull()).toEqual({lookback: 13, trades: 42, buys: 45});
   });
@@ -495,7 +495,7 @@ describe('a sizing', () => {
       tableActions.measured({widths: {lookback: 13, trades: 40, buys: 47}, floors: noFloors}),
       tableActions.gripped({column: 'lookback', grip: {fromX: 100, pxPerShare: 10}, pointerId: 1}),
       tableActions.gripped({column: 'trades', grip: {fromX: 300, pxPerShare: 10}, pointerId: 2}),
-      tableActions.handleDragged({column: 'trades', neighbor: 'buys', pointerAt: {clientX: 350, pointerId: 2}}));
+      tableActions.handleDragged({column: 'trades', neighbor: 'buys', pointer: {clientX: 350, pointerId: 2}}));
 
     expect(tableState.widthsOf(held).orNull()).toEqual({lookback: 13, trades: 40, buys: 47});
   });
@@ -505,7 +505,7 @@ describe('a sizing', () => {
       tableActions.measured({widths: {lookback: 13, trades: 40, buys: 47}, floors: noFloors}),
       tableActions.gripped({column: 'lookback', grip: {fromX: 100, pxPerShare: 10}, pointerId: 1}),
       tableActions.handleLeft({column: 'lookback'}),
-      tableActions.handleDragged({column: 'lookback', neighbor: 'trades', pointerAt: {clientX: 120, pointerId: 1}}));
+      tableActions.handleDragged({column: 'lookback', neighbor: 'trades', pointer: {clientX: 120, pointerId: 1}}));
 
     expect(tableState.widthsOf(dragged).mBind(({lookback}) => maybe(lookback)).orNull()).toBe(15);
   });
@@ -515,7 +515,7 @@ describe('a sizing', () => {
       tableActions.measured({widths: {lookback: 13, trades: 40, buys: 47}, floors: noFloors}),
       tableActions.gripped({column: 'lookback', grip: {fromX: 100, pxPerShare: 10}, pointerId: 1}),
       tableActions.handleReleased({column: 'lookback', pointerId: 2}),
-      tableActions.handleDragged({column: 'lookback', neighbor: 'trades', pointerAt: {clientX: 120, pointerId: 1}}));
+      tableActions.handleDragged({column: 'lookback', neighbor: 'trades', pointer: {clientX: 120, pointerId: 1}}));
 
     expect(tableState.widthsOf(dragged).mBind(({lookback}) => maybe(lookback)).orNull()).toBe(15);
   });
@@ -646,7 +646,7 @@ describe('a resize by hand and by key', () => {
     const dragged = after(
       measured,
       tableActions.gripped({column: 'buys', grip: {fromX: 500, pxPerShare: 10}, pointerId: 1}),
-      tableActions.handleDragged({column: 'buys', neighbor: 'sells', pointerAt: {clientX: 200, pointerId: 1}}));
+      tableActions.handleDragged({column: 'buys', neighbor: 'sells', pointer: {clientX: 200, pointerId: 1}}));
 
     expect(tableState.widthsOf(keyed).orNull()).toEqual({trades: 30, buys: 19, sells: 51});
     expect(tableState.widthsOf(dragged).orNull()).toEqual({trades: 30, buys: 19, sells: 51});
@@ -671,7 +671,7 @@ describe('a resize by hand and by key', () => {
     const dragged = after(
       measured,
       tableActions.gripped({column: 'vwap', grip: {fromX: 500, pxPerShare: 10}, pointerId: 1}),
-      tableActions.handleDragged({column: 'vwap', neighbor: 'change', pointerAt: {clientX: 560, pointerId: 1}}));
+      tableActions.handleDragged({column: 'vwap', neighbor: 'change', pointer: {clientX: 560, pointerId: 1}}));
 
     expect(tableState.widthsOf(keyed).orNull()).toEqual({lookback: 40, vwap: 15, change: 45});
     expect(tableState.widthsOf(dragged).orNull()).toEqual({lookback: 40, vwap: 15, change: 45});
@@ -692,7 +692,7 @@ describe('a resize by hand and by key', () => {
     const told = toldOver(
       tableActions.measured({widths: {lookback: 13, trades: 40, buys: 47}, floors: noFloors}),
       tableActions.gripped({column: 'lookback', grip: {fromX: 100, pxPerShare: 10}, pointerId: 1}),
-      tableActions.handleDragged({column: 'lookback', neighbor: 'trades', pointerAt: {clientX: 120, pointerId: 1}}),
+      tableActions.handleDragged({column: 'lookback', neighbor: 'trades', pointer: {clientX: 120, pointerId: 1}}),
       tableActions.handleReleased({column: 'lookback', pointerId: 1}),
       tableActions.handleReleased({column: 'lookback', pointerId: 1}),
       tableActions.handleLeft({column: 'lookback'}));

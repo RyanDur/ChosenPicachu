@@ -7,22 +7,22 @@ export type Drift = {
   readonly y: number;
 };
 
-export type Moving = {
+export type PointerPosition = {
   readonly clientX: number;
   readonly clientY: number;
 };
 
 const still: Drift = {x: 0, y: 0};
 
-const drifted = (moving: Moving, from: Drift): Drift =>
-  ({x: moving.clientX - from.x, y: moving.clientY - from.y});
+const drifted = (position: PointerPosition, from: Drift): Drift =>
+  ({x: position.clientX - from.x, y: position.clientY - from.y});
 
 const eager = <Seat>(
   under: (x: number, y: number, held: Seat) => Maybe<Seat>,
   held: Seat,
   settle: (struck: Seat) => void
-) => (moving: Moving): void => {
-  under(moving.clientX, moving.clientY, held).mBind(struck => survey.struckAway(held, struck)).map(settle);
+) => (position: PointerPosition): void => {
+  under(position.clientX, position.clientY, held).mBind(struck => survey.struckAway(held, struck)).map(settle);
 };
 
 type MoveEvent = {
@@ -34,7 +34,7 @@ type MoveEvent = {
 };
 
 const pointer = (
-  moved: (moving: Moving) => void,
+  moved: (position: PointerPosition) => void,
   drop: () => void
 ) => (event: MoveEvent): void => {
   if (event.buttons === 0) {
@@ -62,7 +62,7 @@ const notHeld: HeldHandlers = {
 
 const whileHeld = <Drag>(
   drag: Maybe<Drag>,
-  moved: (held: Drag) => (moving: Moving) => void,
+  moved: (held: Drag) => (position: PointerPosition) => void,
   release: () => void
 ): HeldHandlers => drag.map((held): HeldHandlers => ({
   onPointerMove: pointer(moved(held), release),

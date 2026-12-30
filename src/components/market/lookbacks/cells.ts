@@ -1,5 +1,5 @@
 import {has, Maybe, maybe, nothing, some} from '@ryandur/sand';
-import {Labeled, Seated} from '@components/DragSortableTable/model';
+import {ColumnLabel, TableRow} from '@components/DragSortableTable/model';
 import {counts} from '../counts';
 import {money} from '../money';
 import {Lookback, LookbackTotals, PriceSummary, tradeTotals} from './tradeTotals';
@@ -34,12 +34,12 @@ export type LookbackMeasure = Measure & {key: Lookback};
 
 export type Measures = Readonly<{lookback: LookbackMeasure} & Record<NumberName, Measure>>;
 
-export type MeasureLabel = Labeled;
+export type MeasureLabel = ColumnLabel;
 
 const measures: readonly {name: MeasureName; data: MeasureLabel}[] =
   measureNames.map(name => ({name, data: {label: name}}));
 
-const seated = (rows: readonly Measures[]): readonly Seated[] =>
+const seated = (rows: readonly Measures[]): readonly TableRow[] =>
   rows.map(row => ({
     key: row.lookback.key,
     values: Object.fromEntries(measureNames.map(name => [name, row[name].value]))
@@ -89,7 +89,7 @@ type Cells = {
   numberNames: readonly NumberName[];
   inTheTable: number;
   hasArrived: (measure: Measure) => boolean;
-  seated: (rows: readonly Measures[]) => readonly Seated[];
+  seated: (rows: readonly Measures[]) => readonly TableRow[];
   from: (aggregate: LookbackTotals) => Measures;
   markedAgainst: (was: Measures, now: Measures) => Measures;
   waiting: readonly Measures[];

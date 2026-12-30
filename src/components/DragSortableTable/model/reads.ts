@@ -1,18 +1,18 @@
 import {Report} from './report';
 import {maybe, Maybe, not, nothing, some} from '@ryandur/sand';
 import {shares} from './shares';
-import {TableColumn, ColumnDrag, ColumnShove, Labeled, Traces, RowDrag, RowShove, Settling, TableView, tableState} from './tableState';
+import {TableColumn, ColumnDrag, ColumnShove, ColumnLabel, Traces, RowDrag, RowShove, Settling, TableView, tableState} from './tableState';
 import {survey} from './survey';
 import {Drift} from './travel';
 
 const order = ({columns}: TableView): readonly string[] => columns.map(({name}) => name);
 const standing = ({rows}: TableView): readonly string[] => rows.map(({key}) => key);
-const columns = ({columns}: TableView): readonly TableColumn<Labeled>[] => columns;
+const columns = ({columns}: TableView): readonly TableColumn<ColumnLabel>[] => columns;
 
-const columnNamed = (name: string) => ({columns}: TableView): Maybe<TableColumn<Labeled>> =>
+const columnNamed = (name: string) => ({columns}: TableView): Maybe<TableColumn<ColumnLabel>> =>
   maybe(columns.find(column => column.name === name));
 
-const unknownColumn = (name: string): TableColumn<Labeled> => ({name, data: {label: name}});
+const unknownColumn = (name: string): TableColumn<ColumnLabel> => ({name, data: {label: name}});
 
 const widthOfColumn = (name: string) => ({state}: TableView): Maybe<number> =>
   maybe(state.widths).mBind(widths => maybe(widths[name]));

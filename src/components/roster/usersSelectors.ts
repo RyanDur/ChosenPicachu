@@ -1,7 +1,7 @@
 import {has, Maybe, maybe} from '@ryandur/sand';
-import {arrangements, TableColumn} from '@components/DragSortableTable/model';
+import {arrangements, ColumnLabel, TableColumn} from '@components/DragSortableTable/model';
 import {User} from './profile';
-import {ColumnLabel, userColumns} from './userColumns';
+import {userColumns} from './userColumns';
 import {FriendChange} from './friendChanges';
 import {RosterRequest, UsersState} from './usersSlice';
 

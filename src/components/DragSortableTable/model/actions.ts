@@ -2,8 +2,8 @@ import {actions} from '@components/store';
 import {Maybe} from '@ryandur/sand';
 import {Direction} from './sorting';
 import {ColumnWidths, Grip} from './shares';
-import {Carry, ColumnShove, PointerAt, RowShove, Settling} from './tableState';
-import {Moving} from './travel';
+import {Carry, ColumnShove, GripPointer, RowShove, Settling} from './tableState';
+import {PointerPosition} from './travel';
 import {PixelSizes} from './survey';
 import {Grab} from './lift';
 
@@ -17,9 +17,9 @@ export type TableAction =
   | {readonly type: 'widthsForgotten'}
   | {readonly type: 'tradedBy'; readonly column: string; readonly neighbor: string; readonly delta: number}
   | {readonly type: 'gripped'; readonly column: string; readonly grip: Grip; readonly pointerId: number}
-  | {readonly type: 'handleDragged'; readonly column: string; readonly neighbor: string; readonly pointerAt: PointerAt}
+  | {readonly type: 'handleDragged'; readonly column: string; readonly neighbor: string; readonly pointer: GripPointer}
   | {readonly type: 'lifted'; readonly carry: Carry; readonly grab: Grab}
-  | {readonly type: 'drifted'; readonly moving: Moving}
+  | {readonly type: 'drifted'; readonly position: PointerPosition}
   | {readonly type: 'released'}
   | {readonly type: 'arrowLifted'; readonly column: string}
   | {readonly type: 'handleLeft'; readonly column: string}
@@ -37,7 +37,7 @@ export type TableAction =
 
 type Action = TableAction;
 
-export type Foreign = {readonly type: string};
+export type ForeignAction = {readonly type: string};
 
 const actionTypes: Record<Action['type'], true> = {
   measured: true,
@@ -66,7 +66,7 @@ const actionTypes: Record<Action['type'], true> = {
   sortChosen: true
 };
 
-const recognizes = (foreign: Foreign): foreign is TableAction => foreign.type in actionTypes;
+const recognizes = (foreign: ForeignAction): foreign is TableAction => foreign.type in actionTypes;
 
 const action = actions.creatorsOf<TableAction>();
 
@@ -79,7 +79,7 @@ const tradedBy = action('tradedBy');
 const gripped = action('gripped');
 const handleDragged = action('handleDragged');
 const lifted = action('lifted');
-const drifted = ({clientX, clientY}: Moving) => action('drifted')({moving: {clientX, clientY}});
+const drifted = ({clientX, clientY}: PointerPosition) => action('drifted')({position: {clientX, clientY}});
 const released = action('released');
 const arrowLifted = action('arrowLifted');
 const handleLeft = action('handleLeft');
