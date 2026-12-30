@@ -16,7 +16,7 @@ import {RequestChoice} from './RequestChoice';
 import {MinuteBoxes} from './MinuteBoxes';
 import {PastResult} from './PastResult';
 import {PastListing} from './PastListing';
-import {tradeHistory} from './tradeHistory';
+import {pastMinutes} from './pastMinutes';
 import {PeriodListing} from './PeriodListing';
 import {periodListingHeadingId} from './periodListingHeadingId';
 import '../../PartPage.css';
@@ -62,7 +62,7 @@ const PastFoot: FC = () => useControls().past === 'fetched'
   ? <p className="paragraph"><strong className="bold">{`${exhibitName}.`}</strong> Fetched candles on the left, live
     ones after them, and the fetched candles the join dropped at the end, dashed, while their minutes are drawn.</p>
   : <p className="paragraph"><strong className="bold">{`${exhibitName}.`}</strong> Only live candles, up to the
-    newest {tradeHistory.shown}.</p>;
+    newest {pastMinutes.shown}.</p>;
 
 export const TradeHistoryPart: FC = () =>
   <OpeningMessageCountContext.Provider value={9}>
