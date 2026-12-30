@@ -7,26 +7,26 @@ import {PlayersTimeLeft} from '@components/chess/clock';
 import {fen, Position} from '@components/chess';
 import {ToldEnding} from '@components/chess/endings';
 import {bearing} from '../bearing';
-import {gamesMissingFor, WhyMissing, WhyNotListed} from './gamesMissingFor';
+import {gamesMissingFor, MissingGamesReason, GameListFailure} from './gamesMissingFor';
 import {lichessClock} from '../clocks';
 import {Opponent, opponents, Opponents} from '../opponents';
 import {patience, Requests} from '../requestQueue';
 import {reportedEnding} from '../reportedEnding';
 
-export type GameOnLichess = Opponents & {readonly id: string; readonly position: Position};
+export type LichessGame = Opponents & {readonly id: string; readonly position: Position};
 
-export type GameGoing = GameOnLichess & {readonly playersTimeLeft?: PlayersTimeLeft};
+export type OngoingGame = LichessGame & {readonly playersTimeLeft?: PlayersTimeLeft};
 
-export type GameFinished = GameOnLichess & {readonly ending: ToldEnding; readonly lastPlayed: number};
+export type FinishedGame = LichessGame & {readonly ending: ToldEnding; readonly lastPlayed: number};
 
-export type GamesListed = {readonly going: readonly GameGoing[]} & (
-  | {readonly type: 'all'; readonly finished: readonly GameFinished[]; readonly hidden: readonly string[]}
-  | {readonly type: 'onlyGoing'; readonly finished: readonly []; readonly why: WhyMissing}
+export type GameList = {readonly going: readonly OngoingGame[]} & (
+  | {readonly type: 'all'; readonly finished: readonly FinishedGame[]; readonly hidden: readonly string[]}
+  | {readonly type: 'onlyGoing'; readonly finished: readonly []; readonly why: MissingGamesReason}
 );
 
-type StillGoing = {readonly going: readonly GameGoing[]; readonly hidden: readonly string[]};
+type OngoingGames = {readonly going: readonly OngoingGame[]; readonly hidden: readonly string[]};
 
-type Asked = {
+type GameListRequest = {
   readonly lichessRequests: Requests;
   readonly lichess: string;
   readonly token: string;
@@ -75,7 +75,7 @@ const over = schema.object({
   optional: {winner: side, ...lichessClock.finished}
 });
 
-const reasons: Partial<Record<HTTPError, WhyNotListed>> = {
+const reasons: Partial<Record<HTTPError, GameListFailure>> = {
   [HTTPError.UNAUTHORIZED]: 'signInEnded',
   [HTTPError.TOO_MANY_REQUESTS]: 'busy'
 };
@@ -86,17 +86,17 @@ const readable = <T>(read: readonly Maybe<T>[]): readonly T[] =>
 const timeLeftAt = (speed: string, secondsLeft?: number): PlayersTimeLeft | undefined => maybe(secondsLeft)
   .map((seconds): PlayersTimeLeft => ({per: speed === 'correspondence' ? 'move' : 'game', seconds})).orElse(undefined);
 
-type AcrossTheBoard = {readonly id: string | null; readonly username: string; readonly ai?: number};
+type WrittenOpponent = {readonly id: string | null; readonly username: string; readonly ai?: number};
 
 // Lichess writes a person's title before their name in this list, and only here
-const acrossTheBoard = ({id, username, ai}: AcrossTheBoard): Opponent =>
+const opponentFrom = ({id, username, ai}: WrittenOpponent): Opponent =>
   opponents.from({aiLevel: ai, id: maybe(id).orElse(''), name: username.slice(username.lastIndexOf(' ') + 1)});
 
-const goingIn = (written: unknown): Maybe<GameGoing> =>
+const goingIn = (written: unknown): Maybe<OngoingGame> =>
   maybe(goingNow.decode(written))
     .mBind(({gameId: id, color, opponent, fen: stands, speed, secondsLeft}) =>
-      fen.readFrom(stands).map((position): GameGoing => ({
-        id, side: color, opponent: acrossTheBoard(opponent), position,
+      fen.readFrom(stands).map((position): OngoingGame => ({
+        id, side: color, opponent: opponentFrom(opponent), position,
         playersTimeLeft: timeLeftAt(speed, secondsLeft)
       })));
 
@@ -115,7 +115,7 @@ const staysListed = (opponent: Opponent, source: string | null): boolean => unio
   person: (): boolean => source === 'friend'
 });
 
-const finishedIn = (line: string, player: string): Maybe<GameFinished> =>
+const finishedIn = (line: string, player: string): Maybe<FinishedGame> =>
   jsonText.readBy(over)(line).mBind(({
     id, players, source, status, winner, lastMoveAt: lastPlayed, lastFen, moves, ...timed
   }) =>
@@ -123,17 +123,19 @@ const finishedIn = (line: string, player: string): Maybe<GameFinished> =>
       .mBind(playing => maybe(staysListed(playing.opponent, source) ? playing : undefined))
       .and(endedAt(lastFen, moves)).mBind(([playing, position]) =>
         maybe(reportedEnding.from({status, winner, toMove: position.turn}))
-          .map((ending): GameFinished => ({
+          .map((ending): FinishedGame => ({
             id, ...playing, clock: lichessClock.ofAFinishedGame(timed).orElse(undefined), position, ending, lastPlayed
           }))));
 
-const stillGoing = ({lichessRequests, lichess, token, leaving}: Asked): Result.Async<StillGoing, HTTPError> =>
+const ongoingGames = (
+  {lichessRequests, lichess, token, leaving}: GameListRequest
+): Result.Async<OngoingGames, HTTPError> =>
   lichessRequests.ask(() => http.get<unknown>(
     `${lichess}/api/account/playing?nb=${newest}`,
     {...bearing(token), signal: patience.runsOutOnLeaving(patience.whenStaying, leaving)}
   ))
     .mBind(decoded.by(playingNow))
-    .map(({nowPlaying}): StillGoing =>
+    .map(({nowPlaying}): OngoingGames =>
       ({going: readable(nowPlaying.map(goingIn)), hidden: readable(nowPlaying.map(hiddenIn))}));
 
 const finishedOnes = new URLSearchParams({
@@ -147,8 +149,8 @@ const finishedOnes = new URLSearchParams({
 }).toString();
 
 const finished = (
-  {lichessRequests, lichess, token, name, leaving}: Asked
-): Result.Async<readonly GameFinished[], HTTPError> => {
+  {lichessRequests, lichess, token, name, leaving}: GameListRequest
+): Result.Async<readonly FinishedGame[], HTTPError> => {
   const taken = store<readonly string[], string>({slice: {initial: [], reduce: (before, line) => [...before, line]}});
   const {headers} = bearing(token);
   return lichessRequests.ask(() => http.body(`${lichess}/api/games/user/${name}?${finishedOnes}`, {
@@ -158,23 +160,23 @@ const finished = (
 };
 
 // a game that ends between the two requests is in both answers
-const notIn = (ended: readonly GameFinished[], {going, hidden}: StillGoing): StillGoing => {
+const notIn = (ended: readonly FinishedGame[], {going, hidden}: OngoingGames): OngoingGames => {
   const isGoing = (id: string): boolean => ended.every(over => over.id !== id);
   return {going: going.filter(({id}) => isGoing(id)), hidden: hidden.filter(isGoing)};
 };
 
-const whyNotListed = (error: HTTPError): WhyNotListed => maybe(reasons[error]).orElse('silent');
+const gameListFailure = (error: HTTPError): GameListFailure => maybe(reasons[error]).orElse('silent');
 
-const onlyGoing = (going: readonly GameGoing[], reason: WhyNotListed): Result.Async<GamesListed, WhyNotListed> =>
+const onlyGoing = (going: readonly OngoingGame[], reason: GameListFailure): Result.Async<GameList, GameListFailure> =>
   gamesMissingFor[reason]
-    .map(why => asyncSuccess<GamesListed, WhyNotListed>({type: 'onlyGoing', going, finished: [], why}))
+    .map(why => asyncSuccess<GameList, GameListFailure>({type: 'onlyGoing', going, finished: [], why}))
     .orElse(asyncFailure(reason));
 
-const list = (asked: Asked): Result.Async<GamesListed, WhyNotListed> =>
-  stillGoing(asked)
-    .or(error => asyncFailure(whyNotListed(error)))
-    .mBind(underWay => finished(asked)
-      .map((ended): GamesListed => ({type: 'all', ...notIn(ended, underWay), finished: ended}))
-      .or(error => onlyGoing(underWay.going, whyNotListed(error))));
+const list = (request: GameListRequest): Result.Async<GameList, GameListFailure> =>
+  ongoingGames(request)
+    .or(error => asyncFailure(gameListFailure(error)))
+    .mBind(underWay => finished(request)
+      .map((ended): GameList => ({type: 'all', ...notIn(ended, underWay), finished: ended}))
+      .or(error => onlyGoing(underWay.going, gameListFailure(error))));
 
 export const gamesOnLichess = {list};

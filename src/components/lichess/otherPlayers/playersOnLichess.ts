@@ -1,19 +1,18 @@
 import {asyncFailure, asyncSuccess, maybe, Result} from '@ryandur/sand';
 import * as schema from 'schemawax';
 import {decoded, http, HTTPError} from '@transport';
-import {patience, Requests} from '../requestQueue';
+import {patience} from '../requestQueue';
+import {PublicRequest} from './publicRequest';
 import {Friend, writtenPlayer} from './writtenPlayer';
 
-export type WhyNotFound = 'busy' | 'silent';
+export type SearchFailure = 'busy' | 'silent';
 
-export type RatedByName = ReadonlyMap<string, Friend>;
+export type RatedPlayers = ReadonlyMap<string, Friend>;
 
-type Asked = {readonly lichessRequests: Requests; readonly lichess: string; readonly leaving: AbortSignal};
+const searchFailures: Partial<Record<HTTPError, SearchFailure>> = {[HTTPError.TOO_MANY_REQUESTS]: 'busy'};
 
-const whyNotFound: Partial<Record<HTTPError, WhyNotFound>> = {[HTTPError.TOO_MANY_REQUESTS]: 'busy'};
-
-const whyNot = <T>(error: HTTPError): Result.Async<T, WhyNotFound> =>
-  asyncFailure(maybe(whyNotFound[error]).orElse('silent'));
+const failedSearch = <T>(error: HTTPError): Result.Async<T, SearchFailure> =>
+  asyncFailure(maybe(searchFailures[error]).orElse('silent'));
 
 const matches = schema.object({
   required: {result: schema.array(schema.object({required: {name: schema.string}}))}
@@ -41,8 +40,8 @@ const namedWholly = (answer: unknown): Result.Async<readonly string[], HTTPError
   decoded.by(player)(answer).map(({username, disabled = false}): readonly string[] => disabled ? [] : [username]);
 
 const find = (
-  {lichessRequests, lichess, term, leaving}: Asked & {readonly term: string}
-): Result.Async<readonly string[], WhyNotFound> => {
+  {lichessRequests, lichess, term, leaving}: PublicRequest & {readonly term: string}
+): Result.Async<readonly string[], SearchFailure> => {
   const isWhole = term.length < lettersToSearch;
   const address = isWhole
     ? `${lichess}/api/user/${term}?profile=false`
@@ -52,19 +51,19 @@ const find = (
   ))
     .mBind(isWhole ? namedWholly : startingWith)
     .or(error => isWhole && error === HTTPError.NOT_FOUND
-      ? asyncSuccess<readonly string[], WhyNotFound>([])
-      : whyNot<readonly string[]>(error));
+      ? asyncSuccess<readonly string[], SearchFailure>([])
+      : failedSearch<readonly string[]>(error));
 };
 
 const rate = (
-  {lichessRequests, lichess, names, leaving}: Asked & {readonly names: readonly string[]}
-): Result.Async<RatedByName, WhyNotFound> =>
+  {lichessRequests, lichess, names, leaving}: PublicRequest & {readonly names: readonly string[]}
+): Result.Async<RatedPlayers, SearchFailure> =>
   lichessRequests.ask(() => http.postText<unknown>(
     `${lichess}/api/users`, names.join(),
     {signal: patience.runsOutOnLeaving(patience.whenStaying, leaving)}
   ))
     .mBind(decoded.by(schema.array(writtenPlayer.shape)))
-    .map((players): RatedByName => new Map(players.map(writtenPlayer.read).map(player => [player.name, player])))
-    .or(whyNot<RatedByName>);
+    .map((players): RatedPlayers => new Map(players.map(writtenPlayer.read).map(player => [player.name, player])))
+    .or(failedSearch<RatedPlayers>);
 
 export const playersOnLichess = {lettersToSearch, shortestName, longestName, canBeSearchedFor, find, rate};

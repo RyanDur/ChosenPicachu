@@ -1,12 +1,12 @@
 import {Maybe, nothing, some} from '@ryandur/sand';
 
-export type WhyMissing = 'busy' | 'silent';
+export type MissingGamesReason = 'busy' | 'silent';
 
-export type WhyNotListed = 'signedOut' | 'signInEnded' | WhyMissing;
+export type GameListFailure = 'signedOut' | 'signInEnded' | MissingGamesReason;
 
-export const gamesMissingFor: Record<WhyNotListed, Maybe<WhyMissing>> = {
+export const gamesMissingFor: Record<GameListFailure, Maybe<MissingGamesReason>> = {
   signedOut: nothing(),
   signInEnded: nothing(),
-  busy: some<WhyMissing>('busy'),
-  silent: some<WhyMissing>('silent')
+  busy: some<MissingGamesReason>('busy'),
+  silent: some<MissingGamesReason>('silent')
 };

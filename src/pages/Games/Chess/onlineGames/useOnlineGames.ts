@@ -3,7 +3,7 @@ import {maybe, Maybe, not, nothing, some} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {PlayersTimeLeft} from '@components/chess/clock';
 import {StillBoard} from '@components/chess';
-import {GameOnLichess, GamesListed, noneListed, WhyMissing} from '@components/lichess/listedGames';
+import {LichessGame, GameList, noneListed, MissingGamesReason} from '@components/lichess/listedGames';
 import {GameKind} from '../gameKind';
 import {useKeptGames} from '../keptGames';
 import {OnlineGamesContext} from './onlineGamesContext';
@@ -13,16 +13,16 @@ type OnlineGame = StillBoard & {
   readonly playersTimeLeft?: PlayersTimeLeft;
 };
 
-type Listed = {readonly games: GamesListed; readonly askedAt: number};
+type Listed = {readonly games: GameList; readonly askedAt: number};
 
-type Online = Pick<GamesListed, 'going' | 'finished'> & {
+type Online = Pick<GameList, 'going' | 'finished'> & {
   readonly said: string;
   readonly areAllHere: boolean;
   readonly mayBeListed: (id: string, kind: GameKind) => boolean;
   readonly gameOn: (id: string) => Maybe<OnlineGame>;
 };
 
-const missingSaid: Record<WhyMissing, string> = {
+const missingSaid: Record<MissingGamesReason, string> = {
   busy: 'Lichess is busy, so some of your games may be missing here. Reload the page in a minute to ask again.',
   silent: 'Lichess did not answer, so some of your games may be missing here. Reload the page in a minute to ask again.'
 };
@@ -30,7 +30,7 @@ const missingSaid: Record<WhyMissing, string> = {
 const hiddenSaid = 'Lichess hides the board in blindfold mode, so some games in progress may be missing here.';
 
 const asIn = (
-  {opponent, side, clock, position}: GameOnLichess, ended: StillBoard['ended']
+  {opponent, side, clock, position}: LichessGame, ended: StillBoard['ended']
 ): OnlineGame => ({kind: {type: 'online', opponent, side, clock}, position, ended});
 
 export const useOnlineGames = (): Online => {

@@ -14,10 +14,10 @@ import {
 import {onlineGame, StartedGame, StartFailure, GameActionFailure} from './onlineGame';
 import {followedChat, ChatReadFailure, gameStream, GameNews, ChatLine, gameChat, Names, NamedLine} from './followedGame';
 import {
-  FriendsListed, friendsOnLichess, NowByName, WhyNoFriends, WhyNotFollowed, WhyNotSeen, playersOnLichess, RatedByName,
-  WhyNotFound
+  FriendList, friendsOnLichess, FriendPresences, FriendListFailure, FollowFailure, PresenceFailure, playersOnLichess,
+  RatedPlayers, SearchFailure
 } from './otherPlayers';
-import {WhyNotListed, gamesOnLichess, GamesListed} from './listedGames';
+import {GameListFailure, gamesOnLichess, GameList} from './listedGames';
 import {minuteOfRest, requests} from './requestQueue';
 import {oneTab} from './oneTab';
 import {SeatChange, seatChange} from './seatChange';
@@ -180,26 +180,26 @@ export type PlayerSignIn = {
   ) => () => void;
   readonly listsGames: (
     asked: {readonly lichess: string; readonly leaving: AbortSignal}
-  ) => Result.Async<GamesListed, WhyNotListed>;
+  ) => Result.Async<GameList, GameListFailure>;
   readonly friendsPermission: (wanted: Permission) => FriendsPermission;
   readonly listsFriends: (
     asked: {readonly lichess: string; readonly leaving: AbortSignal}
-  ) => Result.Async<FriendsListed, WhyNoFriends | 'signedOut'>;
+  ) => Result.Async<FriendList, FriendListFailure | 'signedOut'>;
   readonly lastPlayedWith: (
     asked: {readonly lichess: string; readonly friend: string; readonly leaving: AbortSignal}
   ) => Result.Async<Maybe<number>, ReadFailure | 'signedOut'>;
   readonly seesFriends: (
     asked: {readonly lichess: string; readonly names: readonly string[]; readonly leaving: AbortSignal}
-  ) => Result.Async<NowByName, WhyNotSeen>;
+  ) => Result.Async<FriendPresences, PresenceFailure>;
   readonly findsPlayers: (
     asked: {readonly lichess: string; readonly term: string; readonly leaving: AbortSignal}
-  ) => Result.Async<readonly string[], WhyNotFound>;
+  ) => Result.Async<readonly string[], SearchFailure>;
   readonly ratesPlayers: (
     asked: {readonly lichess: string; readonly names: readonly string[]; readonly leaving: AbortSignal}
-  ) => Result.Async<RatedByName, WhyNotFound>;
+  ) => Result.Async<RatedPlayers, SearchFailure>;
   readonly followsPlayer: (
     asked: {readonly lichess: string; readonly name: string}
-  ) => Result.Async<void, WhyNotFollowed | 'signedOut'>;
+  ) => Result.Async<void, FollowFailure | 'signedOut'>;
   readonly signsOut: (lichess: string) => void;
   readonly signsOutToLeave: (lichess: string) => Result.Async<void, never>;
 };
@@ -496,17 +496,17 @@ export const playerSignIn = (browser: Browser, hearsOfStorage: (tell: () => void
       tell({type: 'notSent', why: 'signedOut'});
       return () => undefined;
     }),
-    listsGames: asked => readsAsThePlayer<GamesListed, WhyNotListed>(({token, name}) =>
+    listsGames: asked => readsAsThePlayer<GameList, GameListFailure>(({token, name}) =>
       gamesOnLichess.list({...asked, lichessRequests, token, name})),
     friendsPermission: wanted => permissionIn(player.state.seat, wanted),
-    listsFriends: asked => readsAsThePlayer<FriendsListed, WhyNoFriends>(({token}) =>
+    listsFriends: asked => readsAsThePlayer<FriendList, FriendListFailure>(({token}) =>
       friendsOnLichess.list({...asked, lichessRequests, token})),
     lastPlayedWith: asked => readsAsThePlayer<Maybe<number>, ReadFailure>(({token, name}) =>
       friendsOnLichess.lastPlayedWith({...asked, lichessRequests, token, name})),
     seesFriends: asked => friendsOnLichess.see({...asked, lichessRequests}),
     findsPlayers: asked => playersOnLichess.find({...asked, lichessRequests}),
     ratesPlayers: asked => playersOnLichess.rate({...asked, lichessRequests}),
-    followsPlayer: asked => asThePlayer<void, WhyNotFollowed>(({token}) =>
+    followsPlayer: asked => asThePlayer<void, FollowFailure>(({token}) =>
       friendsOnLichess.follow({...asked, lichessRequests, token})),
     signsOut: lichess => {
       account.signOut(lichess, tokensForgotten());

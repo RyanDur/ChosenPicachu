@@ -1,7 +1,7 @@
 import {useContext} from 'react';
 import {has, not} from '@ryandur/sand';
 import {unions} from '@components/unions';
-import {playersOnLichess, WhyNotFound} from '@components/lichess/otherPlayers';
+import {playersOnLichess, SearchFailure} from '@components/lichess/otherPlayers';
 import {Following, friendsKnown, FriendsKnown, WhyNotAdded} from './friendsKnown';
 import {FriendsContext} from './friendsContext';
 
@@ -24,7 +24,7 @@ const notAddedSaid: Record<WhyNotAdded, (name: string) => string> = {
   silent: name => `Lichess did not answer, so ${name} may not have been added. Reload the page to see.`
 };
 
-const notFoundSaid: Record<WhyNotFound, string> = {
+const notFoundSaid: Record<SearchFailure, string> = {
   busy: 'Lichess is busy, so only your own list was searched. Try again in a minute.',
   silent: 'Lichess did not answer, so only your own list was searched. Try again in a minute.'
 };

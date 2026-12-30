@@ -3,17 +3,18 @@ import {actions, reducers} from '@components/store';
 import {unions} from '@components/unions';
 import {lichessIds, type ReadFailure} from '@components/lichess';
 import type {
-  Friend, FriendsListed, Now, NowByName, RatedByName, WhyNoFriends, WhyNotFollowed, WhyNotFound, WhyNotSeen
+  Friend, FriendList, Presence, FriendPresences, RatedPlayers, FriendListFailure, FollowFailure, SearchFailure,
+  PresenceFailure
 } from '@components/lichess/otherPlayers';
 
-export type WhyMissing = Exclude<WhyNoFriends, 'signInEnded'>;
+export type WhyMissing = Exclude<FriendListFailure, 'signInEnded'>;
 
 export type WhyStopped = Exclude<ReadFailure, 'unreadable' | 'signInEnded'>;
-export type WhyUnanswered = WhyStopped | WhyNotSeen;
+export type WhyUnanswered = WhyStopped | PresenceFailure;
 
 type Listing =
   | {readonly type: 'asking'}
-  | {readonly type: 'listed'; readonly listed: FriendsListed}
+  | {readonly type: 'listed'; readonly listed: FriendList}
   | {readonly type: 'notListed'; readonly why: WhyMissing};
 
 export type LastPlayed =
@@ -21,15 +22,15 @@ export type LastPlayed =
   | {readonly type: 'never'}
   | {readonly type: 'unreadable'};
 
-export type Seen = Now | 'notKnown';
+export type Seen = Presence | 'notKnown';
 
 export type Finding =
   | {readonly type: 'found'; readonly term: string; readonly names: readonly string[]}
-  | {readonly type: 'notFound'; readonly term: string; readonly why: WhyNotFound};
+  | {readonly type: 'notFound'; readonly term: string; readonly why: SearchFailure};
 
-export type WhyNotAdded = Exclude<WhyNotFollowed, 'signInEnded' | 'notPermitted'>;
+export type WhyNotAdded = Exclude<FollowFailure, 'signInEnded' | 'notPermitted'>;
 
-type WhyRefused = WhyNotFollowed | 'signedOut';
+type WhyRefused = FollowFailure | 'signedOut';
 
 export type Following =
   | {readonly type: 'nobody'}
@@ -48,11 +49,11 @@ export type FriendsKnown = {
   readonly lastPlayed: ReadonlyMap<string, LastPlayed>;
   readonly whyStopped: Maybe<WhyStopped>;
   readonly seen: ReadonlyMap<string, Seen>;
-  readonly whyNotSeen: Maybe<WhyNotSeen>;
+  readonly whyNotSeen: Maybe<PresenceFailure>;
   readonly unanswered: readonly FriendsQuestion[];
   readonly finding: Maybe<Finding>;
-  readonly rated: RatedByName;
-  readonly whyNotRated: Maybe<WhyNotFound>;
+  readonly rated: RatedPlayers;
+  readonly whyNotRated: Maybe<SearchFailure>;
   readonly following: Following;
   readonly timesFollowed: number;
   readonly searchField: SearchField;
@@ -60,16 +61,16 @@ export type FriendsKnown = {
 
 export type Change =
   | {readonly type: 'asked'}
-  | {readonly type: 'listed'; readonly listed: FriendsListed}
+  | {readonly type: 'listed'; readonly listed: FriendList}
   | {readonly type: 'notListed'; readonly why: WhyMissing}
   | {readonly type: 'heard'; readonly friend: string; readonly lastPlayed: LastPlayed}
   | {readonly type: 'stoppedAsking'; readonly why: WhyStopped}
-  | {readonly type: 'seen'; readonly names: readonly string[]; readonly now: NowByName}
-  | {readonly type: 'notSeen'; readonly why: WhyNotSeen}
+  | {readonly type: 'seen'; readonly names: readonly string[]; readonly now: FriendPresences}
+  | {readonly type: 'notSeen'; readonly why: PresenceFailure}
   | {readonly type: 'searchStarted'}
   | {readonly type: 'searched'; readonly finding: Finding}
-  | {readonly type: 'rated'; readonly rated: RatedByName}
-  | {readonly type: 'notRated'; readonly why: WhyNotFound}
+  | {readonly type: 'rated'; readonly rated: RatedPlayers}
+  | {readonly type: 'notRated'; readonly why: SearchFailure}
   | {readonly type: 'followApprovalNeeded'}
   | {readonly type: 'followAsked'; readonly name: string}
   | {readonly type: 'followRefused'; readonly name: string; readonly why: WhyRefused}
@@ -81,7 +82,7 @@ export type Change =
 
 export type FriendsChange = {readonly player?: string; readonly change: Change};
 
-const nobody: FriendsListed = {friends: [], isWhole: false};
+const nobody: FriendList = {friends: [], isWhole: false};
 
 const newest = ({unanswered}: FriendsKnown, question: FriendsQuestion): readonly FriendsQuestion[] =>
   [...unanswered.filter(asked => asked !== question), question];
@@ -185,10 +186,10 @@ const changed = reducers.from<FriendsKnown, Change>({
 const reduce = (held: FriendsKnown, {player, change: friendChange}: FriendsChange): FriendsKnown =>
   held.player !== player && answersAFollow.has(friendChange.type) ? held : changed(about(held, player), friendChange);
 
-const listedIn = ({listing}: FriendsKnown): FriendsListed =>
-  unions.someCaseOf(listing, {listed: ({listed}): FriendsListed => listed}).orElse(nobody);
+const listedIn = ({listing}: FriendsKnown): FriendList =>
+  unions.someCaseOf(listing, {listed: ({listed}): FriendList => listed}).orElse(nobody);
 
-const matching = (known: FriendsKnown, search: string): FriendsListed => {
+const matching = (known: FriendsKnown, search: string): FriendList => {
   const {friends, isWhole} = listedIn(known);
   return {friends: friends.filter(({name}) => inSmallLetters(name).includes(inSmallLetters(search))), isWhole};
 };

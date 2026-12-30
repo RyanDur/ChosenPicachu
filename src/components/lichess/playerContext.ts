@@ -4,9 +4,9 @@ import {ChallengeNews, DeclineReason, AnswerFailure} from './challenges';
 import {StartFailure, GameActionFailure} from './onlineGame';
 import {GameNews} from './followedGame';
 import {
-  FriendsListed, NowByName, WhyNoFriends, WhyNotFollowed, WhyNotSeen, RatedByName, WhyNotFound
+  FriendList, FriendPresences, FriendListFailure, FollowFailure, PresenceFailure, RatedPlayers, SearchFailure
 } from './otherPlayers';
-import {WhyNotListed, GamesListed} from './listedGames';
+import {GameListFailure, GameList} from './listedGames';
 import {KeptSignIn, Permission, WhyNotLeft} from './signIn';
 import {
   ChallengesHeard, ChatAsked, FriendAsked, FriendsPermission, GameAsked, GameFollowed, LineSaid, MoveMade,
@@ -35,16 +35,18 @@ export type LichessPlayer = {
   readonly acceptsChallenge: (id: string) => Result.Async<void, AnswerFailure>;
   readonly declinesChallenge: (id: string, reason?: DeclineReason) => Result.Async<void, AnswerFailure>;
   readonly challengesAFriend: (asked: FriendAsked, tell: (news: ChallengeNews) => void) => () => void;
-  readonly listsGames: (leaving: AbortSignal) => Result.Async<GamesListed, WhyNotListed>;
+  readonly listsGames: (leaving: AbortSignal) => Result.Async<GameList, GameListFailure>;
   readonly friendsPermission: (wanted: Permission) => FriendsPermission;
-  readonly listsFriends: (leaving: AbortSignal) => Result.Async<FriendsListed, WhyNoFriends | 'signedOut'>;
+  readonly listsFriends: (leaving: AbortSignal) => Result.Async<FriendList, FriendListFailure | 'signedOut'>;
   readonly lastPlayedWith: (
     friend: string, leaving: AbortSignal
   ) => Result.Async<Maybe<number>, ReadFailure | 'signedOut'>;
-  readonly seesFriends: (names: readonly string[], leaving: AbortSignal) => Result.Async<NowByName, WhyNotSeen>;
-  readonly findsPlayers: (term: string, leaving: AbortSignal) => Result.Async<readonly string[], WhyNotFound>;
-  readonly ratesPlayers: (names: readonly string[], leaving: AbortSignal) => Result.Async<RatedByName, WhyNotFound>;
-  readonly followsPlayer: (name: string) => Result.Async<void, WhyNotFollowed | 'signedOut'>;
+  readonly seesFriends: (
+    names: readonly string[], leaving: AbortSignal
+  ) => Result.Async<FriendPresences, PresenceFailure>;
+  readonly findsPlayers: (term: string, leaving: AbortSignal) => Result.Async<readonly string[], SearchFailure>;
+  readonly ratesPlayers: (names: readonly string[], leaving: AbortSignal) => Result.Async<RatedPlayers, SearchFailure>;
+  readonly followsPlayer: (name: string) => Result.Async<void, FollowFailure | 'signedOut'>;
   readonly signsOut: () => void;
   readonly signsOutOfBoth: () => void;
 };
