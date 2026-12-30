@@ -73,10 +73,26 @@ describe('what a pull request changes', () => {
       .toEqual({site: 'true', browsed: 'false'}));
   test('should run the tests and no journey for a script’s own spec', () =>
     expect(decidedFor(['scripts/__tests__/walk.spec.mjs'])).toEqual({site: 'true', browsed: 'false'}));
-  test('should run the tests and no journey for the lints, the review, the hooks and the other workflows', () =>
-    expect(decidedFor(['eslint.config.cjs', 'stylelint.config.cjs', 'scripts/lint/page.mjs', 'scripts/review/ask.mjs',
-      '.githooks/pre-push', '.claude/session-start.sh', '.github/workflows/discuss.yml', '.oxlintrc.json', 'scripts/looks/before.mjs', 'scripts/rulesByFile.mjs']))
-      .toEqual({site: 'true', browsed: 'false'}));
+  test('should run the tests and no journey for ESLint’s settings', () =>
+    expect(decidedFor(['eslint.config.cjs'])).toEqual({site: 'true', browsed: 'false'}));
+  test('should run the tests and no journey for stylelint’s settings', () =>
+    expect(decidedFor(['stylelint.config.cjs'])).toEqual({site: 'true', browsed: 'false'}));
+  test('should run the tests and no journey for oxlint’s settings', () =>
+    expect(decidedFor(['.oxlintrc.json'])).toEqual({site: 'true', browsed: 'false'}));
+  test('should run the tests and no journey for a lint', () =>
+    expect(decidedFor(['scripts/lint/page.mjs'])).toEqual({site: 'true', browsed: 'false'}));
+  test('should run the tests and no journey for the review', () =>
+    expect(decidedFor(['scripts/review/ask.mjs'])).toEqual({site: 'true', browsed: 'false'}));
+  test('should run the tests and no journey for a git hook', () =>
+    expect(decidedFor(['.githooks/pre-push'])).toEqual({site: 'true', browsed: 'false'}));
+  test('should run the tests and no journey for a session’s hook', () =>
+    expect(decidedFor(['.claude/session-start.sh'])).toEqual({site: 'true', browsed: 'false'}));
+  test('should run the tests and no journey for another workflow', () =>
+    expect(decidedFor(['.github/workflows/discuss.yml'])).toEqual({site: 'true', browsed: 'false'}));
+  test('should run the tests and no journey for the script that compares looks', () =>
+    expect(decidedFor(['scripts/looks/before.mjs'])).toEqual({site: 'true', browsed: 'false'}));
+  test('should run the tests and no journey for the script that names a file’s rules', () =>
+    expect(decidedFor(['scripts/rulesByFile.mjs'])).toEqual({site: 'true', browsed: 'false'}));
   test('should walk the journeys when a file the site serves as it is changes', () =>
     expect(decidedFor(['public/favicon.svg'])).toEqual({site: 'true', browsed: 'true'}));
   test('should walk the journeys when the backend changes', () =>
@@ -91,6 +107,8 @@ describe('what a pull request changes', () => {
     expect(decidedFor(['tsconfig.json'])).toEqual({site: 'true', browsed: 'true'}));
   test('should walk the journeys when the site’s own TypeScript settings change', () =>
     expect(decidedFor(['tsconfig.app.json'])).toEqual({site: 'true', browsed: 'true'}));
+  test('should walk the journeys when their own TypeScript settings change', () =>
+    expect(decidedFor(['tsconfig.node.json'])).toEqual({site: 'true', browsed: 'true'}));
   test('should walk the journeys when the backend’s TypeScript settings change', () =>
     expect(decidedFor(['tsconfig.backend.json'])).toEqual({site: 'true', browsed: 'true'}));
   test('should walk the journeys when the build’s settings change', () =>
