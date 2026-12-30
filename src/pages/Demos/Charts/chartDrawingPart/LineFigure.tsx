@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {classes} from '@components';
-import {handDrawn, useChartDrawings} from './drawings';
+import {handDrawnLine, useChartDrawings} from './drawings';
 import '../../LittleWindow.css';
 import './ChartFigure.css';
 
@@ -8,13 +8,13 @@ export const LineFigure: FC = () => {
   const {first, newest, points, highest, lowest, side} = useChartDrawings().line;
   return <figure className="little-window chart-figure outlined-card">
     <figcaption className="little-bar captioned-bar">The drawing
-      · {handDrawn.width} across, {handDrawn.height} down</figcaption>
+      · {handDrawnLine.width} across, {handDrawnLine.height} down</figcaption>
     <section className="little-view">
       <p className="caption monospaced">highest close: {highest}</p>
       <svg className={classes.of('hand-drawn-line', 'side-ink', side)}
-        viewBox={`0 0 ${handDrawn.width} ${handDrawn.height}`} preserveAspectRatio="none" aria-hidden="true">
-        <line className="drawn drawn-line dashed-drawn" x1={0} x2={handDrawn.width} y1={first.y} y2={first.y}/>
-        <polyline className="trend current-stroke" fill="none" points={handDrawn.pointsText(points)}/>
+        viewBox={`0 0 ${handDrawnLine.width} ${handDrawnLine.height}`} preserveAspectRatio="none" aria-hidden="true">
+        <line className="drawn drawn-line dashed-drawn" x1={0} x2={handDrawnLine.width} y1={first.y} y2={first.y}/>
+        <polyline className="trend current-stroke" fill="none" points={handDrawnLine.pointsText(points)}/>
         <line className="newest-close current-stroke" strokeLinecap="round" vectorEffect="non-scaling-stroke"
           style={{translate: `${newest.x}px ${newest.y}px`}}/>
       </svg>

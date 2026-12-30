@@ -163,7 +163,7 @@ describe('the drawing’s listings', () => {
     render(<TestApp at={chartDrawingPage}/>);
 
     expect(await chartDrawingPart.workingCode()).toEqual([
-      ['chartDrawingPart/drawings/handDrawn.ts', repository.file('src/pages/Demos/Charts/chartDrawingPart/drawings/handDrawn.ts')],
+      ['chartDrawingPart/drawings/handDrawnLine.ts', repository.file('src/pages/Demos/Charts/chartDrawingPart/drawings/handDrawnLine.ts')],
       ['chartDrawingPart/drawings/printed.ts', repository.file('src/pages/Demos/Charts/chartDrawingPart/drawings/printed.ts')],
       ['PriceChart/sparkline.ts', repository.file('src/pages/Demos/Charts/PriceChart/sparkline.ts')]
     ]);
