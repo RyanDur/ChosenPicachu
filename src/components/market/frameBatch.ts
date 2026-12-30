@@ -35,7 +35,7 @@ const reduce = reducers.from<TradeBatch, BatchChange>({
 });
 
 // A socket can deliver several trades between two paints, and a hidden tab doesn't paint at all.
-export const batchedPerFrame = (paints: Paints, dispatch: Dispatch): FrameBatch => {
+export const frameBatch = (paints: Paints, dispatch: Dispatch): FrameBatch => {
   const batch = store<TradeBatch, BatchChange>({slice: {initial: nothingHeld, reduce}});
   const deliver = (): void => {
     const {trades} = batch.state;

@@ -54,7 +54,7 @@ const moveToRowColumn = <T>(
   grid: T[][]
 ) => addToGrid(row, column, item, removeFromGrid(item, grid));
 
-export const array = {
+export const arrays = {
   removeFrom,
   insertAt,
   moveToIndex,

@@ -1,7 +1,7 @@
 import {has, maybe} from '@ryandur/sand';
 import {FeedSettings} from '@components/market';
 import {cells, Measures} from '@components/market/lookbacks';
-import {marketSnapshot} from '../snapshot';
+import {marketSnapshot} from '../marketSnapshot';
 
 const write = (table: HTMLTableElement, rows: readonly Measures[]): void =>
   [...table.tBodies[0].rows].forEach((row, at) =>

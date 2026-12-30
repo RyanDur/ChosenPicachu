@@ -9,7 +9,7 @@ import {PartTermLink} from '@pages/Demos/ZIndex/partLinks';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {chartsBook, maybeDefinitionAddress} from '@pages/Demos/Charts/partPages';
 import {tableParts, tableTutorials} from '../partPages';
-import arrangementSource from '@components/DragSortableTable/model/arrangement.ts?sample';
+import arrangementsSource from '@components/DragSortableTable/model/arrangements.ts?sample';
 import pointerLiftSource from '@components/DragSortableTable/model/pointerLift.ts?sample';
 import surveySource from '@components/DragSortableTable/model/survey.ts?sample';
 import ownSizesSource from '@components/DragSortableTable/measurement/ownSizes.ts?sample';
@@ -67,13 +67,13 @@ const widthPart = tableTutorials.ordinalOf('resize');
 const sharedPieces = <>
   <li className="piece muted-rule-above">
     <pre className="snippet listing"><code><InkedLines label="TS" lines={[
-      ...carve.unit(arrangementSource, 'export type Arrangement = {'), lines.blank,
-      ...carve.elidedFrom(carve.unit(arrangementSource, 'export type ArrangementAction ='),
+      ...carve.unit(arrangementsSource, 'export type Arrangement = {'), lines.blank,
+      ...carve.elidedFrom(carve.unit(arrangementsSource, 'export type ArrangementAction ='),
         '| {readonly type: \'rowMoved\'', '// … the other actions'),
       lines.blank,
-      ...carve.unit(arrangementSource, 'const action = '),
+      ...carve.unit(arrangementsSource, 'const action = '),
       lines.blank,
-      ...carve.unit(arrangementSource, 'const columnMoved = ')
+      ...carve.unit(arrangementsSource, 'const columnMoved = ')
     ]}/></code></pre>
     <PieceNote when="The types never run. columnMoved runs each time a column changes places.">The arrangement, and
       the action that changes it. The arrangement is the names of the columns and of the rows, each in the trader’s
@@ -83,8 +83,8 @@ const sharedPieces = <>
   </li>
   <li className="piece muted-rule-above">
     <pre className="snippet listing"><code><InkedLines label="TS" lines={[
-      ...carve.unit(arrangementSource, 'const movedTo = '), lines.blank,
-      ...carve.between(arrangementSource, 'columnMoved: (arrangement, {column', 'columns: movedTo(arrangement.columns, column, to)')
+      ...carve.unit(arrangementsSource, 'const movedTo = '), lines.blank,
+      ...carve.between(arrangementsSource, 'columnMoved: (arrangement, {column', 'columns: movedTo(arrangement.columns, column, to)')
     ]}/></code></pre>
     <PieceNote when="Runs each time a column changes places.">The reducer’s answer to that action. It hands back a new
       arrangement with the column at its new place, and leaves the rows and the trades as they were. This is the same
@@ -410,7 +410,7 @@ const markupPieces = <AnnotatedListing heading={listingHeadings.markup}>
   </li>
 </AnnotatedListing>;
 
-const sharedCode = [arrangementSource, marketReadsSource, pointerLiftSource, surveySource, travelSource, arrowsSource];
+const sharedCode = [arrangementsSource, marketReadsSource, pointerLiftSource, surveySource, travelSource, arrowsSource];
 
 const workingCode: Record<World, readonly string[]> = {
   react: [...[...sharedCode, tableSource, ownSizesSource, measuresSource, draggableColumnSource].map(({path}) => path),

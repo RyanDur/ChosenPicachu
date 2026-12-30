@@ -1,6 +1,6 @@
 import {ids} from '@components';
 import {actions} from '@components/store';
-import {Placement} from './placement';
+import {Placement} from './defaultPlacement';
 
 export type Banner = {
   readonly id: string;

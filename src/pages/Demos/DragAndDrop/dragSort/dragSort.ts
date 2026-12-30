@@ -1,5 +1,5 @@
 import {Maybe, not, nothing, some} from '@ryandur/sand';
-import {array} from '@components';
+import {arrays} from '@components';
 import {reducers} from '@components/store';
 import {DragSortChange} from './dragSortChange';
 import {Places, SlideStarts, slideStarts} from '../itemSlide';
@@ -53,7 +53,7 @@ const sliding = (sort: DragSort, item: string): boolean => not(slideStarts.under
 const tradedPast = (sort: DragSort, item: string, at: number): DragSort => {
   const places = slideStarts.afterCrossing(sort.order, item, sort.order[at]);
   return {
-    ...moved(sort, item, array.moveToIndex(at, item, sort.order), places),
+    ...moved(sort, item, arrays.moveToIndex(at, item, sort.order), places),
     slidesThisDragStarted: [...sort.slidesThisDragStarted, ...Object.keys(places)]
   };
 };
@@ -73,7 +73,9 @@ const stepped = (sort: DragSort, item: string, step: 1 | -1): DragSort => {
   if (to === from) return stayed(sort, item);
   return sliding(sort, item) || sliding(sort, sort.order[to])
     ? stayed(sort, item)
-    : moved(sort, item, array.moveToIndex(to, item, sort.order), slideStarts.afterKeyboardStep(sort.order, item, step));
+    : moved(
+      sort, item, arrays.moveToIndex(to, item, sort.order), slideStarts.afterKeyboardStep(sort.order, item, step)
+    );
 };
 
 const changedSince = (before: readonly string[], after: readonly string[]): boolean =>

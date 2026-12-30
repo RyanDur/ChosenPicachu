@@ -7,7 +7,7 @@ import {useControls} from '../../readerSettings/useControls';
 import {World} from '../../readerSettings';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {tableParts, tableTutorials} from '../partPages';
-import arrangementSource from '@components/DragSortableTable/model/arrangement.ts?sample';
+import arrangementsSource from '@components/DragSortableTable/model/arrangements.ts?sample';
 import pointerLiftSource from '@components/DragSortableTable/model/pointerLift.ts?sample';
 import surveySource from '@components/DragSortableTable/model/survey.ts?sample';
 import measuresSource from '@components/DragSortableTable/model/measures.ts?sample';
@@ -58,10 +58,10 @@ const gripNote = 'The button that lifts the row also carries it. If another elem
 const sharedPieces = <>
   <li className="piece muted-rule-above">
     <pre className="snippet listing"><code><InkedLines label="TS" lines={[
-      ...carve.between(arrangementSource, "| {readonly type: 'rowMoved'", "| {readonly type: 'rowMoved'"), lines.blank,
-      ...carve.unit(arrangementSource, 'const action = '),
+      ...carve.between(arrangementsSource, "| {readonly type: 'rowMoved'", "| {readonly type: 'rowMoved'"), lines.blank,
+      ...carve.unit(arrangementsSource, 'const action = '),
       lines.blank,
-      ...carve.unit(arrangementSource, 'const rowMoved = ')
+      ...carve.unit(arrangementsSource, 'const rowMoved = ')
     ]}/></code></pre>
     <PieceNote when="The type never runs. rowMoved runs each time a row changes places.">The action for a row. It says
       which row moved, the place it moved to, and <code className="monospaced">standing</code>: the order the rows were
@@ -69,7 +69,7 @@ const sharedPieces = <>
       part {livePart}.</PieceNote>
   </li>
   <li className="piece muted-rule-above">
-    <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.between(arrangementSource, 'rowMoved: (arrangement, {row, to, standing})',
+    <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.between(arrangementsSource, 'rowMoved: (arrangement, {row, to, standing})',
       'rows: movedTo(standing, row, to)')}/></code></pre>
     <PieceNote when="Runs each time a row changes places.">The reducer’s answer. It takes the order the rows stood in
       and puts the row at its new place with <code className="monospaced">movedTo</code>, the function that moved a
@@ -308,7 +308,7 @@ const markupPieces = <AnnotatedListing heading={listingHeadings.markup}>
 </AnnotatedListing>;
 
 const sharedCode = [
-  ...[arrangementSource, marketReadsSource, arrangedViewSource, pointerLiftSource, surveySource].map(({path}) => path),
+  ...[arrangementsSource, marketReadsSource, arrangedViewSource, pointerLiftSource, surveySource].map(({path}) => path),
   travelPath, arrowsPath, gripNameSource.path
 ];
 

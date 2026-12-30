@@ -1,5 +1,5 @@
 import {Banner, BannerChange} from './bannerChange';
-import {Placement, defaultPlacement} from './placement';
+import {Placement, defaultPlacement} from './defaultPlacement';
 import {reducers} from '@components/store';
 
 export type BannerNews = {

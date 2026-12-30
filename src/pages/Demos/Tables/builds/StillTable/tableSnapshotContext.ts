@@ -1,6 +1,6 @@
 import {createContext} from 'react';
 import {Measures} from '@components/market/lookbacks';
-import {marketSnapshot} from './snapshot';
+import {marketSnapshot} from './marketSnapshot';
 
 export type TableSnapshot = {
   rows: readonly Measures[];

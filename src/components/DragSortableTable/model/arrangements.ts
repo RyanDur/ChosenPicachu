@@ -1,5 +1,5 @@
 import {has, Maybe, not} from '@ryandur/sand';
-import {array} from '@components/arrays';
+import {arrays} from '@components/arrays';
 import {actions, reducers} from '@components/store';
 import {Direction, Sort, SortKey, sorting} from './sorting';
 
@@ -33,7 +33,7 @@ const seatingOf = (standing: readonly string[], arrival: readonly string[]): rea
   [...standing.filter(key => arrival.includes(key)), ...arrival.filter(key => not(standing.includes(key)))];
 
 const movedTo = (list: readonly string[], item: string, to: number): readonly string[] =>
-  list.includes(item) ? array.moveToIndex(to, item, list) : list;
+  list.includes(item) ? arrays.moveToIndex(to, item, list) : list;
 
 const reordered = (before: readonly string[], after: readonly string[]): boolean => before.join() !== after.join();
 

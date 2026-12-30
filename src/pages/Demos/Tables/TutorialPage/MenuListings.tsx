@@ -10,7 +10,7 @@ import {useControls} from '../../readerSettings/useControls';
 import {World} from '../../readerSettings';
 import {tableParts, tableTutorials} from '../partPages';
 import sortingSource from '@components/DragSortableTable/model/sorting.ts?sample';
-import arrangementSource from '@components/DragSortableTable/model/arrangement.ts?sample';
+import arrangementsSource from '@components/DragSortableTable/model/arrangements.ts?sample';
 import reportSource from '@components/DragSortableTable/model/report.ts?sample';
 import sortMenuSource from '@components/DragSortableTable/SortMenu.tsx?sample';
 import selfMeasuresPath from '@components/DragSortableTable/measurement/selfMeasures.ts?path';
@@ -52,10 +52,10 @@ const sharedPieces = <>
       ...carve.between(sortingSource, 'export type Direction', 'export type Direction'),
       ...carve.between(sortingSource, 'export type Choice', 'export type Choice'), lines.blank,
       ...carve.unit(sortingSource, 'const directionOf = '), lines.blank,
-      ...carve.between(arrangementSource, "| {readonly type: 'sorted'", "| {readonly type: 'sorted'"), lines.blank,
-      ...carve.unit(arrangementSource, 'const action = '),
+      ...carve.between(arrangementsSource, "| {readonly type: 'sorted'", "| {readonly type: 'sorted'"), lines.blank,
+      ...carve.unit(arrangementsSource, 'const action = '),
       lines.blank,
-      ...carve.unit(arrangementSource, 'const sorted = ')
+      ...carve.unit(arrangementsSource, 'const sorted = ')
     ]}/></code></pre>
     <PieceNote when={'The types never run. sorted runs each time the trader chooses from a menu, and when the address ' +
       'brings an ordering.'}>The three choices, and the action. Reset is a choice and not a direction, so <code
@@ -67,8 +67,8 @@ const sharedPieces = <>
   </li>
   <li className="piece muted-rule-above">
     <pre className="snippet listing"><code><InkedLines label="TS" lines={[
-      ...carve.unit(arrangementSource, 'const unsorted = '), lines.blank,
-      ...carve.between(arrangementSource, 'sorted: (arrangement, {column, direction})', '.orElse(unsorted(arrangement)),')
+      ...carve.unit(arrangementsSource, 'const unsorted = '), lines.blank,
+      ...carve.between(arrangementsSource, 'sorted: (arrangement, {column, direction})', '.orElse(unsorted(arrangement)),')
     ]}/></code></pre>
     <PieceNote when={'Runs each time the trader chooses from a menu, and when the address brings an ordering.'}>The
       reducer’s answer. With a direction it writes the ordering into the arrangement as <code
@@ -78,7 +78,7 @@ const sharedPieces = <>
   </li>
   <li className="piece muted-rule-above">
     <pre className="snippet listing"><code><InkedLines label="TS" lines={[
-      ...carve.unit(arrangementSource, 'const standingOf = ('), lines.blank,
+      ...carve.unit(arrangementsSource, 'const standingOf = ('), lines.blank,
       ...carve.unit(sortingSource, 'const ranked = <')
     ]}/></code></pre>
     <PieceNote when="Runs each time the state changes.">The order to show. With no ordering it is the trader’s rows.
@@ -108,9 +108,9 @@ const sharedPieces = <>
   </li>
   <li className="piece muted-rule-above">
     <pre className="snippet listing"><code><InkedLines label="TS" lines={[
-      ...carve.unit(arrangementSource, 'const seatingOf = ('), lines.blank,
-      ...carve.unit(arrangementSource, 'const sortEnded = ('), lines.blank,
-      ...carve.between(arrangementSource, 'rowMoved: (arrangement, {row, to, standing})', 'rows: movedTo(standing, row, to)')
+      ...carve.unit(arrangementsSource, 'const seatingOf = ('), lines.blank,
+      ...carve.unit(arrangementsSource, 'const sortEnded = ('), lines.blank,
+      ...carve.between(arrangementsSource, 'rowMoved: (arrangement, {row, to, standing})', 'rows: movedTo(standing, row, to)')
     ]}/></code></pre>
     <PieceNote when="Runs each time a row changes places.">Part {rowPart}’s row move, with the half we left for
       now. <code className="monospaced">standing</code> is the order on the page, which is the order by the measure when
@@ -277,7 +277,7 @@ const markupPieces = <AnnotatedListing heading={listingHeadings.markup}>
   </li>
 </AnnotatedListing>;
 
-const sharedCode = [sortingSource.path, arrangementSource.path, cellsSource.path, arrangedViewSource.path,
+const sharedCode = [sortingSource.path, arrangementsSource.path, cellsSource.path, arrangedViewSource.path,
   marketReadsPath];
 
 const workingCode: Record<World, readonly string[]> = {

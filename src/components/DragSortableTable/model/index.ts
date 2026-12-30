@@ -1,7 +1,7 @@
 export type {TableAction} from './actions';
 export {tableActions} from './actions';
-export type {Arrangement, ArrangementAction} from './arrangement';
-export {arrangements} from './arrangement';
+export type {Arrangement, ArrangementAction} from './arrangements';
+export {arrangements} from './arrangements';
 export type {RowNudge} from './arrows';
 export {arrows} from './arrows';
 export {grip} from './grip';

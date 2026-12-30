@@ -5,7 +5,7 @@ import {tableActions} from '../actions';
 import {Direction} from '../sorting';
 import {tableReducer} from '../reducer';
 import {tableState} from '../tableState';
-import {arrangements} from '../arrangement';
+import {arrangements} from '../arrangements';
 import {tableReads} from '../reads';
 import {Report} from '../report';
 
