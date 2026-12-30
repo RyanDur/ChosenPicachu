@@ -20,22 +20,36 @@ import './AccordionsTab.css';
 type ExhibitListing = {
   readonly source: Sample;
   readonly numbered: readonly Numbering[];
+  readonly notes: ReactElement;
 };
+
+const sharedNotes = <>
+  <NumberedNote value={1}>A <MdnLink path="Web/HTML/Element/details" className="inverse-signpost">details</MdnLink> element
+    holds a <MdnLink path="Web/HTML/Element/summary" className="inverse-signpost">summary</MdnLink> and the content it
+    hides.</NumberedNote>
+  <NumberedNote value={2}>The summary is the bar. Press one and the browser shows the rest.</NumberedNote>
+</>;
 
 const exhibitListings: Record<FoldType, ExhibitListing> = {
   inclusive: {
     source: inclusiveDetailsSource,
-    numbered: [{piece: '<details open>', noteNumbers: [1]}, {piece: '<summary>basalt', noteNumbers: [2]}]
+    numbered: [{piece: '<details open>', noteNumbers: [1]}, {piece: '<summary>basalt', noteNumbers: [2]}],
+    notes: sharedNotes
   },
   exclusive: {
     source: exclusiveDetailsSource,
-    numbered: [{piece: '<details name', noteNumbers: [1, 3]}, {piece: '<summary>basalt', noteNumbers: [2]}]
+    numbered: [{piece: '<details name', noteNumbers: [1, 3]}, {piece: '<summary>basalt', noteNumbers: [2]}],
+    notes: <>
+      {sharedNotes}
+      <NumberedNote value={3}>Details that share a <MdnLink path="Web/HTML/Element/details#name"
+        className="inverse-signpost">name</MdnLink> close one another. It needs no CSS and no script.</NumberedNote>
+    </>
   }
 };
 
 export const AccordionsTab: FC = () => {
   const {foldType} = useControls();
-  const {source, numbered} = exhibitListings[foldType];
+  const {source, numbered, notes} = exhibitListings[foldType];
   return <PartsLayout>
     <header className="tab-introduction accordions-opening">
       <p className="paragraph">This tab builds an accordion: a list of parts, each with a bar you press to show or hide
@@ -74,13 +88,7 @@ export const AccordionsTab: FC = () => {
         </li>
       </ol>
       <NumberedListing heading="HTML · the exhibit’s source" source={source} numbered={numbered}>
-        <NumberedNote value={1}>A <MdnLink path="Web/HTML/Element/details"
-          className="inverse-signpost">details</MdnLink> element holds a <MdnLink path="Web/HTML/Element/summary"
-          className="inverse-signpost">summary</MdnLink> and the content it hides.</NumberedNote>
-        <NumberedNote value={2}>The summary is the bar. Press one and the browser shows the rest.</NumberedNote>
-        {foldType === 'exclusive' && <NumberedNote value={3}>Details that share a <MdnLink
-          path="Web/HTML/Element/details#name" className="inverse-signpost">name</MdnLink> close one another. It needs
-          no CSS and no script.</NumberedNote>}
+        {notes}
       </NumberedListing>
       <ol className="passages raised-card padded">
         <li className="passage">
