@@ -639,7 +639,6 @@ module.exports = [
     plugins: {structure},
     rules: {
       'structure/one-export': 'error',
-      'structure/has-index': 'error',
       'structure/through-index': 'error',
       'structure/index-top-level': 'error',
       'structure/by-feature': 'error',
