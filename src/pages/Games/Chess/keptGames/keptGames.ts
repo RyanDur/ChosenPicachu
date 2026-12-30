@@ -2,16 +2,10 @@ import {maybe, Maybe, Result, tryCatch} from '@ryandur/sand';
 import * as schema from 'schemawax';
 import {unions} from '@components/unions';
 import {jsonText, StorageRefusal, storageRefusal} from '@transport';
-import {Clock, TimeLeft} from '@components/chess/clock';
-import {Game, Side, Square, squares} from '@components/chess';
+import {TimeLeft} from '@components/chess/clock';
+import {Game, Square, squares} from '@components/chess';
 import type {Opponent} from '@components/lichess';
-
-export type GameKind = {readonly type: 'local'; readonly clock?: Clock} | {
-  readonly type: 'online';
-  readonly opponent: Opponent;
-  readonly side: Side;
-  readonly clock?: Clock;
-};
+import {GameKind} from './gameKind';
 
 export type PlayedGame = GameKind & Pick<Game, 'moves' | 'ending'> & {
   readonly id: string;

@@ -4,7 +4,8 @@ import {useDecodedSearchParams} from '@navigation/searchParams';
 import {game, scoreSheet, SoFar, Square} from '@components/chess';
 import {usePlayer} from '@components/lichess';
 import {clockInTheAddress, useClockChosen, chessPlaces} from '../chessAddress';
-import {keptGame, useKeptGames} from '../keptGames';
+import {gameSoFar} from '../gameSoFar';
+import {useKeptGames} from '../keptGames';
 import {gameSetUp} from '../gameSetUp';
 import {usePlaceForTheFocus} from '../keyboardFocus';
 import {draws} from './draws';
@@ -31,7 +32,7 @@ export const ChessGameProvider: FC<PropsWithChildren<{id: string}>> = ({id, chil
   const {clock} = useClockChosen();
   const [kind] = useState(() => kindOr({type: 'local', clock}));
   const [store] = useState(() => openGame({
-    opened: keptGame.opened(kind, gameOn(id)
+    opened: gameSoFar.of(kind, gameOn(id)
       .map((kept): SoFar => kept)
       .or(() => maybe(position))),
     isKept: keptSoFar,
