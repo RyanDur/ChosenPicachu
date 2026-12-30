@@ -94,7 +94,7 @@ describe('the code of the part Move a column', () => {
       ['DragSortableTable/Headers.tsx', `${onGitHub}/components/DragSortableTable/Headers.tsx`],
       ['DragSortableTable/placing.ts', `${onGitHub}/components/DragSortableTable/placing.ts`],
       ['DragSortableTable/model/report.ts', `${onGitHub}/components/DragSortableTable/model/report.ts`],
-      ['DragSortableTable/sortable.css', `${onGitHub}/components/DragSortableTable/sortable.css`],
+      ['DragSortableTable/Sortable.css', `${onGitHub}/components/DragSortableTable/Sortable.css`],
       ['Tables/builds/TableBuild.css', `${onGitHub}/pages/Demos/Tables/builds/TableBuild.css`],
       ['Tables/TableRoom.css', `${onGitHub}/pages/Demos/Tables/TableRoom.css`],
       ['Tables/builds/Ticking.css', `${onGitHub}/pages/Demos/Tables/builds/Ticking.css`]
@@ -133,7 +133,7 @@ describe('the code of the part Move a column', () => {
       ['Tables/columnOrder/columnOrder.ts', `${onGitHub}/pages/Demos/Tables/columnOrder/columnOrder.ts`],
       ['vanilla/tableBehavior/columns.ts', `${onGitHub}/pages/Demos/Tables/frame/vanilla/tableBehavior/columns.ts`],
       ['DragSortableTable/model/report.ts', `${onGitHub}/components/DragSortableTable/model/report.ts`],
-      ['DragSortableTable/sortable.css', `${onGitHub}/components/DragSortableTable/sortable.css`],
+      ['DragSortableTable/Sortable.css', `${onGitHub}/components/DragSortableTable/Sortable.css`],
       ['Tables/builds/TableBuild.css', `${onGitHub}/pages/Demos/Tables/builds/TableBuild.css`],
       ['Tables/TableRoom.css', `${onGitHub}/pages/Demos/Tables/TableRoom.css`],
       ['Tables/builds/Ticking.css', `${onGitHub}/pages/Demos/Tables/builds/Ticking.css`],

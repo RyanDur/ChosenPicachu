@@ -1,12 +1,12 @@
 import tableCss from '@components/DragSortableTable/Table.css?frame';
 import headerCss from '@components/DragSortableTable/Header.css?frame';
-import sortableCss from '@components/DragSortableTable/sortable.css?frame';
-import motionCss from '@components/DragSortableTable/motion.css?frame';
+import sortableCss from '@components/DragSortableTable/Sortable.css?frame';
+import motionCss from '@components/DragSortableTable/Motion.css?frame';
 import {FrameStyleSheet} from './frame/siteStyleSheets';
 
 export const movableTableStyleSheets: readonly FrameStyleSheet[] = [
   {name: 'Table.css', css: tableCss},
   {name: 'Header.css', css: headerCss},
-  {name: 'sortable.css', css: sortableCss},
-  {name: 'motion.css', css: motionCss}
+  {name: 'Sortable.css', css: sortableCss},
+  {name: 'Motion.css', css: motionCss}
 ];

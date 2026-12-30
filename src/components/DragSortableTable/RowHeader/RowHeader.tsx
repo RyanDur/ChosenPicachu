@@ -8,7 +8,7 @@ import {
 } from '../model';
 import {RowGrip} from './RowGrip';
 import {selfMeasures} from '../measuring';
-import '../motion.css';
+import '../Motion.css';
 
 export const RowHeader: FC<ComponentProps<'th'> & {column: string; row: string; label: string}> = ({column, row, label, className, ...th}) => {
   const dispatch = useTableDispatch();

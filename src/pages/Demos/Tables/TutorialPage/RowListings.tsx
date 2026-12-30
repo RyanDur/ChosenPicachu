@@ -26,7 +26,7 @@ import selfMeasuredPath from '@components/DragSortableTable/arranging/useSelfMea
 import rowHeaderSource from '@components/DragSortableTable/RowHeader/RowHeader.tsx?sample';
 import tablePath from '@components/DragSortableTable/Table.tsx?path';
 import bodyPath from '@components/DragSortableTable/Body.tsx?path';
-import sortableCssPath from '@components/DragSortableTable/sortable.css?path';
+import sortableCssPath from '@components/DragSortableTable/Sortable.css?path';
 import marketReadsSource from '@components/market/marketReads.ts?sample';
 import arrangedViewSource from '@components/market/lookbacks/arrangedView.ts?sample';
 import arrangedRowsTableSource from '../builds/ArrangedRowsTable/ArrangedRowsTable.tsx?sample';

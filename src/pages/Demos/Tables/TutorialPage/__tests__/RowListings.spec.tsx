@@ -74,7 +74,7 @@ describe('the code of the part Move a row', () => {
       ['Tables/keptArrangement/useRowsTraversed.ts', `${onGitHub}/pages/Demos/Tables/keptArrangement/useRowsTraversed.ts`],
       ['DragSortableTable/model/report.ts', `${onGitHub}/components/DragSortableTable/model/report.ts`],
       ['RowGrip/RowGrip.css', `${onGitHub}/components/DragSortableTable/RowHeader/RowGrip/RowGrip.css`],
-      ['DragSortableTable/sortable.css', `${onGitHub}/components/DragSortableTable/sortable.css`]
+      ['DragSortableTable/Sortable.css', `${onGitHub}/components/DragSortableTable/Sortable.css`]
     ]);
   });
 
@@ -110,7 +110,7 @@ describe('the code of the part Move a row', () => {
       ['Tables/rowOrder/rowOrder.ts', `${onGitHub}/pages/Demos/Tables/rowOrder/rowOrder.ts`],
       ['DragSortableTable/model/report.ts', `${onGitHub}/components/DragSortableTable/model/report.ts`],
       ['RowGrip/RowGrip.css', `${onGitHub}/components/DragSortableTable/RowHeader/RowGrip/RowGrip.css`],
-      ['DragSortableTable/sortable.css', `${onGitHub}/components/DragSortableTable/sortable.css`],
+      ['DragSortableTable/Sortable.css', `${onGitHub}/components/DragSortableTable/Sortable.css`],
       ['ArrangedRowsTable/vanilla/arranged-rows-table.html', `${onGitHub}/pages/Demos/Tables/builds/ArrangedRowsTable/vanilla/arranged-rows-table.html`]
     ]);
   });

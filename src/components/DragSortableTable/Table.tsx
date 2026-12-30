@@ -3,7 +3,7 @@ import {classes} from '@components';
 import {selfMeasures} from './measuring';
 import {useTableMeasures} from './arranging';
 import './Table.css';
-import './sortable.css';
+import './Sortable.css';
 
 export const Table: FC<Omit<ComponentProps<'table'>, 'onPointerDownCapture'>> = ({className, children, ...table}) => {
   const {measure} = useTableMeasures();

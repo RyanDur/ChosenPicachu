@@ -24,7 +24,7 @@ import {
   travel
 } from './model';
 import './Header.css';
-import './motion.css';
+import './Motion.css';
 
 export const DraggableColumn: FC<ComponentProps<'th'> & {column: string}> = ({
   column,
