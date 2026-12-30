@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import {listings} from '@pages/Demos/tutorial/__test_support';
 import {listingHeadings} from '@pages/Demos/tutorial/AnnotatedListing';
 import {labeledLines} from '@pages/Demos/__test_support';
-import {chartDrawingPart} from './chartDrawingPart';
+import {chartDrawingPart} from '../../__test_support/chartDrawingPart';
 
 const theExhibit = (): Promise<HTMLElement> =>
   screen.findByRole('region', {name: 'Bought above the line, sold below it'});

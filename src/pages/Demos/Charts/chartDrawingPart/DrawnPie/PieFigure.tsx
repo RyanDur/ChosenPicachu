@@ -1,9 +1,9 @@
 import {FC} from 'react';
-import {pieMeasures, ShapedPieContext} from '../Pie';
-import {PieWedges} from '../Pie/PieWedges';
-import {useChartDrawings} from './drawings';
-import '../../LittleWindow.css';
-import './ChartFigure.css';
+import {pieMeasures, ShapedPieContext} from '../../Pie';
+import {PieWedges} from '../../Pie/PieWedges';
+import {useChartDrawings} from '../drawings';
+import '../../../LittleWindow.css';
+import '../ChartFigure.css';
 
 export const PieFigure: FC = () => {
   const {cut, totals, percents: [boughtPercent, soldPercent]} = useChartDrawings().pie;

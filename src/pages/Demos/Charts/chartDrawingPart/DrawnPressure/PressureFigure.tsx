@@ -1,9 +1,9 @@
 import {FC} from 'react';
-import {ShapedPressureContext} from '../Pressure';
-import {PressureBars} from '../Pressure/PressureBars';
-import {handDrawnPressure, useChartDrawings} from './drawings';
-import '../../LittleWindow.css';
-import './ChartFigure.css';
+import {ShapedPressureContext} from '../../Pressure';
+import {PressureBars} from '../../Pressure/PressureBars';
+import {handDrawnPressure, useChartDrawings} from '../drawings';
+import '../../../LittleWindow.css';
+import '../ChartFigure.css';
 
 export const PressureFigure: FC = () => {
   const {pressures, bars, peak} = useChartDrawings().pressure;
