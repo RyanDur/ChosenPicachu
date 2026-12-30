@@ -124,7 +124,7 @@ const released = change('released');
 
 const noFeeds: OpenFeeds = {closers: [], asked: new Map()};
 
-const feedsAfter = reducers.from<OpenFeeds, FeedChange>({
+const reduce = reducers.from<OpenFeeds, FeedChange>({
   feedsOpened: (state, {closers}): OpenFeeds => ({...state, closers}),
   candlesAskedFor: (state, {period, close}): OpenFeeds =>
     ({...state, asked: new Map([...state.asked, [period, close]])}),
@@ -133,7 +133,7 @@ const feedsAfter = reducers.from<OpenFeeds, FeedChange>({
 
 export const exchange = (feedSettings: FeedSettings, paints: Paints, onTrouble: Trouble): MarketMiddleware => api => {
   const market = sourceFrom(feedSettings);
-  const feeds = store<OpenFeeds, FeedChange>({slice: {initial: noFeeds, reduce: feedsAfter}});
+  const feeds = store<OpenFeeds, FeedChange>({slice: {initial: noFeeds, reduce}});
   return next => action => {
     next(action);
     unions.someCaseOf(action, {

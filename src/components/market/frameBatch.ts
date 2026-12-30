@@ -28,7 +28,7 @@ const cleared = change('cleared');
 
 const nothingHeld: TradeBatch = {trades: [], frame: nothing()};
 
-const batchAfter = reducers.from<TradeBatch, BatchChange>({
+const reduce = reducers.from<TradeBatch, BatchChange>({
   tradeHeld: (state, {trade}): TradeBatch => ({...state, trades: [...state.trades, trade]}),
   paintAsked: (state, {frame}): TradeBatch => ({...state, frame: some(frame)}),
   cleared: (): TradeBatch => nothingHeld
@@ -36,7 +36,7 @@ const batchAfter = reducers.from<TradeBatch, BatchChange>({
 
 // A socket can deliver several trades between two paints, and a hidden tab doesn't paint at all.
 export const batchedPerFrame = (paints: Paints, dispatch: Dispatch): FrameBatch => {
-  const batch = store<TradeBatch, BatchChange>({slice: {initial: nothingHeld, reduce: batchAfter}});
+  const batch = store<TradeBatch, BatchChange>({slice: {initial: nothingHeld, reduce}});
   const deliver = (): void => {
     const {trades} = batch.state;
     batch.dispatch(cleared());
