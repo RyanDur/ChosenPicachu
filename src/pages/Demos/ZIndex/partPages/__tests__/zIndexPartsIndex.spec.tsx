@@ -1,7 +1,7 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {zIndexPartListings} from '@pages/Demos/ZIndex/partPages';
-import {outOfReadingOrder} from '@__test_support/readingOrder';
+import {readingOrder} from '@__test_support/readingOrder';
 import {demosAt} from '@pages/Demos/__test_support';
 import {partsPanel} from '@pages/Demos/PartsLayout/PartsPanel/__test_support/partsPanel';
 import {explanation} from '@pages/Demos/tutorial/__test_support';
@@ -44,7 +44,7 @@ describe('the z-index parts list', () => {
 
     const panel = await partsPanel.list();
 
-    expect(outOfReadingOrder([await zIndexTab.size(), panel, await zIndexTab.opening(), await pileExhibit.find()]))
+    expect(readingOrder.breaks([await zIndexTab.size(), panel, await zIndexTab.opening(), await pileExhibit.find()]))
       .toEqual([]);
   });
 

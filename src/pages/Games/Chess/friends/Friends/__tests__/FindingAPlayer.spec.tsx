@@ -1,7 +1,7 @@
 import {waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
 import {environment} from '@transport';
-import {appAddress} from '@__test_support/address';
+import {appAddress} from '@__test_support/appAddress';
 import {FreshBrowser} from '@__test_support/freshBrowser';
 import {heldClock} from '@__test_support/heldClock';
 import {followedPlayers, lichessSearch, listedGames} from '@components/lichess/__test_support';

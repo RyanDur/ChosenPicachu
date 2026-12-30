@@ -1,10 +1,10 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
-import {appAddress} from '@__test_support/address';
+import {appAddress} from '@__test_support/appAddress';
 import {demosAt, dials} from '@pages/Demos/__test_support';
 import {practicePage} from '@pages/Practice/__test_support/practicePage';
 import {recordAddress} from '@pages/Record';
-import {outOfReadingOrder} from '@__test_support/readingOrder';
+import {readingOrder} from '@__test_support/readingOrder';
 import {repository} from '@navigation';
 
 const oneDirection = /^One direction\./;
@@ -77,7 +77,7 @@ describe('the Behavior practice tab', () => {
     render(<TestApp at={practicePage.address('behavior')}/>);
     await practicePage.arrivedOn('Behavior');
 
-    expect(outOfReadingOrder([
+    expect(readingOrder.breaks([
       practicePage.sample('DragSortableTable/model/reducer.ts on GitHub', 'const answering'),
       practicePage.figure(oneDirection)
     ])).toEqual([]);
@@ -133,7 +133,7 @@ describe('the Behavior practice tab', () => {
     render(<TestApp at={practicePage.address('behavior')}/>);
     await practicePage.arrivedOn('Behavior');
 
-    expect(outOfReadingOrder([
+    expect(readingOrder.breaks([
       practicePage.figure(twoTracks),
       practicePage.figure('components/market/recentTrades.ts on GitHub')
     ])).toEqual([]);

@@ -69,7 +69,7 @@ describe('what a pull request changes', () => {
   test('should run neither the tests nor the journeys for documents alone', () =>
     expect(decidedFor(['AGENTS.md', 'docs/contexts.md'])).toEqual({site: 'false', browsed: 'false'}));
   test('should run the tests and no journey for a spec, its support and a document', () =>
-    expect(decidedFor(['src/pages/Home/__tests__/Home.spec.tsx', 'src/__test_support/focus.ts', 'AGENTS.md']))
+    expect(decidedFor(['src/pages/Home/__tests__/Home.spec.tsx', 'src/__test_support/blurFocusOnMoves.ts', 'AGENTS.md']))
       .toEqual({site: 'true', browsed: 'false'}));
   test('should run the tests and no journey for a script’s own spec', () =>
     expect(decidedFor(['scripts/__tests__/walk.spec.mjs'])).toEqual({site: 'true', browsed: 'false'}));

@@ -1,5 +1,5 @@
 import {render, waitFor} from '@testing-library/react';
-import {appAddress} from '@__test_support/address';
+import {appAddress} from '@__test_support/appAddress';
 import {pageTakeover} from '@__test_support/pageTakeover';
 import {PrerenderedPage} from '@__test_support/PrerenderedPage';
 import {TestApp} from '@__test_support/TestApp';

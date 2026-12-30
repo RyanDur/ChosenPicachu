@@ -4,7 +4,7 @@ import {demosPage, demosAt} from '@pages/Demos/__test_support';
 import {partsPanel} from '@pages/Demos/PartsLayout/PartsPanel/__test_support/partsPanel';
 import {accordionsTab} from '@pages/Demos/Accordions/__test_support/accordionsTab';
 import {explanation} from '@pages/Demos/tutorial/__test_support';
-import {outOfReadingOrder} from '@__test_support/readingOrder';
+import {readingOrder} from '@__test_support/readingOrder';
 import {headingsOver} from '@__test_support/headingsOver';
 
 const maxHeightGuess = 'accordions/the-max-height-guess';
@@ -80,7 +80,7 @@ describe('the accordions parts panel', () => {
     const panel = await partsPanel.find();
     const exhibit = await accordionsTab.measuredByScript();
 
-    expect(outOfReadingOrder([panel, introduction, exhibit])).toEqual([]);
+    expect(readingOrder.breaks([panel, introduction, exhibit])).toEqual([]);
   });
 
   test('should leave a part’s exhibit under the part’s own title, not under the parts', async () => {

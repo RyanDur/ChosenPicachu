@@ -1,5 +1,5 @@
 import {render, waitFor} from '@testing-library/react';
-import {appAddress} from '@__test_support/address';
+import {appAddress} from '@__test_support/appAddress';
 import {TestApp} from '@__test_support/TestApp';
 import {HydratedReset} from '../__test_support/HydratedReset';
 import {ShownWorld, shownWorld} from '../__test_support/shownWorld';

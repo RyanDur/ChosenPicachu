@@ -1,6 +1,6 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
-import {outOfReadingOrder} from '@__test_support/readingOrder';
+import {readingOrder} from '@__test_support/readingOrder';
 import {demosPage, demosAt} from '@pages/Demos/__test_support';
 import {partFoot} from '@pages/Demos/part/PartFoot/__test_support/partFoot';
 import {accordionsTab} from '@pages/Demos/Accordions/__test_support/accordionsTab';
@@ -29,7 +29,7 @@ describe('the fold motion on a part’s page', () => {
 
     const row = await accordionsTab.choiceRow('fold motion');
 
-    expect(outOfReadingOrder([accordionsTab.choiceIn(row, 'fold motion'), accordionsTab.readingIn(row)])).toEqual([]);
+    expect(readingOrder.breaks([accordionsTab.choiceIn(row, 'fold motion'), accordionsTab.readingIn(row)])).toEqual([]);
   });
 
   test('should write the motion chosen into the address', async () => {

@@ -10,7 +10,7 @@ import {Paths} from '@navigation';
 import {artGallery} from '@pages/Gallery/ArtGallery/__test_support';
 import {limits} from '@pages/Gallery/limits';
 import {allRequests} from '@__test_support/allRequests';
-import {appAddress} from '@__test_support/address';
+import {appAddress} from '@__test_support/appAddress';
 import {galleryNav} from '../__test_support';
 
 const {total_pages: lastPage, limit} = aicArtResponse.pagination;

@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import {computeAccessibleName} from 'dom-accessibility-api';
 import {maybe, not} from '@ryandur/sand';
 import {tablesTabPatience} from './tablesTabPatience';
-import {inDocumentOrder} from '@__test_support/readingOrder';
+import {readingOrder} from '@__test_support/readingOrder';
 import {listingHeadings} from '@pages/Demos/tutorial/AnnotatedListing';
 
 type Headers = {
@@ -117,7 +117,7 @@ export const tablesTab = {
       .mBind(heading => maybe(heading.textContent)).orNull(),
   closingWordsIn: async (part: string): Promise<string | null> => {
     const region = within(await screen.findByRole('region', {name: part}, tablesTabPatience));
-    const blocks = [...region.getAllByRole('paragraph'), ...region.queryAllByRole('listitem')].sort(inDocumentOrder);
+    const blocks = [...region.getAllByRole('paragraph'), ...region.queryAllByRole('listitem')].sort(readingOrder.compare);
     return maybe(blocks.pop()).mBind(block => maybe(block.textContent)).orNull();
   },
   drawnSketch: (name: string): Promise<HTMLElement> => screen.findByRole('region', {name}, tablesTabPatience),

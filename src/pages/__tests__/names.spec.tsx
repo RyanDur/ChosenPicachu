@@ -1,6 +1,6 @@
 import {render, waitFor} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
-import {renderCrashedFrame} from '@__test_support/crashedFrame';
+import {renderCrashedFrame} from '@__test_support/renderCrashedFrame';
 import {chartPageAt, demosAt} from '@pages/Demos/__test_support';
 import {demoTabs} from '@pages/Demos/DemoTabs/__test_support/demoTabs';
 import {Route} from 'react-router';

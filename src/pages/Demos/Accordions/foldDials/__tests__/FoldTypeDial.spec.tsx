@@ -1,6 +1,6 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
-import {outOfReadingOrder} from '@__test_support/readingOrder';
+import {readingOrder} from '@__test_support/readingOrder';
 import {demosAt} from '@pages/Demos/__test_support';
 import {accordionsTab} from '@pages/Demos/Accordions/__test_support/accordionsTab';
 
@@ -30,6 +30,6 @@ describe('the fold type in the exhibit’s foot', () => {
 
     const row = await accordionsTab.choiceRow('fold type');
 
-    expect(outOfReadingOrder([accordionsTab.choiceIn(row, 'fold type'), accordionsTab.readingIn(row)])).toEqual([]);
+    expect(readingOrder.breaks([accordionsTab.choiceIn(row, 'fold type'), accordionsTab.readingIn(row)])).toEqual([]);
   });
 });

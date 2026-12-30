@@ -1,5 +1,5 @@
 import {render} from '@testing-library/react';
-import {appAddress} from '@__test_support/address';
+import {appAddress} from '@__test_support/appAddress';
 import {tabbing} from '@__test_support/tabbing';
 import {site} from '@pages/__test_support';
 import {TestApp} from '@__test_support/TestApp';

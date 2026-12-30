@@ -2,14 +2,14 @@ import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {computeAccessibleName} from 'dom-accessibility-api';
 import {empty, maybe, not} from '@ryandur/sand';
-import {inDocumentOrder} from '@__test_support/readingOrder';
+import {readingOrder} from '@__test_support/readingOrder';
 
 const sectionNames = ['How we will know it is done', 'What we put in front of the trader'];
 
 const linesIn = (section: HTMLElement): HTMLElement[] => [
   within(section).getByRole('heading', {level: 3}),
   ...within(section).getAllByRole('paragraph')
-].sort(inDocumentOrder);
+].sort(readingOrder.compare);
 
 const textOf = (line: HTMLElement): string => line.textContent;
 
@@ -33,14 +33,14 @@ export const partStory = {
       ...within(thePart).getAllByRole('region'),
       ...within(thePart).getAllByRole('paragraph'),
       ...within(thePart).getAllByRole('heading')
-    ].filter(shown => not(maybe(partHead).map(head => head.contains(shown)).orElse(false))).sort(inDocumentOrder);
+    ].filter(shown => not(maybe(partHead).map(head => head.contains(shown)).orElse(false))).sort(readingOrder.compare);
     return maybe(computeAccessibleName(first), name => not(empty(name))).orElse(textOf(first));
   },
   howWeWillKnow: async (): Promise<string[]> => {
     const section = await screen.findByRole('region', {name: 'How we will know it is done'});
     const examples = within(section).getByRole('list');
     return [...linesIn(section).filter(line => not(examples.contains(line))), examples]
-      .sort(inDocumentOrder)
+      .sort(readingOrder.compare)
       .map(part => part === examples ? 'the examples' : textOf(part));
   },
   tabOn: (): Promise<void> => userEvent.tab(),
@@ -71,6 +71,6 @@ export const partStory = {
       await screen.findByRole('region', {name: exhibit}),
       ...[story, ...sectionNames].map(name => screen.getByRole('region', {name}))
     ]
-      .sort(inDocumentOrder)
+      .sort(readingOrder.compare)
       .map(region => computeAccessibleName(region))
 };

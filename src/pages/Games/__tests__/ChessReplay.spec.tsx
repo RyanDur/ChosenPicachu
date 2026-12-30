@@ -3,7 +3,7 @@ import {waitFor} from '@testing-library/react';
 import {Link, Route, useLocation, useNavigate} from 'react-router';
 import {Paths} from '@navigation';
 import {GalleryPaths} from '@pages/Gallery';
-import {appAddress} from '@__test_support/address';
+import {appAddress} from '@__test_support/appAddress';
 import {freshBrowser} from '@__test_support/freshBrowser';
 import {heldClock} from '@__test_support/heldClock';
 import {site} from '@pages/__test_support/site';

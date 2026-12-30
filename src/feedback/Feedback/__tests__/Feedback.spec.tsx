@@ -1,5 +1,5 @@
 import {TestApp} from '@__test_support/TestApp';
-import {appAddress} from '@__test_support/address';
+import {appAddress} from '@__test_support/appAddress';
 import {tabbing} from '@__test_support/tabbing';
 import {Paths} from '@navigation';
 import {render, waitFor} from '@testing-library/react';

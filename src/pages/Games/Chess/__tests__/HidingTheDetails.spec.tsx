@@ -2,7 +2,7 @@ import {render, waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
 import {freshBrowser} from '@__test_support/freshBrowser';
 import {TestApp} from '@__test_support/TestApp';
-import {appAddress} from '@__test_support/address';
+import {appAddress} from '@__test_support/appAddress';
 import {chessGame} from '../ChessGame/__test_support/chessGame';
 import {chessDashboard} from '../ChessClub/ChessDashboard/__test_support/chessDashboard';
 import {movesCardFold} from '../ChessClub/__test_support/movesCardFold';

@@ -1,6 +1,6 @@
 import {waitFor} from '@testing-library/react';
 import {heldClock} from '@__test_support/heldClock';
-import {appAddress} from '@__test_support/address';
+import {appAddress} from '@__test_support/appAddress';
 import {Paths} from '@navigation';
 import {environment} from '@transport';
 import {followedPlayers, lichessGame} from '@components/lichess/__test_support';

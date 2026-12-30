@@ -1,6 +1,6 @@
 import {render, waitFor} from '@testing-library/react';
-import {appAddress} from '@__test_support/address';
-import {outOfReadingOrder} from '@__test_support/readingOrder';
+import {appAddress} from '@__test_support/appAddress';
+import {readingOrder} from '@__test_support/readingOrder';
 import {pageTakeover} from '@__test_support/pageTakeover';
 import {TestApp} from '@__test_support/TestApp';
 import {repository} from '@navigation';
@@ -194,7 +194,7 @@ describe('the workspace part', () => {
 
       const verdict = await workspacePart.verdict();
 
-      expect(outOfReadingOrder([verdict, await workspacePart.scriptListing()])).toEqual([]);
+      expect(readingOrder.breaks([verdict, await workspacePart.scriptListing()])).toEqual([]);
     });
 
     test('should name the desk before any of its code', async () => {
@@ -202,7 +202,7 @@ describe('the workspace part', () => {
 
       const caption = await workspacePart.caption();
 
-      expect(outOfReadingOrder([caption, await workspacePart.scriptListing()])).toEqual([]);
+      expect(readingOrder.breaks([caption, await workspacePart.scriptListing()])).toEqual([]);
     });
 
     test('should count the charts on the desk and name them in order', async () => {

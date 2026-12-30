@@ -11,9 +11,9 @@ import {chartDesk} from '../__test_support/chartDesk';
 import {workspacePart} from '../../workspacePart/__test_support/workspacePart';
 import {format} from 'date-fns';
 import {standInTradeHistory} from '@__test_support/standInTradeHistory';
-import {blurFocusOnMoves} from '@__test_support/focus';
-import {appAddress} from '@__test_support/address';
-import {outOfReadingOrder} from '@__test_support/readingOrder';
+import {blurFocusOnMoves} from '@__test_support/blurFocusOnMoves';
+import {appAddress} from '@__test_support/appAddress';
+import {readingOrder} from '@__test_support/readingOrder';
 
 describe('a list of charts', () => {
   test('the trader starts with one chart', async () => {
@@ -53,7 +53,7 @@ describe('a list of charts', () => {
     await feedIsSubscribed(feed);
 
     const told = await workspacePart.lineLabeled('What the page left out:');
-    expect(outOfReadingOrder([await chartDesk.findChartList(), told])).toEqual([]);
+    expect(readingOrder.breaks([await chartDesk.findChartList(), told])).toEqual([]);
   });
 
   test('an address naming no chart the page knows says the price line stands in', async () => {

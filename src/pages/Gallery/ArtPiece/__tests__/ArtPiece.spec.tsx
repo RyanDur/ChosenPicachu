@@ -16,7 +16,7 @@ import {
 } from '@components/museums/__test_support';
 import {artPiece} from '@pages/Gallery/ArtPiece/__test_support';
 import {search} from '@pages/Gallery/settings/Search/__test_support';
-import {appAddress} from '@__test_support/address';
+import {appAddress} from '@__test_support/appAddress';
 
 describe('viewing a piece', () => {
   const pieceResponse = anAICPieceResponse();

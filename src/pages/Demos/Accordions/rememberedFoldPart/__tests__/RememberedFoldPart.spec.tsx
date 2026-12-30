@@ -1,7 +1,7 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {Paths} from '@navigation';
-import {outOfReadingOrder} from '@__test_support/readingOrder';
+import {readingOrder} from '@__test_support/readingOrder';
 import {demosPage, demosAt} from '@pages/Demos/__test_support';
 import {demoTabs} from '@pages/Demos/DemoTabs/__test_support/demoTabs';
 import {partFoot} from '@pages/Demos/part/PartFoot/__test_support/partFoot';
@@ -24,7 +24,7 @@ describe('a box remembers the fold, on its own page', () => {
 
     const part = await explanation.part(title);
 
-    expect(outOfReadingOrder([
+    expect(readingOrder.breaks([
       accordionsTab.buildIn(part, 'Accordion using a radio group and a known height'),
       explanation.saying(part, /To open and close a fold/)
     ])).toEqual([]);

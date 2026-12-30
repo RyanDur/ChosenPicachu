@@ -1,7 +1,7 @@
 import {screen} from '@testing-library/react';
 import {computeAccessibleName} from 'dom-accessibility-api';
 import {asOnADesk, namedSite} from '@pages/__test_support/site';
-import {inDocumentOrder} from '@__test_support/readingOrder';
+import {readingOrder} from '@__test_support/readingOrder';
 
 export type Landmark = readonly [role: string, name: string];
 
@@ -20,7 +20,7 @@ export const landmarks = {
         .filter(element => element !== nav && ofTheFrame(element))
         .map(element => ({role, element})))
     ]
-      .sort((one, other) => inDocumentOrder(one.element, other.element))
+      .sort((one, other) => readingOrder.compare(one.element, other.element))
       .map(({role, element}) => [role, computeAccessibleName(element, asOnADesk)]);
   }
 };

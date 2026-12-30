@@ -1,7 +1,7 @@
 import {render, waitFor} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
-import {appAddress} from '@__test_support/address';
-import {paragraphOpening} from '@__test_support/paragraph';
+import {appAddress} from '@__test_support/appAddress';
+import {paragraphs} from '@__test_support/paragraphs';
 import {standInTradeHistory} from '@__test_support/standInTradeHistory';
 import {demosAt} from '@pages/Demos/__test_support';
 import {stillTable} from '../../__test_support/stillTable';
@@ -13,7 +13,7 @@ const theLink = demosAt('tables/the-still-table', `${search}&demos-pressed=five-
 
 const asksForANumber = 'A screen reader says: press a number in the table.';
 
-const theLine = (): HTMLElement => paragraphOpening(/^A screen reader says:/);
+const theLine = (): HTMLElement => paragraphs.opening(/^A screen reader says:/);
 
 const standing = async (at: string): Promise<void> => {
   render(<TestApp at={at}/>);

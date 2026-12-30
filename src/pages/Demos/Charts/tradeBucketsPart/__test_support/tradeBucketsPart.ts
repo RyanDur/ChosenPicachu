@@ -1,7 +1,7 @@
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {heldClock} from '@__test_support/heldClock';
-import {paragraphReading} from '@__test_support/paragraph';
+import {paragraphs} from '@__test_support/paragraphs';
 import {listings} from '@pages/Demos/tutorial/__test_support';
 import {listingHeadings} from '@pages/Demos/tutorial/AnnotatedListing';
 import {connectionChoice} from '../../tradeSocketPart/__test_support/connectionChoice';
@@ -20,7 +20,7 @@ export const tradeBucketsPart = {
   says: async (sentence: string): Promise<HTMLElement> => within(await thePart()).getByText(sentence),
   reads: async (paragraph: string): Promise<HTMLElement> => {
     await thePart();
-    return paragraphReading(paragraph);
+    return paragraphs.reading(paragraph);
   },
   result: async (): Promise<HTMLElement> => within(await theExhibit()).getByText(/^\d+ trades? so far, in /),
   liveRegionsCounting: async (): Promise<HTMLElement[]> => within(await theExhibit()).queryAllByRole('status')

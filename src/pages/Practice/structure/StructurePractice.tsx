@@ -266,8 +266,8 @@ export const StructurePractice: FC = () =>
       </li>
       <li className="paragraph"><a className="signpost"
         href={repository.file('src/__test_support/readingOrder.ts')}><code
-          className="monospaced">outOfReadingOrder</code></a> takes a list of elements in the order a reader should meet
-        them and returns any that come earlier in the document than the one before; the Home, Record, Practice and
+          className="monospaced">readingOrder.breaks</code></a> takes a list of elements in the order a reader should
+        meet them and returns any that come earlier in the document than the one before; the Home, Record, Practice and
         Demos specs call it wherever an order is a claim.
       </li>
       <li className="paragraph"><code className="monospaced">stylelint</code> refuses a selector on an obsolete element

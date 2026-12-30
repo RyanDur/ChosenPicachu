@@ -4,7 +4,7 @@ import {tabPager} from '@pages/Demos/DemoTabs/TabPager/__test_support/tabPager';
 import {demoTabs} from '@pages/Demos/DemoTabs/__test_support/demoTabs';
 import {expect, test} from 'vitest';
 import {render, waitFor} from '@testing-library/react';
-import {appAddress} from '@__test_support/address';
+import {appAddress} from '@__test_support/appAddress';
 import {freshBrowser} from '@__test_support/freshBrowser';
 import {site} from '@pages/__test_support';
 import {Paths} from '@navigation';

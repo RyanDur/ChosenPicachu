@@ -1,7 +1,7 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
-import {appAddress} from '@__test_support/address';
-import {outOfReadingOrder} from '@__test_support/readingOrder';
+import {appAddress} from '@__test_support/appAddress';
+import {readingOrder} from '@__test_support/readingOrder';
 import {demosPage, demosAt} from '@pages/Demos/__test_support';
 import {tablesTab} from '@pages/Demos/Tables/__test_support';
 
@@ -11,7 +11,7 @@ describe('the tables tab’s own page', () => {
 
     const opening = await tablesTab.findTabsOpening();
 
-    expect(outOfReadingOrder([
+    expect(readingOrder.breaks([
       opening,
       demosPage.partTitle('Start with the need'),
       tablesTab.traderSaid()
