@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {useControls} from '../../readerSettings/useControls';
-import {foldInput} from '../exhibitFolds';
+import {foldInput} from '../folds';
 import {PartLink} from '../partLinks';
 
 export const MeasuredHeightIntroduction: FC = () => {

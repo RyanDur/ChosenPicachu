@@ -4,7 +4,7 @@ import {useControls} from '../../readerSettings/useControls';
 import {Exhibit} from '../../Exhibit';
 import {FoldType} from '../../readerSettings';
 import {carve, Line, lines, Sample, Snippet} from '@components/samples';
-import {dealtFolds, Fold, foldInput, matchFoldType} from '../exhibitFolds';
+import {dealtFolds, Fold, foldInput, matchFoldType} from '../folds';
 import {ExclusiveMeasuredAccordion} from './ExclusiveMeasuredAccordion';
 import {InclusiveMeasuredAccordion} from './InclusiveMeasuredAccordion';
 import {RememberedFoldLink} from '../partLinks';

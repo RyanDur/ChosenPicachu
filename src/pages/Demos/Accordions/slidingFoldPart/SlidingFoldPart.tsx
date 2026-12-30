@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {dealtFolds} from '../exhibitFolds';
+import {dealtFolds} from '../folds';
 import {PlatformExhibit} from '../PlatformExhibit';
 import {carve, Snippet} from '@components/samples';
 import {MdnLink} from '@components/MdnLink';
