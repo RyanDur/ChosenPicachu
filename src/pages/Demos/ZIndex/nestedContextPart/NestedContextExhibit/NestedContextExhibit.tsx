@@ -25,7 +25,7 @@ const cardBRule = carve.unit(drawingSheet, '.card-b {');
 const listRule = carve.unit(drawingSheet, '.list {');
 
 const rulesShown = (...rules: Line[][]): Line[] =>
-  lines.fromTheExhibit(rules.flatMap((rule, at) => at === 0 ? rule : [lines.blank, ...rule]));
+  lines.fromExhibit(rules.flatMap((rule, at) => at === 0 ? rule : [lines.blank, ...rule]));
 
 const cardsBeside = [
   lines.plain('<section class="card card-a">Card A</section>'),

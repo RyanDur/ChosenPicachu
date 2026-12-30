@@ -24,7 +24,7 @@ const markedAgainstLastShown = (shown: LiveTableTrades): readonly Measures[] => 
 const rowsComparedAgainst = (shown: LiveTableTrades): readonly Measures[] =>
   shown.historySettledSinceLastDelivery ? cells.waiting : shown.markedRowsLastShown;
 
-const markedAgainstWhatTheLiveTableShowed = (shown: LiveTableTrades): readonly Measures[] =>
+const markedAgainstLiveTable = (shown: LiveTableTrades): readonly Measures[] =>
   markedAgainstLastShown({...shown, markedRowsLastShown: rowsComparedAgainst(shown)});
 
 export const heldTrades = {
@@ -32,5 +32,5 @@ export const heldTrades = {
   rows,
   markedAgainstLastShown,
   rowsComparedAgainst,
-  markedAgainstWhatTheLiveTableShowed
+  markedAgainstLiveTable
 };

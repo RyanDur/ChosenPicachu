@@ -18,13 +18,13 @@ export const PageControl: FC = () => {
   const goTo = useId();
   const perPage = useId();
 
-  const pageShown = pages.withinTheEnd(page, size, pagination);
+  const pageShown = pages.withinEnd(page, size, pagination);
 
   const onSubmit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
     const sent = new FormData(event.currentTarget);
     const sizeChosen = numberSent(sent, 'gallery-size').orElse(size);
-    const pageSent = pages.withinTheEnd(numberSent(sent, 'gallery-page').orElse(page), sizeChosen, pagination);
+    const pageSent = pages.withinEnd(numberSent(sent, 'gallery-page').orElse(page), sizeChosen, pagination);
     inputNamed(event.currentTarget, 'gallery-page').map(field => numberField.shows(field, pageSent));
     inputNamed(event.currentTarget, 'gallery-size').map(field => numberField.shows(field, sizeChosen));
     keep({'gallery-page': pageSent, 'gallery-size': sizeChosen}, {preventScrollReset: false});

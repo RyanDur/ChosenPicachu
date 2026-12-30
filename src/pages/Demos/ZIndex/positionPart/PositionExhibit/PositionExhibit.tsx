@@ -128,7 +128,7 @@ const markupShown = (position: Position, measuredFrom: MeasureOrigin): Line[] =>
     'class="second');
 };
 
-const rulesShown = (position: Position, measuredFrom: MeasureOrigin): Line[] => lines.fromTheExhibit([
+const rulesShown = (position: Position, measuredFrom: MeasureOrigin): Line[] => lines.fromExhibit([
   ...lines.markedAt(carve.unit(sheet, `.second.${position} {`), `position: ${position};`),
   ...measuredFrom === 'parent'
     ? [lines.blank, ...lines.markedAt(carve.unit(sheet, '.parent.positioned {'), 'position: relative;')]

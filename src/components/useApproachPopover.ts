@@ -16,7 +16,7 @@ type ApproachPopover = {readonly opener: OpenerProps; readonly shown: PopoverPro
 
 type Cleanup = (() => void) | undefined;
 
-const millisecondsTheMouseRests = 120;
+const mouseRestMilliseconds = 120;
 
 export const useApproachPopover = (): ApproachPopover => {
   const anchor = `--approached-${useId().replace(/[^a-zA-Z0-9-]/g, '')}`;
@@ -32,7 +32,7 @@ export const useApproachPopover = (): ApproachPopover => {
       return unions.caseOf(approached, {
         away: (): Cleanup => undefined,
         mouseResting: (): Cleanup => {
-          const intent = setTimeout(() => popover.togglePopover(true), millisecondsTheMouseRests);
+          const intent = setTimeout(() => popover.togglePopover(true), mouseRestMilliseconds);
           return () => clearTimeout(intent);
         },
         focusedOrPressed: (): Cleanup => {

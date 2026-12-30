@@ -22,19 +22,19 @@ const plainText = (words: string): string => words.replace(/<\/?i>/g, '').trim()
 const nameOf = ({title, objectType = ''}: {title: string; objectType?: string}): string =>
   plainText(title) || plainText(objectType) || 'Untitled';
 
-const nameOnTheWall = ({_primaryTitle: title, objectType}: VAMSearchRecord): string => nameOf({title, objectType});
+const nameOnWall = ({_primaryTitle: title, objectType}: VAMSearchRecord): string => nameOf({title, objectType});
 
 const nameOfPiece = ({titles, objectType}: VAMArtResponse['record']): string =>
   nameOf({title: maybe(titles).mBind(all => maybe(all[0])).map(({title}) => title).orElse(''), objectType});
 
 const vamRecordToArt = (record: VAMSearchRecord): Art => ({
   id: record.systemNumber,
-  title: nameOnTheWall(record),
+  title: nameOnWall(record),
   ...maybe(record._images).mBind(({_iiif_image_base_url: base}) => maybe(base)).map(base => ({
     picture: {src: iiifImage(base, 800), srcSet: iiifSrcSet(base)}
   })).orElse({}),
   ...maybe(record._primaryMaker).map(maker => artFields.attributed(maker.name)).orElse({}),
-  altText: nameOnTheWall(record)
+  altText: nameOnWall(record)
 });
 
 const tipuSultan = '2009BY1329';

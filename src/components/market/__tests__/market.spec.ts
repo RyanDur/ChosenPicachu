@@ -51,11 +51,11 @@ describe('the market store', () => {
 
     store.dispatch(marketActions.tradesArrived({trades: [tradeAfter(20, 2), tradeAfter(65, 3)]}));
 
-    expect(marketReads.tradesInTheHour(store.state)).toBe(2);
+    expect(marketReads.hourTradeCount(store.state)).toBe(2);
   });
 
   it('counts no trades in the hour before any arrive', () => {
-    expect(marketReads.tradesInTheHour(marketStore().state)).toBe(0);
+    expect(marketReads.hourTradeCount(marketStore().state)).toBe(0);
   });
 
   it('writes no cells while the recent past is waited for', () => {

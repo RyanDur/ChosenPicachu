@@ -28,7 +28,7 @@ export const ArtGallery: FC = () => {
       {wall.type === 'answered' && wall.answer.pieces.map((piece, index) => <li className="frame" key={piece.id}>
         <figure className="hanging">
           <Image src={piece.picture?.src} srcSet={piece.picture?.srcSet}
-            sizes={pictureSizes.inTheGallery} alt={piece.altText} title={piece.title} to={`${gallery}${piece.id}`}
+            sizes={pictureSizes.gallery} alt={piece.altText} title={piece.title} to={`${gallery}${piece.id}`}
             fetchPriority={index === 0 ? 'high' : 'auto'} loading={index >= 6 ? 'lazy' : undefined}/>
           <figcaption className="placard trim hairline-outline italic caption ink">{piece.title}</figcaption>
         </figure>

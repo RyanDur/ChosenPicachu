@@ -1,7 +1,7 @@
 import {maybe} from '@ryandur/sand';
 import {Line} from './sample';
 
-const fromTheExhibit = ({from, ...line}: Line): Line =>
+const fromExhibit = ({from, ...line}: Line): Line =>
   maybe(from).map((origin): Line => ({...line, from: {...origin, kind: 'exhibit'}})).orElse(line);
 
 const indexOfLineHolding = (carved: readonly Line[], anchor: string): number => {
@@ -30,7 +30,7 @@ type Lines = {
   indexOfLineHolding: (carved: readonly Line[], anchor: string) => number;
   markedAt: (carved: readonly Line[], anchor: string) => Line[];
   numbered: (carved: readonly Line[], anchor: string, noteNumbers: readonly number[]) => Line[];
-  fromTheExhibit: (carved: readonly Line[]) => Line[];
+  fromExhibit: (carved: readonly Line[]) => Line[];
 };
 
 export const lines: Lines = {
@@ -41,5 +41,5 @@ export const lines: Lines = {
   indexOfLineHolding,
   markedAt,
   numbered,
-  fromTheExhibit: carved => carved.map(fromTheExhibit)
+  fromExhibit: carved => carved.map(fromExhibit)
 };

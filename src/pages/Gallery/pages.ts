@@ -18,6 +18,6 @@ export const pages = {
     when: <T>(drawn: (totalPages: number) => T): T | null => last(pagination).map(drawn).orNull()
   }),
   lastFor,
-  withinTheEnd: (page: number, size: number, pagination: Maybe<Pagination>): number =>
+  withinEnd: (page: number, size: number, pagination: Maybe<Pagination>): number =>
     Math.min(page, lastFor(size, pagination))
 };

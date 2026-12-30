@@ -87,13 +87,13 @@ describe('a code sample', () => {
   });
 
   test('should say a sample carved from the page’s exhibit was taken from it', () => {
-    render(<Snippet label="TS" lines={lines.fromTheExhibit(carve.between(store, 'export const store', 'export const more'))}/>);
+    render(<Snippet label="TS" lines={lines.fromExhibit(carve.between(store, 'export const store', 'export const more'))}/>);
 
     expect(snippet.source()).toMatch(/^Demos\/store\.ts on GitHub\s+Taken from the exhibit on this page\.$/);
   });
 
   test('should link the file a sample carved from the page’s exhibit was taken from', () => {
-    render(<Snippet label="TS" lines={lines.fromTheExhibit(carve.between(store, 'export const store', 'export const more'))}/>);
+    render(<Snippet label="TS" lines={lines.fromExhibit(carve.between(store, 'export const store', 'export const more'))}/>);
 
     expect(snippet.fileLink('Demos/store.ts on GitHub')).toHaveAttribute('href', `${store.url}#L1-L2`);
   });
@@ -101,7 +101,7 @@ describe('a code sample', () => {
   test('should list the exhibit’s files before the site’s when a sample holds both', () => {
     render(<Snippet label="TS" lines={[
       ...carve.between(shared, 'export type Store', 'export type Store'),
-      ...lines.fromTheExhibit(carve.between(store, 'export const store', 'export const store'))
+      ...lines.fromExhibit(carve.between(store, 'export const store', 'export const store'))
     ]}/>);
 
     expect(snippet.fileNames()).toEqual(['Demos/store.ts on GitHub', 'components/store.ts on GitHub']);
@@ -110,7 +110,7 @@ describe('a code sample', () => {
   test('should say the exhibit’s files are the exhibit’s before it names the site’s files', () => {
     render(<Snippet label="TS" lines={[
       ...carve.between(shared, 'export type Store', 'export type Store'),
-      ...lines.fromTheExhibit(carve.between(store, 'export const store', 'export const store'))
+      ...lines.fromExhibit(carve.between(store, 'export const store', 'export const store'))
     ]}/>);
 
     expect(snippet.source()).toMatch(
@@ -119,8 +119,8 @@ describe('a code sample', () => {
 
   test('should say once, after both, that a sample taking from two of the exhibit’s files was taken from the exhibit', () => {
     render(<Snippet label="TS" lines={[
-      ...lines.fromTheExhibit(carve.between(store, 'export const store', 'export const store')),
-      ...lines.fromTheExhibit(carve.between(panel, 'export const panel', 'export const panel'))
+      ...lines.fromExhibit(carve.between(store, 'export const store', 'export const store')),
+      ...lines.fromExhibit(carve.between(panel, 'export const panel', 'export const panel'))
     ]}/>);
 
     expect(snippet.source())
@@ -129,7 +129,7 @@ describe('a code sample', () => {
 
   test('should not call a file the exhibit’s alone when the sample also takes it plainly', () => {
     render(<Snippet label="TS" lines={[
-      ...lines.fromTheExhibit(carve.between(store, 'export const store', 'export const store')),
+      ...lines.fromExhibit(carve.between(store, 'export const store', 'export const store')),
       ...carve.between(store, 'export const more', 'export const more')
     ]}/>);
 

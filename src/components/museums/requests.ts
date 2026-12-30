@@ -19,7 +19,7 @@ export type SearchOptionsQuery = Omit<SearchOptionsRequest, 'museum'>;
 
 export type AvailabilityRequest = {
   museum: Museum;
-  worksOnAWall: number;
+  wallWorkCount: number;
 };
 
 export type ArtRequest = {

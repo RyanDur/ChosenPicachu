@@ -21,7 +21,7 @@ const projected = ({u, v}: Spot, elevation: number): Point =>
     y: (projectionStart.y + (u + v) * tilt - elevation) * unitsPerStep
   });
 
-const onThePlateAt = (elevation: number): string => {
+const plateMatrixAt = (elevation: number): string => {
   const origin = projected({u: 0, v: 0}, elevation);
   const alongU = projected({u: 1, v: 0}, elevation);
   const alongV = projected({u: 0, v: 1}, elevation);
@@ -84,7 +84,7 @@ export const PagePlatesDrawing: FC = () => {
       <polygon className="slab-line drawn paper-filled"
         points={face({u: drawnPage.plate.across, v: 0}, {u: drawnPage.plate.across, v: drawnPage.plate.down})}/>
       <polygon className="slab-line drawn paper-filled" points={regionPoints(drawnPage.plate, elevations.structure)}/>
-      <g transform={`matrix(${onThePlateAt(elevations.structure)})`}>
+      <g transform={`matrix(${plateMatrixAt(elevations.structure)})`}>
         <MarkupLines/>
       </g>
       <polygon className="drawn-line drawn paper-filled" points={regionPoints(drawnPage.plate, elevations.presentation)}/>
@@ -110,12 +110,12 @@ export const PagePlatesDrawing: FC = () => {
       })}
       {drawnPage.events.map(({word, spark}) => {
         const above = projected(spark, elevations.behavior);
-        const onTheSheet = projected(spark, elevations.presentation);
-        const onTheSlab = projected(landings[word], elevations.structure);
+        const sheetPoint = projected(spark, elevations.presentation);
+        const slabPoint = projected(landings[word], elevations.structure);
         return <Fragment key={word}>
           <polyline className="drawn-line drawn hollow dashed-drawn"
-            points={pointsOf([{x: above.x, y: above.y + sparkRadius}, onTheSheet, onTheSlab])}/>
-          <circle className="drawn-filled" cx={onTheSheet.x} cy={onTheSheet.y} r={0.9 * unitsPerStep}/>
+            points={pointsOf([{x: above.x, y: above.y + sparkRadius}, sheetPoint, slabPoint])}/>
+          <circle className="drawn-filled" cx={sheetPoint.x} cy={sheetPoint.y} r={0.9 * unitsPerStep}/>
         </Fragment>;
       })}
       {drawnPage.events.map(({word, call, spark}) => {

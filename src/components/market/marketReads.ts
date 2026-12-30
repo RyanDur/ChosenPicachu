@@ -22,7 +22,7 @@ type MarketReads = {
   liveTrades: (state: MarketState) => readonly Trade[];
   feedStatus: (state: MarketState) => LiveTradesState['status'];
   historyStatus: (state: MarketState) => HistoryStatus;
-  tradesInTheHour: (state: MarketState) => number;
+  hourTradeCount: (state: MarketState) => number;
   cellsWritten: (state: MarketState) => number;
   lastDelivery: (state: MarketState) => Maybe<Delivery>;
   periodHistoryOf: (period: Period) => (state: MarketState) => PeriodHistory;
@@ -35,16 +35,16 @@ export const marketReads: MarketReads = {
   rowsInLookbackOrder: ({trades}) => heldTrades.markedAgainstLastShown(trades),
   rowsAsMoved: ({arrangement, trades}) =>
     arrangedView.rowsOf(arrangements.unsorted(arrangement), heldTrades.markedAgainstLastShown(trades)),
-  lookbackRows: ({trades}) => heldTrades.markedAgainstWhatTheLiveTableShowed(trades),
+  lookbackRows: ({trades}) => heldTrades.markedAgainstLiveTable(trades),
   liveTrades: ({trades}) => trades.trades,
   feedStatus: ({trades}) => trades.status,
   historyStatus: ({trades}) => trades.historyStatus,
   cellsWritten: ({trades}) => trades.historyStatus === 'waiting' ? 0 : heldTrades
-    .markedAgainstWhatTheLiveTableShowed(trades)
+    .markedAgainstLiveTable(trades)
     .reduce((written, now, at) => written + maybe(heldTrades.rowsComparedAgainst(trades)[at])
       .map(was => writtenIn(was, now))
       .orElse(cells.numberNames.length), 0),
-  tradesInTheHour: ({trades: {history, streamed}}) => recentTrades.hydrated(history, streamed).length,
+  hourTradeCount: ({trades: {history, streamed}}) => recentTrades.hydrated(history, streamed).length,
   lastDelivery: ({trades}) => maybe(trades.lastDelivery),
   periodHistoryOf: period => ({candles}) => candles[period]
 };

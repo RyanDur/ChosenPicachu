@@ -100,7 +100,7 @@ const SearchRow: FC = () => {
   </>;
 };
 
-const scrolledToTheTop = {preventScrollReset: false};
+const scrollToTopOptions = {preventScrollReset: false};
 
 const sendingNumber = (current: number, send: (value: number) => void) =>
   (accepted: (field: HTMLInputElement) => boolean) => (input: HTMLInputElement): void => {
@@ -116,8 +116,8 @@ const SizeRow: FC = () => {
   const fieldId = useId();
   const sending = (accepted: (field: HTMLInputElement) => boolean) => (input: HTMLInputElement): void =>
     sendingNumber(size, perPage => {
-      const pageSent = pages.withinTheEnd(page, perPage, pagination);
-      address.choose({'gallery-size': perPage, 'gallery-page': pageSent}, scrolledToTheTop);
+      const pageSent = pages.withinEnd(page, perPage, pagination);
+      address.choose({'gallery-size': perPage, 'gallery-page': pageSent}, scrollToTopOptions);
       showsThePage(input, pageSent);
     })(accepted)(input);
 
@@ -135,8 +135,8 @@ const PageRow: FC = () => {
   const whenLeft = useFieldDeparture();
   const address = useGalleryAddress();
   const fieldId = useId();
-  const shown = pages.withinTheEnd(page, size, pagination);
-  const goTo = (to: number) => address.choose({'gallery-page': to}, scrolledToTheTop);
+  const shown = pages.withinEnd(page, size, pagination);
+  const goTo = (to: number) => address.choose({'gallery-page': to}, scrollToTopOptions);
 
   return <>
     <label className="settings-label field bold" htmlFor={fieldId}>Page</label>

@@ -1,6 +1,6 @@
 const framesHeldStill = 2;
 const framesBeforeLandingAnyway = 120;
-const millisecondsLookingForTheTarget = 3000;
+const targetSearchMilliseconds = 3000;
 
 // a fold's ::details-content opens a few frames after its open attribute and grows the page under a target that
 // is already laid out, and Chromium lists no animation for it, so the landing waits for the page to stop growing
@@ -25,6 +25,6 @@ const watched = (watch: Watch, now: TargetSighting): Watch | 'land' => {
 };
 
 const lookedFor = (watch: Watch, now: number): Watch | 'given up' =>
-  now - watch.since >= millisecondsLookingForTheTarget ? 'given up' : watch;
+  now - watch.since >= targetSearchMilliseconds ? 'given up' : watch;
 
 export const landing = {watching, watched, lookedFor};

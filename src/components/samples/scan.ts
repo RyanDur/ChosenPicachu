@@ -18,10 +18,10 @@ type MarkupTextState = {type: 'text'; openElements: number};
 type TemplateLiteralState = {type: 'template'; from: number};
 type ScanState = CodeState | TagState | MarkupTextState | TemplateLiteralState;
 
-const valueCanStart = new RegExp(String.raw`(?:^|[([{=,:;?!&|+\-*/%<>~]|\.\.\.|(?<![.$\w])(?:${typeScriptWords.beforeAValue.join('|')}))\s*$`);
+const valueCanStart = new RegExp(String.raw`(?:^|[([{=,:;?!&|+\-*/%<>~]|\.\.\.|(?<![.$\w])(?:${typeScriptWords.beforeValue.join('|')}))\s*$`);
 const valueEnded = /(?:\+\+|--|[\w)\]]!)\s*$/;
 const elementCanStart = /(?:^|\s|[>([{}=,:;?!&|+\-*/%])$/;
-const plainlyAnElement = /^<[A-Za-z][\w.:-]*(?:\s+[A-Za-z][\w-]*=|\s*\/>)/;
+const elementPattern = /^<[A-Za-z][\w.:-]*(?:\s+[A-Za-z][\w-]*=|\s*\/>)/;
 const typeParameters = /^<(?:(?:const|in|out)\s+)?(?:[A-Za-z_$][\w$]*(?:\s+extends\b|\s*,|\s*=)|[A-Z][\w$]*>\s*\()/;
 
 const regularExpressionCanStart = (before: string): boolean =>
@@ -117,31 +117,31 @@ const scanFrom = (text: string, first: ScanState): ScanResult => {
 
   const openTag = (scanning: ScanProgress, at: number): ScanProgress => {
     const closing = text[at + 1] === '/';
-    const inTheTag = pushed(scanning, {type: 'tag', closing});
+    const tagScan = pushed(scanning, {type: 'tag', closing});
     const nameStart = at + (closing ? 2 : 1);
     const length = nameAt(text, nameStart);
-    return length === 0 ? movedTo(inTheTag, nameStart) : recorded(inTheTag, nameStart, nameStart + length, 'tag');
+    return length === 0 ? movedTo(tagScan, nameStart) : recorded(tagScan, nameStart, nameStart + length, 'tag');
   };
   const closeTag = (scanning: ScanProgress, closing: boolean, selfClosing: boolean): ScanProgress => {
-    const outOfTheTag = popped(scanning);
-    const around = innermost(outOfTheTag);
-    if (around.type !== 'text') return outOfTheTag;
+    const scanAfterTag = popped(scanning);
+    const around = innermost(scanAfterTag);
+    if (around.type !== 'text') return scanAfterTag;
     const openElements = around.openElements + (closing ? -1 : selfClosing ? 0 : 1);
-    const counted = withInnermost(outOfTheTag, {...around, openElements});
+    const counted = withInnermost(scanAfterTag, {...around, openElements});
     return openElements <= 0 ? popped(counted) : counted;
   };
   const enterBraces = (scanning: ScanProgress, at: number): ScanProgress =>
     movedTo(pushed(scanning, {type: 'code', closesOnBrace: true, braces: 0}), at + 1);
   const leaveBraces = (scanning: ScanProgress, at: number): ScanProgress => {
-    const outOfTheBraces = popped(scanning);
-    const around = innermost(outOfTheBraces);
+    const scanAfterBraces = popped(scanning);
+    const around = innermost(scanAfterBraces);
     const resumed = around.type === 'template'
-      ? withInnermost(outOfTheBraces, {...around, from: at})
-      : outOfTheBraces;
+      ? withInnermost(scanAfterBraces, {...around, from: at})
+      : scanAfterBraces;
     return movedTo(resumed, at + 1);
   };
   const opensAnElement = (at: number, before: string): boolean => /[A-Za-z/>]/.test(text[at + 1] ?? '')
-    && (text[at + 1] === '/' || plainlyAnElement.test(text.slice(at))
+    && (text[at + 1] === '/' || elementPattern.test(text.slice(at))
       || (elementCanStart.test(before) && not(typeParameters.test(text.slice(at)))));
 
   const inCode = (scanning: ScanProgress, frame: CodeState): ScanProgress => {

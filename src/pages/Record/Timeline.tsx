@@ -38,7 +38,7 @@ type Entry = {readonly type: 'moment'; readonly key: MomentKey}
   | {
     readonly type: 'shared year';
     readonly year: string;
-    readonly momentsInTheYear: readonly MomentKey[];
+    readonly yearMoments: readonly MomentKey[];
     readonly sharedYear: SharedYear;
   };
 
@@ -51,7 +51,7 @@ const entries = calendar.inOrder.reduce<readonly Entry[]>((entriesSoFar, key) =>
     : [...entriesSoFar, {
       type: 'shared year',
       year,
-      momentsInTheYear: calendar.inOrder.filter(other => calendar.headings[other].date.year === year),
+      yearMoments: calendar.inOrder.filter(other => calendar.headings[other].date.year === year),
       sharedYear: calendar.sharedYears[year]
     }];
 }, []);
@@ -92,19 +92,19 @@ const lowercased = (title: string): string => `${title.charAt(0).toLowerCase()}$
 
 const joinedTitle = ([first, ...rest]: readonly string[]): string => [first, ...rest.map(lowercased)].join(', and ');
 
-const SharedYearFold: FC<{year: string; momentsInTheYear: readonly MomentKey[]; sharedYear: SharedYear}> = ({
+const SharedYearFold: FC<{year: string; yearMoments: readonly MomentKey[]; sharedYear: SharedYear}> = ({
   year,
-  momentsInTheYear,
+  yearMoments,
   sharedYear: {inBrief}
 }) => {
-  const heading = joinedTitle(momentsInTheYear.map(key => calendar.headings[key].title));
+  const heading = joinedTitle(yearMoments.map(key => calendar.headings[key].title));
   return <li className="moment trim-rail-along">
     <time dateTime={year} className="year caption bold">{year}</time>
     <h3 className="moment-title sub-title void-dot-before">{heading}</h3>
     <p className="moment-summary paragraph in-brief">{inBrief}</p>
     <FullerStory>
       <ol className="moments-of-a-year timeline" aria-label={year}>
-        {momentsInTheYear.map(key =>
+        {yearMoments.map(key =>
           <MomentConcernsContext.Provider key={key} value={some(concerns.ofMoment(key))}>
             <TimelineMoment moment={key}/>
           </MomentConcernsContext.Provider>)}
@@ -120,7 +120,7 @@ export const Timeline: FC = () =>
       {entries.map(entry => entry.type === 'moment'
         ? <TimelineMoment key={entry.key} moment={entry.key}/>
         : <SharedYearFold key={entry.year} year={entry.year}
-          momentsInTheYear={entry.momentsInTheYear} sharedYear={entry.sharedYear}/>)}
+          yearMoments={entry.yearMoments} sharedYear={entry.sharedYear}/>)}
     </ol>
     <p className="sub-title">
       Read the titles again, top to bottom: it is one sentence said {momentCountInWords} ways. Someone

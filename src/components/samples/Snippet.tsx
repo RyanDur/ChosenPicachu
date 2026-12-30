@@ -12,7 +12,7 @@ type Props = {
   saysWritten?: boolean;
 };
 
-type Source = {path: string; url: string; owner?: string; first: number; last: number; fromTheExhibit: boolean};
+type Source = {path: string; url: string; owner?: string; first: number; last: number; isFromExhibit: boolean};
 
 const sourcesOf = (lines: readonly Line[]): Source[] =>
   lines.reduce<Source[]>((sources, {from}) => maybe(from).map(({file: {path, url, owner}, line, kind}) => {
@@ -23,18 +23,18 @@ const sourcesOf = (lines: readonly Line[]): Source[] =>
           ...known,
           first: Math.min(known.first, line),
           last: Math.max(known.last, line),
-          fromTheExhibit: known.fromTheExhibit && kind === 'exhibit'
+          isFromExhibit: known.isFromExhibit && kind === 'exhibit'
         }
         : source)
-      : [...sources, {path, url, owner, first: line, last: line, fromTheExhibit: kind === 'exhibit'}];
+      : [...sources, {path, url, owner, first: line, last: line, isFromExhibit: kind === 'exhibit'}];
   }).orElse(sources), []);
 
 const linesOnGitHub = ({url, first, last}: Source): string => `${url}#L${first}-L${last}`;
 
 export const Snippet: FC<Props> = ({label, lines, saysWritten = false}) => {
   const sources = sourcesOf(lines);
-  const exhibitFiles = sources.filter(({fromTheExhibit}) => fromTheExhibit);
-  const sharedFiles = sources.filter(({fromTheExhibit}) => not(fromTheExhibit));
+  const exhibitFiles = sources.filter(({isFromExhibit}) => isFromExhibit);
+  const sharedFiles = sources.filter(({isFromExhibit}) => not(isFromExhibit));
   return <figure className="sample">
     <pre className="snippet listing rounded-corners">
       <span className="lang caption uppercase comment-ink" aria-hidden="true">{label}</span>

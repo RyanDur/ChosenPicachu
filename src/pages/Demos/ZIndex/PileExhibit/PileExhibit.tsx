@@ -45,8 +45,8 @@ const hints: Record<Step, string> = {
 const cardRule = carve.unit(sheet, '.card {');
 
 const rulesShown: Record<Exclude<Step, Flow>, (raised: RaisedCard) => Line[]> = {
-  overlap: () => lines.fromTheExhibit(lines.markedAt(cardRule, 'position: absolute;')),
-  'z-index': raised => lines.fromTheExhibit(raised === 'none'
+  overlap: () => lines.fromExhibit(lines.markedAt(cardRule, 'position: absolute;')),
+  'z-index': raised => lines.fromExhibit(raised === 'none'
     ? cardRule
     : [...cardRule, lines.blank, ...lines.markedAt(carve.unit(sheet, '.raised {'), 'z-index: 1;')])
 };

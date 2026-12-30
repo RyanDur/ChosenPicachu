@@ -166,17 +166,17 @@ const singleBannerLines = (settings: Settings): Line[] => [
 const markup = (settings: Settings): Line[] =>
   maybe(settings.goes).either(travel => bannerListLines(settings, travel), () => singleBannerLines(settings));
 
-const bannerMarginRule: Line[] = lines.fromTheExhibit(carve.unit(sheet, '.saved {'));
+const bannerMarginRule: Line[] = lines.fromExhibit(carve.unit(sheet, '.saved {'));
 
 const centeringRules: Line[] = [...popoverDefaultRule, lines.blank, ...bannerMarginRule];
 
 const landingRule = (lands: Landing): Line[] => [
-  lines.blank, ...lines.marked(lines.fromTheExhibit(carve.unit(sheet, `.lands-${lands} {`)))
+  lines.blank, ...lines.marked(lines.fromExhibit(carve.unit(sheet, `.lands-${lands} {`)))
 ];
 
 const slideRules = (sliding: string) => (from: Side): Line[] => [
   lines.blank,
-  ...lines.marked(lines.fromTheExhibit([
+  ...lines.marked(lines.fromExhibit([
     ...carve.unit(sheet, `${sliding} {`),
     ...carve.unit(sheet, `.from-${from} {`)
   ]))
@@ -189,7 +189,7 @@ const wrapsInward = (travel: Travel, lands?: Landing): boolean =>
 
 const bannerListRules = (lands?: Landing) => (travel: Travel): Line[] => [
   lines.blank,
-  ...lines.marked(lines.fromTheExhibit([
+  ...lines.marked(lines.fromExhibit([
     ...carve.unit(sheet, '.saved:popover-open {'),
     ...carve.unit(sheet, `.goes-${travel}`),
     ...wrapsInward(travel, lands) ? carve.unit(sheet, ':is(.lands-right') : [],
@@ -202,7 +202,7 @@ const bannerListRules = (lands?: Landing) => (travel: Travel): Line[] => [
 
 const roomRules = (travel: Travel, from?: Side) => (room: Timing): Line[] => [
   lines.blank,
-  ...lines.marked(lines.fromTheExhibit([
+  ...lines.marked(lines.fromExhibit([
     ...carve.unit(sheet, ':where(.room-before, .room-with) {'),
     ...carve.unit(sheet, sideways.has(travel)
       ? ':where(.room-before, .room-with):where(.goes-right'

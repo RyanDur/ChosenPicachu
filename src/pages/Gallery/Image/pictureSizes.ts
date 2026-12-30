@@ -5,6 +5,6 @@ const narrowAndShort = `${windowQueries.narrow} and ${windowQueries.short} 50vw`
 const narrow = `${windowQueries.narrow} 100vw` as const;
 
 export const pictureSizes = {
-  inTheGallery: `${fewWordsWide}, ${narrowAndShort}, ${narrow}, ${windowQueries.noGutters} 50vw, 25vw`,
+  gallery: `${fewWordsWide}, ${narrowAndShort}, ${narrow}, ${windowQueries.noGutters} 50vw, 25vw`,
   onItsOwnPage: `${narrow}, 70vw`
 } as const;
