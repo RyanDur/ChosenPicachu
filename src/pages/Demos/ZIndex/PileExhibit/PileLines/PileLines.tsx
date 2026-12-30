@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {not} from '@ryandur/sand';
 import {useHydration} from '@components';
-import {writtenForThisPage} from '@components/samples';
+import {sampleOriginNote} from '@components/samples';
 import {InkedLines} from '@components/samples/InkedLines';
 import {Card, Way} from '../pileOrder';
 import {pileCode} from '../pileCode';
@@ -45,6 +45,6 @@ export const PileLines: FC = () => {
         </li>)}
       </ol>
     </section>
-    {not(pileSteps.flowing(step)) && <figcaption className="sources caption ink">{writtenForThisPage}</figcaption>}
+    {not(pileSteps.flowing(step)) && <figcaption className="sources caption ink">{sampleOriginNote}</figcaption>}
   </figure>;
 };
