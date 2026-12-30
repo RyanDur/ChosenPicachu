@@ -386,12 +386,23 @@ const twinOf = file => {
     name.replace(codeFile, '').toLowerCase() === stem.toLowerCase()) : undefined;
 };
 
-const wordsIn = /[A-Z][a-z0-9]+|[A-Z]+(?![a-z])/g;
-const refusedWords = new Set([
-  'The', 'A', 'An',
-  'What', 'Why', 'How', 'Where', 'When', 'Which', 'Who', 'Whom', 'Whose',
-  'That', 'We', 'You', 'It', 'Once', 'Until', 'To', 'As'
+/** @param {string} name */
+const wordsIn = name => name.match(/[A-Z]?[a-z0-9]+|[A-Z]+(?![a-z])/g) ?? [];
+const refusedInAName = new Set([
+  'a', 'an', 'the',
+  'what', 'why', 'how', 'where', 'when', 'which', 'whether', 'who', 'whom', 'whose',
+  'that'
 ]);
+const refusedInAComponent = new Set([...refusedInAName, 'we', 'you', 'it', 'once', 'until', 'to', 'as']);
+
+/**
+ * @param {string} name
+ * @param {Set<string>} refused
+ */
+const refusedWordIn = (name, refused) => wordsIn(name).find((word, at, words) => {
+  const isALetter = at === words.length - 1 && word === 'A';
+  return refused.has(word.toLowerCase()) && not(isALetter);
+});
 
 const componentName = {
   meta: {
@@ -404,10 +415,63 @@ const componentName = {
     /** @param {any} declared */
     const read = declared => {
       if (not(has(declared.id)) || declared.id.type !== 'Identifier' || not(isAComponent(declared))) return;
-      const word = (declared.id.name.match(wordsIn) ?? []).find(part => refusedWords.has(part));
+      const word = refusedWordIn(declared.id.name, refusedInAComponent);
       if (has(word)) context.report({node: declared.id, messageId: 'broken', data: {name: declared.id.name, word}});
     };
     return {VariableDeclarator: read, FunctionDeclaration: read};
+  }
+};
+
+/**
+ * @param {any} program
+ * @return {string[]}
+ */
+const componentsIn = program => program.body
+  .map(statement => maybe(statement.declaration).orElse(statement))
+  .flatMap(declarationsIn)
+  .filter(({id}) => id?.type === 'Identifier')
+  .filter(isAComponent)
+  .map(({id}) => id.name);
+
+const nounName = {
+  meta: {
+    type: 'problem',
+    docs: {description: 'a type and an exported value have a noun for a name, never an article, a question word or a clause'},
+    schema: [],
+    messages: {broken: '{{name}} has {{word}} in it; name it with the noun for what it is (.claude/rules/modules.md)'}
+  },
+  create: context => {
+    const file = fromRoot(context.filename);
+    const inTestSupport = file.includes('/__test_support/');
+    const leftToComponentName = new Set(file.endsWith('.tsx') ? componentsIn(context.sourceCode.ast) : []);
+    const read = new Set();
+    /** @param {any} id */
+    const readName = id => {
+      // an export name in quotes is a string, which has a value and no name
+      const name = maybe(id.name).orElse(id.value);
+      if (read.has(name)) return;
+      read.add(name);
+      const named = inTestSupport ? name.replace(/^an?(?=[A-Z])/, '') : name;
+      const word = refusedWordIn(named, refusedInAName);
+      if (has(word)) context.report({node: id, messageId: 'broken', data: {name, word}});
+    };
+    /** @param {any} id */
+    const readValue = id => {
+      if (not(leftToComponentName.has(id.name))) readName(id);
+    };
+    return {
+      'TSTypeAliasDeclaration, TSInterfaceDeclaration, TSEnumDeclaration': ({id}) => readName(id),
+      ExportNamedDeclaration: ({declaration, source, specifiers}) => {
+        specifiers.filter(({local, exported}) => not(has(source)) || local.name !== exported.name)
+          .forEach(({exported}) => readValue(exported));
+        if (not(has(declaration))) return;
+        // ESLint counts a function's parameters among the variables it declares
+        context.sourceCode.getDeclaredVariables(declaration)
+          .filter(({defs}) => defs.every(({type}) => type !== 'Parameter'))
+          .forEach(({identifiers: [id]}) => readValue(id));
+      },
+      'ExportAllDeclaration[exported]': ({exported}) => readValue(exported)
+    };
   }
 };
 
@@ -444,6 +508,7 @@ export const structure = {
     'by-feature': byFeature,
     'directory-earned': directoryEarned,
     'component-name': componentName,
+    'noun-name': nounName,
     'file-name-case': fileNameCase
   }
 };

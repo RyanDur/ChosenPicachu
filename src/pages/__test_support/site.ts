@@ -6,8 +6,8 @@ import userEvent from '@testing-library/user-event';
 const room = (): HTMLElement => screen.getByRole('main');
 
 // jsdom hides a closed popover and names it nothing
-export const asOnADesk = {hidden: true};
-export const namedSite = {...asOnADesk, name: (_: string, element: Element) => computeAccessibleName(element, asOnADesk) === 'site'};
+export const hiddenElementOptions = {hidden: true};
+export const namedSite = {...hiddenElementOptions, name: (_: string, element: Element) => computeAccessibleName(element, hiddenElementOptions) === 'site'};
 const siteNav = (): Promise<HTMLElement> => screen.findByRole('navigation', namedSite);
 
 export const site = {
@@ -22,19 +22,19 @@ export const site = {
   asideIfAny: (): HTMLElement | null => screen.queryByRole('complementary'),
   errorsReported: (): HTMLElement => screen.getByRole('list', {name: 'errors reported'}),
   railNames: async (): Promise<string[]> =>
-    within(await siteNav()).getAllByRole('link', asOnADesk).map(link => link.textContent),
+    within(await siteNav()).getAllByRole('link', hiddenElementOptions).map(link => link.textContent),
   currentPages: async (): Promise<string[]> =>
-    within(await siteNav()).findAllByRole('link', {current: 'page', ...asOnADesk})
+    within(await siteNav()).findAllByRole('link', {current: 'page', ...hiddenElementOptions})
       .then(links => links.map(link => link.textContent)),
   arrivedAt: async (name: string): Promise<HTMLElement> =>
-    within(await siteNav()).findByRole('link', {name, current: 'page', ...asOnADesk}),
+    within(await siteNav()).findByRole('link', {name, current: 'page', ...hiddenElementOptions}),
   railHoldsTheNav: async (): Promise<HTMLElement> => within(await screen.findByRole('region', {name: 'pages and feedback'})).getByRole('navigation', namedSite),
   railHoldsFeedback: async (): Promise<HTMLElement> => within(await screen.findByRole('region', {name: 'pages and feedback'})).getByRole('button', {name: 'Feedback'}),
   unmarkedRail: async (): Promise<boolean> =>
-    not(within(await siteNav()).queryAllByRole('link', {current: 'page', ...asOnADesk}).length),
+    not(within(await siteNav()).queryAllByRole('link', {current: 'page', ...hiddenElementOptions}).length),
   railLink: (name: string): HTMLElement =>
-    within(screen.getByRole('navigation', namedSite)).getByRole('link', {name, ...asOnADesk}),
-  followRail: async (name: string): Promise<void> => userEvent.click(within(await siteNav()).getByRole('link', {name, ...asOnADesk})),
+    within(screen.getByRole('navigation', namedSite)).getByRole('link', {name, ...hiddenElementOptions}),
+  followRail: async (name: string): Promise<void> => userEvent.click(within(await siteNav()).getByRole('link', {name, ...hiddenElementOptions})),
   rail: (): Promise<HTMLElement> => screen.findByRole('region', {name: 'pages and feedback'}),
   closedRoomIfAny: (): HTMLElement | null => screen.queryByText('This room is closed.'),
   frontDoor: (): HTMLElement => screen.getByRole('link', {name: 'Back to the front door'}),

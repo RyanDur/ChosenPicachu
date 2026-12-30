@@ -13,7 +13,7 @@ export type OutMove = {readonly move: Move; readonly after: readonly Move[]};
 type NotPlayed = {readonly type: 'notPlayed'; readonly out: OutMove; readonly why: GameActionFailure};
 type ResignationChosen = {readonly type: 'resignationChosen'};
 type NotResigned = {readonly type: 'notResigned'; readonly why: GameActionFailure};
-type AskedAboutADraw = {readonly type: 'askedAboutADraw'; readonly asked: DrawRequest};
+type DrawAsked = {readonly type: 'drawAsked'; readonly asked: DrawRequest};
 type DrawTaken = {readonly type: 'drawTaken'; readonly asked: DrawRequest};
 export type DrawNotTaken = {
   readonly type: 'drawNotTaken'; readonly asked: DrawRequest; readonly why: GameActionFailure;
@@ -28,7 +28,7 @@ type TimeTold = {readonly type: 'timeTold'; readonly left: TimeLeft; readonly at
 
 export type OpenGameChange =
   | KeepingTold | Followed | NotPlayed | ResignationChosen | NotResigned
-  | AskedAboutADraw | DrawTaken | DrawNotTaken | DrawUnheard
+  | DrawAsked | DrawTaken | DrawNotTaken | DrawUnheard
   | TimePassed | PageLeft | PageHidden | ClockResumed | TimeTold;
 
 const change = actions.creatorsOf<OpenGameChange>();
@@ -39,7 +39,7 @@ export const openGameChange = {
   notPlayed: change('notPlayed'),
   resignationChosen: change('resignationChosen'),
   notResigned: change('notResigned'),
-  askedAboutADraw: change('askedAboutADraw'),
+  drawAsked: change('drawAsked'),
   drawTaken: change('drawTaken'),
   drawNotTaken: change('drawNotTaken'),
   drawUnheard: change('drawUnheard'),

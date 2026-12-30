@@ -38,7 +38,7 @@ const focusAndPress = async (page: Page, control: Locator, key: string, times = 
 
 type Controls = Omit<Fold, 'comesIntoView' | 'words'>;
 
-type Where = {page: Page; fold: Locator; exhibit: Locator; index: number};
+type FoldPlace = {page: Page; fold: Locator; exhibit: Locator; index: number};
 
 const wordsIn = (fold: Locator): Locator => fold.getByRole('paragraph', {includeHidden: true});
 
@@ -63,7 +63,7 @@ const checkboxFold = (page: Page, fold: Locator): Controls => ({
   closeByKeyboard: () => focusAndPress(page, fold.getByRole('checkbox'), 'Space')
 });
 
-const radioFold = ({page, fold, exhibit, index}: Where): Controls => ({
+const radioFold = ({page, fold, exhibit, index}: FoldPlace): Controls => ({
   whole: fold,
   open: () => nameOn(fold).click(),
   close: () => exhibit.getByText('Close', {exact: true}).first().click(),
@@ -71,12 +71,12 @@ const radioFold = ({page, fold, exhibit, index}: Where): Controls => ({
   closeByKeyboard: () => focusAndPress(page, fold.getByRole('radio'), 'ArrowUp', index + 1)
 });
 
-const foldIn: Record<BuildName, (where: Where) => Controls> = {
+const foldIn: Record<BuildName, (place: FoldPlace) => Controls> = {
   'the fold measured by script': ({page, fold}) => checkboxFold(page, fold),
   'the measured checkbox build': ({page, fold}) => checkboxFold(page, fold),
-  'the measured radio build': where => radioFold(where),
+  'the measured radio build': radioFold,
   'the checkbox build': ({page, fold}) => checkboxFold(page, fold),
-  'the radio build': where => radioFold(where),
+  'the radio build': radioFold,
   'the inclusive details build': ({page, fold}) => detailsFold(page, fold),
   'the details build': ({page, fold}) => detailsFold(page, fold)
 };
