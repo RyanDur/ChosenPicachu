@@ -308,6 +308,20 @@ describe('searching Lichess', () => {
     expect(await signIn.says('1 player on Lichess that you do not follow yet.')).toBeVisible();
   });
 
+  test('should say it is under way when the player goes back to a search they made before', async () => {
+    lichessSearch.finds({iris_moreau: 1552});
+    opensAs(all);
+    await friends.searchesFor('iris');
+    await friends.followButton('iris_moreau');
+    await friends.searchesFor('i');
+    await waitFor(() => expect(appAddress.shown()).toBe(searchedFor('i')));
+    lichessSearch.isUnanswered();
+
+    await friends.searchesFor('iris');
+
+    expect(await signIn.says('Searching Lichess.')).toBeVisible();
+  });
+
   test('should say nothing of the search while the list is missing', async () => {
     followedPlayers.areRefused(429);
     lichessSearch.finds({iris_moreau: 1552});
@@ -419,6 +433,37 @@ describe('searching Lichess', () => {
       'Reload the page in a minute to ask again.')).toBeVisible();
   });
 
+  test('should not ask for ratings again after Lichess did not send them', async () => {
+    lichessSearch.finds({iris_moreau: 1552, otto_fern: 1420});
+    lichessSearch.ratingsAreRefused(500);
+    opensAs(all);
+    await friends.searchesFor('iris');
+    await signIn.says('Lichess did not answer, so the ratings of the players found may be missing here. ' +
+      'Reload the page in a minute to ask again.');
+    const asked = lichessSearch.ratingsAreAskedFor();
+
+    await friends.searchesFor('otto');
+
+    await waitFor(async () => expect(await friends.now('otto_fern')).toBe('offline'));
+    expect(asked).toEqual([]);
+  });
+
+  test('should keep the ratings it has when the player goes back to a search', async () => {
+    lichessSearch.finds({iris_moreau: 1552, otto_fern: 1420, vera_petrov: 1300});
+    opensAs(all);
+    await friends.searchesFor('iris');
+    await waitFor(async () => expect(await friends.rapid('iris_moreau')).toBe('1552'));
+    await friends.searchesFor('otto');
+    await waitFor(async () => expect(await friends.rapid('otto_fern')).toBe('1420'));
+    const asked = lichessSearch.ratingsAreAskedFor();
+
+    await friends.searchesFor('iris');
+    await friends.followButton('iris_moreau');
+    await friends.searchesFor('vera');
+
+    await waitFor(() => expect(asked).toEqual(['vera_petrov']));
+  });
+
   test('should say nothing of missing ratings once nobody found is showing', async () => {
     const missing = 'Lichess did not answer, so the ratings of the players found may be missing here. ' +
       'Reload the page in a minute to ask again.';
@@ -449,6 +494,52 @@ describe('searching Lichess', () => {
     await friends.searchesFor('iri');
 
     expect(await signIn.says(silent)).toBeVisible();
+  });
+});
+
+describe('coming back to a search after leaving the Friends tab', () => {
+  const missingRatings = 'Lichess did not answer, so the ratings of the players found may be missing here. ' +
+    'Reload the page in a minute to ask again.';
+
+  const leavesAndComesBack = async () => {
+    await friends.opens('Games');
+    await appAddress.back();
+  };
+
+  test('should rate the players found afresh', async () => {
+    lichessSearch.finds({iris_moreau: 1552});
+    comesFromHome(searchedFor('iris'));
+    await waitFor(async () => expect(await friends.rapid('iris_moreau')).toBe('1552'));
+    lichessSearch.finds({iris_moreau: 1600});
+
+    await leavesAndComesBack();
+
+    await waitFor(async () => expect(await friends.rapid('iris_moreau')).toBe('1600'));
+  });
+
+  test('should ask again for the ratings Lichess did not send', async () => {
+    lichessSearch.finds({iris_moreau: 1552});
+    lichessSearch.ratingsAreRefusedOnce(500);
+    comesFromHome(searchedFor('iris'));
+    await signIn.says(missingRatings);
+
+    await leavesAndComesBack();
+
+    await waitFor(async () => expect(await friends.rapid('iris_moreau')).toBe('1552'));
+    expect(signIn.saysIfAny(missingRatings)).toBeNull();
+  });
+
+  test('should offer nobody while the list is asked for again', async () => {
+    followedPlayers.areCutShort([followedPlayers.someone('marco_egret')]);
+    lichessSearch.finds({iris_moreau: 1552});
+    comesFromHome(searchedFor('iris'));
+    await friends.followButton('iris_moreau');
+    const list = followedPlayers.areHeld();
+
+    await leavesAndComesBack();
+
+    await list.next();
+    expect(friends.offered()).toEqual([]);
   });
 });
 
@@ -489,6 +580,97 @@ describe('following a player found on Lichess', () => {
     expect(asked).toEqual(['iris_moreau']);
   });
 
+  test('should no longer be said once the player types again', async () => {
+    lichessSearch.letsPlayerFollow();
+    opensOnIris();
+    await friends.follows('iris_moreau');
+    await signIn.says('You now follow iris_moreau.');
+
+    await friends.keepsTyping('o');
+
+    expect(signIn.saysIfAny('You now follow iris_moreau.')).toBeNull();
+  });
+
+  test('should no longer be said once the player has left the tab', async () => {
+    lichessSearch.letsPlayerFollow();
+    opensOnIris();
+    await friends.follows('iris_moreau');
+    await signIn.says('You now follow iris_moreau.');
+    await friends.opens('Games');
+
+    await friends.opens('Friends');
+
+    await friends.row('iris_moreau');
+    expect(signIn.saysIfAny('You now follow iris_moreau.')).toBeNull();
+  });
+
+  test('should leave the focus where it is when the player comes back to the tab', async () => {
+    lichessSearch.letsPlayerFollow();
+    opensOnIris();
+    await friends.follows('iris_moreau');
+    await waitFor(async () => expect(await friends.field()).toHaveFocus());
+    await friends.opens('Games');
+
+    await friends.opens('Friends');
+
+    expect(await friends.field()).not.toHaveFocus();
+  });
+
+  test('should put them in the list and say nothing when Lichess answers after the player left the tab', async () => {
+    const follow = lichessSearch.holdsFollow();
+    opensOnIris();
+    await friends.follows('iris_moreau');
+    await friends.opens('Games');
+    follow.lets();
+
+    await friends.opens('Friends');
+
+    expect(await friends.row('iris_moreau')).toBeVisible();
+    expect(signIn.saysIfAny('You now follow iris_moreau.')).toBeNull();
+  });
+
+  test('should list them once when Lichess’s list has them before the follow is answered', async () => {
+    const follow = lichessSearch.holdsFollow();
+    followedPlayers.areCutShort([followedPlayers.someone('marco_egret')]);
+    opensOnIris();
+    await friends.follows('iris_moreau');
+    await friends.opens('Games');
+    followedPlayers.areAt([followedPlayers.someone('marco_egret'), followedPlayers.someone('iris_moreau')]);
+    await friends.opens('Friends');
+
+    follow.lets();
+
+    await waitFor(async () => expect(await friends.names()).toEqual(['iris_moreau', 'marco_egret']));
+  });
+
+  test('should leave a list Lichess cut short as one that may be missing players', async () => {
+    followedPlayers.areCutShort([followedPlayers.someone('marco_egret')]);
+    lichessSearch.letsPlayerFollow();
+    opensOnIris();
+
+    await friends.follows('iris_moreau');
+
+    await waitFor(async () => expect(await friends.names()).toEqual(['iris_moreau', 'marco_egret']));
+    expect(await signIn.says('Lichess stopped before the end of your list, so some players may be missing here. ' +
+      'Reload the page in a minute to ask again.')).toBeVisible();
+  });
+
+  test('should keep the rating they were found with once the player has left the tab', async () => {
+    lichessSearch.letsPlayerFollow();
+    opensOnIris();
+    await waitFor(async () => expect(await friends.rapid('iris_moreau')).toBe('1552'));
+    await friends.follows('iris_moreau');
+    await signIn.says('You now follow iris_moreau.');
+    await friends.opens('Games');
+    const asked = lichessSearch.ratingsAreAskedFor();
+
+    await friends.opens('Friends');
+
+    await waitFor(async () => expect(await friends.now('iris_moreau')).toBe('offline'));
+    expect(await friends.rapid('iris_moreau')).toBe('1552');
+    expect(asked).toEqual([]);
+  });
+
   test('should rate them once followed when Lichess did not rate them as found', async () => {
     lichessSearch.ratingsAreRefusedOnce(500);
     lichessSearch.letsPlayerFollow();
@@ -501,7 +683,7 @@ describe('following a player found on Lichess', () => {
     await waitFor(async () => expect(await friends.rapid('iris_moreau')).toBe('1552'));
   });
 
-  test('should not ask Lichess to rate them once the player leaves the tab', async () => {
+  test('should ask Lichess to rate them only once the player is back on the tab', async () => {
     lichessSearch.ratingsAreRefused(500);
     lichessSearch.letsPlayerFollow();
     opensOnIris();
@@ -510,7 +692,10 @@ describe('following a player found on Lichess', () => {
     const asked = lichessSearch.ratingsAreAskedFor();
 
     await friends.opens('Games');
+    lichessSearch.finds({iris_moreau: 1552});
+    await friends.opens('Friends');
 
+    await waitFor(async () => expect(await friends.rapid('iris_moreau')).toBe('1552'));
     expect(asked).toEqual([]);
   });
 

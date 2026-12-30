@@ -49,11 +49,17 @@ describe('what is known of the players someone follows', () => {
 });
 
 describe('an answer to a follow', () => {
-  test('should change nothing once someone else is signed in', () => {
-    const theirs = after(friendBook.listed({listed: {friends: shown, isWhole: true}}));
+  const theirs = after(friendBook.listed({listed: {friends: shown, isWhole: true}}));
 
+  test('should change nothing once someone else is signed in', () => {
     expect(friendBook.reduce(theirs, friendBook.told(friendBook.followed({name: 'sol_reyes'}), 'Grace')))
       .toBe(theirs);
+  });
+
+  test('should change nothing once someone else is signed in when it was refused', () => {
+    expect(friendBook.reduce(
+      theirs, friendBook.told(friendBook.followRefused({name: 'sol_reyes', why: 'listFull'}), 'Grace')
+    )).toBe(theirs);
   });
 });
 

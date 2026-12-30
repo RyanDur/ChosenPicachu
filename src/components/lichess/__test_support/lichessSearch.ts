@@ -1,4 +1,4 @@
-import {http, HttpResponse} from 'msw';
+import {delay, http, HttpResponse} from 'msw';
 import {maybe} from '@ryandur/sand';
 import {environment} from '@transport';
 import {server} from '@__test_support/server';
@@ -84,6 +84,7 @@ export const lichessSearch = {
   holdsFollow,
   finds,
   hasClosed,
+  isUnanswered: (): void => server.use(http.get(search, () => delay('infinite'))),
   isRefused: (status: number): void => server.use(http.get(search, refusing(status))),
   ratingsAreRefused: (status: number): void => server.use(http.post(players, refusing(status))),
   ratingsAreAskedFor,

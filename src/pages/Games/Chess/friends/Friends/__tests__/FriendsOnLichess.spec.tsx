@@ -171,6 +171,19 @@ describe('the players someone follows on Lichess', () => {
     )).toBeVisible();
   });
 
+  test('should say Lichess is being asked again when the tab is opened after it did not answer', async () => {
+    followedPlayers.areRefused(500);
+    opensAs(both);
+    await signIn.says('Lichess did not answer, so the players you follow are missing here. ' +
+      'Reload the page in a minute to ask again.');
+    await friends.opens('Games');
+    followedPlayers.areHeld();
+
+    await friends.opens('Friends');
+
+    expect(await signIn.says('Asking Lichess who you follow.')).toBeVisible();
+  });
+
   test('should say Lichess did not answer', async () => {
     followedPlayers.areRefused(500);
 
@@ -411,6 +424,32 @@ describe('which of the players someone follows are around', () => {
       .toBeVisible();
   });
 
+  test('should not be asked on the next page after Lichess did not answer', async () => {
+    followedPlayers.areAt(followedPlayers.manyOf(9));
+    followedPlayers.areNotSeen(500);
+    opensAs(both);
+    await signIn.says(`Lichess did not answer, so who is online may be missing here. ${reloadWords}`);
+    const asked = followedPlayers.areAround({});
+
+    await friends.turnsTo('Next');
+
+    await waitFor(async () => expect(await friends.lastPlayed('friend_9')).toBe('never with you'));
+    expect(asked).toEqual([]);
+  });
+
+  test('should be asked again when the tab is opened after Lichess did not answer', async () => {
+    followedPlayers.areAt([followedPlayers.someone('marco_egret')]);
+    followedPlayers.areNotSeen(500);
+    opensAs(both);
+    await signIn.says(`Lichess did not answer, so who is online may be missing here. ${reloadWords}`);
+    await friends.opens('Games');
+    followedPlayers.areAround({marco_egret: 'online'});
+
+    await friends.opens('Friends');
+
+    await waitFor(async () => expect(await friends.now('marco_egret')).toBe('online'));
+  });
+
   test('should say Lichess sent something unreadable when who is online could not be read', async () => {
     followedPlayers.areAt([followedPlayers.someone('marco_egret')]);
     followedPlayers.areSeenUnreadably();
@@ -456,6 +495,24 @@ describe('which of the players someone follows are around', () => {
     followedPlayers.areNotSeen(429);
 
     await friends.turnsTo('Next');
+
+    expect(await signIn.says(
+      `Lichess is busy, so who is online and when you last played may be missing here. ${reloadWords}`
+    )).toBeVisible();
+  });
+
+  test('should give the later reason when Lichess was silent on one visit and busy on the next', async () => {
+    followedPlayers.areAt([followedPlayers.someone('marco_egret')]);
+    followedPlayers.areNotSeen(500);
+    followedPlayers.gamesRefused(500);
+    opensAs(both);
+    await signIn.says(
+      `Lichess did not answer, so who is online and when you last played may be missing here. ${reloadWords}`
+    );
+    await friends.opens('Games');
+    followedPlayers.areNotSeen(429);
+
+    await friends.opens('Friends');
 
     expect(await signIn.says(
       `Lichess is busy, so who is online and when you last played may be missing here. ${reloadWords}`
