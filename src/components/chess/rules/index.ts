@@ -5,4 +5,4 @@ export {castlingRights} from './castlingRights';
 export {check} from './check';
 export {passing} from './passing';
 export {placement} from './placement';
-export type {OnASquare, Placement} from './placement';
+export type {BoardSquare, Placement} from './placement';

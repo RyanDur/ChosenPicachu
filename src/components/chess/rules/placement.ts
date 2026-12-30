@@ -6,7 +6,7 @@ import {Move} from '../move';
 
 export type Placement = ReadonlyMap<Square, Piece>;
 
-export type OnASquare = {
+export type BoardSquare = {
   named: () => string;
   whenOccupied: <T>(draw: (piece: Piece) => T) => T | null;
 };
@@ -28,7 +28,7 @@ const pieceOn = (placed: Placement, square: Square): Maybe<Piece> => maybe(place
 const startsOn = ({side, kind}: Piece, square: Square): boolean =>
   pieceOn(starting, square).map(first => first.side === side && first.kind === kind).orElse(false);
 
-const on = (placed: Placement, square: Square): OnASquare => {
+const on = (placed: Placement, square: Square): BoardSquare => {
   const standing = pieceOn(placed, square);
   return {
     named: () => `${square}, ${standing.map(pieces.named).orElse('empty')}`,

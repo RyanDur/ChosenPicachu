@@ -4,7 +4,7 @@ import {pieces} from '../pieces';
 import {Move} from '../move';
 import {placement, castlingRights, passing, arbiter, Standing} from '../rules';
 
-type Seen = {readonly standing: Standing; readonly positions: readonly string[]};
+type PositionHistory = {readonly standing: Standing; readonly positions: readonly string[]};
 
 const squareTakenInPassing = (standing: Standing): Maybe<Square> => {
   const {placed, moves} = standing;
@@ -28,13 +28,13 @@ const after = ({placed, moves, turn}: Standing, move: Move): Standing =>
 
 const start: Standing = {placed: placement.starting, moves: [], turn: 'white'};
 
-const seenAfter = ({standing, positions: before}: Seen, move: Move): Seen => {
+const historyAfter = ({standing, positions: before}: PositionHistory, move: Move): PositionHistory => {
   const now = after(standing, move);
   return {standing: now, positions: [...before, described(now)]};
 };
 
 const timesSeen = (moves: readonly Move[]): number => {
-  const {standing, positions: all} = moves.reduce(seenAfter, {standing: start, positions: [described(start)]});
+  const {standing, positions: all} = moves.reduce(historyAfter, {standing: start, positions: [described(start)]});
   const now = described(standing);
   return all.filter(position => position === now).length;
 };

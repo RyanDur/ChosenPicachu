@@ -203,7 +203,7 @@ describe('an open game on the clock', () => {
     bothMoveOnce();
     const {lastHappening, moves} = open.state.played;
 
-    open.dispatch(game.playedElsewhere({soFar: {moves: [...moves]}}));
+    open.dispatch(game.playedElsewhere({record: {moves: [...moves]}}));
 
     expect(open.state.played.lastHappening).toBe(lastHappening);
   });

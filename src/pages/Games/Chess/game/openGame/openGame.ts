@@ -1,7 +1,7 @@
 import {has, maybe, not, Result} from '@ryandur/sand';
 import {reducers, Middleware, store, Store} from '@components/store';
 import {unions} from '@components/unions';
-import {game, Game, GameAction, Move, SoFar} from '@components/chess';
+import {game, Game, GameAction, Move, GameRecord} from '@components/chess';
 import {TimeLeft} from '@components/chess/clock';
 import {GameActionFailure} from '@components/lichess';
 import {NotKept} from '../../keptGames';
@@ -31,7 +31,9 @@ export type OpenGame = {
 type Opening = {
   readonly opened: Game;
   readonly isKept: boolean;
-  readonly keep: (played: SoFar & {readonly timeLeft?: TimeLeft; readonly everKept: boolean}) => Result<void, NotKept>;
+  readonly keep: (
+    played: GameRecord & {readonly timeLeft?: TimeLeft; readonly everKept: boolean}
+  ) => Result<void, NotKept>;
   readonly clock?: GameClock;
   readonly now?: () => number;
   readonly plays?: (move: Move) => Result.Async<void, GameActionFailure>;
@@ -107,29 +109,29 @@ const withTheMoveOut = ({played: {moves: after}}: OpenGame, open: OpenGame): Ope
 const playedOnLichess = (open: OpenGame, action: GameAction): OpenGame =>
   withTheMoveOut(open, playedOn(open, action));
 
-const endedWhereItStands = (open: OpenGame, {ending}: SoFar): OpenGame => has(open.played.ending)
+const endedWhereItStands = (open: OpenGame, {ending}: GameRecord): OpenGame => has(open.played.ending)
   ? open
   : maybe(ending).map(reached => playedOn(open, game.ended({ending: reached}))).orElse(open);
 
-const broughtUpTo = (open: OpenGame, soFar: SoFar): OpenGame => {
-  const stillOut = not(has(soFar.ending))
-    && maybe(open.out).map(({after}) => game.areSameMoves(after, soFar.moves)).orElse(false);
+const broughtUpTo = (open: OpenGame, record: GameRecord): OpenGame => {
+  const stillOut = not(has(record.ending))
+    && maybe(open.out).map(({after}) => game.areSameMoves(after, record.moves)).orElse(false);
   if (stillOut) return open;
   const settled = {...open, out: undefined};
-  return game.areSameMoves(open.played.moves, soFar.moves)
-    ? endedWhereItStands(settled, soFar)
-    : playedOn(settled, game.playedOn({soFar}));
+  return game.areSameMoves(open.played.moves, record.moves)
+    ? endedWhereItStands(settled, record)
+    : playedOn(settled, game.playedOn({record}));
 };
 
 const playedInAnotherTab = (open: OpenGame, elsewhere: PlayedElsewhere): OpenGame => {
-  const {moves, ending} = elsewhere.soFar;
+  const {moves, ending} = elsewhere.record;
   const onlyKept = game.areSameMoves(open.played.moves, moves) && has(ending) === has(open.played.ending);
   return onlyKept ? open : playedOn(open, elsewhere);
 };
 
-const openedAt = (open: OpenGame, soFar: SoFar): OpenGame => {
+const openedAt = (open: OpenGame, record: GameRecord): OpenGame => {
   const {place, judge} = open.played;
-  return {...open, played: {...game.comeBackTo({...soFar, judge}), place}};
+  return {...open, played: {...game.comeBackTo({...record, judge}), place}};
 };
 
 const judgedByLichess = (open: OpenGame): OpenGame => open.played.judge === 'server'
@@ -144,23 +146,23 @@ const withDraws = (before: OpenGame, open: OpenGame, told: Draws): OpenGame => {
 };
 
 // Lichess ends every draw the same way, and an offer that stood with no move after it says which were agreed
-const endedAsAgreed = (open: OpenGame, {soFar, offered}: Followed): SoFar => {
-  const {moves, ending} = soFar;
+const endedAsAgreed = (open: OpenGame, {record, offered}: Followed): GameRecord => {
+  const {moves, ending} = record;
   const isDrawn = maybe(ending).map(({type}) => type === 'drawnWithNoReason').orElse(false);
   const isAgreed = isDrawn && game.areSameMoves(settledMoves(open), moves)
     && draws.stands(draws.heardFrom(open.draws, {offered, moves, shown: moves}));
-  return isAgreed ? {moves, ending: {type: 'drawn'}} : soFar;
+  return isAgreed ? {moves, ending: {type: 'drawn'}} : record;
 };
 
-const caughtUpWith = (found: OpenGame, soFar: SoFar): OpenGame => {
+const caughtUpWith = (found: OpenGame, record: GameRecord): OpenGame => {
   const open = judgedByLichess(found);
   const isFirst = not(open.hasHeardFromLichess) && open.played.lastHappening.type === 'started';
-  const changes = not(game.areSameMoves(open.played.moves, soFar.moves));
-  return {...(isFirst && changes ? openedAt(open, soFar) : broughtUpTo(open, soFar)), hasHeardFromLichess: true};
+  const changes = not(game.areSameMoves(open.played.moves, record.moves));
+  return {...(isFirst && changes ? openedAt(open, record) : broughtUpTo(open, record)), hasHeardFromLichess: true};
 };
 
 const followed = (found: OpenGame, heard: Followed): OpenGame => {
-  const {soFar: {moves}, offered} = heard;
+  const {record: {moves}, offered} = heard;
   const open = caughtUpWith(found, endedAsAgreed(found, heard));
   return withDraws(found, open, draws.heardFrom(open.draws, {offered, moves, shown: open.played.moves}));
 };
@@ -225,7 +227,7 @@ const reducedWith = (
 
 const reducedHere = reducedWith(playedOnTheClock, playedInAnotherTab);
 
-const reducedOnLichess = reducedWith(playedOnLichess, (open, {soFar}) => broughtUpTo(open, soFar));
+const reducedOnLichess = reducedWith(playedOnLichess, (open, {record}) => broughtUpTo(open, record));
 
 const keptNow = (action: OpenGameAction): boolean => unions.someCaseOf(action, {
   keepingTold: ({notKept}): boolean => not(has(notKept))

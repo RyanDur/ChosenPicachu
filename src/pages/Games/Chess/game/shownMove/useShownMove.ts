@@ -3,13 +3,13 @@ import {NavigationType, useLocation, useNavigation, useNavigationType} from 'rea
 import {maybe, Maybe, not} from '@ryandur/sand';
 import {useSettledCheck} from '@navigation/settled';
 import {useDecodedSearchParams} from '@navigation/searchParams';
-import {Game, GoneBack} from '@components/chess';
+import {Game, ReplayPoint} from '@components/chess';
 import {chessPlaces} from '../../chessAddress';
 import {Visit, visits} from './visits';
 
 type ShownMove = {
   readonly at: number;
-  readonly goneBack?: GoneBack;
+  readonly replayPoint?: ReplayPoint;
   readonly whenJustGoneTo: (said: string) => Maybe<string>;
   readonly goTo: GoTo;
   readonly slideTo: GoTo;
@@ -83,7 +83,7 @@ export const useShownMove = ({moves, lastHappening}: Game, ended: boolean): Show
 
   return {
     at,
-    goneBack: goneTo,
+    replayPoint: goneTo,
     whenJustGoneTo: said => maybe(goneTo).mBind(gone => maybe(gone.during === lastHappening ? gone : undefined))
       .map(({saidByTheSlider}) => saidByTheSlider || playing ? '' : said),
     goTo: move => playersGoTo(move, false),

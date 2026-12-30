@@ -3,7 +3,7 @@ import {actions, reducers} from '@components/store';
 import {unions} from '@components/unions';
 import {Square} from './squares';
 import {Piece, pieces, Promoted, Side} from './pieces';
-import {Castle, OnASquare, Placement, placement, check, arbiter, GameStanding, Refusal, Standing} from './rules';
+import {Castle, BoardSquare, Placement, placement, check, arbiter, GameStanding, Refusal, Standing} from './rules';
 import {Move} from './move';
 import {Ending, endings, Players, ToldEnding, material, positions} from './endings';
 import {Position} from './fen';
@@ -22,7 +22,7 @@ type Happening =
 
 export type Offer = 'canMove' | 'canTake' | 'none';
 
-type OnTheBoard = OnASquare & {
+type GameSquare = BoardSquare & {
   offer: () => Offer;
   promotes: () => boolean;
   isInCheck: () => boolean;
@@ -47,7 +47,7 @@ export type Reading = {
   readonly heardIn: (voice: Voice) => string;
   readonly canClaimADraw: () => boolean;
   readonly claimSaid: () => string;
-  readonly on: (square: Square) => OnTheBoard;
+  readonly on: (square: Square) => GameSquare;
 };
 
 export type Game = {
@@ -63,11 +63,11 @@ export type Game = {
 
 export type StillBoard = {readonly position: Position; readonly ended: Maybe<Ending>};
 
-export type SoFar = Pick<Game, 'moves' | 'ending'>;
+export type GameRecord = Pick<Game, 'moves' | 'ending'>;
 
-type Opened = SoFar & Pick<Game, 'judge'>;
+type JudgedRecord = GameRecord & Pick<Game, 'judge'>;
 
-export type GoneBack = {readonly upTo: number; readonly steppedForward: boolean};
+export type ReplayPoint = {readonly upTo: number; readonly steppedForward: boolean};
 
 type PlaceMoved = {readonly type: 'placeMoved'; readonly to: Square};
 type Pressed = {readonly type: 'pressed'; readonly square: Square};
@@ -78,8 +78,8 @@ type Became = {readonly type: 'became'; readonly kind: Promoted};
 type LetGo = {readonly type: 'letGo'};
 type TurnedAway = {readonly type: 'turnedAway'; readonly square: Square; readonly refusal: Refusal};
 type Ended = {readonly type: 'ended'; readonly ending: ToldEnding};
-type PlayedElsewhere = {readonly type: 'playedElsewhere'; readonly soFar: SoFar};
-type PlayedOn = {readonly type: 'playedOn'; readonly soFar: SoFar};
+type PlayedElsewhere = {readonly type: 'playedElsewhere'; readonly record: GameRecord};
+type PlayedOn = {readonly type: 'playedOn'; readonly record: GameRecord};
 type SentBack = {readonly type: 'sentBack'; readonly moves: readonly Move[]; readonly because: string};
 type Explained = {readonly type: 'explained'; readonly because: string};
 type StandingTold = {readonly type: 'standingTold'};
@@ -111,12 +111,12 @@ const standingTold = change('standingTold');
 const slid = change('slid');
 const sentBack = change('sentBack');
 
-const comeBackTo = ({moves, ending, judge}: Opened): Game => {
+const comeBackTo = ({moves, ending, judge}: JudgedRecord): Game => {
   const place = maybe(moves[moves.length - 1]).map(({to}) => to).orElse(start.place);
   return {...start, place, moves, ending, judge};
 };
 
-const broughtTo = ({place, judge}: Game, soFar: SoFar): Game => ({...comeBackTo({...soFar, judge}), place});
+const broughtTo = ({place, judge}: Game, record: GameRecord): Game => ({...comeBackTo({...record, judge}), place});
 
 const withNoReason = (played: Game): Game => unions.someCaseOf(played.lastHappening, {
   turnedAway: (): Game => ({...played, lastHappening: {type: 'reasonCleared'}}),
@@ -149,13 +149,13 @@ const changed = reducers.from<Game, Change>({
     ({...played, place: square, lastHappening: {type: 'turnedAway', square, refusal}}),
   ended: (played, {ending}): Game =>
     ({...played, picked: undefined, promoting: undefined, ending, lastHappening: {type: 'ended'}}),
-  playedElsewhere: (played, {soFar}): Game => ({
-    ...broughtTo(played, soFar),
-    lastHappening: {type: has(soFar.ending) ? 'ended' : 'moved'}
+  playedElsewhere: (played, {record}): Game => ({
+    ...broughtTo(played, record),
+    lastHappening: {type: has(record.ending) ? 'ended' : 'moved'}
   }),
-  playedOn: (played, {soFar}): Game => ({
-    ...broughtTo(played, soFar),
-    movedHere: soFar.moves.length > played.moves.length ? soFar.moves[soFar.moves.length - 1] : undefined,
+  playedOn: (played, {record}): Game => ({
+    ...broughtTo(played, record),
+    movedHere: record.moves.length > played.moves.length ? record.moves[record.moves.length - 1] : undefined,
     lastHappening: {type: 'moved'}
   }),
   sentBack: (played, {moves, because}): Game =>
@@ -329,13 +329,13 @@ const reason = ({lastHappening}: Game): string => unions.someCaseOf(lastHappenin
   explained: ({because}): string => because
 }).orElse('');
 
-const asItStood = (played: Game, {upTo, steppedForward}: GoneBack): Game => {
+const asItStood = (played: Game, {upTo, steppedForward}: ReplayPoint): Game => {
   const moves = played.moves.slice(0, upTo);
   return {...played, moves, movedHere: steppedForward ? moves[moves.length - 1] : undefined};
 };
 
-const read = (played: Game, goneBack?: GoneBack): Reading => {
-  const shown = maybe(goneBack).map(to => asItStood(played, to)).orElse(played);
+const read = (played: Game, replayPoint?: ReplayPoint): Reading => {
+  const shown = maybe(replayPoint).map(to => asItStood(played, to)).orElse(played);
   const standing = standingOf(shown);
   const {placed, turn: side} = standing;
   const ending = endingOf(played);
