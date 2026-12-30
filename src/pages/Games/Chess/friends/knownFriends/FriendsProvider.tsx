@@ -2,7 +2,7 @@ import {FC, PropsWithChildren, useEffect, useEffectEvent, useReducer} from 'reac
 import {useLocation} from 'react-router';
 import {has, maybe, Maybe, not, nothing, some} from '@ryandur/sand';
 import {useHydration} from '@components';
-import {usePlayer, ReadFailure} from '@components/lichess';
+import {useOtherPlayerActs, usePlayer, ReadFailure} from '@components/lichess';
 import {lichessPlayers, FriendListFailure} from '@components/lichess/otherPlayers';
 import {useDecodedSearchParams} from '@navigation/searchParams';
 import {useSettledCheck} from '@navigation/settledCheck';
@@ -34,9 +34,10 @@ const readFailureChanges: Record<ReadFailure | 'signedOut', (friend: string) => 
 };
 
 export const FriendsProvider: FC<PropsWithChildren> = ({children}) => {
+  const {signedInAs, friendsPermission} = usePlayer();
   const {
-    signedInAs, friendsPermission, listsFriends, seesFriends, lastPlayedWith, findsPlayers, ratesPlayers, followsPlayer
-  } = usePlayer();
+    listsFriends, seesFriends, lastPlayedWith, findsPlayers, ratesPlayers, followsPlayer
+  } = useOtherPlayerActs();
   const {isShown, page: pageAsked, search: written} = useFriendsPlace();
   const isPhone = useIsPhone();
   const {keep, without} = useDecodedSearchParams(chessPlaces.friendsParams);

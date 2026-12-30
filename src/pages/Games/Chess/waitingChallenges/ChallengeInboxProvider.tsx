@@ -2,7 +2,7 @@ import {FC, PropsWithChildren, useEffect, useEffectEvent, useReducer} from 'reac
 import {useNavigate} from 'react-router';
 import {has, Result} from '@ryandur/sand';
 import {useCarriedAddress} from '@navigation/searchParams';
-import {usePlayer} from '@components/lichess';
+import {useChallengeActs, usePlayer} from '@components/lichess';
 import {DeclineReason, IncomingChallenge, AnswerFailure} from '@components/lichess/challenges';
 import {chessPlaces} from '../chessAddress';
 import {ChallengeInboxContext} from './challengeInboxContext';
@@ -11,7 +11,8 @@ import {Answer, challengeInbox, ChallengeInboxChange} from './challengeInbox';
 type AnswerSender = () => Result.Async<void, AnswerFailure>;
 
 export const ChallengeInboxProvider: FC<PropsWithChildren> = ({children}) => {
-  const {signedInAs, hearsChallenges, acceptsChallenge, declinesChallenge} = usePlayer();
+  const {signedInAs} = usePlayer();
+  const {hearsChallenges, acceptsChallenge, declinesChallenge} = useChallengeActs();
   const player = signedInAs().orElse(undefined);
   const [heard, dispatch] = useReducer(challengeInbox.reduce, player, challengeInbox.initial);
   const held = challengeInbox.about(heard, player);

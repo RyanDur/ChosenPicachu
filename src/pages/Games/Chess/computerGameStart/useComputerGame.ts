@@ -1,4 +1,4 @@
-import {ComputerGameTerms, usePlayer} from '@components/lichess';
+import {ComputerGameTerms, useGameActs, usePlayer} from '@components/lichess';
 import {useKeptGames} from '../keptGames';
 import {Start, starts} from './starts';
 import {useStart} from './useStart';
@@ -9,7 +9,8 @@ type ComputerGame = {
 };
 
 export const useComputerGame = (): ComputerGame => {
-  const {signedInAs, startsComputerGame} = usePlayer();
+  const {signedInAs} = usePlayer();
+  const {startsComputerGame} = useGameActs();
   const {keep} = useKeptGames();
   const {start, dispatch} = useStart();
 

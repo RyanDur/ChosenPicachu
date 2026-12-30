@@ -1,13 +1,14 @@
 import {FC, PropsWithChildren, ReactNode, useEffect, useReducer} from 'react';
 import {not} from '@ryandur/sand';
-import {usePlayer} from '@components/lichess';
+import {useChallengeActs, usePlayer} from '@components/lichess';
 import type {ChallengeTerms} from '@components/lichess/challenges';
 import {useListedFriends} from '../friends/knownFriends';
 import {challenges} from './challenges';
 import {ChallengeContext} from './challengeContext';
 
 export const ChallengeProvider: FC<PropsWithChildren> = ({children}) => {
-  const {signedInAs, challengesFriend} = usePlayer();
+  const {signedInAs} = usePlayer();
+  const {challengesFriend} = useChallengeActs();
   const player = signedInAs().orElse(undefined);
   const {areAllKnown} = useListedFriends();
   const [challenge, dispatch] = useReducer(challenges.reduce, player, challenges.initial);

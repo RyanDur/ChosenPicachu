@@ -5,6 +5,7 @@ import {unions} from '@components/unions';
 import type {LichessBrowser} from './lichessBrowser';
 import {playerSession} from './playerSession';
 import {friendsPermission, type SignInState, type TripFailure} from './signIn';
+import {PlayerActsContext} from './playerActsContext';
 import {LichessPlayer, PlayerContext} from './playerContext';
 
 type LichessNeeds = {
@@ -50,7 +51,10 @@ export const PlayerProvider: FC<PlayerProviderProps> = ({needs, children}) => {
   useEffect(() => session.readsAgain(), [session]);
 
   const lichessPlayer = useMemo((): LichessPlayer => ({
-    ...session.acts,
+    playsMove: session.acts.playsMove,
+    resignsGame: session.acts.resignsGame,
+    agreesToDraw: session.acts.agreesToDraw,
+    declinesDraw: session.acts.declinesDraw,
     signedInAs: () => unions.someCaseOf(session.now(), {signedIn: ({who}): string => who.name}),
     friendsPermission: wanted => friendsPermission.heldIn(session.now(), wanted),
     onSignedOut: session.onSignedOut,
@@ -73,5 +77,7 @@ export const PlayerProvider: FC<PlayerProviderProps> = ({needs, children}) => {
       session.signsOutToLeave().onComplete(() => browser.location.assign(`${lichess}/logout`));
     }
   }), [browser, from, hydrated, lichess, signInState, session]);
-  return <PlayerContext.Provider value={lichessPlayer}>{children}</PlayerContext.Provider>;
+  return <PlayerContext.Provider value={lichessPlayer}>
+    <PlayerActsContext.Provider value={session.acts}>{children}</PlayerActsContext.Provider>
+  </PlayerContext.Provider>;
 };
