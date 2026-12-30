@@ -1,5 +1,5 @@
 import {FC, Fragment, useId} from 'react';
-import {PartLink} from '@pages/Demos/ZIndex';
+import {PartLink} from '@pages/Demos/ZIndex/partLinks';
 import './UserRequest.css';
 
 const clues: [string, string][] = [

@@ -3,7 +3,7 @@ import {PartSection, PartBody, CurrentPartContext, PartOpening} from '@pages/Dem
 import {PartFoot} from '@pages/Demos/part/PartFoot';
 import {TabLink} from '@pages/Demos/TabLink';
 import {Tabs} from '@pages/Demos/tab';
-import {PartTermLink} from '@pages/Demos/ZIndex';
+import {PartTermLink} from '@pages/Demos/ZIndex/partLinks';
 import {Exhibit} from '@pages/Demos/Exhibit';
 import {chartsBook, chartsBookPlace} from '../partPages';
 import {ChartDesk} from '../ChartDesk';

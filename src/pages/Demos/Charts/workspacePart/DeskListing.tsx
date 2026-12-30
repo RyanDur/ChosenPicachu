@@ -8,7 +8,7 @@ import {DemoLink} from '@pages/Demos/DemoLink';
 import {maybeTaughtAt} from '../partPages';
 import {pieceRuns} from '../pieceRuns';
 import periodMenuSource from '../PeriodMenu/PeriodMenu.tsx?sample';
-import {PartLink} from '@pages/Demos/ZIndex';
+import {PartLink} from '@pages/Demos/ZIndex/partLinks';
 import {ClassGloss} from '@pages/Demos/Accordions';
 
 const runsOnEveryDraw = 'Runs each time the page is drawn.';

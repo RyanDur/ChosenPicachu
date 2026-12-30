@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {repository} from '@navigation';
 import {MomentLink, recordAddress} from '@pages/Record';
-import {PartLink} from '@pages/Demos/ZIndex';
+import {PartLink} from '@pages/Demos/ZIndex/partLinks';
 import {MdnLink} from '@components/MdnLink';
 import {LandmarkMap} from './LandmarkMap';
 import {AttachmentCarve, HeaderCellCarve} from './tableCarves';

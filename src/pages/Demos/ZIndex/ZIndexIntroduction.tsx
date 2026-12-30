@@ -3,7 +3,7 @@ import {TabLink} from '@pages/Demos/TabLink';
 import {Tabs} from '@pages/Demos/tab';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {accordionParts} from '@pages/Demos/Accordions/partPages';
-import {PartLink} from './PartLink';
+import {PartLink} from './partLinks';
 import {zIndexParts} from './partPages';
 
 const popoverPart = zIndexParts.told('why-the-popover-wins').ordinal;
