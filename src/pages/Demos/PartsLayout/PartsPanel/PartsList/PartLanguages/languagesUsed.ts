@@ -1,4 +1,4 @@
-import type {Language} from '../../../partsListed';
+import type {Language} from '../../../partsIndex';
 
 const drawn: readonly Language[] = ['HTML', 'CSS', 'JavaScript'];
 

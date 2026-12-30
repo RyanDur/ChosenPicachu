@@ -1,11 +1,11 @@
 import {FC} from 'react';
 import {has} from '@ryandur/sand';
 import {languagesUsed} from './languagesUsed';
-import {useListedEntry} from '../useListedEntry';
+import {usePartsEntry} from '../usePartsEntry';
 import './PartLanguages.css';
 
 export const PartLanguages: FC = () => {
-  const {languages} = useListedEntry();
+  const {languages} = usePartsEntry();
   return has(languages) && <>
     <p className="off-screen">{languagesUsed.spoken(languages)}</p>
     <ul className="part-languages caption" aria-hidden="true">
