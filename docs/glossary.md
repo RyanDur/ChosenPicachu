@@ -43,3 +43,6 @@ A word goes here when someone has mistaken it, or when a rename retires it. The 
 | reached | Chess club | `replay point`, for the move a game is replayed to. |
 | report | Tables | `facts`, for what is known of the vanilla frame and of its trades. A report there is the move report, which a screen reader announces. |
 | in passing | Chess | `enPassant`, for the capture. The page still says “in passing” to the reader. |
+| last move | Shell | `last history step`, for the last push or pop, which a replace leaves as it was. A last move in Chess is the move last played. |
+| modifiers | Parts | `modifier keys`, for Alt, Control and Meta held with another key. A modifier in Practice is BEM's. |
+| unconfigured | Transport | `emptyEnvironment`, for the server settings with nothing set. |
