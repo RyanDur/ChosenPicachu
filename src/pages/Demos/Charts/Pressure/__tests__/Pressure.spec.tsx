@@ -1,6 +1,6 @@
 import {render, waitFor} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
-import {feedIsSubscribed, broadcast, listeningFeed, tradeFrame} from '@components/market/__test_support';
+import {standInFeed, feedFrames} from '@components/market/__test_support';
 import {LiveMarket} from '@pages/Demos/LiveMarket';
 import {format} from 'date-fns';
 import {pressureShapes} from '@pages/Demos/Charts/Pressure/pressureShapes';
@@ -38,21 +38,21 @@ describe('pressure', () => {
   });
 
   test('the card counts the minutes on show in the plural', async () => {
-    const feed = await listeningFeed();
+    const feed = await standInFeed.listens();
     render(<TestApp at="/" feed={feed}><LiveMarket><Pressure/></LiveMarket></TestApp>);
-    await feedIsSubscribed(feed);
+    await standInFeed.waitsForASubscriber(feed);
 
-    broadcast(feed, [tradeFrame(65001, now, '2', 'bought'), tradeFrame(65002, now + 60000, '1', 'sold')]);
+    standInFeed.broadcast(feed, [feedFrames.trade(65001, now, '2', 'bought'), feedFrames.trade(65002, now + 60000, '1', 'sold')]);
 
     await waitFor(() => expect(chartDesk.chart('Pressure')).toHaveTextContent('2 minutes · up to the last 1,500 trades'));
   });
 
   test('the card bars the sides around the midline', async () => {
-    const feed = await listeningFeed();
+    const feed = await standInFeed.listens();
     render(<TestApp at="/" feed={feed}><LiveMarket><Pressure/></LiveMarket></TestApp>);
-    await feedIsSubscribed(feed);
+    await standInFeed.waitsForASubscriber(feed);
 
-    broadcast(feed, [tradeFrame(65001, now, '2', 'bought'), tradeFrame(65002, now + 1000, '1', 'sold')]);
+    standInFeed.broadcast(feed, [feedFrames.trade(65001, now, '2', 'bought'), feedFrames.trade(65002, now + 1000, '1', 'sold')]);
 
     const card = chartDesk.chart('Pressure');
     await waitFor(() => expect(card).toHaveTextContent('1 minute · up to the last 1,500 trades'));
@@ -70,18 +70,18 @@ describe('pressure', () => {
   });
 
   test('an empty stream leaves the card waiting, not broken', async () => {
-    const feed = await listeningFeed();
+    const feed = await standInFeed.listens();
     render(<TestApp at="/" feed={feed}><LiveMarket><Pressure/></LiveMarket></TestApp>);
-    await feedIsSubscribed(feed);
+    await standInFeed.waitsForASubscriber(feed);
 
     const card = chartDesk.chart('Pressure');
     expect(card).toHaveTextContent('waiting for the first trade');
   });
 
   test('an empty stream draws no scale beside the empty chart', async () => {
-    const feed = await listeningFeed();
+    const feed = await standInFeed.listens();
     render(<TestApp at="/" feed={feed}><LiveMarket><Pressure/></LiveMarket></TestApp>);
-    await feedIsSubscribed(feed);
+    await standInFeed.waitsForASubscriber(feed);
 
     expect(chartDesk.chart('Pressure')).not.toHaveTextContent('BTC');
   });
@@ -89,11 +89,11 @@ describe('pressure', () => {
   test('the hour chart marks the time every ten minutes', async () => {
     const onTheTen = 1700000400000;
     const minute = 60000;
-    const feed = await listeningFeed();
+    const feed = await standInFeed.listens();
     render(<TestApp at="/" feed={feed}><LiveMarket><Pressure/></LiveMarket></TestApp>);
-    await feedIsSubscribed(feed);
+    await standInFeed.waitsForASubscriber(feed);
 
-    broadcast(feed, Array.from({length: 21}, (_, step) => tradeFrame(65001 + step, onTheTen + step * minute, '1', 'bought')));
+    standInFeed.broadcast(feed, Array.from({length: 21}, (_, step) => feedFrames.trade(65001 + step, onTheTen + step * minute, '1', 'bought')));
 
     await waitFor(() => expect(chartDesk.ticksOn('Pressure'))
       .toEqual([0, 10, 20].map(minutes => format(onTheTen + minutes * minute, 'HH:mm'))));
@@ -102,13 +102,13 @@ describe('pressure', () => {
   test('the pressure chart leaves behind the minutes from before a gap in the trades', async () => {
     const minute = 60000;
     const afterTheGap = now + 8 * 60 * minute;
-    const feed = await listeningFeed();
+    const feed = await standInFeed.listens();
     render(<TestApp at="/" feed={feed}><LiveMarket><Pressure/></LiveMarket></TestApp>);
-    await feedIsSubscribed(feed);
+    await standInFeed.waitsForASubscriber(feed);
 
-    broadcast(feed, [
-      ...Array.from({length: 30}, (_, step) => tradeFrame(66001 + step, now + step * minute, '1', 'bought')),
-      ...Array.from({length: 30}, (_, step) => tradeFrame(66101 + step, afterTheGap + step * minute, '1', 'bought'))
+    standInFeed.broadcast(feed, [
+      ...Array.from({length: 30}, (_, step) => feedFrames.trade(66001 + step, now + step * minute, '1', 'bought')),
+      ...Array.from({length: 30}, (_, step) => feedFrames.trade(66101 + step, afterTheGap + step * minute, '1', 'bought'))
     ]);
 
     expect(await chartDesk.findOnChart('Pressure', '30 minutes · up to the last 1,500 trades')).toBeVisible();

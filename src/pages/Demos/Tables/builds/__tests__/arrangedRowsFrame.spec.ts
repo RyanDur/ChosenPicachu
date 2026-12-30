@@ -1,8 +1,6 @@
 import {waitFor} from '@testing-library/react';
 import {blurFocusOnMoves} from '@__test_support/blurFocusOnMoves';
-import {
-  feedIsSubscribed, broadcast, hangUpEveryFeed, listeningFeed, tradeFrame
-} from '@components/market/__test_support';
+import {standInFeed, feedFrames} from '@components/market/__test_support';
 import {vanillaFrame} from '../../frame/__test_support';
 import {rowsMovedMessage} from '../../rowOrder';
 import arrangedRowsHtml from '../ArrangedRowsTable/vanilla/arranged-rows-table.html?raw';
@@ -22,7 +20,7 @@ describe('the arranged rows frame', () => {
   afterEach(() => {
     window.removeEventListener('message', hearing);
     document.body.innerHTML = '';
-    hangUpEveryFeed();
+    standInFeed.hangUpAll();
   });
 
   test('should move a row one place up on the up arrow, and keep the focus on its grip', async () => {
@@ -45,12 +43,12 @@ describe('the arranged rows frame', () => {
   });
 
   test('should keep a moved row where the reader put it when a trade arrives', async () => {
-    const feed = await listeningFeed();
+    const feed = await standInFeed.listens();
     vanillaFrame.standAs(arrangedRowsHtml, arrangedRowsBoot.into, {feed});
-    await feedIsSubscribed(feed);
+    await standInFeed.waitsForASubscriber(feed);
     await vanillaFrame.moveRowByKey(5, '{ArrowUp}');
 
-    broadcast(feed, [tradeFrame(100)]);
+    standInFeed.broadcast(feed, [feedFrames.trade(100)]);
 
     await waitFor(() => expect(vanillaFrame.numberIn('session', 'trades')).toBe('1'));
     expect(vanillaFrame.lookbackNames()).toEqual(['this minute', 'last 5 minutes', 'last 15 minutes', 'session', 'this hour']);

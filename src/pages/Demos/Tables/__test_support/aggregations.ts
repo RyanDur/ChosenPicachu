@@ -3,7 +3,7 @@ import {screen, waitFor, within} from '@testing-library/react';
 import {computeAccessibleName} from 'dom-accessibility-api';
 import userEvent from '@testing-library/user-event';
 import {dragSortableTable} from '@components/DragSortableTable/__test_support';
-import {broadcast, Feed, feedIsSubscribed} from '@components/market/__test_support';
+import {standInFeed, Feed} from '@components/market/__test_support';
 import {Hand, hand} from './hand';
 import {sortMenu} from '@components/DragSortableTable/__test_support/sortMenu';
 import {tickedCell} from './tickedCell';
@@ -26,9 +26,9 @@ const cellOf = (lookback: string, measure: string): HTMLElement => {
 const tradesIn = (lookback: string): string => tickedCell.numberIn(cellOf(lookback, 'trades').textContent ?? '');
 
 const afterItsFirstTrade = async (feed: Feed, trade: string): Promise<void> => {
-  await feedIsSubscribed(feed);
+  await standInFeed.waitsForASubscriber(feed);
   await arrived();
-  broadcast(feed, [trade]);
+  standInFeed.broadcast(feed, [trade]);
   await waitFor(() => {
     if (tradesIn('this minute') !== '1') {
       throw new Error('the first trade has not reached this minute');

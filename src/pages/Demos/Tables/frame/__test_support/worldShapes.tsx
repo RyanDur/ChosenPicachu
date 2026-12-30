@@ -3,7 +3,7 @@ import {onTestFinished} from 'vitest';
 import {render, screen} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {standInTradeHistory} from '@__test_support/standInTradeHistory';
-import {hangUpEveryFeed} from '@components/market/__test_support';
+import {standInFeed} from '@components/market/__test_support';
 import {LiveMarket} from '@pages/Demos/LiveMarket';
 import {tableShape} from './tableShape';
 import {vanillaFrame} from './vanillaFrame';
@@ -19,7 +19,7 @@ const shapesOf = async (
 ): Promise<{react: Shape; vanilla: Shape}> => {
   onTestFinished(() => {
     document.body.innerHTML = '';
-    hangUpEveryFeed();
+    standInFeed.hangUpAll();
   });
   standInTradeHistory.keepsQuiet();
   const {unmount} = render(<TestApp at="/"><LiveMarket>{build}</LiveMarket></TestApp>);

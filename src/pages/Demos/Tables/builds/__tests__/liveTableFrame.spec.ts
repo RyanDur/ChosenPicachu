@@ -1,9 +1,7 @@
 import {waitFor} from '@testing-library/react';
 import {environment} from '@transport';
 import {standInTradeHistory} from '@__test_support/standInTradeHistory';
-import {
-  feedIsSubscribed, recentTradesNewestFirst, broadcast, Feed, hangUp, hangUpEveryFeed, listeningFeed, tradeFrame
-} from '@components/market/__test_support';
+import {standInFeed, tradeHistoryRows, Feed, feedFrames} from '@components/market/__test_support';
 import liveHtml from '../LiveTable/vanilla/live-table.html?raw';
 import {liveFill} from '../LiveTable/vanilla';
 import {stillTable} from '../StillTable/__test_support/stillTable';
@@ -14,22 +12,22 @@ const now = 1700000000000;
 const refusal = 'The market didn’t answer. Reload to try again.';
 
 const standStreaming = async (feedSettings = environment, html = liveHtml): Promise<Feed> => {
-  const feed = await listeningFeed();
+  const feed = await standInFeed.listens();
   document.body.innerHTML = html;
   liveFill.into(document, {...feedSettings, tradeFeed: feed.url});
-  await feedIsSubscribed(feed);
+  await standInFeed.waitsForASubscriber(feed);
   return feed;
 };
 
 const aTradeIsCounted = async (feed: Feed): Promise<void> => {
-  broadcast(feed, [tradeFrame(50001, now - 1000, '0.10', 'bought')]);
+  standInFeed.broadcast(feed, [feedFrames.trade(50001, now - 1000, '0.10', 'bought')]);
   await waitFor(() => expect(tickedCell.numberIn(stillTable.numberAt('this minute', 'trades'))).toBe('1'));
 };
 
 describe('the live frame', () => {
   afterEach(() => {
     document.body.innerHTML = '';
-    hangUpEveryFeed();
+    standInFeed.hangUpAll();
   });
 
   test('stands in a region named for it', async () => {
@@ -49,7 +47,7 @@ describe('the live frame', () => {
   });
 
   test('fills its numbers from the market’s recent trades, and stops saying it is busy', async () => {
-    standInTradeHistory.answers(recentTradesNewestFirst);
+    standInTradeHistory.answers(tradeHistoryRows);
     await standStreaming();
 
     await waitFor(() => expect(stillTable.numbersOf('this hour').map(tickedCell.numberIn))
@@ -63,7 +61,7 @@ describe('the live frame', () => {
     const table = await stillTable.found();
     await waitFor(() => expect(table).toHaveAttribute('aria-busy', 'false'));
 
-    broadcast(feed, [tradeFrame(50001, now, '0.10', 'bought')]);
+    standInFeed.broadcast(feed, [feedFrames.trade(50001, now, '0.10', 'bought')]);
 
     await waitFor(() => expect(stillTable.numbersOf('this minute').map(tickedCell.numberIn))
       .toEqual(['1', '1', '0', '0.10', '$50,001.00', '+$0.00']));
@@ -74,7 +72,7 @@ describe('the live frame', () => {
     const feed = await standStreaming();
     await aTradeIsCounted(feed);
 
-    broadcast(feed, [tradeFrame(50002, now, '0.10', 'bought')]);
+    standInFeed.broadcast(feed, [feedFrames.trade(50002, now, '0.10', 'bought')]);
 
     await waitFor(() => expect(tickedCell.heardIn(stillTable.cellAt('this minute', 'trades'))).toBe('up'));
   });
@@ -90,7 +88,7 @@ describe('the live frame', () => {
     standInTradeHistory.answers([]);
     const feed = await standStreaming();
 
-    hangUp(feed);
+    standInFeed.hangUp(feed);
 
     await waitFor(() => expect(stillTable.lineUnder()).toHaveTextContent('The feed stopped. Reload to try again.'));
   });
@@ -101,7 +99,7 @@ describe('the live frame', () => {
     const table = await stillTable.found();
     await waitFor(() => expect(table).toHaveAttribute('aria-busy', 'false'));
 
-    broadcast(feed, [tradeFrame(50001, now, '0.10', 'bought')]);
+    standInFeed.broadcast(feed, [feedFrames.trade(50001, now, '0.10', 'bought')]);
 
     await waitFor(() => expect(stillTable.numbersOf('this hour').map(tickedCell.numberIn))
       .toEqual(['1', '1', '0', '0.10', '$50,001.00', '+$0.00']));
@@ -115,14 +113,14 @@ describe('the live frame', () => {
     const said = status.firstChild;
 
     await aTradeIsCounted(feed);
-    broadcast(feed, [tradeFrame(50002, now, '0.10', 'bought')]);
+    standInFeed.broadcast(feed, [feedFrames.trade(50002, now, '0.10', 'bought')]);
     await waitFor(() => expect(tickedCell.numberIn(stillTable.numberAt('this minute', 'trades'))).toBe('2'));
 
     expect(status.firstChild).toBe(said);
   });
 
   test('says nothing of the market when it answers', async () => {
-    standInTradeHistory.answers(recentTradesNewestFirst);
+    standInTradeHistory.answers(tradeHistoryRows);
     await standStreaming();
     const table = await stillTable.found();
     await waitFor(() => expect(table).toHaveAttribute('aria-busy', 'false'));
@@ -133,7 +131,7 @@ describe('the live frame', () => {
   test('with no recent past to ask, counts the trades that stream in without waiting, and says nothing', async () => {
     const feed = await standStreaming({...environment, tradeHistory: ''});
 
-    broadcast(feed, [tradeFrame(50001, now, '0.10', 'bought')]);
+    standInFeed.broadcast(feed, [feedFrames.trade(50001, now, '0.10', 'bought')]);
 
     await waitFor(() => expect(stillTable.numbersOf('this hour').map(tickedCell.numberIn))
       .toEqual(['1', '1', '0', '0.10', '$50,001.00', '+$0.00']));
@@ -183,7 +181,7 @@ describe('the live frame', () => {
       standInTradeHistory.answers([]);
       const feed = await standStreaming();
 
-      broadcast(feed, [tradeFrame(50001, now - 1, '0.1', 'sold'), tradeFrame(50002, now, '0.2', 'bought')]);
+      standInFeed.broadcast(feed, [feedFrames.trade(50001, now - 1, '0.1', 'sold'), feedFrames.trade(50002, now, '0.2', 'bought')]);
 
       await waitFor(() => expect(postedFacts).toContainEqual(
         expect.objectContaining({delivered: {tradeCount: 2, newest: {takerSide: 'buy', size: 0.2}}})));
@@ -193,7 +191,7 @@ describe('the live frame', () => {
       standInTradeHistory.answers([]);
       const feed = await standStreaming();
 
-      broadcast(feed, [tradeFrame(50001, now - 1, '0.1', 'sold'), tradeFrame(50002, now, '0.2', 'bought')]);
+      standInFeed.broadcast(feed, [feedFrames.trade(50001, now - 1, '0.1', 'sold'), feedFrames.trade(50002, now, '0.2', 'bought')]);
 
       await waitFor(() => expect(postedFacts).toContainEqual(expect.objectContaining({held: 2})));
     });

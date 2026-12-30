@@ -5,9 +5,7 @@ import {freshBrowser} from '@__test_support/freshBrowser';
 import {standInTradeHistory} from '@__test_support/standInTradeHistory';
 import {demosAt} from '@pages/Demos/__test_support';
 import {partFoot} from '@pages/Demos/part/PartFoot/__test_support/partFoot';
-import {
-  feedIsSubscribed, broadcast, listeningFeed, tradeFrame, recentTradesNewestFirst
-} from '@components/market/__test_support';
+import {standInFeed, feedFrames, tradeHistoryRows} from '@components/market/__test_support';
 import {aggregations} from '../../../__test_support';
 
 const orderTheRows = demosAt('tables/menu', '?demos-world=react');
@@ -24,7 +22,7 @@ const filled = async (): Promise<void> => {
 };
 
 describe('the table part 8 builds', () => {
-  beforeEach(() => standInTradeHistory.answers(recentTradesNewestFirst));
+  beforeEach(() => standInTradeHistory.answers(tradeHistoryRows));
 
   test('should give every measure a sort menu, and the lookback none', async () => {
     render(<TestApp at={orderTheRows}/>);
@@ -92,7 +90,7 @@ describe('the table part 8 builds', () => {
 });
 
 describe('the ordering of the rows, as the address holds it on the part Order the rows by a measure', () => {
-  beforeEach(() => standInTradeHistory.answers(recentTradesNewestFirst));
+  beforeEach(() => standInTradeHistory.answers(tradeHistoryRows));
 
   test('should open a copied link ordered by the measure it names', async () => {
     render(<TestApp at={byVolume}/>);
@@ -175,16 +173,16 @@ describe('the ordering of the rows, as the address holds it on the part Order th
   });
 
   test('should keep its ordering, and write nothing, when a row is lifted and let go where it was', async () => {
-    const feed = await listeningFeed();
+    const feed = await standInFeed.listens();
     render(<TestApp at={byVolume} cameFrom={theTables} feed={feed}/>);
-    await feedIsSubscribed(feed);
+    await standInFeed.waitsForASubscriber(feed);
     await filled();
     const hand = aggregations.handOnGrip(1);
 
     await hand.press();
     await hand.letGo();
 
-    broadcast(feed, [tradeFrame(50003, 1700000000000, '0.0001')]);
+    standInFeed.broadcast(feed, [feedFrames.trade(50003, 1700000000000, '0.0001')]);
     await waitFor(() => expect(aggregations.tradesIn('this hour')).toBe('5'));
     expect(aggregations.header('volume')).toHaveAttribute('aria-sort', 'descending');
     expect(aggregations.lookbacks()).toEqual(mostVolumeFirst);

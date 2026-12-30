@@ -1,14 +1,14 @@
 import {TestApp} from '@__test_support/TestApp';
 import {demosPage, demosAt} from '@pages/Demos/__test_support';
 import {aggregations} from '@pages/Demos/Tables/__test_support';
-import {recentTradesNewestFirst} from '@components/market/__test_support';
+import {tradeHistoryRows} from '@components/market/__test_support';
 import {render, waitFor} from '@testing-library/react';
 import {standInTradeHistory} from '@__test_support/standInTradeHistory';
 import {dragSortableTable} from '@components/DragSortableTable/__test_support';
 
 describe('the lookbacks hydrate from history', () => {
   test('a pull of recent trades fills the lookbacks before the socket speaks', async () => {
-    standInTradeHistory.answers(recentTradesNewestFirst);
+    standInTradeHistory.answers(tradeHistoryRows);
 
     render(<TestApp at={demosAt('tables/resize')}/>);
 

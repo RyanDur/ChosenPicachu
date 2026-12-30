@@ -1,8 +1,6 @@
 import {render, waitFor} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
-import {
-  feedIsSubscribed, broadcast, hangUpEveryFeed, listeningFeed, tradeFrame
-} from '@components/market/__test_support';
+import {standInFeed, feedFrames} from '@components/market/__test_support';
 import {LiveMarket} from '@pages/Demos/LiveMarket';
 import {aggregations} from '@pages/Demos/Tables/__test_support';
 import {worldShapes, vanillaFrame} from '../../frame/__test_support';
@@ -13,7 +11,7 @@ import {orderingBoot} from '../../frame/vanilla/ordering';
 describe('the two worlds of part 9 deal the same table', () => {
   afterEach(() => {
     document.body.innerHTML = '';
-    hangUpEveryFeed();
+    standInFeed.hangUpAll();
   });
 
   test('should stand the frame markup exactly as the react table renders', async () => {
@@ -23,22 +21,22 @@ describe('the two worlds of part 9 deal the same table', () => {
   });
 
   test('should mark a ticked cell the same way in both worlds', async () => {
-    const first = tradeFrame(100);
-    const second = tradeFrame(101, 1700000001000);
-    const reactFeed = await listeningFeed();
+    const first = feedFrames.trade(100);
+    const second = feedFrames.trade(101, 1700000001000);
+    const reactFeed = await standInFeed.listens();
     const {unmount} = render(<TestApp at="/" feed={reactFeed}><LiveMarket><WidenedColumnsTable/></LiveMarket></TestApp>);
     await aggregations.afterItsFirstTrade(reactFeed, first);
-    broadcast(reactFeed, [second]);
+    standInFeed.broadcast(reactFeed, [second]);
     await waitFor(() => expect(aggregations.spokenIn('this minute', 'trades')).toBe('2 up'));
     const react = worldShapes.now();
     unmount();
 
-    const frameFeed = await listeningFeed();
+    const frameFeed = await standInFeed.listens();
     vanillaFrame.standAs(widenedColumnsHtml, orderingBoot.into, {feed: frameFeed});
-    await feedIsSubscribed(frameFeed);
-    broadcast(frameFeed, [first]);
+    await standInFeed.waitsForASubscriber(frameFeed);
+    standInFeed.broadcast(frameFeed, [first]);
     await waitFor(() => expect(vanillaFrame.cell('this minute', 'trades')).toHaveTextContent('1'));
-    broadcast(frameFeed, [second]);
+    standInFeed.broadcast(frameFeed, [second]);
     await waitFor(() => expect(vanillaFrame.markOn('this minute', 'vwap')).toBe('up'));
 
     expect(worldShapes.now()).toEqual(react);

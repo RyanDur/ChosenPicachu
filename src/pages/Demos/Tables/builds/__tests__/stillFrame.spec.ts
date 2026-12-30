@@ -2,7 +2,7 @@ import {waitFor} from '@testing-library/react';
 import {maybe} from '@ryandur/sand';
 import {environment} from '@transport';
 import {standInTradeHistory} from '@__test_support/standInTradeHistory';
-import {recentTradesNewestFirst} from '@components/market/__test_support';
+import {tradeHistoryRows} from '@components/market/__test_support';
 import stillHtml from '../StillTable/vanilla/still-table.html?raw';
 import {framedFill} from '../StillTable/vanilla';
 import {numberPressedMessage, numberSaidMessage, pressedNumber} from '../../pressedNumber';
@@ -31,7 +31,7 @@ describe('the still frame', () => {
   });
 
   test('should fill its numbers from the market’s recent trades', async () => {
-    standInTradeHistory.answers(recentTradesNewestFirst);
+    standInTradeHistory.answers(tradeHistoryRows);
     stand();
 
     await waitFor(() => expect(stillTable.numbersOf('this hour'))
@@ -65,7 +65,7 @@ describe('the still frame', () => {
       numberSaidMessage.heard(data).map(said => wordsTold.push(said.orElse('nothing')));
     };
     const standFilled = async (): Promise<void> => {
-      standInTradeHistory.answers(recentTradesNewestFirst);
+      standInTradeHistory.answers(tradeHistoryRows);
       stand();
       await waitFor(() => expect(stillTable.numberAt('this hour', 'vwap')).toBe('$50,001.93'));
     };
@@ -109,7 +109,7 @@ describe('the still frame', () => {
     });
 
     test('should not be told as pressed again when its number arrives', async () => {
-      standInTradeHistory.answers(recentTradesNewestFirst);
+      standInTradeHistory.answers(tradeHistoryRows);
       stand();
 
       await stillTable.press('this hour', 'vwap');

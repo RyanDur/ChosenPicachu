@@ -4,7 +4,7 @@ import {readingOrder} from '@__test_support/readingOrder';
 import {pageTakeover} from '@__test_support/pageTakeover';
 import {TestApp} from '@__test_support/TestApp';
 import {repository} from '@navigation';
-import {feedIsSubscribed, listeningFeed} from '@components/market/__test_support';
+import {standInFeed} from '@components/market/__test_support';
 import {chartPageAt, demosPage, demosAt} from '@pages/Demos/__test_support';
 import {partFoot} from '@pages/Demos/part/PartFoot/__test_support/partFoot';
 import {chartDesk} from '../../ChartDesk/__test_support/chartDesk';
@@ -621,7 +621,7 @@ describe('the workspace before its script runs', () => {
 
 describe('a chart part’s foot', () => {
   test('should lead back from the workspace to grouping trades into buckets', async () => {
-    const feed = await listeningFeed();
+    const feed = await standInFeed.listens();
     render(<TestApp at={chartPageAt('the-workspace')} feed={feed}/>);
     await chartDesk.findTitle('The workspace', 2);
 
@@ -631,7 +631,7 @@ describe('a chart part’s foot', () => {
   });
 
   test('should lead on from the workspace, the last part, to the tables tab', async () => {
-    const feed = await listeningFeed();
+    const feed = await standInFeed.listens();
     render(<TestApp at={chartPageAt('the-workspace')} feed={feed}/>);
     await chartDesk.findTitle('The workspace', 2);
 
@@ -643,10 +643,10 @@ describe('a chart part’s foot', () => {
 
 describe('the workspace’s doorways', () => {
   test('should take the reader through the price line doorway to the first part, building the price line and carrying the desk', async () => {
-    const feed = await listeningFeed();
+    const feed = await standInFeed.listens();
     const desk = chartPageAt('the-workspace', '?demos-charts=price,candles,pressure,pie');
     render(<TestApp at={desk} feed={feed}/>);
-    await feedIsSubscribed(feed);
+    await standInFeed.waitsForASubscriber(feed);
     await chartDesk.findChart('Price line');
 
     await chartDesk.open('Price line');
@@ -656,10 +656,10 @@ describe('the workspace’s doorways', () => {
   });
 
   test('should take the reader through the candles doorway to the first part, building the candles and carrying the desk', async () => {
-    const feed = await listeningFeed();
+    const feed = await standInFeed.listens();
     const desk = chartPageAt('the-workspace', '?demos-charts=price,candles,pressure,pie');
     render(<TestApp at={desk} feed={feed}/>);
-    await feedIsSubscribed(feed);
+    await standInFeed.waitsForASubscriber(feed);
     await chartDesk.findChart('Price line');
 
     await chartDesk.open('Candles');
@@ -669,10 +669,10 @@ describe('the workspace’s doorways', () => {
   });
 
   test('should take the reader through the pressure doorway to the first part, building the pressure and carrying the desk', async () => {
-    const feed = await listeningFeed();
+    const feed = await standInFeed.listens();
     const desk = chartPageAt('the-workspace', '?demos-charts=price,candles,pressure,pie');
     render(<TestApp at={desk} feed={feed}/>);
-    await feedIsSubscribed(feed);
+    await standInFeed.waitsForASubscriber(feed);
     await chartDesk.findChart('Price line');
 
     await chartDesk.open('Pressure');
@@ -682,10 +682,10 @@ describe('the workspace’s doorways', () => {
   });
 
   test('should take the reader through the pie doorway to the first part, building the pie and carrying the desk', async () => {
-    const feed = await listeningFeed();
+    const feed = await standInFeed.listens();
     const desk = chartPageAt('the-workspace', '?demos-charts=price,candles,pressure,pie');
     render(<TestApp at={desk} feed={feed}/>);
-    await feedIsSubscribed(feed);
+    await standInFeed.waitsForASubscriber(feed);
     await chartDesk.findChart('Price line');
 
     await chartDesk.open('Pie');

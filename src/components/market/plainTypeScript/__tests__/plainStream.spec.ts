@@ -2,7 +2,7 @@ import {ws} from 'msw';
 import {not} from '@ryandur/sand';
 import {WebSocketClientConnectionProtocol as Client} from '@mswjs/interceptors/WebSocket';
 import {server} from '@__test_support/server';
-import {instantPaints, tradeFrame} from '../../__test_support';
+import {instantPaints, feedFrames} from '../../__test_support';
 import {FeedTrouble} from '../../exchange';
 import {MarketAction} from '../../marketActions';
 import type {Paints} from '../../paints';
@@ -36,7 +36,7 @@ describe('the socket, written with TypeScript alone', () => {
   test('should tell the page the feed opened, and hand over only the trades that pass the three checks', async () => {
     coinbaseOnSubscribe(client => {
       client.send('<html lang="en">502 Bad Gateway</html>');
-      client.send(tradeFrame(100));
+      client.send(feedFrames.trade(100));
     });
 
     const {types, pricesHandedOver} = aStream();
@@ -47,7 +47,7 @@ describe('the socket, written with TypeScript alone', () => {
 
   test('should hand over the trades it holds, then tell a hang-up, when the exchange closes an open connection', async () => {
     coinbaseOnSubscribe(client => {
-      client.send(tradeFrame(100));
+      client.send(feedFrames.trade(100));
       // msw drops a message sent in the same turn as close, where a real socket delivers it first
       setTimeout(() => client.close());
     });
@@ -91,7 +91,7 @@ describe('the socket, written with TypeScript alone', () => {
   });
 
   test('should hand over nothing it holds when the page closes the connection itself', async () => {
-    coinbaseOnSubscribe(client => client.send(tradeFrame(100)));
+    coinbaseOnSubscribe(client => client.send(feedFrames.trade(100)));
     const asked: FrameRequestCallback[] = [];
     const canceled: number[] = [];
     const paintedWhenTold: Paints = {

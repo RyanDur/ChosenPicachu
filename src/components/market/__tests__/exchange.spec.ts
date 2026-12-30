@@ -3,7 +3,7 @@ import {http, HttpResponse, ws} from 'msw';
 import {WebSocketClientConnectionProtocol as Client} from '@mswjs/interceptors/WebSocket';
 import {server} from '@__test_support/server';
 import {standInAddresses} from '@__test_support/standInAddresses';
-import {instantPaints, tradeFrame} from '../__test_support';
+import {instantPaints, feedFrames} from '../__test_support';
 import {Period, periodHistory} from '../candles';
 import {FeedTrouble} from '../exchange';
 import {exchange, marketActions, marketReads, marketStore} from '..';
@@ -35,7 +35,7 @@ describe('the exchange as middleware', () => {
     server.use(coinbase.addEventListener('connection', ({client}) => {
       client.addEventListener('message', event => {
         if (typeof event.data === 'string' && event.data.includes('subscribe')) {
-          client.send(tradeFrame(100));
+          client.send(feedFrames.trade(100));
         }
       });
       client.addEventListener('close', () => hungUp.push(client));
@@ -67,8 +67,8 @@ describe('the exchange as middleware', () => {
 
   it('should hold the trades the socket delivers until the next paint, then hand them over together', async () => {
     coinbaseOnSubscribe(client => {
-      client.send(tradeFrame(100));
-      client.send(tradeFrame(101));
+      client.send(feedFrames.trade(100));
+      client.send(feedFrames.trade(101));
     });
     const paints: FrameRequestCallback[] = [];
     const store = marketStore(exchange({tradeFeed: 'ws://exchange.test', tradeHistory: '', tradeProduct: 'BTC-USD'}, {
@@ -87,8 +87,8 @@ describe('the exchange as middleware', () => {
 
   it('should hand over every batch when the page paints at once', async () => {
     coinbaseOnSubscribe(client => {
-      client.send(tradeFrame(100));
-      client.send(tradeFrame(101));
+      client.send(feedFrames.trade(100));
+      client.send(feedFrames.trade(101));
     });
     const store = marketStore(exchange(
       {tradeFeed: 'ws://exchange.test', tradeHistory: '', tradeProduct: 'BTC-USD'}, instantPaints, () => undefined));
@@ -101,7 +101,7 @@ describe('the exchange as middleware', () => {
 
   it('should hand over a full batch at once while the page paints nothing, as in a hidden tab', async () => {
     const prices = Array.from({length: 1501}, (_, index) => index + 1);
-    coinbaseOnSubscribe(client => prices.forEach(price => client.send(tradeFrame(price))));
+    coinbaseOnSubscribe(client => prices.forEach(price => client.send(feedFrames.trade(price))));
     const store = marketStore(exchange({tradeFeed: 'ws://exchange.test', tradeHistory: '', tradeProduct: 'BTC-USD'}, {
       requestAnimationFrame: () => 1,
       cancelAnimationFrame: () => undefined
@@ -115,7 +115,7 @@ describe('the exchange as middleware', () => {
 
   it('should hand over the trades it holds before the feed reads failed when the exchange hangs up', async () => {
     coinbaseOnSubscribe(client => {
-      client.send(tradeFrame(100));
+      client.send(feedFrames.trade(100));
       // msw drops a message sent in the same turn as close, where a real socket delivers it first
       setTimeout(() => client.close());
     });
@@ -147,7 +147,7 @@ describe('the exchange as middleware', () => {
   });
 
   it('should drop the trades it holds and cancel the paint it asked for when the feed is released', async () => {
-    coinbaseOnSubscribe(client => client.send(tradeFrame(100)));
+    coinbaseOnSubscribe(client => client.send(feedFrames.trade(100)));
     const paints: FrameRequestCallback[] = [];
     const canceled: number[] = [];
     const store = marketStore(exchange({tradeFeed: 'ws://exchange.test', tradeHistory: '', tradeProduct: 'BTC-USD'}, {

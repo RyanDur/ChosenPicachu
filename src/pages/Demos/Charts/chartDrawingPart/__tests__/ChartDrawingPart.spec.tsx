@@ -1,7 +1,7 @@
 import {render, waitFor} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/appAddress';
-import {feedIsSubscribed, listeningFeed} from '@components/market/__test_support';
+import {standInFeed} from '@components/market/__test_support';
 import {chartPageAt, demosPage, demosAt} from '@pages/Demos/__test_support';
 import {demoTabs} from '@pages/Demos/DemoTabs/__test_support/demoTabs';
 import {partFoot} from '@pages/Demos/part/PartFoot/__test_support/partFoot';
@@ -294,9 +294,9 @@ describe('the charts tab’s introduction', () => {
 
 describe('the links to other tabs', () => {
   test('should link each tab it names to that tab', async () => {
-    const feed = await listeningFeed();
+    const feed = await standInFeed.listens();
     render(<TestApp at={demosAt('charts')} feed={feed}/>);
-    await feedIsSubscribed(feed);
+    await standInFeed.waitsForASubscriber(feed);
 
     const tab = await demoTabs.arrivedOn('Charts');
 

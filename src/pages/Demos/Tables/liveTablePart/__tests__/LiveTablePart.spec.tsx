@@ -3,9 +3,7 @@ import {TestApp} from '@__test_support/TestApp';
 import {standInTradeHistory} from '@__test_support/standInTradeHistory';
 import {appAddress} from '@__test_support/appAddress';
 import {chartPageAt, demosPage, demosAt, dials} from '@pages/Demos/__test_support';
-import {
-  feedIsSubscribed, recentTradesNewestFirst, broadcast, listeningFeed, tradeFrame
-} from '@components/market/__test_support';
+import {standInFeed, tradeHistoryRows, feedFrames} from '@components/market/__test_support';
 import {stillTable} from '../../builds/StillTable/__test_support/stillTable';
 import {tradePath} from '../../builds/LiveTable/LiveTableBuild/TradePath/__test_support/tradePath';
 import {tickedCell} from '../../__test_support/tickedCell';
@@ -19,9 +17,9 @@ const now = 1700000000000;
 
 const theLivePartStreaming = async () => {
   standInTradeHistory.answers([]);
-  const feed = await listeningFeed();
+  const feed = await standInFeed.listens();
   render(<TestApp at={theLivePart} feed={feed}/>);
-  await feedIsSubscribed(feed);
+  await standInFeed.waitsForASubscriber(feed);
   return feed;
 };
 
@@ -82,7 +80,7 @@ describe('the live table on its part', () => {
     async () => {
       const feed = await theLivePartStreaming();
       await waitFor(() => expect(stillTable.numbersOf('this hour').map(tickedCell.numberIn)).toContain('0'));
-      broadcast(feed, [tradeFrame(50001, now, '0.2', 'bought')]);
+      standInFeed.broadcast(feed, [feedFrames.trade(50001, now, '0.2', 'bought')]);
       await demosPage.findSays(/^1 trade held/);
 
       await dials.choose('world', 'Vanilla');
@@ -92,7 +90,7 @@ describe('the live table on its part', () => {
     });
 
   test('should fill its numbers from the market’s recent trades', async () => {
-    standInTradeHistory.answers(recentTradesNewestFirst);
+    standInTradeHistory.answers(tradeHistoryRows);
     render(<TestApp at={theLivePart}/>);
 
     await waitFor(() => expect(stillTable.numbersOf('this hour').map(tickedCell.numberIn))
@@ -126,7 +124,7 @@ describe('the live table on its part', () => {
 
     const action = await tradePath.step('2 · an action');
 
-    broadcast(feed, [tradeFrame(50001, now, '0.2', 'bought')]);
+    standInFeed.broadcast(feed, [feedFrames.trade(50001, now, '0.2', 'bought')]);
 
     await waitFor(() => expect(action).toHaveTextContent('tradesArrived: a buy of 0.2 BTC'));
   });
@@ -136,8 +134,8 @@ describe('the live table on its part', () => {
 
     const action = await tradePath.step('2 · an action');
 
-    broadcast(feed, [tradeFrame(50001, now - 2, '0.1', 'sold'), tradeFrame(50002, now - 1, '0.3', 'sold'),
-      tradeFrame(50003, now, '0.2', 'bought')]);
+    standInFeed.broadcast(feed, [feedFrames.trade(50001, now - 2, '0.1', 'sold'), feedFrames.trade(50002, now - 1, '0.3', 'sold'),
+      feedFrames.trade(50003, now, '0.2', 'bought')]);
 
     await waitFor(() => expect(action).toHaveTextContent('tradesArrived: 3 trades, the newest a buy of 0.2 BTC'));
   });
@@ -147,7 +145,7 @@ describe('the live table on its part', () => {
 
     const action = await tradePath.step('2 · an action');
 
-    broadcast(feed, [tradeFrame(50001, now, '0.2', 'bought'), tradeFrame(50002, now - 1, '0.3', 'sold')]);
+    standInFeed.broadcast(feed, [feedFrames.trade(50001, now, '0.2', 'bought'), feedFrames.trade(50002, now - 1, '0.3', 'sold')]);
 
     await waitFor(() => expect(action).toHaveTextContent('tradesArrived: 2 trades, the newest a buy of 0.2 BTC'));
   });
@@ -157,7 +155,7 @@ describe('the live table on its part', () => {
 
     const store = await tradePath.step('3 · the store');
 
-    broadcast(feed, [tradeFrame(50001, now - 1, '0.1', 'sold'), tradeFrame(50002, now, '0.2', 'bought')]);
+    standInFeed.broadcast(feed, [feedFrames.trade(50001, now - 1, '0.1', 'sold'), feedFrames.trade(50002, now, '0.2', 'bought')]);
 
     await waitFor(() => expect(store).toHaveTextContent('2 trades in the last hour'));
   });
@@ -167,7 +165,7 @@ describe('the live table on its part', () => {
 
     const store = await tradePath.step('3 · the store');
 
-    broadcast(feed, [tradeFrame(50001, now, '0.2', 'bought')]);
+    standInFeed.broadcast(feed, [feedFrames.trade(50001, now, '0.2', 'bought')]);
 
     await waitFor(() => expect(store).toHaveTextContent('1 trade in the last hour'));
   });
@@ -185,7 +183,7 @@ describe('the live table on its part', () => {
     const feed = await theLivePartStreaming();
     await waitFor(() => expect(stillTable.numbersOf('this hour').map(tickedCell.numberIn)).toContain('0'));
 
-    broadcast(feed, [tradeFrame(50001, now - 1, '0.1', 'sold'), tradeFrame(50002, now, '0.2', 'bought')]);
+    standInFeed.broadcast(feed, [feedFrames.trade(50001, now - 1, '0.1', 'sold'), feedFrames.trade(50002, now, '0.2', 'bought')]);
 
     expect(await demosPage.findSays('2 trades held. The last write changed 30 of 30 cells.')).toBeVisible();
   });
@@ -194,7 +192,7 @@ describe('the live table on its part', () => {
     const feed = await theLivePartStreaming();
     await waitFor(() => expect(stillTable.numbersOf('this hour').map(tickedCell.numberIn)).toContain('0'));
 
-    broadcast(feed, [tradeFrame(50001, now, '0.2', 'bought')]);
+    standInFeed.broadcast(feed, [feedFrames.trade(50001, now, '0.2', 'bought')]);
 
     expect(await demosPage.findSays('1 trade held. The last write changed 25 of 30 cells.')).toBeVisible();
   });
@@ -202,11 +200,11 @@ describe('the live table on its part', () => {
   test('while the recent past is still on its way, should say how many trades the store holds, and nothing of a write',
     async () => {
       standInTradeHistory.keepsQuiet();
-      const feed = await listeningFeed();
+      const feed = await standInFeed.listens();
       render(<TestApp at={theLivePart} feed={feed}/>);
-      await feedIsSubscribed(feed);
+      await standInFeed.waitsForASubscriber(feed);
 
-      broadcast(feed, [tradeFrame(50001, now - 1, '0.1', 'sold'), tradeFrame(50002, now, '0.2', 'bought')]);
+      standInFeed.broadcast(feed, [feedFrames.trade(50001, now - 1, '0.1', 'sold'), feedFrames.trade(50002, now, '0.2', 'bought')]);
 
       expect(await demosPage.findSays('2 trades held.')).toBeVisible();
     });
@@ -222,11 +220,11 @@ describe('the live table on its part', () => {
   test('should keep the number the trader is reading in its row and column when a trade arrives that does not count toward it',
     async () => {
       const feed = await theLivePartStreaming();
-      broadcast(feed, [tradeFrame(50001, now, '0.2', 'bought')]);
+      standInFeed.broadcast(feed, [feedFrames.trade(50001, now, '0.2', 'bought')]);
       await waitFor(() => expect(tickedCell.numberIn(stillTable.numberAt('this minute', 'buys'))).toBe('1'));
       const [rowsBefore, columnsBefore] = [stillTable.rowNames(), stillTable.columnNames()];
 
-      broadcast(feed, [tradeFrame(50002, now + 1, '0.3', 'sold')]);
+      standInFeed.broadcast(feed, [feedFrames.trade(50002, now + 1, '0.3', 'sold')]);
 
       await waitFor(() => expect(tickedCell.numberIn(stillTable.numberAt('this minute', 'sells'))).toBe('1'));
       expect([stillTable.rowNames(), stillTable.columnNames()]).toEqual([rowsBefore, columnsBefore]);
