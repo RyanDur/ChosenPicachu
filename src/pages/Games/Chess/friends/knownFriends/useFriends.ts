@@ -1,8 +1,8 @@
 import {ReactNode, useContext} from 'react';
 import {empty, has, maybe, not, nothing} from '@ryandur/sand';
 import {unions} from '@components/unions';
-import {FriendsPermission, usePlayer} from '@components/lichess';
-import {Friend} from '@components/lichess/otherPlayers';
+import {usePlayer} from '@components/lichess';
+import {Friend, FriendsPermission} from '@components/lichess/otherPlayers';
 import {useIsPhone} from '@page/pageWindow';
 import {FriendPage, friendPages} from './friendPages';
 import {
