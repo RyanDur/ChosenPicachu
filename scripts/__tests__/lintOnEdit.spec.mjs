@@ -18,7 +18,8 @@ describe('the hook that lints each file as it is written', () => {
     input: JSON.stringify({session_id: 'one', hook_event_name: event, tool_input: {}})
   });
   const linted = () => {
-    hears('PostToolUse');
+    const {status, stderr} = hears('PostToolUse');
+    expect({status, stderr}).toMatchObject({status: 0});
     const heard = join(scratch, 'linted');
     return existsSync(heard) ? readFileSync(heard, 'utf8').trim().split('\n').filter(word => word.startsWith('src/')) : [];
   };
