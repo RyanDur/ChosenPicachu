@@ -30,7 +30,7 @@ type MoveReading = Move & {
   readonly anotherCould: boolean;
   readonly takesOneOfSeveral: boolean;
   readonly taken: Maybe<Kind>;
-  readonly inPassing: boolean;
+  readonly enPassant: boolean;
   readonly threat: Maybe<Threat>;
 };
 
@@ -78,10 +78,10 @@ const rankOf = ([, rank]: Square): string => rank;
 
 const kindTaken = (placed: Placement, move: Move): Maybe<Kind> =>
   placement.pieceOn(placed, move.to)
-    .or(() => placement.takenInPassing(placed, move).mBind(square => placement.pieceOn(placed, square)))
+    .or(() => placement.takenEnPassant(placed, move).mBind(square => placement.pieceOn(placed, square)))
     .map(({kind}) => kind);
 
-const asIfItMovedOne = (placed: Placement, move: Move): Placement => placement.takenInPassing(placed, move)
+const asIfItMovedOne = (placed: Placement, move: Move): Placement => placement.takenEnPassant(placed, move)
   .map(passed => placement.moved(placed, {from: passed, to: move.to}))
   .orElse(placed);
 
@@ -117,16 +117,16 @@ const threatAfter = (placed: Placement, {side}: Piece, move: Move): Maybe<Threat
 const readingOf = (placed: Placement, piece: Piece, move: Move): MoveReading => {
   const others = likePiecesFor(asIfItMovedOne(placed, move), piece, move);
   const taken = kindTaken(placed, move);
-  const inPassing = placement.takesInPassing(placed, move);
+  const enPassant = placement.takesEnPassant(placed, move);
   return {
     ...move,
     ...piece,
     cameFrom: whereFrom(placed, piece, move, others),
     anotherCould: has(others),
-    takesOneOfSeveral: not(inPassing)
+    takesOneOfSeveral: not(enPassant)
       && taken.map(kind => couldTakeElsewhere(placed, piece, kind, move.to)).orElse(false),
     taken,
-    inPassing,
+    enPassant,
     threat: threatAfter(placed, piece, move)
   };
 };
@@ -152,12 +152,12 @@ const notationOf = ({kind, cameFrom, taken, to, becomes, threat}: MoveReading): 
   threatMark(threat)
 ].join('');
 
-const wordsOf = ({kind, cameFrom, taken, inPassing, from, to, becomes, threat}: MoveReading): string => [
+const wordsOf = ({kind, cameFrom, taken, enPassant, from, to, becomes, threat}: MoveReading): string => [
   kind,
   is(cameFrom) || taken.map(() => true).orElse(false) ? ` on ${from}` : '',
   taken.map(() => ' takes on ').orElse(' to '),
   to,
-  inPassing ? ' in passing' : '',
+  enPassant ? ' in passing' : '',
   maybe(becomes).map(promoted => `, becoming a ${promoted}`).orElse(''),
   threatSaid(threat)
 ].join('');
@@ -166,13 +166,13 @@ const squareFrom = (side: Side, square: Square): string =>
   `${fileNames[fileOf(square)]} ${ranksFrom[side][Number(rankOf(square)) - 1]}`;
 
 const formalOf = (
-  {side, kind, anotherCould, takesOneOfSeveral, taken, inPassing, from, to, becomes, threat}: MoveReading
+  {side, kind, anotherCould, takesOneOfSeveral, taken, enPassant, from, to, becomes, threat}: MoveReading
 ): string => [
   pieceNames[kind],
   anotherCould ? ` on ${squareFrom(side, from)}` : '',
   taken.map(other => ` takes ${pieceNames[other]}`).orElse(` to ${squareFrom(side, to)}`),
   takesOneOfSeveral ? ` on ${squareFrom(side, to)}` : '',
-  inPassing ? ' in passing' : '',
+  enPassant ? ' in passing' : '',
   maybe(becomes).map(promoted => `, becoming a ${pieceNames[promoted]}`).orElse(''),
   threatSaid(threat)
 ].join('');

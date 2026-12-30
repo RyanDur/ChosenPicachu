@@ -607,7 +607,7 @@ describe('whether a side has a move', () => {
   });
 
   test('should be yes when the only one is taking in passing', () => {
-    const onlyInPassing: Standing = {
+    const onlyEnPassant: Standing = {
       placed: new Map([
         ['a1', {side: 'white', kind: 'king'}],
         ['e5', {side: 'white', kind: 'pawn'}],
@@ -620,7 +620,7 @@ describe('whether a side has a move', () => {
       turn: 'white'
     };
 
-    expect(arbiter.hasAMove(onlyInPassing)).toBe(true);
+    expect(arbiter.hasAMove(onlyEnPassant)).toBe(true);
   });
 
   test('should be about the side to move alone', () => {

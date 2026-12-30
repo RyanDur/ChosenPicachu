@@ -124,9 +124,7 @@ type MixedYearBan = Record<Extract<MonthMomentYears, YearMomentYears>, never>;
 
 type SharedYears = Exclude<Exclude<MonthMomentYears, YearMomentYears>, LoneMonthYears>;
 
-type SharedYearBriefs = Record<SharedYears, SharedYear>
-  & LoneMonthBan
-  & MixedYearBan;
+type SharedYearBriefs = Record<SharedYears, SharedYear> & LoneMonthBan & MixedYearBan;
 
 const sharedYears: SharedYearBriefs = {
   '1995': {
