@@ -5,5 +5,7 @@ export type {Game, GameAction, ReplayPoint, Offer, Reading, GameRecord, StillBoa
 export {game} from './game';
 export type {Position} from './fen';
 export {fen} from './fen';
+export type {Ending, Players, ToldEnding} from './endings';
+export {endings} from './endings';
 export type {ScoreSheet} from './scoreSheet';
 export {scoreSheet} from './scoreSheet';

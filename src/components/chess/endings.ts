@@ -1,18 +1,11 @@
-import {maybe, Maybe, not, nothing, some} from '@ryandur/sand';
+import {maybe, Maybe, nothing, some} from '@ryandur/sand';
 import {unions} from '@components/unions';
-import {pieces, Side} from '../pieces';
-import {check, arbiter, Standing} from '../rules';
-import {material} from './material';
-import {positions} from './positions';
-import {quietMoves} from './quietMoves';
+import {pieces, Side} from './pieces';
+import {BoardEnding, Checkmated, Stalemated} from './rules';
 
 type Resigned = {readonly type: 'resigned'; readonly side: Side};
 type Drawn = {readonly type: 'drawn'};
 type DrawClaimed = {readonly type: 'drawClaimed'};
-
-type Checkmated = {readonly type: 'checkmated'; readonly side: Side};
-
-type Stalemated = {readonly type: 'stalemated'};
 
 type RanOutOfTime = {readonly type: 'ranOutOfTime'; readonly side: Side; readonly isDrawn: boolean};
 
@@ -25,13 +18,7 @@ type Over = {readonly type: 'over'; readonly winner?: Side};
 export type ToldEnding =
   | Resigned | Drawn | DrawClaimed | Checkmated | Stalemated | RanOutOfTime | DrawnWithNoReason | CalledOff | Over;
 
-type TooFewPieces = {readonly type: 'tooFewPieces'};
-
-type FiftyMoves = {readonly type: 'fiftyMoves'};
-
-type SeenFiveTimes = {readonly type: 'seenFiveTimes'};
-
-export type Ending = ToldEnding | TooFewPieces | FiftyMoves | SeenFiveTimes;
+export type Ending = ToldEnding | BoardEnding;
 
 export type Players = {
   readonly named: (side: Side) => string;
@@ -45,15 +32,6 @@ const bySide: Players = {
   namedWithin: pieces.sideNamed,
   wins: side => `${pieces.sideNamed(side)} wins`,
   drawAgreed: 'The players agreed a draw.'
-};
-
-const onBoard = (standing: Standing): Maybe<Ending> => {
-  const {placed, moves, turn} = standing;
-  if (not(arbiter.hasMove(standing)))
-    return some<Ending>(check.isOn(placed, turn) ? {type: 'checkmated', side: turn} : {type: 'stalemated'});
-  if (material.isTooLittle(placed)) return some<Ending>({type: 'tooFewPieces'});
-  if (quietMoves.haveRunOut(moves)) return some<Ending>({type: 'fiftyMoves'});
-  return positions.timesSeen(moves) >= 5 ? some<Ending>({type: 'seenFiveTimes'}) : nothing();
 };
 
 const saidOf = (
@@ -90,4 +68,4 @@ const isDraw = (ending: Ending): boolean => unions.someCaseOf(ending, {
   over: (): boolean => false
 }).orElse(winner(ending).map(() => false).orElse(true));
 
-export const endings = {onBoard, said, saidOf, winner, isDraw};
+export const endings = {said, saidOf, winner, isDraw};
