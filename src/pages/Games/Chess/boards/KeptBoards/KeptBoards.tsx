@@ -13,6 +13,7 @@ import {useFocusPlace} from '../../keyboardFocus';
 import {unkeptGameText} from './unkeptGameText';
 import {useUnopenedGame} from './useUnopenedGame';
 import {UnopenedGameNote} from './UnopenedGameNote';
+import '../../DashboardPart.css';
 import '../../BoardCards.css';
 import './KeptBoards.css';
 
