@@ -1,6 +1,6 @@
 import {expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {devices, hydration, paintWait, siteFrame, tabsTo, clickInPlace} from './__test_support';
+import {devices, hydration, paintWait, siteFrame, tabKey, clickInPlace} from './__test_support';
 
 test('Escape closes the site menu', {tag: '@iPhone'}, async ({page}) => {
   const site = siteFrame(page);
@@ -60,7 +60,7 @@ test.describe('a keyboard reader', {tag: '@iPhone'}, () => {
     await site.menu.focus();
     await page.keyboard.press('Enter');
     await expect(site.nav).toBeVisible();
-    await tabsTo(page, site.railLink('Record'));
+    await tabKey.to(page, site.railLink('Record'));
 
     await page.keyboard.press('Enter');
 
@@ -98,7 +98,7 @@ test.describe('a split view widened past a phone', {tag: '@iPadSplitView'}, () =
     await site.hydrated();
     await site.menu.focus();
     await page.keyboard.press('Enter');
-    await tabsTo(page, record);
+    await tabKey.to(page, record);
 
     await page.setViewportSize(devices.iPadUpright.viewport);
 

@@ -1,6 +1,8 @@
 import {type BrowserContext, expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {chessDashboard, gameChat, playerSeat, scrolling, standInGames, standInLichess, wheel} from './__test_support';
+import {
+  chessDashboard, gameChat, playerSeat, documentScroll, standInGames, standInLichess, wheel
+} from './__test_support';
 
 test.beforeEach(({context}) => standInLichess.answersFor(context, 'Ryan_D'));
 
@@ -56,13 +58,13 @@ test('a player typing on a phone when the game ends is at the Chat heading, with
   await page.setViewportSize(keyboardUpViewport);
   const {game} = await opensAGameWhereTheOpponentSaidHi(page, context);
   await gameChat.types(page, 'good g');
-  await expect.poll(() => scrolling.documentY(page)).toBeGreaterThan(0);
+  await expect.poll(() => documentScroll.y(page)).toBeGreaterThan(0);
   await wheel.toTheTop(page);
-  await expect.poll(() => scrolling.documentY(page)).toBe(0);
+  await expect.poll(() => documentScroll.y(page)).toBe(0);
 
   game.theirResignation();
 
   await expect(gameChat.message(page)).toBeHidden();
   await expect(gameChat.heading(page)).toBeFocused();
-  expect(await scrolling.documentY(page)).toBe(0);
+  expect(await documentScroll.y(page)).toBe(0);
 });

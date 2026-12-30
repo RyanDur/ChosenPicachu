@@ -1,6 +1,6 @@
 import type {Person} from './usersPage';
 
-export const ada: Person = {
+export const adaLovelace: Person = {
   firstName: 'Ada',
   lastName: 'Lovelace',
   born: '1815-12-10',

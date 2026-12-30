@@ -1,6 +1,6 @@
 import {type FrameLocator, type Locator, type Page} from '@playwright/test';
 import {maybe} from '@ryandur/sand';
-import {market} from './market';
+import {standInMarket} from './standInMarket';
 import {frameDocument} from './frameDocument';
 import {siteFrame} from './siteFrame';
 import {pillSwitch} from './pillSwitch';
@@ -42,7 +42,7 @@ const stillTableOf = ({page, world, holder, shown}: Parts) => {
   };
 
   const arrivesAt = async (choices: string): Promise<void> => {
-    await market(page).answers();
+    await standInMarket(page).answers();
     await page.goto(`demos/tables/the-still-table/?demos-world=${world}&demos-numbers=set-1&${choices}`);
     await shownAfter(shown, siteFrame(page).hydrated());
   };

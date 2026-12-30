@@ -1,6 +1,8 @@
 import {type Locator, type Page, expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {demosPage, hydration, scrolling, siteFrame, tablesDemo, wheel, zIndexTab, clickInPlace} from './__test_support';
+import {
+  demosPage, hydration, documentScroll, siteFrame, tablesDemo, wheel, zIndexTab, clickInPlace
+} from './__test_support';
 
 const backAndForwardReturnTheReader = async (
   page: Page, otherTab: string, arrivedOnTheOtherTab: Locator
@@ -9,20 +11,20 @@ const backAndForwardReturnTheReader = async (
   await page.goto('demos/tables/#station-6');
   await expect(page).toHaveURL(/\/demos\/tables\/the-slices\/#the-slices-heading$/);
   await expect(theSlices).toBeInViewport();
-  const atTheTutorial = await scrolling.documentAtRest(page);
+  const atTheTutorial = await documentScroll.atRest(page);
   await clickInPlace(page, demosPage(page).tab(otherTab));
   await expect(arrivedOnTheOtherTab).toBeAttached();
-  const onTheOtherTab = await scrolling.documentAtRest(page);
+  const onTheOtherTab = await documentScroll.atRest(page);
 
   await page.goBack();
 
   await expect(theSlices).toBeAttached();
-  await expect.poll(() => scrolling.documentY(page)).toBe(atTheTutorial);
+  await expect.poll(() => documentScroll.y(page)).toBe(atTheTutorial);
 
   await page.goForward();
 
   await expect(arrivedOnTheOtherTab).toBeAttached();
-  await expect.poll(() => scrolling.documentY(page)).toBe(onTheOtherTab);
+  await expect.poll(() => documentScroll.y(page)).toBe(onTheOtherTab);
 };
 
 test.describe('a phone', {tag: '@iPhone'}, () => {
@@ -43,13 +45,13 @@ test('a page opened by its address opens at its top, for the first time after an
   await test.step('another page, for the first time', async () => {
     await page.goto('demos/tables/');
     await siteFrame(page).hydrated();
-    expect.soft(await scrolling.documentAtRest(page)).toBe(0);
+    expect.soft(await documentScroll.atRest(page)).toBe(0);
   });
 
   await test.step('the page the reader left, again', async () => {
     await page.goto('record/');
     await siteFrame(page).hydrated();
-    expect(await scrolling.documentAtRest(page)).toBe(0);
+    expect(await documentScroll.atRest(page)).toBe(0);
   });
 });
 
@@ -71,7 +73,7 @@ test('Back into a page that had to load again returns the reader to where they w
   await page.goBack();
 
   await expect(page).toHaveURL(/record\/$/);
-  await expect.poll(() => scrolling.documentY(page)).toBe(onTheRecord);
+  await expect.poll(() => documentScroll.y(page)).toBe(onTheRecord);
 });
 
 const reloadReturnsTheReader = async (
@@ -80,14 +82,14 @@ const reloadReturnsTheReader = async (
   await page.goto('record/');
   await siteFrame(page).hydrated();
   await wheel.documentDown(page, 3000);
-  const where = await scrolling.whereTheReaderStaysAMoment(page);
+  const where = await documentScroll.atRestForAMoment(page);
   expect(where).toBeGreaterThan(300);
   await beforeTheReload();
 
   await page.reload();
   await siteFrame(page).hydrated();
 
-  await expect.poll(() => scrolling.documentY(page)).toBe(where);
+  await expect.poll(() => documentScroll.y(page)).toBe(where);
 };
 
 test('a reload returns the reader to where they were on the page', {tag: '@webkit'}, ({page}) => reloadReturnsTheReader(page));
@@ -99,7 +101,7 @@ const scrolledPartwayDownUsers = async (page: Page): Promise<number> => {
   await page.goto('users/');
   await siteFrame(page).hydrated();
   await wheel.documentDown(page, 300);
-  const where = await scrolling.whereTheReaderStaysAMoment(page);
+  const where = await documentScroll.atRestForAMoment(page);
   expect(where).toBeGreaterThan(0);
   return where;
 };
@@ -110,7 +112,7 @@ test('a reload of Users returns the reader to where they were', {tag: '@webkit'}
   await page.reload();
   await siteFrame(page).hydrated();
 
-  await expect.poll(() => scrolling.documentY(page)).toBe(where);
+  await expect.poll(() => documentScroll.y(page)).toBe(where);
 });
 
 test('a reload of Users that loads after it hydrates returns the reader to where they were', {tag: '@webkit'}, async ({page}) => {
@@ -122,7 +124,7 @@ test('a reload of Users that loads after it hydrates returns the reader to where
   pageLoads();
   await page.waitForLoadState('load');
 
-  await expect.poll(() => scrolling.documentY(page)).toBe(where);
+  await expect.poll(() => documentScroll.y(page)).toBe(where);
 });
 
 test('a reader who scrolls a reloaded page before its script arrives stays where they scrolled to', {tag: ['@firefox', '@webkit']}, async ({page}) => {
@@ -138,7 +140,7 @@ test('a reader who scrolls a reloaded page before its script arrives stays where
   await script.release();
   await siteFrame(page).hydrated();
 
-  expect(await scrolling.documentAtRest(page)).toBe(where);
+  expect(await documentScroll.atRest(page)).toBe(where);
 });
 
 test('a reload of a page the router saved no place for leaves the reader where the browser put them', {tag: '@firefox'}, async ({page}) => {
@@ -150,11 +152,11 @@ test('a reload of a page the router saved no place for leaves the reader where t
   expect(where).toBeGreaterThan(0);
 
   await page.reload();
-  await expect.poll(() => scrolling.documentY(page)).toBe(where);
+  await expect.poll(() => documentScroll.y(page)).toBe(where);
   await script.release();
   await siteFrame(page).hydrated();
 
-  expect(await scrolling.documentAtRest(page)).toBe(where);
+  expect(await documentScroll.atRest(page)).toBe(where);
 });
 
 test('a link pressed before a reloaded page has loaded opens the next page at its top', async ({page}) => {
@@ -170,7 +172,7 @@ test('a link pressed before a reloaded page has loaded opens the next page at it
   pageLoads();
   await page.waitForLoadState('load');
 
-  expect(await scrolling.documentAtRest(page)).toBe(0);
+  expect(await documentScroll.atRest(page)).toBe(0);
 });
 
 test('Back to a page left before it had loaded returns the reader to where they were', {tag: '@webkit'}, async ({page}) => {
@@ -187,7 +189,7 @@ test('Back to a page left before it had loaded returns the reader to where they 
   pageLoads();
   await page.waitForLoadState('load');
 
-  expect(await scrolling.documentAtRest(page)).toBe(where);
+  expect(await documentScroll.atRest(page)).toBe(where);
 });
 
 const opensAtTheSlideInStep = async (page: Page): Promise<void> => {

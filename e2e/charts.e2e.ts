@@ -1,15 +1,15 @@
 import {expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {
-  boxOf, chartsPage, focusRing, hydration, paintWait, scrolling, siteBars, siteFrame, wheel
+  boxOf, chartsPage, focusRing, hydration, paintWait, documentScroll, siteBars, siteFrame, wheel
 } from './__test_support';
 
 test('a link saved with an old name keeps the reader’s place on the page while the address takes the new name', {tag: '@serverRendered'}, async ({page}) => {
   const {charts, release} = await theWorkspaceWithItsScriptHeldBack(page, 'demos/charts/the-workspace/?charts=price');
   await charts.doorway('Price line').focus();
   await page.mouse.wheel(0, 400);
-  await expect.poll(() => scrolling.documentY(page)).toBeGreaterThan(0);
-  const scrolledTo = await scrolling.documentY(page);
+  await expect.poll(() => documentScroll.y(page)).toBeGreaterThan(0);
+  const scrolledTo = await documentScroll.y(page);
 
   await release();
 
@@ -17,7 +17,7 @@ test('a link saved with an old name keeps the reader’s place on the page while
   await expect(charts.doorway('Price line')).toBeFocused();
   await siteFrame(page).hydrated();
   await paintWait.twoFrames(page);
-  expect(await scrolling.documentY(page)).toBeGreaterThanOrEqual(scrolledTo);
+  expect(await documentScroll.y(page)).toBeGreaterThanOrEqual(scrolledTo);
 });
 
 test('removing the first chart leaves the reader where they were on the page, on the next chart\'s link', async ({page}) => {
@@ -26,12 +26,12 @@ test('removing the first chart leaves the reader where they were on the page, on
   await page.goto('demos/charts/the-workspace/?demos-charts=price,candles,pie');
   await siteFrame(page).hydrated();
   await charts.doorway('Price line').focus();
-  const before = await scrolling.documentAtRest(page);
+  const before = await documentScroll.atRest(page);
 
   await page.keyboard.press('Delete');
 
   await expect(charts.doorway('Candles')).toBeFocused();
-  expect(await scrolling.documentAtRest(page)).toBe(before);
+  expect(await documentScroll.atRest(page)).toBe(before);
 });
 
 test('a reader who removes a chart with the mouse sees no focus ring on the next one', {tag: '@webkit'}, async ({page}) => {
@@ -105,7 +105,7 @@ test('deleting a chart the reader has scrolled out of view brings the next one i
   await page.keyboard.press('Delete');
 
   await expect(charts.doorway('Candles')).toBeFocused();
-  await scrolling.documentAtRest(page);
+  await documentScroll.atRest(page);
   expect(await siteBars(page).cover(charts.doorway('Candles'))).toBe(false);
 });
 
@@ -118,7 +118,7 @@ test('a chart moved down by an arrow key is still in view, with the focus on its
 
   await expect(charts.report).toHaveText('Candles moved to 3 of 4');
   await expect(charts.doorway('Candles')).toBeFocused();
-  await scrolling.documentAtRest(page);
+  await documentScroll.atRest(page);
   expect(await siteBars(page).cover(charts.doorway('Candles'))).toBe(false);
 });
 
@@ -131,7 +131,7 @@ test('a chart moved up by an arrow key is still in view, with the focus on its l
 
   await expect(charts.report).toHaveText('Candles moved to 1 of 4');
   await expect(charts.doorway('Candles')).toBeFocused();
-  await scrolling.documentAtRest(page);
+  await documentScroll.atRest(page);
   expect(await siteBars(page).cover(charts.doorway('Candles'))).toBe(false);
 });
 
@@ -145,7 +145,7 @@ test('deleting a chart just moved by an arrow key leaves the next chart in view'
   await page.keyboard.press('Delete');
 
   await expect(charts.doorway('Pie')).toBeFocused();
-  await scrolling.documentAtRest(page);
+  await documentScroll.atRest(page);
   expect(await siteBars(page).cover(charts.doorway('Pie'))).toBe(false);
 });
 

@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import {http, HttpResponse} from 'msw';
 import {environment} from '@transport';
 import {server} from '@__test_support/server';
-import {tabbing} from '@__test_support/tabbing';
+import {tabKey} from '@__test_support/tabKey';
 import {lichessGame} from '@components/lichess/__test_support';
 
 const card = (): Promise<HTMLElement> => screen.findByRole('region', {name: 'New game'});
@@ -105,7 +105,7 @@ export const newGame = {
   startButton,
   starts: async (): Promise<void> => userEvent.click(await startButton()),
   startHere,
-  tabsToStartHere: async (): Promise<void> => tabbing.to(await startHere()),
+  tabsToStartHere: async (): Promise<void> => tabKey.to(await startHere()),
   startHereIfAny: async (): Promise<HTMLElement | null> =>
     within(await card()).queryByRole('link', {name: 'Start a game'}),
   startsHere: async (): Promise<void> => userEvent.click(await startHere()),

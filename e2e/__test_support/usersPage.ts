@@ -2,7 +2,7 @@ import type {Locator, Page} from '@playwright/test';
 import {boxOf} from './box';
 import {dragSortTable} from './dragSortTable';
 import {arrivalPatience} from './patience';
-import {scrolling} from './scrolling';
+import {documentScroll} from './documentScroll';
 
 export type Person = {
   readonly firstName: string;
@@ -57,7 +57,7 @@ export const usersPage = (page: Page) => {
     opensTheLastRowButOnesActionsAtTheFoot: async (): Promise<string> => {
       const name = await lastRowButOneName.innerText();
       await page.keyboard.press('End');
-      await scrolling.reachesTheFoot(page);
+      await documentScroll.reachesTheFoot(page);
       await lastRowButOneActions.click();
       return name;
     },

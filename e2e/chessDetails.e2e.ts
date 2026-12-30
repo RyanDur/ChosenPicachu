@@ -1,6 +1,6 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {chessGame, openChessGame, pressTab} from './__test_support';
+import {chessGame, openChessGame, tabKey} from './__test_support';
 
 test('a player who hides the details leaves the board by Tab without meeting the Game menu', async ({page}) => {
   await openChessGame(page);
@@ -9,7 +9,7 @@ test('a player who hides the details leaves the board by Tab without meeting the
   await expect(chessGame.movesCard(page)).toBeHidden();
   await chessGame.square(page, 'e2').focus();
   await expect(chessGame.square(page, 'e2')).toBeFocused();
-  await pressTab(page);
+  await tabKey.press(page);
 
   await expect(chessGame.menuPutAway(page)).not.toBeFocused();
   await expect(chessGame.menuPutAway(page)).toBeHidden();
@@ -23,7 +23,7 @@ test('a player who shows the details again has the Game menu back, one Tab from 
   await chessGame.showsTheDetails(page);
   await expect(chessGame.movesCard(page)).toBeVisible();
   await chessGame.square(page, 'e2').focus();
-  await pressTab(page);
+  await tabKey.press(page);
 
   await expect(chessGame.offerOfTheMenu(page)).toBeFocused();
 });

@@ -1,6 +1,6 @@
 import {expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {siteFrame, topLayerExhibit, wholeOnTop} from './__test_support';
+import {siteFrame, topLayerExhibit, isUncovered} from './__test_support';
 
 const address = 'demos/z-index/why-the-popover-wins/';
 const middleOfTheWindow = {down: 'middle', across: 'middle'};
@@ -20,7 +20,7 @@ test.describe('the menu in the top layer', {tag: '@iPhone'}, () => {
     await expect(menu.list).toBeVisible();
     await expect.poll(menu.listIsLevelWithCardOne).toBe(true);
     await expect.poll(menu.placeInTheWindow).toEqual(middleOfTheWindow);
-    await expect.poll(() => wholeOnTop(menu.list)).toBe(true);
+    await expect.poll(() => isUncovered(menu.list)).toBe(true);
   });
 });
 

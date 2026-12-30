@@ -5,7 +5,7 @@ import {environment} from '@transport';
 import {Feed} from '@components/market/__test_support';
 import tableHtml from '../../builds/WidenedColumnsTable/vanilla/widened-columns-table.html?raw';
 import {orderingBoot} from '../vanilla/ordering';
-import {Hand, hand} from '../../__test_support/hand';
+import {MouseButton, mouseButton} from '../../__test_support/mouseButton';
 import {sortMenu} from '@components/DragSortableTable/__test_support/sortMenu';
 import {tickedCell} from '../../__test_support/tickedCell';
 
@@ -68,11 +68,11 @@ export const vanillaFrame = {
   pressHeader: async (name: string): Promise<void> => {
     await userEvent.pointer({keys: '[MouseLeft>]', target: header(name)});
   },
-  handOn: (column: string): Hand => hand.on(header(column)),
+  handOn: (column: string): MouseButton => mouseButton.on(header(column)),
   pressSortToggle: async (column: string): Promise<void> =>
-    hand.on(screen.getByRole('button', {name: `sort ${column}`})).press(),
+    mouseButton.on(screen.getByRole('button', {name: `sort ${column}`})).press(),
   pressSortChoice: async (column: string, choice: MenuChoice): Promise<void> =>
-    hand.on(await sortMenu.choice(column, choice)).press(),
+    mouseButton.on(await sortMenu.choice(column, choice)).press(),
   focusColumn: (name: string): void => header(name).focus(),
   focusRow: (lookback: string): void => grip(lookback).focus(),
   press,

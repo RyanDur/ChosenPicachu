@@ -10,7 +10,7 @@ import {aggregations, tablesTab} from '@pages/Demos/Tables/__test_support';
 import {tablesStories} from '@pages/Demos/Tables/stories/__test_support';
 import {listingHeadings} from '@pages/Demos/tutorial/AnnotatedListing';
 import {explanation, listings} from '@pages/Demos/tutorial/__test_support';
-import {headingsOver} from '@__test_support/headingsOver';
+import {headingAbove} from '@__test_support/headingAbove';
 
 const theNeed = 'Start with the need';
 const needPage = demosAt('tables/the-need-and-its-clues');
@@ -351,7 +351,7 @@ describe('the tables tab’s parts, each on its own page', () => {
 
       const [firstQuestion] = explanation.passagesIn(await explanation.part(unanswered));
 
-      expect(headingsOver.nearest(firstQuestion)).toBe(unanswered);
+      expect(headingAbove.nearest(firstQuestion)).toBe(unanswered);
     });
 
   test('the sketch’s page should lead back to the need’s page and on to the slices’ page, by number and title, with the build carried',

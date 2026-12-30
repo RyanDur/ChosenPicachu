@@ -1,9 +1,9 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {busyMachine, chartsPage, partFoot, siteFrame} from './__test_support';
+import {keepMachineBusy, chartsPage, partFoot, siteFrame} from './__test_support';
 
 test('a reader on a busy machine follows the buckets part’s foot on to the workspace while trades still arrive, and the workspace is drawn as the address changes', {tag: '@webkit'}, async ({page}) => {
-  await busyMachine(page);
+  await keepMachineBusy(page);
   await page.goto('demos/charts/group-trades-into-buckets/');
   await siteFrame(page).hydrated();
 

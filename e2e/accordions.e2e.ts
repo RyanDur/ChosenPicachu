@@ -1,5 +1,5 @@
 import {expect} from '@playwright/test';
-import {accordions, dialReading, partFoot, pillSwitch, pressTab, siteFrame, wheel} from './__test_support';
+import {accordions, dialReading, partFoot, pillSwitch, tabKey, siteFrame, wheel} from './__test_support';
 import {test} from './__test_support/journey';
 import {foldText} from './__test_support/foldText';
 
@@ -124,11 +124,11 @@ test('a keyboard reader tabs from an open fold’s bar into its text and past a 
   await open.openByKeyboard();
   await foldText.showsIn(open);
 
-  await pressTab(page);
+  await tabKey.press(page);
   await expect(accordions.textOf(open.whole)).toBeFocused();
-  await pressTab(page);
+  await tabKey.press(page);
   await expect(accordions.boxOn(closed.whole)).toBeFocused();
-  await pressTab(page);
+  await tabKey.press(page);
   await expect(accordions.boxOn(next.whole)).toBeFocused();
 
   await open.closeByKeyboard();
@@ -163,9 +163,9 @@ test('a keyboard reader opens a fold of the radio build, tabs into its text and 
     await first.openByKeyboard();
     await foldText.showsIn(first);
 
-    await pressTab(page);
+    await tabKey.press(page);
     await expect(accordions.textOf(first.whole)).toBeFocused();
-    await pressTab(page);
+    await tabKey.press(page);
     await expect(tab.nextAfterTheRadioBuild).toBeFocused();
   });
 

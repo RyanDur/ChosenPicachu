@@ -2,7 +2,7 @@ import type {Locator} from '@playwright/test';
 import {maybe, not} from '@ryandur/sand';
 import type {Box} from './box';
 import {dragReadings} from './dragReadings';
-import {inTime} from './inTime';
+import {endsInTime} from './endsInTime';
 import {middleOf} from './middleOf';
 import {assertionPatience} from './patience';
 import type {Point} from './point';
@@ -55,7 +55,7 @@ const whereTheyMeetOn = async (
 };
 
 const landsOn = (pressed: Locator, position: Point): Promise<boolean> =>
-  inTime(pressed.click({trial: true, position, timeout: pressPatience}));
+  endsInTime(pressed.click({trial: true, position, timeout: pressPatience}));
 
 // a trial click that something covers scrolls and tries again, which can slide the target out from under it; it
 // leaves a box that is only partly in view where it is, so its first try can press below the window

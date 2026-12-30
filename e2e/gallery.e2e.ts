@@ -1,7 +1,7 @@
 import {type Page, expect} from '@playwright/test';
 import {maybe} from '@ryandur/sand';
 import {test} from './__test_support/journey';
-import {devices, galleryPage, hydration, piecePage, scrolling, siteFrame, tabsTo} from './__test_support';
+import {devices, galleryPage, hydration, piecePage, documentScroll, siteFrame, tabKey} from './__test_support';
 
 const searchesForLilies = async (page: Page) => {
   await galleryPage(page).searchField.fill('lilies');
@@ -106,7 +106,7 @@ test('a reader who holds an iPad sideways has the search in view and nothing to 
   await expect(gallery.firstPiece).toBeVisible();
 
   await expect(gallery.searchField).toBeInViewport({ratio: 1});
-  expect(await scrolling.leftBeside(page)).toBe(0);
+  expect(await documentScroll.leftBeside(page)).toBe(0);
 });
 
 test.describe('a reader at a desk or an upright iPad', {tag: ['@iPadUpright', '@desktop']}, () => {
@@ -146,7 +146,7 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
     await expect(gallery.count).toHaveText(/^Page 1 of /);
 
     await page.keyboard.press('End');
-    await expect.poll(() => scrolling.leftBelow(page)).toBeLessThan(1);
+    await expect.poll(() => documentScroll.leftBelow(page)).toBeLessThan(1);
 
     expect(await gallery.isAboveThePager(gallery.lastPiece)).toBe(true);
   });
@@ -198,7 +198,7 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
     await siteFrame(page).hydrated();
     await expect(gallery.count).toHaveText(/^Page 1,000 of /);
 
-    expect(await scrolling.leftBeside(page)).toBe(0);
+    expect(await documentScroll.leftBeside(page)).toBe(0);
   });
 
   test('has nothing to scroll to sideways on a piece whose picture is partly here', async ({page}) => {
@@ -206,7 +206,7 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
     await opensAPieceWhosePictureStopsHalfway();
     await expect(loadingSign).toBeVisible();
 
-    expect(await scrolling.leftBeside(page)).toBe(0);
+    expect(await documentScroll.leftBeside(page)).toBe(0);
   });
 
   test('keeps the focus on a piece whose picture arrives while it holds it', async ({page}) => {
@@ -286,13 +286,13 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
     await page.goto('gallery/?gallery-tab=vam');
     await expect(gallery.firstPiece).toBeVisible();
     await gallery.lastPiece.scrollIntoViewIfNeeded();
-    await expect.poll(() => scrolling.documentY(page)).toBeGreaterThan(0);
+    await expect.poll(() => documentScroll.y(page)).toBeGreaterThan(0);
 
     await gallery.pageNumber.fill('2');
     await gallery.go.click();
     await expect(page).toHaveURL(/gallery-page=2/);
 
-    await expect.poll(() => scrolling.documentY(page)).toBe(0);
+    await expect.poll(() => documentScroll.y(page)).toBe(0);
   });
 
   test('takes the loading sign off a piece whose picture will not load', async ({page}) => {
@@ -339,12 +339,12 @@ test.describe('a reader on a phone held sideways, partway down the gallery', {ta
     await expect(gallery.firstPiece).toBeVisible();
     await gallery.lastPiece.scrollIntoViewIfNeeded();
     await gallery.nextPage.scrollIntoViewIfNeeded();
-    await expect.poll(() => scrolling.documentY(page)).toBeGreaterThan(0);
+    await expect.poll(() => documentScroll.y(page)).toBeGreaterThan(0);
 
     await gallery.nextPage.click();
     await expect(page).toHaveURL(/gallery-page=2/);
 
-    await expect.poll(() => scrolling.documentY(page)).toBe(0);
+    await expect.poll(() => documentScroll.y(page)).toBe(0);
   });
 });
 
@@ -355,7 +355,7 @@ test.describe('a keyboard reader at a desk', {tag: '@desktop'}, () => {
     await expect(gallery.firstPiece).toBeVisible();
     await gallery.go.focus();
 
-    await tabsTo(page, gallery.firstMuseumTab, {within: 1});
+    await tabKey.to(page, gallery.firstMuseumTab, {within: 1});
 
     await expect(gallery.firstMuseumTab).toBeFocused();
   });

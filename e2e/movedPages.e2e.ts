@@ -1,7 +1,7 @@
 import {expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {
-  addressTrail, demosPage, hydration, paintWait, pillSwitch, scrolling, siteFrame, tablesDemo
+  addressTrail, demosPage, hydration, paintWait, pillSwitch, documentScroll, siteFrame, tablesDemo
 } from './__test_support';
 
 test('a link saved with an old name and a setting the demos no longer offer settles with the new name, and the old name never comes back', {tag: '@serverRendered'},
@@ -24,8 +24,8 @@ const scrolledBeforeItsScriptRuns = async (page: Page, address: string): Promise
   await script.holdBack(address);
   await page.goto(address);
   await page.mouse.wheel(0, 400);
-  await expect.poll(() => scrolling.documentY(page)).toBeGreaterThan(0);
-  return {scrolledTo: await scrolling.documentY(page), release: script.release};
+  await expect.poll(() => documentScroll.y(page)).toBeGreaterThan(0);
+  return {scrolledTo: await documentScroll.y(page), release: script.release};
 };
 
 test('a reader who scrolls a tables part opened from a link with a retired choice keeps their place once the choice is dropped', {tag: '@serverRendered'},
@@ -37,7 +37,7 @@ test('a reader who scrolls a tables part opened from a link with a retired choic
     await expect(page).toHaveURL(/\/demos\/tables\/the-still-table\/$/);
     await siteFrame(page).hydrated();
     await paintWait.twoFrames(page);
-    expect(await scrolling.documentY(page)).toBeGreaterThanOrEqual(scrolledTo);
+    expect(await documentScroll.y(page)).toBeGreaterThanOrEqual(scrolledTo);
   });
 
 test.describe('a reader with script turned off', () => {

@@ -2,7 +2,7 @@ import {ReactNode} from 'react';
 import {render, waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
 import {TestApp} from '@__test_support/TestApp';
-import {tabbing} from '@__test_support/tabbing';
+import {tabKey} from '@__test_support/tabKey';
 import {UserInformation} from '../index';
 import {LiveRoster} from '../../LiveRoster';
 import {userInformation} from '../__test_support';
@@ -184,7 +184,7 @@ describe('a user form', () => {
       test('the keyboard reaches Same as Home', async () => {
         render(added().form);
 
-        await tabbing.to(userInformation.sameAsHome());
+        await tabKey.to(userInformation.sameAsHome());
 
         expect(userInformation.sameAsHome()).toHaveFocus();
       });

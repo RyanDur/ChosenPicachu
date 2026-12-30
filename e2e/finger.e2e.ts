@@ -8,7 +8,7 @@ const opensEveryFoldOnTheRecord = async (page: Page): Promise<void> => {
   await expect(record.timelineStory(1)).toBeVisible();
   await expect(record.researchFold).toBeVisible();
 
-  expect(await record.foldsLeftShut()).toEqual([]);
+  expect(await record.untappableFolds()).toEqual([]);
 };
 
 const opensTheGallerySettings = async (page: Page): Promise<void> => {

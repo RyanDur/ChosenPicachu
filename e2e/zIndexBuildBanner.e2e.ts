@@ -1,6 +1,6 @@
 import {expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {bannerPlacementExhibit, focusRing, hydration, paintWait, scrolling, siteFrame} from './__test_support';
+import {bannerPlacementExhibit, focusRing, hydration, paintWait, documentScroll, siteFrame} from './__test_support';
 
 const address = 'demos/z-index/lets-build-this-feature/';
 
@@ -124,14 +124,14 @@ test('closing the last banner with the mouse leaves the page where the reader sc
   await siteFrame(page).hydrated();
   await exhibit.saves();
   await exhibit.wheelsThePageDown();
-  const scrolled = await scrolling.documentY(page);
+  const scrolled = await documentScroll.y(page);
   expect(scrolled).toBeGreaterThan(0);
 
   await exhibit.dismissesThe('Saved.');
 
   await expect(exhibit.news).toHaveCount(0);
   await paintWait.twoFrames(page);
-  expect(await scrolling.documentY(page)).toBe(scrolled);
+  expect(await documentScroll.y(page)).toBe(scrolled);
 });
 
 test('with “below” in the address and a banner opened before the page’s script ran, the next Save adds a second below it', {tag: '@serverRendered'}, async ({page}) => {

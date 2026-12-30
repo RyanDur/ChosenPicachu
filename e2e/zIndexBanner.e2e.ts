@@ -1,6 +1,6 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/historyWrites';
-import {siteFeedback, siteFrame, wholeOnTop, zIndexTab} from './__test_support';
+import {siteFeedback, siteFrame, isUncovered, zIndexTab} from './__test_support';
 
 const buildPage = 'demos/z-index/lets-build-this-feature/';
 
@@ -34,7 +34,7 @@ test('on a sideways phone, the site’s banners, first shown while the site menu
 
   await expect(banners.newestBanner()).toBeVisible();
   await expect(siteFrame(page).nav).toBeVisible();
-  await expect.poll(() => wholeOnTop(banners.newestBanner())).toBe(true);
+  await expect.poll(() => isUncovered(banners.newestBanner())).toBe(true);
 });
 
 test('a site banner waits out the open Feedback dialog, which stays open, and shows again once it closes', async ({page}) => {

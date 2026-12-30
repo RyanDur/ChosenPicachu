@@ -12,7 +12,7 @@ import {zIndexTab} from '@pages/Demos/ZIndex/__test_support';
 import {site} from '@pages/__test_support';
 import {explanation} from '@pages/Demos/tutorial/__test_support';
 import {readingOrder} from '@__test_support/readingOrder';
-import {headingsOver} from '@__test_support/headingsOver';
+import {headingAbove} from '@__test_support/headingAbove';
 
 const thirdOnTop = 'z-index/why-third-is-on-top';
 
@@ -167,7 +167,7 @@ describe('a z-index part’s page', () => {
   test('leaves the part’s first exhibit under the part’s own title, not under the parts', async () => {
     render(<TestApp at={demosAt('z-index/why-9999-still-loses')}/>);
 
-    expect(headingsOver.nearest(await nestedContextExhibit.find())).toBe('Why 9999 still loses');
+    expect(headingAbove.nearest(await nestedContextExhibit.find())).toBe('Why 9999 still loses');
   });
 
   test('lists the parts once, beside the part', async () => {

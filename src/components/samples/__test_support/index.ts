@@ -1,2 +1,2 @@
-export {aSample} from './sample';
+export {aSample} from './aSample';
 export {snippet} from './snippet';

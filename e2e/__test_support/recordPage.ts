@@ -15,7 +15,7 @@ const showsAParagraphOrAList = (fold: Locator): Promise<boolean> =>
   fold.getByRole('paragraph').or(fold.getByRole('list')).first().waitFor({timeout: assertionPatience})
     .then(() => true, () => false);
 
-const foldsLeftShut = async (page: Page): Promise<string[]> => {
+const untappableFolds = async (page: Page): Promise<string[]> => {
   const shut: string[] = [];
   for (const fold of [...await timelineStoriesOn(page).all(), researchFoldOn(page)]) {
     await finger.tapTheWordsOf(page, fold);
@@ -38,7 +38,7 @@ export const recordPage = (page: Page) => ({
   storyLineTo: (concern: string, line: string): Locator => page.getByRole('list', {name: `${concern}, the moments it rests on`}).getByRole('link', {name: line, exact: true}),
   timelineScope: '[aria-label="the timeline"]',
   researchFold: researchFoldOn(page),
-  foldsLeftShut: (): Promise<string[]> => foldsLeftShut(page),
+  untappableFolds: (): Promise<string[]> => untappableFolds(page),
   opensTheResearch: (): Promise<void> => researchFoldOn(page).getByRole('heading', {name: 'The research'}).click(),
   structureResearch: page.getByRole('region', {name: 'structure research', exact: true}),
   fullerStoryOf: (story: Locator): Locator => story.getByText('the fuller story'),

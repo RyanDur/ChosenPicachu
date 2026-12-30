@@ -8,7 +8,7 @@ import {partsHead} from '@pages/Demos/PartsLayout/PartsHead/__test_support/parts
 import {partsPanel} from '@pages/Demos/PartsLayout/PartsPanel/__test_support/partsPanel';
 import {aggregations, tablesTab} from '@pages/Demos/Tables/__test_support';
 import {readingOrder} from '@__test_support/readingOrder';
-import {headingsOver} from '@__test_support/headingsOver';
+import {headingAbove} from '@__test_support/headingAbove';
 
 const sortMenu = 'tables/menu';
 const slicesPath = 'tables/the-slices';
@@ -174,7 +174,7 @@ describe('the tables parts panel', () => {
   test('should leave a part’s table’s exhibit under the part’s own title, not under the parts', async () => {
     render(<TestApp at={demosAt(stillTablePath)}/>);
 
-    expect(headingsOver.ranked(await aggregations.findExhibitTitle('The table, standing still')))
+    expect(headingAbove.outranking(await aggregations.findExhibitTitle('The table, standing still')))
       .toBe('Read the market in a table');
   });
 });

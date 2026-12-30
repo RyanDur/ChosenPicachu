@@ -6,7 +6,7 @@ import {standInTradeHistory} from '@__test_support/standInTradeHistory';
 import {Column} from '@components/DragSortableTable';
 import {SortableTableProvider, useArrangedTable} from '@components/DragSortableTable/sortableTable';
 import {standInFeed, Feed, feedFrames} from '@components/market/__test_support';
-import {tabbing} from '@__test_support/tabbing';
+import {tabKey} from '@__test_support/tabKey';
 import {LiveMarket} from '@pages/Demos/LiveMarket';
 import {aggregations} from '@pages/Demos/Tables/__test_support';
 import {widenedColumnsTable} from '../__test_support/widenedColumnsTable';
@@ -107,7 +107,7 @@ describe('columns by hand', () => {
 
   test('an arrow pressed with Alt on a resize handle is left to the browser: no column moves or widens', async () => {
     await seat();
-    await tabbing.to(widenedColumnsTable.resizeHandleIn('trades'));
+    await tabKey.to(widenedColumnsTable.resizeHandleIn('trades'));
     const named = widenedColumnsTable.resizeHandleIn('trades').getAttribute('aria-label');
 
     await widenedColumnsTable.press('{Alt>}{ArrowRight}{/Alt}');

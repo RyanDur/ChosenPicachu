@@ -1,14 +1,14 @@
 import {expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {ada, arrivalPatience, usersPage} from './__test_support';
+import {adaLovelace, arrivalPatience, usersPage} from './__test_support';
 
 test('a reader who opens the users page by its address adds a person once its script runs', {tag: '@serverRendered'}, async ({page}) => {
   const users = usersPage(page);
   await users.opens();
 
-  await users.add(ada);
+  await users.add(adaLovelace);
 
-  await expect(users.rowOf(ada)).toBeVisible();
+  await expect(users.rowOf(adaLovelace)).toBeVisible();
 });
 
 test('a refresh brings new people to the users page', async ({page}) => {

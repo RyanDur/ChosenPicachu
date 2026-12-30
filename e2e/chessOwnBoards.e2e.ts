@@ -1,7 +1,7 @@
 import {BrowserContext, expect, Page} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {
-  chessDashboard, chessGame, gameChat, playerSeat, scrolling, standInGames, standInLichess, wheel
+  chessDashboard, chessGame, gameChat, playerSeat, documentScroll, standInGames, standInLichess, wheel
 } from './__test_support';
 
 test.beforeEach(({context}) => standInLichess.answersFor(context, 'Ryan_D'));
@@ -99,12 +99,12 @@ test('a player on a phone declines a draw by keyboard, and is on the game with t
   const game = await goesOnAgainstAPerson(page, context);
   game.offersADraw();
   await expect(chessGame.offerToDeclineTheDraw(page)).toBeVisible();
-  await expect.poll(() => scrolling.documentY(page)).toBeGreaterThan(0);
+  await expect.poll(() => documentScroll.y(page)).toBeGreaterThan(0);
   await wheel.toTheTop(page);
-  await expect.poll(() => scrolling.documentY(page)).toBe(0);
+  await expect.poll(() => documentScroll.y(page)).toBe(0);
 
   await chessGame.offerToDeclineTheDraw(page).press('Enter');
 
   await expect(chessGame.against(page, 'iris_mori')).toBeFocused();
-  expect(await scrolling.documentY(page)).toBe(0);
+  expect(await documentScroll.y(page)).toBe(0);
 });

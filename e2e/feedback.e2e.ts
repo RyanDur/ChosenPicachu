@@ -1,9 +1,11 @@
 import {expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {demosPage, siteFeedback, github, paintWait, siteFrame, tabsTo, clickInPlace} from './__test_support';
+import {
+  demosPage, siteFeedback, standInGithub, paintWait, siteFrame, tabKey, clickInPlace
+} from './__test_support';
 
 test('a reader finds Feedback on the page they are reading, sends what they found, and opens Feedback again to read it on GitHub', {tag: ['@iPhone', '@desktop', '@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
-  const posted = await github.answers(page);
+  const posted = await standInGithub.answers(page);
   const feedback = siteFeedback(page);
   await page.goto('demos/tables/');
   await expect(siteFrame(page).title).toHaveText('Demos Tables');
@@ -41,7 +43,7 @@ test('a reader finds Feedback on the page they are reading, sends what they foun
 });
 
 const closesFeedbackGivingFocusBack = async (page: Page, closing: () => Promise<void>): Promise<void> => {
-  await github.answers(page);
+  await standInGithub.answers(page);
   const feedback = siteFeedback(page);
   await page.goto('demos/accordions/');
   await feedback.open.click();
@@ -54,7 +56,7 @@ const closesFeedbackGivingFocusBack = async (page: Page, closing: () => Promise<
 };
 
 test('Feedback opened a second time is on its field again, with the words left in it', {tag: '@webkit'}, async ({page}) => {
-  await github.answers(page);
+  await standInGithub.answers(page);
   const feedback = siteFeedback(page);
   await page.goto('demos/accordions/');
   await feedback.open.click();
@@ -73,7 +75,7 @@ test('Escape closes Feedback and gives focus back to it', {tag: '@webkit'}, ({pa
 test('a click on the veil closes Feedback and gives focus back to it', {tag: '@webkit'}, ({page}) => closesFeedbackGivingFocusBack(page, () => page.mouse.click(5, 5)));
 
 test('Back closes Feedback and gives focus back to it', {tag: '@webkit'}, async ({page}) => {
-  await github.answers(page);
+  await standInGithub.answers(page);
   const feedback = siteFeedback(page);
   const site = siteFrame(page);
   await page.goto('demos/accordions/');
@@ -91,7 +93,7 @@ test('Back closes Feedback and gives focus back to it', {tag: '@webkit'}, async 
 });
 
 test('a click inside the dialog’s edge keeps Feedback open', {tag: '@webkit'}, async ({page}) => {
-  await github.answers(page);
+  await standInGithub.answers(page);
   const feedback = siteFeedback(page);
   await page.goto('demos/accordions/');
   await feedback.open.click();
@@ -104,20 +106,20 @@ test('a click inside the dialog’s edge keeps Feedback open', {tag: '@webkit'},
 });
 
 test('Tab from the open dialog never reaches the Accordions tab on the page behind it', {tag: '@webkit'}, async ({page}) => {
-  await github.answers(page);
+  await standInGithub.answers(page);
   const feedback = siteFeedback(page);
   const nextOnThePageBehind = demosPage(page).tab('Accordions');
   await page.goto('demos/accordions/');
   await feedback.open.click();
   await expect(feedback.words).toBeFocused();
 
-  await tabsTo(page, nextOnThePageBehind, {within: 8});
+  await tabKey.to(page, nextOnThePageBehind, {within: 8});
 
   await expect(nextOnThePageBehind).not.toBeFocused();
 });
 
 const aNoteSentAndClosed = async (page: Page) => {
-  await github.answers(page);
+  await standInGithub.answers(page);
   const feedback = siteFeedback(page);
   await page.goto('demos/tables/');
   await siteFrame(page).hydrated();
@@ -147,7 +149,7 @@ test('a reader on a phone reaches the site menu once the sent note’s dialog cl
 
 const githubHoldingItsAnswer = async (page: Page): Promise<() => Promise<void>> => {
   let release = (): void => undefined;
-  await github.answers(page, {answersOnce: new Promise<void>(answered => {
+  await standInGithub.answers(page, {answersOnce: new Promise<void>(answered => {
     release = answered;
   })});
   return async () => {

@@ -1,6 +1,6 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {columnHeaders, market, partFoot, siteFrame, tableWorlds} from './__test_support';
+import {columnHeaders, standInMarket, partFoot, siteFrame, tableWorlds} from './__test_support';
 
 const moved = ['lookback', 'buys', 'trades', 'sells', 'volume', 'vwap', 'change'];
 const rowsMoved = ['this minute', 'last 5 minutes', 'session', 'last 15 minutes', 'this hour'];
@@ -8,8 +8,8 @@ const movedInTheAddress = 'demos-columns=buys,trades,sells,volume,vwap';
 
 test('a trader arranges the live table: they move a column, move a row, order the rows by volume and narrow a column, and each part keeps what the last one left', {tag: ['@iPhone', '@desktop', '@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
   const {card} = tableWorlds.card(page);
-  await market(page).answers();
-  await market(page).keepsItsFeedQuiet();
+  await standInMarket(page).answers();
+  await standInMarket(page).keepsItsFeedQuiet();
   const table = await tableWorlds.opened(page, tableWorlds.columnPartInReact);
 
   await test.step('drags a column past its neighbor, and the address keeps the order', async () => {

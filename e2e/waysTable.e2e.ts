@@ -1,6 +1,6 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {scrolling, siteFrame, waysTable} from './__test_support';
+import {documentScroll, siteFrame, waysTable} from './__test_support';
 
 const narrowWindow = {width: 320, height: 800};
 
@@ -31,5 +31,5 @@ test('a reader of Join the past in a narrow window has nothing to scroll to side
   await page.goto('demos/charts/join-the-past/');
   await siteFrame(page).hydrated();
 
-  expect(await scrolling.leftBeside(page)).toBe(0);
+  expect(await documentScroll.leftBeside(page)).toBe(0);
 });

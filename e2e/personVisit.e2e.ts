@@ -1,6 +1,6 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {ada, arrivalPatience, siteFrame, usersPage} from './__test_support';
+import {adaLovelace, arrivalPatience, siteFrame, usersPage} from './__test_support';
 
 test('a reader adds a person to the roster, corrects them, and still finds them there after leaving', {tag: ['@iPhone', '@desktop', '@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
   const site = siteFrame(page);
@@ -18,24 +18,24 @@ test('a reader adds a person to the roster, corrects them, and still finds them 
   });
 
   await test.step('adds Ada, and the form empties for the next person', async () => {
-    await users.add(ada);
+    await users.add(adaLovelace);
 
-    await expect(users.rowOf(ada)).toContainText('London');
+    await expect(users.rowOf(adaLovelace)).toContainText('London');
     await expect(users.firstName).toHaveValue('');
   });
 
   const friend = await test.step('gives Ada a friend from the roster', async () => {
     const chosen = await users.firstInTheRoster.innerText();
-    await users.befriends(ada, chosen);
+    await users.befriends(adaLovelace, chosen);
 
-    await expect(users.friendsOf(ada)).toHaveText([chosen]);
+    await expect(users.friendsOf(adaLovelace)).toHaveText([chosen]);
     return chosen;
   });
 
   await test.step('looks at Ada, and goes on to edit her', async () => {
-    await users.chooses('View', ada);
+    await users.chooses('View', adaLovelace);
 
-    await expect(users.actionsOpenFor(ada)).toBeHidden();
+    await expect(users.actionsOpenFor(adaLovelace)).toBeHidden();
     await expect.poll(users.shownName).toBe('Ada Lovelace');
     await users.edit.click();
     await expect(users.homeCity).toBeEditable();
@@ -45,7 +45,7 @@ test('a reader adds a person to the roster, corrects them, and still finds them 
     await users.homeCity.fill('Marylebone');
     await users.update.click();
 
-    await expect(users.rowOf(ada)).toContainText('Marylebone');
+    await expect(users.rowOf(adaLovelace)).toContainText('Marylebone');
     await expect(users.firstName).toHaveValue('');
     await expect(page).not.toHaveURL(/users-id/);
   });
@@ -58,14 +58,14 @@ test('a reader adds a person to the roster, corrects them, and still finds them 
     await site.bringsUpThePages();
     await site.railLink('Users').click();
 
-    await expect(users.rowOf(ada)).toContainText('Marylebone', {timeout: arrivalPatience});
-    await expect(users.friendsOf(ada)).toHaveText([friend]);
+    await expect(users.rowOf(adaLovelace)).toContainText('Marylebone', {timeout: arrivalPatience});
+    await expect(users.friendsOf(adaLovelace)).toHaveText([friend]);
   });
 
   await test.step('removes Ada, and she leaves the roster', async () => {
-    await users.chooses('Remove', ada);
+    await users.chooses('Remove', adaLovelace);
 
-    await expect(users.rowOf(ada)).toBeHidden();
+    await expect(users.rowOf(adaLovelace)).toBeHidden();
     await expect(users.firstInTheRoster).toBeVisible();
   });
 });

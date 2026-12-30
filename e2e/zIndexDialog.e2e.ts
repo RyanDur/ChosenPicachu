@@ -1,6 +1,6 @@
 import {expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {modalDialogExhibit, tabsTo} from './__test_support';
+import {modalDialogExhibit, tabKey} from './__test_support';
 
 const address = 'demos/z-index/a-modal-with-the-dialog-element/';
 const middleOfTheWindow = {down: 'middle', across: 'middle'};
@@ -11,7 +11,7 @@ const tabsWithoutReachingOpen = async (page: Page): Promise<void> => {
   await page.keyboard.press('Tab');
   await expect(exhibit.confirm).toBeFocused();
 
-  await tabsTo(page, exhibit.open, {within: 4});
+  await tabKey.to(page, exhibit.open, {within: 4});
 
   await expect(exhibit.open).not.toBeFocused();
 };

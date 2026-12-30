@@ -1,6 +1,6 @@
 import {waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
-import {tabbing} from '@__test_support/tabbing';
+import {tabKey} from '@__test_support/tabKey';
 import {environment} from '@transport';
 import {lichessGame, sentChallenges} from '@components/lichess/__test_support';
 import {waitingChallengeList} from '../WaitingChallengeList/__test_support/waitingChallengeList';
@@ -208,7 +208,7 @@ describe('the focus when a challenge leaves', () => {
     const {stream} = await isChallenged();
     stream.sends(sentChallenges.waiting({id: 'bbbbbbbb', from: 'iris_mori'}));
     await waitingChallengeList.card('iris_mori');
-    await tabbing.to(await waitingChallengeList.button('Accept'));
+    await tabKey.to(await waitingChallengeList.button('Accept'));
 
     stream.sends(sentChallenges.canceled());
 
@@ -220,7 +220,7 @@ describe('the focus when a challenge leaves', () => {
     const {stream, page} = await isChallenged();
     stream.sends(sentChallenges.waiting({id: 'bbbbbbbb', from: 'iris_mori'}));
     await waitingChallengeList.card('iris_mori');
-    await tabbing.to(await waitingChallengeList.button('Accept'));
+    await tabKey.to(await waitingChallengeList.button('Accept'));
     page.losesTheReaderToAnotherWindow();
 
     stream.sends(sentChallenges.canceled());
@@ -233,7 +233,7 @@ describe('the focus when a challenge leaves', () => {
     stream.sends(sentChallenges.waiting({id: 'bbbbbbbb', from: 'iris_mori'}));
     stream.sends(sentChallenges.waiting({id: 'cccccccc', from: 'tom_vale'}));
     await waitingChallengeList.card('tom_vale');
-    await tabbing.to(await waitingChallengeList.button('Accept'));
+    await tabKey.to(await waitingChallengeList.button('Accept'));
     page.losesTheReaderToAnotherWindow();
     stream.sends(sentChallenges.canceled());
     await waitFor(async () => expect(await waitingChallengeList.button('Accept', 'iris_mori')).toHaveFocus());

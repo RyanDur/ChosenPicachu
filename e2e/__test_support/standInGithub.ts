@@ -26,4 +26,4 @@ const answers = async (page: Page, {answersOnce}: AnswerTiming = {}): Promise<Po
   return posted;
 };
 
-export const github = {answers};
+export const standInGithub = {answers};

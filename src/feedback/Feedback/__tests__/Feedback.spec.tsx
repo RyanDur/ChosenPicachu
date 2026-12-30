@@ -1,6 +1,6 @@
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/appAddress';
-import {tabbing} from '@__test_support/tabbing';
+import {tabKey} from '@__test_support/tabKey';
 import {Paths} from '@navigation';
 import {render, waitFor} from '@testing-library/react';
 import {site} from '@pages/__test_support';
@@ -29,7 +29,7 @@ describe('Feedback opened and closed by its buttons', () => {
     await site.pageTitled();
     const opener = await feedback.opener();
 
-    await tabbing.to(opener);
+    await tabKey.to(opener);
 
     expect(opener).toHaveFocus();
   });

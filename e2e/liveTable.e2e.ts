@@ -1,10 +1,10 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {liveTables, market, siteFrame} from './__test_support';
+import {liveTables, standInMarket, siteFrame} from './__test_support';
 
 test('a reader of the live table in Vanilla reads what the store holds, under the table and on the path of a trade above it', {tag: '@webkit'}, async ({page}) => {
-  await market(page).answers();
-  await market(page).keepsItsFeedQuiet();
+  await standInMarket(page).answers();
+  await standInMarket(page).keepsItsFeedQuiet();
   await page.goto('demos/tables/the-live-table-and-the-store/?demos-world=vanilla');
   await siteFrame(page).hydrated();
   const {saysUnderTheTable, stepOnThePath} = liveTables.part(page);

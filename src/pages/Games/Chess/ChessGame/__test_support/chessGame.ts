@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import {computeAccessibleName} from 'dom-accessibility-api';
 import {is, maybe, not} from '@ryandur/sand';
 import {onTestFinished} from 'vitest';
-import {tabbing} from '@__test_support/tabbing';
+import {tabKey} from '@__test_support/tabKey';
 
 const squaresAlongAnEdge = 8;
 
@@ -55,7 +55,7 @@ const square = async (name: string): Promise<HTMLElement> =>
 
 const holdsFocus = async (): Promise<boolean> => (await found()).contains(document.activeElement);
 
-const tabInto = async (): Promise<void> => tabbing.into(await found());
+const tabInto = async (): Promise<void> => tabKey.into(await found());
 
 const step = async (key: 'ArrowLeft' | 'ArrowRight' | 'ArrowUp' | 'ArrowDown'): Promise<void> => {
   await userEvent.keyboard(`{${key}}`);

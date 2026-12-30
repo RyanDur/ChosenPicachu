@@ -1,6 +1,6 @@
 import {expect, Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {chessGame, boxOf, openChessGame, pressTab, insecureOrigin} from './__test_support';
+import {chessGame, boxOf, openChessGame, tabKey, insecureOrigin} from './__test_support';
 
 test('two players open a game on a page without https', async ({page, baseURL}) => {
   await page.goto(await insecureOrigin.addressOf(page, new URL('games/?games-board=new', baseURL)));
@@ -66,7 +66,7 @@ test.describe('a move in words', () => {
   test('a player who reaches a move with the keyboard reads it in words, and Escape puts them away', async ({page}) => {
     await afterAKnightMove(page);
     await chessGame.offerOfTheMenu(page).focus();
-    await pressTab(page);
+    await tabKey.press(page);
     await expect(chessGame.readsInTheGame(page, inWords)).toBeVisible();
 
     await page.keyboard.press('Escape');
