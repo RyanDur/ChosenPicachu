@@ -2,8 +2,8 @@ import {marketReads} from '@components/market';
 import {Candle, candles, Period, PeriodHistory, periodHistory, periods} from '@components/market/candles';
 import {useMarketRead} from '@components/market/Trading';
 import {usePeriodCandles} from './usePeriodCandles';
-import {useDesk} from './desk';
-import {PeriodChartKind} from './chartKinds';
+import {useDesk} from '../desk';
+import {PeriodChartKind} from '../chartKinds';
 
 type ShownCandles = {
   period: Period;
