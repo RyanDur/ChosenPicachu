@@ -90,7 +90,7 @@ describe('what a pull request changes', () => {
   test('should run the tests and no journey for another workflow', () =>
     expect(decidedFor(['.github/workflows/discuss.yml'])).toEqual({site: 'true', browsed: 'false'}));
   test('should run the tests and no journey for the script that compares looks', () =>
-    expect(decidedFor(['scripts/looks/before.mjs'])).toEqual({site: 'true', browsed: 'false'}));
+    expect(decidedFor(['scripts/looksBaseline.mjs'])).toEqual({site: 'true', browsed: 'false'}));
   test('should run the tests and no journey for the script that names a file’s rules', () =>
     expect(decidedFor(['scripts/rulesByFile.mjs'])).toEqual({site: 'true', browsed: 'false'}));
   test('should walk the journeys when a file the site serves as it is changes', () =>
@@ -124,7 +124,7 @@ describe('what a pull request changes', () => {
   test('should walk the journeys when a helper the build has just gained changes', () =>
     expect(decidedFor(['scripts/aHelperTheBuildGained.mjs'])).toEqual({site: 'true', browsed: 'true'}));
   test('should walk the journeys when the loader the scripts share changes', () =>
-    expect(decidedFor(['scripts/node/importsLikeVite.mjs'])).toEqual({site: 'true', browsed: 'true'}));
+    expect(decidedFor(['scripts/importsLikeVite.mjs'])).toEqual({site: 'true', browsed: 'true'}));
   test('should walk the journeys when the workflow that builds the site changes', () =>
     expect(decidedFor(['.github/workflows/checks.yml'])).toEqual({site: 'true', browsed: 'true'}));
   test('should walk the journeys when the stage changes', () =>
