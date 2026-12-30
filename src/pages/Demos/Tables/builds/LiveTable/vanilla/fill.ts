@@ -3,7 +3,7 @@ import {
   exchange, FeedSettings, marketActions, marketReads, MarketState, MarketStore, marketStore
 } from '@components/market';
 import {cells, Measures} from '@components/market/lookbacks';
-import {marketTrouble} from '../../marketTrouble';
+import {marketTrouble} from './marketTrouble';
 import {numberCell} from '../../../frame/vanilla/tableBehavior';
 import {tradesFacts, tradesHeldMessage, tradesAskedMessage} from '../../../tradesFacts';
 
