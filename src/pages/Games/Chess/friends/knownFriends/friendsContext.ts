@@ -1,8 +1,8 @@
 import {createContext} from 'react';
-import {FriendsKnown, friendsKnown} from './friendsKnown';
+import {FriendBook, friendBook} from './friendBook';
 
 type HeldFriends = {
-  readonly known: FriendsKnown;
+  readonly known: FriendBook;
   readonly typed: string;
   readonly search: string;
   readonly isWritten: boolean;
@@ -13,6 +13,6 @@ type HeldFriends = {
 };
 
 export const FriendsContext = createContext<HeldFriends>({
-  known: friendsKnown.atFirst(), typed: '', search: '', isWritten: true, page: 1,
+  known: friendBook.atFirst(), typed: '', search: '', isWritten: true, page: 1,
   follow: () => undefined, types: () => undefined, leavesTheSearch: () => undefined
 });

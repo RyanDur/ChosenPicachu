@@ -1,19 +1,19 @@
 import {FC, PropsWithChildren, useEffect, useEffectEvent, useReducer} from 'react';
 import {maybe} from '@ryandur/sand';
 import {usePlaceForTheFocus} from '../../keyboardFocus';
-import {focusLeftFrom} from './focusLeftFrom';
+import {focusDeparture} from './focusDeparture';
 import {NextAnswerContext} from './nextAnswerContext';
-import {useWaiting} from '../useWaiting';
+import {useChallengeInbox} from '../useChallengeInbox';
 
 export const NextAnswerProvider: FC<PropsWithChildren> = ({children}) => {
-  const {held: {challenges}} = useWaiting();
+  const {held: {challenges}} = useChallengeInbox();
   const playHeading = usePlaceForTheFocus();
-  const [{leftFrom}, dispatch] = useReducer(focusLeftFrom.reduce, focusLeftFrom.initial);
+  const [{leftFrom}, dispatch] = useReducer(focusDeparture.reduce, focusDeparture.initial);
   const next = maybe(leftFrom).mBind(at => maybe(challenges[Math.min(at, challenges.length - 1)]));
 
   const goesOn = useEffectEvent((): void => {
     if (next.isNothing) playHeading.takesTheFocus();
-    dispatch(focusLeftFrom.given());
+    dispatch(focusDeparture.given());
   });
 
   useEffect(() => {
@@ -22,7 +22,7 @@ export const NextAnswerProvider: FC<PropsWithChildren> = ({children}) => {
 
   return <NextAnswerContext.Provider value={{
     isOn: challengeId => next.map(({id}) => id === challengeId).orElse(false),
-    goesOnFrom: from => dispatch(focusLeftFrom.handedOn({from})),
+    goesOnFrom: from => dispatch(focusDeparture.handedOn({from})),
     keepsThePlayHeading: playHeading.keeps
   }}>{children}</NextAnswerContext.Provider>;
 };

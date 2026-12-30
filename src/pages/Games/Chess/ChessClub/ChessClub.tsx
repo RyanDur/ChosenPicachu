@@ -14,7 +14,7 @@ import {MovesCardFold} from './MovesCardFold';
 import {chessPlaces, useBoardAsked, useMovesCard} from '../chessAddress';
 import {StartProvider} from '../starting';
 import {useNewGameId} from './useNewGameId';
-import {ChallengeArrival, WaitingProvider} from '../waitingChallenges';
+import {ChallengeArrival, ChallengeInboxProvider} from '../waitingChallenges';
 import './ChessClub.css';
 
 const ChessRoom: FC = () => {
@@ -50,6 +50,6 @@ const ChessRoom: FC = () => {
 
 export const ChessClub: FC = () => <KeptGamesProvider>
   <FollowedGameProvider>
-    <WaitingProvider><ChessRoom/></WaitingProvider>
+    <ChallengeInboxProvider><ChessRoom/></ChallengeInboxProvider>
   </FollowedGameProvider>
 </KeptGamesProvider>;

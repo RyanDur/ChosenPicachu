@@ -1,5 +1,5 @@
 import {createContext} from 'react';
 import type {IncomingChallenge} from '@components/lichess/challenges';
-import {waiting} from '../../waiting';
+import {challengeInbox} from '../../challengeInbox';
 
-export const WaitingChallengeContext = createContext<IncomingChallenge>(waiting.noChallenge);
+export const WaitingChallengeContext = createContext<IncomingChallenge>(challengeInbox.noChallenge);

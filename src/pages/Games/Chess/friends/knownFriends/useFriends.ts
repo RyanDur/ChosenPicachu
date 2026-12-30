@@ -5,16 +5,18 @@ import {FriendsPermission, usePlayer} from '@components/lichess';
 import {Friend} from '@components/lichess/otherPlayers';
 import {useIsPhone} from '@page/pageWindow';
 import {FriendPage, friendPages} from './friendPages';
-import {FriendsKnown, friendsKnown, LastPlayed, FriendsQuestion, Seen, WhyMissing, WhyUnanswered} from './friendsKnown';
+import {
+  FriendBook, friendBook, LastGame, FriendsQuestion, FriendStatus, MissingFriendsReason, UnansweredReason
+} from './friendBook';
 import {FriendsContext} from './friendsContext';
 
-type RatingShown = {
+type RatingViews = {
   readonly rated: (rating: number) => ReactNode;
   readonly notKnown: () => ReactNode;
   readonly unrated: () => ReactNode;
 };
 
-type FriendsShown = {
+type FriendsView = {
   readonly stoppedAsking: boolean;
   readonly needsApproval: boolean;
   readonly isListed: boolean;
@@ -22,19 +24,19 @@ type FriendsShown = {
   readonly search: string;
   readonly opened: FriendPage<Friend>;
   readonly found: readonly Friend[];
-  readonly whenRated: (name: string, shown: RatingShown) => ReactNode;
-  readonly whenSeen: (name: string, show: (seen: Seen) => ReactNode) => ReactNode;
-  readonly whenHeard: (name: string, show: (heard: LastPlayed) => ReactNode, unheard: () => ReactNode) => ReactNode;
+  readonly whenRated: (name: string, shown: RatingViews) => ReactNode;
+  readonly whenSeen: (name: string, show: (seen: FriendStatus) => ReactNode) => ReactNode;
+  readonly whenHeard: (name: string, show: (heard: LastGame) => ReactNode, unheard: () => ReactNode) => ReactNode;
 };
 
-const missingSaid: Record<WhyMissing, string> = {
+const missingSaid: Record<MissingFriendsReason, string> = {
   busy: 'Lichess is busy, so the players you follow are missing here. Reload the page in a minute to ask again.',
   silent: 'Lichess did not answer, so the players you follow are missing here. ' +
     'Reload the page in a minute to ask again.',
   notPermitted: ''
 };
 
-const reasons: Record<WhyUnanswered, string> = {
+const reasons: Record<UnansweredReason, string> = {
   busy: 'Lichess is busy',
   silent: 'Lichess did not answer',
   unreadable: 'Lichess sent something unreadable'
@@ -42,13 +44,13 @@ const reasons: Record<WhyUnanswered, string> = {
 
 const inAList = new Intl.ListFormat('en-US', {type: 'conjunction'});
 
-type Unanswered = Pick<FriendsKnown, 'whyNotSeen' | 'whyNotRated' | 'whyStopped' | 'unanswered'>;
+type MissingAnswers = Pick<FriendBook, 'whyNotSeen' | 'whyNotRated' | 'whyStopped' | 'unanswered'>;
 
-const onAPhone = ({whyNotSeen, unanswered}: FriendsKnown): Unanswered =>
+const onAPhone = ({whyNotSeen, unanswered}: FriendBook): MissingAnswers =>
   ({whyNotSeen, unanswered, whyNotRated: nothing(), whyStopped: nothing()});
 
 const unansweredSaid = (
-  {whyNotSeen, whyNotRated, whyStopped, unanswered}: Unanswered, found: readonly Friend[]
+  {whyNotSeen, whyNotRated, whyStopped, unanswered}: MissingAnswers, found: readonly Friend[]
 ): string => {
   const notSeen = whyNotSeen.map(why => reasons[why]).orElse('');
   const notRated = has(found) ? whyNotRated.map(why => reasons[why]).orElse('') : '';
@@ -66,13 +68,13 @@ const unansweredSaid = (
     : '';
 };
 
-const listedSaid = ({friends, isWhole}: ReturnType<typeof friendsKnown.listedIn>): string => {
+const listedSaid = ({friends, isWhole}: ReturnType<typeof friendBook.listedIn>): string => {
   if (not(isWhole)) return 'Lichess stopped before the end of your list, so some players may be missing here. ' +
     'Reload the page in a minute to ask again.';
   return empty(friends) ? 'You follow nobody on Lichess yet. Follow a player there, and they are listed here.' : '';
 };
 
-export const useFriends = (): FriendsShown => {
+export const useFriends = (): FriendsView => {
   const {known, page, search} = useContext(FriendsContext);
   const {friendsPermission} = usePlayer();
   const isPhone = useIsPhone();
@@ -85,7 +87,7 @@ export const useFriends = (): FriendsShown => {
     listed: ({listed}): string => listedSaid(listed),
     notListed: ({why}): string => missingSaid[why]
   });
-  const found = friendsKnown.notFollowedYet(known, search);
+  const found = friendBook.notFollowedYet(known, search);
   const needsApproval: Record<FriendsPermission, boolean> = {given: wasRefused, notGiven: true, beingGiven: false};
   return {
     needsApproval: needsApproval[friendsPermission('follow:read')],
@@ -93,14 +95,14 @@ export const useFriends = (): FriendsShown => {
     isListed: listing.type === 'listed',
     search,
     opened: friendPages.opened(
-      friendsKnown.matching(known, search), page, has(search) ? ' in your list that match' : ''
+      friendBook.matching(known, search), page, has(search) ? ' in your list that match' : ''
     ),
     found,
     stoppedAsking: whyStopped.either(() => true, () => false),
-    whenRated: (name, {rated, notKnown, unrated}) => maybe(friendsKnown.ratingOf(known, name).rapid)
+    whenRated: (name, {rated, notKnown, unrated}) => maybe(friendBook.ratingOf(known, name).rapid)
       .map(rating => rating === 'notKnown' ? notKnown() : rated(rating)).orElse(unrated()),
     whenSeen: (name, show) => maybe(seen.get(name))
-      .or(() => whyNotSeen.map((): Seen => 'notKnown')).map(show).orElse(null),
+      .or(() => whyNotSeen.map((): FriendStatus => 'notKnown')).map(show).orElse(null),
     whenHeard: (name, show, unheard) => maybe(lastPlayed.get(name)).map(show).orElse(unheard())
   };
 };

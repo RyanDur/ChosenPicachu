@@ -1,4 +1,4 @@
 export {ChallengeArrival} from './ChallengeArrival';
-export {useWaiting} from './useWaiting';
-export {waiting} from './waiting';
-export {WaitingProvider} from './WaitingProvider';
+export {useChallengeInbox} from './useChallengeInbox';
+export {challengeInbox} from './challengeInbox';
+export {ChallengeInboxProvider} from './ChallengeInboxProvider';

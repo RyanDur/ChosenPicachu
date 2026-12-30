@@ -1,8 +1,8 @@
 import {FC} from 'react';
 import {has} from '@ryandur/sand';
-import {useWaiting} from '../useWaiting';
+import {useChallengeInbox} from '../useChallengeInbox';
 import {WaitingChallenge, WaitingChallengeProvider} from './WaitingChallenge';
-import {waiting} from '../waiting';
+import {challengeInbox} from '../challengeInbox';
 import './WaitingChallengeList.css';
 
 const elsewhere = 'Challenges arrive in the other tab where this site is open.';
@@ -12,7 +12,7 @@ const behind = 'Lichess did not answer, so challenges may be missing here. This 
 const headingId = 'chess-waiting';
 
 export const WaitingChallengeList: FC = () => {
-  const {held} = useWaiting();
+  const {held} = useChallengeInbox();
   return <>
     {held.isHeardInAnotherTab && <p className="paragraph muted-ink">{elsewhere}</p>}
     {has(held.challenges) && <section className="dashboard-part" aria-labelledby={headingId}>
@@ -24,6 +24,6 @@ export const WaitingChallengeList: FC = () => {
       </ul>
     </section>}
     <output className="waiting-said paragraph muted-ink">{held.said}</output>
-    {waiting.isBehind(held) && <p className="paragraph muted-ink">{behind}</p>}
+    {challengeInbox.isBehind(held) && <p className="paragraph muted-ink">{behind}</p>}
   </>;
 };

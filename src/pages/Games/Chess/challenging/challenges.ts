@@ -14,17 +14,17 @@ type Heard = {
   readonly isAskedAgain: boolean;
 };
 
-type Sent = Ready | Asking | Heard;
+type ChallengeState = Ready | Asking | Heard;
 
-type TurnedBack =
+type NameRejection =
   | {readonly type: 'ownName'}
   | {readonly type: 'notAPlayersName'; readonly friend: string}
   | {readonly type: 'notInTheList'; readonly friend: string};
 
 export type Challenge = {
   readonly player?: string;
-  readonly turnedBack: Maybe<TurnedBack>;
-  readonly sent: Sent;
+  readonly turnedBack: Maybe<NameRejection>;
+  readonly sent: ChallengeState;
   readonly letsGo: () => void;
 };
 
@@ -47,29 +47,31 @@ const initial = (player?: string): Challenge => ({
 
 const isSamePlayer = (one: string, other: string): boolean => one.toLowerCase() === other.toLowerCase();
 
-const isWaitingFor = (sent: Sent, friend: string): boolean => unions.someCaseOf(sent, {
+const isWaitingFor = (sent: ChallengeState, friend: string): boolean => unions.someCaseOf(sent, {
   heard: (heard): boolean => heard.news.type === 'waiting' && isSamePlayer(heard.friend, friend)
 }).orElse(false);
 
-const askedOf = (sent: Sent, friend: string): Sent => unions.someCaseOf(sent, {
-  heard: (heard): Sent => isWaitingFor(heard, friend) ? {...heard, isAskedAgain: true} : {type: 'asking', friend}
+const askedOf = (sent: ChallengeState, friend: string): ChallengeState => unions.someCaseOf(sent, {
+  heard: (heard): ChallengeState =>
+    isWaitingFor(heard, friend) ? {...heard, isAskedAgain: true} : {type: 'asking', friend}
 }).orElse({type: 'asking', friend});
 
-const heardOf = (sent: Sent, news: ChallengeNews): Sent => unions.caseOf(sent, {
-  ready: (ready): Sent => ready,
-  asking: ({friend}): Sent => ({type: 'heard', friend, news, isAskedAgain: false}),
-  heard: ({friend}): Sent => ({type: 'heard', friend, news, isAskedAgain: false})
+const heardOf = (sent: ChallengeState, news: ChallengeNews): ChallengeState => unions.caseOf(sent, {
+  ready: (ready): ChallengeState => ready,
+  asking: ({friend}): ChallengeState => ({type: 'heard', friend, news, isAskedAgain: false}),
+  heard: ({friend}): ChallengeState => ({type: 'heard', friend, news, isAskedAgain: false})
 });
 
-const unlessAccepted = (sent: Sent): Sent => unions.someCaseOf(sent, {
-  heard: (heard): Sent => unions.someCaseOf(heard.news, {accepted: (): Sent => heard}).orElse({type: 'ready'})
+const unlessAccepted = (sent: ChallengeState): ChallengeState => unions.someCaseOf(sent, {
+  heard: (heard): ChallengeState =>
+    unions.someCaseOf(heard.news, {accepted: (): ChallengeState => heard}).orElse({type: 'ready'})
 }).orElse({type: 'ready'});
 
-const unlessOver = (sent: Sent): Sent => unions.someCaseOf(sent, {
-  asking: (asking): Sent => asking,
-  heard: (heard): Sent => unions.someCaseOf(heard.news, {
-    waiting: (): Sent => heard,
-    accepted: (): Sent => heard
+const unlessOver = (sent: ChallengeState): ChallengeState => unions.someCaseOf(sent, {
+  asking: (asking): ChallengeState => asking,
+  heard: (heard): ChallengeState => unions.someCaseOf(heard.news, {
+    waiting: (): ChallengeState => heard,
+    accepted: (): ChallengeState => heard
   }).orElse({type: 'ready'})
 }).orElse({type: 'ready'});
 
@@ -78,11 +80,11 @@ const reduce = reducers.from<Challenge, ChallengeChange>({
     ({...challenge, turnedBack: nothing(), sent: askedOf(challenge.sent, friend)}),
   connected: (challenge, {letsGo}): Challenge => ({...challenge, letsGo}),
   heard: (challenge, {news}): Challenge => ({...challenge, turnedBack: nothing(), sent: heardOf(challenge.sent, news)}),
-  ownNameChosen: (challenge): Challenge => ({...challenge, turnedBack: some<TurnedBack>({type: 'ownName'})}),
+  ownNameChosen: (challenge): Challenge => ({...challenge, turnedBack: some<NameRejection>({type: 'ownName'})}),
   impossibleNameChosen: (challenge, {friend}): Challenge =>
-    ({...challenge, turnedBack: some<TurnedBack>({type: 'notAPlayersName', friend})}),
+    ({...challenge, turnedBack: some<NameRejection>({type: 'notAPlayersName', friend})}),
   unlistedFriendChosen: (challenge, {friend}): Challenge =>
-    ({...challenge, turnedBack: some<TurnedBack>({type: 'notInTheList', friend})}),
+    ({...challenge, turnedBack: some<NameRejection>({type: 'notInTheList', friend})}),
   otherGameChosen: (challenge): Challenge =>
     ({...challenge, turnedBack: nothing(), sent: unlessAccepted(challenge.sent), letsGo: unconnected}),
   friendChosen: (challenge): Challenge => ({...challenge, turnedBack: nothing(), sent: unlessOver(challenge.sent)}),
@@ -105,7 +107,7 @@ const isAPlayersName = (friend: string): boolean =>
 const sends = (challenge: Challenge, friend: string): boolean =>
   not(isAsking(challenge) || isWaitingFor(challenge.sent, friend));
 
-const idAccepted = (sent: Sent): Maybe<string> => unions.someCaseOf(sent, {
+const idAccepted = (sent: ChallengeState): Maybe<string> => unions.someCaseOf(sent, {
   heard: ({news}): Maybe<string> => unions.someCaseOf(news, {accepted: ({id}): string => id})
 }).mBind(accepted => accepted);
 
@@ -136,13 +138,13 @@ const heardSaid = ({friend, news, isAskedAgain}: Heard): string => unions.caseOf
   notSent: ({why}): string => notSentSaid(why, friend)
 });
 
-const sentSaid = (sent: Sent): string => unions.caseOf(sent, {
+const sentSaid = (sent: ChallengeState): string => unions.caseOf(sent, {
   ready: (): string => '',
   asking: (): string => 'Asking Lichess to send your challenge.',
   heard: (heard): string => heardSaid(heard)
 });
 
-const turnedBackSaid = (turnedBack: TurnedBack): string => unions.caseOf(turnedBack, {
+const turnedBackSaid = (turnedBack: NameRejection): string => unions.caseOf(turnedBack, {
   ownName: (): string => 'You can’t challenge yourself.',
   notAPlayersName: ({friend}): string => notSentSaid('noSuchPlayer', friend),
   notInTheList: ({friend}): string => `${friend} is not in your list. Follow them on the Friends tab first.`
