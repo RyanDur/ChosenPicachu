@@ -27,8 +27,8 @@ describe('the workspace part', () => {
     render(<TestApp at={theWorkspacePage}/>);
 
     expect(await workspacePart.workingCode()).toEqual([
-      ['Charts/desk.ts', repository.file('src/pages/Demos/Charts/desk.ts')],
-      ['Charts/useDesk.ts', repository.file('src/pages/Demos/Charts/useDesk.ts')],
+      ['Charts/desk/desk.ts', repository.file('src/pages/Demos/Charts/desk/desk.ts')],
+      ['Charts/desk/useDesk.ts', repository.file('src/pages/Demos/Charts/desk/useDesk.ts')],
       ['Charts/PeriodMenu.tsx', repository.file('src/pages/Demos/Charts/PeriodMenu.tsx')],
       ['ChartDesk/ChartDesk.tsx', repository.file('src/pages/Demos/Charts/ChartDesk/ChartDesk.tsx')],
       ['ChartDesk/useChartTravel.ts', repository.file('src/pages/Demos/Charts/ChartDesk/useChartTravel.ts')],

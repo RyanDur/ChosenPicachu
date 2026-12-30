@@ -11,7 +11,7 @@ import {ShapedPressureContext} from './shapedPressureContext';
 import '../chart-card.css';
 import {chartKinds} from '../chartKinds';
 import {ChartHeading} from '../ChartHeading';
-import {useDesk} from '../useDesk';
+import {useDesk} from '../desk';
 
 const CHART_WIDTH = 240;
 const CHART_HEIGHT = 104;

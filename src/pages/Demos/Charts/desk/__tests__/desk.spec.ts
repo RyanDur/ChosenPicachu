@@ -1,4 +1,4 @@
-import {desk} from '@pages/Demos/Charts/desk';
+import {desk} from '../desk';
 import {Period} from '@components/market/candles';
 
 describe('the desk', () => {
