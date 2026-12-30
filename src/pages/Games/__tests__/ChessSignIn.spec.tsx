@@ -520,7 +520,7 @@ describe('signing out of Lichess', () => {
 
     await signIn.opensTheAccount();
 
-    expect(signIn.howLong()).toContain('as Ryan_D, for this tab only.');
+    expect(signIn.signedInLine()).toContain('as Ryan_D, for this tab only.');
   });
 
   test('should say the sign-in is kept on this computer', async () => {
@@ -528,7 +528,7 @@ describe('signing out of Lichess', () => {
 
     await signIn.opensTheAccount();
 
-    expect(signIn.howLong()).toContain('as Ryan_D, and kept signed in on this computer.');
+    expect(signIn.signedInLine()).toContain('as Ryan_D, and kept signed in on this computer.');
   });
 
   test('should offer to sign in again, where the keyboard already is', async () => {

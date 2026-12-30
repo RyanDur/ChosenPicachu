@@ -242,7 +242,7 @@ export const signIn = {
   opensTheAccount,
   signsOut: (): Promise<void> => chooses('Sign out'),
   signsOutOfBoth: (): Promise<void> => chooses('Sign out, then go to Lichess'),
-  howLong: (): string | null => screen.getByText(/^Signed in with Lichess as/).textContent,
+  signedInLine: (): string | null => screen.getByText(/^Signed in with Lichess as/).textContent,
   player,
   saysIfAny: (words: string): HTMLElement | null => screen.queryByText(words),
   says: (words: string): Promise<HTMLElement> => screen.findByText(words),

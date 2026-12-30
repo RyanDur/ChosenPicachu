@@ -595,13 +595,13 @@ describe('playing a finished game through', () => {
     await chessReplay.pressesPlayThrough('Play it through from here');
     await heldClock.moves(firstMoveMilliseconds);
     await heldClock.moves(chessReplay.stepPauseWaitMilliseconds);
-    const whenRemoved = chessReplay.address();
+    const addressAtRemoval = chessReplay.address();
 
     secondTab.removesTheGames(browser);
     await heldClock.moves(nextMoveMilliseconds);
 
     expect(await chessDashboard.says('That game is not kept in this browser.')).toBeVisible();
-    expect(chessReplay.address()).toBe(whenRemoved);
+    expect(chessReplay.address()).toBe(addressAtRemoval);
   });
 
   test('should play on when a player presses a piece', async () => {

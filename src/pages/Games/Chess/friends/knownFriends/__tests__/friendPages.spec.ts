@@ -1,10 +1,10 @@
 import type {Friend, FriendList} from '@components/lichess/otherPlayers';
 import {friendPages} from '../friendPages';
 
-const named = (howMany: number): readonly Friend[] =>
-  Array.from({length: howMany}, (_, at) => ({name: `friend ${at + 1}`}));
+const named = (count: number): readonly Friend[] =>
+  Array.from({length: count}, (_, at) => ({name: `friend ${at + 1}`}));
 
-const friends = (howMany: number, isWhole = true): FriendList => ({friends: named(howMany), isWhole});
+const friends = (count: number, isWhole = true): FriendList => ({friends: named(count), isWhole});
 
 describe('the pages of the players someone follows', () => {
   test('should open on the first eight', () => {

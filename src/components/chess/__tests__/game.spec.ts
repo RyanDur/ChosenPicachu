@@ -605,7 +605,7 @@ describe('a stalemate', () => {
 });
 
 describe('too few pieces to give checkmate', () => {
-  const aKnightAndAPawnLeft = pressedIn(
+  const knightAndPawnLeft = pressedIn(
     game.start,
     'e2', 'e4', 'd7', 'd5', 'e4', 'd5', 'd8', 'd5', 'd1', 'h5', 'd5', 'a2', 'h5', 'h7', 'a2', 'b2', 'h7', 'g7',
     'h8', 'h2', 'a1', 'a7', 'h2', 'g2', 'a7', 'a8', 'b2', 'c2', 'a8', 'b8', 'g2', 'f2', 'b8', 'b7', 'f2', 'd2',
@@ -614,11 +614,11 @@ describe('too few pieces to give checkmate', () => {
   );
 
   test('should let the game go on while a pawn is left', () => {
-    expect(game.read(aKnightAndAPawnLeft).said()).toBe('White to move');
+    expect(game.read(knightAndPawnLeft).said()).toBe('White to move');
   });
 
   test('should end the game when a knight takes the last pawn', () => {
-    expect(game.read(pressedIn(aKnightAndAPawnLeft, 'h3', 'f4')).said())
+    expect(game.read(pressedIn(knightAndPawnLeft, 'h3', 'f4')).said())
       .toBe('Neither side has the pieces to give checkmate. The game is a draw.');
   });
 });
@@ -646,10 +646,10 @@ describe('fifty moves each without a capture or a pawn move', () => {
   });
 
   test('should start the count again when a pawn moves', () => {
-    const aPawnMoved = pressedIn(blackToMakeTheFiftieth, 'a7', 'a6');
+    const pawnMoved = pressedIn(blackToMakeTheFiftieth, 'a7', 'a6');
 
-    expect(game.read(aPawnMoved).said()).toBe('White to move');
-    expect(game.read(pressedIn(aPawnMoved, 'c4', 'b6')).said()).toBe('Black to move');
+    expect(game.read(pawnMoved).said()).toBe('White to move');
+    expect(game.read(pressedIn(pawnMoved, 'c4', 'b6')).said()).toBe('Black to move');
   });
 
   test('should start the count again when a piece is taken', () => {

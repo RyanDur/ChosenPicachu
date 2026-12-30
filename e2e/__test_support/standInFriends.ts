@@ -62,7 +62,7 @@ export const standInFriends = {
     await context.route('**/lichess/api/rel/following', route =>
       route.fulfill({status: 403, json: {error: 'Missing scope'}}));
   },
-  manyOf: (howMany: number): readonly FollowedPlayer[] => Array.from({length: howMany}, (_, at) => ({
+  manyOf: (count: number): readonly FollowedPlayer[] => Array.from({length: count}, (_, at) => ({
     name: at < named.length ? named[at] : `${named[at % named.length]}_${at}`,
     rapid: at % 4 === 3 ? undefined : 1400 + at * 17,
     daysAgo: daysAgo[at % daysAgo.length],

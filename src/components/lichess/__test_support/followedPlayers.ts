@@ -23,8 +23,8 @@ const someone = (username: string, rating?: number): LichessJson => ({
   }
 });
 
-const manyOf = (howMany: number): readonly LichessJson[] =>
-  Array.from({length: howMany}, (_, at) => someone(`friend_${at + 1}`, 1500));
+const manyOf = (count: number): readonly LichessJson[] =>
+  Array.from({length: count}, (_, at) => someone(`friend_${at + 1}`, 1500));
 
 const areAt = (followed: readonly LichessJson[]): void => server.use(http.get(following, () => linesOf(followed)));
 
