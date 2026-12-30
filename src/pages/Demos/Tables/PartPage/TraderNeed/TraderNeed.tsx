@@ -2,7 +2,7 @@ import {FC, Fragment, useId} from 'react';
 import {Tabs} from '@pages/Demos/tab';
 import {TabLink} from '@pages/Demos/TabLink';
 import {DemoLink} from '@pages/Demos/DemoLink';
-import {chartsBook, maybeTaughtAt} from '@pages/Demos/Charts';
+import {chartsBook, maybeTaughtAt} from '@pages/Demos/Charts/partPages';
 import {PartLink as ZIndexPartLink} from '@pages/Demos/ZIndexDemo';
 import './TraderNeed.css';
 import {dragSortBook} from '@pages/Demos/DragAndDrop';

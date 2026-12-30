@@ -1,5 +1,5 @@
 import {ChartKind, chartKinds, Need} from '../chartKinds';
-import {chartsBook} from '../chartsBook';
+import {chartsBook} from '../partPages';
 
 type DrawnChart = {
   opening: string;

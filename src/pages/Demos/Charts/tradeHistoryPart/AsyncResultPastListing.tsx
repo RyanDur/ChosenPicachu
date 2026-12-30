@@ -3,7 +3,7 @@ import {DemoLink} from '@pages/Demos/DemoLink';
 import {carve, lines} from '@components/samples';
 import {InkedLines} from '@components/samples/InkedLines';
 import {AnnotatedListing, listingHeadings, PieceNote} from '../../tutorial/AnnotatedListing';
-import {maybeTaughtAt} from '../maybeTaught';
+import {maybeTaughtAt} from '../partPages';
 import {pieceRuns} from '../pieceRuns';
 import historySource from '@components/market/coinbaseHistory.ts?sample';
 import exchangeSource from '@components/market/exchange.ts?sample';

@@ -3,7 +3,7 @@ import {ConnectionChoice, useFeed} from '../../tradeSocketPart';
 import {CandlesFigure, ChartDrawingsContext, LineFigure, PieFigure, PressureFigure} from '../../chartDrawingPart';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {ResultLine, ResultNote} from '@pages/Demos/Exhibit';
-import {chartsBook} from '../../chartsBook';
+import {chartsBook} from '../../partPages';
 import {useChosenChart} from '../../useChosenChart';
 import {theBuckets} from './theBuckets';
 import {BucketsListing} from './BucketsListing';

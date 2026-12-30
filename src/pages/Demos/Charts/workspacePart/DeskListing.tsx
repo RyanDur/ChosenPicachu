@@ -5,7 +5,7 @@ import {AnnotatedListing, listingHeadings, PieceNote} from '../../tutorial/Annot
 import deskSource from '../desk.ts?sample';
 import useDeskSource from '../useDesk.ts?sample';
 import {DemoLink} from '@pages/Demos/DemoLink';
-import {maybeTaughtAt} from '../maybeTaught';
+import {maybeTaughtAt} from '../partPages';
 import {pieceRuns} from '../pieceRuns';
 import periodMenuSource from '../PeriodMenu.tsx?sample';
 import {PartLink} from '@pages/Demos/ZIndexDemo';

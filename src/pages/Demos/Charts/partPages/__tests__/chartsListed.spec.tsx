@@ -6,9 +6,9 @@ import {chartPageAt, demosPage, demosAt} from '@pages/Demos/__test_support';
 import {partsPanel} from '@pages/Demos/PartsLayout/PartsPanel/__test_support/partsPanel';
 import {feedIsSubscribed, listeningFeed} from '@components/market/__test_support';
 import {explanation} from '@pages/Demos/tutorial/__test_support';
-import {chartDesk} from '../ChartDesk/__test_support/chartDesk';
-import {chartDrawingPart} from '../chartDrawingPart/__test_support/chartDrawingPart';
-import {chartsBook} from '@pages/Demos/Charts';
+import {chartDesk} from '../../ChartDesk/__test_support/chartDesk';
+import {chartDrawingPart} from '../../chartDrawingPart/__test_support/chartDrawingPart';
+import {chartsBook} from '@pages/Demos/Charts/partPages';
 
 describe('the charts parts list', () => {
   test('should list the five parts in order', async () => {

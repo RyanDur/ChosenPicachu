@@ -1,4 +1,4 @@
-import {ListedParts} from '../PartsLayout';
+import {ListedParts} from '../../PartsLayout';
 import {chartsBook} from './chartsBook';
 
 export const chartsListed: ListedParts = [

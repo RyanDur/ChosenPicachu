@@ -5,7 +5,7 @@ import {AnnotatedListing, listingHeadings, PieceNote} from '../../tutorial/Annot
 import exchangeSource from '@components/market/exchange.ts?sample';
 import coinbaseSource from '@components/market/coinbase.ts?sample';
 import {DemoLink} from '@pages/Demos/DemoLink';
-import {chartsBook} from '../chartsBook';
+import {chartsBook} from '../partPages';
 import {pieceRuns} from '../pieceRuns';
 import {heldTradesHeadingId} from './heldTradesHeadingId';
 
