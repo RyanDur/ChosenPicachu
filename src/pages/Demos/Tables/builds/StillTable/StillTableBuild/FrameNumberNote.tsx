@@ -9,7 +9,7 @@ import {usePressedNumber} from '../usePressedNumber';
 export const FrameNumberNote: FC = () => {
   const page = usePage();
   const {facts, dispatch} = useFrameFacts();
-  const {pressed, inTheAddress, press} = usePressedNumber();
+  const {pressed, addressedNumber, press} = usePressedNumber();
   const {load} = facts;
 
   const pressedInTheFrame = useEffectEvent((number: PressedNumber): void => {
@@ -30,7 +30,7 @@ export const FrameNumberNote: FC = () => {
   }).orElse(() => undefined), [load, page, dispatch]);
 
   const tellTheFrame = useEffectEvent((framed: Window): void => {
-    const number = inTheAddress();
+    const number = addressedNumber();
     const drawnBehind = not(pressedNumber.alike(pressed, number));
     if (drawnBehind || pressedNumber.alike(number, frameFacts.numberHeldIn(facts))) return;
     framed.postMessage(numberPressedMessage.telling(number), page.origin);

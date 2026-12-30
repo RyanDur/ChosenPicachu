@@ -40,7 +40,7 @@ type AccordionParts = {
   numbered: (heading: BookPart) => string;
   previousOf: (part: AccordionPart) => Maybe<BookPart>;
   nextOf: (part: AccordionPart) => Maybe<BookPart>;
-  inTheBook: number;
+  count: number;
 };
 
 const headedParts: Record<AccordionPart, HeadedPart> = {
@@ -108,5 +108,5 @@ export const accordionParts: AccordionParts = {
   numbered: heading => `${indexOf(heading) + 1}. ${titles[heading]}`,
   previousOf: part => neighborOf(part, -1),
   nextOf: part => neighborOf(part, 1),
-  inTheBook: bookParts.length
+  count: bookParts.length
 };

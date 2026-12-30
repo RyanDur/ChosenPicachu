@@ -23,8 +23,8 @@ const bucketMilliseconds = periods.bucketMilliseconds[historyPeriod];
 const shown = 7;
 type Prices = Pick<Candle, 'open' | 'high' | 'low' | 'close'>;
 
-const historyRow = (minutesFromTheOpening: number, {open, high, low, close}: Prices): readonly number[] =>
-  [(madeUpFeed.openingMilliseconds + minutesFromTheOpening * bucketMilliseconds) / 1000, low, high, open, close, 1];
+const historyRow = (openingOffsetMinutes: number, {open, high, low, close}: Prices): readonly number[] =>
+  [(madeUpFeed.openingMilliseconds + openingOffsetMinutes * bucketMilliseconds) / 1000, low, high, open, close, 1];
 
 const madeUpHistory: unknown = [
   historyRow(1, {open: 103, high: 105, low: 101, close: 102}),

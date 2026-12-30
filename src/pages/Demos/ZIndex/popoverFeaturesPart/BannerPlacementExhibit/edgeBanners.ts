@@ -33,12 +33,14 @@ const newestFirst = (travel: Travel): boolean => travel === 'up' || travel === '
 const nextArrival = (banners: readonly EdgeBanner[]): number =>
   Math.max(-1, ...banners.map(banner => banner.arrival)) + 1;
 
-const atTheNewestEnd = (travel: Travel, banners: readonly EdgeBanner[], opening: EdgeBanner): readonly EdgeBanner[] =>
+const bannersWithNewest = (
+  travel: Travel, banners: readonly EdgeBanner[], opening: EdgeBanner
+): readonly EdgeBanner[] =>
   newestFirst(travel) ? [opening, ...banners] : [...banners, opening];
 
-const withTheNext = (banners: readonly EdgeBanner[], travel: Travel): readonly EdgeBanner[] =>
+const bannersWithNext = (banners: readonly EdgeBanner[], travel: Travel): readonly EdgeBanner[] =>
   nextToOpen(banners)
-    .map(opening => atTheNewestEnd(travel, banners, {arrival: nextArrival(banners), news: opening, open: true}))
+    .map(opening => bannersWithNewest(travel, banners, {arrival: nextArrival(banners), news: opening, open: true}))
     .orElse(banners);
 
 const closing = (banners: readonly EdgeBanner[], closed: EdgeBanner): readonly EdgeBanner[] =>
@@ -55,7 +57,7 @@ const focusedAfter = (banners: readonly EdgeBanner[], closed: EdgeBanner): NextF
 const initial: RaisedBanners = {banners: []};
 
 const reduce = reducers.from<RaisedBanners, EdgeBannerChange>({
-  openedNext: (raised, {travel}): RaisedBanners => ({...raised, banners: withTheNext(raised.banners, travel)}),
+  openedNext: (raised, {travel}): RaisedBanners => ({...raised, banners: bannersWithNext(raised.banners, travel)}),
   closed: (raised, {banner}): RaisedBanners => ({...raised, banners: closing(raised.banners, banner)}),
   carried: (raised): RaisedBanners => ({
     ...raised, banners: [...raised.banners, {arrival: nextArrival(raised.banners), news: news[0], open: true}]

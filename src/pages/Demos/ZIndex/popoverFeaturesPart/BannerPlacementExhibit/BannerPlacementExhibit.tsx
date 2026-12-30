@@ -237,8 +237,8 @@ const bannerRules = (settings: Settings): Line[] => {
 
 const chosenBanner = ({lands, from, goes, room}: Settings, banners: readonly EdgeBanner[]) => ({
   landingOr: (unchosen: string): string => maybe(lands).map(landing => landingNames[landing]).orElse(unchosen),
-  whenListed: (asAList: (travel: Travel) => ReactElement, alone: () => ReactElement): ReactElement =>
-    maybe(goes).and(maybe(banners[0])).map(([travel]) => travel).either(asAList, alone),
+  whenListed: (bannerList: (travel: Travel) => ReactElement, alone: () => ReactElement): ReactElement =>
+    maybe(goes).and(maybe(banners[0])).map(([travel]) => travel).either(bannerList, alone),
   whenStacked: (said: (travel: Travel) => string): string => maybe(goes).map(said).orElse(''),
   whenSlidingIntoItsRoom: (show: (timing: Timing) => ReactElement): ReactElement | null =>
     maybe(from).mBind(() => maybe(goes)).mBind(() => maybe(room)).map(show).orNull(),

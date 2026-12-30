@@ -130,35 +130,35 @@ describe('the three items', () => {
   });
 
   it('remember what dragover read from the payload', () => {
-    const {readDuringTheDrag} = after(threeItems.started({on: 'A'}), threeItems.draggedOver('B', {readDuringTheDrag: 'A'}));
+    const {dragOverText} = after(threeItems.started({on: 'A'}), threeItems.draggedOver('B', {dragOverText: 'A'}));
 
-    expect(readDuringTheDrag).toBe('A');
+    expect(dragOverText).toBe('A');
   });
 
   it('remember that dragover read nothing from the payload', () => {
-    const {readDuringTheDrag} = after(threeItems.started({on: 'A'}), threeItems.draggedOver('B', {readDuringTheDrag: ''}));
+    const {dragOverText} = after(threeItems.started({on: 'A'}), threeItems.draggedOver('B', {dragOverText: ''}));
 
-    expect(readDuringTheDrag).toBe('');
+    expect(dragOverText).toBe('');
   });
 
   it('still remember what dragover read once the item is dropped and the drag ends', () => {
-    const {readDuringTheDrag} = after(
+    const {dragOverText} = after(
       threeItems.started({on: 'A'}),
-      threeItems.draggedOver('C', {readDuringTheDrag: ''}),
+      threeItems.draggedOver('C', {dragOverText: ''}),
       threeItems.dropped({on: 'C', carried: some('A')}),
       threeItems.ended);
 
-    expect(readDuringTheDrag).toBe('');
+    expect(dragOverText).toBe('');
   });
 
   it('forget what an earlier drag read once a new drag starts', () => {
-    const {readDuringTheDrag} = after(
+    const {dragOverText} = after(
       threeItems.started({on: 'A'}),
-      threeItems.draggedOver('B', {readDuringTheDrag: 'A'}),
+      threeItems.draggedOver('B', {dragOverText: 'A'}),
       threeItems.ended,
       threeItems.started({on: 'B'}));
 
-    expect(readDuringTheDrag).toBeUndefined();
+    expect(dragOverText).toBeUndefined();
   });
 
   it('should leave the lifted item faded once the picture is taken', () => {

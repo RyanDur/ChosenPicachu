@@ -36,7 +36,7 @@ export const DeskListing: FC = () =>
       <pre className="snippet listing"><code><InkedLines label="TS" lines={[
         ...carve.unit(deskSource, 'const seatingOf'), lines.blank,
         ...carve.unit(deskSource, 'const seatedBy'), lines.blank,
-        ...carve.unit(deskSource, 'const byTheHour'), lines.blank,
+        ...carve.unit(deskSource, 'const hourlySeating'), lines.blank,
         ...carve.unit(deskSource, 'const periodNamed'), lines.blank,
         ...carve.unit(deskSource, 'const reading'), lines.blank,
         ...carve.unit(deskSource, 'const toldOnce'), lines.blank,

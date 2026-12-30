@@ -33,7 +33,7 @@ const flowRules: Record<Flow, Line[]> = {
   inline: [lines.aside('/* none. A span is inline. */')]
 };
 
-const moreOfThePage = 'more\u00a0of\u00a0the\u00a0page';
+const pageRemainder = 'more\u00a0of\u00a0the\u00a0page';
 
 const hints: Record<Step, string> = {
   block: 'Move a line up or down and watch where its card sits.',
@@ -94,8 +94,8 @@ export const PileExhibit: FC = () => {
                 {cardLines.map(card => <Fragment key={card}>
                   <span className="card hairline-edged rounded-corners">{names[card]}</span> </Fragment>)}
                 <span className="caption muted-ink muted-dashed-outline rounded-corners" aria-hidden="true">
-                  {moreOfThePage}</span> <span className="caption muted-ink muted-dashed-outline rounded-corners" aria-hidden="true">
-                  {moreOfThePage}</span>
+                  {pageRemainder}</span> <span className="caption muted-ink muted-dashed-outline rounded-corners" aria-hidden="true">
+                  {pageRemainder}</span>
               </>}
           </section>
           <output className="paragraph bold">{said}{verdictOf(step, cardLines, raised)}</output>

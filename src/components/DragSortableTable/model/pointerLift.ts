@@ -49,8 +49,8 @@ const row = (
   const grip = event.currentTarget;
   if (grip instanceof HTMLElement) {
     claim(event, grip);
-    const atTheLift = surveyed();
-    grabbed({survey: atTheLift, stoodAt: survey.rowTop(standing(), atTheLift)(held), at: pointerIn(event)});
+    const liftSurvey = surveyed();
+    grabbed({survey: liftSurvey, stoodAt: survey.rowTop(standing(), liftSurvey)(held), at: pointerIn(event)});
   }
 };
 

@@ -9,7 +9,7 @@ export type ThreeItems = {
   readonly order: readonly string[];
   readonly orderAtStart?: readonly string[];
   readonly sent: SentEvents;
-  readonly readDuringTheDrag?: string;
+  readonly dragOverText?: string;
   readonly slideStarts: SlideStarts;
   readonly slidesThisDragStarted: readonly string[];
   readonly slidesTheMoved: boolean;
@@ -17,7 +17,7 @@ export type ThreeItems = {
 
 type HoveredNeighbor = PointerPlacement & {readonly drawnAt: number};
 
-type DragObservation = {readonly hoveredNeighbor?: HoveredNeighbor; readonly readDuringTheDrag?: string};
+type DragObservation = {readonly hoveredNeighbor?: HoveredNeighbor; readonly dragOverText?: string};
 
 export type ThreeItemsChange =
   | {readonly type: 'started'; readonly on: string}
@@ -66,10 +66,10 @@ const orderAfter = ({order, sent}: ThreeItems, onto: string, carried: Maybe<stri
   carried.map(name => sentEvents.isItemHeld(sent) && order.includes(name) ? moved(order, name, onto) : order)
     .orElse(order);
 
-const orderAtTheEnd = ({order, orderAtStart, sent}: ThreeItems): readonly string[] =>
+const orderAtEnd = ({order, orderAtStart, sent}: ThreeItems): readonly string[] =>
   maybe(sent.droppedOn).map(() => order).orElse(maybe(orderAtStart).orElse(order));
 
-const slidesAtTheEnd = ({slideStarts: starts, slidesThisDragStarted, sent}: ThreeItems): SlideStarts =>
+const slidesAtEnd = ({slideStarts: starts, slidesThisDragStarted, sent}: ThreeItems): SlideStarts =>
   maybe(sent.droppedOn).map(() => starts).orElse(slideStarts.stopped(starts, slidesThisDragStarted));
 
 const drawnWhereItIs = (order: readonly string[], neighbor: string, {drawnAt}: HoveredNeighbor): boolean =>
@@ -95,7 +95,7 @@ const overNeighbor = (items: ThreeItems, neighbor: string, observation: DragObse
   return {
     order: trader.map(held => moved(items.order, held, neighbor)).orElse(items.order),
     orderAtStart: items.orderAtStart,
-    readDuringTheDrag: observation.readDuringTheDrag,
+    dragOverText: observation.dragOverText,
     sent: sentEvents.overOn(items.sent, neighbor),
     slideStarts: places
       .map(passed => items.slidesTheMoved ? slideStarts.begun(items.slideStarts, passed) : items.slideStarts)
@@ -125,15 +125,15 @@ const next = reducers.from<ThreeItems, ThreeItemsChange>({
       order,
       sent: sentEvents.droppedOn(items.sent, on),
       slideStarts: items.slidesTheMoved
-        ? slideStarts.begun(items.slideStarts, slideStarts.afterTheDrop(items.order, order))
+        ? slideStarts.begun(items.slideStarts, slideStarts.afterDrop(items.order, order))
         : items.slideStarts
     };
   },
   ended: (items): ThreeItems => ({
-    order: orderAtTheEnd(items),
-    readDuringTheDrag: items.readDuringTheDrag,
+    order: orderAtEnd(items),
+    dragOverText: items.dragOverText,
     sent: sentEvents.ended(items.sent),
-    slideStarts: slidesAtTheEnd(items),
+    slideStarts: slidesAtEnd(items),
     slidesThisDragStarted: [],
     slidesTheMoved: items.slidesTheMoved
   }),

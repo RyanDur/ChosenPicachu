@@ -119,12 +119,12 @@ const pageMarkup = (position: Position, measuredFrom: MeasureOrigin): string[] =
   '</section>'
 ];
 
-const insideTheTransformedView = (markup: string[]): string[] =>
+const transformedViewMarkup = (markup: string[]): string[] =>
   ['<section class="little-view transformed">', ...markup.map(line => `  ${line}`), '</section>'];
 
 const markupShown = (position: Position, measuredFrom: MeasureOrigin): Line[] => {
   const markup = pageMarkup(position, measuredFrom);
-  return lines.markedAt((measuredFrom === 'view' ? insideTheTransformedView(markup) : markup).map(lines.plain),
+  return lines.markedAt((measuredFrom === 'view' ? transformedViewMarkup(markup) : markup).map(lines.plain),
     'class="second');
 };
 

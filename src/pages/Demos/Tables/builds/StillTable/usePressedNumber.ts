@@ -11,7 +11,7 @@ export const usePressedNumber = () => {
   const press = useCallback((number: PressedNumber): void => {
     keep({[pressedNumber.name]: pressedNumber.writtenFrom(number)}, {replace: true});
   }, [keep]);
-  const inTheAddress = (): Maybe<PressedNumber> =>
+  const addressedNumber = (): Maybe<PressedNumber> =>
     maybe(new URLSearchParams(page.location.search).get(pressedNumber.name)).mBind(pressedNumber.numberIn);
-  return {pressed, inTheAddress, press};
+  return {pressed, addressedNumber, press};
 };

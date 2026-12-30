@@ -10,7 +10,7 @@ import {ClassGloss} from '@pages/Demos/Accordions';
 
 const writtenOnEveryTrade = 'Written again on every trade.';
 const changesWithItsBucket = 'Changes when a trade lands in its bucket or moves the scale.';
-const changesWithTheNewestClose = 'Changes when a trade changes the newest close or moves the scale.';
+const newestCloseTiming = 'Changes when a trade changes the newest close or moves the scale.';
 
 const drawnLine = carve.between(lineFigureSource, '<line className="drawn drawn-line dashed-drawn"',
   'style={{translate: `${newest.x}px ${newest.y}px`}}/>');
@@ -24,7 +24,7 @@ const turnedWedge = carve.elided(carve.elided(carve.elided(
 
 const LineMarkup: FC = () => <li className="piece muted-rule-above">
   <pre className="snippet listing"><code><InkedLines label="HTML" lines={drawnLine}/></code></pre>
-  <PieceNote when={changesWithTheNewestClose}>The three shapes are part 1’s. <ClassGloss/> Shared
+  <PieceNote when={newestCloseTiming}>The three shapes are part 1’s. <ClassGloss/> Shared
     classes now carry their
     strokes: <code className="monospaced">drawn</code>, <code className="monospaced">drawn-line</code> and <code
     className="monospaced">dashed-drawn</code> on the dashed line, in place of part 1’s <code

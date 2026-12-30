@@ -11,7 +11,7 @@ type StoryCardLanding = {id: string; tabIndex?: -1};
 type ShownStory = {
   drawn: (draw: (story: TableStory) => ReactNode) => ReactNode;
   examplesDrawn: (draw: (examples: readonly Example[]) => ReactNode) => ReactNode;
-  shownToTheTraderDrawn: (draw: (shown: string) => ReactNode) => ReactNode;
+  traderViewDrawn: (draw: (shown: string) => ReactNode) => ReactNode;
   landingOr: (ownId: string) => StoryCardLanding;
 };
 
@@ -21,7 +21,7 @@ export const usePartStory = (): ShownStory => {
   return {
     drawn: draw => story.map(draw).orNull(),
     examplesDrawn: draw => story.mBind(({examples}) => maybe(examples)).map(draw).orNull(),
-    shownToTheTraderDrawn: draw => story.mBind(({shownToTheTrader}) => maybe(shownToTheTrader)).map(draw).orNull(),
+    traderViewDrawn: draw => story.mBind(({traderView}) => maybe(traderView)).map(draw).orNull(),
     landingOr: ownId => tutorial.mBind(tableTutorials.storyIdOf)
       .map((id): StoryCardLanding => ({id, tabIndex: -1}))
       .orElse({id: ownId})
