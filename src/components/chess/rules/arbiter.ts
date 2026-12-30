@@ -47,7 +47,7 @@ const canCastle = ({placed, moves, turn}: Standing, castle: Castle): boolean => 
   const {king, between, kingStandsOn} = castle;
   return castlingRights.holds(placed, moves, castle)
     && between.every(square => not(placed.has(square)))
-    && kingStandsOn.every(to => not(check.isOn(placement.moved(placed, {from: king.from, to}), turn)));
+    && kingStandsOn.every(to => not(check.isLeftBy(placed, {from: king.from, to}, turn)));
 };
 
 const movesAsPieceMay = (standing: Standing, move: Move): Result<Move, Refusal> =>
@@ -57,7 +57,7 @@ const movesAsPieceMay = (standing: Standing, move: Move): Result<Move, Refusal> 
     .orElse(withinReach(standing, move));
 
 const keepsItsKingSafe = ({placed, turn}: Standing, move: Move): Result<Move, Refusal> => {
-  if (not(check.isOn(placement.moved(placed, move), turn))) return success(move);
+  if (not(check.isLeftBy(placed, move, turn))) return success(move);
   return failure({type: check.isOn(placed, turn) ? 'staysInCheck' : 'exposesKing'});
 };
 
@@ -69,7 +69,7 @@ const judge = (standing: GameStanding, move: Move): Result<Move, Refusal> =>
 const hasMove = (standing: Standing): boolean => {
   const {placed, turn} = standing;
   return [...placed].some(([from, {side}]) => side === turn
-    && reachedFrom(standing, from).some(to => keepsItsKingSafe(standing, {from, to}).isSuccess));
+    && reachedFrom(standing, from).some(to => not(check.isLeftBy(placed, {from, to}, turn))));
 };
 
 const offers = (standing: GameStanding, move: Move): boolean => judge(standing, move).isSuccess;

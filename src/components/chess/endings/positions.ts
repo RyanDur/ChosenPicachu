@@ -2,14 +2,14 @@ import {maybe, Maybe} from '@ryandur/sand';
 import {Square} from '../squares';
 import {pieces} from '../pieces';
 import {Move} from '../move';
-import {placement, castlingRights, enPassant, arbiter, Standing} from '../rules';
+import {placement, castlingRights, check, enPassant, Standing} from '../rules';
 
 type PositionHistory = {readonly standing: Standing; readonly positions: readonly string[]};
 
 const squareTakenEnPassant = (standing: Standing): Maybe<Square> => {
-  const {placed, moves} = standing;
+  const {placed, moves, turn} = standing;
   return maybe([...placed.keys()].flatMap((from): readonly Square[] => enPassant.openTo(placed, moves, from)
-    .map((to): readonly Square[] => arbiter.offers({...standing, over: false}, {from, to}) ? [to] : [])
+    .map((to): readonly Square[] => check.isLeftBy(placed, {from, to}, turn) ? [] : [to])
     .orElse([]))[0]);
 };
 
