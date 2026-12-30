@@ -52,7 +52,7 @@ import liveHtmlPath from '../builds/LiveTable/vanilla/live-table.html?path';
 import tradePathStepsPath from '../builds/LiveTable/LiveTableBuild/TradePath/tradePathSteps.ts?path';
 import tradePathCssPath from '../builds/LiveTable/LiveTableBuild/TradePath/TradePath.css?path';
 import tradePathComponentPath from '../builds/LiveTable/LiveTableBuild/TradePath/TradePath.tsx?path';
-import fillSource from '../builds/LiveTable/vanilla/fill.ts?sample';
+import liveFillSource from '../builds/LiveTable/vanilla/liveFill.ts?sample';
 import numberCellSource from '../frame/vanilla/tableBehavior/numberCell.ts?sample';
 import directionWordPath from '../builds/DirectionWord.tsx?path';
 import liveScriptPath from '../builds/LiveTable/vanilla/live.main.ts?path';
@@ -240,10 +240,10 @@ const scriptPieces: Record<World, ReactNode> = {
     </li>
     <li className="piece muted-rule-above">
       <pre className="snippet listing"><code><InkedLines label="TS" lines={[
-        ...carve.unit(fillSource, 'const tellThePage ='), lines.blank,
-        ...carve.unit(fillSource, 'const toldThePage ='), lines.blank,
-        ...carve.unit(fillSource, 'const answeredThePage ='), lines.blank,
-        ...carve.unit(fillSource, 'const fill =')
+        ...carve.unit(liveFillSource, 'const tellThePage ='), lines.blank,
+        ...carve.unit(liveFillSource, 'const toldThePage ='), lines.blank,
+        ...carve.unit(liveFillSource, 'const answeredThePage ='), lines.blank,
+        ...carve.unit(liveFillSource, 'const fill =')
       ]}/></code></pre>
       <PieceNote when="Runs once, when the frame loads. What it subscribes runs each time the state changes.">The frame
         builds a store of its own over a socket of its own, with the same code that builds the React build’s store. Only
@@ -283,7 +283,7 @@ const workingCode: Record<World, readonly string[]> = {
     tradePathCssPath, surfaceCss.path],
   vanilla: [tableBuildPath, frameTradesProviderPath, ...tradesFactsCode, tradesHeldMessagePath, tradesAskedMessagePath,
     tableFramePath, frameFactsProviderPath, frameFactsChangePath, frameFactsPath, tableFigurePath, ...tradePathCode,
-    tradesHeldCountPath, liveHtmlPath, liveScriptPath, fillSource.path, numberCellSource.path, ...marketCode,
+    tradesHeldCountPath, liveHtmlPath, liveScriptPath, liveFillSource.path, numberCellSource.path, ...marketCode,
     marketRefusalPath, marketTroublePath, tableBuildCssPath, tableRoomCssPath, tickedCellCssPath, tableFigureCssPath,
     tradePathCssPath, surfaceCss.path]
 };

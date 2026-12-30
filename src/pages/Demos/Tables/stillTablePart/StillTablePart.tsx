@@ -15,7 +15,7 @@ import tableBuildCss from '../builds/TableBuild.css?sample';
 import tableRoomCss from '../TableRoom.css?sample';
 import surfaceCss from '../../../../styles/surface.css?sample';
 import snapshotPath from '../builds/StillTable/snapshot.ts?path';
-import fillSource from '../builds/StillTable/vanilla/fill.ts?sample';
+import marketFillSource from '../builds/StillTable/vanilla/marketFill.ts?sample';
 import stillScriptPath from '../builds/StillTable/vanilla/still.main.ts?path';
 import pressedCellsSource from '../builds/StillTable/vanilla/pressedCells.ts?sample';
 import framedFillSource from '../builds/StillTable/vanilla/framedFill.ts?sample';
@@ -280,11 +280,11 @@ const scriptPieces: Record<World, ReactNode> = {
   vanilla: <AnnotatedListing heading={listingHeadings.script}>
     {fetchPieces}
     <li className="piece muted-rule-above">
-      <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(fillSource, 'const write =')}/></code></pre>
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(marketFillSource, 'const write =')}/></code></pre>
       <PieceNote when="Runs whenever the table is shown.">Each row’s cells take their numbers as text.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(fillSource, 'const ask =')}/></code></pre>
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(marketFillSource, 'const ask =')}/></code></pre>
       <PieceNote when="Runs once, when the frame loads.">It sends the request, then hands on the rows when they
         arrive, or the refusal when the call fails.</PieceNote>
     </li>
@@ -342,7 +342,7 @@ const workingCode: Record<World, readonly string[]> = {
     stillTableBuildPath, marketRefusalPath, columnWidthsChoicePath, numbersChoicePath, readerChoicesContextPath,
     chosenStillTablePath, useReaderChoicesPath, tableBuildCss.path, tableRoomCss.path, tableSizingCssPath,
     surfaceCss.path],
-  vanilla: [stillHtml.path, stillScriptPath, stillTableAssemblyPath, fillSource.path, framedFillSource.path,
+  vanilla: [stillHtml.path, stillScriptPath, stillTableAssemblyPath, marketFillSource.path, framedFillSource.path,
     pressedCellsSource.path, numberCellsSource.path, pressedNumberSource.path, numberPressedMessagePath,
     numberSaidMessagePath, frameNumberNoteSource.path, usePressedNumberPath, ...numberNoteCode, marketRefusalPath,
     shownNumbersPath, storePath, columnWidthsChoicePath, numbersChoicePath, readerChoicesContextPath,
