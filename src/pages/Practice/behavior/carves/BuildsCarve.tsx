@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import arrangedTableSource from '@components/DragSortableTable/arranging/useArrangedTable.ts?sample';
+import arrangedTableSource from '@components/DragSortableTable/sortableTable/useArrangedTable.ts?sample';
 import buildSource from '@pages/Demos/Tables/frame/vanilla/dragSortable.ts?sample';
 import {carve, Snippet} from '@components/samples';
 

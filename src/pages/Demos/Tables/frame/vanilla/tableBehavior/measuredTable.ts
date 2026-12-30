@@ -1,6 +1,6 @@
 import {Maybe, maybe, not, some} from '@ryandur/sand';
 import {Measures} from '@components/DragSortableTable/model';
-import {ownSizes} from '@components/DragSortableTable/measuring';
+import {ownSizes} from '@components/DragSortableTable/measurement';
 import {byName} from './byName';
 import {mountedTable} from './mountedTable';
 

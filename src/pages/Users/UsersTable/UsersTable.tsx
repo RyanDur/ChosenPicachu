@@ -5,7 +5,7 @@ import {FriendsList} from '../FriendsList';
 import {UserMenu} from './UserMenu';
 import {Body, Cell, Column, DraggableColumn, Headers, Row, SortMenu, Table} from '@components/DragSortableTable';
 import {RowHeader} from '@components/DragSortableTable/RowHeader';
-import {SortableTableProvider, useArrangedTable} from '@components/DragSortableTable/arranging';
+import {SortableTableProvider, useArrangedTable} from '@components/DragSortableTable/sortableTable';
 import {ResizeHandle} from '@components/DragSortableTable/ResizeHandle';
 import {profile, useUsersDispatch, useUsersSelector, usersSelectors, userColumns} from '@components/roster';
 import {arrangements, tableReports, tableReads} from '@components/DragSortableTable/model';

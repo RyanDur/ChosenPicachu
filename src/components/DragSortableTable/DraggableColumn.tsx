@@ -3,8 +3,8 @@ import {maybe} from '@ryandur/sand';
 import {classes, useHydration} from '@components';
 import {
   useHeaderEvents, useTableDispatch, useTableMeasures, useTableNow, useTableRead, useSelfMeasured
-} from './arranging';
-import {selfMeasures} from './measuring';
+} from './sortableTable';
+import {selfMeasures} from './measurement';
 import {
   arrangements,
   arrows,

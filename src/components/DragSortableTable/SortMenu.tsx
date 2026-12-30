@@ -1,10 +1,10 @@
 import {Menu} from '@components/Menu';
 import {FC} from 'react';
 import {tableActions, sorting} from './model';
-import {useHeaderEvents, useTableDispatch, useSelfMeasured} from './arranging';
+import {useHeaderEvents, useTableDispatch, useSelfMeasured} from './sortableTable';
 import {maybe, not} from '@ryandur/sand';
 import {useHydration} from '@components';
-import {selfMeasures} from './measuring';
+import {selfMeasures} from './measurement';
 
 export const SortMenu: FC<{column: string}> = ({column}) => {
   const {onSorted} = useHeaderEvents();

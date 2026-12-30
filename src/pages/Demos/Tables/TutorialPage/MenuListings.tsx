@@ -13,8 +13,8 @@ import sortingSource from '@components/DragSortableTable/model/sorting.ts?sample
 import arrangementSource from '@components/DragSortableTable/model/arrangement.ts?sample';
 import reportSource from '@components/DragSortableTable/model/report.ts?sample';
 import sortMenuSource from '@components/DragSortableTable/SortMenu.tsx?sample';
-import selfMeasuresPath from '@components/DragSortableTable/measuring/selfMeasures.ts?path';
-import selfMeasuredPath from '@components/DragSortableTable/arranging/useSelfMeasured.ts?path';
+import selfMeasuresPath from '@components/DragSortableTable/measurement/selfMeasures.ts?path';
+import selfMeasuredPath from '@components/DragSortableTable/sortableTable/useSelfMeasured.ts?path';
 import draggableColumnSource from '@components/DragSortableTable/DraggableColumn.tsx?sample';
 import headerCss from '@components/DragSortableTable/Header.css?sample';
 import menuCss from '@components/Menu/Menu.css?sample';

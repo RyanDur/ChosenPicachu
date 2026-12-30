@@ -1,6 +1,6 @@
 import {classes} from '@components';
 import {ComponentProps, FC} from 'react';
-import {useTableRead} from './arranging';
+import {useTableRead} from './sortableTable';
 import {tableReads} from './model';
 import {namedCells} from './namedCells';
 
