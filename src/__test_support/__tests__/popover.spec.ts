@@ -187,6 +187,15 @@ describe('a popover in the test page', () => {
     expect(popover.matches(':popover-open')).toBe(true);
   });
 
+  test('should stay hidden when its id and the one the button targets are both empty', async () => {
+    const popover = aPopover();
+    popover.id = '';
+
+    await popoverInvokers.presses(aButtonWith({popovertarget: ''}));
+
+    expect(popover.matches(':popover-open')).toBe(false);
+  });
+
   test('should be hidden again by a second press of the button that targets it', async () => {
     const popover = aPopover();
     const opener = aButtonWith({popovertarget: 'the-popover'});
@@ -258,4 +267,16 @@ describe('a popover in the test page', () => {
 
     expect(popover.matches(':popover-open')).toBe(false);
   });
+});
+
+test('a dialog outside the page is closed by a button beside it that commands it to close', async () => {
+  const dialog = document.createElement('dialog');
+  dialog.id = 'the-dialog';
+  dialog.setAttribute('open', '');
+  const closer = aButtonWith({commandfor: 'the-dialog', command: 'close'});
+  document.createElement('section').append(dialog, closer);
+
+  await popoverInvokers.presses(closer);
+
+  expect(dialog.open).toBe(false);
 });
