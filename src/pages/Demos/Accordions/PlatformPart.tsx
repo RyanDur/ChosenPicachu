@@ -1,26 +1,32 @@
 import {FC} from 'react';
+import {FoldType} from '../readerSettings';
 import {useControls} from '../readerSettings/useControls';
-import {carve, lines, Snippet} from '@components/samples';
+import {carve, Line, lines, Snippet} from '@components/samples';
 import {MdnLink} from '@components/MdnLink';
 import {dealtFolds} from './dealtFolds';
 import {DetailsComparisonDiagram, IntrinsicHeightDiagram, SummaryMergeDiagram} from './diagrams';
 import {foldInput} from './foldInput';
 import {PlatformExhibit} from './PlatformExhibit';
-import {platformBuilds} from './platformBuilds';
 import {RememberedFoldLink} from './RememberedFoldLink';
 import {customPropertiesTaughtAt} from './partPages';
 import {DemoLink} from '@pages/Demos/DemoLink';
 
+import exclusiveToggleAccordionSource from './ExclusiveToggleAccordion.tsx?sample';
+import inclusiveToggleAccordionSource from './InclusiveToggleAccordion.tsx?sample';
 import accordionsCss from './Accordions.css?sample';
 import surfaceCss from '../../../styles/surface.css?sample';
 import timingCss from '../../../styles/timing.css?sample';
 import '../Passages.css';
 import './PartDepth.css';
 
+const foldSamples: Record<FoldType, Line[]> = {
+  inclusive: carve.between(inclusiveToggleAccordionSource, '<details className="fold">', '</details>'),
+  exclusive: carve.between(exclusiveToggleAccordionSource, '<details className="fold" name=', '</details>')
+};
+
 export const PlatformPart: FC = () => {
   const {foldType, foldMotion} = useControls();
   const input = foldInput.of(foldType);
-  const platform = platformBuilds[foldType];
   return <>
     <PlatformExhibit folds={dealtFolds.platform}/>
     <ol className="passages raised-card padded">
@@ -36,7 +42,7 @@ export const PlatformPart: FC = () => {
         {foldType === 'exclusive' && <> Every details here shares a name, as the HTML-alone accordion’s details do.
           Pressing the open one closes it, so the list needs no Close bar.</>} This build replaces the
           three old ways: the max-height guess, the height measured by script, and the known height.</p>
-        <Snippet label="TS" lines={platform.sample}/>
+        <Snippet label="TS" lines={foldSamples[foldType]}/>
         <DetailsComparisonDiagram/>
         <SummaryMergeDiagram/>
       </li>

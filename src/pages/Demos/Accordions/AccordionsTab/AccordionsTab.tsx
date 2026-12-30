@@ -18,7 +18,6 @@ import '../../Passages.css';
 import './AccordionsTab.css';
 
 type HtmlAloneBuild = {
-  readonly Accordion: FC;
   readonly source: Sample;
   readonly listedLines: readonly Line[];
   readonly notes: ReactNode;
@@ -35,14 +34,12 @@ const theSummaryNote = <NumberedNote value={2}>The summary is the bar. Press one
 
 const htmlAloneBuilds: Record<FoldType, HtmlAloneBuild> = {
   inclusive: {
-    Accordion: InclusiveDetails,
     source: inclusiveDetailsSource,
     listedLines: lines.numbered(lines.numbered(listedFolds(inclusiveDetailsSource), '<details open>', [1]),
       '<summary>basalt', [2]),
     notes: <>{theDetailsNote}{theSummaryNote}</>
   },
   exclusive: {
-    Accordion: ExclusiveDetails,
     source: exclusiveDetailsSource,
     listedLines: lines.numbered(lines.numbered(listedFolds(exclusiveDetailsSource), '<details name', [1, 3]),
       '<summary>basalt', [2]),
@@ -55,7 +52,7 @@ const htmlAloneBuilds: Record<FoldType, HtmlAloneBuild> = {
 
 export const AccordionsTab: FC = () => {
   const {foldType} = useControls();
-  const {Accordion: HtmlAlone, source: htmlAloneSource, listedLines, notes} = htmlAloneBuilds[foldType];
+  const {source: htmlAloneSource, listedLines, notes} = htmlAloneBuilds[foldType];
   return <PartsLayout>
     <header className="tab-introduction accordions-opening">
       <p className="paragraph">This tab builds an accordion: a list of parts, each with a bar you press to show or hide
@@ -72,7 +69,7 @@ export const AccordionsTab: FC = () => {
     </header>
     <Exhibit name={accordionParts.titleOf('html-alone-heading')} heading="html-alone-heading" writtenIn={['html']}>
       <figure className="snapping">
-        <HtmlAlone/>
+        {foldType === 'exclusive' ? <ExclusiveDetails/> : <InclusiveDetails/>}
       </figure>
       <footer className="field silver-rule-above bottom-rounded-corners">
         <ul>
