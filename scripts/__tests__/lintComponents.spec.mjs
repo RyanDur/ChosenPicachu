@@ -341,3 +341,103 @@ tester.run('context-through-a-hook', components.rules['context-through-a-hook'],
     {name: 'should refuse use reached through React', code: 'import * as React from \'react\';\nconst Price = () => <p>{React.use(MarketContext)}</p>;', errors: 1}
   ]
 });
+
+tester.run('named-where-written', components.rules['named-where-written'], {
+  valid: [
+    {name: 'should accept a component written in the file', code: 'const Row = ({name}) => <li>{name}</li>;\nconst list = <Row name="a"/>;'},
+    {name: 'should accept an imported component', code: 'import {Row} from "./Row";\nconst list = <Row name="a"/>;'},
+    {name: 'should accept a component made by lazy or memo', code: 'const Room = lazy(() => import("./Room"));\nconst Row = memo(({name}) => <li>{name}</li>);\nconst page = <Room><Row name="a"/></Room>;'},
+    {name: 'should accept a component wrapped by React.memo where it is written', code: 'const Row = React.memo(({name}) => <li>{name}</li>);\nconst list = <Row name="a"/>;'},
+    {name: 'should accept a component wrapped by forwardRef where it is written', code: 'const Row = forwardRef((props, ref) => <li ref={ref}/>);\nconst list = <Row/>;'},
+    {name: 'should accept a component declared as a function', code: 'function Row() { return <li>a</li>; }\nconst list = <Row/>;'},
+    {name: 'should accept a context made in the file', code: 'const RankContext = createContext(3);\nconst page = <RankContext value={4}/>;'},
+    {name: 'should accept a provider of a context made in the file', code: 'const RankContext = createContext(3);\nconst page = <RankContext.Provider value={4}/>;'},
+    {name: 'should accept a provider of an imported context', code: 'import {RankContext} from "./rankContext";\nconst page = <RankContext.Provider value={4}/>;'},
+    {name: 'should accept memo around a component named elsewhere', code: 'import {PlainRow} from "./PlainRow";\nconst Row = memo(PlainRow);\nconst list = <Row/>;'},
+    {name: 'should accept memo around a component wrapped by forwardRef', code: 'const Row = memo(forwardRef((props, ref) => <li ref={ref}/>));\nconst list = <Row/>;'},
+    {name: 'should accept a tag whose name a value in the file has too', code: 'const Heading = ({title}) => <title>{title}</title>;'},
+    {name: 'should accept a member of a module imported whole', code: 'import * as React from "react";\nconst page = <React.Suspense/>;'},
+    {name: 'should accept a tag', code: 'const page = <section><h3>title</h3></section>;'},
+    {
+      name: 'should accept each choice written by its own name',
+      code: 'import {Eager} from "./Eager";\nimport {Lazy} from "./Lazy";\nconst Table = ({pace}) => pace === "eager" ? <Eager/> : <Lazy/>;'
+    }
+  ],
+  invalid: [
+    {
+      name: 'should refuse a member of an imported record',
+      code: 'import {builds} from "./builds";\nconst page = <builds.Accordion/>;',
+      errors: [{messageId: 'picked', data: {name: 'builds.Accordion'}}]
+    },
+    {
+      name: 'should refuse memo around a component taken as a prop',
+      code: 'const Page = ({Table}) => {\n  const Still = memo(Table);\n  return <Still/>;\n};',
+      errors: [{messageId: 'picked', data: {name: 'Still'}}]
+    },
+    {
+      name: 'should refuse a component given its value later',
+      code: 'let Row;\nconst list = <Row/>;',
+      errors: [{messageId: 'picked', data: {name: 'Row'}}]
+    },
+    {
+      name: 'should refuse a component picked from a record',
+      code: 'const Page = ({build}) => {\n  const Table = tables[build];\n  return <Table/>;\n};',
+      errors: [{messageId: 'picked', data: {name: 'Table'}}]
+    },
+    {
+      name: 'should refuse a component taken out of a record by its member',
+      code: 'const Page = ({fold}) => {\n  const {Accordion: Known, sample} = builds[fold];\n  return <Known sample={sample}/>;\n};',
+      errors: [{messageId: 'picked', data: {name: 'Known'}}]
+    },
+    {
+      name: 'should refuse a component picked by a choice',
+      code: 'const Page = ({pace}) => {\n  const Table = pace === "eager" ? Eager : Lazy;\n  return <Table/>;\n};',
+      errors: [{messageId: 'picked', data: {name: 'Table'}}]
+    },
+    {
+      name: 'should refuse a tag picked into a name',
+      code: 'const Title = ({deep, children}) => {\n  const Rank = deep ? "h4" : "h3";\n  return <Rank>{children}</Rank>;\n};',
+      errors: [{messageId: 'picked', data: {name: 'Rank'}}]
+    },
+    {
+      name: 'should refuse a component that arrived as a parameter',
+      code: 'const Page = ({Table}) => <Table/>;\nconst seat = Build => render(<Build/>);',
+      errors: [{messageId: 'picked', data: {name: 'Table'}}, {messageId: 'picked', data: {name: 'Build'}}]
+    },
+    {
+      name: 'should refuse a component returned by a call',
+      code: 'const Page = () => {\n  const Title = titleFor(rank);\n  return <Title/>;\n};',
+      errors: [{messageId: 'picked', data: {name: 'Title'}}]
+    },
+    {
+      name: 'should refuse a component taken out of what a call returns',
+      code: 'const Page = () => {\n  const {step: Title} = useRanks();\n  return <Title/>;\n};',
+      errors: [{messageId: 'picked', data: {name: 'Title'}}]
+    },
+    {
+      name: 'should refuse a member of a value picked from a record',
+      code: 'const Page = ({fold}) => {\n  const build = builds[fold];\n  return <build.Accordion/>;\n};',
+      errors: [{messageId: 'picked', data: {name: 'build.Accordion'}}]
+    },
+    {
+      name: 'should refuse a component read off the props',
+      code: 'const Page = props => <props.Table/>;',
+      errors: [{messageId: 'picked', data: {name: 'props.Table'}}]
+    },
+    {
+      name: 'should refuse a picked component that memo wraps',
+      code: 'const Table = memo(tables[build]);\nconst page = <Table/>;',
+      errors: [{messageId: 'picked', data: {name: 'Table'}}]
+    },
+    {
+      name: 'should refuse a picked loader that lazy wraps',
+      code: 'const Table = lazy(loaders[build]);\nconst page = <Table/>;',
+      errors: [{messageId: 'picked', data: {name: 'Table'}}]
+    },
+    {
+      name: 'should refuse a component drawn from a list of components',
+      code: 'for (const Row of rows) drawn.push(<Row/>);',
+      errors: [{messageId: 'picked', data: {name: 'Row'}}]
+    }
+  ]
+});

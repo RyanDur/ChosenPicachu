@@ -424,7 +424,7 @@ module.exports = [
   {
     files: ['src/**/*.tsx'],
     plugins: {components},
-    rules: {'components/rendered-as-jsx': 'error'}
+    rules: {'components/rendered-as-jsx': 'error', 'components/named-where-written': 'error'}
   },
   {
     files: ['src/**/*.tsx'],

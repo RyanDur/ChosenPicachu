@@ -5,6 +5,7 @@ const functionTypes = new Set(['ArrowFunctionExpression', 'FunctionExpression', 
 const wrapperTypes = new Set(['TSAsExpression', 'TSSatisfiesExpression', 'TSNonNullExpression', 'ParenthesizedExpression']);
 const memoizers = new Set(['useCallback', 'memo']);
 const definitionTypes = new Set(['Variable', 'FunctionName']);
+const pascalCase = /^[A-Z]/;
 
 /**
  * @param {any} node
@@ -89,7 +90,7 @@ const renderedAsJsx = {
  * @param {any} name a JSX tag's name
  * @returns {boolean}
  */
-const namesAComponent = name => name.type === 'JSXMemberExpression' || (name.type === 'JSXIdentifier' && /^[A-Z]/.test(name.name));
+const namesAComponent = name => name.type === 'JSXMemberExpression' || (name.type === 'JSXIdentifier' && pascalCase.test(name.name));
 
 /**
  * @param {any} name a JSX tag's name
@@ -223,7 +224,7 @@ const noForwardedProps = {
     const read = declared => {
       const [first] = declared.params;
       const props = has(first) && first.type === 'AssignmentPattern' ? first.left : first;
-      if (empty(props) || not(/^[A-Z]/.test(declaredAs(declared)))) return;
+      if (empty(props) || not(pascalCase.test(declaredAs(declared)))) return;
       source.getDeclaredVariables(declared).forEach(variable => {
         const [definition] = variable.identifiers;
         const reads = readsOf(variable);
@@ -414,7 +415,7 @@ const noDressedElement = {
     const read = declared => {
       const name = declaredAs(declared);
       const element = onlyReturned(declared);
-      if (not(/^[A-Z]/.test(name)) || empty(element)) return;
+      if (not(pascalCase.test(name)) || empty(element)) return;
       const given = new Set(context.sourceCode.getDeclaredVariables(declared)
         .filter(({defs}) => defs.some(({type}) => type === 'Parameter'))
         .map(variable => variable.name));
@@ -442,9 +443,82 @@ const contextThroughAHook = {
   }
 };
 
+const contextTags = new Set(['Provider', 'Consumer']);
+
+/**
+ * @param {any} scope
+ * @param {string} name
+ * @returns {any} the variable a name means in a scope or the nearest scope around it
+ */
+const variableNamed = (scope, name) =>
+  empty(scope) ? undefined : scope.set.get(name) ?? variableNamed(scope.upper, name);
+
+/** @type {import('eslint').Rule.RuleModule} */
+const namedWhereWritten = {
+  meta: {
+    type: 'problem',
+    schema: [],
+    messages: {
+      picked: '{{name}} is picked from a value: write the component\'s own name in the JSX, one element per choice'
+    }
+  },
+  create(context) {
+    const source = context.sourceCode;
+    /**
+     * @param {any} identifier
+     * @returns {any} where the name it reads was defined
+     */
+    const definitionOf = identifier => variableNamed(source.getScope(identifier), identifier.name)?.defs[0];
+    /**
+     * @param {any} value
+     * @returns {boolean} whether a value is a component written on the spot, a context, or either wrapped
+     */
+    const isWrittenHere = value => {
+      if (has(functionIn(value))) return true;
+      if (value.type !== 'CallExpression') return false;
+      const name = calledAs(value.callee);
+      if (name === 'createContext') return true;
+      const inner = unwrapped(value.arguments[0]);
+      if (empty(inner) || not(name === 'lazy' || wrapsAComponent(value.callee))) return false;
+      return inner.type === 'Identifier' ? has(definitionOf(inner)) && not(lookedUp(definitionOf(inner))) : isWrittenHere(inner);
+    };
+    /**
+     * @param {any} definition where a JSX name was defined
+     * @returns {boolean} whether the name was given to a looked-up value, not to a component written or imported
+     */
+    const lookedUp = definition => {
+      if (definition.type === 'Parameter') return true;
+      if (definition.type !== 'Variable') return false;
+      const {id, init} = definition.node;
+      if (id.type !== 'Identifier' || empty(init)) return true;
+      return not(isWrittenHere(unwrapped(init)));
+    };
+    /**
+     * @param {any} name a JSX name
+     * @param {any} definition where the name it starts from was defined
+     * @returns {boolean} whether it is a member of a record, not of a context or of a module imported whole
+     */
+    const isAMember = (name, definition) => name.type === 'JSXMemberExpression'
+      && not(contextTags.has(name.property.name)) && definition.node.type !== 'ImportNamespaceSpecifier';
+    /**
+     * @param {any} node a JSX name, `Row` or `build.Row`
+     * @returns {any} the name it starts from
+     */
+    const startOf = node => node.type === 'JSXMemberExpression' ? startOf(node.object) : node;
+    return {
+      JSXOpeningElement: ({name}) => {
+        if (name.type === 'JSXIdentifier' && not(pascalCase.test(name.name))) return;
+        const definition = definitionOf(startOf(name));
+        const isPicked = has(definition) && (lookedUp(definition) || isAMember(name, definition));
+        if (isPicked) context.report({node: name, messageId: 'picked', data: {name: source.getText(name)}});
+      }
+    };
+  }
+};
+
 export const components = {
   rules: {
-    'rendered-as-jsx': renderedAsJsx, 'no-forwarded-props': noForwardedProps, 'state-in-a-reducer': stateInAReducer,
-    'no-dressed-element': noDressedElement, 'context-through-a-hook': contextThroughAHook
+    'named-where-written': namedWhereWritten, 'rendered-as-jsx': renderedAsJsx, 'no-forwarded-props': noForwardedProps,
+    'state-in-a-reducer': stateInAReducer, 'no-dressed-element': noDressedElement, 'context-through-a-hook': contextThroughAHook
   }
 };
