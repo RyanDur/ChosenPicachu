@@ -4,6 +4,7 @@ import {appAddress} from '@__test_support/appAddress';
 import {chartPageAt, demosPage, demosAt} from '@pages/Demos/__test_support';
 import {partFoot} from '@pages/Demos/part/PartFoot/__test_support/partFoot';
 import {listings} from '@pages/Demos/tutorial/__test_support';
+import {feedPauseMilliseconds} from '@pages/Demos/Charts/__test_support';
 import {TradeSocketPart} from '@pages/Demos/Charts/tradeSocketPart';
 import {Tabs} from '@pages/Demos/tab';
 import {PrerenderedPart} from '@pages/Demos/__test_support/PrerenderedPart';
@@ -12,7 +13,6 @@ import {listingHeadings} from '@pages/Demos/tutorial/AnnotatedListing';
 
 const socketPage = chartPageAt('open-a-socket');
 const closedConnectionPage = chartPageAt('open-a-socket', '?demos-connection=closed');
-const feedPauseMilliseconds = 1500;
 
 beforeEach(() => {
   vi.useFakeTimers({toFake: ['setInterval', 'clearInterval']});

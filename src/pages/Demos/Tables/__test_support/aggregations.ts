@@ -7,11 +7,11 @@ import {standInFeed, Feed} from '@components/market/__test_support';
 import {MouseButton, mouseButton} from './mouseButton';
 import {sortMenu} from '@components/DragSortableTable/__test_support/sortMenu';
 import {tickedCell} from './tickedCell';
-import {tablesTabPatience} from './tablesTabPatience';
+import {tabMountPatience} from '@pages/Demos/__test_support/tabMountPatience';
 
 const card = (): HTMLElement => screen.getByRole('region', {name: 'live aggregations'});
 
-const arrived = (): Promise<HTMLElement> => screen.findByRole('region', {name: 'live aggregations'}, tablesTabPatience);
+const arrived = (): Promise<HTMLElement> => screen.findByRole('region', {name: 'live aggregations'}, tabMountPatience);
 
 const rowOf = (lookback: string): HTMLElement => within(card()).getByRole('row', {name: new RegExp(`^${lookback}`)});
 
@@ -69,9 +69,9 @@ export const aggregations = {
   statusesIn: (exhibit: string): HTMLElement[] =>
     within(screen.getByRole('region', {name: exhibit})).getAllByRole('status'),
   framedBy: async (exhibit: string): Promise<HTMLElement> =>
-    within(await screen.findByRole('region', {name: exhibit}, tablesTabPatience)).getByRole('region', {name: 'live aggregations'}),
+    within(await screen.findByRole('region', {name: exhibit}, tabMountPatience)).getByRole('region', {name: 'live aggregations'}),
   findExhibitTitle: (name: string): Promise<HTMLElement> =>
-    screen.findByRole('heading', {name}, tablesTabPatience),
+    screen.findByRole('heading', {name}, tabMountPatience),
   card,
   shown: (): HTMLElement | null => screen.queryByRole('region', {name: /^(live aggregations|the still table)$/}),
   header: (measure: string): HTMLElement => within(card()).getByRole('columnheader', {name: new RegExp(`^${measure}`)}),

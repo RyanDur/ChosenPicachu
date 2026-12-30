@@ -2,7 +2,7 @@ import {maybe} from '@ryandur/sand';
 import type {Page} from '@playwright/test';
 
 const released = 'hydration-released';
-const releaseWait = `await new Promise(resolve => addEventListener('${released}', resolve, {once: true}));\n`;
+const releaseWaitScript = `await new Promise(resolve => addEventListener('${released}', resolve, {once: true}));\n`;
 
 // goto waits for the load event, and every chunk is preloaded before it, so only the entry script can hold
 // hydration back
@@ -16,7 +16,7 @@ export const hydration = (page: Page) => ({
       });
     await page.route(url => url.pathname === entry, async route => {
       const response = await route.fetch();
-      await route.fulfill({response, body: `${releaseWait}${await response.text()}`});
+      await route.fulfill({response, body: `${releaseWaitScript}${await response.text()}`});
     });
   },
   release: (): Promise<boolean> => page.evaluate(event => dispatchEvent(new Event(event)), released)

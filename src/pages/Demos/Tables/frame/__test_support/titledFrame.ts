@@ -1,8 +1,8 @@
 import {screen} from '@testing-library/react';
-import {tablesTabPatience} from '../../__test_support/tablesTabPatience';
+import {tabMountPatience} from '@pages/Demos/__test_support/tabMountPatience';
 
 const found = async (title: string): Promise<HTMLIFrameElement> => {
-  const frame = await screen.findByTitle(title, {}, tablesTabPatience);
+  const frame = await screen.findByTitle(title, {}, tabMountPatience);
   return frame instanceof HTMLIFrameElement ? frame : document.createElement('iframe');
 };
 

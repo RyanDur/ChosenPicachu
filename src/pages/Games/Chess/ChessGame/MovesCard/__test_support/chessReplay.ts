@@ -107,7 +107,8 @@ const followsTheLinkToTheBoard = async (): Promise<void> =>
 
 export const chessReplay = {
   opensFinished, opensFinishedAmong, opensUnfinished,
-  opensEndedBeforeAnyMove, opensOneMoveBeforeTheFifthTime, stepsAreStillDuringThePressOf, replacesTheAddressInPlace,
+  opensEndedBeforeAnyMove, opensOneMoveBeforeTheFifthTime, stepPauseWaitMilliseconds, stepsAreStillDuringThePressOf,
+  replacesTheAddressInPlace,
   followsTheLinkToTheFirstMove, followsTheLinkToTheBoard, heading, arrow, presses, pressesMove, playThrough,
   playThroughIfAny, pressesPlayThrough, marked, says, slider, controlsIfAny, address: addressNow
 };

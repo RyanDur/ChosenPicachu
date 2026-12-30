@@ -3,6 +3,7 @@ import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/appAddress';
 import {chartPageAt, demosPage, demosAt} from '@pages/Demos/__test_support';
 import {partFoot} from '@pages/Demos/part/PartFoot/__test_support/partFoot';
+import {feedPauseMilliseconds} from '@pages/Demos/Charts/__test_support';
 import {tradeHistoryPart} from '../__test_support/tradeHistoryPart';
 import {listings} from '@pages/Demos/tutorial/__test_support';
 import {listingHeadings} from '@pages/Demos/tutorial/AnnotatedListing';
@@ -11,7 +12,6 @@ const pastPage = chartPageAt('join-the-past');
 const unfetchedPastPage = chartPageAt('join-the-past', '?demos-past=not-fetched');
 const closedConnectionPage = chartPageAt('join-the-past', '?demos-connection=closed');
 const typeScriptAlone = chartPageAt('join-the-past', '?demos-request=typescript-alone');
-const feedPauseMilliseconds = 1500;
 const boxesOnceTheNewMinuteArrives = ['08:57 99 fetched', '08:58 97 fetched', '08:59 100 fetched',
   '09:00 106 live', '09:01 107 live', '09:02 102 live', '09:03 97 live'];
 

@@ -8,9 +8,9 @@ import {siteBars} from './siteBars';
 import {paintWait} from './paintWait';
 import {wheel} from './wheel';
 
-const edgeGap = 8;
-const buttonStripHeight = 10;
-const stripPressDepth = 5;
+const edgeGapPixels = 8;
+const buttonStripHeightPixels = 10;
+const stripPressDepthPixels = 5;
 
 export type MenuStep = '1 · A popover' | '2 · Anchor it' | '3 · A second placement';
 
@@ -59,7 +59,7 @@ export const anchoredMenuExhibit = (page: Page) => {
     },
     openNearTheBottomOfTheView: async (): Promise<void> => {
       await siteFrame(page).hydrated();
-      await bringSortByTo(edgeGap, bottomOfTheView);
+      await bringSortByTo(edgeGapPixels, bottomOfTheView);
       // Playwright's click in Chromium first scrolls a button that sits inside the root's scroll-padding
       const {x, y, width, height} = await boxOf(sortBy);
       await page.mouse.click(x + width / 2, y + height / 2);
@@ -75,21 +75,21 @@ export const anchoredMenuExhibit = (page: Page) => {
       const {height} = await boxOf(sortBy);
       await wheel.away(page, {
         points: () => littlePage.hover({position: {x: 4, y: 4}}),
-        stillToScroll: async () => await sortByDownTheLittlePage() + height + edgeGap
+        stillToScroll: async () => await sortByDownTheLittlePage() + height + edgeGapPixels
       });
     },
     wheelsSortByBackIntoTheLittlePage: async (): Promise<void> => {
       await wheel.away(page, {
         points: () => littlePage.hover({position: {x: 4, y: 4}}),
-        stillToScroll: async () => await sortByDownTheLittlePage() - edgeGap
+        stillToScroll: async () => await sortByDownTheLittlePage() - edgeGapPixels
       });
     },
     wheelsSortByUnderTheSiteBars: async (): Promise<void> => {
-      await wheelsSortByBeside(bars.edge, edgeGap);
+      await wheelsSortByBeside(bars.edge, edgeGapPixels);
     },
     wheelsSortByUnderTheBarsAbove: async (): Promise<void> => {
       await sortBy.scrollIntoViewIfNeeded();
-      await wheelsSortByBeside(bars.edgeAbove, edgeGap);
+      await wheelsSortByBeside(bars.edgeAbove, edgeGapPixels);
     },
     resizesTheWindowTo: async (size: {readonly width: number; readonly height: number}): Promise<void> => {
       await page.setViewportSize(size);
@@ -98,9 +98,11 @@ export const anchoredMenuExhibit = (page: Page) => {
     opensWithAStripOfSortByBesideTheBars: async (): Promise<void> => {
       await siteFrame(page).hydrated();
       await sortBy.scrollIntoViewIfNeeded();
-      const {side} = await wheelsSortByBeside(bars.edge, -buttonStripHeight);
+      const {side} = await wheelsSortByBeside(bars.edge, -buttonStripHeightPixels);
       const {x, y, width, height} = await boxOf(sortBy);
-      await page.mouse.click(x + width / 2, side === 'top' ? y + height - stripPressDepth : y + stripPressDepth);
+      await page.mouse.click(
+        x + width / 2, side === 'top' ? y + height - stripPressDepthPixels : y + stripPressDepthPixels
+      );
       await list.waitFor();
       await paintWait.twoFrames(page);
     },

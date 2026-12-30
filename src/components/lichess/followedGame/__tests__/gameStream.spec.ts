@@ -5,7 +5,7 @@ import {heldClock} from '@__test_support/heldClock';
 import {Clock} from '@components/chess/clock';
 import {chatLines} from '../../__test_support/chatLines';
 import {lichessChat} from '../../__test_support/lichessChat';
-import {lichessGame} from '../../__test_support/lichessGame';
+import {GameFields, lichessGame} from '../../__test_support/lichessGame';
 import {gameStream, GameNews} from '../gameStream';
 import {NamedLine} from '../gameChat';
 import {minuteOfRest, requests} from '../../requestQueue';
@@ -566,7 +566,7 @@ describe('following a game on Lichess', () => {
 
     const chatIn = (news: readonly GameNews[]): readonly GameNews[] => news.filter(({type}) => type === 'chat');
 
-    const opensAgainstAPerson = async (readsChat: ChatReader, told: Parameters<typeof lichessGame.full>[1] = {}) => {
+    const opensAgainstAPerson = async (readsChat: ChatReader, told: GameFields = {}) => {
       const streams = lichessGame.streamsAt(lichess);
       const {news, stops} = follows(minuteOfRest(), readsChat);
       const stream = await streams.opens(1);
