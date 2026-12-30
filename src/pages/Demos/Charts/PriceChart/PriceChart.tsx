@@ -7,7 +7,7 @@ import {periodHistory} from '@components/market/candles';
 import {useMarketRead} from '@components/market/Trading';
 import {chartCaption, useShownCandles} from '../period';
 import {PeriodMenu} from '../PeriodMenu';
-import {sparkline} from '../sparkline';
+import {sparkline} from './sparkline';
 import {Axes, axisExtent, ChartAxesContext} from '../Axes';
 import '../ChartCard.css';
 import './PriceChart.css';
