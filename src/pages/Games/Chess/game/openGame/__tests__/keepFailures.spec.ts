@@ -1,6 +1,6 @@
 import {game} from '@components/chess';
 import {draws} from '../../draws';
-import {notKept} from '../notKept';
+import {keepFailures} from '../keepFailures';
 import {OpenGame} from '../openGame';
 
 const removedElsewhere: OpenGame = {
@@ -10,10 +10,10 @@ const removedElsewhere: OpenGame = {
 
 describe('what an open game says about not being kept', () => {
   test('should say nothing when the game was removed', () => {
-    expect(notKept.said(removedElsewhere, false)).toBe('');
+    expect(keepFailures.said(removedElsewhere, false)).toBe('');
   });
 
   test('should tell a screen reader nothing when the game was removed', () => {
-    expect(notKept.heard(removedElsewhere, false)).toBe('');
+    expect(keepFailures.heard(removedElsewhere, false)).toBe('');
   });
 });

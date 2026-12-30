@@ -1,6 +1,6 @@
 import {actions, reducers} from '@components/store';
 
-export type Chosen =
+export type MenuPick =
   | {readonly type: 'claimsADraw'}
   | {readonly type: 'agreesADraw'}
   | {readonly type: 'resigns'}
@@ -10,10 +10,10 @@ export type Chosen =
 
 export type MenuChoice =
   | {readonly type: 'notChosen'}
-  | {readonly type: 'chosen'; readonly chose: Chosen};
+  | {readonly type: 'chosen'; readonly chose: MenuPick};
 
 export type MenuChoiceChange =
-  | {readonly type: 'chosen'; readonly chose: Chosen}
+  | {readonly type: 'chosen'; readonly chose: MenuPick}
   | {readonly type: 'ran'};
 
 const initial: MenuChoice = {type: 'notChosen'};

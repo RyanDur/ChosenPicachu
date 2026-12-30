@@ -11,7 +11,7 @@ import {usePlaceForTheFocus} from '../keyboardFocus';
 import {draws} from './draws';
 import {useFollowedGame} from './followedGame';
 import {boardFocus, movesFocus} from './gameFocus';
-import {gameClock, notKept, openGame, openGameChange, useRunningClock, useUnheardDraw} from './openGame';
+import {gameClock, keepFailures, openGame, openGameChange, useRunningClock, useUnheardDraw} from './openGame';
 import {sentences} from './sentences';
 import {ChessGameContext} from './chessGameContext';
 import {useGameKind} from './useGameKind';
@@ -92,7 +92,7 @@ export const ChessGameProvider: FC<PropsWithChildren<{id: string}>> = ({id, chil
     moveShown: at,
     heard: sentences.joined(
       whenJustReached(sheet.after(at).said).orElse(gameSetUp.heard(kind, reading, drawSaid)),
-      sentences.joined(notKept.heard(open, keptSoFar), mayBeBehind)
+      sentences.joined(keepFailures.heard(open, keptSoFar), mayBeBehind)
     ),
     goTo,
     slideTo,
@@ -115,7 +115,7 @@ export const ChessGameProvider: FC<PropsWithChildren<{id: string}>> = ({id, chil
     },
     region,
     chatHeading,
-    warned: sentences.joined(notKept.said(open, keptSoFar), mayBeBehind),
+    warned: sentences.joined(keepFailures.said(open, keptSoFar), mayBeBehind),
     isResigning: open.isResigning,
     resigns: () => store.dispatch(openGameChange.resignationChosen()),
     draw: {

@@ -1,5 +1,5 @@
 export {gameClock} from './gameClock';
-export {notKept} from './notKept';
+export {keepFailures} from './keepFailures';
 export {openGame} from './openGame';
 export {openGameChange} from './openGameChange';
 export {useRunningClock} from './useRunningClock';

@@ -1,21 +1,21 @@
 import {ClockChoices} from '../../../chessAddress';
-import {amountsTyped} from '../amountsTyped';
+import {amountsDraft} from '../amountsDraft';
 
 const shownAt = (time: number): ClockChoices =>
   ({'games-clock': 'whole', 'games-time': time, 'games-unit': 'minutes', 'games-added': 0, 'games-days': 1});
 
-const typed = (time: number) => amountsTyped.timeTyped({unit: 'minutes', typed: time, timeShown: 15});
+const typed = (time: number) => amountsDraft.timeTyped({unit: 'minutes', typed: time, timeShown: 15});
 
-const writeStarted = (time: number) => amountsTyped.writeStarted({sent: {'games-time': time}});
+const writeStarted = (time: number) => amountsDraft.writeStarted({sent: {'games-time': time}});
 
 const replacedWith = (time: number) =>
-  amountsTyped.addressChanged({visit: `replaced with ${time}`, shown: shownAt(time), replaced: true});
+  amountsDraft.addressChanged({visit: `replaced with ${time}`, shown: shownAt(time), replaced: true});
 
 const wentBackTo = (time: number) =>
-  amountsTyped.addressChanged({visit: `back at ${time}`, shown: shownAt(time), replaced: false});
+  amountsDraft.addressChanged({visit: `back at ${time}`, shown: shownAt(time), replaced: false});
 
-const after = (...changes: Parameters<typeof amountsTyped.reduce>[1][]) =>
-  changes.reduce(amountsTyped.reduce, amountsTyped.initial('first visit'));
+const after = (...changes: Parameters<typeof amountsDraft.reduce>[1][]) =>
+  changes.reduce(amountsDraft.reduce, amountsDraft.initial('first visit'));
 
 describe('a time typed while the one before it is written to the address', () => {
   test('should stay once the address shows the one written', () => {
@@ -33,14 +33,14 @@ describe('a time typed while the one before it is written to the address', () =>
   test('should go when the address is replaced with a time that was on its way before the reader went back', () => {
     const wentBack = after(typed(100), writeStarted(100), wentBackTo(30));
 
-    expect([typed(40), replacedWith(100)].reduce(amountsTyped.reduce, wentBack).unwritten).toBeUndefined();
+    expect([typed(40), replacedWith(100)].reduce(amountsDraft.reduce, wentBack).unwritten).toBeUndefined();
   });
 
   test('should still say it met the most Lichess takes, once the address shows the one written', () => {
     const typedOneEightOne = after(typed(1), typed(18), writeStarted(18), typed(181), replacedWith(18));
 
     expect(typedOneEightOne.unwritten).toEqual({'games-time': 180});
-    expect(amountsTyped.limitsSaid(typedOneEightOne)).toBe('Lichess takes up to 180 minutes, so this is set to 180.');
+    expect(amountsDraft.limitsSaid(typedOneEightOne)).toBe('Lichess takes up to 180 minutes, so this is set to 180.');
   });
 });
 

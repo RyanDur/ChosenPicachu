@@ -7,14 +7,14 @@ import {game} from '@components/chess';
 import {KeptGame, keptGames, PlayedGame, Shelf} from './keptGames';
 import {ShelfChange, shelfChange} from './shelfChange';
 
-export type NotKept = StorageRefusal | 'removed';
+export type KeepFailure = StorageRefusal | 'removed';
 
 export type KeptShelf = {
   readonly subscribe: (changed: () => void) => () => void;
   readonly now: () => Result<Shelf, StorageRefusal>;
   readonly canBeRead: () => boolean;
-  readonly keep: (game: PlayedGame, board?: {readonly everKept: boolean}) => Result<void, NotKept>;
-  readonly copy: (id: string) => Result<void, NotKept>;
+  readonly keep: (game: PlayedGame, board?: {readonly everKept: boolean}) => Result<void, KeepFailure>;
+  readonly copy: (id: string) => Result<void, KeepFailure>;
   readonly remove: (id: string) => Result<void, StorageRefusal>;
   readonly onPlayedElsewhere: (id: string, listener: (game: KeptGame) => void) => () => void;
 };
@@ -50,14 +50,14 @@ export const keptShelf = (page: Page, signedInAs: () => Maybe<string>): KeptShel
     canBeRead: () => shelf.state.map(() => true).orElse(false),
     keep: (played, {everKept} = {everKept: false}) => {
       const written = everKept && isGone(played.id)
-        ? failure<NotKept, void>('removed')
+        ? failure<KeepFailure, void>('removed')
         : keptGames.writeTo(page, ownedBy(ownerOf(played.id), {...played, lastPlayed: lastPlayed(played)}));
       readAgain();
       return written;
     },
     copy: id => {
-      const copied: Result<void, NotKept> = keptGames.oneFrom(page, id).mBind(found => found
-        .map((kept): Result<void, NotKept> =>
+      const copied: Result<void, KeepFailure> = keptGames.oneFrom(page, id).mBind(found => found
+        .map((kept): Result<void, KeepFailure> =>
           keptGames.writeTo(page, ownedBy(signedInAs(), {...kept, id: ids.fresh()})))
         .orElse(failure('removed')));
       readAgain();
