@@ -2,7 +2,8 @@ import {asyncFailure, Maybe, Result} from '@ryandur/sand';
 import * as schema from 'schemawax';
 import {decoded, http, jsonText} from '@transport';
 import {bearing} from '../bearing';
-import {patience, Requests} from '../requestQueue';
+import {GameRequest} from '../onlineGame';
+import {patience} from '../requestQueue';
 import {ReadFailure, readFailure} from '../readFailure';
 
 export type NamedLine = {readonly name: string; readonly text: string};
@@ -12,13 +13,7 @@ export type LearnedLine = NamedLine & {readonly orderLearned: number};
 
 export type ChatLine = {readonly by: 'player' | 'opponent'; readonly text: string; readonly orderLearned: number};
 
-type ChatRequest = {
-  readonly lichessRequests: Requests;
-  readonly lichess: string;
-  readonly token: string;
-  readonly id: string;
-  readonly leaving: AbortSignal;
-};
+type ChatRequest = GameRequest & {readonly leaving: AbortSignal};
 
 export type Names = {readonly player: string; readonly opponent: string};
 

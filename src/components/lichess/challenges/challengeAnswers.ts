@@ -1,19 +1,13 @@
 import {asyncFailure, maybe, Result} from '@ryandur/sand';
 import {http, HTTPError} from '@transport';
 import {bearing} from '../bearing';
-import {patience, Requests} from '../requestQueue';
+import {GameRequest} from '../onlineGame';
+import {patience} from '../requestQueue';
 
 export type AnswerFailure = 'signedOut' | 'signInEnded' | 'busy' | 'silent' | 'gone';
 
 // Lichess's own names for three of its reasons
 export type DeclineReason = 'later' | 'tooFast' | 'tooSlow';
-
-type AnswerRequest = {
-  readonly lichessRequests: Requests;
-  readonly lichess: string;
-  readonly token: string;
-  readonly id: string;
-};
 
 const reasons: Partial<Record<HTTPError, AnswerFailure>> = {
   [HTTPError.UNAUTHORIZED]: 'signInEnded',
@@ -23,7 +17,7 @@ const reasons: Partial<Record<HTTPError, AnswerFailure>> = {
 };
 
 const answers = (
-  {lichessRequests, lichess, token, id}: AnswerRequest, answer: string, fields: Record<string, string> = {}
+  {lichessRequests, lichess, token, id}: GameRequest, answer: string, fields: Record<string, string> = {}
 ): Result.Async<void, AnswerFailure> =>
   lichessRequests.ask(() => http.postForm<unknown>(
     `${lichess}/api/challenge/${id}/${answer}`,
@@ -33,10 +27,10 @@ const answers = (
     .map((): void => undefined)
     .or(error => asyncFailure(maybe(reasons[error]).orElse('silent')));
 
-const accept = (request: AnswerRequest): Result.Async<void, AnswerFailure> => answers(request, 'accept');
+const accept = (request: GameRequest): Result.Async<void, AnswerFailure> => answers(request, 'accept');
 
 const decline = (
-  {reason, ...request}: AnswerRequest & {readonly reason?: DeclineReason}
+  {reason, ...request}: GameRequest & {readonly reason?: DeclineReason}
 ): Result.Async<void, AnswerFailure> =>
   answers(request, 'decline', maybe(reason).map((given): Record<string, string> => ({reason: given})).orElse({}));
 

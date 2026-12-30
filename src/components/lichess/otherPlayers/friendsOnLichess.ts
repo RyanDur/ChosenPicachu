@@ -4,6 +4,7 @@ import {store} from '@components/store';
 import {bodyLines, decoded, http, HTTPError, jsonText, refusals} from '@transport';
 import {bearing} from '../bearing';
 import {lichessIds} from '../lichessIds';
+import {PlayerRequest} from '../playerRequest';
 import {patience} from '../requestQueue';
 import {ReadFailure, readFailure} from '../readFailure';
 import {PublicRequest} from './publicRequest';
@@ -22,7 +23,7 @@ export type FollowFailure =
 
 export type PresenceFailure = Exclude<ReadFailure, 'signInEnded'>;
 
-type SignedInRequest = PublicRequest & {readonly token: string};
+type SignedInRequest = PlayerRequest & {readonly leaving: AbortSignal};
 
 const played = schema.object({required: {lastMoveAt: schema.number}});
 
@@ -116,7 +117,7 @@ const limitOn = (answer: Response): Result.Async<Maybe<FollowFailure>, HTTPError
 };
 
 const follow = (
-  {lichessRequests, lichess, token, name}: Omit<SignedInRequest, 'leaving'> & {readonly name: string}
+  {lichessRequests, lichess, token, name}: PlayerRequest & {readonly name: string}
 ): Result.Async<void, FollowFailure> => {
   const asThePlayer = () => ({...bearing(token), signal: patience.runsOutAfter(patience.whenStaying)});
   // Lichess answers ok when the other player has blocked this one or takes no followers, and follows nobody

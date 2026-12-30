@@ -15,7 +15,7 @@ type ComputerGameRequest = PlayerRequest & {
   readonly clock?: Clock;
 };
 
-type GameRequest = PlayerRequest & {readonly id: string};
+export type GameRequest = PlayerRequest & {readonly id: string};
 
 type MoveRequest = GameRequest & {readonly move: Move};
 
