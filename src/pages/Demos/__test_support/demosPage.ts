@@ -2,8 +2,7 @@ import userEvent from '@testing-library/user-event';
 import {is, maybe, not} from '@ryandur/sand';
 import {isInaccessible, screen, within} from '@testing-library/react';
 import {Tabs, demoTab} from '@pages/Demos/tab';
-
-const tabMountPatience = {timeout: 5000};
+import {tabMountPatience} from './tabMountPatience';
 
 const tabAddresses = Object.values(Tabs).map(demoTab.address);
 

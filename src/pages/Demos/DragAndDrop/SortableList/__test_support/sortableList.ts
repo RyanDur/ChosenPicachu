@@ -1,7 +1,6 @@
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-
-const tabMountPatience = {timeout: 5000};
+import {tabMountPatience} from '@pages/Demos/__test_support/tabMountPatience';
 
 const grip = (item: string): HTMLElement => screen.getByRole('button', {name: `grip for ${item}`});
 

@@ -1,6 +1,6 @@
 import type {Locator} from '@playwright/test';
 
-const roundCornerInset = 10;
+const roundCornerInsetPixels = 10;
 
 export const isUncovered = (locator: Locator): Promise<boolean> => locator.evaluate((element, inset) => {
   const {left, top, right, bottom} = element.getBoundingClientRect();
@@ -10,4 +10,4 @@ export const isUncovered = (locator: Locator): Promise<boolean> => locator.evalu
     [(left + right) / 2, (top + bottom) / 2]
   ];
   return points.every(([x, y]) => element.contains(document.elementFromPoint(x, y)));
-}, roundCornerInset);
+}, roundCornerInsetPixels);

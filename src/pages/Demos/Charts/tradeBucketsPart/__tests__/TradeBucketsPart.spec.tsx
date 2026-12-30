@@ -4,6 +4,7 @@ import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/appAddress';
 import {chartPageAt, demosPage, demosAt} from '@pages/Demos/__test_support';
 import {partFoot} from '@pages/Demos/part/PartFoot/__test_support/partFoot';
+import {feedPauseMilliseconds} from '@pages/Demos/Charts/__test_support';
 import {chartDial} from '../../ChartPartSection/ChartDial/__test_support/chartDial';
 import {tradeBucketsPart} from '../__test_support/tradeBucketsPart';
 import {listings} from '@pages/Demos/tutorial/__test_support';
@@ -20,7 +21,6 @@ const groupingSteps = 5;
 const noted = ['a note', 'when it runs'];
 const bucketsPage = chartPageAt('group-trades-into-buckets');
 const closedConnectionPage = chartPageAt('group-trades-into-buckets', '?demos-connection=closed');
-const feedPauseMilliseconds = 1500;
 const atTheStart = '8 trades so far, in 3 live buckets. Each trade changes the newest bucket, and the shapes follow.';
 const onceAMinuteBegins = '9 trades so far, in 4 live buckets. Each trade changes the newest bucket, and the shapes '
   + 'follow.';
