@@ -1,10 +1,11 @@
 import {screen, waitFor, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import {artGalleryPage} from '@pages/Gallery/__test_support';
 
-const settings = () => within(screen.getByRole('complementary', {name: 'gallery settings'}));
-const pageField = (): HTMLElement => settings().getByRole('spinbutton', {name: 'Page'});
-const sizeField = (): HTMLElement => settings().getByRole('spinbutton', {name: 'Per page'});
-const goButton = (): HTMLElement => settings().getByRole('button', {name: 'Go'});
+const pageField = (): HTMLElement => within(artGalleryPage.standingSettings()).getByRole('spinbutton', {name: 'Page'});
+const sizeField = (): HTMLElement =>
+  within(artGalleryPage.standingSettings()).getByRole('spinbutton', {name: 'Per page'});
+const goButton = (): HTMLElement => within(artGalleryPage.standingSettings()).getByRole('button', {name: 'Go'});
 
 const typedOver = async (field: HTMLElement, words: string): Promise<void> => {
   await userEvent.clear(field);

@@ -56,6 +56,7 @@ export const artGalleryPage = {
     await userEvent.type(field, String(size));
     await userEvent.tab();
   },
+  standingSettings: (): HTMLElement => screen.getByRole('complementary', {name: 'gallery settings'}),
   settingsButton,
   opensSettings: (): Promise<void> => userEvent.click(settingsButton()),
   closesSettings: (): Promise<void> => userEvent.click(settingsButton()),
