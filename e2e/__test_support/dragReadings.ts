@@ -12,9 +12,9 @@ const selectedText = (table: Locator): Promise<string> =>
   table.evaluate(element => element.ownerDocument.getSelection()?.toString() ?? '');
 
 const listenTo = (report: Locator): Promise<void> => report.evaluate(element => {
-  const said: string[] = [];
-  new MutationObserver(() => said.push(element.textContent ?? '')).observe(element, {childList: true, characterData: true, subtree: true});
-  Reflect.set(globalThis, 'moveReportSaid', said);
+  const texts: string[] = [];
+  new MutationObserver(() => texts.push(element.textContent ?? '')).observe(element, {childList: true, characterData: true, subtree: true});
+  Reflect.set(globalThis, 'moveReportSaid', texts);
 });
 
 const said = (report: Locator): Promise<unknown[]> => report.evaluate(() => {
