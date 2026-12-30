@@ -652,7 +652,6 @@ module.exports = [
   },
   {
     files: ['src/**/*.tsx'],
-    ignores: ['src/pages/Record/moments/**'],
     plugins: {structure},
     rules: {'structure/component-name': 'error'}
   },
