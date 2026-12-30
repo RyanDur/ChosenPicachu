@@ -1,3 +1,4 @@
+import {browserClock} from '../browserClock';
 import {PageTime, pageTime} from '../pageTime';
 
 type HeldTime = {readonly time: PageTime; readonly movesTo: (moment: string) => void};
@@ -5,7 +6,7 @@ type HeldTime = {readonly time: PageTime; readonly movesTo: (moment: string) => 
 const heldIn = (timeZone: string, opened: string): HeldTime => {
   let now = Date.parse(opened);
   return {
-    time: pageTime.from({now: () => now, timeZone}),
+    time: pageTime.from({clock: {...browserClock, now: () => now}, timeZone}),
     movesTo: moment => {
       now = Date.parse(moment);
     }
@@ -13,6 +14,6 @@ const heldIn = (timeZone: string, opened: string): HeldTime => {
 };
 
 export const readerTime = {
-  in: (timeZone: string): PageTime => pageTime.from({now: () => Date.now(), timeZone}),
+  in: (timeZone: string): PageTime => pageTime.from({clock: browserClock, timeZone}),
   heldIn
 };
