@@ -1,4 +1,4 @@
-import {AICArt, AICArtResponse} from '@components/museums/aic/aicSchema';
+import {AICArt} from '@components/museums/aic/aicSchema';
 import {AllArt, Art} from '@components/museums/answers';
 import {environment} from '@transport';
 import {museumResponses} from './museumResponses';
@@ -31,7 +31,7 @@ const aicWall: AllArt = {
   pieces: museumResponses.aic.allArt.data.map((piece, index) => aicArtFrom(piece, 800, aicAltTexts[index]))
 };
 
-const aicPieceFrom = ({data}: AICArtResponse): Art => aicArtFrom(data, 843, 'A lighthouse in fog');
+const aicPiece = aicArtFrom(museumResponses.aic.piece.data, 843, 'A lighthouse in fog');
 
 const clevelandWall: AllArt = {
   pagination: {
@@ -130,7 +130,7 @@ const vamPiece: Art = {
 };
 
 export const museumArt = {
-  aic: {wall: aicWall, pieceFrom: aicPieceFrom},
+  aic: {wall: aicWall, piece: aicPiece},
   cleveland: {wall: clevelandWall, piece: clevelandPiece, printOnly: clevelandPrintOnly},
   harvard: {wall: harvardWall, piece: harvardPiece},
   vam: {wall: vamWall, piece: vamPiece}

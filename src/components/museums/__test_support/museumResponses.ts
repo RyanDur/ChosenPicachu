@@ -47,14 +47,14 @@ const aicAllArt = {
   }))
 } satisfies AICAllArtResponse;
 
-const anAICPiece = (): AICArt => ({
+const aicPiece: AICArtResponse = {data: {
   id: faker.number.int({max: 999_999}),
   title: faker.lorem.words(),
   image_id: nanoid(),
   term_titles: ['oil on canvas'],
   artist_display: faker.lorem.sentence(),
   thumbnail: {alt_text: 'A lighthouse in fog'}
-});
+}};
 
 type HarvardWork = {readonly title: string | null; readonly artist: string};
 
@@ -175,7 +175,8 @@ const aicSuggestionsFor = (words: readonly string[]): AICSearchResponse => ({
 export const museumResponses = {
   aic: {
     allArt: aicAllArt,
-    pieceAnswer: (piece: AICArt = anAICPiece()): AICArtResponse => ({data: piece}),
+    piece: aicPiece,
+    pieceAnswer: (piece: AICArt): AICArtResponse => ({data: piece}),
     suggestionsFor: aicSuggestionsFor,
     suggestions: aicSuggestionsFor(suggestedTitles)
   },
