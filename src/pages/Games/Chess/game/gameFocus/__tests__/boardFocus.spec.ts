@@ -4,10 +4,10 @@ describe('the focus sent to a square on the board', () => {
   const sent = boardFocus.reduce(boardFocus.initial, boardFocus.sent({square: 'e4'}));
 
   test('should send the focus to the square', () => {
-    expect(boardFocus.on(sent, 'e4').takesFocus()).toBe(true);
+    expect(boardFocus.on(sent, 'e4').isArriving()).toBe(true);
   });
 
   test('should not pull the focus back once it has come in, when the square draws again', () => {
-    expect(boardFocus.on(boardFocus.reduce(sent, boardFocus.cameIn()), 'e4').takesFocus()).toBe(false);
+    expect(boardFocus.on(boardFocus.reduce(sent, boardFocus.cameIn()), 'e4').isArriving()).toBe(false);
   });
 });

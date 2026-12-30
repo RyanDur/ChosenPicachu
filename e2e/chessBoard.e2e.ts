@@ -15,7 +15,7 @@ test('a player at the keyboard is back on the Game button after agreeing a draw'
 
   await chessGame.menuItem(page, 'Agree a draw').press('Enter');
 
-  await expect(chessGame.saysInGame(page, /^The players agreed a draw.$/)).toBeVisible();
+  await expect(chessGame.says(page, /^The players agreed a draw.$/)).toBeVisible();
   await expect(opener).toBeFocused();
 });
 
@@ -42,7 +42,7 @@ test('a player takes back a pawn’s move to the last row, and is back on the pa
   await expect(chessGame.promotionChoice(page, 'Queen')).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(pawn).toBeFocused();
-  await expect(chessGame.saysInGame(page, /^White to move$/)).toBeVisible();
+  await expect(chessGame.says(page, /^White to move$/)).toBeVisible();
 });
 
 test.describe('a move in words', () => {

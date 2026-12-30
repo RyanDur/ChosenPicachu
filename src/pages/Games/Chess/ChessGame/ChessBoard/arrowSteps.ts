@@ -3,21 +3,21 @@ import {Step} from '@components/chess';
 
 type ArrowSteps = Readonly<Partial<Record<string, Step>>>;
 
-const whiteLeftSteps: ArrowSteps = {
+const stepsWithWhiteAtLeft: ArrowSteps = {
   ArrowLeft: 'left',
   ArrowRight: 'right',
   ArrowUp: 'up',
   ArrowDown: 'down'
 };
 
-const whiteBottomSteps: ArrowSteps = {
+const stepsWithWhiteAtBottom: ArrowSteps = {
   ArrowLeft: 'up',
   ArrowRight: 'down',
   ArrowUp: 'right',
   ArrowDown: 'left'
 };
 
-const blackBottomSteps: ArrowSteps = {
+const stepsWithBlackAtBottom: ArrowSteps = {
   ArrowLeft: 'down',
   ArrowRight: 'up',
   ArrowUp: 'left',
@@ -25,13 +25,13 @@ const blackBottomSteps: ArrowSteps = {
 };
 
 const turned: Readonly<Partial<Record<string, ArrowSteps>>> = {
-  white: whiteBottomSteps,
-  black: blackBottomSteps
+  white: stepsWithWhiteAtBottom,
+  black: stepsWithBlackAtBottom
 };
 
 const bottomSideOf = (board: HTMLElement): string => getComputedStyle(board).getPropertyValue('--at-the-bottom').trim();
 
 const on = (board: HTMLElement, key: string): Maybe<Step> =>
-  maybe(maybe(turned[bottomSideOf(board)]).orElse(whiteLeftSteps)[key]);
+  maybe(maybe(turned[bottomSideOf(board)]).orElse(stepsWithWhiteAtLeft)[key]);
 
 export const arrowSteps = {on};

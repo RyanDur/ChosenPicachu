@@ -46,7 +46,7 @@ const listFormat = new Intl.ListFormat('en-US', {type: 'conjunction'});
 
 type MissingAnswers = Pick<FriendBook, 'presenceFailure' | 'ratingFailure' | 'stopReason' | 'unanswered'>;
 
-const phoneMissingAnswers = ({presenceFailure, unanswered}: FriendBook): MissingAnswers =>
+const missingAnswersOnPhone = ({presenceFailure, unanswered}: FriendBook): MissingAnswers =>
   ({presenceFailure, unanswered, ratingFailure: nothing(), stopReason: nothing()});
 
 const unansweredSaid = (
@@ -82,7 +82,7 @@ export const useFriends = (): FriendsView => {
   const wasRefused = unions.someCaseOf(listing, {
     notListed: ({why}): boolean => why === 'notPermitted'
   }).orElse(false);
-  const listStatus = unions.caseOf(listing, {
+  const listingSaid = unions.caseOf(listing, {
     asking: (): string => 'Asking Lichess who you follow.',
     listed: ({listed}): string => listedSaid(listed),
     notListed: ({why}): string => missingSaid[why]
@@ -91,7 +91,7 @@ export const useFriends = (): FriendsView => {
   const needsApproval: Record<FriendsPermission, boolean> = {given: wasRefused, notGiven: true, beingGiven: false};
   return {
     needsApproval: needsApproval[friendsPermission('follow:read')],
-    said: listStatus || unansweredSaid(isPhone ? phoneMissingAnswers(known) : known, found),
+    said: listingSaid || unansweredSaid(isPhone ? missingAnswersOnPhone(known) : known, found),
     isListed: listing.type === 'listed',
     search,
     opened: friendPages.opened(

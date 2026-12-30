@@ -84,7 +84,7 @@ const heldTradingWith = (
   maybe(hoveredNeighbor).mBind(where => sentEvents.itemHeld(sent)
     .mBind(held => held !== neighbor
     && drawnInPlace(order, neighbor, where)
-    && not(slideStarts.blockedBySlide(starts, order, held, neighbor))
+    && not(slideStarts.isBlocked(starts, order, held, neighbor))
     && crossing.pastQuarter(comesFirst(order, neighbor, held), where)
       ? some(held)
       : nothing()));

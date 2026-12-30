@@ -39,7 +39,7 @@ const offerToHideDetails = (page: Page): Locator => page.getByRole('button', {na
 const offerToShowDetails = (page: Page): Locator => page.getByRole('button', {name: 'Show details'});
 
 export const chessGame = {
-  saysInGame: (page: Page, words: string | RegExp): Locator => region(page).getByRole('paragraph').filter({hasText: words}),
+  says: (page: Page, words: string | RegExp): Locator => region(page).getByRole('paragraph').filter({hasText: words}),
   readsInTheGame: (page: Page, words: string): Locator => region(page).getByText(words),
   announced: (page: Page): Locator => region(page).getByRole('status'),
   sides: (page: Page): Locator => page.getByRole('list', {name: 'The two sides'}).getByRole('listitem'),

@@ -39,7 +39,7 @@ export const MoveList: FC = () => {
   const moveAt = (at: number, move: MoveText): MoveAttributes => ({
     title: move.formal,
     tabIndex: stop === at ? 0 : -1,
-    autoFocus: focusInMoves.on(at).takesFocus(),
+    autoFocus: focusInMoves.on(at).isArriving(),
     'aria-label': ended ? `Go to move ${at + 1}, ${nameOf(move)}` : nameOf(move),
     'aria-current': moveShown === at + 1 ? 'step' : undefined,
     onClick: () => goTo(at + 1),

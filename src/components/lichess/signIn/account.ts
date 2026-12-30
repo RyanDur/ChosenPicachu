@@ -66,7 +66,7 @@ const signOutToLeave = (lichess: string, tokens: readonly string[]): Result.Asyn
 const accountOf = (lichess: string, token: string, signal: AbortSignal): Result.Async<unknown, HTTPError> =>
   http.get<unknown>(`${lichess}/api/account`, {headers: tokenHeader.with(token), signal});
 
-const isChildAccount = ({lichessRequests, lichess, token}: PlayerRequest): Result.Async<boolean, ReadFailure> =>
+const isChild = ({lichessRequests, lichess, token}: PlayerRequest): Result.Async<boolean, ReadFailure> =>
   lichessRequests
     .askGivingWay(cutInto =>
       accountOf(lichess, token, requestTimeouts.after(requestTimeouts.stayingMilliseconds, cutInto)))
@@ -97,4 +97,4 @@ const signIn = (
     .or(error => asyncFailure(accountFailure(error)));
 };
 
-export const account = {signIn, isChildAccount, signOut, signOutToLeave};
+export const account = {signIn, isChild, signOut, signOutToLeave};
