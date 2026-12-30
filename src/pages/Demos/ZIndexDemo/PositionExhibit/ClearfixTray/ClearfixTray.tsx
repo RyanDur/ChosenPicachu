@@ -8,6 +8,7 @@ import {carve, Line, lines, Snippet} from '@components/samples';
 import {exhibitSteps} from '../../../exhibitSteps';
 import sheet from './ClearfixTray.css?sample';
 import '../../ZIndexDemo.css';
+import '../../../LittleWindow.css';
 import '../../LittlePage.css';
 import './ClearfixTray.css';
 
