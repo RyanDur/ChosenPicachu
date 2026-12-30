@@ -7,8 +7,8 @@ import {TablePart, tableParts, tablesBook, tablesBookNeighbors} from '../partPag
 import {StillTablePart} from '../stillTablePart';
 import {LiveTablePart} from '../liveTablePart';
 import {TablesStories} from '../recipe';
-import {DesignAsk} from '../recipe/DesignAsk';
-import {TraderNeed} from '../recipe/TraderNeed';
+import {DesignAsk} from './DesignAsk';
+import {TraderNeed} from './TraderNeed';
 import '../../PartPage.css';
 import {useShownTablePart} from './useShownTablePart';
 
