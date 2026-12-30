@@ -13,6 +13,7 @@ export type Tab = Page & Readonly<Record<'sessionStorage', Page['localStorage']>
   readonly wentTo: () => readonly string[];
   readonly goesThroughHistoryTo: (at: string) => void;
   readonly turnsInto: (layout: Layout) => void;
+  readonly changesSize: () => Promise<void>;
   readonly listenersFor: (type: string) => number;
   readonly listenersInAll: () => number;
   readonly losesTheReaderToAnotherWindow: () => void;
@@ -144,6 +145,10 @@ export const freshBrowser = (origin = runnersOrigin): FreshBrowser => {
         turnsInto: next => {
           layout.dispatch(next);
           tellsThisTab(new Event('change'));
+        },
+        changesSize: async () => {
+          await Promise.resolve();
+          tellsTheTabs(itself => itself === tab, new Event('resize'));
         },
         matchMedia: query => ({
           get matches() {

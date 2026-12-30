@@ -3,6 +3,7 @@ import {appAddress} from '@__test_support/address';
 import {TestApp} from '@__test_support/TestApp';
 import {demosAt} from '@pages/Demos/__test_support';
 import {partsHead} from '@pages/Demos/PartsLayout/PartsHead/__test_support/partsHead';
+import {observingPage} from '@pages/Demos/ZIndex/popoverFeaturesPart/AnchoredMenuExhibit/__test_support/observingPage';
 import {anchoredMenuExhibit} from '@pages/Demos/ZIndex/popoverFeaturesPart/AnchoredMenuExhibit/__test_support/anchoredMenuExhibit';
 
 const letsBuild = 'z-index/lets-build-this-feature';
@@ -124,5 +125,18 @@ describe('the menu beside its button, in let’s build this feature', () => {
 
     await partsHead.offersShowParts();
     expect(await anchoredMenuExhibit.listIfOpen()).not.toBeInTheDocument();
+  });
+
+  test('should stop following the window’s size once hiding the parts has taken the menu away', async () => {
+    const page = observingPage();
+    render(<TestApp at={demosAt(letsBuild, '?demos-menu=anchor')} page={page}/>);
+    await anchoredMenuExhibit.opens();
+    await waitFor(() => expect(page.listenersFor('resize')).toBe(1));
+    await partsHead.enterOnHideParts();
+    await partsHead.offersShowParts();
+
+    await page.changesSize();
+
+    expect(page.listenersFor('resize')).toBe(0);
   });
 });
