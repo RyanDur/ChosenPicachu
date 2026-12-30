@@ -3,7 +3,7 @@ import {renderToReadableStream} from 'react-dom/server';
 import {createStaticHandler, createStaticRouter, RouteObject, StaticRouterProvider} from 'react-router';
 import {Paths} from '@navigation';
 import {accordionPartListings} from '@pages/Demos/Accordions/partPages';
-import {oldChartPages} from '@pages/Demos/Charts';
+import {oldChartPages} from '@pages/Demos/Charts/chosenChart';
 import {chartPartListings} from '@pages/Demos/Charts/partPages';
 import {demoTabListings} from '@pages/Demos/tab';
 import {dragSortPartListings} from '@pages/Demos/DragAndDrop';

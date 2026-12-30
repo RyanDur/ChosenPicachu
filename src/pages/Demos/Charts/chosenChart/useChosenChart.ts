@@ -1,6 +1,6 @@
 import {useLocation} from 'react-router';
 import {useDecodedSearchParams} from '@navigation/searchParams';
-import {ChartKind, chartKinds} from './chartKinds';
+import {ChartKind, chartKinds} from '../chartKinds';
 import {chartSetting} from './chartSetting';
 import {oldChartPages} from './oldChartPages';
 

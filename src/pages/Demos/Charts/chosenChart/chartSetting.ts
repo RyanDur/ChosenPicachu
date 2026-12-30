@@ -1,5 +1,5 @@
 import * as schema from 'schemawax';
-import {ChartKind, chartKinds} from './chartKinds';
+import {ChartKind, chartKinds} from '../chartKinds';
 
 const name = 'demos-builds';
 

@@ -22,7 +22,7 @@ import {PartLink, PartTermLink} from '@pages/Demos/ZIndexDemo';
 import lineFigurePath from '../../chartDrawingPart/LineFigure.tsx?path';
 import barPath from '../../Bar.tsx?path';
 import pieWedgesPath from '../../Pie/PieWedges/PieWedges.tsx?path';
-import {useChosenChart} from '../../useChosenChart';
+import {useChosenChart} from '../../chosenChart';
 import {HtmlListing} from './HtmlListing';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {chartsBook, maybeTaughtAt} from '../../partPages';
