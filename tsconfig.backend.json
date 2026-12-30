@@ -16,6 +16,7 @@
     "src/components/roster/profile.ts",
     "src/components/roster/usersServer/usersServer.ts",
     "src/components/fibs.ts",
+    "src/components/dates/*.ts",
     "src/components/store"
   ],
   "exclude": []

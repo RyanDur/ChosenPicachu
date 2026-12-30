@@ -5,6 +5,7 @@ import {appAddress} from '@__test_support/appAddress';
 import {heldClock} from '@__test_support/heldClock';
 import {render, waitFor} from '@testing-library/react';
 import {createSearchParams} from 'react-router';
+import {dayWritten} from '@components/dates/__test_support';
 import {profile} from '@components/roster';
 import {anAddress, aUser, standInRoster, workersContainer} from '@components/roster/__test_support';
 import {userInformation} from '../UserInformation/__test_support';
@@ -161,7 +162,7 @@ describe('the users page', () => {
       render(<TestApp at={Paths.users}/>);
       await usersTable.roster();
 
-      await usersTable.sortWorksFromHome('ascending');
+      await usersTable.sort('works-from-home', 'ascending');
 
       expect(usersTable.worksFromHomeColumn()).toContain('Yes');
       expect(usersTable.worksFromHomeColumn()).toContain('No');
@@ -436,7 +437,7 @@ describe('the users page', () => {
   });
 
   describe('viewing a user', () => {
-    const jo = aUser({dateOfBirth: new Date(1984, 5, 2)});
+    const jo = aUser({dateOfBirth: dayWritten('1984-06-02')});
 
     beforeEach(async () => {
       standInRoster.lists([jo]);
@@ -480,7 +481,7 @@ describe('the users page', () => {
   });
 
   describe('editing a user', () => {
-    const kai = aUser({work: 'home', dateOfBirth: new Date(1984, 5, 2)});
+    const kai = aUser({work: 'home', dateOfBirth: dayWritten('1984-06-02')});
 
     beforeEach(async () => {
       standInRoster.lists([kai]);
@@ -582,7 +583,7 @@ describe('the users page', () => {
     await userInformation.update();
 
     await waitFor(() => expect(sent()).toMatchObject({
-      person: {dateOfBirth: person.person.dateOfBirth?.toISOString()}, homeAddress: person.homeAddress
+      person: {dateOfBirth: person.person.dateOfBirth}, homeAddress: person.homeAddress
     }));
   });
 

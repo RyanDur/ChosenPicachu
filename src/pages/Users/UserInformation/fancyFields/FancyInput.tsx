@@ -1,13 +1,12 @@
 import {FC, ChangeEvent, PropsWithChildren} from 'react';
 import {classes, PropsWithClassName} from '@components';
-import {format} from 'date-fns';
 import './Fancy.css';
 
 export type FancyInputProps = PropsWithClassName<{
   type?: 'text' | 'email' | 'date';
   required?: boolean;
   onChange?: (event: ChangeEvent<HTMLInputElement>) => void;
-  value?: string | Date;
+  value?: string;
   readOnly?: boolean;
   pattern?: string;
 }>;
@@ -34,7 +33,7 @@ export const FancyInput: FC<PropsWithChildren<FancyInputProps>> = (
     placeholder={type === 'date' ? undefined : ' '}
     readOnly={readOnly}
     required={required}
-    value={value instanceof Date ? format(value, 'yyyy-MM-dd') : value}
+    value={value}
     type={type}
     onChange={onChange}/>
 </label>;

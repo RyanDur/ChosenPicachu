@@ -54,9 +54,9 @@ export const usersTable = {
 
   worksFromHomeColumn: (): string[] => rows().map(worksFromHome),
 
-  sortWorksFromHome: async (direction: string): Promise<void> => {
-    await userEvent.click(within(table()).getByRole('button', {name: 'sort works-from-home'}));
-    const menu = screen.getByLabelText('sort works-from-home by');
+  sort: async (column: string, direction: string): Promise<void> => {
+    await userEvent.click(within(table()).getByRole('button', {name: `sort ${column}`}));
+    const menu = screen.getByLabelText(`sort ${column} by`);
     await userEvent.click(within(menu).getByRole('button', {name: direction}));
   },
 

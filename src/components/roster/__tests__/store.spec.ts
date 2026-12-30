@@ -1,4 +1,6 @@
 import {environment} from '@transport';
+import {calendarDay} from '@components/dates';
+import {dayWritten} from '@components/dates/__test_support';
 import {usersApi} from '../usersServer';
 import {standInRoster, someUsers} from '../__test_support';
 import {serverSync} from '../serverSync';
@@ -8,11 +10,15 @@ import {usersStore} from '../usersStore';
 import {arrangements} from '@components/DragSortableTable/model';
 import {User} from '../profile';
 
+const server = {
+  usersDomain: environment.usersDomain, dayOf: (moment: number) => calendarDay.of(moment, 'UTC')
+};
+
 describe('the users store', () => {
   const [first, second, third] = someUsers;
   const openedStore = async (roster: readonly User[] = someUsers) => {
     standInRoster.lists([...roster]);
-    const store = usersStore(serverSync(usersApi(environment.usersDomain), () => undefined));
+    const store = usersStore(serverSync(usersApi(server), () => undefined));
     store.dispatch(usersActions.opened());
     await vi.waitFor(() => expect(store.state.users).toHaveLength(roster.length));
     return store;
@@ -87,7 +93,7 @@ describe('the users store', () => {
     const {id: _early, ...early} = second;
     const {id: _late, ...late} = third;
     const adds = standInRoster.hearsAdds();
-    const store = usersStore(serverSync(usersApi(environment.usersDomain), () => undefined));
+    const store = usersStore(serverSync(usersApi(server), () => undefined));
     store.dispatch(usersActions.userAdded({user: early}));
     store.dispatch(usersActions.usersArrived({users: someUsers}));
 
@@ -105,12 +111,12 @@ describe('the users store', () => {
     store.dispatch(arrangements.rowMoved({row: first.id, to: 2, standing: ids}));
     store.dispatch(usersActions.usersArrived({users: someUsers}));
 
-    expect(usersSelectors.users(store.state).map(({id}) => id)).toEqual([ids[1], ids[2], first.id, ...ids.slice(3)]);
+    expect(usersSelectors.users(dayWritten('2026-12-30'))(store.state).map(({id}) => id)).toEqual([ids[1], ids[2], first.id, ...ids.slice(3)]);
   });
 
   it('opening fills the roster with everyone the backend has', async () => {
     standInRoster.lists(someUsers);
-    const store = usersStore(serverSync(usersApi(environment.usersDomain), () => undefined));
+    const store = usersStore(serverSync(usersApi(server), () => undefined));
 
     store.dispatch(usersActions.opened());
 
@@ -192,7 +198,7 @@ describe('the users store', () => {
   it('an update sends the backend the friends the roster already holds', async () => {
     const befriended = {...first, friends: [second.id]};
     standInRoster.lists([befriended, ...someUsers.slice(1)]);
-    const store = usersStore(serverSync(usersApi(environment.usersDomain), () => undefined));
+    const store = usersStore(serverSync(usersApi(server), () => undefined));
     store.dispatch(usersActions.opened());
     await vi.waitFor(() =>
       expect(usersSelectors.withId(first.id)(store.state).map(({friends}) => friends).orNull()).toEqual([second.id]));

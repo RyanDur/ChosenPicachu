@@ -6,7 +6,7 @@ import {draftActions, drafts, DraftContext} from './draft';
 import {AddressFields} from './AddressFields';
 import {avatars} from './avatars';
 import {CarriedLink} from '@navigation/carriedLink';
-import {isValid, parse} from 'date-fns';
+import {calendarDay} from '@components/dates';
 import {Maybe, maybe, not, some} from '@ryandur/sand';
 import {Opening, openings} from '../openings';
 import {User, useUsersDispatch, usersActions, useUsersSelector, usersSelectors} from '@components/roster';
@@ -91,10 +91,9 @@ const Draft: FC<PropsWithClassName> = ({className}) => {
     </FancyInput>
     <FancyDateInput className="date-of-birth" value={user.person.dateOfBirth}
       readOnly={readOnly} required={required}
-      onChange={event => {
-        const born = parse(event.currentTarget.value, 'yyyy-MM-dd', new Date());
-        dispatch(draftActions.dateOfBirthEdited({dateOfBirth: isValid(born) ? born : undefined}));
-      }}>
+      onChange={event => dispatch(draftActions.dateOfBirthEdited({
+        dateOfBirth: calendarDay.read(event.currentTarget.value).orElse(undefined)
+      }))}>
       Date Of Birth
     </FancyDateInput>
 

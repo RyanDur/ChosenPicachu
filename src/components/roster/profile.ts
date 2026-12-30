@@ -1,3 +1,5 @@
+import {CalendarDay} from '@components/dates';
+
 export type Address = {
   streetAddress: string;
   streetAddressTwo?: string;
@@ -10,7 +12,7 @@ export type Person = {
   firstName: string;
   lastName: string;
   email: string;
-  dateOfBirth?: Date;
+  dateOfBirth?: CalendarDay;
 };
 
 export type NewUser = {

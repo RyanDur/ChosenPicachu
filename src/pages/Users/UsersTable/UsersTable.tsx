@@ -1,6 +1,7 @@
 import {FC} from 'react';
 import {maybe} from '@ryandur/sand';
 import {age} from './age';
+import {usePageTime} from '@page/pageTime';
 import {FriendsList} from './FriendsList';
 import {UserMenu} from './UserMenu';
 import {Body, Cell, Column, DraggableColumn, Headers, Row, SortMenu, Table} from '@components/DragSortableTable';
@@ -12,10 +13,11 @@ import {arrangements, tableReports, tableReads} from '@components/DragSortableTa
 
 export const UsersTable: FC = () => {
   const dispatch = useUsersDispatch();
-  const users = useUsersSelector(usersSelectors.users);
+  const today = usePageTime().today();
+  const users = useUsersSelector(usersSelectors.users(today));
   const columns = useUsersSelector(usersSelectors.columns);
 
-  const sortable = useArrangedTable(columns, userColumns.seated(users));
+  const sortable = useArrangedTable(columns, userColumns.seated(users, today));
 
   return <SortableTableProvider value={sortable}>
     <Table id="users-table">
@@ -50,7 +52,9 @@ export const UsersTable: FC = () => {
           return <Row key={user.id}>
             <RowHeader column="full-name" row={user.id} label={name}/>
             <Cell column="home-city" row={user.id}>{user.homeAddress.city}</Cell>
-            <Cell column="age" row={user.id}>{maybe(user.person.dateOfBirth).map(age.of).map(age.worded).orElse('')}</Cell>
+            <Cell column="age" row={user.id}>{
+              maybe(user.person.dateOfBirth).map(born => age.worded(age.of(born, today))).orElse('')
+            }</Cell>
             <Cell column="friends" row={user.id}>
               <FriendsList userId={user.id}/>
             </Cell>

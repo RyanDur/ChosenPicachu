@@ -1,4 +1,5 @@
 import {has, Maybe, maybe} from '@ryandur/sand';
+import {CalendarDay} from '@components/dates';
 import {arrangements, ColumnLabel, TableColumn} from '@components/DragSortableTable/model';
 import {User} from './profile';
 import {userColumns} from './userColumns';
@@ -10,11 +11,14 @@ const holdingAdds: ReadonlySet<RosterRequest> = new Set(['waiting', 'unreachable
 const inOrder = (users: readonly User[], order: readonly string[]): readonly User[] =>
   order.flatMap(id => users.filter(user => user.id === id));
 
-const sortKeyOf = (users: readonly User[]) => (row: string, column: string) =>
-  maybe(userColumns.seated(users).find(({key}) => key === row)).mBind(seated => maybe(seated.values[column]));
+const sortKeyOf = (users: readonly User[], today: CalendarDay) => {
+  const rows = userColumns.seated(users, today);
+  return (row: string, column: string) =>
+    maybe(rows.find(({key}) => key === row)).mBind(seated => maybe(seated.values[column]));
+};
 
 type UsersSelectors = {
-  users: (state: UsersState) => readonly User[];
+  users: (today: CalendarDay) => (state: UsersState) => readonly User[];
   columns: (state: UsersState) => readonly TableColumn<ColumnLabel>[];
   withId: (id?: string) => (state: UsersState) => Maybe<User>;
   friendsReportOf: (userId: string) => (state: UsersState) => Maybe<FriendChange>;
@@ -24,7 +28,8 @@ type UsersSelectors = {
 };
 
 export const usersSelectors: UsersSelectors = {
-  users: ({users, arrangement}) => inOrder(users, arrangements.standingOf(arrangement, sortKeyOf(users))),
+  users: today => ({users, arrangement}) =>
+    inOrder(users, arrangements.standingOf(arrangement, sortKeyOf(users, today))),
   columns: ({arrangement}) => arrangement.columns.map(name => ({
     name,
     data: maybe(userColumns.all.find(column => column.name === name)).map(column => column.data).orElse({label: name}),

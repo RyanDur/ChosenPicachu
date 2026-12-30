@@ -1,6 +1,7 @@
 import {FC, PropsWithChildren, useEffect, useEffectEvent, useState, useSyncExternalStore} from 'react';
 import {HTTPError, errorPhrases, Workers} from '@transport';
 import {maybe} from '@ryandur/sand';
+import {CalendarDay} from '@components/dates';
 import {usersApi, usersWorker} from './usersServer';
 import {serverSync} from './serverSync';
 import {usersActions} from './usersActions';
@@ -16,6 +17,7 @@ export type Notice = {
 
 type RosterNeeds = {
   readonly usersDomain: string;
+  readonly dayOf: (moment: number) => CalendarDay;
   readonly workers?: Workers;
   readonly onSaved: () => void;
   readonly noticeOf: (sentence: string) => Notice;
@@ -26,9 +28,9 @@ type UsersProviderProps = PropsWithChildren<{readonly needs: RosterNeeds}>;
 const said = errorPhrases.with('the users server');
 
 export const UsersProvider: FC<UsersProviderProps> = ({needs, children}) => {
-  const {workers} = needs;
+  const {usersDomain, dayOf, workers} = needs;
   const [store] = useState(() =>
-    usersStore(serverSync(usersApi(needs.usersDomain), error => needs.noticeOf(said(error)).raise())));
+    usersStore(serverSync(usersApi({usersDomain, dayOf}), error => needs.noticeOf(said(error)).raise())));
   const state = useSyncExternalStore(store.subscribe, () => store.state, () => usersSlice.initial);
   const saved = useEffectEvent(() => needs.onSaved());
   const unreachableNotice = useEffectEvent(() => needs.noticeOf(said(HTTPError.NETWORK_ERROR)));
