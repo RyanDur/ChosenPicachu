@@ -24,6 +24,8 @@ fi
 # a command doesn't say what it wrote, and Claude Code runs no PostToolUse after one that fails, so this reads every file written since the hook last looked
 changed=()
 if [ -f "$looked" ]; then
+  # macOS finds a file by its old name when a rename changed only the case, so a name git no longer lists is dropped
+  listed=$(git -c core.quotePath=false ls-files --cached --others --exclude-standard) || exit 0
   looking=$(mktemp "$looked.XXXXXX") || exit 0
   since=$(date -r "$looked" +%s)
   while IFS= read -r file; do
@@ -33,7 +35,7 @@ if [ -f "$looked" ]; then
     git -c core.quotePath=false diff --name-only HEAD
     git -c core.quotePath=false ls-files --others --exclude-standard
     git -c core.quotePath=false log --since="@$((since - 1))" --format= --name-only HEAD
-  } 2>/dev/null | sort -u)
+  } 2>/dev/null | sort -u | grep -xFf <(printf '%s\n' "$listed"))
   mv "$looking" "$looked"
 else
   touch "$looked"
