@@ -1,5 +1,6 @@
 import {maybe, not} from '@ryandur/sand';
 import type {Locator, Page} from '@playwright/test';
+import {endsInTime} from './endsInTime';
 import {finger} from './finger';
 import {assertionPatience} from './patience';
 
@@ -12,8 +13,7 @@ const timelineStoriesOn = (page: Page): Locator => page.getByRole('list', {name:
   .filter({has: page.getByText('the fuller story')});
 
 const showsAParagraphOrAList = (fold: Locator): Promise<boolean> =>
-  fold.getByRole('paragraph').or(fold.getByRole('list')).first().waitFor({timeout: assertionPatience})
-    .then(() => true, () => false);
+  endsInTime(fold.getByRole('paragraph').or(fold.getByRole('list')).first().waitFor({timeout: assertionPatience}));
 
 const untappableFolds = async (page: Page): Promise<string[]> => {
   const untappable: string[] = [];
