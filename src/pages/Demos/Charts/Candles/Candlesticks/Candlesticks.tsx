@@ -2,7 +2,7 @@ import {FC} from 'react';
 import {classes} from '@components';
 import {Bar, shapes} from '../../Bar';
 import {sideOf} from '../../sides';
-import {useShapedCandles} from '../useShapedCandles';
+import {useShapedCandles} from './useShapedCandles';
 import '../../Shape.css';
 import './Candlesticks.css';
 

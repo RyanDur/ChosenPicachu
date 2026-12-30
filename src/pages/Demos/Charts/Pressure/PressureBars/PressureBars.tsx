@@ -1,6 +1,6 @@
 import {FC, Fragment} from 'react';
 import {Bar} from '../../Bar';
-import {useShapedPressure} from '../useShapedPressure';
+import {useShapedPressure} from './useShapedPressure';
 import {pressureShapes} from '../pressureShapes';
 import './PressureBars.css';
 
