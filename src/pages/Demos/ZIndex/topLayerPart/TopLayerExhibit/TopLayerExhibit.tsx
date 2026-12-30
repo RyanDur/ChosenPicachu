@@ -70,9 +70,8 @@ const explanations: Record<Place, PlacementExplanation> = {
     verdict: 'The list opens at the bottom of the window, centered from side to side.',
     placementReason: <>We leave <code className="monospaced">inset</code> alone and change only the margin. The top
       margin stays auto and takes all the spare room, so the list rests <code
-      className="monospaced">--base-x-2</code>, 16px
-      at the default text size, above the bottom of the window, still centered from side to
-      side. {anchorNote}</>,
+      className="monospaced">--base-x-2</code>, 16px at the default text size, above the bottom of the window, still
+      centered from side to side. {anchorNote}</>,
     commonUse: 'A toast, the short message that rises from the bottom of the window.',
     rules: ourRule('.sort-list.bottom-middle {')
   },

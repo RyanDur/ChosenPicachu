@@ -106,9 +106,8 @@ const followsTheLinkToTheBoard = async (): Promise<void> =>
   userEvent.click(screen.getByRole('link', {name: 'to the board'}));
 
 export const chessReplay = {
-  opensFinished, opensFinishedAmong, opensUnfinished,
-  opensEndedBeforeAnyMove, opensOneMoveBeforeTheFifthTime, stepPauseWaitMilliseconds, stepsAreStillDuringThePressOf,
-  replacesTheAddressInPlace,
-  followsTheLinkToTheFirstMove, followsTheLinkToTheBoard, heading, arrow, presses, pressesMove, playThrough,
-  playThroughIfAny, pressesPlayThrough, marked, says, slider, controlsIfAny, address: addressNow
+  opensFinished, opensFinishedAmong, opensUnfinished, opensEndedBeforeAnyMove, opensOneMoveBeforeTheFifthTime,
+  stepPauseWaitMilliseconds, stepsAreStillDuringThePressOf, replacesTheAddressInPlace, followsTheLinkToTheFirstMove,
+  followsTheLinkToTheBoard, heading, arrow, presses, pressesMove, playThrough, playThroughIfAny, pressesPlayThrough,
+  marked, says, slider, controlsIfAny, address: addressNow
 };
