@@ -1,6 +1,6 @@
 import {actions} from '@components/store';
 import {Maybe} from '@ryandur/sand';
-import {KeptSignIn} from './signIn';
+import {KeptSignIn} from './keptSignIn';
 
 type Answered = {readonly type: 'answered'; readonly search: string};
 type Started = {readonly type: 'started'};

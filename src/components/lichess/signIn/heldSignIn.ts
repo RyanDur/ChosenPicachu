@@ -1,0 +1,140 @@
+import {Maybe, Result} from '@ryandur/sand';
+import {reducers, store} from '@components/store';
+import {unions} from '@components/unions';
+import type {LichessBrowser} from '../lichessBrowser';
+import {account, SignIn} from './account';
+import {KeptSignIn, keptSignIn} from './keptSignIn';
+import {SignInChange, signInChange} from './signInChange';
+
+type SignedIn = {readonly type: 'signedIn'; readonly who: KeptSignIn; readonly isApproving: boolean};
+
+export type SignInState =
+  | {readonly type: 'signedOut'}
+  | {readonly type: 'signingIn'}
+  | {readonly type: 'justSignedOut'}
+  | SignedIn;
+
+type Player = {readonly signInState: SignInState; readonly answered?: string; readonly refusedToken?: string};
+
+// a tab hears no `storage` event for what it wrote itself
+const lichessAnswered = 'lichess-answered';
+
+const signedOut: SignInState = {type: 'signedOut'};
+const signingIn: SignInState = {type: 'signingIn'};
+
+const signInStateFrom = (signIn: Maybe<KeptSignIn>, otherwise: SignInState): SignInState =>
+  signIn.map((who): SignInState => ({type: 'signedIn', who, isApproving: false})).orElse(otherwise);
+
+const left = (signInState: SignInState): SignInState => unions.someCaseOf(signInState, {
+  signedIn: (): SignInState => ({type: 'justSignedOut'})
+}).orElse(signedOut);
+
+const approving = (signInState: SignInState): SignInState => unions.someCaseOf(signInState, {
+  signedIn: (signedIn): SignInState => ({...signedIn, isApproving: true})
+}).orElse(signingIn);
+
+const rereadSignedIn = (
+  {who: before, isApproving}: SignedIn, signIn: Maybe<KeptSignIn>, approvalFallback: SignInState
+): SignInState => signIn
+  .map((who): SignInState => ({type: 'signedIn', who, isApproving: isApproving && who.name === before.name}))
+  .orElse(isApproving ? approvalFallback : signedOut);
+
+const reread = (
+  held: SignInState, signIn: Maybe<KeptSignIn>, approvalFallback: SignInState
+): SignInState => unions.caseOf(held, {
+  signingIn: (signInState): SignInState => signInState,
+  signedIn: (signInState): SignInState => rereadSignedIn(signInState, signIn, approvalFallback),
+  signedOut: (): SignInState => signInStateFrom(signIn, signedOut),
+  justSignedOut: (): SignInState => signInStateFrom(signIn, signedOut)
+});
+
+const playerAfter = reducers.from<Player, SignInChange>({
+  answered: (held, {search}): Player => ({...held, answered: search}),
+  started: (held): Player => ({...held, signInState: signingIn}),
+  approvalStarted: (held): Player => ({...held, signInState: approving(held.signInState)}),
+  settled: (held, {signIn}): Player => ({...held, signInState: signInStateFrom(signIn, signedOut)}),
+  signedOut: (held): Player => ({...held, signInState: left(held.signInState)}),
+  reread: (held, {signIn}): Player => ({...held, signInState: reread(held.signInState, signIn, signedOut)}),
+  ended: (held, {signIn, refusedToken}): Player =>
+    ({...held, signInState: reread(held.signInState, signIn, signingIn), refusedToken})
+});
+
+export type HeldSignIn = {
+  readonly now: () => SignInState;
+  readonly onChange: (heard: () => void) => () => void;
+  readonly onSignedOut: (heard: () => void) => () => void;
+  readonly onSignInEnded: (heard: () => void) => () => void;
+  readonly subscribe: (changed: () => void) => () => void;
+  readonly readsAgain: () => void;
+  readonly refused: (token: string) => void;
+  readonly learned: (account: Pick<SignIn, 'token' | 'isChildAccount'>) => void;
+  readonly hasAnswered: (search: string) => boolean;
+  readonly answers: (search: string) => void;
+  readonly startsAnswering: (wasSignedIn: boolean) => void;
+  readonly settles: () => void;
+  readonly signsOut: () => void;
+  readonly signsOutToLeave: () => Result.Async<void, never>;
+};
+
+export const heldSignIn = (
+  browser: LichessBrowser, hearsOfStorage: (tell: () => void) => () => void, lichess: string
+): HeldSignIn => {
+  const read = (): Maybe<KeptSignIn> => keptSignIn.readFrom(browser, Date.now());
+  const player = store<Player, SignInChange>({slice: {
+    initial: {signInState: signInStateFrom(read(), signedOut)}, reduce: playerAfter
+  }});
+  const readsAgain = (): void => player.dispatch(signInChange.reread({signIn: read()}));
+
+  const tokensForgotten = (): readonly string[] => {
+    const tokens = keptSignIn.tokensIn(browser);
+    keptSignIn.forgetIn(browser);
+    player.dispatch(signInChange.signedOut());
+    return tokens;
+  };
+
+  return {
+    now: () => player.state.signInState,
+    onChange: heard => player.subscribe(() => heard()),
+    onSignedOut: heard => player.subscribe((previous, current) => {
+      const {signInState} = current();
+      if (signInState !== previous.signInState) unions.someCaseOf(signInState, {justSignedOut: (): void => heard()});
+    }),
+    onSignInEnded: heard => player.subscribe((previous, current) => {
+      const {signInState, refusedToken} = current();
+      if (refusedToken !== previous.refusedToken) unions.someCaseOf(signInState, {
+        signedOut: (): void => heard(), justSignedOut: (): void => heard()
+      });
+    }),
+    subscribe: changed => {
+      const stopHearing = player.subscribe(() => changed());
+      const stopHearingOfStorage = hearsOfStorage(readsAgain);
+      browser.addEventListener(lichessAnswered, readsAgain);
+      return () => {
+        stopHearingOfStorage();
+        browser.removeEventListener(lichessAnswered, readsAgain);
+        stopHearing();
+      };
+    },
+    readsAgain,
+    refused: token => {
+      keptSignIn.forgetTokenIn(browser, token);
+      player.dispatch(signInChange.ended({signIn: read(), refusedToken: token}));
+    },
+    learned: known => {
+      keptSignIn.learnIn(browser, known);
+      readsAgain();
+    },
+    hasAnswered: search => search === player.state.answered,
+    answers: search => player.dispatch(signInChange.answered({search})),
+    startsAnswering: wasSignedIn =>
+      player.dispatch(wasSignedIn ? signInChange.approvalStarted() : signInChange.started()),
+    settles: () => {
+      player.dispatch(signInChange.settled({signIn: read()}));
+      browser.dispatchEvent(new Event(lichessAnswered));
+    },
+    signsOut: () => {
+      account.signOut(lichess, tokensForgotten());
+    },
+    signsOutToLeave: () => account.signOutToLeave(lichess, tokensForgotten())
+  };
+};
