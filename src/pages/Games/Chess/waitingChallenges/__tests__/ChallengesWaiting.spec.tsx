@@ -103,6 +103,19 @@ describe('a challenge waiting for the player', () => {
     await waitFor(() => expect(waitingChallengeList.areNone()).toBe(true));
   });
 
+  test('should be the new player’s when someone else takes the seat', async () => {
+    const {streams, stream, visit} = await opens();
+    stream.sends(sentChallenges.waiting());
+    await waitingChallengeList.card();
+
+    signIn.keptByAnotherTab(visit, 'Grace', 'lio_another');
+    await signIn.player('Grace');
+    (await streams.opens(2)).sends(sentChallenges.waiting({id: 'bbbbbbbb', from: 'iris_mori', to: 'Grace'}));
+
+    expect(await waitingChallengeList.names()).toEqual(['iris_mori challenges you']);
+    expect(streams.tokens).toEqual(['Bearer lio_madeUp', 'Bearer lio_another']);
+  });
+
   test('should not be shown to the next player who signs in, whose challenges are listened for once', async () => {
     const {stream, streams, visit} = await opens();
     stream.sends(sentChallenges.waiting());
