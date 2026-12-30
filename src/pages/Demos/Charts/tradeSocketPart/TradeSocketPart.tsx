@@ -52,7 +52,7 @@ export const TradeSocketPart: FC = () =>
     <CurrentPartContext value={chartsBookPlace.partOf(chartsBook.openASocket)}><PartSection>
       <PartBody>
         <PartOpening><p className="paragraph">{chartsBook.told[chartsBook.openASocket].says}</p></PartOpening>
-        <section className="part-demo start-aligned"><FeedProvider>
+        <section className="part-demo"><FeedProvider>
           <Exhibit name={exhibitName}>
             <FeedSection/>
             <p className="paragraph"><strong className="bold">{`${exhibitName}.`}</strong> A connection that stays open,

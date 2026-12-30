@@ -1,5 +1,4 @@
 .part-foot {
-  justify-self: stretch;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;

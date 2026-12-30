@@ -1,5 +1,4 @@
 .walked-through {
-  justify-self: stretch;
   padding: var(--base-x-2);
   display: grid;
   gap: var(--base);

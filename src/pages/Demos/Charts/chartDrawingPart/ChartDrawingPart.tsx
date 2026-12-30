@@ -248,7 +248,7 @@ const DrawnChartSection: FC<PropsWithChildren> = ({children}) => {
     <PartOpening>
       <p className="paragraph">{opening}</p>
     </PartOpening>
-    <section className="part-demo start-aligned">
+    <section className="part-demo">
       <Exhibit name={exhibitName}>
         {children}
         <p className="paragraph"><strong className="bold">{`${exhibitName}.`}</strong>{` ${foot}`}</p>

@@ -11,10 +11,6 @@
   --demo-gap: var(--base-x-3);
 }
 
-.start-aligned {
-  justify-items: start;
-}
-
 .exhibit-telling {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
