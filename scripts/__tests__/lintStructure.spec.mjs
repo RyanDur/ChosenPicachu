@@ -179,12 +179,14 @@ const drawn = name => `export const ${name}: FC = () => null;`;
 
 tester.run('component-name', structure.rules['component-name'], {
   valid: [
+    {name: 'should accept a letter A that ends a component’s name', code: 'const SideA = () => null;', filename: home},
     {name: 'should accept a noun with its kind last', code: drawn('NestedContextExhibit'), filename: home},
     {name: 'should accept a word that only opens with an article\'s letters', code: drawn('AnchoredMenu') + drawn('ThemeDial'), filename: home},
     {name: 'should accept initials that hold an A', code: drawn('MuseumAPILink'), filename: home},
     {name: 'should accept a value that is no component', code: 'export const TheKinds = [1, 2];', filename: home}
   ],
   invalid: [
+    {name: 'should refuse whether in a component’s name', code: 'const WhetherRoom = () => null;', filename: home, errors: 1},
     {name: 'should refuse an article that opens the name', code: drawn('TheNeighbor'), filename: home, errors: [{message: 'TheNeighbor has The in it; name a component with the noun for what it is (.claude/rules/components.md)'}]},
     {name: 'should refuse an article inside the name', code: drawn('StartAGame'), filename: home, errors: 1},
     {name: 'should refuse a question word', code: drawn('WhyThePopoverWins'), filename: home, errors: 1},
@@ -200,6 +202,56 @@ tester.run('component-name', structure.rules['component-name'], {
 const twins = mkdtempSync(join(tmpdir(), 'twins-'));
 ['MeasuredPanel.tsx', 'measuredPanel.ts', 'fold.ts', 'fold.spec.ts'].forEach(name => writeFileSync(join(twins, name), ''));
 afterAll(() => rmSync(twins, {recursive: true}));
+
+const nounWanted = [{messageId: 'broken'}];
+const homeModule = inTheCheckout('src/pages/Home/probe.ts');
+const testSupport = inTheCheckout('src/components/roster/__test_support/Probe.ts');
+
+tester.run('noun-name', structure.rules['noun-name'], {
+  valid: [
+    {name: 'should accept a type named with a noun', code: "type DrawAsked = {type: 'drawAsked'};", filename: home},
+    {name: 'should accept a value named with a noun', code: 'export const deskQuery = {hidden: true};', filename: home},
+    {name: 'should accept a word that only starts like a refused one', code: 'export type AnchorTheme = {}; export const whatsoever = 1;', filename: home},
+    {name: 'should accept an acronym that starts with an A', code: 'export type AICArt = {};', filename: home},
+    {name: 'should accept a letter A that ends a name', code: 'export type SideA = {}; export const planA = 1;', filename: home},
+    {name: 'should accept a destructured value named with a noun', code: 'export const {patience, ...others} = {};', filename: home},
+    {name: 'should leave an exported function’s parameters alone', code: 'export function placed(where, {a}, ...that) {}', filename: home},
+    {name: 'should leave a component exported by name to component-name', code: 'const TheRoom = () => null; export {TheRoom};', filename: home},
+    {name: 'should leave a private value alone', code: 'const whatIsLeft = 1;', filename: home},
+    {name: 'should leave a name to the file that declares it', code: "export {howItEnds} from './ending';", filename: home},
+    {name: 'should leave a component to component-name', code: 'export const TheRoom = () => null;', filename: home},
+    {name: 'should accept a builder in test support, named for the one thing it makes', code: 'export const aUser = () => ({}); export function anAddress() {}', filename: testSupport},
+    {name: 'should accept a builder in the journeys’ test support', code: 'export const aPiece = () => ({});', filename: inTheCheckout('e2e/__test_support/Probe.ts')}
+  ],
+  invalid: [
+    {name: 'should refuse a name with why in it', code: 'export const whyItLeft = 1;', filename: home, errors: nounWanted},
+    {name: 'should refuse a name with when in it', code: 'export const whenItLeft = 1;', filename: home, errors: nounWanted},
+    {name: 'should refuse a name with which in it', code: 'export const whichRoom = 1;', filename: home, errors: nounWanted},
+    {name: 'should refuse a name with whether in it', code: 'export const whetherItLeft = 1;', filename: home, errors: nounWanted},
+    {name: 'should refuse a name with whom in it', code: 'export const whomItLeft = 1;', filename: home, errors: nounWanted},
+    {name: 'should refuse a name with whose in it', code: 'export const whoseRoom = 1;', filename: home, errors: nounWanted},
+    {name: 'should refuse a name with that in it', code: 'export const roomThatLeft = 1;', filename: home, errors: nounWanted},
+    {name: 'should refuse an enum with a question word', code: 'enum WhatKind {}', filename: home, errors: nounWanted},
+    {name: 'should refuse a type once when it is exported by name', code: 'type WhatKind = {}; export type {WhatKind};', filename: home, errors: nounWanted},
+    {name: 'should refuse a destructured value with a question word', code: 'export const {whatIsLeft} = {};', filename: home, errors: nounWanted},
+    {name: 'should refuse the new name a re-export gives', code: "export {left as whatIsLeft} from './left';", filename: home, errors: nounWanted},
+    {name: 'should refuse the new name a re-export gives in quotes', code: "export {left as 'what is left'} from './left';", filename: home, errors: nounWanted},
+    {name: 'should refuse the name a file’s exports are gathered under', code: "export * as whatIsLeft from './left';", filename: home, errors: nounWanted},
+    {name: 'should refuse a capitalized function with an article in a file that draws nothing', code: 'export const TheRoom = () => null;', filename: homeModule, errors: nounWanted},
+    {name: 'should refuse an article inside a builder’s name, and name that one', code: 'export const aUserAsAnAdmin = () => ({});', filename: testSupport, errors: [{message: /^aUserAsAnAdmin has An in it/}]},
+    {name: 'should refuse a private type with a question word', code: 'type HowItAnswers = {};', filename: home, errors: nounWanted},
+    {name: 'should refuse a type that is a question word alone', code: 'type Where = {};', filename: home, errors: nounWanted},
+    {name: 'should refuse an interface with an article', code: 'interface TheRoom {}', filename: home, errors: nounWanted},
+    {name: 'should refuse an exported value with a question word', code: 'export const whatIsLeft = 1;', filename: home, errors: nounWanted},
+    {name: 'should refuse an exported function with an article', code: 'export function askedAboutADraw() {}', filename: home, errors: nounWanted},
+    {name: 'should refuse a value under the name it is exported by', code: 'const left = 1; export {left as whatIsLeft};', filename: home, errors: nounWanted},
+    {name: 'should refuse a builder outside test support', code: 'export const aUser = () => ({});', filename: home, errors: nounWanted},
+    {name: 'should refuse a type in test support that starts with an article', code: 'export type AUser = {};', filename: testSupport, errors: nounWanted},
+    {name: 'should refuse an article inside a name in test support', code: 'export const asOnADesk = {};', filename: testSupport, errors: nounWanted},
+    {name: 'should refuse a builder with a question word after its article', code: 'export const aUserWhoLeft = () => ({});', filename: testSupport, errors: nounWanted},
+    {name: 'should refuse a name in test support that starts with the', code: 'export const theUser = {};', filename: testSupport, errors: nounWanted}
+  ]
+});
 
 tester.run('file-name-case', structure.rules['file-name-case'], {
   valid: [

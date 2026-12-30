@@ -124,9 +124,9 @@ export const ChessGameProvider: FC<PropsWithChildren<{id: string}>> = ({id, chil
       mayOffer: gameKind.isAgainstAPerson(kind) && open.hasHeardFromLichess && not(ended)
         && draws.mayOffer(open.draws, played.moves),
       said: drawSaid,
-      offers: () => store.dispatch(openGameChange.askedAboutADraw({asked: 'offering'})),
-      accepts: () => store.dispatch(openGameChange.askedAboutADraw({asked: 'accepting'})),
-      declines: () => store.dispatch(openGameChange.askedAboutADraw({asked: 'declining'}))
+      offers: () => store.dispatch(openGameChange.drawAsked({asked: 'offering'})),
+      accepts: () => store.dispatch(openGameChange.drawAsked({asked: 'accepting'})),
+      declines: () => store.dispatch(openGameChange.drawAsked({asked: 'declining'}))
     },
     dispatch: store.dispatch
   };

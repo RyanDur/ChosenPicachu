@@ -59,7 +59,7 @@ const madeHere = (action: OpenGameAction): boolean => unions.someCaseOf(action, 
   notPlayed: (): boolean => false,
   resignationChosen: (): boolean => false,
   notResigned: (): boolean => false,
-  askedAboutADraw: (): boolean => false,
+  drawAsked: (): boolean => false,
   drawTaken: (): boolean => false,
   drawNotTaken: (): boolean => false,
   drawUnheard: (): boolean => false,
@@ -210,7 +210,7 @@ const reducedWith = (
   notPlayed: (open, {out, why}): OpenGame => open.out === out
     ? {...playedOn(open, game.sentBack({moves: out.after, because: moveFailures.said(why)})), out: undefined}
     : open,
-  askedAboutADraw: (open, {asked}): OpenGame => ({...open, draws: draws.asking(open.draws, asked)}),
+  drawAsked: (open, {asked}): OpenGame => ({...open, draws: draws.asking(open.draws, asked)}),
   drawTaken: (open, {asked}): OpenGame => withDraws(open, open, draws.taken(open.draws, asked, open.played.moves)),
   drawNotTaken: (open, refused): OpenGame => drawNotTaken(open, refused),
   drawUnheard: (open): OpenGame => drawUnheard(open),

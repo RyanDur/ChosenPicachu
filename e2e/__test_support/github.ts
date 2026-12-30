@@ -1,13 +1,13 @@
 import type {Page, Route} from '@playwright/test';
 import * as schema from 'schemawax';
 
-type HowItAnswers = {answersOnce?: Promise<unknown>};
+type AnswerTiming = {answersOnce?: Promise<unknown>};
 
 export type Posted = {query: string; variables: Record<string, string>};
 
 const postedShape = schema.object({required: {query: schema.unknown, variables: schema.record(schema.unknown)}});
 
-const answers = async (page: Page, {answersOnce}: HowItAnswers = {}): Promise<Posted[]> => {
+const answers = async (page: Page, {answersOnce}: AnswerTiming = {}): Promise<Posted[]> => {
   const posted: Posted[] = [];
   await page.route('**/feedback-graphql', async (route: Route) => {
     const {query, variables} = postedShape.forceDecode(route.request().postDataJSON());

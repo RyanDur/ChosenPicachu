@@ -661,6 +661,7 @@ module.exports = [
     plugins: {structure},
     rules: {
       'structure/file-name-case': 'error',
+      'structure/noun-name': 'error',
       'structure/no-page-in-a-component': 'error',
       'structure/no-shell-in-a-domain': 'error'
     }
