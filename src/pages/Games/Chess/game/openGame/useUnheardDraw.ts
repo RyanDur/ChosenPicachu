@@ -1,7 +1,8 @@
 import {not} from '@ryandur/sand';
 import {draws} from '../draws';
-import {OpenGame, OpenGameStore} from './openGame';
+import {OpenGame} from './openGame';
 import {openGameChange} from './openGameChange';
+import {OpenGameStore} from './openGameStore';
 import {useWaitForLichess} from '../useWaitForLichess';
 
 export const useUnheardDraw = (store: OpenGameStore, open: OpenGame, isBehind: boolean): void => {
