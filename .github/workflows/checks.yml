@@ -37,8 +37,13 @@ jobs:
             if ! grep -qvE '^docs/|\.md$' <<< "$files"; then
               site=false
             fi
-            # a spec beside the code never reaches a browser, so nothing a reader or a journey meets has changed
-            if ! grep -qvE '^docs/|\.md$|^(src|scripts)/(.*/)?(__tests__|__test_support)/' <<< "$files"; then
+            # the journeys walk production code: what the built site is made from, and the journeys and the stage they
+            # walk it on. The specs beside that code never reach a browser
+            made='^(src|public|backend|patches|e2e|scripts/(lighthouse|node|playwright))/'
+            made+='|^(package|package-lock|lighthouserc|tsconfig|tsconfig\.app)\.json$|^(vite|playwright)\.config\.cjs$'
+            made+='|^scripts/(customMedia|frameCss|pageLoading|prerender|ssr)\.[cm]js$|^\.(env\.test|nvmrc|npmrc)$'
+            specs='^(src|scripts|backend)/(.*/)?(__tests__|__test_support)/|\.md$'
+            if ! grep -vE "$specs" <<< "$files" | grep -qE "$made"; then
               browsed=false
             fi
           fi
