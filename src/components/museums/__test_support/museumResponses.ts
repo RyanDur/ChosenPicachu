@@ -5,7 +5,6 @@ import {
   HarvardAllArtResponse,
   HarvardArtResponse,
   HarvardInfo,
-  HarvardPeople,
   HarvardSearchResponse
 } from '@components/museums/harvard/harvardSchema';
 import {VAMAllArtResponse, VAMArtResponse} from '@components/museums/vam/vamSchema';
@@ -26,14 +25,25 @@ const pagination = {
   next_url: faker.internet.url()
 };
 
+const aicDescriptions: readonly Pick<AICArt, 'term_titles' | 'thumbnail'>[] = [
+  {thumbnail: {alt_text: 'A crowded park by a river'}, term_titles: ['oil on canvas', 'Pointillism']},
+  {thumbnail: null, term_titles: ['graphite', 'pastel']},
+  {thumbnail: {alt_text: 'A bowl of oranges'}, term_titles: ['still life']},
+  {thumbnail: null, term_titles: ['woodblock print']},
+  {thumbnail: {alt_text: 'Two dancers at a mirror'}, term_titles: ['charcoal', 'dance']},
+  {thumbnail: null, term_titles: ['bronze', 'horse']},
+  {thumbnail: {alt_text: 'Snow on a stone bridge'}, term_titles: ['winter']},
+  {thumbnail: null, term_titles: ['photograph', 'street', 'night']}
+];
+
 const aicAllArt = {
   pagination,
-  data: [...Array(pagination.limit)].map((_, index): AICArt => ({
+  data: aicDescriptions.map((description, index): AICArt => ({
     id: index,
     title: faker.lorem.sentence(),
     image_id: nanoid(),
     artist_display: faker.lorem.sentence(),
-    term_titles: faker.lorem.words(faker.number.int({min: 1, max: 6})).split(' ')
+    ...description
   }))
 } satisfies AICAllArtResponse;
 
@@ -41,22 +51,32 @@ const anAICPiece = (): AICArt => ({
   id: faker.number.int({max: 999_999}),
   title: faker.lorem.words(),
   image_id: nanoid(),
-  term_titles: [faker.lorem.words()],
+  term_titles: ['oil on canvas'],
   artist_display: faker.lorem.sentence(),
-  thumbnail: {alt_text: faker.lorem.sentence()}
+  thumbnail: {alt_text: 'A lighthouse in fog'}
 });
 
-const person = (): HarvardPeople => ({
-  role: 'Artist',
-  displayname: faker.lorem.word()
-});
+type HarvardWork = {readonly title: string | null; readonly artist: string};
 
-const harvardRecord = (_: unknown, index: number): HarvardArtResponse & {primaryimageurl: string} => ({
-  id: index,
-  title: index === 0 ? null : faker.lorem.sentence(),
-  people: [person()],
+const harvardRecord = (
+  {title, artist}: HarvardWork, id: number
+): HarvardArtResponse & {primaryimageurl: string} => ({
+  id,
+  title,
+  people: [{role: 'Artist', displayname: artist}],
   primaryimageurl: faker.internet.url()
 });
+
+const harvardWorks: readonly HarvardWork[] = [
+  {title: null, artist: 'Ana Duarte'},
+  {title: 'Boats at Rest', artist: 'Bo Lindqvist'},
+  {title: 'The Orchard Wall', artist: 'Chidi Eze'},
+  {title: 'Woman Reading', artist: 'Dina Farouk'},
+  {title: 'Harbor at Dusk', artist: 'Emil Novak'},
+  {title: 'Study of a Hand', artist: 'Fumiko Abe'},
+  {title: 'Three Pears', artist: 'Gita Rao'},
+  {title: 'The Long Field', artist: 'Hugo Martin'}
+];
 
 const harvardInfo: HarvardInfo = {
   totalrecordsperquery: worksOnAPage,
@@ -64,11 +84,11 @@ const harvardInfo: HarvardInfo = {
   pages: faker.number.int({max: 999})
 };
 
-const harvardPiece = harvardRecord(undefined, faker.number.int({max: 999}));
+const harvardPiece = harvardRecord({title: 'The Blue Door', artist: 'Ines Costa'}, 304);
 
 const harvardAllArt = {
   info: harvardInfo,
-  records: [...Array(harvardInfo.totalrecordsperquery)].map(harvardRecord)
+  records: harvardWorks.map(harvardRecord)
 } satisfies HarvardAllArtResponse;
 
 const harvardSuggestions: HarvardSearchResponse = {
@@ -78,10 +98,14 @@ const harvardSuggestions: HarvardSearchResponse = {
 
 const vamInfo = {record_count: 500, pages: 42, page_size: worksOnAPage};
 
-const vamSearchRecords = [...Array(vamInfo.page_size)].map((_, index) => ({
+const vamPrimaryTitles = [
+  '', 'The Garden Gate', 'Tea Service', 'Lady with a Fan', 'Winter Coat', 'Rose Pattern', 'The Fox and the Crane', 'Sea Chart'
+];
+
+const vamSearchRecords = vamPrimaryTitles.map((title, index) => ({
   systemNumber: `O${index}`,
-  _primaryTitle: index === 0 ? '' : faker.lorem.words(),
-  objectType: faker.lorem.word(),
+  _primaryTitle: title,
+  objectType: 'Teapot',
   _primaryMaker: {name: faker.person.fullName()},
   _images: {_iiif_image_base_url: `https://framemark.vam.ac.uk/collections/${faker.lorem.word()}${index}/`}
 }));
