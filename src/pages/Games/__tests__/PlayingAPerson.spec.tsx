@@ -3,7 +3,7 @@ import {Paths} from '@navigation';
 import {environment} from '@transport';
 import {lichessGame, listedGames} from '@components/lichess/__test_support';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
-import {chessDashboard} from '../Chess/__test_support/chessDashboard';
+import {chessDashboard} from '../Chess/ChessClub/ChessDashboard/__test_support/chessDashboard';
 import {keptGames} from '../Chess/keptGames';
 import {signIn} from '../Chess/seat/__test_support/signIn';
 

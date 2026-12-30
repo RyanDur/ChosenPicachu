@@ -4,7 +4,7 @@ import {tabFromBeforeThePublish} from '@__test_support/tabFromBeforeThePublish';
 import {environment} from '@transport';
 import {sentChallenges} from '@components/lichess/__test_support';
 import {waitingChallengeList} from '../WaitingChallengeList/__test_support/waitingChallengeList';
-import {chessDashboard} from '../../__test_support/chessDashboard';
+import {chessDashboard} from '../../ChessClub/ChessDashboard/__test_support/chessDashboard';
 import {signIn} from '../../seat/__test_support/signIn';
 
 // jsdom has no locks, and Node's are the same Web Locks a browser has

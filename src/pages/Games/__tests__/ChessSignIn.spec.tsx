@@ -6,7 +6,7 @@ import {environment} from '@transport';
 import {followedPlayers, lichessGame} from '@components/lichess/__test_support';
 import {homePage} from '../../Home/__test_support/homePage';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
-import {chessDashboard} from '../Chess/__test_support/chessDashboard';
+import {chessDashboard} from '../Chess/ChessClub/ChessDashboard/__test_support/chessDashboard';
 import {newGame} from '../Chess/newGame/NewGame/__test_support/newGame';
 import {signIn} from '../Chess/seat/__test_support/signIn';
 

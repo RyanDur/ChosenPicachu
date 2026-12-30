@@ -1,20 +1,21 @@
 import {FC} from 'react';
-import {ChallengeProvider, useChallenge} from './challenging';
-import {chessPlaces} from './chessAddress';
+import {ChallengeProvider, useChallenge} from '../../challenging';
+import {chessPlaces} from '../../chessAddress';
 import {ClubTabs} from './ClubTabs';
-import {CopyingProvider} from './boards/copying';
-import {Friends} from './friends/Friends';
-import {ChallengeOfferProvider} from './friends/challengeOffer';
-import {FriendsProvider, useFriendsPlace} from './friends/knownFriends';
-import {KeptBoards} from './boards/KeptBoards';
-import {NewGame} from './newGame/NewGame';
-import {NewGameClockProvider} from './newGame/newGameClock';
-import {NewGameFriendProvider} from './newGame/newGameFriend';
-import {OnlineGamesProvider} from './onlineGames';
-import {RemovalProvider} from './boards/removal';
-import {StartProvider} from './starting';
-import {WaitingChallengeList} from './waitingChallenges/WaitingChallengeList';
-import {NextAnswerProvider, useNextAnswer} from './waitingChallenges/nextAnswer';
+import {CopyingProvider} from '../../boards/copying';
+import {Friends} from '../../friends/Friends';
+import {ChallengeOfferProvider} from '../../friends/challengeOffer';
+import {FriendsProvider, useFriendsPlace} from '../../friends/knownFriends';
+import {KeptBoards} from '../../boards/KeptBoards';
+import {NewGame} from '../../newGame/NewGame';
+import {NewGameClockProvider} from '../../newGame/newGameClock';
+import {NewGameFriendProvider} from '../../newGame/newGameFriend';
+import {OnlineGamesProvider} from '../../onlineGames';
+import {RemovalProvider} from '../../boards/removal';
+import {StartProvider} from '../../starting';
+import {WaitingChallengeList} from '../../waitingChallenges/WaitingChallengeList';
+import {NextAnswerProvider, useNextAnswer} from '../../waitingChallenges/nextAnswer';
+import '../../BoardCards.css';
 import './ChessDashboard.css';
 
 const GamesTab: FC = () => {

@@ -2,10 +2,10 @@ import {render} from '@testing-library/react';
 import {Paths} from '@navigation';
 import {freshBrowser, Tab} from '@__test_support/freshBrowser';
 import {TestApp} from '@__test_support/TestApp';
-import {chessGame} from '../ChessGame/__test_support/chessGame';
+import {chessGame} from '../../../ChessGame/__test_support/chessGame';
 import {chessDashboard} from '../__test_support/chessDashboard';
-import {openWithStorageBlocked} from '../__test_support/openWithStorageBlocked';
-import {KeptGame, keptGames} from '../keptGames';
+import {openWithStorageBlocked} from '../../../__test_support/openWithStorageBlocked';
+import {KeptGame, keptGames} from '../../../keptGames';
 
 const afterOneMove: KeptGame = {type: 'local', id: 'one', lastPlayed: 1, moves: [{from: 'e2', to: 'e4'}]};
 

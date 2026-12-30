@@ -1,0 +1,90 @@
+.dashboard-part {
+  --between-cards: var(--base-x-1_5);
+  --card-padding: var(--base-x-1_5);
+  --card-border: var(--hairline);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--base-x-1_25);
+
+  /* WebKit lays a size container out short while its contents are replaced, which cuts the scroll, so a reader
+    partway down Friends who presses Games is sent to the top. The games-room container does the same */
+  container: dashboard-part / inline-size;
+
+  .board-cards {
+    --per-row: 1;
+
+    display: grid;
+    grid-template-columns: repeat(var(--per-row), minmax(0, 1fr));
+    gap: var(--between-cards);
+  }
+
+  .board-card {
+    --board-side-large: calc(var(--base) * 18.625);
+    --board-side-largest: calc(var(--base) * 21.375);
+    --board-side-medium: calc(var(--base) * 18.25);
+    --board-side-smallest: calc(var(--base) * 12.5);
+    --stacked: "board" max-content "." 0 "title" max-content "tags" max-content "standing" max-content
+      "moves" 1fr "ways" max-content / minmax(0, 1fr);
+    --beside: "board title" max-content "board tags" max-content "board standing" max-content
+      "board moves" max-content "board ." 1fr "ways ways" max-content / auto minmax(0, 1fr);
+    --beside-moves-below: "board title" max-content "board tags" max-content "board standing" max-content
+      "board ." auto "moves moves" 1fr "ways ways" max-content / auto minmax(0, 1fr);
+    /* WebKit sizes a grid's rows before a grid item's own container queries apply */
+    --board-side-in-card: calc((100cqw - (var(--per-row) - 1) * var(--between-cards)) / var(--per-row)
+      - 2 * (var(--card-padding) + var(--card-border)));
+
+    display: grid;
+    grid-template: var(--stacked);
+    align-content: start;
+    justify-items: start;
+    gap: var(--base-x-0_75) var(--base-x-1_5);
+    padding: var(--card-padding);
+  }
+
+  .board-card > .board-diagram {
+    --board-side: var(--board-side-in-card);
+
+    grid-area: board;
+  }
+
+  @media (--phone-sideways) {
+    .board-card {
+      --board-side-in-card: var(--board-side-large);
+
+      grid-template: var(--beside-moves-below);
+    }
+
+    /* A container query reads no var() */
+
+    @container dashboard-part (77.2rem <= width < 83.6rem) {
+      .board-card {
+        --board-side-in-card: var(--board-side-largest);
+
+        grid-template: var(--beside);
+      }
+    }
+
+    @container dashboard-part (width >= 83.6rem) {
+      .board-card {
+        --board-side-in-card: var(--board-side-medium);
+
+        grid-template: var(--beside);
+      }
+    }
+  }
+
+  .board-title {
+    grid-area: title;
+    overflow-wrap: anywhere;
+  }
+
+  .board-tags {
+    grid-area: tags;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--base-x-0_75);
+  }
+
+  .board-tag { padding: var(--hairline) var(--base); }
+}

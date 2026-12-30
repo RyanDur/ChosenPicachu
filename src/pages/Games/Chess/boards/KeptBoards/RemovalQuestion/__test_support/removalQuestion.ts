@@ -1,7 +1,7 @@
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {is} from '@ryandur/sand';
-import {BoardsListed, chessDashboard} from '../../../../__test_support/chessDashboard';
+import {BoardsListed, chessDashboard} from '../../../../ChessClub/ChessDashboard/__test_support/chessDashboard';
 
 const named = {name: 'Remove this game? It cannot be brought back.'};
 
