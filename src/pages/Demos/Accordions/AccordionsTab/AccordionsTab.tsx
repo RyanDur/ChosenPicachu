@@ -11,7 +11,7 @@ import {InclusiveDetails} from './InclusiveDetails';
 import {ExclusiveDetails} from './ExclusiveDetails';
 import {accordionParts} from '../partPages';
 import {PartsLayout} from '../../PartsLayout';
-import {matchFoldType} from '../exhibitFolds';
+import {matchFoldType} from '../folds';
 import {FoldTypeDial} from '../foldDials';
 import {tabHeadings} from '../tabHeadings';
 import '../../Passages.css';

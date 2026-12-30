@@ -3,7 +3,7 @@ import {FoldType} from '../../readerSettings';
 import {useControls} from '../../readerSettings/useControls';
 import {carve, Line, lines, Snippet} from '@components/samples';
 import {MdnLink} from '@components/MdnLink';
-import {dealtFolds, foldInput} from '../exhibitFolds';
+import {dealtFolds, foldInput} from '../folds';
 import {DetailsComparisonDiagram} from './DetailsComparisonDiagram';
 import {IntrinsicHeightDiagram} from './IntrinsicHeightDiagram';
 import {SummaryMergeDiagram} from './SummaryMergeDiagram';

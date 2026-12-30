@@ -2,7 +2,7 @@ import {FC, ReactElement} from 'react';
 import {useControls} from '../../readerSettings/useControls';
 import {Exhibit} from '../../Exhibit';
 import {FoldType} from '../../readerSettings';
-import {Fold, matchFoldType} from '../exhibitFolds';
+import {Fold, matchFoldType} from '../folds';
 import {ExclusiveToggleAccordion} from './ExclusiveToggleAccordion';
 import {InclusiveToggleAccordion} from './InclusiveToggleAccordion';
 

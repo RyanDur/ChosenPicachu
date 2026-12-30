@@ -2,7 +2,7 @@ import {FC} from 'react';
 import {Tabs} from '@pages/Demos/tab';
 import {TabLink} from '@pages/Demos/TabLink';
 import {useControls} from '../../readerSettings/useControls';
-import {foldInput} from '../exhibitFolds';
+import {foldInput} from '../folds';
 import {PartLink} from '../partLinks';
 import {HeadingLink} from './HeadingLink';
 import {tabHeadings} from '../tabHeadings';

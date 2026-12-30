@@ -10,7 +10,7 @@ import {Exhibit} from '../../Exhibit';
 import {FoldType} from '../../readerSettings';
 import {carve, Line, lines, Snippet} from '@components/samples';
 import {MdnLink} from '@components/MdnLink';
-import {dealtFolds, foldInput, matchFoldType} from '../exhibitFolds';
+import {dealtFolds, foldInput, matchFoldType} from '../folds';
 import {customPropertiesTaughtAt} from '../partPages';
 import {ExclusiveAccordion} from './ExclusiveAccordion';
 import {InclusiveAccordion} from './InclusiveAccordion';

@@ -1,6 +1,6 @@
 import {ChangeEvent, FC, useId, useReducer} from 'react';
 import {classes} from '@components';
-import {AccordionProps} from '../exhibitFolds';
+import {AccordionProps} from '../folds';
 import {MeasuredPanel} from './MeasuredPanel';
 import {Closed, foldChange, Opened} from './foldChange';
 import {foldRules} from './foldRules';

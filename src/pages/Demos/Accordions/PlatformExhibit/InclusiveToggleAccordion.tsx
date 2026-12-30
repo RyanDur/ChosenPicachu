@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {classes} from '@components';
-import {AccordionProps} from '../exhibitFolds';
+import {AccordionProps} from '../folds';
 import '../Accordions.css';
 
 export const InclusiveToggleAccordion: FC<AccordionProps> = ({
