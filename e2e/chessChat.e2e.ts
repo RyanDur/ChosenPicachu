@@ -50,10 +50,10 @@ test('a player who scrolled back to read earlier lines stays there when their op
   await expect(gameChat.newestLine(page, 'iris_mori')).not.toBeInViewport();
 });
 
-const phoneWithItsKeyboardUp = {width: 390, height: 400};
+const keyboardUpViewport = {width: 390, height: 400};
 
 test('a player typing on a phone when the game ends is at the Chat heading, with the page where it was', async ({page, context}) => {
-  await page.setViewportSize(phoneWithItsKeyboardUp);
+  await page.setViewportSize(keyboardUpViewport);
   const {game} = await opensAGameWhereTheOpponentSaidHi(page, context);
   await gameChat.types(page, 'good g');
   await expect.poll(() => scrolling.documentY(page)).toBeGreaterThan(0);

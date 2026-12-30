@@ -6,14 +6,14 @@ import {demosAt} from '@pages/Demos/__test_support';
 import {standInFeed, feedFrames} from '@components/market/__test_support';
 import {aggregations} from '../../../__test_support';
 
-const widenAColumn = demosAt('tables/resize', '?demos-world=react');
+const resizeAddress = demosAt('tables/resize', '?demos-world=react');
 
 const narrowVwap = 'demos-shares=lookback:30.4,trades:10.1,buys:10.1,sells:10.1,volume:13,vwap:8,change:18.3';
 
 describe('the widths of the columns, as the address holds them on the part Widen a column', () => {
   test('should open a copied link with the shares it holds', async () => {
     standInTradeHistory.keepsQuiet();
-    render(<TestApp at={`${widenAColumn}&${narrowVwap}`}/>);
+    render(<TestApp at={`${resizeAddress}&${narrowVwap}`}/>);
     await aggregations.arrived();
 
     await waitFor(() => expect(aggregations.resizeHandle('vwap')).toHaveAccessibleName('resize vwap, 8%'));
@@ -21,7 +21,7 @@ describe('the widths of the columns, as the address holds them on the part Widen
 
   test('should keep the style sheet’s widths when the link holds shares the address refuses', async () => {
     standInTradeHistory.keepsQuiet();
-    render(<TestApp at={`${widenAColumn}&demos-shares=lookback:30.4,vwap:69.6`}/>);
+    render(<TestApp at={`${resizeAddress}&demos-shares=lookback:30.4,vwap:69.6`}/>);
     await aggregations.arrived();
 
     expect(aggregations.resizeHandle('vwap')).toHaveAccessibleName('resize vwap');
@@ -29,7 +29,7 @@ describe('the widths of the columns, as the address holds them on the part Widen
 
   test('should make no share for a column widened by key before the headers have reported their sizes', async () => {
     standInTradeHistory.keepsQuiet();
-    render(<TestApp at={widenAColumn}/>);
+    render(<TestApp at={resizeAddress}/>);
     await aggregations.arrived();
 
     await aggregations.widenByKey('vwap');
@@ -39,7 +39,7 @@ describe('the widths of the columns, as the address holds them on the part Widen
 
   test('should keep a resize in the address, so a copied link opens with the same widths', async () => {
     standInTradeHistory.keepsQuiet();
-    const linked = `${widenAColumn}&${narrowVwap}`;
+    const linked = `${resizeAddress}&${narrowVwap}`;
     render(<TestApp at={linked}/>);
     await aggregations.arrived();
     await waitFor(() => expect(aggregations.resizeHandle('vwap')).toHaveAccessibleName('resize vwap, 8%'));
@@ -47,12 +47,12 @@ describe('the widths of the columns, as the address holds them on the part Widen
     await aggregations.widenByKey('vwap');
 
     expect(await appAddress.movedOnFrom(linked)).toBe(
-      `${widenAColumn}&demos-shares=lookback:30.4,trades:10.1,buys:10.1,sells:10.1,volume:13,vwap:10,change:16.3`);
+      `${resizeAddress}&demos-shares=lookback:30.4,trades:10.1,buys:10.1,sells:10.1,volume:13,vwap:10,change:16.3`);
   });
 
   test('should put the widths back as they were when the reader goes back past a resize', async () => {
     standInTradeHistory.keepsQuiet();
-    const linked = `${widenAColumn}&${narrowVwap}`;
+    const linked = `${resizeAddress}&${narrowVwap}`;
     render(<TestApp at={linked} cameFrom={demosAt('tables', '?demos-world=react')}/>);
     await aggregations.arrived();
     await waitFor(() => expect(aggregations.resizeHandle('vwap')).toHaveAccessibleName('resize vwap, 8%'));
@@ -66,7 +66,7 @@ describe('the widths of the columns, as the address holds them on the part Widen
 });
 
 describe('a column resized by the arrows on its handle', () => {
-  const linked = `${widenAColumn}&demos-shares=lookback:20,trades:13,buys:12,sells:12,volume:14,vwap:12,change:17`;
+  const linked = `${resizeAddress}&demos-shares=lookback:20,trades:13,buys:12,sells:12,volume:14,vwap:12,change:17`;
 
   test('should take two points from the column beside it at the right arrow', async () => {
     standInTradeHistory.keepsQuiet();

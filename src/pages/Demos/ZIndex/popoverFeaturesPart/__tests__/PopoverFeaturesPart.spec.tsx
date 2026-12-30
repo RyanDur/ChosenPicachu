@@ -18,25 +18,25 @@ import {popoverFeaturesPart} from '@pages/Demos/ZIndex/popoverFeaturesPart/__tes
 import {siteBanners} from '@pages/Demos/ZIndex/popoverFeaturesPart/__test_support/siteBanners';
 import {zIndexTab} from '@pages/Demos/ZIndex/__test_support';
 
-const buildThisFeature = 'z-index/lets-build-this-feature';
+const popoverFeaturesPath = 'z-index/lets-build-this-feature';
 const title = 'Let’s build this feature';
 
 describe('let’s build this feature, on its own page', () => {
   test('should say its place in the z-index book', async () => {
-    render(<TestApp at={demosAt(buildThisFeature)}/>);
+    render(<TestApp at={demosAt(popoverFeaturesPath)}/>);
 
     expect(await zIndexTab.place()).toHaveTextContent('Z-index · part 8 of 8');
   });
 
   test('should say, in its lead-in, which button raises which banner', async () => {
-    render(<TestApp at={demosAt(buildThisFeature)}/>);
+    render(<TestApp at={demosAt(popoverFeaturesPath)}/>);
 
     expect(await popoverFeaturesPart.leadIn()).toHaveTextContent('On this page a Save button in a little window raises one, ' +
       'and the Raise a banner button further down raises the real one so you can watch it work.');
   });
 
   test('should link why Third is on top, the first part it assumes, to its page with the raised card carried', async () => {
-    render(<TestApp at={demosAt(buildThisFeature, '?demos-raised=second')}/>);
+    render(<TestApp at={demosAt(popoverFeaturesPath, '?demos-raised=second')}/>);
 
     const opener = explanation.opener(await explanation.part(title));
 
@@ -44,7 +44,7 @@ describe('let’s build this feature, on its own page', () => {
   });
 
   test('should link why the popover wins, the last part it assumes, to its page with the raised card carried', async () => {
-    render(<TestApp at={demosAt(buildThisFeature, '?demos-raised=second')}/>);
+    render(<TestApp at={demosAt(popoverFeaturesPath, '?demos-raised=second')}/>);
 
     const opener = explanation.opener(await explanation.part(title));
 
@@ -52,20 +52,20 @@ describe('let’s build this feature, on its own page', () => {
   });
 
   test('should link reducers.from to the accordions part that defines it, with the raised card carried', async () => {
-    render(<TestApp at={demosAt(buildThisFeature, '?demos-raised=second')}/>);
+    render(<TestApp at={demosAt(popoverFeaturesPath, '?demos-raised=second')}/>);
 
     expect(explanation.linkNamed(await explanation.part(title), 'reducers.from'))
       .toHaveAttribute('href', demosAt('accordions/the-measured-height', '?demos-raised=second'));
   });
 
   test('should show the banner it builds', async () => {
-    render(<TestApp at={demosAt(buildThisFeature)}/>);
+    render(<TestApp at={demosAt(popoverFeaturesPath)}/>);
 
     expect(await bannerPlacementExhibit.find()).toBeInTheDocument();
   });
 
   test('should lead back to a modal with the dialog element and on to the drag sort tab, with the raised card carried', async () => {
-    render(<TestApp at={demosAt(buildThisFeature, '?demos-raised=second')}/>);
+    render(<TestApp at={demosAt(popoverFeaturesPath, '?demos-raised=second')}/>);
 
     expect(await partFoot.leadsOn()).toEqual([
       ['Previous: 7. A modal with the dialog element', demosAt('z-index/a-modal-with-the-dialog-element', '?demos-raised=second')],
@@ -74,13 +74,13 @@ describe('let’s build this feature, on its own page', () => {
   });
 
   test('should title the page with its tab', async () => {
-    render(<TestApp at={demosAt(buildThisFeature)}/>);
+    render(<TestApp at={demosAt(popoverFeaturesPath)}/>);
 
     expect(await demoTabs.title('Demos Z-index')).toBeInTheDocument();
   });
 
   test('should keep Z-index as the current tab', async () => {
-    render(<TestApp at={demosAt(buildThisFeature)}/>);
+    render(<TestApp at={demosAt(popoverFeaturesPath)}/>);
 
     expect(await demoTabs.currentButNotThePage()).toEqual(['Z-index']);
   });
@@ -88,7 +88,7 @@ describe('let’s build this feature, on its own page', () => {
 
 describe('the site’s banners, raised from let’s build this feature', () => {
   test('the user raises a banner from the demo', async () => {
-    render(<TestApp at={demosAt(buildThisFeature)}/>);
+    render(<TestApp at={demosAt(popoverFeaturesPath)}/>);
 
     await siteBanners.raise();
 
@@ -96,7 +96,7 @@ describe('the site’s banners, raised from let’s build this feature', () => {
   });
 
   test('every press stacks another banner', async () => {
-    render(<TestApp at={demosAt(buildThisFeature)}/>);
+    render(<TestApp at={demosAt(popoverFeaturesPath)}/>);
 
     await siteBanners.raise();
     await siteBanners.raise();
@@ -106,7 +106,7 @@ describe('the site’s banners, raised from let’s build this feature', () => {
   });
 
   test('should wait for the page’s script', async () => {
-    render(<TestApp at={demosAt(buildThisFeature)}>
+    render(<TestApp at={demosAt(popoverFeaturesPath)}>
       <PrerenderedPage><BannerButton/></PrerenderedPage>
     </TestApp>);
 
@@ -114,7 +114,7 @@ describe('the site’s banners, raised from let’s build this feature', () => {
   });
 
   test('should show on the first press once the page’s script runs', async () => {
-    render(<TestApp at={demosAt(buildThisFeature)}>
+    render(<TestApp at={demosAt(popoverFeaturesPath)}>
       <PrerenderedPage><BannerButton/></PrerenderedPage>
     </TestApp>);
     await pageTakeover.happens();
@@ -125,7 +125,7 @@ describe('the site’s banners, raised from let’s build this feature', () => {
   });
 
   test('should show after the reader chooses another side for them to come from', async () => {
-    render(<TestApp at={demosAt(buildThisFeature)}/>);
+    render(<TestApp at={demosAt(popoverFeaturesPath)}/>);
     const stories = await popoverFeaturesPart.findFeatureStories();
     const story = await tutorialFolds.press(stories, 'The user can have multiple banners');
     await popoverFeaturesPart.choose(story, 'entrance', 'Left');
@@ -137,12 +137,12 @@ describe('the site’s banners, raised from let’s build this feature', () => {
 
   test('should stay up when the reader goes to the part before and comes Back, and show one raised after that', async () => {
     const page = freshBrowser().tab();
-    render(<TestApp at={demosAt(buildThisFeature)} cameFrom={demosAt('z-index')} page={page}/>);
+    render(<TestApp at={demosAt(popoverFeaturesPath)} cameFrom={demosAt('z-index')} page={page}/>);
     await siteBanners.raise();
     await partFoot.follow('Previous: 7. A modal with the dialog element');
     await explanation.part('A modal with the dialog element');
 
-    page.goesThroughHistoryTo(demosAt(buildThisFeature));
+    page.goesThroughHistoryTo(demosAt(popoverFeaturesPath));
     await appAddress.back();
 
     await explanation.part(title);
@@ -154,14 +154,14 @@ describe('the site’s banners, raised from let’s build this feature', () => {
 
 describe('the stories of let’s build this feature', () => {
   test('should link the term user story where it is defined', async () => {
-    render(<TestApp at={demosAt(buildThisFeature)}/>);
+    render(<TestApp at={demosAt(popoverFeaturesPath)}/>);
     await popoverFeaturesPart.findFeatureStories();
 
     expect(explanation.linkNamed(paragraphs.opening(/^A user story is a card, a conversation and a confirmation/), 'user story')).toHaveAttribute('href', 'https://initialcapacity.io/insights/user-story');
   });
 
   test('should put the banner’s exhibit before the first story', async () => {
-    render(<TestApp at={demosAt(buildThisFeature)}/>);
+    render(<TestApp at={demosAt(popoverFeaturesPath)}/>);
     const tutorial = await popoverFeaturesPart.findFeatureStories();
 
     expect(readingOrder.breaks([
@@ -171,13 +171,13 @@ describe('the stories of let’s build this feature', () => {
   });
 
   test('should head a story The user can have multiple banners', async () => {
-    render(<TestApp at={demosAt(buildThisFeature)}/>);
+    render(<TestApp at={demosAt(popoverFeaturesPath)}/>);
 
     expect(await demosPage.findTitle('The user can have multiple banners')).toBeVisible();
   });
 
   test('should link the first story up to Why 9999 still loses, Why a fixed banner still loses and What else forms a stacking context', async () => {
-    render(<TestApp at={demosAt(buildThisFeature)}/>);
+    render(<TestApp at={demosAt(popoverFeaturesPath)}/>);
     const news = tutorialFolds.fold(await popoverFeaturesPart.findFeatureStories(), 'The user sees the news over the page');
 
     expect(explanation.linkNamed(news, 'Why 9999 still loses')).toHaveAttribute('href', demosAt('z-index/why-9999-still-loses'));
@@ -186,7 +186,7 @@ describe('the stories of let’s build this feature', () => {
   });
 
   test('should head each step of the first with what happens', async () => {
-    render(<TestApp at={demosAt(buildThisFeature)}/>);
+    render(<TestApp at={demosAt(popoverFeaturesPath)}/>);
     const news = await tutorialFolds.press(await popoverFeaturesPart.findFeatureStories(), 'The user sees the news over the page');
 
     expect(tutorialFolds.stepTitles(news))
@@ -194,7 +194,7 @@ describe('the stories of let’s build this feature', () => {
   });
 
   test('should head each step of the second with what happens', async () => {
-    render(<TestApp at={demosAt(buildThisFeature, '?demos-stack=left')}/>);
+    render(<TestApp at={demosAt(popoverFeaturesPath, '?demos-stack=left')}/>);
     const many = await tutorialFolds.press(await popoverFeaturesPart.findFeatureStories(), 'The user can have multiple banners');
 
     expect(tutorialFolds.stepTitles(many)).toEqual([
@@ -206,7 +206,7 @@ describe('the stories of let’s build this feature', () => {
   });
 
   test('the tutorial follows its stack dial', async () => {
-    render(<TestApp at={demosAt(buildThisFeature)}/>);
+    render(<TestApp at={demosAt(popoverFeaturesPath)}/>);
     const tutorial = await popoverFeaturesPart.findFeatureStories();
 
     const many = tutorialFolds.fold(tutorial, 'The user can have multiple banners');
@@ -218,20 +218,20 @@ describe('the stories of let’s build this feature', () => {
   });
 
   test('should leave the address as it was when the reader opens one', async () => {
-    render(<TestApp at={demosAt(buildThisFeature)} cameFrom={demosAt('z-index')}/>);
+    render(<TestApp at={demosAt(popoverFeaturesPath)} cameFrom={demosAt('z-index')}/>);
     const stories = await popoverFeaturesPart.findFeatureStories();
 
     const story = await tutorialFolds.press(stories, 'The user can have multiple banners');
 
     expect(story).toHaveAttribute('open');
     await partFoot.follow('Previous: 7. A modal with the dialog element');
-    const thePartBefore = await appAddress.movedOnFrom(demosAt(buildThisFeature));
+    const thePartBefore = await appAddress.movedOnFrom(demosAt(popoverFeaturesPath));
     await appAddress.back();
-    expect(await appAddress.movedOnFrom(thePartBefore)).toBe(demosAt(buildThisFeature));
+    expect(await appAddress.movedOnFrom(thePartBefore)).toBe(demosAt(popoverFeaturesPath));
   });
 
   test('should open the one a saved link names by the story’s record', async () => {
-    render(<TestApp at={demosAt(buildThisFeature, '?news=top#news-top-story')}/>);
+    render(<TestApp at={demosAt(popoverFeaturesPath, '?news=top#news-top-story')}/>);
 
     const stories = await popoverFeaturesPart.findFeatureStories();
 
@@ -245,13 +245,13 @@ describe('let’s build this feature, on the tab', () => {
 
     const listing = partsPanel.entryOf(await partsPanel.find(), title);
 
-    expect(explanation.linkNamed(listing, title)).toHaveAttribute('href', demosAt(buildThisFeature, '?demos-raised=second'));
+    expect(explanation.linkNamed(listing, title)).toHaveAttribute('href', demosAt(popoverFeaturesPath, '?demos-raised=second'));
   });
 });
 
 describe('the gap step, on a term part one defines', () => {
   test('should link selector, with the stack growing downward, to part one’s page with the raised card carried', async () => {
-    render(<TestApp at={demosAt(buildThisFeature, '?demos-raised=second&demos-stack=down')}/>);
+    render(<TestApp at={demosAt(popoverFeaturesPath, '?demos-raised=second&demos-stack=down')}/>);
 
     const step = await tutorialSteps.findWords('Open a gap in the stack first');
 
@@ -259,7 +259,7 @@ describe('the gap step, on a term part one defines', () => {
   });
 
   test('should link selector, with the stack growing leftward, to part one’s page with the raised card carried', async () => {
-    render(<TestApp at={demosAt(buildThisFeature, '?demos-raised=second&demos-stack=left')}/>);
+    render(<TestApp at={demosAt(popoverFeaturesPath, '?demos-raised=second&demos-stack=left')}/>);
 
     const step = await tutorialSteps.findWords('Open a gap in the stack first');
 
@@ -269,7 +269,7 @@ describe('the gap step, on a term part one defines', () => {
 
 describe('the links let’s build this feature gives to other tabs', () => {
   test('should link, on let’s build this feature’s page, the dials it glosses to the tab that defines them', async () => {
-    render(<TestApp at={demosAt(buildThisFeature)}/>);
+    render(<TestApp at={demosAt(popoverFeaturesPath)}/>);
 
     const tab = await demoTabs.arrivedOn('Z-index');
 
@@ -277,7 +277,7 @@ describe('the links let’s build this feature gives to other tabs', () => {
   });
 
   test('should link custom property, where the banner’s steps gloss it, to the accordions part that defines it', async () => {
-    render(<TestApp at={demosAt(buildThisFeature)}/>);
+    render(<TestApp at={demosAt(popoverFeaturesPath)}/>);
 
     const tab = await demoTabs.arrivedOn('Z-index');
 
@@ -286,7 +286,7 @@ describe('the links let’s build this feature gives to other tabs', () => {
   });
 
   test('should lead on, from let’s build this feature’s page, to the drag sort tab', async () => {
-    render(<TestApp at={demosAt(buildThisFeature)}/>);
+    render(<TestApp at={demosAt(popoverFeaturesPath)}/>);
 
     await partFoot.follow('Next tab: Drag sort');
 

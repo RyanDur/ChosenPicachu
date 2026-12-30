@@ -5,7 +5,7 @@ import {chartPageAt, demosPage} from '@pages/Demos/__test_support';
 import {tradeHistoryPart} from '../__test_support/tradeHistoryPart';
 import {listings} from '@pages/Demos/tutorial/__test_support';
 
-const thePastPage = chartPageAt('join-the-past');
+const pastPage = chartPageAt('join-the-past');
 const writtenAlone = chartPageAt('join-the-past', '?demos-request=typescript-alone');
 
 beforeEach(() => {
@@ -18,17 +18,17 @@ afterEach(() => {
 
 describe('the request, written', () => {
   test('starts written with AsyncResult', async () => {
-    render(<TestApp at={thePastPage}/>);
+    render(<TestApp at={pastPage}/>);
 
     expect(await tradeHistoryPart.request('with AsyncResult')).toBeChecked();
   });
 
   test('written with TypeScript alone, choosing it is kept in the address', async () => {
-    render(<TestApp at={thePastPage}/>);
+    render(<TestApp at={pastPage}/>);
 
     await tradeHistoryPart.chooseRequest('with TypeScript alone');
 
-    expect(await appAddress.movedOnFrom(thePastPage)).toBe(writtenAlone);
+    expect(await appAddress.movedOnFrom(pastPage)).toBe(writtenAlone);
   });
 
   test('written with TypeScript alone in the address, is shown chosen', async () => {
@@ -73,7 +73,7 @@ describe('the request, written', () => {
   });
 
   test('written with AsyncResult, marks its own row in the table that compares the two ways', async () => {
-    render(<TestApp at={thePastPage}/>);
+    render(<TestApp at={pastPage}/>);
 
     expect(await tradeHistoryPart.wayRow('With AsyncResult')).toHaveAttribute('aria-current', 'true');
     expect(await tradeHistoryPart.wayRow('With TypeScript alone')).not.toHaveAttribute('aria-current');

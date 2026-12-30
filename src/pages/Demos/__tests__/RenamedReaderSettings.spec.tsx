@@ -10,8 +10,8 @@ const readsAs = async (search: RegExp): Promise<void> => {
 };
 
 const dragSort = 'drag-and-drop';
-const buildThisFeature = 'z-index/lets-build-this-feature';
-const howPosition = 'z-index/how-position-places-a-box';
+const popoverFeaturesPath = 'z-index/lets-build-this-feature';
+const positionPath = 'z-index/how-position-places-a-box';
 
 describe('a link saved with the old name of a reader setting', () => {
   test('opens on Making room, on the drop, when it saved the retired lazy pace', async () => {
@@ -64,7 +64,7 @@ describe('a link saved with the old name of a reader setting', () => {
   });
 
   test('opens with the entrance it saved, and the entrance dial writes the new name', async () => {
-    render(<TestApp at={demosAt(buildThisFeature, '?enter=right')}/>);
+    render(<TestApp at={demosAt(popoverFeaturesPath, '?enter=right')}/>);
 
     await readsAs(/^\?demos-enter=right$/);
     expect(await dials.choice('entrance', 'Right')).toBeChecked();
@@ -73,7 +73,7 @@ describe('a link saved with the old name of a reader setting', () => {
   });
 
   test('opens with the stack it saved, and the stack dial writes the new name', async () => {
-    render(<TestApp at={demosAt(buildThisFeature, '?stack=up')}/>);
+    render(<TestApp at={demosAt(popoverFeaturesPath, '?stack=up')}/>);
 
     await readsAs(/^\?demos-stack=up$/);
     expect(await dials.choice('stack', 'Up')).toBeChecked();
@@ -109,7 +109,7 @@ describe('a link saved with the old name of a reader setting', () => {
   });
 
   test('opens with Second where it saved it, and the position dial writes the new name', async () => {
-    render(<TestApp at={demosAt(howPosition, '?second-position=absolute')}/>);
+    render(<TestApp at={demosAt(positionPath, '?second-position=absolute')}/>);
 
     await readsAs(/^\?demos-second-position=absolute$/);
     expect(await dials.choice('Second’s position is', 'absolute')).toBeChecked();
@@ -118,7 +118,7 @@ describe('a link saved with the old name of a reader setting', () => {
   });
 
   test('opens with Second’s parent as it saved it, and the parent dial writes the new name', async () => {
-    render(<TestApp at={demosAt(howPosition, '?second-position=absolute&parent-position=not-positioned')}/>);
+    render(<TestApp at={demosAt(positionPath, '?second-position=absolute&parent-position=not-positioned')}/>);
 
     await readsAs(/^\?demos-second-position=absolute&demos-parent-position=not-positioned$/);
     expect(await dials.choice('And its parent is', 'not positioned')).toBeChecked();

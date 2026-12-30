@@ -4,7 +4,7 @@ import {pieces} from '../pieces';
 import {placement} from '../rules';
 import {Rank, squares} from '../squares';
 
-const afterOneMove = 'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1';
+const oneMoveFen = 'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1';
 
 const alongRank = (rank: Rank, written: string): readonly string[] => fen.readFrom(written)
   .map(({placed}) => squares.onRank(rank)
@@ -18,27 +18,27 @@ const isRead = (written: string): boolean => fen.readFrom(written).map(() => tru
 
 describe('a position written in Forsyth–Edwards Notation', () => {
   test('should stand each white piece on its square, a to h', () => {
-    expect(alongRank(1, afterOneMove)).toEqual([
+    expect(alongRank(1, oneMoveFen)).toEqual([
       'white rook', 'white knight', 'white bishop', 'white queen',
       'white king', 'white bishop', 'white knight', 'white rook'
     ]);
   });
 
   test('should stand each black piece on its square, a to h', () => {
-    expect(alongRank(8, afterOneMove)).toEqual([
+    expect(alongRank(8, oneMoveFen)).toEqual([
       'black rook', 'black knight', 'black bishop', 'black queen',
       'black king', 'black bishop', 'black knight', 'black rook'
     ]);
   });
 
   test('should leave as many squares empty as its numbers say', () => {
-    expect(alongRank(4, afterOneMove)).toEqual([
+    expect(alongRank(4, oneMoveFen)).toEqual([
       'empty', 'empty', 'empty', 'empty', 'white pawn', 'empty', 'empty', 'empty'
     ]);
   });
 
   test('should say whose turn it is', () => {
-    expect(fen.readFrom(afterOneMove).map(({turn}) => turn).orNull()).toBe('black');
+    expect(fen.readFrom(oneMoveFen).map(({turn}) => turn).orNull()).toBe('black');
   });
 
   test('should count no moves before the first', () => {
@@ -46,7 +46,7 @@ describe('a position written in Forsyth–Edwards Notation', () => {
   });
 
   test('should count White’s move when Black is to answer it', () => {
-    expect(movesPlayedIn(afterOneMove)).toBe(1);
+    expect(movesPlayedIn(oneMoveFen)).toBe(1);
   });
 
   test('should count both sides’ moves when White is to move', () => {

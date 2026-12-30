@@ -8,10 +8,10 @@ import {partFoot} from '@pages/Demos/part/PartFoot/__test_support/partFoot';
 import {standInFeed, feedFrames, tradeHistoryRows} from '@components/market/__test_support';
 import {aggregations} from '../../../__test_support';
 
-const orderTheRows = demosAt('tables/menu', '?demos-world=react');
-const theTables = demosAt('tables', '?demos-world=react');
-const byVolume = `${orderTheRows}&demos-ordered=volume,descending`;
-const byTrades = `${orderTheRows}&demos-ordered=trades,descending`;
+const menuAddress = demosAt('tables/menu', '?demos-world=react');
+const tablesAddress = demosAt('tables', '?demos-world=react');
+const byVolume = `${menuAddress}&demos-ordered=volume,descending`;
+const byTrades = `${menuAddress}&demos-ordered=trades,descending`;
 
 const tradersRows = ['this minute', 'last 5 minutes', 'last 15 minutes', 'this hour', 'session'];
 const mostVolumeFirst = ['this hour', 'session', 'last 15 minutes', 'last 5 minutes', 'this minute'];
@@ -25,7 +25,7 @@ describe('the table part 8 builds', () => {
   beforeEach(() => standInTradeHistory.answers(tradeHistoryRows));
 
   test('should give every measure a sort menu, and the lookback none', async () => {
-    render(<TestApp at={orderTheRows}/>);
+    render(<TestApp at={menuAddress}/>);
 
     await filled();
 
@@ -33,7 +33,7 @@ describe('the table part 8 builds', () => {
   });
 
   test('should give no column a resize handle', async () => {
-    render(<TestApp at={orderTheRows}/>);
+    render(<TestApp at={menuAddress}/>);
 
     await filled();
 
@@ -41,7 +41,7 @@ describe('the table part 8 builds', () => {
   });
 
   test('should say which measure the reader ordered the rows by', async () => {
-    render(<TestApp at={orderTheRows}/>);
+    render(<TestApp at={menuAddress}/>);
     await filled();
 
     await aggregations.sort('volume', 'descending');
@@ -65,13 +65,13 @@ describe('the table part 8 builds', () => {
     await aggregations.opensTheSortMenu('volume');
     expect(aggregations.sortMenuIsOpen('volume')).toBe(true);
 
-    page.goesThroughHistoryTo(orderTheRows);
+    page.goesThroughHistoryTo(menuAddress);
 
     await waitFor(() => expect(aggregations.sortMenuIsOpen('volume')).toBe(false));
   });
 
   test('should move a row one place up on the up arrow', async () => {
-    render(<TestApp at={orderTheRows}/>);
+    render(<TestApp at={menuAddress}/>);
     await filled();
 
     await aggregations.moveRowByKey(5, '{ArrowUp}');
@@ -80,7 +80,7 @@ describe('the table part 8 builds', () => {
   });
 
   test('should move a column one place to the right on the right arrow', async () => {
-    render(<TestApp at={orderTheRows}/>);
+    render(<TestApp at={menuAddress}/>);
     await filled();
 
     await aggregations.moveColumnByKey('trades', '{ArrowRight}');
@@ -102,19 +102,19 @@ describe('the ordering of the rows, as the address holds it on the part Order th
   });
 
   test('should keep a chosen ordering in the address', async () => {
-    render(<TestApp at={orderTheRows}/>);
+    render(<TestApp at={menuAddress}/>);
     await filled();
 
     await aggregations.sort('volume', 'descending');
 
-    expect(await appAddress.movedOnFrom(orderTheRows)).toBe(byVolume);
+    expect(await appAddress.movedOnFrom(menuAddress)).toBe(byVolume);
   });
 
   test('should give back the trader’s rows when the reader goes back past an ordering', async () => {
-    render(<TestApp at={orderTheRows} cameFrom={theTables}/>);
+    render(<TestApp at={menuAddress} cameFrom={tablesAddress}/>);
     await filled();
     await aggregations.sort('volume', 'descending');
-    await appAddress.movedOnFrom(orderTheRows);
+    await appAddress.movedOnFrom(menuAddress);
     expect(aggregations.lookbacks()).toEqual(mostVolumeFirst);
 
     await appAddress.back();
@@ -124,21 +124,21 @@ describe('the ordering of the rows, as the address holds it on the part Order th
   });
 
   test('should write nothing when the reader resets a table no measure orders', async () => {
-    render(<TestApp at={orderTheRows} cameFrom={theTables}/>);
+    render(<TestApp at={menuAddress} cameFrom={tablesAddress}/>);
     await filled();
     await aggregations.resetTheSort('volume');
     await aggregations.sort('trades', 'descending');
     await waitFor(() => expect(appAddress.shown()).toBe(byTrades));
     await appAddress.back();
-    await waitFor(() => expect(appAddress.shown()).toBe(orderTheRows));
+    await waitFor(() => expect(appAddress.shown()).toBe(menuAddress));
 
     await appAddress.back();
 
-    expect(await appAddress.movedOnFrom(orderTheRows)).toBe(theTables);
+    expect(await appAddress.movedOnFrom(menuAddress)).toBe(tablesAddress);
   });
 
   test('should write nothing when the reader chooses the direction showing again', async () => {
-    render(<TestApp at={orderTheRows} cameFrom={theTables}/>);
+    render(<TestApp at={menuAddress} cameFrom={tablesAddress}/>);
     await filled();
     await aggregations.sort('volume', 'descending');
     await waitFor(() => expect(appAddress.shown()).toBe(byVolume));
@@ -150,7 +150,7 @@ describe('the ordering of the rows, as the address holds it on the part Order th
 
     await appAddress.back();
 
-    expect(await appAddress.movedOnFrom(byVolume)).toBe(orderTheRows);
+    expect(await appAddress.movedOnFrom(byVolume)).toBe(menuAddress);
   });
 
   test('should trade the ordering for the rows as they now stand when a row moves by its grip', async () => {
@@ -160,11 +160,11 @@ describe('the ordering of the rows, as the address holds it on the part Order th
     await aggregations.moveRowByKey(1, '{ArrowDown}');
 
     expect(await appAddress.movedOnFrom(byVolume))
-      .toBe(`${orderTheRows}&demos-rows=session,hour,fifteen-minutes,five-minutes,minute`);
+      .toBe(`${menuAddress}&demos-rows=session,hour,fifteen-minutes,five-minutes,minute`);
   });
 
   test('should open a copied link in the order the reader left the rows, ordered by no measure', async () => {
-    render(<TestApp at={`${orderTheRows}&demos-rows=session,hour,fifteen-minutes,five-minutes,minute`}/>);
+    render(<TestApp at={`${menuAddress}&demos-rows=session,hour,fifteen-minutes,five-minutes,minute`}/>);
 
     await filled();
 
@@ -174,7 +174,7 @@ describe('the ordering of the rows, as the address holds it on the part Order th
 
   test('should keep its ordering, and write nothing, when a row is lifted and let go where it was', async () => {
     const feed = await standInFeed.listens();
-    render(<TestApp at={byVolume} cameFrom={theTables} feed={feed}/>);
+    render(<TestApp at={byVolume} cameFrom={tablesAddress} feed={feed}/>);
     await standInFeed.waitsForASubscriber(feed);
     await filled();
     const hand = aggregations.handOnGrip(1);
@@ -198,7 +198,7 @@ describe('the ordering of the rows, as the address holds it on the part Order th
 
     await aggregations.resetTheSort('volume');
 
-    expect(await appAddress.movedOnFrom(byVolume)).toBe(orderTheRows);
+    expect(await appAddress.movedOnFrom(byVolume)).toBe(menuAddress);
   });
 
   test('should order the rows by the address when the reader comes from a part whose table no measure orders', async () => {

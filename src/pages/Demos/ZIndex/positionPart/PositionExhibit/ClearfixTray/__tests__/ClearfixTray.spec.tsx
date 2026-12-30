@@ -6,13 +6,13 @@ import {explanation} from '@pages/Demos/tutorial/__test_support';
 import {clearfixTray} from '@pages/Demos/ZIndex/positionPart/PositionExhibit/ClearfixTray/__test_support/clearfixTray';
 import {positionExhibit} from '@pages/Demos/ZIndex/positionPart/PositionExhibit/__test_support/positionExhibit';
 
-const howPosition = 'z-index/how-position-places-a-box';
+const positionPath = 'z-index/how-position-places-a-box';
 const title = 'How position places a box';
 
 describe('the clearfix tray, in where Second goes', () => {
   test('should say once, under both its listings, that they were written for the page while Second is in the flow',
     async () => {
-      render(<TestApp at={demosAt(howPosition, '?demos-second-position=absolute&demos-clearfix=in-the-flow')}/>);
+      render(<TestApp at={demosAt(positionPath, '?demos-second-position=absolute&demos-clearfix=in-the-flow')}/>);
       await explanation.part(title);
 
       expect(clearfixTray.listingsRead()).toEqual([
@@ -23,7 +23,7 @@ describe('the clearfix tray, in where Second goes', () => {
 
   test('should say its markup was written for the page, above the style sheet taken from the site, once Second floats',
     async () => {
-      render(<TestApp at={demosAt(howPosition, '?demos-second-position=absolute&demos-clearfix=float')}/>);
+      render(<TestApp at={demosAt(positionPath, '?demos-second-position=absolute&demos-clearfix=float')}/>);
       await explanation.part(title);
 
       expect(clearfixTray.listingsRead()).toEqual([
@@ -33,7 +33,7 @@ describe('the clearfix tray, in where Second goes', () => {
     });
 
   test('should mark the sample once the reader steps to float, where nothing was marked before', async () => {
-    render(<TestApp at={demosAt(howPosition, '?demos-second-position=absolute&demos-clearfix=in-the-flow')}/>);
+    render(<TestApp at={demosAt(positionPath, '?demos-second-position=absolute&demos-clearfix=in-the-flow')}/>);
     await explanation.part(title);
     expect(clearfixTray.marks()).toHaveLength(0);
 
@@ -43,7 +43,7 @@ describe('the clearfix tray, in where Second goes', () => {
   });
 
   test('should mark another part of the sample once the reader steps on to the clearfix', async () => {
-    render(<TestApp at={demosAt(howPosition, '?demos-second-position=absolute&demos-clearfix=float')}/>);
+    render(<TestApp at={demosAt(positionPath, '?demos-second-position=absolute&demos-clearfix=float')}/>);
     await explanation.part(title);
     const atFloat = clearfixTray.markedWords();
 
@@ -55,7 +55,7 @@ describe('the clearfix tray, in where Second goes', () => {
   });
 
   test('should mark another part of the sample once the reader steps on to what we have now', async () => {
-    render(<TestApp at={demosAt(howPosition, '?demos-second-position=absolute&demos-clearfix=the-clearfix')}/>);
+    render(<TestApp at={demosAt(positionPath, '?demos-second-position=absolute&demos-clearfix=the-clearfix')}/>);
     await explanation.part(title);
     const atTheClearfix = clearfixTray.markedWords();
 
@@ -67,7 +67,7 @@ describe('the clearfix tray, in where Second goes', () => {
   });
 
   test('a tray saved with the old name for its step opens at that step, and reads with the new name', async () => {
-    render(<TestApp at={demosAt(howPosition, '?demos-second-position=absolute&clearfix=float')}/>);
+    render(<TestApp at={demosAt(positionPath, '?demos-second-position=absolute&clearfix=float')}/>);
 
     await waitFor(() => expect(appAddress.search()).toHaveTextContent(/^\?demos-second-position=absolute&demos-clearfix=float$/));
     await explanation.part(title);
@@ -75,14 +75,14 @@ describe('the clearfix tray, in where Second goes', () => {
   });
 
   test('should open at the step a copied address names', async () => {
-    render(<TestApp at={demosAt(howPosition, '?demos-second-position=absolute&demos-clearfix=the-clearfix')}/>);
+    render(<TestApp at={demosAt(positionPath, '?demos-second-position=absolute&demos-clearfix=the-clearfix')}/>);
     await explanation.part(title);
 
     expect(clearfixTray.step('3 · The clearfix')).toBeChecked();
   });
 
   test('should be as the reader left it when Second comes back to absolute', async () => {
-    render(<TestApp at={demosAt(howPosition, '?demos-second-position=absolute&demos-clearfix=float')}/>);
+    render(<TestApp at={demosAt(positionPath, '?demos-second-position=absolute&demos-clearfix=float')}/>);
     await explanation.part(title);
     await positionExhibit.choose('static');
 
@@ -92,7 +92,7 @@ describe('the clearfix tray, in where Second goes', () => {
   });
 
   test('should be offered, with its question, once Second is absolute', async () => {
-    render(<TestApp at={demosAt(howPosition)}/>);
+    render(<TestApp at={demosAt(positionPath)}/>);
     await explanation.part(title);
 
     await positionExhibit.choose('absolute');
@@ -102,7 +102,7 @@ describe('the clearfix tray, in where Second goes', () => {
   });
 
   test('should not be offered once Second is at any other position', async () => {
-    render(<TestApp at={demosAt(howPosition, '?demos-second-position=absolute')}/>);
+    render(<TestApp at={demosAt(positionPath, '?demos-second-position=absolute')}/>);
     await explanation.part(title);
 
     await positionExhibit.choose('sticky');
@@ -111,7 +111,7 @@ describe('the clearfix tray, in where Second goes', () => {
   });
 
   test('should say the parent collapses to a line once its children float', async () => {
-    render(<TestApp at={demosAt(howPosition, '?demos-second-position=absolute&demos-clearfix=in-the-flow')}/>);
+    render(<TestApp at={demosAt(positionPath, '?demos-second-position=absolute&demos-clearfix=in-the-flow')}/>);
     await explanation.part(title);
     expect(clearfixTray.whatTheParentDid()).toHaveTextContent(/^The parent wraps First and Second\.$/);
 
@@ -122,7 +122,7 @@ describe('the clearfix tray, in where Second goes', () => {
   });
 
   test('should say the parent holds its floats again once the reader steps to the clearfix', async () => {
-    render(<TestApp at={demosAt(howPosition, '?demos-second-position=absolute&demos-clearfix=float')}/>);
+    render(<TestApp at={demosAt(positionPath, '?demos-second-position=absolute&demos-clearfix=float')}/>);
     await explanation.part(title);
 
     await clearfixTray.stepsTo('3 · The clearfix');
@@ -132,7 +132,7 @@ describe('the clearfix tray, in where Second goes', () => {
   });
 
   test('should say the parent still holds its floats once the reader steps to what we have now', async () => {
-    render(<TestApp at={demosAt(howPosition, '?demos-second-position=absolute&demos-clearfix=the-clearfix')}/>);
+    render(<TestApp at={demosAt(positionPath, '?demos-second-position=absolute&demos-clearfix=the-clearfix')}/>);
     await explanation.part(title);
 
     await clearfixTray.stepsTo('4 · What we have now');
@@ -141,7 +141,7 @@ describe('the clearfix tray, in where Second goes', () => {
   });
 
   test('should close from the control that opened it, and leave the focus there', async () => {
-    render(<TestApp at={demosAt(howPosition, '?demos-second-position=absolute')}/>);
+    render(<TestApp at={demosAt(positionPath, '?demos-second-position=absolute')}/>);
     await explanation.part(title);
     await clearfixTray.opens();
     await waitFor(() => expect(clearfixTray.steps()).toBeVisible());

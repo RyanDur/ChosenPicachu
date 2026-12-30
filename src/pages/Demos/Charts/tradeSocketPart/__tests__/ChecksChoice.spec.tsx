@@ -5,7 +5,7 @@ import {chartPageAt, demosPage} from '@pages/Demos/__test_support';
 import {listings} from '@pages/Demos/tutorial/__test_support';
 import {tradeSocketPart} from '../__test_support/tradeSocketPart';
 
-const theSocketPage = chartPageAt('open-a-socket');
+const socketPage = chartPageAt('open-a-socket');
 const writtenAlone = chartPageAt('open-a-socket', '?demos-checks=typescript-alone');
 
 beforeEach(() => {
@@ -18,7 +18,7 @@ afterEach(() => {
 
 describe('the three checks, written with TypeScript alone', () => {
   test('choosing them is kept in the address', async () => {
-    render(<TestApp at={theSocketPage}/>);
+    render(<TestApp at={socketPage}/>);
 
     await tradeSocketPart.chooseChecks('with TypeScript alone');
 

@@ -17,7 +17,7 @@ import {tableShape} from '../../../frame/__test_support';
 
 const now = 1700000000000;
 
-const theLiveTableStreaming = async (environment: {tradeHistory?: string} = {}) => {
+const liveTableStreaming = async (environment: {tradeHistory?: string} = {}) => {
   const feed = await standInFeed.listens();
   render(<TestApp at="/" feed={feed} environment={environment}><LiveMarket><LiveTableBuild/></LiveMarket></TestApp>);
   await standInFeed.waitsForASubscriber(feed);
@@ -27,7 +27,7 @@ const theLiveTableStreaming = async (environment: {tradeHistory?: string} = {}) 
 describe('the live table', () => {
   test('stands in a region named for it', async () => {
     standInTradeHistory.answers([]);
-    await theLiveTableStreaming();
+    await liveTableStreaming();
 
     expect(stillTable.inTheLiveRegion())
       .toBeInTheDocument();
@@ -35,7 +35,7 @@ describe('the live table', () => {
 
   test('waits, with a dash in each cell, until the recent past arrives', async () => {
     standInTradeHistory.keepsQuiet();
-    await theLiveTableStreaming();
+    await liveTableStreaming();
 
     expect(stillTable.drawn()).toHaveAttribute('aria-busy', 'true');
     expect(stillTable.numbersOf('this hour')).toEqual(['—', '—', '—', '—', '—', '—']);
@@ -43,7 +43,7 @@ describe('the live table', () => {
 
   test('its numbers change as trades arrive', async () => {
     standInTradeHistory.answers([]);
-    const feed = await theLiveTableStreaming();
+    const feed = await liveTableStreaming();
     await waitFor(() => expect(stillTable.drawn()).toHaveAttribute('aria-busy', 'false'));
 
     standInFeed.broadcast(feed, [feedFrames.trade(50001, now, '0.10', 'bought')]);
@@ -54,7 +54,7 @@ describe('the live table', () => {
 
   test('tells a screen reader which way the newest trade moved a number', async () => {
     standInTradeHistory.answers([]);
-    const feed = await theLiveTableStreaming();
+    const feed = await liveTableStreaming();
     standInFeed.broadcast(feed, [feedFrames.trade(50001, now - 1000, '0.10', 'bought')]);
     await waitFor(() => expect(tickedCell.numberIn(stillTable.numberAt('this minute', 'trades'))).toBe('1'));
 
@@ -65,7 +65,7 @@ describe('the live table', () => {
 
   test('after the market refuses the recent past, counts only the trades that stream in', async () => {
     standInTradeHistory.refuses();
-    const feed = await theLiveTableStreaming();
+    const feed = await liveTableStreaming();
     await waitFor(() => expect(stillTable.drawn()).toHaveAttribute('aria-busy', 'false'));
 
     standInFeed.broadcast(feed, [feedFrames.trade(50001, now, '0.10', 'bought')]);
@@ -75,7 +75,7 @@ describe('the live table', () => {
   });
 
   test('with no recent past to ask, counts the trades that stream in without waiting', async () => {
-    const feed = await theLiveTableStreaming({tradeHistory: ''});
+    const feed = await liveTableStreaming({tradeHistory: ''});
 
     standInFeed.broadcast(feed, [feedFrames.trade(50001, now, '0.10', 'bought')]);
 
@@ -99,7 +99,7 @@ describe('the live table', () => {
 
   test('in React, tells a hang-up once, in the banner, and not under the table', async () => {
     standInTradeHistory.answers([]);
-    const feed = await theLiveTableStreaming();
+    const feed = await liveTableStreaming();
 
     standInFeed.hangUp(feed);
 
@@ -134,7 +134,7 @@ describe('the live table', () => {
 
   test('holds no grip, no menu and no handle', async () => {
     standInTradeHistory.answers([]);
-    await theLiveTableStreaming();
+    await liveTableStreaming();
 
     expect(stillTable.controls()).toEqual([]);
   });

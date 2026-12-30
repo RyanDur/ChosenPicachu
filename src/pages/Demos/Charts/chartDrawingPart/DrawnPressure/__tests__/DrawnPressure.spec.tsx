@@ -4,36 +4,36 @@ import {demosAt} from '@pages/Demos/__test_support';
 import {drawnPressure} from '../__test_support/drawnPressure';
 import {repository} from '@navigation';
 
-const thePressurePage = demosAt('charts', '?demos-builds=pressure');
+const pressurePage = demosAt('charts', '?demos-builds=pressure');
 
 describe('drawing the pressure', () => {
   test('should keep what the script does out of what a screen reader announces', async () => {
-    render(<TestApp at={thePressurePage}/>);
+    render(<TestApp at={pressurePage}/>);
 
     expect(await drawnPressure.script()).not.toHaveRole('status');
   });
 
   test('should open the part with the need the pressure answers', async () => {
-    render(<TestApp at={thePressurePage}/>);
+    render(<TestApp at={pressurePage}/>);
 
     expect(await drawnPressure.opening()).toHaveTextContent(
       /^The trader can see who is driving the move, so that a push and a retreat stop looking alike\.$/);
   });
 
   test('should name the drawing by its size', async () => {
-    render(<TestApp at={thePressurePage}/>);
+    render(<TestApp at={pressurePage}/>);
 
     expect(await drawnPressure.drawingCaption()).toHaveTextContent(/^The drawing · 240 across, 104 down$/);
   });
 
   test('should list what each of the four buckets bought and sold beside the buttons', async () => {
-    render(<TestApp at={thePressurePage}/>);
+    render(<TestApp at={pressurePage}/>);
 
     expect(await drawnPressure.listed()).toHaveTextContent(/^bought, sold: 6 3 \| 2 5 \| 8 2 \| 3 4$/);
   });
 
   test('should add the next bucket to the list', async () => {
-    render(<TestApp at={thePressurePage}/>);
+    render(<TestApp at={pressurePage}/>);
 
     await drawnPressure.addTheNextBucket();
 
@@ -41,7 +41,7 @@ describe('drawing the pressure', () => {
   });
 
   test('should list the four buckets again once the reader starts again', async () => {
-    render(<TestApp at={thePressurePage}/>);
+    render(<TestApp at={pressurePage}/>);
     await drawnPressure.addTheNextBucket();
 
     await drawnPressure.startAgain();
@@ -50,27 +50,27 @@ describe('drawing the pressure', () => {
   });
 
   test('should say over the drawing that bought is above the line, and the tallest side', async () => {
-    render(<TestApp at={thePressurePage}/>);
+    render(<TestApp at={pressurePage}/>);
 
     expect(await drawnPressure.aboveTheLine()).toHaveTextContent(
       /^above the line: bought\. The tallest side is 8 bitcoin\.$/);
   });
 
   test('should say under the drawing that sold is below the line', async () => {
-    render(<TestApp at={thePressurePage}/>);
+    render(<TestApp at={pressurePage}/>);
 
     expect(await drawnPressure.belowTheLine()).toHaveTextContent(/^below the line: sold\.$/);
   });
 
   test('should say the tallest side reaches half the height', async () => {
-    render(<TestApp at={thePressurePage}/>);
+    render(<TestApp at={pressurePage}/>);
 
     expect(await drawnPressure.result()).toHaveTextContent(
       /^The tallest side is 8 bitcoin, and it reaches half the height\.$/);
   });
 
   test('should rescale to the heavier side once the next bucket sells more', async () => {
-    render(<TestApp at={thePressurePage}/>);
+    render(<TestApp at={pressurePage}/>);
 
     await drawnPressure.addTheNextBucket();
 
@@ -78,7 +78,7 @@ describe('drawing the pressure', () => {
   });
 
   test('should link the working code on the site', async () => {
-    render(<TestApp at={thePressurePage}/>);
+    render(<TestApp at={pressurePage}/>);
 
     expect(await drawnPressure.workingCode()).toEqual([
       ['Pressure/pressureShapes.ts', repository.file('src/pages/Demos/Charts/Pressure/pressureShapes.ts')],
@@ -87,7 +87,7 @@ describe('drawing the pressure', () => {
   });
 
   test('should show the HTML that draws the pressure, found by its heading', async () => {
-    render(<TestApp at={thePressurePage}/>);
+    render(<TestApp at={pressurePage}/>);
 
     expect(await drawnPressure.htmlListing()).toBeInTheDocument();
   });

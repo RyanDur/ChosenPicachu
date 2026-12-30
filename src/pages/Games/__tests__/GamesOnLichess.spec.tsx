@@ -24,15 +24,15 @@ const local: KeptGame = {
   moves: [{from: 'e2', to: 'e4'}, {from: 'e7', to: 'e5'}, {from: 'd2', to: 'd4'}]
 };
 
-const afterOneMove = 'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1';
+const oneMoveFen = 'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1';
 
-const afterTwoMoves = 'rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2';
+const twoMoveFen = 'rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2';
 
 const endedAfterTwoMoves = 'rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 1';
 
 const hiddenSaid = 'Lichess hides the board in blindfold mode, so some games in progress may be missing here.';
 
-const aBrowserHolding = (...games: readonly KeptGame[]): FreshBrowser => {
+const browserHolding = (...games: readonly KeptGame[]): FreshBrowser => {
   const browser = signIn.siteBrowser();
   games.forEach(game => keptGames.writeTo(browser.tab(), game));
   return browser;
@@ -59,8 +59,8 @@ const signsOutAndBackInBeforeLichessAnswers = async (browser: FreshBrowser): Pro
 };
 
 const playsOnInAnotherTabOnceLichessHasListedTheGame = async (): Promise<void> => {
-  const browser = aBrowserHolding(kept);
-  listedGames.areAt(lichess, {going: [listedGames.going({id: kept.id, fen: afterTwoMoves})]});
+  const browser = browserHolding(kept);
+  listedGames.areAt(lichess, {going: [listedGames.going({id: kept.id, fen: twoMoveFen})]});
   opensTheDashboard(browser);
   await chessDashboard.diagramSaid('The board after 2 moves');
   keptGames.writeTo(browser.tab(), {...kept, moves: local.moves, lastPlayed: Date.now()});
@@ -71,7 +71,7 @@ const firstCard = () => chessDashboard.firstOf('Your boards');
 
 describe('a player’s games on Lichess', () => {
   test('should be listed in a browser that keeps none of them', async () => {
-    listedGames.areAt(lichess, {going: [listedGames.going({level: 6, side: 'black', fen: afterOneMove})]});
+    listedGames.areAt(lichess, {going: [listedGames.going({level: 6, side: 'black', fen: oneMoveFen})]});
 
     opensTheDashboard();
 
@@ -82,7 +82,7 @@ describe('a player’s games on Lichess', () => {
   });
 
   test('should say whose move it is when it is the computer’s', async () => {
-    listedGames.areAt(lichess, {going: [listedGames.going({side: 'white', fen: afterOneMove})]});
+    listedGames.areAt(lichess, {going: [listedGames.going({side: 'white', fen: oneMoveFen})]});
 
     opensTheDashboard();
 
@@ -90,7 +90,7 @@ describe('a player’s games on Lichess', () => {
   });
 
   test('should name the person they are against', async () => {
-    listedGames.areAt(lichess, {going: [listedGames.goingAgainstAPerson({side: 'white', fen: afterOneMove})]});
+    listedGames.areAt(lichess, {going: [listedGames.goingAgainstAPerson({side: 'white', fen: oneMoveFen})]});
 
     opensTheDashboard();
 
@@ -131,9 +131,9 @@ describe('a player’s games on Lichess', () => {
   });
 
   test('should be drawn as Lichess has it when this browser keeps it too', async () => {
-    listedGames.areAt(lichess, {going: [listedGames.going({id: kept.id, fen: afterTwoMoves})]});
+    listedGames.areAt(lichess, {going: [listedGames.going({id: kept.id, fen: twoMoveFen})]});
 
-    opensTheDashboard(aBrowserHolding(kept));
+    opensTheDashboard(browserHolding(kept));
 
     await chessDashboard.diagramSaid('The board after 2 moves');
     expect(await chessDashboard.diagrams('Your boards')).toEqual(['The board after 2 moves']);
@@ -147,9 +147,9 @@ describe('a player’s games on Lichess', () => {
   });
 
   test('should show a move another tab played while Lichess was asked', async () => {
-    const browser = aBrowserHolding(kept);
+    const browser = browserHolding(kept);
     const {sent, lets} = listedGames.areHeldAt(lichess, {going: [
-      listedGames.going({id: kept.id, fen: afterTwoMoves}), listedGames.going({id: 'another1', fen: afterOneMove})
+      listedGames.going({id: kept.id, fen: twoMoveFen}), listedGames.going({id: 'another1', fen: oneMoveFen})
     ]});
     opensTheDashboard(browser);
     await waitFor(() => expect(sent).toHaveLength(1));
@@ -162,7 +162,7 @@ describe('a player’s games on Lichess', () => {
   });
 
   test('should offer no Remove on a game another tab started once Lichess has answered', async () => {
-    const browser = aBrowserHolding(local);
+    const browser = browserHolding(local);
     listedGames.areAt(lichess, {});
     opensTheDashboard(browser);
     await waitFor(() => expect(chessDashboard.heard()).not.toContain('Asking Lichess for your games.'));
@@ -176,9 +176,9 @@ describe('a player’s games on Lichess', () => {
   });
 
   test('should move to the finished games when another tab ends it', async () => {
-    const browser = aBrowserHolding(kept);
+    const browser = browserHolding(kept);
     listedGames.areAt(lichess, {going: [
-      listedGames.going({id: kept.id, fen: afterTwoMoves}), listedGames.going({id: 'another1', fen: afterOneMove})
+      listedGames.going({id: kept.id, fen: twoMoveFen}), listedGames.going({id: 'another1', fen: oneMoveFen})
     ]});
     opensTheDashboard(browser);
     await chessDashboard.diagramSaid('The board after 2 moves');
@@ -201,9 +201,9 @@ describe('a player’s games on Lichess', () => {
   });
 
   test('should offer no Remove', async () => {
-    listedGames.areAt(lichess, {going: [listedGames.going({id: kept.id, fen: afterTwoMoves})]});
+    listedGames.areAt(lichess, {going: [listedGames.going({id: kept.id, fen: twoMoveFen})]});
 
-    opensTheDashboard(aBrowserHolding(kept));
+    opensTheDashboard(browserHolding(kept));
 
     await chessDashboard.diagramSaid('The board after 2 moves');
     expect(chessDashboard.removeOf(await firstCard())).toBeNull();
@@ -212,16 +212,16 @@ describe('a player’s games on Lichess', () => {
   test('should leave Remove on a kept game Lichess no longer lists', async () => {
     listedGames.areAt(lichess, {finished: [listedGames.finished({id: 'iet0Heir'})]});
 
-    opensTheDashboard(aBrowserHolding(kept));
+    opensTheDashboard(browserHolding(kept));
 
     await chessDashboard.diagramSaid('The board after 1 move');
     expect(chessDashboard.removeOf(await firstCard())).toBeVisible();
   });
 
   test('should show the kept copy while Lichess is asked', async () => {
-    listedGames.areHeldAt(lichess, {going: [listedGames.going({id: kept.id, fen: afterTwoMoves})]});
+    listedGames.areHeldAt(lichess, {going: [listedGames.going({id: kept.id, fen: twoMoveFen})]});
 
-    opensTheDashboard(aBrowserHolding(kept));
+    opensTheDashboard(browserHolding(kept));
 
     expect(await chessDashboard.diagrams('Your boards')).toEqual(['A board set up for a new game']);
     expect(await chessDashboard.says('Asking Lichess for your games.')).toBeVisible();
@@ -230,7 +230,7 @@ describe('a player’s games on Lichess', () => {
   test('should offer no Remove while Lichess is asked whether it lists the game', async () => {
     const {sent} = listedGames.areHeldAt(lichess, {});
 
-    opensTheDashboard(aBrowserHolding(kept));
+    opensTheDashboard(browserHolding(kept));
 
     await waitFor(() => expect(sent).toHaveLength(1));
     expect(chessDashboard.removeOf(await firstCard())).toBeNull();
@@ -239,7 +239,7 @@ describe('a player’s games on Lichess', () => {
   test('should leave Remove on a game for two players while Lichess is asked', async () => {
     const {sent} = listedGames.areHeldAt(lichess, {});
 
-    opensTheDashboard(aBrowserHolding(local));
+    opensTheDashboard(browserHolding(local));
 
     await waitFor(() => expect(sent).toHaveLength(1));
     expect(chessDashboard.removeOf(await firstCard())).toBeVisible();
@@ -248,13 +248,13 @@ describe('a player’s games on Lichess', () => {
   test('should offer Remove on a kept game once Lichess has not answered', async () => {
     listedGames.areRefusedAt(lichess, 500);
 
-    opensTheDashboard(aBrowserHolding(kept));
+    opensTheDashboard(browserHolding(kept));
 
     expect(await chessDashboard.removeOffered(await firstCard())).toBeVisible();
   });
 
   test('should offer Remove again to a player who signs in after Lichess ended their sign-in', async () => {
-    const browser = aBrowserHolding(kept);
+    const browser = browserHolding(kept);
     listedGames.areRefusedAt(lichess, 401);
     opensTheDashboard(browser);
     await signIn.opener();
@@ -268,7 +268,7 @@ describe('a player’s games on Lichess', () => {
   test('should leave Remove on an anonymous game while Lichess is asked', async () => {
     const {sent} = listedGames.areHeldAt(lichess, {});
 
-    opensTheDashboard(aBrowserHolding({...kept, owner: undefined}));
+    opensTheDashboard(browserHolding({...kept, owner: undefined}));
 
     await waitFor(() => expect(sent).toHaveLength(1));
     const [card] = await chessDashboard.cards('Anonymous boards on this browser');
@@ -278,7 +278,7 @@ describe('a player’s games on Lichess', () => {
   test('should leave Remove on an anonymous copy of a game Lichess lists', async () => {
     listedGames.areAt(lichess, {going: [listedGames.going({id: kept.id})]});
 
-    opensTheDashboard(aBrowserHolding({...kept, owner: undefined}));
+    opensTheDashboard(browserHolding({...kept, owner: undefined}));
 
     await firstCard();
     const [card] = await chessDashboard.cards('Anonymous boards on this browser');
@@ -287,7 +287,7 @@ describe('a player’s games on Lichess', () => {
 
   test('should ask about removing on the anonymous copy alone', async () => {
     listedGames.areAt(lichess, {going: [listedGames.going({id: kept.id})]});
-    opensTheDashboard(aBrowserHolding({...kept, owner: undefined}));
+    opensTheDashboard(browserHolding({...kept, owner: undefined}));
     await firstCard();
     const [card] = await chessDashboard.cards('Anonymous boards on this browser');
 
@@ -301,7 +301,7 @@ describe('a player’s games on Lichess', () => {
     const {sent} = listedGames.areHeldAt(lichess, {});
     const streams = lichessGame.streamsAt(lichess);
     const sending = lichessGame.movesAt(lichess);
-    opensTheDashboard(aBrowserHolding(kept));
+    opensTheDashboard(browserHolding(kept));
     await waitFor(() => expect(sent).toHaveLength(1));
     await chessDashboard.continues(await firstCard());
     (await streams.live()).sends(lichessGame.full(''));
@@ -314,7 +314,7 @@ describe('a player’s games on Lichess', () => {
 
   test('should keep the focus on a link whose card Lichess’s answer moves down', async () => {
     const {sent, lets} = listedGames.areHeldAt(lichess, {going: [listedGames.going({id: kept.id})]});
-    opensTheDashboard(aBrowserHolding({...local, lastPlayed: 9}, kept));
+    opensTheDashboard(browserHolding({...local, lastPlayed: 9}, kept));
     await waitFor(() => expect(sent).toHaveLength(1));
     chessDashboard.continueOf(await firstCard()).focus();
 
@@ -326,8 +326,8 @@ describe('a player’s games on Lichess', () => {
   });
 
   test('should keep the focus on the link when Lichess’s answer replaces the kept copy', async () => {
-    const {lets} = listedGames.areHeldAt(lichess, {going: [listedGames.going({id: kept.id, fen: afterTwoMoves})]});
-    opensTheDashboard(aBrowserHolding(kept));
+    const {lets} = listedGames.areHeldAt(lichess, {going: [listedGames.going({id: kept.id, fen: twoMoveFen})]});
+    opensTheDashboard(browserHolding(kept));
     chessDashboard.continueOf(await firstCard()).focus();
 
     lets.answer();
@@ -338,10 +338,10 @@ describe('a player’s games on Lichess', () => {
 
   test('should come in Lichess’s order while they are going, before the games of two players here', async () => {
     listedGames.areAt(lichess, {going: [
-      listedGames.going({id: 'urgent01', fen: afterTwoMoves}), listedGames.going({id: 'anytime1', fen: afterOneMove})
+      listedGames.going({id: 'urgent01', fen: twoMoveFen}), listedGames.going({id: 'anytime1', fen: oneMoveFen})
     ]});
 
-    opensTheDashboard(aBrowserHolding(local));
+    opensTheDashboard(browserHolding(local));
 
     await chessDashboard.diagramSaid('The board after 1 move');
     expect(await chessDashboard.diagrams('Your boards'))
@@ -354,7 +354,7 @@ describe('a player’s games on Lichess', () => {
       listedGames.finished({id: 'oldest01', lastMoveAt: 1})
     ]});
 
-    opensTheDashboard(aBrowserHolding({...local, ending: {type: 'drawn'}}));
+    opensTheDashboard(browserHolding({...local, ending: {type: 'drawn'}}));
 
     await chessDashboard.diagramSaid('The board after 1 move');
     expect(await chessDashboard.diagrams('Your boards'))
@@ -423,7 +423,7 @@ describe('a player’s games on Lichess', () => {
   });
 
   test('should be asked for, and said to be, when the same player signs out and back in', async () => {
-    const browser = aBrowserHolding(kept);
+    const browser = browserHolding(kept);
     listedGames.areAt(lichess, {});
     opensTheDashboard(browser);
     await chessDashboard.removeOffered(await firstCard());
@@ -496,7 +496,7 @@ describe('the clock of a game on Lichess', () => {
   const tagsOfTheFirst = () => chessDashboard.tagsOfTheFirst('Your boards');
 
   test('should say how much time the player has left when it is their move', async () => {
-    listedGames.areAt(lichess, {going: [listedGames.going({fen: afterTwoMoves, speed: 'rapid', secondsLeft: 600})]});
+    listedGames.areAt(lichess, {going: [listedGames.going({fen: twoMoveFen, speed: 'rapid', secondsLeft: 600})]});
 
     opensTheDashboard();
 
@@ -504,7 +504,7 @@ describe('the clock of a game on Lichess', () => {
   });
 
   test('should say no time while the computer is to move', async () => {
-    listedGames.areAt(lichess, {going: [listedGames.going({fen: afterOneMove, speed: 'rapid', secondsLeft: 600})]});
+    listedGames.areAt(lichess, {going: [listedGames.going({fen: oneMoveFen, speed: 'rapid', secondsLeft: 600})]});
 
     opensTheDashboard();
 
@@ -513,10 +513,10 @@ describe('the clock of a game on Lichess', () => {
 
   test('should say no time while the computer is to move, though this browser kept some', async () => {
     listedGames.areAt(lichess, {
-      going: [listedGames.going({id: kept.id, fen: afterOneMove, speed: 'rapid', secondsLeft: 420})]
+      going: [listedGames.going({id: kept.id, fen: oneMoveFen, speed: 'rapid', secondsLeft: 420})]
     });
 
-    opensTheDashboard(aBrowserHolding({...tenMinutesKept, timeLeft: {white: 599_000, black: 599_000}}));
+    opensTheDashboard(browserHolding({...tenMinutesKept, timeLeft: {white: 599_000, black: 599_000}}));
 
     await chessDashboard.diagramSaid('The board after 1 move');
     expect(chessDashboard.linkOf(await firstCard())).toHaveAccessibleDescription('Computer to move 1 move played.');
@@ -532,10 +532,10 @@ describe('the clock of a game on Lichess', () => {
 
   test('should say the clock it started with when this browser keeps the game', async () => {
     listedGames.areAt(lichess, {
-      going: [listedGames.going({id: kept.id, fen: afterTwoMoves, speed: 'rapid', secondsLeft: 420})]
+      going: [listedGames.going({id: kept.id, fen: twoMoveFen, speed: 'rapid', secondsLeft: 420})]
     });
 
-    opensTheDashboard(aBrowserHolding(tenMinutesKept));
+    opensTheDashboard(browserHolding(tenMinutesKept));
 
     await chessDashboard.diagramSaid('The board after 2 moves');
     expect(await tagsOfTheFirst()).toEqual(['computer, level 3', 'white', '10 minutes each']);
@@ -543,17 +543,17 @@ describe('the clock of a game on Lichess', () => {
 
   test('should say the time Lichess gives, not the time this browser kept', async () => {
     listedGames.areAt(lichess, {
-      going: [listedGames.going({id: kept.id, fen: afterTwoMoves, speed: 'rapid', secondsLeft: 420})]
+      going: [listedGames.going({id: kept.id, fen: twoMoveFen, speed: 'rapid', secondsLeft: 420})]
     });
 
-    opensTheDashboard(aBrowserHolding({...tenMinutesKept, timeLeft: {white: 599_000, black: 599_000}}));
+    opensTheDashboard(browserHolding({...tenMinutesKept, timeLeft: {white: 599_000, black: 599_000}}));
 
     await chessDashboard.diagramSaid('The board after 2 moves');
     expect(await timeOfTheFirst()).toBe('07:00 left');
   });
 
   test('should say how many days are left for the move', async () => {
-    listedGames.areAt(lichess, {going: [listedGames.going({fen: afterTwoMoves, secondsLeft: 48 * secondsInHour})]});
+    listedGames.areAt(lichess, {going: [listedGames.going({fen: twoMoveFen, secondsLeft: 48 * secondsInHour})]});
 
     opensTheDashboard();
 
@@ -561,7 +561,7 @@ describe('the clock of a game on Lichess', () => {
   });
 
   test('should say two days for the move when there is an hour less', async () => {
-    listedGames.areAt(lichess, {going: [listedGames.going({fen: afterTwoMoves, secondsLeft: 47 * secondsInHour})]});
+    listedGames.areAt(lichess, {going: [listedGames.going({fen: twoMoveFen, secondsLeft: 47 * secondsInHour})]});
 
     opensTheDashboard();
 
@@ -569,7 +569,7 @@ describe('the clock of a game on Lichess', () => {
   });
 
   test('should say one day for the move when there is an hour more', async () => {
-    listedGames.areAt(lichess, {going: [listedGames.going({fen: afterTwoMoves, secondsLeft: 25 * secondsInHour})]});
+    listedGames.areAt(lichess, {going: [listedGames.going({fen: twoMoveFen, secondsLeft: 25 * secondsInHour})]});
 
     opensTheDashboard();
 
@@ -577,7 +577,7 @@ describe('the clock of a game on Lichess', () => {
   });
 
   test('should say one day for the move when there are twelve hours more', async () => {
-    listedGames.areAt(lichess, {going: [listedGames.going({fen: afterTwoMoves, secondsLeft: 36 * secondsInHour})]});
+    listedGames.areAt(lichess, {going: [listedGames.going({fen: twoMoveFen, secondsLeft: 36 * secondsInHour})]});
 
     opensTheDashboard();
 
@@ -585,7 +585,7 @@ describe('the clock of a game on Lichess', () => {
   });
 
   test('should say two days for the move when there are twelve hours more', async () => {
-    listedGames.areAt(lichess, {going: [listedGames.going({fen: afterTwoMoves, secondsLeft: 60 * secondsInHour})]});
+    listedGames.areAt(lichess, {going: [listedGames.going({fen: twoMoveFen, secondsLeft: 60 * secondsInHour})]});
 
     opensTheDashboard();
 
@@ -594,7 +594,7 @@ describe('the clock of a game on Lichess', () => {
 
   test('should say one day for a one-day move just begun', async () => {
     const secondsLeft = 24 * secondsInHour - 2;
-    listedGames.areAt(lichess, {going: [listedGames.going({fen: afterTwoMoves, secondsLeft})]});
+    listedGames.areAt(lichess, {going: [listedGames.going({fen: twoMoveFen, secondsLeft})]});
 
     opensTheDashboard();
 
@@ -603,7 +603,7 @@ describe('the clock of a game on Lichess', () => {
 
   test('should say the hours left for the move when more than an hour of its day is gone', async () => {
     const secondsLeft = 23 * secondsInHour - 60;
-    listedGames.areAt(lichess, {going: [listedGames.going({fen: afterTwoMoves, secondsLeft})]});
+    listedGames.areAt(lichess, {going: [listedGames.going({fen: twoMoveFen, secondsLeft})]});
 
     opensTheDashboard();
 
@@ -611,7 +611,7 @@ describe('the clock of a game on Lichess', () => {
   });
 
   test('should say the hours left for the move when there is less than a day', async () => {
-    listedGames.areAt(lichess, {going: [listedGames.going({fen: afterTwoMoves, secondsLeft: 5 * secondsInHour})]});
+    listedGames.areAt(lichess, {going: [listedGames.going({fen: twoMoveFen, secondsLeft: 5 * secondsInHour})]});
 
     opensTheDashboard();
 
@@ -655,7 +655,7 @@ describe('what Your boards says', () => {
   test('should say Lichess is busy, and keep the boards this browser has', async () => {
     listedGames.areRefusedAt(lichess, 429);
 
-    opensTheDashboard(aBrowserHolding(local));
+    opensTheDashboard(browserHolding(local));
 
     expect(await chessDashboard.says('Lichess is busy, so some of your games may be missing here. ' +
       'Reload the page in a minute to ask again.')).toBeVisible();
@@ -673,7 +673,7 @@ describe('what Your boards says', () => {
   });
 
   test('should show the games still going, and say some may be missing, when the finished ones are refused', async () => {
-    listedGames.areAt(lichess, {going: [listedGames.going({fen: afterOneMove})]});
+    listedGames.areAt(lichess, {going: [listedGames.going({fen: oneMoveFen})]});
     listedGames.finishedAreRefusedAt(lichess, 429);
 
     opensTheDashboard();
@@ -697,7 +697,7 @@ describe('what Your boards says', () => {
       going: [listedGames.going({id: kept.id, fen: listedGames.hiddenBoard})], finished: [listedGames.finished()]
     });
 
-    opensTheDashboard(aBrowserHolding(kept));
+    opensTheDashboard(browserHolding(kept));
 
     await chessDashboard.diagramSaid('The board after 1 move');
     expect(await chessDashboard.diagrams('Your boards')).toHaveLength(2);
@@ -719,7 +719,7 @@ describe('what Your boards says', () => {
     listedGames.areAt(lichess, {});
     listedGames.finishedAreRefusedAt(lichess, 429);
 
-    opensTheDashboard(aBrowserHolding(kept));
+    opensTheDashboard(browserHolding(kept));
 
     await chessDashboard.says('Lichess is busy, so some of your games may be missing here. ' +
       'Reload the page in a minute to ask again.');

@@ -35,12 +35,12 @@ describe('the code of the part Move a column', () => {
   });
 
   test('takes the React reader from unions.caseOf to the charts part that defines it', async () => {
-    const thePage = demosAt('tables/column');
-    render(<TestApp at={thePage}/>);
+    const columnPage = demosAt('tables/column');
+    render(<TestApp at={columnPage}/>);
 
     await tablesTab.follow('unions.caseOf');
 
-    expect(await appAddress.movedOnFrom(thePage)).toBe(chartPageAt('the-workspace'));
+    expect(await appAddress.movedOnFrom(columnPage)).toBe(chartPageAt('the-workspace'));
   });
 
   test('takes the vanilla reader from has to the z-index part that teaches it', async () => {

@@ -4,12 +4,12 @@ import {demosPage, demosAt, dials} from '@pages/Demos/__test_support';
 import {tablesTab} from '@pages/Demos/Tables/__test_support';
 import {tablesStories} from '@pages/Demos/Tables/stories/__test_support';
 
-const theSlicesPage = demosAt('tables/the-slices', '?demos-world=vanilla');
+const slicesPage = demosAt('tables/the-slices', '?demos-world=vanilla');
 
 describe('the stories the table is sliced into', () => {
   test('the slices’ page should tell six stories in order, each with why the trader wants it and what they said',
     async () => {
-      render(<TestApp at={theSlicesPage}/>);
+      render(<TestApp at={slicesPage}/>);
 
       await tablesTab.place();
 
@@ -37,7 +37,7 @@ describe('the stories the table is sliced into', () => {
     });
 
   test('each story should be headed at the whole story’s level, so a reader can find it by heading', async () => {
-    render(<TestApp at={theSlicesPage}/>);
+    render(<TestApp at={slicesPage}/>);
 
     await tablesTab.place();
 
@@ -52,7 +52,7 @@ describe('the stories the table is sliced into', () => {
   });
 
   test('a story card should give why the trader wants it and what they said as paragraphs of their own', async () => {
-    render(<TestApp at={theSlicesPage}/>);
+    render(<TestApp at={slicesPage}/>);
 
     await tablesTab.place();
 
@@ -63,7 +63,7 @@ describe('the stories the table is sliced into', () => {
 
   test('the first story should take the reader to part 4, Read the market in a table, on the build they chose',
     async () => {
-      render(<TestApp at={theSlicesPage}/>);
+      render(<TestApp at={slicesPage}/>);
       await tablesTab.place();
 
       await tablesStories.followToItsPart(1);
@@ -74,7 +74,7 @@ describe('the stories the table is sliced into', () => {
 
   test('the second story should take the reader to part 5, Watch the market live, on the build they chose',
     async () => {
-      render(<TestApp at={theSlicesPage}/>);
+      render(<TestApp at={slicesPage}/>);
       await tablesTab.place();
 
       await tablesStories.followToItsPart(2);
@@ -84,7 +84,7 @@ describe('the stories the table is sliced into', () => {
     });
 
   test('the third story should take the reader to part 6, Move a column, on the build they chose', async () => {
-    render(<TestApp at={theSlicesPage}/>);
+    render(<TestApp at={slicesPage}/>);
     await tablesTab.place();
 
     await tablesStories.followToItsPart(3);
@@ -94,7 +94,7 @@ describe('the stories the table is sliced into', () => {
   });
 
   test('the fourth story should take the reader to part 7, Move a row, on the build they chose', async () => {
-    render(<TestApp at={theSlicesPage}/>);
+    render(<TestApp at={slicesPage}/>);
     await tablesTab.place();
 
     await tablesStories.followToItsPart(4);
@@ -105,7 +105,7 @@ describe('the stories the table is sliced into', () => {
 
   test('the fifth story should take the reader to part 8, Order the rows by a measure, on the build they chose',
     async () => {
-      render(<TestApp at={theSlicesPage}/>);
+      render(<TestApp at={slicesPage}/>);
       await tablesTab.place();
 
       await tablesStories.followToItsPart(5);
@@ -115,7 +115,7 @@ describe('the stories the table is sliced into', () => {
     });
 
   test('the sixth story should take the reader to part 9, Widen a column, on the build they chose', async () => {
-    render(<TestApp at={theSlicesPage}/>);
+    render(<TestApp at={slicesPage}/>);
     await tablesTab.place();
 
     await tablesStories.followToItsPart(6);
@@ -125,7 +125,7 @@ describe('the stories the table is sliced into', () => {
   });
 
   test('the story for the whole feature should come before the six', async () => {
-    render(<TestApp at={theSlicesPage}/>);
+    render(<TestApp at={slicesPage}/>);
 
     await tablesTab.place();
 
@@ -135,7 +135,7 @@ describe('the stories the table is sliced into', () => {
   });
 
   test('the word story should take the reader to the z-index part that teaches it', async () => {
-    render(<TestApp at={theSlicesPage}/>);
+    render(<TestApp at={slicesPage}/>);
     await tablesTab.place();
 
     await demosPage.followSignpost('story');
@@ -144,7 +144,7 @@ describe('the stories the table is sliced into', () => {
   });
 
   test('the slices’ page should open on what a story says', async () => {
-    render(<TestApp at={theSlicesPage}/>);
+    render(<TestApp at={slicesPage}/>);
 
     await tablesTab.place();
 
@@ -152,7 +152,7 @@ describe('the stories the table is sliced into', () => {
   });
 
   test('before the cards, the slices’ page should name the parts that build the six stories', async () => {
-    render(<TestApp at={theSlicesPage}/>);
+    render(<TestApp at={slicesPage}/>);
 
     await tablesTab.place();
 
@@ -161,7 +161,7 @@ describe('the stories the table is sliced into', () => {
   });
 
   test('the exercise should name the parts that build the six stories as one interpretation', async () => {
-    render(<TestApp at={theSlicesPage}/>);
+    render(<TestApp at={slicesPage}/>);
 
     await tablesTab.place();
 
@@ -170,7 +170,7 @@ describe('the stories the table is sliced into', () => {
   });
 
   test('after the cards, the slices’ page should say stories 4 and 5 answer the same need', async () => {
-    render(<TestApp at={theSlicesPage}/>);
+    render(<TestApp at={slicesPage}/>);
 
     await tablesTab.place();
 
@@ -180,7 +180,7 @@ describe('the stories the table is sliced into', () => {
 
   test('after the cards, the slices’ page should say how each story ends',
     async () => {
-      render(<TestApp at={theSlicesPage}/>);
+      render(<TestApp at={slicesPage}/>);
 
       await tablesTab.place();
 
@@ -189,7 +189,7 @@ describe('the stories the table is sliced into', () => {
     });
 
   test('the slices’ page should offer the exercise last, after the cards', async () => {
-    render(<TestApp at={theSlicesPage}/>);
+    render(<TestApp at={slicesPage}/>);
 
     await tablesTab.place();
 

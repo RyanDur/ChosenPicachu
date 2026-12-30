@@ -6,7 +6,7 @@ import {accordions, type Fold} from './accordions';
 
 const listing = fileURLToPath(new URL('../../src/pages/Demos/Accordions/measuredHeightPart/plainFoldScript.ts', import.meta.url));
 
-const marksEachSlidesEnd = `document.addEventListener('transitionend', ({target, propertyName}) => {
+const slideEndScript = `document.addEventListener('transitionend', ({target, propertyName}) => {
   if (propertyName !== 'height') return;
   target.dataset.slid = target.offsetHeight > 0 ? 'open' : 'shut';
 });`;
@@ -18,7 +18,7 @@ export const listedFoldScript = {
     const {code} = await transformWithOxc(readFileSync(listing, 'utf8'), listing);
     await page.route(/\/assets\/.*\.js$/, route => route.abort());
     await page.addInitScript(`document.addEventListener('DOMContentLoaded', () => {
-${marksEachSlidesEnd}
+${slideEndScript}
 ${code}
 });`);
     await page.goto(accordions.showing('the fold measured by script'));

@@ -27,7 +27,7 @@ test.describe('the shares the table holds, in vanilla', {tag: ['@desktop', '@fir
     const table = await tableWorlds.opened(page, tableWorlds.withStepsToGive(tableWorlds.resizePartInVanilla));
     const shares = tableWorlds.widenedToldLine(page, 'The shares the table holds:');
     await table.dragEdge('vwap', {by: 20, moves: 5});
-    await expect(shares).toHaveText(tableWorlds.everyShareAddingUp);
+    await expect(shares).toHaveText(tableWorlds.fullSharesPattern);
     const before = await sharesIn(shares);
 
     await table.dragEdge('vwap', {by: 40, moves: 5});

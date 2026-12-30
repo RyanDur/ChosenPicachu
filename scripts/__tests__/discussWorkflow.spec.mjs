@@ -9,7 +9,7 @@ import {parse} from 'yaml';
 
 const jobsOf = workflow => parse(readFileSync(`.github/workflows/${workflow}`, 'utf8')).jobs;
 const {resolve, rerun} = jobsOf('discuss.yml');
-const givesTheVerdict = jobsOf('checks.yml').review.steps.find(({run}) => run?.includes('report.mjs')).name;
+const verdictStepName = jobsOf('checks.yml').review.steps.find(({run}) => run?.includes('report.mjs')).name;
 const scriptOf = job => job.steps.find(({run}) => run).run;
 
 const resolvedAt = '2026-12-20T09:04:49Z';
@@ -68,11 +68,11 @@ const underWay = startedAt => ({databaseId: 7, status: 'in_progress', conclusion
 /** @type {(startedAt: string) => Review} */
 const failed = startedAt => ({
   databaseId: 7, status: 'completed', conclusion: 'failure', startedAt,
-  steps: [{name: givesTheVerdict, conclusion: 'failure'}]
+  steps: [{name: verdictStepName, conclusion: 'failure'}]
 });
 /** @type {(startedAt: string) => Review} */
 const broken = startedAt => ({
-  ...failed(startedAt), steps: [{name: 'Install', conclusion: 'failure'}, {name: givesTheVerdict, conclusion: 'skipped'}]
+  ...failed(startedAt), steps: [{name: 'Install', conclusion: 'failure'}, {name: verdictStepName, conclusion: 'skipped'}]
 });
 
 /** @type {(review: Review) => object} */

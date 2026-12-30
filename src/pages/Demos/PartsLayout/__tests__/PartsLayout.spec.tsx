@@ -11,8 +11,8 @@ import {readingOrder} from '@__test_support/readingOrder';
 import {headingsOver} from '@__test_support/headingsOver';
 
 const sortMenu = 'tables/menu';
-const theSlices = 'tables/the-slices';
-const theStillTable = 'tables/the-still-table';
+const slicesPath = 'tables/the-slices';
+const stillTablePath = 'tables/the-still-table';
 const everyPart = (build: string) => [
   demosAt('tables/the-need-and-its-clues', build),
   demosAt('tables/the-sketch', build),
@@ -33,7 +33,7 @@ describe('the tables parts panel', () => {
   });
 
   test('should count the parts beside a part alone, with no time', async () => {
-    render(<TestApp at={demosAt(theSlices)}/>);
+    render(<TestApp at={demosAt(slicesPath)}/>);
 
     expect(await tablesTab.size()).toBeInTheDocument();
   });
@@ -74,7 +74,7 @@ describe('the tables parts panel', () => {
   });
 
   test('should mark the part the reader is on as the current page', async () => {
-    render(<TestApp at={demosAt(theSlices)}/>);
+    render(<TestApp at={demosAt(slicesPath)}/>);
 
     const panel = await partsPanel.find();
 
@@ -82,7 +82,7 @@ describe('the tables parts panel', () => {
   });
 
   test('should lead beside a part to every part, with the build carried', async () => {
-    render(<TestApp at={demosAt(theSlices, '?demos-world=vanilla')}/>);
+    render(<TestApp at={demosAt(slicesPath, '?demos-world=vanilla')}/>);
 
     const panel = await partsPanel.find();
 
@@ -98,13 +98,13 @@ describe('the tables parts panel', () => {
   });
 
   test('should offer beside a part to hide the parts, said as expanded', async () => {
-    render(<TestApp at={demosAt(theSlices)}/>);
+    render(<TestApp at={demosAt(slicesPath)}/>);
 
     expect(await partsHead.offersHideParts()).toBeInTheDocument();
   });
 
   test('should not hide the parts before the page’s script runs', async () => {
-    render(<TestApp at={demosAt(theSlices)}>
+    render(<TestApp at={demosAt(slicesPath)}>
       <PrerenderedPart tab={Tabs.tables}><PartsLayout/></PrerenderedPart>
     </TestApp>);
 
@@ -112,7 +112,7 @@ describe('the tables parts panel', () => {
   });
 
   test('should say Hide parts controls the panel that holds the parts', async () => {
-    render(<TestApp at={demosAt(theSlices)}/>);
+    render(<TestApp at={demosAt(slicesPath)}/>);
 
     const folded = await partsHead.panelControlled();
 
@@ -120,7 +120,7 @@ describe('the tables parts panel', () => {
   });
 
   test('should leave focus on Show parts, said as collapsed, after Enter on Hide parts', async () => {
-    render(<TestApp at={demosAt(theSlices)}/>);
+    render(<TestApp at={demosAt(slicesPath)}/>);
 
     await partsHead.enterOnHideParts();
 
@@ -136,7 +136,7 @@ describe('the tables parts panel', () => {
   });
 
   test('should name a part’s page by its one title', async () => {
-    render(<TestApp at={demosAt(theSlices)}/>);
+    render(<TestApp at={demosAt(slicesPath)}/>);
 
     const page = await tablesTab.region('Slice the design into stories');
 
@@ -152,7 +152,7 @@ describe('the tables parts panel', () => {
   });
 
   test('should come before a part’s title and its table', async () => {
-    render(<TestApp at={demosAt(theStillTable)}/>);
+    render(<TestApp at={demosAt(stillTablePath)}/>);
 
     const [title] = tablesTab.titles('Read the market in a table', 2);
     const panel = await partsPanel.find();
@@ -172,7 +172,7 @@ describe('the tables parts panel', () => {
   });
 
   test('should leave a part’s table’s exhibit under the part’s own title, not under the parts', async () => {
-    render(<TestApp at={demosAt(theStillTable)}/>);
+    render(<TestApp at={demosAt(stillTablePath)}/>);
 
     expect(headingsOver.ranked(await aggregations.findExhibitTitle('The table, standing still')))
       .toBe('Read the market in a table');

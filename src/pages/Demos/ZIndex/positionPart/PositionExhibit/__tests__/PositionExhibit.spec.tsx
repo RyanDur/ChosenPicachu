@@ -8,12 +8,12 @@ import {explanation} from '@pages/Demos/tutorial/__test_support';
 import {positionExhibit} from '@pages/Demos/ZIndex/positionPart/PositionExhibit/__test_support/positionExhibit';
 import {zIndexTab} from '@pages/Demos/ZIndex/__test_support';
 
-const howPosition = 'z-index/how-position-places-a-box';
+const positionPath = 'z-index/how-position-places-a-box';
 const title = 'How position places a box';
 
 describe('how position places a box, on its own page', () => {
   test('should show the markup and the style sheet for where Second goes, each found by the word that heads it', async () => {
-    render(<TestApp at={demosAt(howPosition)}/>);
+    render(<TestApp at={demosAt(positionPath)}/>);
     await explanation.part(title);
 
     expect(positionExhibit.htmlSamples()).toHaveLength(1);
@@ -21,13 +21,13 @@ describe('how position places a box, on its own page', () => {
   });
 
   test('should say its place in the z-index book', async () => {
-    render(<TestApp at={demosAt(howPosition)}/>);
+    render(<TestApp at={demosAt(positionPath)}/>);
 
     expect(await zIndexTab.place()).toHaveTextContent('Z-index · part 2 of 8');
   });
 
   test('should lead back to part one’s page and on to part three’s page, by number and title, with the raised card carried', async () => {
-    render(<TestApp at={demosAt(howPosition, '?demos-raised=second')}/>);
+    render(<TestApp at={demosAt(positionPath, '?demos-raised=second')}/>);
 
     expect(await partFoot.leadsOn()).toEqual([
       ['Previous: 1. Why Third is on top', demosAt('z-index/why-third-is-on-top', '?demos-raised=second')],
@@ -36,7 +36,7 @@ describe('how position places a box, on its own page', () => {
   });
 
   test('should link why Third is on top, which it builds on, to its page with the raised card carried', async () => {
-    render(<TestApp at={demosAt(howPosition, '?demos-raised=second')}/>);
+    render(<TestApp at={demosAt(positionPath, '?demos-raised=second')}/>);
 
     const part = await explanation.part(title);
 
@@ -44,7 +44,7 @@ describe('how position places a box, on its own page', () => {
   });
 
   test('should link stacking context, at its first use, to the tab’s page, which defines it', async () => {
-    render(<TestApp at={demosAt(howPosition)}/>);
+    render(<TestApp at={demosAt(positionPath)}/>);
 
     const part = await explanation.part(title);
 
@@ -52,7 +52,7 @@ describe('how position places a box, on its own page', () => {
   });
 
   test('should link positioned, with Second absolute, to the page for why Third is on top with the raised card and Second’s position carried', async () => {
-    render(<TestApp at={demosAt(howPosition, '?demos-raised=second')}/>);
+    render(<TestApp at={demosAt(positionPath, '?demos-raised=second')}/>);
     const part = await explanation.part(title);
 
     await positionExhibit.choose('absolute');
@@ -62,14 +62,14 @@ describe('how position places a box, on its own page', () => {
   });
 
   test('should link flow, where a static Second is placed in it, to the page for why Third is on top with the raised card carried', async () => {
-    render(<TestApp at={demosAt(howPosition, '?demos-raised=second')}/>);
+    render(<TestApp at={demosAt(positionPath, '?demos-raised=second')}/>);
     const part = await explanation.part(title);
 
     expect(explanation.linkNamed(part, 'flow')).toHaveAttribute('href', demosAt('z-index/why-third-is-on-top', '?demos-raised=second'));
   });
 
   test('should offer the parent’s position while Second is absolute', async () => {
-    render(<TestApp at={demosAt(howPosition)}/>);
+    render(<TestApp at={demosAt(positionPath)}/>);
     await explanation.part(title);
 
     await positionExhibit.choose('absolute');
@@ -78,7 +78,7 @@ describe('how position places a box, on its own page', () => {
   });
 
   test('should take the parent’s position away once Second is no longer absolute', async () => {
-    render(<TestApp at={demosAt(howPosition)}/>);
+    render(<TestApp at={demosAt(positionPath)}/>);
     await explanation.part(title);
     await positionExhibit.choose('absolute');
 
@@ -88,7 +88,7 @@ describe('how position places a box, on its own page', () => {
   });
 
   test('should open with something marked in its samples', async () => {
-    render(<TestApp at={demosAt(howPosition)}/>);
+    render(<TestApp at={demosAt(positionPath)}/>);
 
     await explanation.part(title);
 
@@ -96,7 +96,7 @@ describe('how position places a box, on its own page', () => {
   });
 
   test('should open with the positions a shared address names already chosen', async () => {
-    render(<TestApp at={demosAt(howPosition, '?demos-second-position=absolute&demos-parent-position=not-positioned')}/>);
+    render(<TestApp at={demosAt(positionPath, '?demos-second-position=absolute&demos-parent-position=not-positioned')}/>);
 
     await explanation.part(title);
 
@@ -105,7 +105,7 @@ describe('how position places a box, on its own page', () => {
   });
 
   test('should open with Second static when the address names a position there is not', async () => {
-    render(<TestApp at={demosAt(howPosition, '?demos-second-position=sideways')}/>);
+    render(<TestApp at={demosAt(positionPath, '?demos-second-position=sideways')}/>);
 
     await explanation.part(title);
 
@@ -113,7 +113,7 @@ describe('how position places a box, on its own page', () => {
   });
 
   test('should take Second back to static when the reader goes Back after choosing fixed', async () => {
-    render(<TestApp cameFrom={demosAt('z-index')} at={demosAt(howPosition)}/>);
+    render(<TestApp cameFrom={demosAt('z-index')} at={demosAt(positionPath)}/>);
     await explanation.part(title);
     await positionExhibit.choose('fixed');
 
@@ -123,7 +123,7 @@ describe('how position places a box, on its own page', () => {
   });
 
   test('should say a static Second is measured from nowhere', async () => {
-    render(<TestApp at={demosAt(howPosition)}/>);
+    render(<TestApp at={demosAt(positionPath)}/>);
     await explanation.part(title);
     await positionExhibit.choose('relative');
 
@@ -133,7 +133,7 @@ describe('how position places a box, on its own page', () => {
   });
 
   test('should say a relative Second is measured from its own place in the flow', async () => {
-    render(<TestApp at={demosAt(howPosition)}/>);
+    render(<TestApp at={demosAt(positionPath)}/>);
     await explanation.part(title);
 
     await positionExhibit.choose('relative');
@@ -142,7 +142,7 @@ describe('how position places a box, on its own page', () => {
   });
 
   test('should say an absolute Second with a positioned parent is measured from the parent’s corner', async () => {
-    render(<TestApp at={demosAt(howPosition)}/>);
+    render(<TestApp at={demosAt(positionPath)}/>);
     await explanation.part(title);
 
     await positionExhibit.choose('absolute');
@@ -151,7 +151,7 @@ describe('how position places a box, on its own page', () => {
   });
 
   test('should say an absolute Second with no positioned parent is measured from the little page’s corner', async () => {
-    render(<TestApp at={demosAt(howPosition)}/>);
+    render(<TestApp at={demosAt(positionPath)}/>);
     await explanation.part(title);
     await positionExhibit.choose('absolute');
 
@@ -161,7 +161,7 @@ describe('how position places a box, on its own page', () => {
   });
 
   test('should say a fixed Second is measured from the corner of the window’s view', async () => {
-    render(<TestApp at={demosAt(howPosition)}/>);
+    render(<TestApp at={demosAt(positionPath)}/>);
     await explanation.part(title);
 
     await positionExhibit.choose('fixed');
@@ -170,7 +170,7 @@ describe('how position places a box, on its own page', () => {
   });
 
   test('should say a sticky Second is measured from the top edge of the box that scrolls', async () => {
-    render(<TestApp at={demosAt(howPosition)}/>);
+    render(<TestApp at={demosAt(positionPath)}/>);
     await explanation.part(title);
 
     await positionExhibit.choose('sticky');
@@ -179,7 +179,7 @@ describe('how position places a box, on its own page', () => {
   });
 
   test('should say a static Second sits between First and Third', async () => {
-    render(<TestApp at={demosAt(howPosition)}/>);
+    render(<TestApp at={demosAt(positionPath)}/>);
     await explanation.part(title);
     await positionExhibit.choose('relative');
 
@@ -189,7 +189,7 @@ describe('how position places a box, on its own page', () => {
   });
 
   test('should say a relative Second moves and leaves its old place open', async () => {
-    render(<TestApp at={demosAt(howPosition)}/>);
+    render(<TestApp at={demosAt(positionPath)}/>);
     await explanation.part(title);
 
     await positionExhibit.choose('relative');
@@ -198,7 +198,7 @@ describe('how position places a box, on its own page', () => {
   });
 
   test('should say an absolute Second with a positioned parent leaves the flow for the parent’s corner', async () => {
-    render(<TestApp at={demosAt(howPosition)}/>);
+    render(<TestApp at={demosAt(positionPath)}/>);
     await explanation.part(title);
 
     await positionExhibit.choose('absolute');
@@ -207,7 +207,7 @@ describe('how position places a box, on its own page', () => {
   });
 
   test('should say an absolute Second with no positioned parent goes to the page’s corner', async () => {
-    render(<TestApp at={demosAt(howPosition)}/>);
+    render(<TestApp at={demosAt(positionPath)}/>);
     await explanation.part(title);
     await positionExhibit.choose('absolute');
 
@@ -217,7 +217,7 @@ describe('how position places a box, on its own page', () => {
   });
 
   test('should say a fixed Second stays put in the window', async () => {
-    render(<TestApp at={demosAt(howPosition)}/>);
+    render(<TestApp at={demosAt(positionPath)}/>);
     await explanation.part(title);
 
     await positionExhibit.choose('fixed');
@@ -226,7 +226,7 @@ describe('how position places a box, on its own page', () => {
   });
 
   test('should say a sticky Second stays at the top until its parent leaves', async () => {
-    render(<TestApp at={demosAt(howPosition)}/>);
+    render(<TestApp at={demosAt(positionPath)}/>);
     await explanation.part(title);
 
     await positionExhibit.choose('sticky');
@@ -235,7 +235,7 @@ describe('how position places a box, on its own page', () => {
   });
 
   test('should move Second through its positions by the arrow keys', async () => {
-    render(<TestApp at={demosAt(howPosition)}/>);
+    render(<TestApp at={demosAt(positionPath)}/>);
     await explanation.part(title);
 
     await positionExhibit.stepsByKeyboard(4);
@@ -245,7 +245,7 @@ describe('how position places a box, on its own page', () => {
   });
 
   test('should let Tab reach the little page, so a keyboard can scroll it', async () => {
-    render(<TestApp at={demosAt(howPosition)}/>);
+    render(<TestApp at={demosAt(positionPath)}/>);
     await explanation.part(title);
 
     await positionExhibit.tabsToTheLittlePage();
@@ -254,7 +254,7 @@ describe('how position places a box, on its own page', () => {
   });
 
   test('should keep both chosen positions in the address, for a reload to open with', async () => {
-    render(<TestApp at={demosAt(howPosition)}/>);
+    render(<TestApp at={demosAt(positionPath)}/>);
     await explanation.part(title);
     await positionExhibit.choose('absolute');
 
