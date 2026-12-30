@@ -2,6 +2,7 @@ import {waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
 import {FreshBrowser} from '@__test_support/freshBrowser';
 import {heldClock} from '@__test_support/heldClock';
+import {typingPauseWaitMilliseconds} from '../Chess/__test_support/typingPauseWaitMilliseconds';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
 import {chessDashboard} from '../Chess/ChessClub/ChessDashboard/__test_support/chessDashboard';
 import {clockChoice} from '../Chess/newGame/NewGame/ClockChoice/__test_support/clockChoice';
@@ -12,8 +13,6 @@ import {signIn} from '../Chess/seat/__test_support/signIn';
 const tenPlusFive = 'games-clock=whole&games-time=10&games-added=5';
 
 const tenMinutesPlusFive = {type: 'wholeGame', amount: 10, unit: 'minutes', secondsAdded: 5};
-
-const typingPauseWaitMilliseconds = 400;
 
 const tooFastOnTheCard = 'The clock is too fast for an online game. Open Clock to change it.';
 

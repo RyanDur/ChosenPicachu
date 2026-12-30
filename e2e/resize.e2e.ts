@@ -93,7 +93,7 @@ test('in react on an upright phone, a press just off a column’s edge widens it
     const before = await table.announcedShare('vwap');
     const {width, neighborWidth} = await table.drawnWidths('vwap', 'change');
 
-    await table.pressBesideEdgeAndDrag('vwap', {besideBy: finger.miss, by: 60});
+    await table.pressBesideEdgeAndDrag('vwap', {besideBy: finger.missPixels, by: 60});
 
     await expect.poll(() => table.announcedShare('vwap')).toBeGreaterThan(before);
     await expect.poll(() => table.drawnWidth('vwap')).toBeGreaterThan(width);

@@ -4,6 +4,7 @@ import {environment} from '@transport';
 import {appAddress} from '@__test_support/appAddress';
 import {heldClock} from '@__test_support/heldClock';
 import {followedPlayers, lichessChallenge, lichessGame, lichessSearch} from '@components/lichess/__test_support';
+import {typingPauseWaitMilliseconds} from '../Chess/__test_support/typingPauseWaitMilliseconds';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
 import {chessDashboard} from '../Chess/ChessClub/ChessDashboard/__test_support/chessDashboard';
 import {clockChoice} from '../Chess/newGame/NewGame/ClockChoice/__test_support/clockChoice';
@@ -13,8 +14,6 @@ import {signIn} from '../Chess/seat/__test_support/signIn';
 import {keptGames} from '../Chess/keptGames';
 
 const lichess = environment.lichessDomain;
-
-const typingPauseWaitMilliseconds = 400;
 
 const signedInAt = async (address: string): Promise<void> => {
   const {closes, visitsAgain} = await signIn.signsIn(true);
