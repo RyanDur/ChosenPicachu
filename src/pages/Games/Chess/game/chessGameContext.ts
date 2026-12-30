@@ -1,6 +1,7 @@
 import {createContext, Dispatch} from 'react';
 import {TimeLeft} from '@components/chess/clock';
-import {ScoreSheet, scoreSheet, Square} from '@components/chess';
+import {Square} from '@components/chess';
+import {ScoreSheet, scoreSheet} from '@components/chess/scoreSheet';
 import {game, gameReading, Game, GameAction, Reading} from '@components/chess/game';
 import {GameKind} from '../gameKind';
 import {FocusPlace} from '../keyboardFocus';

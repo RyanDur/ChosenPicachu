@@ -1,7 +1,8 @@
 import {FC, PropsWithChildren, useEffect, useEffectEvent, useMemo, useReducer, useState, useSyncExternalStore} from 'react';
 import {has, maybe, not} from '@ryandur/sand';
 import {useDecodedSearchParams} from '@navigation/searchParams';
-import {scoreSheet, Square} from '@components/chess';
+import {Square} from '@components/chess';
+import {scoreSheet} from '@components/chess/scoreSheet';
 import {gameChange, gameReading, GameRecord} from '@components/chess/game';
 import {LagReason, usePlayer} from '@components/lichess';
 import {addressClock, useClockSetting, chessPlaces} from '../chessAddress';
