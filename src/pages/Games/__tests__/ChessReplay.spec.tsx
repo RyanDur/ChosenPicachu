@@ -12,6 +12,7 @@ import {secondTab} from '../Chess/__test_support/secondTab';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
 import {chessDashboard} from '../Chess/ChessClub/ChessDashboard/__test_support/chessDashboard';
 import {chessReplay} from '../Chess/ChessGame/MovesCard/__test_support/chessReplay';
+import {stepPauseWaitMilliseconds} from '../Chess/ChessGame/MovesCard/__test_support/stepPauseWaitMilliseconds';
 
 const firstMoveMilliseconds = 500;
 
@@ -251,7 +252,7 @@ describe('the address of a move', () => {
 
     await chessGame.followFromTheMenu('Back to the dashboard');
     await chessDashboard.part('Play');
-    await heldClock.moves(chessReplay.stepPauseWaitMilliseconds);
+    await heldClock.moves(stepPauseWaitMilliseconds);
 
     expect(chessReplay.address()).toBe('');
   });
@@ -341,7 +342,7 @@ describe('the address of a move', () => {
     await chessReplay.presses('Back one move');
 
     await appAddress.back();
-    await heldClock.moves(chessReplay.stepPauseWaitMilliseconds);
+    await heldClock.moves(stepPauseWaitMilliseconds);
 
     expect(await chessReplay.heading()).toBe('Moves 2 of 4');
     expect(chessReplay.address()).toBe('?games-board=aFinishedGame&games-move=2');
@@ -356,7 +357,7 @@ describe('the address of a move', () => {
     await chessReplay.presses('Back one move');
 
     await appAddress.forward();
-    await heldClock.moves(chessReplay.stepPauseWaitMilliseconds);
+    await heldClock.moves(stepPauseWaitMilliseconds);
 
     expect(await chessReplay.heading()).toBe('Moves 2 of 4');
     expect(chessReplay.address()).toBe('?games-board=aFinishedGame&games-move=2');
@@ -370,7 +371,7 @@ describe('the address of a move', () => {
     await chessReplay.presses('Back one move');
 
     await appAddress.back();
-    await heldClock.moves(chessReplay.stepPauseWaitMilliseconds);
+    await heldClock.moves(stepPauseWaitMilliseconds);
 
     expect(await chessReplay.heading()).toBe('Moves 4 of 4');
     expect(chessReplay.address()).toBe('?games-board=aFinishedGame');
@@ -385,7 +386,7 @@ describe('the address of a move', () => {
     await chessReplay.presses('Back one move');
 
     await appAddress.forward();
-    await heldClock.moves(chessReplay.stepPauseWaitMilliseconds);
+    await heldClock.moves(stepPauseWaitMilliseconds);
 
     expect(await chessReplay.heading()).toBe('Moves 4 of 4');
     expect(chessReplay.address()).toBe('?games-board=aFinishedGame');
@@ -594,7 +595,7 @@ describe('playing a finished game through', () => {
     chessReplay.opensFinished('&games-move=1', browser);
     await chessReplay.pressesPlayThrough('Play it through from here');
     await heldClock.moves(firstMoveMilliseconds);
-    await heldClock.moves(chessReplay.stepPauseWaitMilliseconds);
+    await heldClock.moves(stepPauseWaitMilliseconds);
     const addressAtRemoval = chessReplay.address();
 
     secondTab.removesTheGames(browser);
