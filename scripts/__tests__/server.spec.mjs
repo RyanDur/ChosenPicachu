@@ -311,7 +311,7 @@ describe('the stub stage answers Feedback’s questions in place of GitHub', () 
   });
 });
 
-const aBuildThatDrawsAUsersPage = () => {
+const usersPageBuild = () => {
   const build = mkdtempSync(join(tmpdir(), 'stage-build-'));
   const client = join(build, 'client');
   mkdirSync(join(client, '.vite'), {recursive: true});
@@ -337,7 +337,7 @@ const aBuildThatDrawsAUsersPage = () => {
 
 describe('the stub stage rendering on request', () => {
   test('should draw a page when it is asked for', async () => {
-    const {stage, port} = await stageUp({STAGE_RENDER: 'on', STAGE_SITE: aBuildThatDrawsAUsersPage()});
+    const {stage, port} = await stageUp({STAGE_RENDER: 'on', STAGE_SITE: usersPageBuild()});
 
     const answer = await answerTo(port, get('/ChosenPicachu/users/'));
     stage.kill();
@@ -347,7 +347,7 @@ describe('the stub stage rendering on request', () => {
   });
 
   test('should load the style sheet before the first script, so no script runs on a page without its styles', async () => {
-    const {stage, port} = await stageUp({STAGE_RENDER: 'on', STAGE_SITE: aBuildThatDrawsAUsersPage()});
+    const {stage, port} = await stageUp({STAGE_RENDER: 'on', STAGE_SITE: usersPageBuild()});
 
     const answer = await answerTo(port, get('/ChosenPicachu/users/'));
     stage.kill();
@@ -357,7 +357,7 @@ describe('the stub stage rendering on request', () => {
   });
 
   test('should refuse to draw a page whose head has no script for the style sheet to come before', async () => {
-    const {stage, port} = await stageUp({STAGE_RENDER: 'on', STAGE_SITE: aBuildThatDrawsAUsersPage()});
+    const {stage, port} = await stageUp({STAGE_RENDER: 'on', STAGE_SITE: usersPageBuild()});
 
     const answer = await answerTo(port, get('/ChosenPicachu/scriptless/'));
     stage.kill();
@@ -367,7 +367,7 @@ describe('the stub stage rendering on request', () => {
   });
 
   test('should answer an address the build does not know with the drawn fallback', async () => {
-    const {stage, port} = await stageUp({STAGE_RENDER: 'on', STAGE_SITE: aBuildThatDrawsAUsersPage()});
+    const {stage, port} = await stageUp({STAGE_RENDER: 'on', STAGE_SITE: usersPageBuild()});
 
     const answer = await answerTo(port, get('/ChosenPicachu/nowhere/'));
     stage.kill();
@@ -377,7 +377,7 @@ describe('the stub stage rendering on request', () => {
   });
 
   test('should send a page asked for without its slash to the address with it', async () => {
-    const {stage, port} = await stageUp({STAGE_RENDER: 'on', STAGE_SITE: aBuildThatDrawsAUsersPage()});
+    const {stage, port} = await stageUp({STAGE_RENDER: 'on', STAGE_SITE: usersPageBuild()});
 
     const answer = await answerTo(port, get('/ChosenPicachu/users'));
     stage.kill();
@@ -387,7 +387,7 @@ describe('the stub stage rendering on request', () => {
   });
 
   test('should tell the browser to keep no copy of a page it draws', async () => {
-    const {stage, port} = await stageUp({STAGE_RENDER: 'on', STAGE_SITE: aBuildThatDrawsAUsersPage()});
+    const {stage, port} = await stageUp({STAGE_RENDER: 'on', STAGE_SITE: usersPageBuild()});
 
     const answer = await answerTo(port, get('/ChosenPicachu/users/'));
     stage.kill();
@@ -396,7 +396,7 @@ describe('the stub stage rendering on request', () => {
   });
 
   test('should tell the browser to keep no copy of a page that failed to draw', async () => {
-    const {stage, port} = await stageUp({STAGE_RENDER: 'on', STAGE_SITE: aBuildThatDrawsAUsersPage()});
+    const {stage, port} = await stageUp({STAGE_RENDER: 'on', STAGE_SITE: usersPageBuild()});
 
     const answer = await answerTo(port, get('/ChosenPicachu/broken/'));
     stage.kill();
@@ -405,7 +405,7 @@ describe('the stub stage rendering on request', () => {
   });
 
   test('should answer a page that fails to draw with a server error', async () => {
-    const {stage, port} = await stageUp({STAGE_RENDER: 'on', STAGE_SITE: aBuildThatDrawsAUsersPage()});
+    const {stage, port} = await stageUp({STAGE_RENDER: 'on', STAGE_SITE: usersPageBuild()});
 
     const answer = await answerTo(port, get('/ChosenPicachu/broken/'));
     stage.kill();
@@ -415,7 +415,7 @@ describe('the stub stage rendering on request', () => {
   });
 
   test('should serve the stage’s own environment, never the one the build was made with', async () => {
-    const {stage, port} = await stageUp({STAGE_RENDER: 'on', STAGE_SITE: aBuildThatDrawsAUsersPage()});
+    const {stage, port} = await stageUp({STAGE_RENDER: 'on', STAGE_SITE: usersPageBuild()});
 
     const answer = await answerTo(port, get('/ChosenPicachu/env.js'));
     stage.kill();

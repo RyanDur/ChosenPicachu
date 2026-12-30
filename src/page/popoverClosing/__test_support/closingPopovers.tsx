@@ -63,7 +63,7 @@ export const closingPopovers = {
   },
   closingsOfTheOneWithoutItsElement: (): HTMLElement =>
     screen.getByRole('status', {name: 'closings of the popover without its element'}),
-  theOneWithoutItsElement: (): HTMLElement => screen.getByRole('status', {name: 'the popover without its element'}),
+  elementlessStatus: (): HTMLElement => screen.getByRole('status', {name: 'the popover without its element'}),
   oneTakenOut: (): Promise<void> => userEvent.click(screen.getByRole('button', {name: 'Take the popover out'})),
   insideOpensAndCloses: async (): Promise<void> => {
     await userEvent.click(screen.getByRole('button', {name: 'Open the popover inside'}));
@@ -71,6 +71,6 @@ export const closingPopovers = {
   },
   refusedOpens: (): Promise<void> => userEvent.click(screen.getByRole('button', {name: 'Open the popover refused'})),
   closingsOfTheOneRefused: (): HTMLElement => screen.getByRole('status', {name: 'closings of the popover refused'}),
-  theOneKeptIsOpen: (): boolean =>
+  isKeptPopoverOpen: (): boolean =>
     screen.getByText('Said in the popover kept').matches(':popover-open')
 };

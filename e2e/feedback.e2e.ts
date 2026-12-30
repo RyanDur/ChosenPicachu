@@ -118,7 +118,7 @@ test('Tab from the open dialog never reaches the Accordions tab on the page behi
   await expect(nextOnThePageBehind).not.toBeFocused();
 });
 
-const aNoteSentAndClosed = async (page: Page) => {
+const sendsAndClosesNote = async (page: Page) => {
   await standInGithub.answers(page);
   const feedback = siteFeedback(page);
   await page.goto('demos/tables/');
@@ -133,13 +133,13 @@ const aNoteSentAndClosed = async (page: Page) => {
 };
 
 test('on a desk, the rail keeps the sent note’s link once Close shuts the dialog', async ({page}) => {
-  const feedback = await aNoteSentAndClosed(page);
+  const feedback = await sendsAndClosesNote(page);
 
   await expect(feedback.keptOnGitHub).toHaveAttribute('href', 'https://github.com/RyanDur/ChosenPicachu/discussions/9');
 });
 
 test('a reader on a phone reaches the site menu once the sent note’s dialog closes', {tag: '@iPhone'}, async ({page}) => {
-  await aNoteSentAndClosed(page);
+  await sendsAndClosesNote(page);
   await paintWait.twoFrames(page);
 
   await clickInPlace(page, siteFrame(page).menu);

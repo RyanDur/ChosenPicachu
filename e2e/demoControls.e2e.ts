@@ -10,7 +10,7 @@ test.describe('a reader on an upright phone', {tag: '@iPhone'}, () => {
 
     await finger.tap(page, users.firstRowActions);
 
-    await expect(await users.theFirstRowsActions()).toBeVisible();
+    await expect(await users.firstRowMenu()).toBeVisible();
   });
 
   test('changes the price period from a finger that lands just off the toggle', async ({page}) => {

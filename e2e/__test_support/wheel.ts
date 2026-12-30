@@ -6,12 +6,12 @@ import {type PixelReader, documentScroll} from './documentScroll';
 type Wheel = {points: () => Promise<void>; stillToScroll: PixelReader};
 
 // on a slow machine the page starts to move well after the turn, and until then it reads as if it had stopped
-const turns = async (page: Page, pixels: number, whereItIs: PixelReader): Promise<void> => {
-  const from = await whereItIs();
+const turns = async (page: Page, pixels: number, readPixels: PixelReader): Promise<void> => {
+  const from = await readPixels();
   await page.mouse.wheel(0, pixels);
   const message = `a turn of ${pixels}px moves the page from ${from}`;
-  await expect.poll(whereItIs, {message, timeout: arrivalPatience}).not.toBe(from);
-  await waitUntilSteady(page, whereItIs);
+  await expect.poll(readPixels, {message, timeout: arrivalPatience}).not.toBe(from);
+  await waitUntilSteady(page, readPixels);
 };
 
 const documentDown = async (page: Page, pixels: number): Promise<number> => {

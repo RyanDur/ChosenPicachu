@@ -11,12 +11,12 @@ const placeOf = ([first, second]: unknown[]): Maybe<[number, number]> =>
     ? some<[number, number]>([first, second])
     : maybe(options.decode(first)).map(({left = 0, top}): [number, number] => [left, top]);
 
-const whereIs = (scrolled: unknown): Landing['where'] => scrolled === window ? 'page' : 'elsewhere';
+const landingPlace = (scrolled: unknown): Landing['where'] => scrolled === window ? 'page' : 'elsewhere';
 
 const record = (): readonly Landing[] => {
   const landings: Landing[] = [];
   const noteLanding = function (this: unknown, ...args: unknown[]): void {
-    placeOf(args).map(([x, y]) => landings.push({where: whereIs(this), x, y}));
+    placeOf(args).map(([x, y]) => landings.push({where: landingPlace(this), x, y}));
   };
   const page = vi.spyOn(window, 'scrollTo').mockImplementation(noteLanding);
   const scrollers = vi.spyOn(Element.prototype, 'scrollTo').mockImplementation(noteLanding);

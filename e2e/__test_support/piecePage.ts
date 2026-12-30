@@ -4,7 +4,7 @@ import {maybe} from '@ryandur/sand';
 import {routeToServer} from './routeToServer';
 import {artInstitutePainting} from './artInstitutePainting';
 
-const theArtInstitutesPieces = /\/aic\/\d+\?/;
+const artInstitutePieceAddress = /\/aic\/\d+\?/;
 
 export const piecePage = (page: Page) => {
   const piece = page.getByRole('figure');
@@ -15,7 +15,7 @@ export const piecePage = (page: Page) => {
     pictureNamed: (name: string): Locator => piece.getByRole('img', {name, exact: true}),
     opensAPieceWhosePictureStopsHalfway: async (): Promise<void> => {
       const picture = readFileSync('scripts/lighthouse/fixtures/assets/vam-0-800.jpg');
-      await page.route(theArtInstitutesPieces, route => route.fulfill({
+      await page.route(artInstitutePieceAddress, route => route.fulfill({
         json: {data: artInstitutePainting.record}
       }));
       await routeToServer(page.context(), artInstitutePainting.pictures, (_, response) => {

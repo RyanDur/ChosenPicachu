@@ -55,7 +55,7 @@ test('a keyboard reader who follows View in a row\'s actions is back on that row
 
   await users.followsViewByKeyboard();
 
-  await expect(await users.theFirstRowsActions()).toBeHidden();
+  await expect(await users.firstRowMenu()).toBeHidden();
   await expect(users.firstRowActions).toBeFocused();
 });
 
@@ -63,16 +63,16 @@ test('a Command-click on View in a row\'s actions opens that person in a new tab
   const users = usersPage(page);
   await users.opens();
   await users.opensTheFirstRowsActions();
-  await expect(await users.theFirstRowsActions()).toBeVisible();
+  await expect(await users.firstRowMenu()).toBeVisible();
   const newTab = context.waitForEvent('page');
 
   await users.followsViewInANewTab();
 
   await expect(await newTab).toHaveURL(/users-mode=view/);
-  await expect(await users.theFirstRowsActions()).toBeVisible();
+  await expect(await users.firstRowMenu()).toBeVisible();
 });
 
-const aFingerLandsOnTheStateChoice = async (page: Page, end: 'start' | 'end'): Promise<void> => {
+const tapsStateChoice = async (page: Page, end: 'start' | 'end'): Promise<void> => {
   const users = usersPage(page);
   await page.goto('users');
   await expect(users.homeState).toBeVisible();
@@ -94,9 +94,9 @@ test.describe('a reader on an iPhone', {tag: '@iPhone'}, () => {
     await expect(users.lastColumn).toBeInViewport({ratio: 0.5});
   });
 
-  test('a finger at the start of the State choice\'s box lands on the State choice', ({page}) => aFingerLandsOnTheStateChoice(page, 'start'));
+  test('a finger at the start of the State choice\'s box lands on the State choice', ({page}) => tapsStateChoice(page, 'start'));
 
-  test('a finger at the end of the State choice\'s box lands on the State choice', ({page}) => aFingerLandsOnTheStateChoice(page, 'end'));
+  test('a finger at the end of the State choice\'s box lands on the State choice', ({page}) => tapsStateChoice(page, 'end'));
 });
 
 // only Chromium's DevTools protocol reloads a page past a worker that stays active
