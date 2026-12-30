@@ -88,8 +88,8 @@ export const WorkspacePart: FC = () => {
           <OmissionNote/>
           <BackLine/>
           <LinkLine/>
-          <p className="paragraph"><strong className="bold">{`${deskExhibitWords.name}.`}</strong> {deskExhibitWords.says}
-          </p>
+          <p className="paragraph">
+            <strong className="bold">{`${deskExhibitWords.name}.`}</strong> {deskExhibitWords.says}</p>
         </Exhibit>
         <DeskListing/>
         <DeskWorkingCode/>
