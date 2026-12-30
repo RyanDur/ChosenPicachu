@@ -1,7 +1,7 @@
 import {useContext} from 'react';
 import {maybe, Maybe} from '@ryandur/sand';
 import {lichessIds} from '@components/lichess';
-import {friendsKnown} from './friendsKnown';
+import {friendBook} from './friendBook';
 import {FriendsContext} from './friendsContext';
 
 type ListedFriends = {
@@ -11,7 +11,7 @@ type ListedFriends = {
 };
 
 export const useListedFriends = (): ListedFriends => {
-  const {friends, isWhole} = friendsKnown.listedIn(useContext(FriendsContext).known);
+  const {friends, isWhole} = friendBook.listedIn(useContext(FriendsContext).known);
   return {
     names: friends.map(({name}) => name),
     areAllKnown: isWhole,

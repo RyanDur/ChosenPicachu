@@ -8,7 +8,7 @@ import {useFocusHandedOn, usePlaceForTheFocus} from '../../../keyboardFocus';
 import {DeclineReasons} from './DeclineReasons';
 import {useWaitingChallenge} from './useWaitingChallenge';
 import {useNextAnswer} from '../../nextAnswer';
-import {waiting} from '../../waiting';
+import {challengeInbox} from '../../challengeInbox';
 import './WaitingChallenge.css';
 
 const yourColorBelow = 'A board set up for a new game, with your color at the bottom';
@@ -41,7 +41,7 @@ export const WaitingChallenge: FC = () => {
     {color === 'either'
       ? <BoardDiagram className={turnedBoard.withAtTheBottom('white')}/>
       : <BoardDiagram className={turnedBoard.withAtTheBottom(color)} aria-label={yourColorBelow}/>}
-    <h4 className="board-title paragraph bold" id={whoId}>{waiting.sentBy(challenge)}</h4>
+    <h4 className="board-title paragraph bold" id={whoId}>{challengeInbox.sentBy(challenge)}</h4>
     <ul className="board-tags" aria-label="The game they propose">
       <li className="board-tag club-tagged">online</li>
       <li className="board-tag club-tagged"><span className="off-screen">you play </span>{color}</li>

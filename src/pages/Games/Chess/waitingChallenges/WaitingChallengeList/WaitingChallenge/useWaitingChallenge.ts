@@ -1,8 +1,8 @@
 import {useContext} from 'react';
 import type {DeclineReason, IncomingChallenge} from '@components/lichess/challenges';
 import {WaitingChallengeContext} from './waitingChallengeContext';
-import {useWaiting} from '../../useWaiting';
-import {waiting} from '../../waiting';
+import {useChallengeInbox} from '../../useChallengeInbox';
+import {challengeInbox} from '../../challengeInbox';
 
 type AnswerableChallenge = {
   readonly challenge: IncomingChallenge;
@@ -16,14 +16,14 @@ type AnswerableChallenge = {
 
 export const useWaitingChallenge = (): AnswerableChallenge => {
   const challenge = useContext(WaitingChallengeContext);
-  const {held, accepts, declines} = useWaiting();
-  const isAsking = waiting.isAsking(held, challenge.id);
+  const {held, accepts, declines} = useChallengeInbox();
+  const isAsking = challengeInbox.isAsking(held, challenge.id);
   return {
     challenge,
     at: held.challenges.findIndex(({id}) => id === challenge.id),
     isAsking,
-    isAcceptHeld: isAsking || waiting.waitsOnAnAccept(held),
-    said: waiting.saidOf(held, challenge.id),
+    isAcceptHeld: isAsking || challengeInbox.waitsOnAnAccept(held),
+    said: challengeInbox.saidOf(held, challenge.id),
     accepts: () => accepts(challenge),
     declines: reason => declines(challenge, reason)
   };

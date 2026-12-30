@@ -5,7 +5,7 @@ import {CarriedLink} from '@navigation/carriedLink';
 import {usePlayer} from '@components/lichess';
 import {chessPlaces} from '../chessAddress';
 import {useFriendsAsked} from '../friends/knownFriends';
-import {useWaiting, waiting} from '../waitingChallenges';
+import {useChallengeInbox, challengeInbox} from '../waitingChallenges';
 import './ClubTabs.css';
 
 const leaving = [...chessPlaces.tabNames, ...chessPlaces.gameNames];
@@ -13,7 +13,7 @@ const leaving = [...chessPlaces.tabNames, ...chessPlaces.gameNames];
 export const ClubTabs: FC = () => {
   const {whenSignedIn} = usePlayer();
   const {isShown} = useFriendsAsked();
-  const {held: {challenges}} = useWaiting();
+  const {held: {challenges}} = useChallengeInbox();
   const count = challenges.length;
   return whenSignedIn(() => <nav aria-label="Chess club" className="tabs backdrop-strip">
     <ul className="tab-list">
@@ -21,7 +21,7 @@ export const ClubTabs: FC = () => {
         <CarriedLink className="path" to={Paths.games} leaving={leaving} preventScrollReset
           aria-current={not(isShown) ? 'page' : undefined}>{empty(challenges) ? 'Games' : <>
             <span aria-hidden="true">Games</span>
-            <span className="off-screen">{`Games, ${waiting.counted(count)}`}</span>
+            <span className="off-screen">{`Games, ${challengeInbox.counted(count)}`}</span>
             <span className="tab-count round-ended amber-filled caption bold" aria-hidden="true">{count}</span>
           </>}</CarriedLink>
       </li>

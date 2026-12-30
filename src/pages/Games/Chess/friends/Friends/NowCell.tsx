@@ -1,7 +1,7 @@
 import {FC, ReactNode} from 'react';
-import {Seen, useFriends} from '../knownFriends';
+import {FriendStatus, useFriends} from '../knownFriends';
 
-const said: Record<Seen, ReactNode> = {
+const said: Record<FriendStatus, ReactNode> = {
   playing: <><span className="friend-dot circular club-around"/>playing</>,
   online: <><span className="friend-dot circular club-around"/>online</>,
   offline: <><span className="friend-dot circular club-away"/>offline</>,
