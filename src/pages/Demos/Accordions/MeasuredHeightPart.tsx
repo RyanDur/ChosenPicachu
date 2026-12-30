@@ -65,7 +65,7 @@ export const MeasuredHeightPart: FC = () => {
           moves the same way, short or tall, because the target is the text’s own height. When the motion
           ends, the script takes the number away, and the panel is auto again. A number left in place goes
           stale: narrow the window, the text wraps onto more lines, and a fixed height cuts it off. The plain
-          script beside this run does the whole job, with no library.</p>
+          script beside this passage does the whole job, with no library.</p>
         <Snippet label="TS" lines={lines.fromTheExhibit(carve.withoutImports(plainFoldSource))}/>
       </li>
       <li className="passage">
@@ -100,7 +100,7 @@ export const MeasuredHeightPart: FC = () => {
         <details aria-labelledby="measured-depth">
           <summary id="measured-depth" className="fold-bar bold">How this page builds it</summary>
           <p className="paragraph">This page builds its measured folds in React, the one at the top of the page and the
-            ones below, and the runs here say what state is as they come. What changes from the plain script
+            ones below, and the passages here say what state is as they come. What changes from the plain script
             is the shape. The plain script listens for the press; the React build redraws the panel from its state, so
             the measuring runs in two steps React takes before the browser paints: the first pins where the motion
             starts, and the second sets where it ends.</p>
