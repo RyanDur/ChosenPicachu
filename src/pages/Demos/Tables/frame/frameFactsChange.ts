@@ -11,12 +11,12 @@ type NumberSaidChange = {readonly type: 'numberSaid'; readonly said?: string};
 type NumberHeld = {readonly type: 'numberHeld'; readonly held?: PressedNumber};
 type Loaded = {readonly type: 'loaded'; readonly framed: Window};
 
-export type FrameStateChange =
+export type FrameFactsChange =
   Stood | TableTold | RowsTold | TradesHeldChange | NumberSaidChange | NumberHeld | Loaded;
 
-const change = actions.creatorsOf<FrameStateChange>();
+const change = actions.creatorsOf<FrameFactsChange>();
 
-export const frameStateChange = {
+export const frameFactsChange = {
   stood: change('stood'),
   told: change('told'),
   rowsTold: change('rowsTold'),

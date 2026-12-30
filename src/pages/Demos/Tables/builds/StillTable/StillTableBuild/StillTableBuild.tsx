@@ -6,7 +6,7 @@ import {TableSnapshotContext} from '../tableSnapshotContext';
 import {useTableSnapshot} from '../useTableSnapshot';
 import {marketRefusal} from '../../marketRefusal';
 import {stillTableFrame} from '../vanilla';
-import {FrameStateProvider, FrameSourceContext, PendingFrameGate, useReaderChoices} from '../../../frame';
+import {FrameFactsProvider, FrameSourceContext, PendingFrameGate, useReaderChoices} from '../../../frame';
 import {TableFrame} from '../../../frame/TableFrame';
 import {useMarketSnapshot} from './useMarketSnapshot';
 import {worldBuild} from '../../../world';
@@ -43,11 +43,11 @@ const ReactStillTable: FC = () => {
 export const StillTableBuild: FC = () => worldBuild.of(useControls().world, {
   react: () => <ReactStillTable/>,
   vanilla: () => <FrameSourceContext value={stillTableFrame}>
-    <FrameStateProvider>
+    <FrameFactsProvider>
       <TableFigure instruction={pressANumber}>
         <TableFrame><PendingFrameGate><StillTable/></PendingFrameGate></TableFrame>
         <FrameNumberNote/>
       </TableFigure>
-    </FrameStateProvider>
+    </FrameFactsProvider>
   </FrameSourceContext>
 });

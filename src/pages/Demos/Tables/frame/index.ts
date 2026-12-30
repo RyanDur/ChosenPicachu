@@ -1,12 +1,12 @@
 export {frameScaffold} from './frameScaffold';
 export {FrameSourceContext} from './frameSourceContext';
-export {FrameStateProvider} from './FrameStateProvider';
+export {FrameFactsProvider} from './FrameFactsProvider';
 export {ReadyFrameGate} from './ReadyFrameGate';
 export {PendingFrameGate} from './PendingFrameGate';
-export {useFrameState} from './useFrameState';
-export type {FrameState} from './frameState';
-export {frameState} from './frameState';
-export {frameStateChange} from './frameStateChange';
+export {useFrameFacts} from './useFrameFacts';
+export type {FrameFacts} from './frameFacts';
+export {frameFacts} from './frameFacts';
+export {frameFactsChange} from './frameFactsChange';
 export {ReaderChoicesContext} from './readerChoicesContext';
 export {useAddressedChoices} from './useAddressedChoices';
 export {useReaderChoices} from './useReaderChoices';
