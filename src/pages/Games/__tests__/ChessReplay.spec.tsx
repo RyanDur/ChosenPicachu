@@ -237,6 +237,19 @@ describe('the address of a move', () => {
     await waitFor(() => expect(chessReplay.address()).toBe('?games-board=aFinishedGame&games-move=2'));
   });
 
+  test('should wait for the last of several steps to be still', async () => {
+    heldClock.hold();
+    chessReplay.opensFinished();
+
+    await chessReplay.presses('Back one move');
+    await chessReplay.presses('Back one move');
+    await chessReplay.presses('Forward one move');
+    await chessReplay.presses('Back one move');
+    await chessReplay.presses('Forward one move');
+
+    expect(chessReplay.address()).toBe('?games-board=aFinishedGame');
+  });
+
   test('should name no move at the last one', async () => {
     chessReplay.opensFinished('&games-move=3');
 
