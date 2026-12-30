@@ -3,7 +3,6 @@ import {has, not} from '@ryandur/sand';
 import {clocks} from '@components/chess/clock';
 import type {UnplayableReason} from '@components/lichess/challenges';
 import {BoardDiagram} from '../../../BoardDiagram';
-import {turnedBoard} from '../../../boardLook';
 import {useFocusHandoff, useFocusPlace} from '../../../keyboardFocus';
 import {DeclineReasons} from './DeclineReasons';
 import {useWaitingChallenge} from './useWaitingChallenge';
@@ -39,8 +38,8 @@ export const WaitingChallenge: FC = () => {
   const whoId = useId();
   return <li className="board-card club-called-out rounded-corners card">
     {color === 'either'
-      ? <BoardDiagram className={turnedBoard.withAtTheBottom('white')}/>
-      : <BoardDiagram className={turnedBoard.withAtTheBottom(color)} aria-label={yourColorBelow}/>}
+      ? <BoardDiagram atTheBottom="white"/>
+      : <BoardDiagram atTheBottom={color} aria-label={yourColorBelow}/>}
     <h4 className="board-title paragraph bold" id={whoId}>{challengeInbox.sentBy(challenge)}</h4>
     <ul className="board-tags" aria-label="The game they propose">
       <li className="board-tag club-tagged">online</li>

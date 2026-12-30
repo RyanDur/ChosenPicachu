@@ -2,11 +2,11 @@ import {FC, KeyboardEvent} from 'react';
 import {not, nothing} from '@ryandur/sand';
 import {classes} from '@components';
 import {modifierKeys} from '@components/modifierKeys';
-import {game, Offer, pieces, Square, squares} from '@components/chess';
+import {game, Offer, pieces, Side, Square, squares} from '@components/chess';
 import {useChessGame} from '../../game';
 import {arrowSteps} from './arrowSteps';
 import {gameKind} from '../../gameKind';
-import {pieceLook, squareLook, turnedBoard} from '../../boardLook';
+import {pieceLook, squareLook} from '../../boardLook';
 import {pieceSlide} from './pieceSlide';
 import {promotionId} from '../promotionId';
 import './ChessBoard.css';
@@ -16,6 +16,8 @@ const offerLook: Readonly<Record<Offer, string>> = {
   canTake: 'open-to-take take-ringed',
   none: ''
 };
+
+const turnedLook: Readonly<Record<Side, string>> = {white: 'white-at-the-bottom', black: 'black-at-the-bottom'};
 
 export const ChessBoard: FC = () => {
   const {kind, played, reading, hasCaughtUp, pieceSlid, focusOnTheBoard, dispatch} = useChessGame();
@@ -34,7 +36,8 @@ export const ChessBoard: FC = () => {
     });
   };
   return <fieldset onKeyDown={keyPressed} onFocus={focusOnTheBoard.cameIn} aria-describedby="chess-board-keys"
-    className={classes.of('chess-board wood-framed rounded-corners borderless', turnedBoard.of(kind))}>
+    className={classes.of('chess-board wood-framed rounded-corners borderless',
+      gameKind.playersSide(kind).map(side => turnedLook[side]).orElse(undefined))}>
     <legend className="off-screen">The board</legend>
     <p className="off-screen" id="chess-board-keys">
       {mayMove

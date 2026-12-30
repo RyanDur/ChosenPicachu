@@ -7,8 +7,8 @@ import {BoardDiagram} from '../../BoardDiagram';
 import {chessPlaces} from '../../chessAddress';
 import {gameCopies, useGameCopy} from '../gameCopy';
 import {BoardCopy} from './BoardCopy';
+import {gameKind} from '../../gameKind';
 import {gameWords} from '../../gameWords';
-import {turnedBoard} from '../../boardLook';
 import {useOnlineGames} from '../../onlineGames';
 import {removals, useRemoval} from '../removal';
 import {RemovalQuestion} from './RemovalQuestion';
@@ -28,7 +28,7 @@ export const KeptBoard: FC = () => {
   const movesPlayedId = useId();
   const gameInWords = `${standingId} ${movesPlayedId}`;
   return <li className={classes.of('board-card club-outlined rounded-corners', hasEnded ? 'club-settled' : 'card')}>
-    <BoardDiagram className={turnedBoard.of(kind)}/>
+    <BoardDiagram atTheBottom={gameKind.playersSide(kind).orElse(undefined)}/>
     <h5 className="board-title paragraph bold">{gameWords.title(kind)}</h5>
     <ul className="board-tags" aria-label="How this game was set up">
       {tags.map(tag =>

@@ -52,3 +52,20 @@ test('a signed-in player starts a game against the computer, makes a move, and i
   await expect(chessGame.squareSaying(page, 'e4, white pawn')).toBeVisible();
   await expect(chessGame.saysOnTheMovesCard(page, 'Your move. You play white.')).toBeVisible();
 });
+
+test('a player with the black pieces moves a pawn up their board with the arrow keys', async ({page, context}) => {
+  const game = await standInGames.opensFor(context, {side: 'black'});
+  await game.takesEachMove();
+  game.plays('e2e4');
+  await opens(page, 'games/');
+  await playerSeat.signsIn(page, {keep: true});
+  await opens(page, standInGames.address);
+  await expect(chessGame.saysOnTheMovesCard(page, 'Your move. You play black.')).toBeVisible();
+
+  await chessGame.square(page, 'e7').click();
+  await page.keyboard.press('ArrowUp');
+  await page.keyboard.press('ArrowUp');
+  await page.keyboard.press('Enter');
+
+  await expect(chessGame.piece(page, 'e5, black pawn')).toBeFocused();
+});

@@ -15,7 +15,6 @@ import {useOpponentChoice, useNewGameFriend} from '../newGameFriend';
 import {SignInGate} from './SignInGate';
 import {ComputerGameButton} from './ComputerGameButton';
 import {starts, useStart} from '../../computerGameStart';
-import {turnedBoard} from '../../boardLook';
 import {useSpeedWarning} from './useSpeedWarning';
 import './NewGame.css';
 
@@ -52,10 +51,10 @@ export const NewGame: FC = () => {
     choosesAnotherGame();
   };
 
+  const colorShown = color === 'black' ? 'black' : 'white';
+
   return <section className="new-game card club-outlined club-choices rounded-corners" aria-label="New game">
-    <BoardDiagram className={against === 'someoneHere'
-      ? undefined
-      : turnedBoard.withAtTheBottom(color === 'black' ? 'black' : 'white')}/>
+    <BoardDiagram atTheBottom={against === 'someoneHere' ? undefined : colorShown}/>
     <fieldset className="new-game-choice new-game-players">
       <legend className="new-game-caption caption">Players</legend>
       <PillGlider name="players"
