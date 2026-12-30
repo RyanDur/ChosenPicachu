@@ -26,7 +26,7 @@ const places: Choice<Place>[] = [
   {words: 'bottom corner', value: 'bottom-corner'}
 ];
 
-type Placed = {verdict: string; howItGotThere: ReactNode; whereWeMeetIt: string; rules: Line[]};
+type PlacementExplanation = {verdict: string; howItGotThere: ReactNode; whereWeMeetIt: string; rules: Line[]};
 
 const markup = (place: Place): Line[] => [
   lines.plain('<section class="card one">'),
@@ -48,7 +48,7 @@ const ourRule = (selector: string): Line[] => [
 const theAnchorComesLater =
   'To place the list against its button we need an anchor, and the steps further down this page use one.';
 
-const placed: Record<Place, Placed> = {
+const explanations: Record<Place, PlacementExplanation> = {
   'left-alone': {
     verdict: 'The list opens over both cards, with no z-index of its own. It sits in the middle of the window.',
     howItGotThere: <>We leave the placement alone, so the browser’s own rule centers the list in the window. This
@@ -102,7 +102,7 @@ export const TopLayerExhibit: FC = () => {
   });
   const raised = is(cardOneZ);
   const {step: place, choose} = useExhibitStep('demos-list-at', places, 'left-alone');
-  const {verdict, howItGotThere, whereWeMeetIt, rules} = placed[place];
+  const {verdict, howItGotThere, whereWeMeetIt, rules} = explanations[place];
   const hydrated = useHydration();
   const sortById = useId();
   const listId = useId();

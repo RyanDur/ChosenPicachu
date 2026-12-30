@@ -25,7 +25,7 @@ const steps: Choice<Step>[] = [
   {words: 'A second placement', value: 'second-placement'}
 ];
 
-type Told = {
+type StepExplanation = {
   windowCaption: string; anchored: boolean; flips: boolean; rules: Line[]; verdict: string; whyItLandsThere: string;
 };
 
@@ -43,7 +43,7 @@ const theAnchor: Line[] = lines.fromTheExhibit([
   ...carve.unit(sheet, '.sort-list {\n            position-anchor')
 ]);
 
-const told: Record<Step, Told> = {
+const explanations: Record<Step, StepExplanation> = {
   popover: {
     windowCaption: 'The window',
     anchored: false,
@@ -82,7 +82,7 @@ const textsBelow = ['fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth'];
 
 export const AnchoredMenuExhibit: FC = () => {
   const {step, numberedSteps, choose} = useExhibitStep('demos-menu', steps, 'popover');
-  const {windowCaption, anchored, flips, rules, verdict, whyItLandsThere} = told[step];
+  const {windowCaption, anchored, flips, rules, verdict, whyItLandsThere} = explanations[step];
   const page = usePage();
   const closing = usePopoverClosing();
   const {parts} = useControls();

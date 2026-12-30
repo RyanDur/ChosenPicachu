@@ -2,10 +2,10 @@ import {inOrder, ParentPosition, Position} from '../../../readerSettings';
 
 const all = inOrder.positions;
 
-export type MeasuredFrom = 'nowhere' | 'own-place' | 'parent' | 'little-page' | 'view' | 'scroll-edge';
+export type MeasureOrigin = 'nowhere' | 'own-place' | 'parent' | 'little-page' | 'view' | 'scroll-edge';
 
-const measuredFrom = (position: Position, parentPosition: ParentPosition): MeasuredFrom => {
-  const measuredFromBy: Record<Position, MeasuredFrom> = {
+const measuredFrom = (position: Position, parentPosition: ParentPosition): MeasureOrigin => {
+  const measuredFromBy: Record<Position, MeasureOrigin> = {
     static: 'nowhere',
     relative: 'own-place',
     absolute: parentPosition === 'positioned' ? 'parent' : 'little-page',
@@ -17,7 +17,7 @@ const measuredFrom = (position: Position, parentPosition: ParentPosition): Measu
 
 type SecondPosition = {
   all: readonly Position[];
-  measuredFrom: (position: Position, parentPosition: ParentPosition) => MeasuredFrom;
+  measuredFrom: (position: Position, parentPosition: ParentPosition) => MeasureOrigin;
 };
 
 export const secondPosition: SecondPosition = {all, measuredFrom};

@@ -18,7 +18,7 @@ const steps: Choice<Step>[] = [
   {words: 'The list outside', value: 'the-list-outside'}
 ];
 
-type Told = {story: string; verdict: string; markup: Line[]; rules: Line[]};
+type StepExplanation = {story: string; verdict: string; markup: Line[]; rules: Line[]};
 
 const cardARule = carve.unit(sheet, '.card-a {');
 const cardBRule = carve.unit(drawingSheet, '.card-b {');
@@ -32,7 +32,7 @@ const cardsBeside = [
   lines.plain('<section class="card card-b">Card B</section>')
 ];
 
-const told: Record<Step, Told> = {
+const explanations: Record<Step, StepExplanation> = {
   'the-page': {
     story: 'A stacking context is a group of boxes the browser orders together, as it did with the pile. Here the page holds two cards.',
     verdict: 'Card A forms no context yet.',
@@ -69,7 +69,7 @@ export const NestedContextExhibit: FC = () => {
   const {step, numberedSteps, choose: chooseStep} = useExhibitStep('demos-nesting', steps, 'the-page');
   const drawingName = useId();
   const isolating = step !== 'the-page';
-  const {story, verdict, markup, rules} = told[step];
+  const {story, verdict, markup, rules} = explanations[step];
 
   return <Exhibit name="A context inside a context">
     <figure className="context-inside code-beside-drawing field">

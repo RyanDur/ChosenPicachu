@@ -62,7 +62,7 @@ export const PartPage: FC = () => useShownPart().whenShown(part => {
     ({type: 'part', title: zIndexParts.numbered(neighbor), address: zIndexParts.addressOf(neighbor)});
   const before = neighbors.before(Tabs.zIndex, zIndexParts.previousOf(part).map(asNeighbor));
   const after = neighbors.after(Tabs.zIndex, zIndexParts.nextOf(part).map(asNeighbor));
-  const {name, ordinal} = zIndexParts.told(part);
+  const {name, ordinal} = zIndexParts.overviewOf(part);
   const place = `${demoTab.names[Tabs.zIndex]} · part ${ordinal} of ${zIndexParts.inTheBook}`;
   return <CurrentPartContext value={{heading: name, headingId: `${part}-heading`, place, previous: before, next: after}}>
     <PartSection>

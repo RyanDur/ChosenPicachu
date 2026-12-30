@@ -21,11 +21,11 @@ const steps: Choice<Step>[] = exhibitSteps.numbered([
   {words: 'What we have now', value: 'what-we-have-now'}
 ]);
 
-type Told = {story: ReactNode; verdict: string; rules: Line[]; parentLooks: string};
+type StepExplanation = {story: ReactNode; verdict: string; rules: Line[]; parentLooks: string};
 
 const floated = carve.unit(sheet, '.kid {');
 
-const told: Record<Step, Told> = {
+const explanations: Record<Step, StepExplanation> = {
   'in-the-flow': {
     story: 'A parent box grows to hold the boxes inside it, as long as they are in the flow.',
     verdict: 'The parent wraps First and Second.',
@@ -73,7 +73,7 @@ export const ClearfixTray: FC = () => {
   const shown = maybe(chosen);
   const isOpen = shown.map(() => true).orElse(false);
   const step = shown.orElse(firstStep);
-  const {story, verdict, rules, parentLooks} = told[step];
+  const {story, verdict, rules, parentLooks} = explanations[step];
   const pageLabelId = useId();
 
   return <section className="clearfix-offer">

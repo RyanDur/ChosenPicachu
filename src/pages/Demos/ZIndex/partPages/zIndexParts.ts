@@ -8,9 +8,9 @@ const labels = [
   'The order HTML gives', 'How we used to raise things', 'What the platform gives now', 'Apply it'
 ] as const;
 
-type Label = typeof labels[number];
+type GroupLabel = typeof labels[number];
 
-type Part = {title: string; group: Label};
+type Part = {title: string; group: GroupLabel};
 
 const book = {
   'why-third-is-on-top': {title: 'Why Third is on top', group: 'The order HTML gives'},
@@ -29,12 +29,12 @@ const book = {
   'lets-build-this-feature': {title: 'Let’s build this feature', group: 'Apply it'}
 } satisfies Record<ZIndexPart, Part>;
 
-type Group = {label: Label; parts: readonly ZIndexPart[]};
+type Group = {label: GroupLabel; parts: readonly ZIndexPart[]};
 
-type Told = {name: string; ordinal: number; says: string};
+type PartOverview = {name: string; ordinal: number; says: string};
 
 type ZIndexParts = {
-  told: (part: ZIndexPart) => Told;
+  overviewOf: (part: ZIndexPart) => PartOverview;
   addressOf: (part: ZIndexPart) => string;
   shownAt: (pathname: string) => Maybe<ZIndexPart>;
   numbered: (part: ZIndexPart) => string;
@@ -65,7 +65,7 @@ const partAt = (pathname: string): Maybe<ZIndexPart> => {
 };
 
 export const zIndexParts: ZIndexParts = {
-  told: part => {
+  overviewOf: part => {
     const {title} = book[part];
     return {name: title, ordinal: placeOf(part) + 1, says: zIndexPartListings[part].description};
   },

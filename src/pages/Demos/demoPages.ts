@@ -31,7 +31,7 @@ const shownAt = (pathname: string): Maybe<Demo> => tabIn(pathname).mBind(tab => 
   [Tabs.accordions]: (): Maybe<Demo> => accordionParts.shownAt(pathname).map(part =>
     demoWithin(Tabs.accordions, accordionParts.overviewOf(part).name, accordionPartListings[part])),
   [Tabs.zIndex]: (): Maybe<Demo> => zIndexParts.shownAt(pathname).map(part =>
-    demoWithin(Tabs.zIndex, zIndexParts.told(part).name, zIndexPartListings[part])),
+    demoWithin(Tabs.zIndex, zIndexParts.overviewOf(part).name, zIndexPartListings[part])),
   [Tabs.dragAndDrop]: (): Maybe<Demo> => dragSortBook.shownAt(pathname).map(page =>
     demoWithin(Tabs.dragAndDrop, dragSortBook.pages[page].name, dragSortPartListings[page])),
   [Tabs.charts]: (): Maybe<Demo> => chartsBook.shownAt(pathname)
