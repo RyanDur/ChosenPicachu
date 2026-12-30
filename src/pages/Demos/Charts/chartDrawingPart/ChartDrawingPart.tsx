@@ -218,7 +218,7 @@ const LineDrawingSection: FC = () => {
     <WorkingCode paths={[
       'src/pages/Demos/Charts/chartDrawingPart/drawings/handDrawnLine.ts',
       'src/pages/Demos/Charts/chartDrawingPart/drawings/printed.ts',
-      'src/pages/Demos/Charts/PriceChart/sparkline.ts'
+      'src/pages/Demos/Charts/sparkline.ts'
     ]}/>
     <output className="paragraph bold">{resultOf(line)}</output>
     <p className="paragraph">A close becomes a point by proportion. Its time sets how far across the point is, with

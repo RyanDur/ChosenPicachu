@@ -410,8 +410,8 @@ describe('the shapes handed to the drawing gloss context', () => {
 describe('the working code', () => {
   const candles = ['market/candles/candles.ts', repository.file('src/components/market/candles/candles.ts')];
   const tally = ['Charts/tally.ts', repository.file('src/pages/Demos/Charts/tally.ts')];
-  const shapes = ['Bar/shapes.ts', repository.file('src/pages/Demos/Charts/Bar/shapes.ts')];
-  const bar = ['Bar/Bar.tsx', repository.file('src/pages/Demos/Charts/Bar/Bar.tsx')];
+  const shapes = ['Charts/shapes.ts', repository.file('src/pages/Demos/Charts/shapes.ts')];
+  const bar = ['Charts/Bar.tsx', repository.file('src/pages/Demos/Charts/Bar.tsx')];
   const bucketPlaces = ['Charts/bucketPlaces.ts', repository.file('src/pages/Demos/Charts/bucketPlaces.ts')];
 
   test('links the files behind the line’s steps to GitHub', async () => {
@@ -419,7 +419,7 @@ describe('the working code', () => {
 
     expect(await tradeBucketsPart.workingCode()).toEqual([
       candles,
-      ['PriceChart/sparkline.ts', repository.file('src/pages/Demos/Charts/PriceChart/sparkline.ts')],
+      ['Charts/sparkline.ts', repository.file('src/pages/Demos/Charts/sparkline.ts')],
       ['chartDrawingPart/drawings/handDrawnLine.ts', repository.file('src/pages/Demos/Charts/chartDrawingPart/drawings/handDrawnLine.ts')],
       ['LineFigure/LineFigure.tsx', repository.file('src/pages/Demos/Charts/chartDrawingPart/LineFigure/LineFigure.tsx')]
     ]);
