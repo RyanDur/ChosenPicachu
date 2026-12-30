@@ -1,4 +1,4 @@
 import {matchOn} from '@ryandur/sand';
-import {MotionKind} from '../drawnPage';
+import {motionKinds} from '../motionKinds';
 
-export const matchMotion = matchOn<MotionKind>(['turning', 'rippling']);
+export const matchMotion = matchOn([...motionKinds]);

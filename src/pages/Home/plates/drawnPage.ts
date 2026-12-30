@@ -1,6 +1,7 @@
+import {MotionKind} from './motionKinds';
+
 export type Spot = {readonly u: number; readonly v: number};
 export type Region = Spot & {readonly across: number; readonly down: number};
-export type MotionKind = 'turning' | 'rippling';
 export type SheetRegion = '.rail' | '.app-header' | '.app-main' | '.table';
 export type EventWord = 'toggle' | 'click';
 type PlanTint = 'plan-mint-filled' | 'plan-sand-filled' | 'plan-blue-filled' | 'plan-rose-filled';
