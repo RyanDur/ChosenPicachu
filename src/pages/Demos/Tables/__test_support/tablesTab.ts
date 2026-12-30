@@ -115,7 +115,7 @@ export const tablesTab = {
   lastTitleIn: async (part: string): Promise<string | null> =>
     maybe(within(await screen.findByRole('region', {name: part}, untilTheTablesTabRenders)).getAllByRole('heading').pop())
       .mBind(heading => maybe(heading.textContent)).orNull(),
-  lastBlockIn: async (part: string): Promise<string | null> => {
+  closingWordsIn: async (part: string): Promise<string | null> => {
     const region = within(await screen.findByRole('region', {name: part}, untilTheTablesTabRenders));
     const blocks = [...region.getAllByRole('paragraph'), ...region.queryAllByRole('listitem')].sort(inDocumentOrder);
     return maybe(blocks.pop()).mBind(block => maybe(block.textContent)).orNull();
