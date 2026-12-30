@@ -9,6 +9,7 @@ import {
   arrangements,
   arrows,
   ColumnDrag,
+  drags,
   Grab,
   pointerLift,
   looks,
@@ -20,7 +21,6 @@ import {
   survey,
   tableActions,
   tableReads,
-  tableState,
   travel
 } from './model';
 import './ColumnHeader.css';
@@ -66,7 +66,7 @@ export const DraggableColumn: FC<ComponentProps<'th'> & {column: string}> = ({
   };
   const beside = (neighbor: string, bounds: Survey): void => {
     dispatch(tableActions.columnMovedBeside({name: column, neighbor, widths: bounds.columnWidths, order}));
-    tableState.placeInHand(tableNow(), column)
+    drags.placeInHand(tableNow(), column)
       .map(to => maybe(onColumnMoved).map(tellMoved => tellMoved({column, to})));
   };
 
@@ -76,7 +76,7 @@ export const DraggableColumn: FC<ComponentProps<'th'> & {column: string}> = ({
     travel.eager(survey.columnUnder(order, held.survey), column, neighbor => beside(neighbor, held.survey))(position);
   };
   const release = (): void => {
-    tableState.dragOfColumn(tableNow(), column).mBind(tableState.landing).map(landed);
+    drags.ofColumn(tableNow(), column).mBind(drags.landing).map(landed);
     offset.map(from => dispatch(tableActions.dropped({carry: {type: 'column', held: column}, from, landing: {name: column, order}})));
   };
 

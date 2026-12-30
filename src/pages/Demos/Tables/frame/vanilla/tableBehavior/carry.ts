@@ -1,5 +1,5 @@
 import {has} from '@ryandur/sand';
-import {TableState, tableState, travel} from '@components/DragSortableTable/model';
+import {TableState, travel, drags} from '@components/DragSortableTable/model';
 import {MountedTable, mountedTable} from './mountedTable';
 import {cellMotion} from './cellMotion';
 import {TableContext} from './context';
@@ -18,7 +18,7 @@ const dress = (mounted: MountedTable, state: TableState): void => {
       cellMotion.change(cell, {off: ['carried']});
       ['--seat-x', '--seat-y', '--drift-x', '--drift-y'].forEach(property => cell.style.removeProperty(property));
     });
-  const {seat, drift} = tableState.carriedOffset(state, mounted.order(), mounted.standing());
+  const {seat, drift} = drags.carriedOffset(state, mounted.order(), mounted.standing());
   carriedCells(mounted, state).forEach(cell => {
     cellMotion.change(cell, {on: ['carried']});
     cell.style.setProperty('--seat-x', `${seat.x}px`);

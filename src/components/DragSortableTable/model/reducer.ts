@@ -2,16 +2,17 @@ import {maybe} from '@ryandur/sand';
 import {Reducer, reducers} from '@components/store';
 import {ForeignAction, TableAction, tableActions} from './actions';
 import {columnResizes} from './columnResizes';
+import {Carry, drags} from './drags';
 import {heldWidths} from './heldWidths';
 import {Landing, tableReports} from './report';
 import {PixelSizes, survey} from './survey';
-import {Carry, TableState, tableState} from './tableState';
+import {TableState, tableState} from './tableState';
 
 export type TableReducer = Reducer<TableState, ForeignAction>;
 
 const landed = (state: TableState, carry: Carry, landing: Landing): TableState =>
   maybe(state.drag)
-    .mBind(drag => tableReports.landing(carry.type, tableState.orderAtLift(drag), carry.held, landing))
+    .mBind(drag => tableReports.landing(carry.type, drags.orderAtLift(drag), carry.held, landing))
     .map(report => ({...state, report}))
     .orElse(state);
 
@@ -48,7 +49,7 @@ const neighborAfter = (arranged: readonly string[], name: string, neighbor: stri
   arranged.indexOf(neighbor) > arranged.indexOf(name);
 
 const crossedAlready = (state: TableState, {name, neighbor, order}: ColumnCrossing): boolean =>
-  tableState.dragOfColumn(state, name)
+  drags.ofColumn(state, name)
     .map(({orderInHand}) => neighborAfter(orderInHand, name, neighbor) !== neighborAfter(order, name, neighbor))
     .orElse(false);
 
@@ -57,7 +58,7 @@ const columnBeside = (state: TableState, crossing: ColumnCrossing): TableState =
     return state;
   }
   const {name, neighbor, order} = crossing;
-  const carried = tableState.carried(state, name, inHand => survey.interior(inHand.indexOf(neighbor), inHand.length));
+  const carried = drags.carried(state, name, inHand => survey.interior(inHand.indexOf(neighbor), inHand.length));
   return columnsShoved(carried, {...crossing, to: survey.interior(order.indexOf(neighbor), order.length)});
 };
 
@@ -67,7 +68,7 @@ const columnWalked = (state: TableState, walk: ColumnWalk): TableState => {
   const told = to === from ? state : {...state, report: {type: 'column' as const, name, landedAt: to, outOf: order.length}};
   const shoved = columnsShoved(told, walk);
   const over = survey.distanceCrossed(order, widths, from, to);
-  return tableState.unsettle(shoved, {type: 'column', held: name}, tableState.offsetWithoutDrift({x: to > from ? -over : over, y: 0}));
+  return tableState.unsettle(shoved, {type: 'column', held: name}, drags.offsetWithoutDrift({x: to > from ? -over : over, y: 0}));
 };
 
 const rowBeside = (state: TableState, crossing: RowCrossing): TableState =>
@@ -78,7 +79,7 @@ const rowWalked = (state: TableState, walk: RowWalk): TableState => {
   const from = standing.indexOf(row);
   const told = to === from ? state : {...state, report: {type: 'row' as const, name: label, landedAt: to, outOf: standing.length}};
   const over = survey.distanceCrossed(standing, heights, from, to);
-  return tableState.unsettle(rowsShoved(told, walk), {type: 'row', held: row}, tableState.offsetWithoutDrift({x: 0, y: to > from ? -over : over}));
+  return tableState.unsettle(rowsShoved(told, walk), {type: 'row', held: row}, drags.offsetWithoutDrift({x: 0, y: to > from ? -over : over}));
 };
 
 const motion = reducers.fromSome<TableState, TableAction>({
@@ -95,10 +96,11 @@ const motion = reducers.fromSome<TableState, TableAction>({
 });
 
 const dragging = reducers.fromSome<TableState, TableAction>({
-  lifted: (state, {carry, grab}): TableState => tableState.lift(state, carry, grab),
-  drifted: (state, {position}): TableState => tableState.drift(state, position),
-  released: (state): TableState => tableState.ground(state),
-  dropped: (state): TableState => tableState.ground(state)
+  lifted: (state, {carry, grab}): TableState =>
+    ({...tableState.untraced(state), drag: drags.of(carry, grab), report: undefined}),
+  drifted: (state, {position}): TableState => drags.drift(state, position),
+  released: (state): TableState => drags.ground(state),
+  dropped: (state): TableState => drags.ground(state)
 });
 
 const widths = reducers.fromSome<TableState, TableAction>({
