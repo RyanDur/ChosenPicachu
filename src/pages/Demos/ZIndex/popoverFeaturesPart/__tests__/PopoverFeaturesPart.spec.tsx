@@ -32,7 +32,7 @@ describe('let’s build this feature, on its own page', () => {
     render(<TestApp at={demosAt(buildThisFeature)}/>);
 
     expect(await popoverFeaturesPart.leadIn()).toHaveTextContent('On this page a Save button in a little window raises one, ' +
-      'and the Raise a banner button by the recipe raises the real one so you can watch it work.');
+      'and the Raise a banner button further down raises the real one so you can watch it work.');
   });
 
   test('should link why Third is on top, the first part it assumes, to its page with the raised card carried', async () => {
