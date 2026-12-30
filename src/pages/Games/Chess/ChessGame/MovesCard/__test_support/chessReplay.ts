@@ -5,6 +5,7 @@ import {Paths} from '@navigation';
 import {freshBrowser} from '@__test_support/freshBrowser';
 import {TestApp} from '@__test_support/TestApp';
 import {keptGames, KeptGame} from '../../../keptGames';
+import {stepPauseWaitMilliseconds} from './stepPauseWaitMilliseconds';
 
 type PlayThrough = 'Play it through from here' | 'Play it through from the start' | 'Stop';
 
@@ -83,8 +84,6 @@ const slider = async (): Promise<HTMLElement> => within(await card()).findByRole
 
 const controlsIfAny = (): HTMLElement | null => screen.queryByRole('group', {name: 'Go back through the game'});
 
-const stepPauseWaitMilliseconds = 400;
-
 // a press moves the router at once and React draws it later, so the steps become still in between
 const stepsAreStillDuringThePressOf = (words: string): void => {
   const pressed = ({target}: MouseEvent): void => {
@@ -107,7 +106,7 @@ const followsTheLinkToTheBoard = async (): Promise<void> =>
 
 export const chessReplay = {
   opensFinished, opensFinishedAmong, opensUnfinished, opensEndedBeforeAnyMove, opensOneMoveBeforeTheFifthTime,
-  stepPauseWaitMilliseconds, stepsAreStillDuringThePressOf, replacesTheAddressInPlace, followsTheLinkToTheFirstMove,
-  followsTheLinkToTheBoard, heading, arrow, presses, pressesMove, playThrough, playThroughIfAny, pressesPlayThrough,
-  marked, says, slider, controlsIfAny, address: addressNow
+  stepsAreStillDuringThePressOf, replacesTheAddressInPlace, followsTheLinkToTheFirstMove, followsTheLinkToTheBoard,
+  heading, arrow, presses, pressesMove, playThrough, playThroughIfAny, pressesPlayThrough, marked, says, slider,
+  controlsIfAny, address: addressNow
 };
