@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {useNumberCells} from './useNumberCells';
 import {useTableSnapshot} from './useTableSnapshot';
-import '../still-table.css';
+import '../StillTable.css';
 
 export const StillTable: FC = () => {
   const {rows, busy} = useTableSnapshot();

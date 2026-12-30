@@ -56,7 +56,7 @@ import fillSource from '../builds/LiveTable/vanilla/fill.ts?sample';
 import numberCellSource from '../frame/vanilla/tableBehavior/numberCell.ts?sample';
 import directionWordPath from '../builds/DirectionWord.tsx?path';
 import liveScriptPath from '../builds/LiveTable/vanilla/live.main.ts?path';
-import stillCssPath from '../builds/still-table.css?path';
+import stillCssPath from '../builds/StillTable.css?path';
 import tableRoomCssPath from '../TableRoom.css?path';
 import tickingCssPath from '../builds/Ticking.css?path';
 import surfaceCss from '../../../../styles/surface.css?sample';

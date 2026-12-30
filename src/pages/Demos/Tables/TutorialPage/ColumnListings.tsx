@@ -52,7 +52,7 @@ import framedColumnsSource from '../frame/vanilla/framedColumns.ts?sample';
 import frameHtml from '../builds/ArrangedColumnsTable/vanilla/arranged-columns-table.html?sample';
 import eagerSource from '../frame/vanilla/eager.ts?sample';
 import carryPath from '../frame/vanilla/tableBehavior/carry.ts?path';
-import stillCssPath from '../builds/still-table.css?path';
+import stillCssPath from '../builds/StillTable.css?path';
 import tableRoomCssPath from '../TableRoom.css?path';
 import tickingCssPath from '../builds/Ticking.css?path';
 import surfaceCssPath from '../../../../styles/surface.css?path';

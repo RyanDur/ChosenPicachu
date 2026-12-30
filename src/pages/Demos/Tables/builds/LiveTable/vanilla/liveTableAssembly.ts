@@ -1,5 +1,5 @@
 import {FeedSettings} from '@components/market';
-import stillCss from '../../still-table.css?frame';
+import stillCss from '../../StillTable.css?frame';
 import tickingCss from '../../Ticking.css?frame';
 import liveHtml from './live-table.html?raw';
 import liveJs from './live.main.ts?frame';
@@ -8,7 +8,7 @@ import {frameScaffold} from '../../../frame';
 import {liveTableFrame} from './liveTableFrame';
 
 const sheets: readonly FrameStyleSheet[] = [
-  ...siteStyleSheets, {name: 'still-table.css', css: stillCss}, {name: 'Ticking.css', css: tickingCss}
+  ...siteStyleSheets, {name: 'StillTable.css', css: stillCss}, {name: 'Ticking.css', css: tickingCss}
 ];
 
 export const liveTableAssembly = {
