@@ -2,14 +2,14 @@ import {FC, PropsWithChildren, useEffect, useEffectEvent, useMemo, useReducer, u
 import {has, maybe, not} from '@ryandur/sand';
 import {useDecodedSearchParams} from '@navigation/searchParams';
 import {game, scoreSheet, GameRecord, Square} from '@components/chess';
-import {usePlayer} from '@components/lichess';
+import {LagReason, usePlayer} from '@components/lichess';
 import {clockInTheAddress, useClockChosen, chessPlaces} from '../chessAddress';
 import {recordedGame} from '../recordedGame';
 import {useKeptGames} from '../keptGames';
 import {gameSetUp} from '../gameSetUp';
 import {usePlaceForTheFocus} from '../keyboardFocus';
 import {draws} from './draws';
-import {WhyBehind, useFollowedGame} from './followedGame';
+import {useFollowedGame} from './followedGame';
 import {boardFocus, movesFocus} from './gameFocus';
 import {gameClock, notKept, openGame, openGameChange, useRunningClock, useUnheardDraw} from './openGame';
 import {sentences} from './sentences';
@@ -17,7 +17,7 @@ import {ChessGameContext} from './chessGameContext';
 import {useGameKind} from './useGameKind';
 import {useShownMove} from './shownMove';
 
-const behindSaid: Readonly<Record<WhyBehind, string>> = {
+const behindSaid: Readonly<Record<LagReason, string>> = {
   silent: 'Lichess stopped answering, so this board may be behind. Trying again.',
   busy: 'Lichess is busy, so this board may be behind. Trying again in a minute.'
 };
