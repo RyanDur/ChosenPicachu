@@ -1,5 +1,6 @@
 import {FC, PropsWithChildren} from 'react';
-import {BannerNewsProvider, Banners} from '@banners';
+import {BannerNewsProvider} from '@banners';
+import {Banners} from '@banners/Banners';
 import {FeedbackDraftProvider} from '@feedback';
 import {PageNameProvider} from '@pageName';
 import {useArrivalDrawn} from '@navigation/arrival';

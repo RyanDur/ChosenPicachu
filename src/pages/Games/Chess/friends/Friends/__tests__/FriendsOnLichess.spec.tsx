@@ -6,7 +6,7 @@ import {FreshBrowser} from '@__test_support/freshBrowser';
 import {pageAheadOfTime} from '@__test_support/pageAheadOfTime';
 import {PageBuiltAheadOfTime} from '@__test_support/PageBuiltAheadOfTime';
 import {TestApp} from '@__test_support/TestApp';
-import {banners} from '@banners/__test_support/banners';
+import {banners} from '@banners/Banners/__test_support/banners';
 import {followedPlayers, lichessGame, listedGames} from '@components/lichess/__test_support';
 import {Room} from '../../../../route';
 import {chessGame} from '../../../ChessGame/__test_support/chessGame';
