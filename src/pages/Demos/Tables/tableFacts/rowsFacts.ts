@@ -4,7 +4,7 @@ import {MarketState, marketReads, Measures} from '@components/market';
 
 type OrderedBy = NonNullable<Arrangement['sort']>;
 
-export type RowsTold = {
+export type RowsFacts = {
   readonly held: readonly string[];
   readonly handed: readonly string[];
   readonly orderedBy?: OrderedBy;
@@ -12,7 +12,7 @@ export type RowsTold = {
 
 const namesOf = (rows: readonly Measures[]): readonly string[] => rows.map(({lookback}) => lookback.display);
 
-const of = (state: MarketState): RowsTold => ({
+const of = (state: MarketState): RowsFacts => ({
   held: namesOf(marketReads.rowsAsMoved(state)),
   handed: namesOf(marketReads.rows(state)),
   ...maybe(state.arrangement.sort).map(orderedBy => ({orderedBy})).orElse({})
@@ -24,18 +24,18 @@ const namesAlike = (names: readonly string[], otherNames: readonly string[]): bo
 const orderedAlike = (orderedBy?: OrderedBy, otherOrderedBy?: OrderedBy): boolean =>
   orderedBy?.column === otherOrderedBy?.column && orderedBy?.direction === otherOrderedBy?.direction;
 
-const alike = (told: RowsTold, otherTold: RowsTold): boolean =>
-  namesAlike(told.held, otherTold.held) && namesAlike(told.handed, otherTold.handed)
-  && orderedAlike(told.orderedBy, otherTold.orderedBy);
+const alike = (facts: RowsFacts, otherFacts: RowsFacts): boolean =>
+  namesAlike(facts.held, otherFacts.held) && namesAlike(facts.handed, otherFacts.handed)
+  && orderedAlike(facts.orderedBy, otherFacts.orderedBy);
 
 const orderOf = ({column, direction}: OrderedBy): string => `${column}, ${direction}`;
 
-const heldWorded = (columns: readonly string[]) => ({held: rows}: RowsTold): string =>
+const heldWorded = (columns: readonly string[]) => ({held: rows}: RowsFacts): string =>
   `columns: ${columns.join(', ')}. Rows: ${rows.join(', ')}.`;
 
-const arrangementWorded = (columns: readonly string[]) => (told: RowsTold): string =>
-  `${heldWorded(columns)(told)} Ordered by: ${maybe(told.orderedBy).map(orderOf).orElse('no measure')}.`;
+const arrangementWorded = (columns: readonly string[]) => (facts: RowsFacts): string =>
+  `${heldWorded(columns)(facts)} Ordered by: ${maybe(facts.orderedBy).map(orderOf).orElse('no measure')}.`;
 
-const handedWorded = (told: RowsTold): string => `${told.handed.join(', ')}.`;
+const handedWorded = (facts: RowsFacts): string => `${facts.handed.join(', ')}.`;
 
-export const rowsTold = {of, alike, heldWorded, arrangementWorded, handedWorded};
+export const rowsFacts = {of, alike, heldWorded, arrangementWorded, handedWorded};

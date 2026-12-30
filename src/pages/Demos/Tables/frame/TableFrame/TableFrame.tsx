@@ -10,8 +10,7 @@ import {TableFrameChange, tableFrameChange} from './tableFrameChange';
 import {useFrameHeard} from '../useFrameHeard';
 import {FrameReadinessContext} from '../frameReadinessContext';
 import {frameHeardChange} from '../frameHeardChange';
-import {toldByTheTable} from '../../toldByTheTable';
-import {rowsToldMessage} from '../../rowsToldMessage';
+import {tableFacts, rowsFactsMessage} from '../../tableFacts';
 import {choicesMessage, Chose, choicesAppliedMessage} from '../../readerChoices';
 import {chosenColumns, ColumnsChosen, columnOrder, columnsMovedMessage} from '../../columnOrder';
 import {chosenRows, RowsChosen, rowOrder, rowsMovedMessage} from '../../rowOrder';
@@ -74,8 +73,8 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
   useEffect(() => maybe(frame).mBind(watched => maybe(watched.contentWindow)).map(framed => {
     const hearing = ({source, origin, data}: MessageEvent): void => {
       if (source === framed && origin === page.origin) {
-        toldByTheTable.heard(data).map(told => dispatchHeard(frameHeardChange.told({told})));
-        rowsToldMessage.heard(data).map(told => dispatchHeard(frameHeardChange.rowsTold({told})));
+        tableFacts.heard(data).map(facts => dispatchHeard(frameHeardChange.told({facts})));
+        rowsFactsMessage.heard(data).map(facts => dispatchHeard(frameHeardChange.rowsTold({facts})));
         columnsMovedMessage.heard(data).map(columns => keepFramedLanding(columnOrder.readKnown(columns)));
         rowsMovedMessage.heard(data).map(rows => keepFramedRows(rowOrder.readKnown(rows)));
         orderedByMessage.heard(data).map(keepFramedChosen);
@@ -91,10 +90,10 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
   [frame, dispatchHeard, page, keepFramedLanding, keepFramedRows, keepFramedChosen, keepFramedResized]);
 
   const tellTheFrame = useCallback((
-    told: Chose | ColumnsChosen | RowsChosen | OrderedBy | SharesChosen | SharesForgotten | HistoryTraversed
+    message: Chose | ColumnsChosen | RowsChosen | OrderedBy | SharesChosen | SharesForgotten | HistoryTraversed
   ): void => {
     maybe(body).mBind(() => maybe(frame)).mBind(watched => maybe(watched.contentWindow)).map(framed =>
-      framed.postMessage(told, page.origin));
+      framed.postMessage(message, page.origin));
   }, [frame, body, page]);
   useEffect(() => {
     const traversed = (): void => tellTheFrame(historyTraversedMessage.telling());

@@ -2,12 +2,12 @@ import * as schema from 'schemawax';
 import {maybe, Maybe} from '@ryandur/sand';
 import {TradesHeld} from './tradesHeld';
 
-type Told = {readonly type: 'tradesHeld'; readonly told: TradesHeld};
+type TradesHeldPosted = {readonly type: 'tradesHeld'; readonly trades: TradesHeld};
 
-const message: schema.Decoder<Told> = schema.object({
+const message: schema.Decoder<TradesHeldPosted> = schema.object({
   required: {
     type: schema.literal('tradesHeld'),
-    told: schema.object({
+    trades: schema.object({
       required: {held: schema.number, cellsChanged: schema.number},
       optional: {
         delivered: schema.object({
@@ -23,8 +23,8 @@ const message: schema.Decoder<Told> = schema.object({
   }
 });
 
-const heard = (posted: unknown): Maybe<TradesHeld> => maybe(message.decode(posted)).map(({told}) => told);
+const heard = (posted: unknown): Maybe<TradesHeld> => maybe(message.decode(posted)).map(({trades}) => trades);
 
-const telling = (told: TradesHeld): Told => ({type: 'tradesHeld', told});
+const telling = (trades: TradesHeld): TradesHeldPosted => ({type: 'tradesHeld', trades});
 
 export const tradesHeldMessage = {heard, telling};

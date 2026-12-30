@@ -13,7 +13,7 @@ export const FrameTradesProvider: FC<PropsWithChildren> = ({children}) => {
   useEffect(() => maybe(load).map(({framed}) => {
     const hearing = ({source, origin, data}: MessageEvent): void => {
       if (source === framed && origin === page.origin) {
-        tradesHeldMessage.heard(data).map(told => dispatch(frameHeardChange.tradesHeld({told})));
+        tradesHeldMessage.heard(data).map(trades => dispatch(frameHeardChange.tradesHeld({trades})));
       }
     };
     page.addEventListener('message', hearing);

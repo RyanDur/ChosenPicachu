@@ -6,7 +6,7 @@ import {vanillaFrame} from '../../frame/__test_support';
 import arrangedColumnsHtml from '../ArrangedColumnsTable/vanilla/arranged-columns-table.html?raw';
 import {arrangedColumnsBoot} from '../ArrangedColumnsTable/vanilla/boot';
 import {columnsMovedMessage} from '../../columnOrder';
-import {toldByTheTable} from '../../toldByTheTable';
+import {tableFacts} from '../../tableFacts';
 
 describe('the arranged columns frame', () => {
   afterEach(() => {
@@ -109,7 +109,7 @@ describe('what the arranged columns frame tells its page', () => {
   const arrangements: (readonly string[])[] = [];
   const hearing = ({data}: MessageEvent): void => {
     columnsMovedMessage.heard(data).map(columns => landings.push(columns));
-    toldByTheTable.heard(data).map(({arrangement}) => arrangements.push(arrangement));
+    tableFacts.heard(data).map(({arrangement}) => arrangements.push(arrangement));
   };
 
   beforeEach(() => {

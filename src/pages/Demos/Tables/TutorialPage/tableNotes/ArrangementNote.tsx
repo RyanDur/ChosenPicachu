@@ -1,10 +1,10 @@
 import {FC} from 'react';
-import {useTableTold} from './useTableTold';
-import {rowsTold} from '../../rowsTold';
-import {useRowsTold} from './useRowsTold';
+import {useTableFacts} from './useTableFacts';
+import {rowsFacts} from '../../tableFacts';
+import {useRowsFacts} from './useRowsFacts';
 import {ResultNote} from '../../../Exhibit';
 import {arrangementLabel} from './arrangementLabel';
 
 export const ArrangementNote: FC = () =>
   <ResultNote className="told" label={arrangementLabel}>{
-    rowsTold.arrangementWorded(useTableTold().arrangement)(useRowsTold())}</ResultNote>;
+    rowsFacts.arrangementWorded(useTableFacts().arrangement)(useRowsFacts())}</ResultNote>;
