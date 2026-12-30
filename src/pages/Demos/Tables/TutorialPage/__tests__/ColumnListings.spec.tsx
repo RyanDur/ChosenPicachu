@@ -92,7 +92,7 @@ describe('the code of the part Move a column', () => {
       ['Tables/keptArrangement/useColumnTraversal.ts', `${onGitHub}/pages/Demos/Tables/keptArrangement/useColumnTraversal.ts`],
       ['DragSortableTable/Row.tsx', `${onGitHub}/components/DragSortableTable/Row.tsx`],
       ['DragSortableTable/Headers.tsx', `${onGitHub}/components/DragSortableTable/Headers.tsx`],
-      ['DragSortableTable/placing.ts', `${onGitHub}/components/DragSortableTable/placing.ts`],
+      ['DragSortableTable/namedCells.ts', `${onGitHub}/components/DragSortableTable/namedCells.ts`],
       ['DragSortableTable/model/report.ts', `${onGitHub}/components/DragSortableTable/model/report.ts`],
       ['DragSortableTable/Sortable.css', `${onGitHub}/components/DragSortableTable/Sortable.css`],
       ['Tables/builds/TableBuild.css', `${onGitHub}/pages/Demos/Tables/builds/TableBuild.css`],

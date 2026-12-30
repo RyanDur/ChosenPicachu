@@ -30,7 +30,7 @@ import reportSource from '@components/DragSortableTable/model/report.ts?sample';
 import draggableColumnSource from '@components/DragSortableTable/DraggableColumn.tsx?sample';
 import rowSource from '@components/DragSortableTable/Row.tsx?sample';
 import headersSource from '@components/DragSortableTable/Headers.tsx?sample';
-import placingSource from '@components/DragSortableTable/placing.ts?sample';
+import namedCellsSource from '@components/DragSortableTable/namedCells.ts?sample';
 import sortableCss from '@components/DragSortableTable/Sortable.css?sample';
 import marketReadsSource from '@components/market/marketReads.ts?sample';
 import arrangedColumnsTableSource from '../builds/ArrangedColumnsTable/ArrangedColumnsTable.tsx?sample';
@@ -266,11 +266,11 @@ const scriptPieces: Record<World, ReactNode> = {
         ...carve.between(rowSource, 'const order = useTableRead', 'const order = useTableRead'), lines.blank,
         ...carve.between(rowSource, 'return <tr', '</tr>;'), lines.blank,
         ...carve.between(headersSource, '<tr {...tr}', '<tr {...tr}'), lines.blank,
-        ...carve.unit(placingSource, 'const placed = ')
+        ...carve.unit(namedCellsSource, 'const inOrder = ')
       ]}/></code></pre>
       <PieceNote when="Runs for each row, each time the order changes.">Puts the cells in order, header row
         included. Each <code className="monospaced">Row</code>, and <code className="monospaced">Headers</code> in the
-        table’s head, reads the order of the columns and hands its cells to <code className="monospaced">placed</code>,
+        table’s head, reads the order of the columns and hands its cells to <code className="monospaced">inOrder</code>,
         which lines them up by the column each one names. Each cell is given its column’s name as its key, so React
         moves the cell that is already on the page and makes no new one.</PieceNote>
     </li>
@@ -417,7 +417,7 @@ const workingCode: Record<World, readonly string[]> = {
     selfMeasuresPath, selfMeasuredPath, tableMeasuresPath, tableNowPath, arrangedTableSource.path,
     tableStatePath, reducerPath, arrangedColumnsTableSource.path, tableBuildPath, keptColumnsSource.path,
     columnOrderHookPath, columnOrderPath, landedEntryPath, readerArrivalPath, columnTraversalSource.path,
-    ...[rowSource, headersSource, placingSource, reportSource, sortableCss].map(({path}) => path),
+    ...[rowSource, headersSource, namedCellsSource, reportSource, sortableCss].map(({path}) => path),
     tableBuildCssPath, tableRoomCssPath, tickingCssPath],
   vanilla: [...[...sharedCode, ownSizesSource, byNameSource, surveyedTableSource].map(({path}) => path),
     dragSortableSource.path, carryPath, bootSource.path, framedColumnsSource.path,

@@ -2,7 +2,7 @@ import {ComponentProps, FC} from 'react';
 import {classes} from '@components';
 import {HeaderEvents, HeaderEventsContext, useTableRead} from './arranging';
 import {tableReads} from './model';
-import {placing} from './placing';
+import {namedCells} from './namedCells';
 
 export const Headers: FC<ComponentProps<'tr'> & HeaderEvents> = ({
   onColumnMoved,
@@ -17,7 +17,7 @@ export const Headers: FC<ComponentProps<'tr'> & HeaderEvents> = ({
 
   return <HeaderEventsContext.Provider value={{onColumnMoved, onColumnLanded, onSorted, onColumnResized}}>
     <tr {...tr} className={classes.of('row', className)}>
-      {placing.placed(children, order, 'column')}
+      {namedCells.inOrder(children, order, 'column')}
     </tr>
   </HeaderEventsContext.Provider>;
 };
