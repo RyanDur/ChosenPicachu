@@ -1,13 +1,17 @@
-import {failure, not, Result, success} from '@ryandur/sand';
+import {failure, Maybe, not, nothing, Result, some, success} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {Square} from '../squares';
-import {Kind, pieces, Placement, Side} from '../pieces';
+import {Kind, pieces, Side} from '../pieces';
 import {Castle} from './castles';
 import {castlingRights} from './castlingRights';
 import {Move} from '../move';
 import {placement} from './placement';
 import {enPassant} from './enPassant';
 import {check} from './check';
+import {material} from './material';
+import {positions} from './positions';
+import {quietMoves} from './quietMoves';
+import {GameStanding, Standing} from './standing';
 
 type GameOver = {readonly type: 'gameOver'};
 type OtherSidesPiece = {readonly type: 'otherSidesPiece'; readonly side: Side};
@@ -18,9 +22,13 @@ type ExposesKing = {readonly type: 'exposesKing'};
 
 export type Refusal = GameOver | OtherSidesPiece | OutOfReach | CannotCastle | StaysInCheck | ExposesKing;
 
-export type Standing = {readonly placed: Placement; readonly moves: readonly Move[]; readonly turn: Side};
+export type Checkmated = {readonly type: 'checkmated'; readonly side: Side};
+export type Stalemated = {readonly type: 'stalemated'};
+type TooFewPieces = {readonly type: 'tooFewPieces'};
+type FiftyMoves = {readonly type: 'fiftyMoves'};
+type SeenFiveTimes = {readonly type: 'seenFiveTimes'};
 
-export type GameStanding = Standing & {readonly over: boolean};
+export type BoardEnding = Checkmated | Stalemated | TooFewPieces | FiftyMoves | SeenFiveTimes;
 
 const stillOn = ({over}: GameStanding, square: Square): Result<Square, Refusal> =>
   over ? failure({type: 'gameOver'}) : success(square);
@@ -72,6 +80,15 @@ const hasMove = (standing: Standing): boolean => {
     && reachedFrom(standing, from).some(to => not(check.isLeftBy(placed, {from, to}, turn))));
 };
 
+const endingOf = (standing: Standing): Maybe<BoardEnding> => {
+  const {placed, moves, turn} = standing;
+  if (not(hasMove(standing)))
+    return some<BoardEnding>(check.isOn(placed, turn) ? {type: 'checkmated', side: turn} : {type: 'stalemated'});
+  if (material.isTooLittle(placed)) return some<BoardEnding>({type: 'tooFewPieces'});
+  if (quietMoves.haveRunOut(moves)) return some<BoardEnding>({type: 'fiftyMoves'});
+  return positions.timesSeen(moves) >= 5 ? some<BoardEnding>({type: 'seenFiveTimes'}) : nothing();
+};
+
 const offers = (standing: GameStanding, move: Move): boolean => judge(standing, move).isSuccess;
 
 const reasonFor = (refusal: Refusal): string => unions.caseOf(refusal, {
@@ -87,4 +104,4 @@ const reasonFor = (refusal: Refusal): string => unions.caseOf(refusal, {
   exposesKing: (): string => 'That move was turned away. It would leave your own king attacked.'
 });
 
-export const arbiter = {pickUp, judge, offers, hasMove, reasonFor};
+export const arbiter = {pickUp, judge, offers, hasMove, endingOf, reasonFor};

@@ -1,8 +1,7 @@
 import {has, maybe} from '@ryandur/sand';
 import {unions} from '@components/unions';
-import {Reading, Voice} from '@components/chess';
+import {Reading, Voice, Ending, endings, Players} from '@components/chess';
 import {pieces, Side} from '@components/chess/pieces';
-import {Ending, endings, Players} from '@components/chess/endings';
 import {Opponent, Pairing} from '@components/lichess';
 import {GameKind} from './gameKind';
 

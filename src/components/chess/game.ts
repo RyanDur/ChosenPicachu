@@ -3,9 +3,11 @@ import {actions, reducers} from '@components/store';
 import {unions} from '@components/unions';
 import {Square} from './squares';
 import {Piece, pieces, Placement, Promoted, Side} from './pieces';
-import {Castle, BoardSquare, placement, check, arbiter, GameStanding, Refusal, Standing} from './rules';
+import {
+  Castle, BoardSquare, placement, check, arbiter, material, positions, GameStanding, Refusal, Standing
+} from './rules';
 import {Move} from './move';
-import {Ending, endings, Players, ToldEnding, material, positions} from './endings';
+import {Ending, endings, Players, ToldEnding} from './endings';
 import {Position} from './fen';
 
 type Happening =
@@ -181,7 +183,7 @@ const standingOf = (played: Game): Standing =>
 
 const endingOf = (played: Game): Maybe<Ending> =>
   maybe<Ending>(played.ending)
-    .or(() => played.judge === 'server' ? nothing() : endings.onBoard(standingOf(played)));
+    .or(() => played.judge === 'server' ? nothing() : arbiter.endingOf(standingOf(played)));
 
 const hasEnded = (played: Game): boolean => endingOf(played).map(() => true).orElse(false);
 

@@ -1,5 +1,6 @@
 import {Result} from '@ryandur/sand';
-import {arbiter, GameStanding, Refusal, Standing} from '../arbiter';
+import {arbiter, Refusal} from '../arbiter';
+import {GameStanding, Standing} from '../standing';
 import {Piece, Placement} from '../../pieces';
 import {Move} from '../../move';
 import {placement} from '../placement';
