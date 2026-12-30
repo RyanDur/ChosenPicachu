@@ -5,7 +5,7 @@ import {DemoLink} from '@pages/Demos/DemoLink';
 import {chartsBook, maybeTaughtAt} from '@pages/Demos/Charts/partPages';
 import {PartLink as ZIndexPartLink} from '@pages/Demos/ZIndex/partLinks';
 import './TraderNeed.css';
-import {dragSortBook} from '@pages/Demos/DragAndDrop';
+import {dragSortBook} from '@pages/Demos/DragAndDrop/partPages';
 
 const keyboardReorderAddress = dragSortBook.keyboardReorderPart.address;
 

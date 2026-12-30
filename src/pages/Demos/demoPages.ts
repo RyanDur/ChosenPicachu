@@ -5,7 +5,7 @@ import {accordionPartListings, accordionParts} from './Accordions/partPages';
 import {oldChartPages} from './Charts/chosenChart';
 import {chartPartListings, chartsBook} from './Charts/partPages';
 import {demoTabListings, Tabs, demoTab} from './tab';
-import {dragSortBook, dragSortPartListings} from './DragAndDrop';
+import {dragSortBook, dragSortPartListings} from './DragAndDrop/partPages';
 import {tableParts, tablePartListings, tableTutorialListings, tableTutorials} from './Tables/partPages';
 import {zIndexPartListings, zIndexParts} from './ZIndex/partPages';
 

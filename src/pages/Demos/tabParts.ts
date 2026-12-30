@@ -2,7 +2,7 @@ import {Tabs} from './tab';
 import {ListedParts} from './PartsLayout';
 import {accordionsListed} from './Accordions/partPages';
 import {chartsListed} from './Charts/partPages';
-import {dragSortListed} from './DragAndDrop/dragSortListed';
+import {dragSortListed} from './DragAndDrop/partPages/dragSortListed';
 import {tablesListed} from './Tables/partPages/tablesListed';
 import {zIndexListed} from './ZIndex/partPages';
 

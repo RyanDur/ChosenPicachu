@@ -6,7 +6,7 @@ import {accordionPartListings} from '@pages/Demos/Accordions/partPages';
 import {oldChartPages} from '@pages/Demos/Charts/chosenChart';
 import {chartPartListings} from '@pages/Demos/Charts/partPages';
 import {demoTabListings} from '@pages/Demos/tab';
-import {dragSortPartListings} from '@pages/Demos/DragAndDrop';
+import {dragSortPartListings} from '@pages/Demos/DragAndDrop/partPages';
 import {practiceTabListings} from '@pages/Practice';
 import {tablePartListings, tableTutorialListings, tableTutorials} from '@pages/Demos/Tables/partPages';
 import {zIndexPartListings} from '@pages/Demos/ZIndex/partPages';

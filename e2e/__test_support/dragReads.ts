@@ -1,5 +1,5 @@
 import type {Locator} from '@playwright/test';
-import {slideClasses} from '../../src/pages/Demos/DragAndDrop/slideClasses';
+import {slideClasses} from '../../src/pages/Demos/DragAndDrop/itemSlide/slideClasses';
 
 const holdsASlidingItem = `:has(.${slideClasses.first}, .${slideClasses.again})`;
 
