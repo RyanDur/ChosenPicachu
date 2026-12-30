@@ -430,3 +430,79 @@ describe('hearing challenges', () => {
     expect(heard).toEqual([]);
   });
 });
+
+describe('coming back from Lichess', () => {
+  const comesBack = async (browser = freshBrowser()) => {
+    const answers: ((answer: Response) => void)[] = [];
+    server.use(
+      http.post(`${lichess}/api/token`, () => new Promise<Response>(resolve => answers.push(resolve))),
+      http.get(`${lichess}/api/account`, () => HttpResponse.json({username: 'Ryan_D'}))
+    );
+    const tab = browser.tab();
+    const address = await tabPlayerSession(tab).leaves({from: '/games', keep: true}).value;
+    const state = address.either(to => new URL(to).searchParams.get('state'), why => why);
+    const search = `?code=given&state=${state}`;
+    const session = tabPlayerSession(tab);
+    const back = session.comesBack(search).map(({signIn}) => signIn.value).orNull();
+    await vi.waitFor(() => expect(answers).toHaveLength(1));
+    const answered = async (answer: Response) => {
+      answers.forEach(hear => hear(answer));
+      return (await back)?.either(({name}) => name, failure => failure);
+    };
+    return {
+      browser, session, search,
+      approves: () => answered(HttpResponse.json({token_type: 'Bearer', access_token: 'lio_given', expires_in: 3600})),
+      isBusy: () => answered(new HttpResponse(null, {status: 429}))
+    };
+  };
+
+  const comesBackToApprove = () => {
+    const browser = freshBrowser();
+    playersAccess.keptByAnotherTab({browser}, 'Ryan_D', 'lio_old');
+    return comesBack(browser);
+  };
+
+  test('should take back the access Lichess gives after the player signed out', async () => {
+    const {session, approves} = await comesBack();
+    const taken = playersAccess.taken();
+    session.signsOut();
+
+    expect(await approves()).toEqual({type: 'signIn', why: 'signedOutMeanwhile'});
+
+    await vi.waitFor(() => expect(taken).toEqual(['Bearer lio_given']));
+    expect(session.now()).toEqual({type: 'signedOut'});
+  });
+
+  test('should sign the player in when another tab signed in after they signed out', async () => {
+    const {browser, session, approves} = await comesBack();
+    playersAccess.taken();
+    session.signsOut();
+    playersAccess.keptByAnotherTab({browser}, 'Ryan_D', 'lio_new');
+
+    expect(await approves()).toBe('Ryan_D');
+
+    expect(session.now()).toMatchObject({type: 'signedIn', who: {token: 'lio_given'}});
+  });
+
+  test('should say the player signed out when another tab did before Lichess was too busy to answer', async () => {
+    const {browser, isBusy} = await comesBackToApprove();
+    browser.tab().localStorage.removeItem('lichess-sign-in');
+
+    expect(await isBusy()).toEqual({type: 'approval', why: 'signedOutMeanwhile'});
+  });
+
+  test('should not be approving for a player another tab signs in meanwhile', async () => {
+    const {browser, session} = await comesBackToApprove();
+    session.subscribe(() => undefined);
+
+    playersAccess.keptByAnotherTab({browser}, 'Grace', 'lio_new', both);
+
+    await vi.waitFor(() => expect(session.acts.friendsPermission('follow:read')).toBe('given'));
+  });
+
+  test('should take an answer once', async () => {
+    const {session, search} = await comesBack();
+
+    expect(session.comesBack(search).orNull()).toBeNull();
+  });
+});
