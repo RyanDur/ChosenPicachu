@@ -28,7 +28,7 @@ import {DemoLink} from '@pages/Demos/DemoLink';
 import {chartsBook, maybeDefinitionAddress} from '../../partPages';
 import {pieceTimings} from '../../pieceTimings';
 
-const drawingPart = chartsBook.chartDrawingPart;
+const drawingPart = chartsBook.drawingPart;
 
 const scaling = carve.between(sparklineSource, '  const prices = ',
   'return series.map(timed => ({x: scaleX(timed.at), y: scaleY(timed.price)}));');

@@ -20,7 +20,7 @@ import '../../PartPage.css';
 import './TradeSocketPart.css';
 
 const exhibitName = 'The messages, as they arrive';
-const chartDrawn = chartsBook.chartDrawingPart;
+const chartDrawn = chartsBook.drawingPart;
 
 const FeedSection: FC = () =>
   <section className="trade-socket-part">

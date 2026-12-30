@@ -12,7 +12,7 @@ import {useChosenChart} from '../../chosenChart';
 import {tradeBuckets} from './tradeBuckets';
 import {BucketsListing} from './BucketsListing';
 
-const drawingPart = chartsBook.chartDrawingPart;
+const drawingPart = chartsBook.drawingPart;
 const pastPart = chartsBook.tradeHistoryPart;
 
 const FeedDrawingsProvider: FC<PropsWithChildren> = ({children}) => {
