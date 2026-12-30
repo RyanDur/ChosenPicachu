@@ -51,6 +51,32 @@ const htmlClass = '__htmlClass';
 const joinsClasses = callee => callee.type === 'MemberExpression' && callee.object.type === 'Identifier'
   && callee.object.name === 'classes' && not(callee.computed) && callee.property.name === 'of';
 
+const typedWrappers = new Set(['TSAsExpression', 'TSSatisfiesExpression', 'TSNonNullExpression']);
+
+/**
+ * @param {any} node
+ * @returns {readonly any[]} the values inside it that class-defined reads for classes
+ */
+const partsRead = node => {
+  if (typedWrappers.has(node.type)) return [node.expression];
+  switch (node.type) {
+    case 'LogicalExpression':
+      return node.operator === '&&' ? [node.right] : [node.left, node.right];
+    case 'ConditionalExpression':
+      return [node.consequent, node.alternate];
+    case 'CallExpression':
+      return joinsClasses(node.callee) ? node.arguments : [];
+    case 'ArrayExpression':
+      return node.elements;
+    case 'ObjectExpression':
+      return node.properties.filter(({type}) => type === 'Property').map(property => property.value);
+    case 'ArrowFunctionExpression':
+      return [node.body];
+    default:
+      return [];
+  }
+};
+
 const wornClasses = (node, wear) => {
   if (not(node)) return;
   switch (node.type) {
@@ -65,31 +91,8 @@ const wornClasses = (node, wear) => {
         wear(node, words.filter(Boolean));
       });
       return;
-    case 'LogicalExpression':
-      if (node.operator !== '&&') wornClasses(node.left, wear);
-      wornClasses(node.right, wear);
-      return;
-    case 'ConditionalExpression':
-      wornClasses(node.consequent, wear);
-      wornClasses(node.alternate, wear);
-      return;
-    case 'CallExpression':
-      if (joinsClasses(node.callee)) node.arguments.forEach(argument => wornClasses(argument, wear));
-      return;
-    case 'ArrayExpression':
-      node.elements.forEach(element => wornClasses(element, wear));
-      return;
-    case 'ObjectExpression':
-      node.properties.filter(property => property.type === 'Property')
-        .forEach(property => wornClasses(property.value, wear));
-      return;
-    case 'TSAsExpression':
-    case 'TSSatisfiesExpression':
-    case 'TSNonNullExpression':
-      wornClasses(node.expression, wear);
-      return;
-    case 'ArrowFunctionExpression':
-      wornClasses(node.body, wear);
+    default:
+      partsRead(node).forEach(part => wornClasses(part, wear));
   }
 };
 
@@ -123,8 +126,6 @@ const classPositions = visit => ({
     }
   }
 });
-
-const typedWrappers = new Set(['TSAsExpression', 'TSSatisfiesExpression', 'TSNonNullExpression']);
 
 const wordsOf = names => names.split(/\s+/).filter(Boolean);
 
@@ -217,14 +218,14 @@ const wordsKept = record => {
 };
 
 /**
- * @param {any} record an object written out
- * @returns {boolean} whether a constant named for a look holds it, however deep
+ * @param {any} node
+ * @returns {boolean} whether class-defined reads it in a constant named for a look, however deep
  */
-const isInALook = ({parent}) => {
+const isReadInALook = node => {
+  const {parent} = node;
   if (parent.type === 'VariableDeclarator') return looksName.test(parent.id.name ?? '');
-  const isPartOfAValue = typedWrappers.has(parent.type)
-    || ['Property', 'ObjectExpression', 'ArrayExpression'].includes(parent.type);
-  return isPartOfAValue ? isInALook(parent) : false;
+  const holder = parent.type === 'Property' ? parent.parent : parent;
+  return partsRead(holder).includes(node) && isReadInALook(holder);
 };
 
 const holdsSeveral = (node, scope) => wordsOf(namesHeld(node, scope)).length > 1;
@@ -448,7 +449,7 @@ export const classesOver = src => {
         ObjectExpression: node => {
           const words = wordsKept(node);
           const holdsClasses = words.length > 0 && words.every(isPlainlyAClass);
-          if (holdsClasses && not(isInALook(node))) context.report({node, messageId: 'unnamed'});
+          if (holdsClasses && not(isReadInALook(node))) context.report({node, messageId: 'unnamed'});
         }
       };
     }

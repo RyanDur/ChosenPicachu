@@ -47,6 +47,7 @@ tester.run('class-defined', classes.rules['class-defined'], {
     {name: 'should read what a look constant holds', code: "const cardLook = 'muted-ink no-such-word';", filename: fancyField, errors: [unread('no-such-word')]},
     {name: 'should read each value a look record holds', code: "const cardLook = {quiet: 'muted-ink', loud: 'no-such-word'};", filename: fancyField, errors: [unread('no-such-word')]},
     {name: 'should read a look record checked by satisfies', code: "const cardLook = {quiet: 'muted-ink', loud: 'no-such-word'} satisfies Record<string, string>;", filename: fancyField, languageOptions: typed, errors: [unread('no-such-word')]},
+    {name: 'should read a look record said never to be missing', code: "const cardLook = {quiet: 'muted-ink', loud: 'no-such-word'}!;", filename: fancyField, languageOptions: typed, errors: [unread('no-such-word')]},
     {name: 'should read a look constant built by classes.of', code: "const cardLook = classes.of('muted-ink', on && 'no-such-word');", filename: fancyField, errors: [unread('no-such-word')]},
     {name: 'should read both sides of || and ??', code: "const p = <p className={classes.of('no-such-word' || 'nor-this', 'nor-that' ?? 'nor-these')}/>;", filename: fancyField, errors: [unread('no-such-word'), unread('nor-this'), unread('nor-that'), unread('nor-these')]}
   ]
@@ -238,6 +239,11 @@ tester.run('record-named-look', classes.rules['record-named-look'], {
     {name: 'should accept a typed one', code: "const boardLook = {white: 'light-wood', black: 'dark-wood'} as const;", languageOptions: typed},
     {name: 'should accept those kept in a look\'s own list', code: "const stepLook = [{white: 'light-wood', black: 'dark-wood'}];"},
     {name: 'should accept one kept in a look\'s own record', code: "const boardLook = {wood: {light: 'light-wood', dark: 'dark-wood'}, turned: 'black-at-the-bottom'};"},
+    {name: 'should accept one of two a look picks between', code: "const boardLook = turned ? {white: 'light-wood', black: 'dark-wood'} : {white: 'dark-wood', black: 'light-wood'};"},
+    {name: 'should accept one a look falls back to', code: "const boardLook = chosenLook ?? {white: 'light-wood', black: 'dark-wood'};"},
+    {name: 'should accept one a look holds only at times', code: "const boardLook = isWooden && {white: 'light-wood', black: 'dark-wood'};"},
+    {name: 'should accept one a look\'s function answers', code: "const boardLook = () => ({white: 'light-wood', black: 'dark-wood'});"},
+    {name: 'should accept one joined into a look', code: "const boardLook = classes.of('chess-game', {white: 'light-wood', black: 'dark-wood'});"},
     {name: 'should accept a control\'s props, whose words are also classes', code: "const p = <PillGlider choices={[{words: 'closed', value: 'closed'}]}/>;"},
     {name: 'should accept a sample\'s record with a word beside its classes', code: "const needs = {classes: 'ruled-heading focus-ringed', word: 'needs', look: 'paper-filled'};"},
     {name: 'should accept words no sheet reads', code: "const failures = {closed: 'feed-closed', late: 'feed-late'};"},
@@ -253,6 +259,8 @@ tester.run('record-named-look', classes.rules['record-named-look'], {
     {name: 'should refuse one with a type that names each class', code: "const shoveOf: {[T in 'up' | 'down']: `shoved-${T}`} = {up: 'shoved-up', down: 'shoved-down'};", languageOptions: typed, errors: [{messageId: 'unnamed'}]},
     {name: 'should refuse one with several classes to a state, and none to another', code: "const offers = {canMove: 'open-to-move move-dotted', none: ''};", errors: [{messageId: 'unnamed'}]},
     {name: 'should refuse one kept in another record as a look, since class-defined reads only constants', code: "const feedStatus = {lampLook: {connecting: 'lamp-dim-before', streaming: 'lamp-lit-before'}};", errors: [{messageId: 'unnamed'}]},
+    {name: 'should refuse one that a look only asks about, since class-defined reads what it answers', code: "const boardLook = {white: 'light-wood', black: 'dark-wood'} && 'chess-game';", errors: [{messageId: 'unnamed'}]},
+    {name: 'should refuse one handed to a call in a look, since class-defined reads no call but classes.of', code: "const boardLook = painted({white: 'light-wood', black: 'dark-wood'});", errors: [{messageId: 'unnamed'}]},
     {name: 'should refuse one kept in another record, under the name it has there', code: "const feedStatus = {lamp: {connecting: 'lamp-dim-before', streaming: 'lamp-lit-before'}};", errors: [{messageId: 'unnamed'}]}
   ]
 });
