@@ -15,7 +15,7 @@ const boxLook = {
   outline: 'hollow drawn drawn-line',
   sheet: 'sheet-box hollow drawn',
   landmark: 'landmark-box hollow drawn',
-  lastLandmark: 'landmark-box paper-filled drawn dashed-drawn'
+  lastLiveRegion: 'landmark-box paper-filled drawn dashed-drawn'
 } as const;
 
 type Box = {
@@ -151,7 +151,7 @@ const landmarkMap = ((): Drawing<'wide' | 'stacked' | 'phone'> => {
     {label: 'main', kind: 'landmark', x: 195, y: 57, width: 279, height: 225},
     {label: 'nav · tabs', kind: 'outline', x: 207, y: 96, width: 255, height: 30, note: 'only where a page has tabs'},
     {label: 'footer', kind: 'landmark', x: 195, y: 291, width: 279, height: 39, note: 'only where a page has one'},
-    {label: 'section · role alert · live region · last on the page', kind: 'lastLandmark', x: 186, y: 34, width: 282, height: 26}
+    {label: 'section · role alert · live region · last on the page', kind: 'lastLiveRegion', x: 186, y: 34, width: 282, height: 26}
   ];
 
   const stacked: Box[] = [
@@ -162,7 +162,7 @@ const landmarkMap = ((): Drawing<'wide' | 'stacked' | 'phone'> => {
     {label: 'main', kind: 'landmark', x: 6, y: 147, width: 288, height: 165},
     {label: 'nav · tabs', kind: 'outline', x: 15, y: 186, width: 270, height: 30, note: 'only where a page has tabs'},
     {label: 'footer', kind: 'landmark', x: 6, y: 321, width: 288, height: 39, note: 'only where a page has one'},
-    {label: 'section · role alert · live region · last on the page', kind: 'lastLandmark', x: 12, y: 129, width: 282, height: 24}
+    {label: 'section · role alert · live region · last on the page', kind: 'lastLiveRegion', x: 12, y: 129, width: 282, height: 24}
   ];
 
   const phone: Box[] = [
@@ -173,7 +173,7 @@ const landmarkMap = ((): Drawing<'wide' | 'stacked' | 'phone'> => {
     {label: 'main', kind: 'landmark', x: 6, y: 186, width: 288, height: 165},
     {label: 'nav · tabs', kind: 'outline', x: 15, y: 225, width: 270, height: 30, note: 'on a page with tabs; shown at the foot'},
     {label: 'footer', kind: 'landmark', x: 6, y: 360, width: 288, height: 39, note: 'only where a page has one'},
-    {label: 'section · role alert · live region · last on the page', kind: 'lastLandmark', x: 12, y: 168, width: 282, height: 24}
+    {label: 'section · role alert · live region · last on the page', kind: 'lastLiveRegion', x: 12, y: 168, width: 282, height: 24}
   ];
 
   const drawnBox = (box: Box): string =>
