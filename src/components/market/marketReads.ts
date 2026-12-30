@@ -3,10 +3,8 @@ import {TableColumn, arrangements} from '@components/DragSortableTable/model';
 import {Trade} from './coinbase';
 import {LiveTradesState} from './liveTrades';
 import {Period, PeriodHistory} from './candles';
-import {Measure, Measured, Measures, cells} from './cells';
-import {arrangedView} from './arrangedView';
+import {Measure, Measured, Measures, arrangedView, cells, heldTrades} from './lookbacks';
 import {Delivery, HistoryStatus, MarketState} from './marketSlice';
-import {heldTrades} from './heldTrades';
 import {recentTrades} from './recentTrades';
 
 const changed = (was: Measure, now: Measure): boolean => was.display !== now.display || was.ticked !== now.ticked;

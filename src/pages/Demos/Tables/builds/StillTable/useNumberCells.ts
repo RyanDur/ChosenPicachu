@@ -1,6 +1,6 @@
 import {KeyboardEvent, MouseEvent} from 'react';
 import {classes} from '@components';
-import {Measures, NumberName} from '@components/market';
+import {Measures, NumberName} from '@components/market/lookbacks';
 import {numberCells, Pressing, pressedNumber} from '../../pressedNumber';
 import {usePressedNumber} from './usePressedNumber';
 

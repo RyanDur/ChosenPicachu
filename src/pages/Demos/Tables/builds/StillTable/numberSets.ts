@@ -1,4 +1,4 @@
-import {Lookback, Measures, tradeTotals} from '@components/market';
+import {Lookback, Measures, tradeTotals} from '@components/market/lookbacks';
 import {NumbersShown} from '../../../readerSettings';
 import {TableSnapshot} from './tableSnapshotContext';
 

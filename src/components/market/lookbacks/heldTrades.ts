@@ -1,8 +1,8 @@
 import {maybe} from '@ryandur/sand';
-import {Trade} from './coinbase';
+import {Trade} from '../coinbase';
 import {Measures, cells} from './cells';
 import {Tally, tradeTotals} from './tradeTotals';
-import {recentTrades} from './recentTrades';
+import {recentTrades} from '../recentTrades';
 
 type Held = {
   readonly history: readonly Trade[];

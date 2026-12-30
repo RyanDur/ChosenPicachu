@@ -1,5 +1,6 @@
 import {has, maybe} from '@ryandur/sand';
-import {cells, FeedSettings, Measures} from '@components/market';
+import {FeedSettings} from '@components/market';
+import {cells, Measures} from '@components/market/lookbacks';
 import {marketSnapshot} from '../snapshot';
 
 const write = (table: HTMLTableElement, rows: readonly Measures[]): void =>

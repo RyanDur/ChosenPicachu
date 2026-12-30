@@ -1,5 +1,5 @@
 import {createContext} from 'react';
-import {Measures} from '@components/market';
+import {Measures} from '@components/market/lookbacks';
 import {marketSnapshot} from './snapshot';
 
 export type TableSnapshot = {

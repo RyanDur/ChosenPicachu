@@ -1,7 +1,7 @@
 import * as schema from 'schemawax';
 import {Maybe, maybe, not, nothing, some} from '@ryandur/sand';
 import {ArrangementAction, arrangements, Sort, sorting} from '@components/DragSortableTable/model';
-import {cells} from '@components/market';
+import {cells} from '@components/market/lookbacks';
 
 const measures: readonly string[] = cells.numberNames;
 

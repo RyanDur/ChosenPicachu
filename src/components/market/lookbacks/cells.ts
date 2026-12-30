@@ -1,7 +1,7 @@
 import {has, Maybe, maybe, nothing, some} from '@ryandur/sand';
 import {Labeled, Seated} from '@components/DragSortableTable/model';
-import {counts} from './counts';
-import {money} from './money';
+import {counts} from '../counts';
+import {money} from '../money';
 import {Lookback, LookbackTotals, Traded, tradeTotals} from './tradeTotals';
 
 export type Measure = {
