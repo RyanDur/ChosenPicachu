@@ -1,10 +1,9 @@
 import {asyncFailure, asyncResult, asyncSuccess, Result} from '@ryandur/sand';
+import {millisecondsInMinute} from 'date-fns/constants';
 import {HTTPError} from '@transport';
 import {heldClock} from '@__test_support/heldClock';
 import {minuteOfRest} from '../minuteOfRest';
 import {requests} from '../requests';
-
-const aMinute = 60_000;
 
 const outcomeOf = async (asked: Result.Async<string, HTTPError>): Promise<string> =>
   (await asked.value).either(answer => answer, error => error);
@@ -63,7 +62,7 @@ describe('the requests made of Lichess', () => {
     const lichessRequests = requests(minuteOfRest());
     await lichessRequests.ask(refusedForBeingTooMany).value;
 
-    await heldClock.moves(aMinute);
+    await heldClock.moves(millisecondsInMinute);
 
     expect(await outcomeOf(lichessRequests.ask(() => asyncSuccess('answered')))).toBe('answered');
   });

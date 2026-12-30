@@ -1,18 +1,18 @@
 import {delay, http, HttpResponse} from 'msw';
+import {secondsInHour} from 'date-fns/constants';
 import {heldClock} from '@__test_support/heldClock';
 import {server} from '@__test_support/server';
 import {account} from '../account';
 
 const lichess = 'https://lichess.test';
 const noon = Date.UTC(2026, 11, 19, 12);
-const anHour = 3600;
 
 const approval = {lichess, code: 'given', secret: 'kept-here', returnTo: 'https://site.test/games/',
   permissions: ['board:play', 'follow:read'], now: noon};
 
 const tokenGiven = () =>
   http.post(`${lichess}/api/token`, () =>
-    HttpResponse.json({token_type: 'Bearer', access_token: 'lio_madeUp', expires_in: anHour}));
+    HttpResponse.json({token_type: 'Bearer', access_token: 'lio_madeUp', expires_in: secondsInHour}));
 
 const nameGiven = () => http.get(`${lichess}/api/account`, () => HttpResponse.json({id: 'ryan_d', username: 'Ryan_D'}));
 
@@ -67,7 +67,7 @@ describe('the player’s Lichess account', () => {
     const sent: Record<string, string>[] = [];
     server.use(http.post(`${lichess}/api/token`, async ({request}) => {
       sent.push(Object.fromEntries(new URLSearchParams(await request.text())));
-      return HttpResponse.json({token_type: 'Bearer', access_token: 'lio_madeUp', expires_in: anHour});
+      return HttpResponse.json({token_type: 'Bearer', access_token: 'lio_madeUp', expires_in: secondsInHour});
     }), nameGiven());
 
     await account.signIn(approval).value;

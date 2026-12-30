@@ -1,4 +1,5 @@
 import {waitFor} from '@testing-library/react';
+import {millisecondsInSecond} from 'date-fns/constants';
 import {Paths} from '@navigation';
 import {environment} from '@transport';
 import {heldClock} from '@__test_support/heldClock';
@@ -14,8 +15,6 @@ import {KeptGame, keptGames} from '../Chess/keptGames';
 const {locks} = await vi.importActual<{locks: LockManager}>('node:worker_threads');
 
 const lichess = environment.lichessDomain;
-
-const aSecond = 1000;
 
 const kept: KeptGame = {
   type: 'online', opponent: {type: 'computer', level: 3}, side: 'white', id: 'Xe0KZgVJ', lastPlayed: 1, owner: 'Ryan_D',
@@ -117,7 +116,7 @@ describe('following a game against the computer', () => {
     stream.breaks();
     await chessGame.resultSaid(behind);
 
-    await heldClock.moves(aSecond);
+    await heldClock.moves(millisecondsInSecond);
 
     expect(await chessGame.resultSaid(busyBehind)).toBeVisible();
   });
@@ -132,7 +131,7 @@ describe('following a game against the computer', () => {
     stream.breaks();
     expect(await chessGame.resultSaid(behind)).toBeVisible();
 
-    await heldClock.moves(aSecond);
+    await heldClock.moves(millisecondsInSecond);
     (await streams.live()).sends(lichessGame.full('e2e4'));
 
     await waitFor(() => expect(signIn.saysIfAny(behind)).toBeNull());
@@ -167,7 +166,7 @@ describe('following a game against the computer', () => {
       lichessGame.refuses(lichess, 'lio_madeUp');
       stream.breaks();
       await chessGame.resultSaid(behind);
-      await heldClock.moves(aSecond);
+      await heldClock.moves(millisecondsInSecond);
       await waitFor(() => expect(streams.tokens).toEqual(['Bearer lio_madeUp', 'Bearer lio_newer']));
       return {streams, visit};
     };
@@ -322,7 +321,7 @@ describe('two tabs on the same game', () => {
     const timesOpened = streams.timesOpened();
 
     followed.breaks();
-    await heldClock.moves(aSecond);
+    await heldClock.moves(millisecondsInSecond);
 
     await waitFor(() => expect(streams.timesOpened()).toBe(timesOpened + 1));
     await boardTakesMoves();
@@ -399,7 +398,7 @@ describe('the address of a game this browser does not keep', () => {
     opensTheBoardIn(browserOf('Ryan_D'));
     await streams.live();
 
-    await heldClock.moves(20 * aSecond);
+    await heldClock.moves(20 * millisecondsInSecond);
 
     expect(await signIn.says('Lichess did not answer, so this game is not open. Try again in a minute.')).toBeVisible();
   });

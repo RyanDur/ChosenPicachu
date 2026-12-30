@@ -1,4 +1,5 @@
 import {waitFor} from '@testing-library/react';
+import {millisecondsInSecond} from 'date-fns/constants';
 import {Paths} from '@navigation';
 import {environment} from '@transport';
 import {heldClock} from '@__test_support/heldClock';
@@ -13,8 +14,6 @@ import {KeptGame, keptGames} from '../Chess/keptGames';
 const {locks} = await vi.importActual<{locks: LockManager}>('node:worker_threads');
 
 const lichess = environment.lichessDomain;
-
-const aSecond = 1000;
 
 const board = `${Paths.games}?games-board=Xe0KZgVJ#chess-game`;
 
@@ -218,7 +217,7 @@ describe('a draw offer Lichess took and does not show', () => {
   test('should say after five seconds that it may not have been passed on', async () => {
     await isTaken();
 
-    await heldClock.moves(5 * aSecond);
+    await heldClock.moves(5 * millisecondsInSecond);
 
     expect(await chessGame.resultSaid(notPassedOn)).toBeVisible();
   });
@@ -226,11 +225,11 @@ describe('a draw offer Lichess took and does not show', () => {
   test('should say so on a board that has been open a while', async () => {
     holdsTheClock();
     const {answering} = await opensTheBoard();
-    await heldClock.moves(6 * aSecond);
+    await heldClock.moves(6 * millisecondsInSecond);
     await chessGame.chooseFromTheMenu('Offer a draw');
     await answering.takes();
 
-    await heldClock.moves(5 * aSecond);
+    await heldClock.moves(5 * millisecondsInSecond);
 
     expect(await chessGame.resultSaid(notPassedOn)).toBeVisible();
   });
@@ -238,14 +237,14 @@ describe('a draw offer Lichess took and does not show', () => {
   test('should say nothing of it before that', async () => {
     await isTaken();
 
-    await heldClock.moves(3 * aSecond);
+    await heldClock.moves(3 * millisecondsInSecond);
 
     expect(chessGame.saidIfAny(notPassedOn)).not.toBeInTheDocument();
   });
 
   test('should say the player waits when Lichess shows the offer after all', async () => {
     const {stream} = await isTaken();
-    await heldClock.moves(5 * aSecond);
+    await heldClock.moves(5 * millisecondsInSecond);
     await chessGame.resultSaid(notPassedOn);
 
     stream.sends(lichessGame.offersADraw(oneMoveEach, 'white'));
@@ -259,7 +258,7 @@ describe('a draw offer Lichess took and does not show', () => {
     stream.sends(lichessGame.offersADraw(oneMoveEach, 'white'));
     await chessGame.resultSaid(waiting);
 
-    await heldClock.moves(6 * aSecond);
+    await heldClock.moves(6 * millisecondsInSecond);
 
     expect(chessGame.saidIfAny(notPassedOn)).not.toBeInTheDocument();
   });
@@ -277,7 +276,7 @@ describe('a draw offer Lichess took and does not show', () => {
     stream.breaks();
     await chessGame.resultSaid(behind);
 
-    await heldClock.moves(6 * aSecond);
+    await heldClock.moves(6 * millisecondsInSecond);
 
     expect(chessGame.saidIfAny(notPassedOn)).not.toBeInTheDocument();
   });
@@ -286,11 +285,11 @@ describe('a draw offer Lichess took and does not show', () => {
     const {streams, stream} = await isTaken();
     stream.breaks();
     await chessGame.resultSaid(behind);
-    await heldClock.moves(aSecond);
+    await heldClock.moves(millisecondsInSecond);
     (await streams.live()).sends(lichessGame.full(oneMoveEach, {opponent: lichessGame.person}));
     await waitFor(() => expect(chessGame.saidIfAny(behind)).not.toBeInTheDocument());
 
-    await heldClock.moves(5 * aSecond);
+    await heldClock.moves(5 * millisecondsInSecond);
 
     expect(await chessGame.resultSaid(notPassedOn)).toBeVisible();
   });
@@ -368,7 +367,7 @@ describe('the other player’s answer to a draw', () => {
     stream.breaks();
     await chessGame.resultSaid(behind);
 
-    await heldClock.moves(aSecond);
+    await heldClock.moves(millisecondsInSecond);
     (await streams.live()).sends(lichessGame.full(oneMoveEach, {opponent: lichessGame.person}));
 
     expect(await chessGame.resultSaid(theyDeclined)).toBeVisible();

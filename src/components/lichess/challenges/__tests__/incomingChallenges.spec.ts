@@ -1,4 +1,5 @@
 import {http, HttpResponse} from 'msw';
+import {millisecondsInSecond} from 'date-fns/constants';
 import {heldClock} from '@__test_support/heldClock';
 import {server} from '@__test_support/server';
 import {sentChallenges} from '../../__test_support';
@@ -6,7 +7,6 @@ import {ChallengeListNews, incomingChallenges} from '../incomingChallenges';
 import {minuteOfRest} from '../../requestQueue';
 
 const lichess = 'https://lichess.test';
-const aSecond = 1000;
 
 const listens = (otherwise: () => void = () => undefined) => {
   const streams = sentChallenges.streamsAt(lichess);
@@ -150,7 +150,7 @@ describe('hearing the challenges sent to the player', () => {
     const heard = await twoWaiting();
     heard.stream.closes();
     expect(await heard.told(4)).toEqual({type: 'fellBehind', why: 'silent'});
-    await vi.advanceTimersByTimeAsync(aSecond);
+    await vi.advanceTimersByTimeAsync(millisecondsInSecond);
     return {...heard, again: await heard.streams.opens(2)};
   };
 
