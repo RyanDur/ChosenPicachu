@@ -3,7 +3,7 @@ import {Maybe, not} from '@ryandur/sand';
 import {useHydration} from '@components';
 import {unions} from '@components/unions';
 import type {Browser} from './browser';
-import {playerSignIn, type Seat, type TripFailed} from './playerSignIn';
+import {playerSignIn, type Seat, type TripFailure} from './playerSignIn';
 import {LichessPlayer, PlayerContext} from './playerContext';
 
 type LichessNeeds = {
@@ -14,7 +14,7 @@ type LichessNeeds = {
   readonly from: string;
   readonly search: string;
   readonly goesBackTo: (from?: string) => void;
-  readonly onTripFailed: (failed: TripFailed & {readonly isSignedIn: boolean}) => void;
+  readonly onTripFailed: (failure: TripFailure & {readonly isSignedIn: boolean}) => void;
   readonly onSignInEnded: () => void;
 };
 
@@ -33,8 +33,8 @@ export const PlayerProvider: FC<PlayerProviderProps> = ({needs, children}) => {
 
   useEffect(() => signIn.onSignInEnded(() => signInEnded()), [signIn]);
 
-  const tripFailed = (failed: TripFailed): void => {
-    signedInOnceSettled(signIn.now()).map(isSignedIn => needs.onTripFailed({...failed, isSignedIn}));
+  const tripFailed = (failure: TripFailure): void => {
+    signedInOnceSettled(signIn.now()).map(isSignedIn => needs.onTripFailed({...failure, isSignedIn}));
   };
 
   const comeBack = useEffectEvent(() => {
@@ -63,18 +63,18 @@ export const PlayerProvider: FC<PlayerProviderProps> = ({needs, children}) => {
     }),
     leavesForLichess: keep => signIn.leaves({lichess, returnTo, from, keep})
       .map(address => browser.location.assign(address)),
-    startsComputerGame: asked => signIn.startsComputerGame({...asked, lichess}),
-    playsMove: made => signIn.playsMove({...made, lichess}),
+    startsComputerGame: terms => signIn.startsComputerGame({...terms, lichess}),
+    playsMove: move => signIn.playsMove({...move, lichess}),
     resignsGame: id => signIn.resignsGame({id, lichess}),
     agreesToADraw: id => signIn.agreesToADraw({id, lichess}),
     declinesADraw: id => signIn.declinesADraw({id, lichess}),
-    saysInTheGame: said => signIn.saysInTheGame({...said, lichess}),
-    followsGame: (followed, tell) => signIn.followsGame({...followed, lichess}, tell),
-    readsChatWhileWaiting: (asked, tell) => signIn.readsChatWhileWaiting({...asked, lichess}, tell),
+    saysInTheGame: line => signIn.saysInTheGame({...line, lichess}),
+    followsGame: (game, tell) => signIn.followsGame({...game, lichess}, tell),
+    readsChatWhileWaiting: (chat, tell) => signIn.readsChatWhileWaiting({...chat, lichess}, tell),
     hearsChallenges: tell => signIn.hearsChallenges({lichess}, tell),
     acceptsChallenge: id => signIn.acceptsChallenge({id, lichess}),
     declinesChallenge: (id, reason) => signIn.declinesChallenge({id, lichess, reason}),
-    challengesAFriend: (asked, tell) => signIn.challengesAFriend({...asked, lichess}, tell),
+    challengesAFriend: (terms, tell) => signIn.challengesAFriend({...terms, lichess}, tell),
     listsGames: leaving => signIn.listsGames({lichess, leaving}),
     friendsPermission: signIn.friendsPermission,
     listsFriends: leaving => signIn.listsFriends({lichess, leaving}),

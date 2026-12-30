@@ -1,7 +1,7 @@
 export type {StartFailure, GameActionFailure} from './onlineGame';
 export {PlayerProvider} from './PlayerProvider';
 export type {
-  ChallengesHeard, FriendAsked, FriendsPermission, GameAsked, TripFailed, WhyNotSignedIn, WhySignedOut
+  ChallengeStreamNews, ChallengeTerms, FriendsPermission, ComputerGameTerms, TripFailure, SignInFailure, ApprovalFailure
 } from './playerSignIn';
 export {lichessGameId} from './lichessGameId';
 export {lichessIds} from './lichessIds';

@@ -1,11 +1,11 @@
-import {GameAsked, usePlayer} from '@components/lichess';
+import {ComputerGameTerms, usePlayer} from '@components/lichess';
 import {useKeptGames} from '../keptGames';
 import {Start, starts} from './starts';
 import {useStart} from './useStart';
 
 type ComputerGame = {
   readonly start: Start;
-  readonly asksFor: (asked: GameAsked, explains?: (said: string) => void) => void;
+  readonly asksFor: (terms: ComputerGameTerms, explains?: (said: string) => void) => void;
 };
 
 export const useComputerGame = (): ComputerGame => {
@@ -13,16 +13,16 @@ export const useComputerGame = (): ComputerGame => {
   const {keep} = useKeptGames();
   const {start, dispatch} = useStart();
 
-  const asksFor = (asked: GameAsked, explains?: (said: string) => void): void => {
+  const asksFor = (terms: ComputerGameTerms, explains?: (said: string) => void): void => {
     if (starts.isAsking(start)) return;
     dispatch(starts.asked());
     signedInAs().map(() => explains?.(starts.askingSaid));
-    startsComputerGame(asked)
+    startsComputerGame(terms)
       .onSuccess(({id, side, player}) => {
         const isStillSignedIn = signedInAs().map(name => name === player).orElse(false);
         if (isStillSignedIn) {
           keep({
-            type: 'online', opponent: {type: 'computer', level: asked.level}, side, clock: asked.clock,
+            type: 'online', opponent: {type: 'computer', level: terms.level}, side, clock: terms.clock,
             id, lastPlayed: Date.now(), moves: []
           });
         }
