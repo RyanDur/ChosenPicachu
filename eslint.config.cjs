@@ -535,6 +535,12 @@ module.exports = [
     rules: {'modules/no-json-import': 'error'}
   },
   {
+    files: ['src/**/*.{ts,tsx}', 'backend/**/*.ts', 'e2e/**/*.ts'],
+    ignores: ['src/components/dates/**'],
+    plugins: {modules},
+    rules: {'modules/dates-from-one-folder': 'error'}
+  },
+  {
     files: ['src/**/*.{ts,tsx}'],
     ignores: ['**/__tests__/**', '**/__test_support/**', 'src/entry.client.tsx', 'src/hydrateSite.tsx',
       'src/transport/environment.ts', ...vanilla],

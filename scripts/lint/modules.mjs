@@ -22,4 +22,30 @@ const noJsonImport = {
   }
 };
 
-export const modules = {rules: {'no-json-import': noJsonImport}};
+const datePackage = /^(@date-fns\/tz|date-fns)(\/|$)/;
+
+/** @type {import('eslint').Rule.RuleModule} */
+const datesFromOneFolder = {
+  meta: {
+    type: 'problem',
+    messages: {
+      dates: 'src/components/dates alone reads {{from}}: ask it for the day, the count or the time, or add to it what ' +
+        'it doesn’t answer yet'
+    }
+  },
+  create(context) {
+    const refused = node => {
+      if (node.source?.type === 'Literal' && datePackage.test(String(node.source.value)))
+        context.report({node, messageId: 'dates', data: {from: String(node.source.value)}});
+    };
+    return {
+      ImportDeclaration: refused,
+      ExportNamedDeclaration: refused,
+      ExportAllDeclaration: refused,
+      ImportExpression: refused,
+      'Identifier[name="Temporal"]': node => context.report({node, messageId: 'dates', data: {from: 'Temporal'}})
+    };
+  }
+};
+
+export const modules = {rules: {'no-json-import': noJsonImport, 'dates-from-one-folder': datesFromOneFolder}};
