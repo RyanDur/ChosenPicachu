@@ -1,7 +1,7 @@
 import {createContext} from 'react';
 import {Result} from '@ryandur/sand';
 import {FeedSettings} from '@components/market';
-import {noTableGiven} from './noTableGiven';
+import {emptyFrameSource} from './emptyFrameSource';
 
 export type FrameSource = {
   title: string;
@@ -12,4 +12,4 @@ export type FrameSource = {
   resizesColumns: boolean;
 };
 
-export const FrameSourceContext = createContext<FrameSource>(noTableGiven);
+export const FrameSourceContext = createContext<FrameSource>(emptyFrameSource);
