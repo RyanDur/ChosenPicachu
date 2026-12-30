@@ -1,13 +1,5 @@
 import {usersApi} from '../usersServer';
-import {
-  setupUserAddedResponse,
-  setupUserRemovedResponse,
-  setupUsersResponse,
-  setupUserUpdatedResponse,
-  someUsers,
-  userAddsHeard,
-  userAddsHeld
-} from '../__test_support';
+import {standInRoster, someUsers} from '../__test_support';
 import {serverSync} from '../serverSync';
 import {usersActions} from '../usersActions';
 import {usersSelectors} from '../usersSelectors';
@@ -18,7 +10,7 @@ import {User} from '../profile';
 describe('the users store', () => {
   const [first, second, third] = someUsers;
   const openedStore = async (roster: readonly User[] = someUsers) => {
-    setupUsersResponse([...roster]);
+    standInRoster.lists([...roster]);
     const store = usersStore(serverSync(usersApi, () => undefined));
     store.dispatch(usersActions.opened());
     await vi.waitFor(() => expect(store.state.users).toHaveLength(roster.length));
@@ -83,7 +75,7 @@ describe('the users store', () => {
 
   it('an add waits while another is in flight', async () => {
     const store = await openedStore();
-    userAddsHeld();
+    standInRoster.holdsAdds();
 
     store.dispatch(usersActions.userAdded({user: first}));
 
@@ -93,7 +85,7 @@ describe('the users store', () => {
   it('an add dispatched before the roster arrives never reaches the backend', async () => {
     const {id: _early, ...early} = second;
     const {id: _late, ...late} = third;
-    const adds = userAddsHeard();
+    const adds = standInRoster.hearsAdds();
     const store = usersStore(serverSync(usersApi, () => undefined));
     store.dispatch(usersActions.userAdded({user: early}));
     store.dispatch(usersActions.usersArrived({users: someUsers}));
@@ -116,7 +108,7 @@ describe('the users store', () => {
   });
 
   it('opening fills the roster with everyone the backend has', async () => {
-    setupUsersResponse(someUsers);
+    standInRoster.lists(someUsers);
     const store = usersStore(serverSync(usersApi, () => undefined));
 
     store.dispatch(usersActions.opened());
@@ -128,7 +120,7 @@ describe('the users store', () => {
   it('adding a user sends the backend who they are, and holds the roster it answers', async () => {
     const store = await openedStore();
     const {id: _id, ...newcomer} = someUsers[2];
-    const sent = setupUserAddedResponse([...someUsers, {...newcomer, id: 'newcomer'}]);
+    const sent = standInRoster.takesAdd([...someUsers, {...newcomer, id: 'newcomer'}]);
 
     store.dispatch(usersActions.userAdded({user: newcomer}));
 
@@ -139,7 +131,7 @@ describe('the users store', () => {
   it('a second add while one is in flight reaches the backend once', async () => {
     const store = await openedStore();
     const {id: _id, ...newcomer} = third;
-    const adds = userAddsHeld([...someUsers, {...newcomer, id: 'newcomer'}]);
+    const adds = standInRoster.holdsAdds([...someUsers, {...newcomer, id: 'newcomer'}]);
     store.dispatch(usersActions.userAdded({user: newcomer}));
     store.dispatch(usersActions.userAdded({user: newcomer}));
 
@@ -157,7 +149,7 @@ describe('the users store', () => {
 
   it('a user found by id shows the friends the roster now has', async () => {
     const store = await openedStore();
-    setupUserUpdatedResponse(first.id, [{...first, friends: [second.id]}, ...someUsers.slice(1)]);
+    standInRoster.takesUpdate(first.id, [{...first, friends: [second.id]}, ...someUsers.slice(1)]);
 
     store.dispatch(usersActions.friendAdded({userId: first.id, friendId: second.id}));
 
@@ -167,7 +159,7 @@ describe('the users store', () => {
 
   it('an added friend sends the backend the person as the roster has them, with the friend after the ones they had', async () => {
     const store = await openedStore([{...first, friends: [third.id]}, second, third]);
-    const sent = setupUserUpdatedResponse(first.id, someUsers);
+    const sent = standInRoster.takesUpdate(first.id, someUsers);
 
     store.dispatch(usersActions.friendAdded({userId: first.id, friendId: second.id}));
 
@@ -176,7 +168,7 @@ describe('the users store', () => {
 
   it('a removed friend sends the backend the person as the roster has them, without that friend', async () => {
     const store = await openedStore([{...first, friends: [second.id, third.id]}, second, third]);
-    const sent = setupUserUpdatedResponse(first.id, someUsers);
+    const sent = standInRoster.takesUpdate(first.id, someUsers);
 
     store.dispatch(usersActions.friendRemoved({userId: first.id, friendId: second.id}));
 
@@ -189,7 +181,7 @@ describe('the users store', () => {
 
   it('a removed user leaves the roster the backend answers', async () => {
     const store = await openedStore();
-    setupUserRemovedResponse(second.id, someUsers.filter(user => user.id !== second.id));
+    standInRoster.takesRemoval(second.id, someUsers.filter(user => user.id !== second.id));
 
     store.dispatch(usersActions.userRemoved({user: second}));
 
@@ -198,12 +190,12 @@ describe('the users store', () => {
 
   it('an update sends the backend the friends the roster already holds', async () => {
     const befriended = {...first, friends: [second.id]};
-    setupUsersResponse([befriended, ...someUsers.slice(1)]);
+    standInRoster.lists([befriended, ...someUsers.slice(1)]);
     const store = usersStore(serverSync(usersApi, () => undefined));
     store.dispatch(usersActions.opened());
     await vi.waitFor(() =>
       expect(usersSelectors.withId(first.id)(store.state).map(({friends}) => friends).orNull()).toEqual([second.id]));
-    const sent = setupUserUpdatedResponse(first.id, [befriended, ...someUsers.slice(1)]);
+    const sent = standInRoster.takesUpdate(first.id, [befriended, ...someUsers.slice(1)]);
 
     store.dispatch(usersActions.userUpdated({...first, person: {...first.person, firstName: 'Renamed'}}));
 

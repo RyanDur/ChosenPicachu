@@ -6,14 +6,14 @@ import {tabbing} from '@__test_support/tabbing';
 import {UserInformation} from '../index';
 import {LiveRoster} from '../../LiveRoster';
 import {userInformation} from '../__test_support';
-import {setupUsersResponse, userAddsHeard, userAddsHeld} from '@components/roster/__test_support';
+import {standInRoster} from '@components/roster/__test_support';
 import {Address, NewUser} from '@components/roster';
 
 const added = (): {form: ReactNode; adds: () => readonly unknown[]} => {
-  setupUsersResponse([]);
+  standInRoster.lists([]);
   return {
     form: <TestApp at={Paths.users}><LiveRoster><UserInformation/></LiveRoster></TestApp>,
-    adds: userAddsHeard()
+    adds: standInRoster.hearsAdds()
   };
 };
 
@@ -95,7 +95,7 @@ describe('a user form', () => {
 
       it('a second press while an add is in flight adds the user once', async () => {
         const {form} = added();
-        const adds = userAddsHeld();
+        const adds = standInRoster.holdsAdds();
         render(form);
         await userInformation.fillOut(filledIn);
         await userInformation.add();
@@ -110,7 +110,7 @@ describe('a user form', () => {
 
       it('Add says it is unavailable while an add is in flight', async () => {
         const {form} = added();
-        const adds = userAddsHeld();
+        const adds = standInRoster.holdsAdds();
         render(form);
         await userInformation.fillOut(filledIn);
 
@@ -123,7 +123,7 @@ describe('a user form', () => {
 
       it('focus stays on Add after a confirmed add', async () => {
         const {form} = added();
-        const adds = userAddsHeld();
+        const adds = standInRoster.holdsAdds();
         render(form);
         await userInformation.fillOut(filledIn);
 

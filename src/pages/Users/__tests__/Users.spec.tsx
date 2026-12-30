@@ -6,28 +6,7 @@ import {heldClock} from '@__test_support/heldClock';
 import {render, waitFor} from '@testing-library/react';
 import {createSearchParams} from 'react-router';
 import {profile} from '@components/roster';
-import {
-  anAddress,
-  aUser,
-  setupUserAddedResponse,
-  setupUserRemovedResponse,
-  setupUsersAnswering,
-  setupUsersResponse,
-  setupUserUpdatedResponse,
-  userAddRefused,
-  userAddsHeard,
-  userAddsHeld,
-  userRemovalHeld,
-  userRemovalRefused,
-  userUpdateRefused,
-  usersUnreachable,
-  lentLater,
-  lentToThePage,
-  noWorkersOnThePage,
-  rosterAsksHeard,
-  rosterRefused,
-  workersContainer
-} from '@components/roster/__test_support';
+import {anAddress, aUser, standInRoster, workersEnvironment, workersContainer} from '@components/roster/__test_support';
 import {userInformation} from '../UserInformation/__test_support';
 import {friendsList} from '../UsersTable/FriendsList/__test_support';
 import {usersPage} from '../__test_support';
@@ -40,8 +19,8 @@ const aServerStillUnreachableAfterTheWait = async () => {
     vi.useRealTimers();
   });
   const container = workersContainer();
-  setupUsersResponse([aUser()]);
-  render(<TestApp at={Paths.users} environment={lentToThePage(container)}/>);
+  standInRoster.lists([aUser()]);
+  render(<TestApp at={Paths.users} environment={workersEnvironment.of(container)}/>);
   await usersPage.waitsOut(10_000);
   await usersPage.says('the users server could not be reached');
   return container;
@@ -50,8 +29,8 @@ const aServerStillUnreachableAfterTheWait = async () => {
 const aCloneTypedIntoWhileAnotherAddIsHeld = async () => {
   const kai = aUser();
   const aiko = aUser({work: 'home'});
-  setupUsersResponse([kai]);
-  const adds = userAddsHeld([kai, aiko]);
+  standInRoster.lists([kai]);
+  const adds = standInRoster.holdsAdds([kai, aiko]);
   render(<TestApp at={Paths.users}/>);
   await userInformation.addWhoWorksFromHome(aiko);
   await usersTable.clone(profile.fullName(kai));
@@ -62,7 +41,7 @@ const aCloneTypedIntoWhileAnotherAddIsHeld = async () => {
 
 describe('the users page', () => {
   test('a users backend that cannot be reached says so', async () => {
-    usersUnreachable();
+    standInRoster.isUnreachable();
 
     render(<TestApp at={Paths.users}/>);
 
@@ -71,8 +50,8 @@ describe('the users page', () => {
 
   test('the roster is asked for only once the users server takes control of the page', async () => {
     const container = workersContainer();
-    const asks = rosterAsksHeard([aUser()], container.controlled);
-    render(<TestApp at={Paths.users} environment={lentToThePage(container)}/>);
+    const asks = standInRoster.hearsAsks([aUser()], container.controlled);
+    render(<TestApp at={Paths.users} environment={workersEnvironment.of(container)}/>);
     await waitFor(() => expect(container.registered()).toBe(1));
 
     container.takeControl();
@@ -111,9 +90,9 @@ describe('the users page', () => {
   });
 
   test('a browser without service workers says the users server could not be reached, and Add waits', async () => {
-    setupUsersResponse([aUser()]);
+    standInRoster.lists([aUser()]);
 
-    render(<TestApp at={Paths.users} environment={noWorkersOnThePage}/>);
+    render(<TestApp at={Paths.users} environment={workersEnvironment.none}/>);
 
     expect(await usersPage.says('the users server could not be reached')).toBeInTheDocument();
     expect(userInformation.addButton()).toHaveAttribute('aria-disabled', 'true');
@@ -124,15 +103,15 @@ describe('the users page', () => {
     onTestFinished(() => {
       vi.useRealTimers();
     });
-    usersUnreachable();
-    const page = lentLater();
+    standInRoster.isUnreachable();
+    const page = workersEnvironment.lentLater();
     page.lend(workersContainer({controlled: true}));
     render(<TestApp at={Paths.users} environment={page.environment}/>);
     await usersPage.says('the users server could not be reached');
     await site.followRail('Practice');
     const container = workersContainer();
     page.lend(container);
-    setupUsersResponse([aUser()]);
+    standInRoster.lists([aUser()]);
     await site.followRail('Users');
     await usersPage.waitsOut(10_000);
 
@@ -144,16 +123,16 @@ describe('the users page', () => {
 
   test('a users server that cannot take control of the page says it could not be reached', async () => {
     const container = workersContainer({registering: Promise.reject(new Error('refused'))});
-    setupUsersResponse([aUser()]);
+    standInRoster.lists([aUser()]);
 
-    render(<TestApp at={Paths.users} environment={lentToThePage(container)}/>);
+    render(<TestApp at={Paths.users} environment={workersEnvironment.of(container)}/>);
 
     expect(await usersPage.says('the users server could not be reached')).toBeInTheDocument();
   });
 
   describe('ranking the users', () => {
     it('the roster is a named table in a named region', async () => {
-      setupUsersResponse([aUser()]);
+      standInRoster.lists([aUser()]);
       render(<TestApp at={Paths.users}/>);
       await usersTable.roster();
 
@@ -163,7 +142,7 @@ describe('the users page', () => {
 
     it('a person without a birthday shows no age', async () => {
       const ageless = aUser();
-      setupUsersResponse([{...ageless, person: {...ageless.person, dateOfBirth: undefined}}]);
+      standInRoster.lists([{...ageless, person: {...ageless.person, dateOfBirth: undefined}}]);
       render(<TestApp at={Paths.users}/>);
 
       expect(await usersTable.rowOf(profile.fullName(ageless))).not.toHaveTextContent(/old/);
@@ -171,14 +150,14 @@ describe('the users page', () => {
 
     it('a birthday the backend cannot spell shows no age', async () => {
       const user = aUser();
-      setupUsersAnswering([{...user, person: {...user.person, dateOfBirth: 'yesterday'}}]);
+      standInRoster.answers([{...user, person: {...user.person, dateOfBirth: 'yesterday'}}]);
       render(<TestApp at={Paths.users}/>);
 
       expect(await usersTable.rowOf(profile.fullName(user))).not.toHaveTextContent(/old/);
     });
 
     it('sorting works-from-home ascending puts every No before every Yes', async () => {
-      setupUsersResponse([aUser(), aUser({work: 'home'}), aUser(), aUser({work: 'home'})]);
+      standInRoster.lists([aUser(), aUser({work: 'home'}), aUser(), aUser({work: 'home'})]);
       render(<TestApp at={Paths.users}/>);
       await usersTable.roster();
 
@@ -191,7 +170,7 @@ describe('the users page', () => {
     });
 
     it('every row can be lifted by its grip', async () => {
-      setupUsersResponse([aUser(), aUser(), aUser()]);
+      standInRoster.lists([aUser(), aUser(), aUser()]);
       render(<TestApp at={Paths.users}/>);
       await usersTable.roster();
 
@@ -200,7 +179,7 @@ describe('the users page', () => {
 
     it('a person moved down a row stands below their neighbor, and the move is said by name', async () => {
       const kai = aUser();
-      setupUsersResponse([kai, aUser(), aUser()]);
+      standInRoster.lists([kai, aUser(), aUser()]);
       render(<TestApp at={Paths.users}/>);
       const [first, second, third] = await usersTable.roster();
 
@@ -211,7 +190,7 @@ describe('the users page', () => {
     });
 
     it('a column is resized from one handle', async () => {
-      setupUsersResponse([aUser()]);
+      standInRoster.lists([aUser()]);
       render(<TestApp at={Paths.users}/>);
       await usersTable.roster();
 
@@ -220,7 +199,7 @@ describe('the users page', () => {
     });
 
     it('a column offers a sort menu only where ranking means something', async () => {
-      setupUsersResponse([aUser()]);
+      standInRoster.lists([aUser()]);
       render(<TestApp at={Paths.users}/>);
       await usersTable.roster();
 
@@ -234,9 +213,9 @@ describe('the users page', () => {
   describe('adding a user', () => {
     it('Add says it cannot save yet while the roster has not arrived', async () => {
       const container = workersContainer();
-      setupUsersResponse([aUser()]);
+      standInRoster.lists([aUser()]);
 
-      render(<TestApp at={Paths.users} environment={lentToThePage(container)}/>);
+      render(<TestApp at={Paths.users} environment={workersEnvironment.of(container)}/>);
       await waitFor(() => expect(container.registered()).toBe(1));
 
       expect(userInformation.addButton()).toHaveAttribute('aria-disabled', 'true');
@@ -244,9 +223,9 @@ describe('the users page', () => {
 
     it('an Add pressed before the roster arrives sends nothing', async () => {
       const container = workersContainer();
-      setupUsersResponse([aUser()]);
-      const adds = userAddsHeard();
-      render(<TestApp at={Paths.users} environment={lentToThePage(container)}/>);
+      standInRoster.lists([aUser()]);
+      const adds = standInRoster.hearsAdds();
+      render(<TestApp at={Paths.users} environment={workersEnvironment.of(container)}/>);
       await waitFor(() => expect(container.registered()).toBe(1));
       await userInformation.addWhoWorksFromHome(aUser({work: 'home'}));
 
@@ -257,8 +236,8 @@ describe('the users page', () => {
     });
 
     it('an Add pressed after the roster was refused is sent', async () => {
-      rosterRefused();
-      const adds = userAddsHeard();
+      standInRoster.refuses();
+      const adds = standInRoster.hearsAdds();
       render(<TestApp at={Paths.users}/>);
       await usersPage.says('the users server is having trouble');
 
@@ -268,7 +247,7 @@ describe('the users page', () => {
     });
 
     it('an edit address for someone not in the roster opens the form to add, not to update', async () => {
-      setupUsersResponse([aUser()]);
+      standInRoster.lists([aUser()]);
 
       render(<TestApp at={openings.at('nobody', 'edit')}/>);
       await usersTable.roster();
@@ -280,7 +259,7 @@ describe('the users page', () => {
     it('Clone from a person open to edit opens the form to add a copy, not to edit', async () => {
       const kai = aUser();
       const aiko = aUser();
-      setupUsersResponse([kai, aiko]);
+      standInRoster.lists([kai, aiko]);
       render(<TestApp at={openings.at(kai.id, 'edit')}/>);
       await usersTable.roster();
 
@@ -293,7 +272,7 @@ describe('the users page', () => {
     it('Clone keeps everything else the address holds, and names no mode', async () => {
       const kai = aUser();
       const aiko = aUser();
-      setupUsersResponse([kai, aiko]);
+      standInRoster.lists([kai, aiko]);
       render(<TestApp at={`${Paths.users}?demos-world=vanilla&${createSearchParams({id: kai.id, mode: 'edit'})}`}/>);
       await usersTable.roster();
 
@@ -305,7 +284,7 @@ describe('the users page', () => {
 
     it('Edit carries everything else the address holds', async () => {
       const kai = aUser();
-      setupUsersResponse([kai]);
+      standInRoster.lists([kai]);
       render(<TestApp at={`${Paths.users}?demos-world=vanilla`}/>);
       await usersTable.roster();
 
@@ -317,7 +296,7 @@ describe('the users page', () => {
 
     it('an address saved with the old names for the user and the mode reads with the new names', async () => {
       const kai = aUser();
-      setupUsersResponse([kai]);
+      standInRoster.lists([kai]);
       render(<TestApp at={`${Paths.users}?${createSearchParams({id: kai.id, mode: 'edit'})}`}/>);
 
       await waitFor(() => expect(appAddress.search())
@@ -326,7 +305,7 @@ describe('the users page', () => {
 
     it('an address saved with the old names for the user and the mode opens that user to edit', async () => {
       const kai = aUser();
-      setupUsersResponse([kai]);
+      standInRoster.lists([kai]);
       render(<TestApp at={`${Paths.users}?${createSearchParams({id: kai.id, mode: 'edit'})}`}/>);
       await usersTable.roster();
 
@@ -335,7 +314,7 @@ describe('the users page', () => {
 
     it('Add New User from a person open to view opens an empty form to add', async () => {
       const kai = aUser();
-      setupUsersResponse([kai]);
+      standInRoster.lists([kai]);
       render(<TestApp at={openings.at(kai.id, 'view')}/>);
       await usersTable.roster();
 
@@ -347,7 +326,7 @@ describe('the users page', () => {
 
     it('Clone opens the form to add a copy of the person', async () => {
       const kai = aUser();
-      setupUsersResponse([kai]);
+      standInRoster.lists([kai]);
       render(<TestApp at={Paths.users}/>);
       await usersTable.roster();
 
@@ -359,8 +338,8 @@ describe('the users page', () => {
 
     it('adding a user who works from home sends the backend home as their work', async () => {
       const aiko = aUser({work: 'home'});
-      setupUsersResponse([aUser()]);
-      const sent = setupUserAddedResponse([]);
+      standInRoster.lists([aUser()]);
+      const sent = standInRoster.takesAdd([]);
       render(<TestApp at={Paths.users}/>);
 
       await userInformation.addWhoWorksFromHome(aiko);
@@ -370,8 +349,8 @@ describe('the users page', () => {
 
     it('a person the backend cannot take says so, and the roster stands', async () => {
       const standing = aUser();
-      setupUsersResponse([standing]);
-      userAddRefused();
+      standInRoster.lists([standing]);
+      standInRoster.refusesAdd();
       render(<TestApp at={Paths.users}/>);
       await usersTable.roster();
 
@@ -383,8 +362,8 @@ describe('the users page', () => {
 
     it('a refused add keeps what the reader typed', async () => {
       const aiko = aUser({work: 'home'});
-      setupUsersResponse([aUser()]);
-      userAddRefused();
+      standInRoster.lists([aUser()]);
+      standInRoster.refusesAdd();
       render(<TestApp at={Paths.users}/>);
       await usersTable.roster();
 
@@ -396,12 +375,12 @@ describe('the users page', () => {
 
     it('after a refused add, Add sends the user again', async () => {
       const aiko = aUser({work: 'home'});
-      setupUsersResponse([]);
-      userAddRefused();
+      standInRoster.lists([]);
+      standInRoster.refusesAdd();
       render(<TestApp at={Paths.users}/>);
       await userInformation.addWhoWorksFromHome(aiko);
       await usersPage.says('the users server is having trouble');
-      setupUserAddedResponse([aiko]);
+      standInRoster.takesAdd([aiko]);
 
       await userInformation.add();
 
@@ -411,8 +390,8 @@ describe('the users page', () => {
     it('an edit under way survives another user\'s confirmed add', async () => {
       const kai = aUser();
       const aiko = aUser({work: 'home'});
-      setupUsersResponse([kai]);
-      const adds = userAddsHeld([kai, aiko]);
+      standInRoster.lists([kai]);
+      const adds = standInRoster.holdsAdds([kai, aiko]);
       render(<TestApp at={Paths.users}/>);
       await userInformation.addWhoWorksFromHome(aiko);
       await usersTable.edit(profile.fullName(kai));
@@ -445,7 +424,7 @@ describe('the users page', () => {
     });
 
     it('a reader who follows the Users link while adding keeps what they typed', async () => {
-      setupUsersResponse([aUser()]);
+      standInRoster.lists([aUser()]);
       render(<TestApp at={Paths.users}/>);
       await usersTable.roster();
       await userInformation.typeInto('First Name', 'Aiko');
@@ -460,7 +439,7 @@ describe('the users page', () => {
     const jo = aUser({dateOfBirth: new Date(1984, 5, 2)});
 
     beforeEach(async () => {
-      setupUsersResponse([jo]);
+      standInRoster.lists([jo]);
       render(<TestApp at={openings.at(jo.id, 'view')}/>);
       await userInformation.showing(jo);
     });
@@ -504,7 +483,7 @@ describe('the users page', () => {
     const kai = aUser({work: 'home', dateOfBirth: new Date(1984, 5, 2)});
 
     beforeEach(async () => {
-      setupUsersResponse([kai]);
+      standInRoster.lists([kai]);
       render(<TestApp at={openings.at(kai.id, 'edit')}/>);
       await userInformation.showing(kai);
     });
@@ -558,7 +537,7 @@ describe('the users page', () => {
     });
 
     test('a refused update keeps what the reader typed', async () => {
-      userUpdateRefused(kai.id);
+      standInRoster.refusesUpdate(kai.id);
       await userInformation.typeInto('First Name', ' typed');
 
       await userInformation.update();
@@ -571,7 +550,7 @@ describe('the users page', () => {
   test('editing a user with a work address shows that address', async () => {
     const work = anAddress();
     const person = aUser({work});
-    setupUsersResponse([person]);
+    standInRoster.lists([person]);
 
     render(<TestApp at={openings.at(person.id, 'edit')}/>);
     await userInformation.showing(person);
@@ -582,8 +561,8 @@ describe('the users page', () => {
   test('Update sends the backend the work address the user already had', async () => {
     const work = anAddress();
     const person = aUser({work});
-    setupUsersResponse([person]);
-    const sent = setupUserUpdatedResponse(person.id, [person]);
+    standInRoster.lists([person]);
+    const sent = standInRoster.takesUpdate(person.id, [person]);
     render(<TestApp at={openings.at(person.id, 'edit')}/>);
     await userInformation.showing(person);
 
@@ -594,8 +573,8 @@ describe('the users page', () => {
 
   test('Update sends the backend the birthday and the home address the reader left as they were', async () => {
     const person = aUser();
-    setupUsersResponse([person]);
-    const sent = setupUserUpdatedResponse(person.id, [person]);
+    standInRoster.lists([person]);
+    const sent = standInRoster.takesUpdate(person.id, [person]);
     render(<TestApp at={openings.at(person.id, 'edit')}/>);
     await userInformation.showing(person);
 
@@ -609,8 +588,8 @@ describe('the users page', () => {
 
   test('an updated user shows their new name in the roster', async () => {
     const user = aUser();
-    setupUsersResponse([user]);
-    setupUserUpdatedResponse(user.id, [{...user, person: {...user.person, lastName: `${user.person.lastName} Jr`}}]);
+    standInRoster.lists([user]);
+    standInRoster.takesUpdate(user.id, [{...user, person: {...user.person, lastName: `${user.person.lastName} Jr`}}]);
     render(<TestApp at={openings.at(user.id, 'edit')}/>);
     await userInformation.showing(user);
 
@@ -622,8 +601,8 @@ describe('the users page', () => {
 
   test('a removed user leaves the roster', async () => {
     const person = aUser();
-    setupUsersResponse([person]);
-    setupUserRemovedResponse(person.id, []);
+    standInRoster.lists([person]);
+    standInRoster.takesRemoval(person.id, []);
     render(<TestApp at={Paths.users}/>);
 
     await usersTable.remove(profile.fullName(person));
@@ -633,8 +612,8 @@ describe('the users page', () => {
 
   test('a person the backend cannot remove stays in the roster, and the page says so', async () => {
     const person = aUser();
-    setupUsersResponse([person]);
-    userRemovalRefused(person.id);
+    standInRoster.lists([person]);
+    standInRoster.refusesRemoval(person.id);
     render(<TestApp at={Paths.users}/>);
     await usersTable.roster();
 
@@ -646,8 +625,8 @@ describe('the users page', () => {
 
   test('removing the chosen user clears them from the address', async () => {
     const person = aUser();
-    setupUsersResponse([person]);
-    setupUserRemovedResponse(person.id, []);
+    standInRoster.lists([person]);
+    standInRoster.takesRemoval(person.id, []);
     render(<TestApp at={openings.at(person.id, 'view')}/>);
     await userInformation.showing(person);
 
@@ -658,8 +637,8 @@ describe('the users page', () => {
 
   test('an update leaves the person behind and keeps everything else the address holds', async () => {
     const user = aUser();
-    setupUsersResponse([user]);
-    setupUserUpdatedResponse(user.id, [{...user, person: {...user.person, lastName: `${user.person.lastName} Jr`}}]);
+    standInRoster.lists([user]);
+    standInRoster.takesUpdate(user.id, [{...user, person: {...user.person, lastName: `${user.person.lastName} Jr`}}]);
     render(<TestApp at={`${Paths.users}?demos-world=vanilla&${createSearchParams({id: user.id, mode: 'edit'})}`}/>);
     await userInformation.showing(user);
 
@@ -671,8 +650,8 @@ describe('the users page', () => {
 
   test('a removal leaves the person behind and keeps everything else the address holds', async () => {
     const person = aUser();
-    setupUsersResponse([person]);
-    setupUserRemovedResponse(person.id, []);
+    standInRoster.lists([person]);
+    standInRoster.takesRemoval(person.id, []);
     render(<TestApp at={`${Paths.users}?demos-world=vanilla&${createSearchParams({id: person.id, mode: 'view'})}`}/>);
     await userInformation.showing(person);
 
@@ -683,8 +662,8 @@ describe('the users page', () => {
 
   test('a removal answered after the reader has left the users page leaves them where they went', async () => {
     const person = aUser();
-    setupUsersResponse([person]);
-    const removal = userRemovalHeld(person.id, []);
+    standInRoster.lists([person]);
+    const removal = standInRoster.holdsRemoval(person.id, []);
     render(<TestApp cameFrom={Paths.home}
       at={`${Paths.users}?demos-world=vanilla&${createSearchParams({id: person.id, mode: 'view'})}`}/>);
     await userInformation.showing(person);
@@ -703,7 +682,7 @@ describe('the users page', () => {
 
   test('going Back from an edit shows the user as stored', async () => {
     const person = aUser();
-    setupUsersResponse([person]);
+    standInRoster.lists([person]);
     render(<TestApp cameFrom={Paths.home} at={openings.at(person.id, 'view')}/>);
     await userInformation.showing(person);
     await userInformation.edit();
@@ -718,8 +697,8 @@ describe('the users page', () => {
 
   test('a cloned user stands once more in the roster', async () => {
     const person = aUser();
-    setupUsersResponse([person]);
-    setupUserAddedResponse([{...person, id: 'the clone'}, person]);
+    standInRoster.lists([person]);
+    standInRoster.takesAdd([{...person, id: 'the clone'}, person]);
     render(<TestApp at={`${Paths.users}?${createSearchParams({id: person.id})}`}/>);
     await userInformation.showing(person);
 
@@ -731,8 +710,8 @@ describe('the users page', () => {
   test("removing a friend in a person's row sends the backend that person without the friend", async () => {
     const vic = aUser({id: 'vic', friends: ['wen']});
     const wen = aUser({id: 'wen', friends: []});
-    setupUsersResponse([vic, wen]);
-    const sent = setupUserUpdatedResponse(vic.id, [{...vic, friends: []}, wen]);
+    standInRoster.lists([vic, wen]);
+    const sent = standInRoster.takesUpdate(vic.id, [{...vic, friends: []}, wen]);
     render(<TestApp at={Paths.users}/>);
     const vicsRow = await usersTable.rowOf(profile.fullName(vic));
 
@@ -744,8 +723,8 @@ describe('the users page', () => {
   test('a friend the backend refuses to remove is reported, and the row keeps the friend', async () => {
     const zed = aUser({id: 'zed', friends: ['amo']});
     const amo = aUser({id: 'amo', friends: []});
-    setupUsersResponse([zed, amo]);
-    userUpdateRefused(zed.id);
+    standInRoster.lists([zed, amo]);
+    standInRoster.refusesUpdate(zed.id);
     render(<TestApp at={Paths.users}/>);
     const zedsRow = await usersTable.rowOf(profile.fullName(zed));
 
@@ -758,8 +737,8 @@ describe('the users page', () => {
   test('a friend the backend refuses to add is reported, and the row keeps the friends it had', async () => {
     const xia = aUser({id: 'xia', friends: []});
     const yul = aUser({id: 'yul', friends: []});
-    setupUsersResponse([xia, yul]);
-    userUpdateRefused(xia.id);
+    standInRoster.lists([xia, yul]);
+    standInRoster.refusesUpdate(xia.id);
     render(<TestApp at={Paths.users}/>);
     const xiasRow = await usersTable.rowOf(profile.fullName(xia));
 
@@ -772,8 +751,8 @@ describe('the users page', () => {
   test("choosing a friend in a person's row sends the backend that person with the friend added", async () => {
     const tam = aUser({id: 'tam', friends: []});
     const uma = aUser({id: 'uma', friends: []});
-    setupUsersResponse([tam, uma]);
-    const sent = setupUserUpdatedResponse(tam.id, [{...tam, friends: [uma.id]}, uma]);
+    standInRoster.lists([tam, uma]);
+    const sent = standInRoster.takesUpdate(tam.id, [{...tam, friends: [uma.id]}, uma]);
     render(<TestApp at={Paths.users}/>);
     const tamsRow = await usersTable.rowOf(profile.fullName(tam));
 
