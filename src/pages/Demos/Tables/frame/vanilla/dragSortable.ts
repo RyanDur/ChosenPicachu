@@ -1,7 +1,7 @@
 import {has, maybe, Maybe} from '@ryandur/sand';
 import {arrangements, arrows, Grab, ColumnLabel, PointerPosition, PixelSizes, RowNudge, TableColumn, Carry, TableState, tableStore, tableActions, tableState, survey, travel, pointerLift, measures} from '@components/DragSortableTable/model';
 import {
-  columnWidths,
+  headerShares,
   TableSource,
   MountedTable,
   Reconciler,
@@ -130,7 +130,7 @@ const surveyOf = ({drag}: TableState) => maybe(drag).map(held => held.survey).or
 
 const dress = (context: MountedTable, previous: TableState, next: TableState): void => {
   if (previous.widths !== next.widths || previous.sizing !== next.sizing) {
-    columnWidths.dress(context);
+    headerShares.dress(context);
   }
   if (previous.drag !== next.drag) {
     carry.dress(context, next);

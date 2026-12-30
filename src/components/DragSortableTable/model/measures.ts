@@ -7,14 +7,14 @@ export type HeaderSize = {readonly width: number; readonly padded: number; reado
 
 export type Control = 'sort' | 'resize';
 
-export type Measures = {
+export type PartSizes = {
   readonly headers: Readonly<Record<string, HeaderSize>>;
   readonly controls: Readonly<Record<string, Readonly<Partial<Record<Control, number>>>>>;
   readonly rowHeaders: Readonly<Record<string, number>>;
   readonly rowGrips: Readonly<Record<string, number>>;
 };
 
-export type ReportedMeasures = Measures & {readonly rowHeights: PixelSizes; readonly table?: TableBox};
+export type ReportedMeasures = PartSizes & {readonly rowHeights: PixelSizes; readonly table?: TableBox};
 
 export type MeasureAction =
   | {readonly type: 'headerMeasured'; readonly column: string; readonly size: HeaderSize}
@@ -49,16 +49,16 @@ const reduce = reducers.from<ReportedMeasures, MeasureAction>({
   tableMeasured: (measures, {box}): ReportedMeasures => ({...measures, table: box})
 });
 
-const reportedBy = ({headers}: Measures) => (column: string): boolean =>
+const reportedBy = ({headers}: PartSizes) => (column: string): boolean =>
   maybe(headers[column]).map(({width}) => width > 0).orElse(false);
 
-const complete = (measures: Measures, order: readonly string[]): Maybe<Measures> =>
+const complete = (measures: PartSizes, order: readonly string[]): Maybe<PartSizes> =>
   order.every(reportedBy(measures)) ? some(measures) : nothing();
 
-const headerWidth = ({headers}: Measures, column: string): number =>
+const headerWidth = ({headers}: PartSizes, column: string): number =>
   maybe(headers[column]).map(({width}) => width).orElse(0);
 
-const columnWidths = (measures: Measures, order: readonly string[]): PixelSizes =>
+const columnWidths = (measures: PartSizes, order: readonly string[]): PixelSizes =>
   Object.fromEntries(order.map(column => [column, headerWidth(measures, column)]));
 
 const rowHeights = ({rowHeights: reported}: ReportedMeasures, standing: readonly string[]): PixelSizes =>
@@ -75,26 +75,26 @@ const surveyed = (
   rowHeights: rowHeights(measures, standing)
 });
 
-const totalWidth = (measures: Measures, order: readonly string[]): number =>
+const totalWidth = (measures: PartSizes, order: readonly string[]): number =>
   order.reduce((sum, column) => sum + headerWidth(measures, column), 0);
 
-const tableWidth = (measures: Measures, order: readonly string[]): Maybe<number> =>
+const tableWidth = (measures: PartSizes, order: readonly string[]): Maybe<number> =>
   complete(measures, order).map(whole => totalWidth(whole, order));
 
-const widths = (measures: Measures, order: readonly string[]): Maybe<ColumnWidths> =>
+const widths = (measures: PartSizes, order: readonly string[]): Maybe<ColumnWidths> =>
   complete(measures, order).map(whole => order.reduce<ColumnWidths>((measured, column) =>
     ({...measured, [column]: headerWidth(whole, column) / (totalWidth(whole, order) || 1) * 100}), {}));
 
-const controlsWidth = ({controls}: Measures, column: string): number =>
+const controlsWidth = ({controls}: PartSizes, column: string): number =>
   Object.values(maybe(controls[column]).orElse({})).reduce((sum, width) => sum + width, 0);
 
-const roomForRowGrip = ({rowHeaders, rowGrips}: Measures, column: string): number =>
+const roomForRowGrip = ({rowHeaders, rowGrips}: PartSizes, column: string): number =>
   maybe(rowGrips[column]).map(width => width + maybe(rowHeaders[column]).orElse(0)).orElse(0);
 
-const roomForButtons = (measures: Measures, column: string): number =>
+const roomForButtons = (measures: PartSizes, column: string): number =>
   Math.max(controlsWidth(measures, column), roomForRowGrip(measures, column));
 
-const floors = (measures: Measures, order: readonly string[]): Maybe<ColumnWidths> =>
+const floors = (measures: PartSizes, order: readonly string[]): Maybe<ColumnWidths> =>
   complete(measures, order).map(whole => order.reduce<ColumnWidths>((measured, column) => ({
     ...measured,
     [column]: maybe(whole.headers[column])
@@ -107,7 +107,7 @@ const floors = (measures: Measures, order: readonly string[]): Maybe<ColumnWidth
 
 type SharesAndFloors = {readonly widths: ColumnWidths; readonly floors: ColumnWidths};
 
-const sharesAndFloors = (measures: Measures, order: readonly string[]): Maybe<SharesAndFloors> =>
+const sharesAndFloors = (measures: PartSizes, order: readonly string[]): Maybe<SharesAndFloors> =>
   widths(measures, order).mBind(shareWidths =>
     floors(measures, order).map(columnFloors => ({widths: shareWidths, floors: columnFloors})));
 

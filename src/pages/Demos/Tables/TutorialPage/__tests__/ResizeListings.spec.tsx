@@ -107,7 +107,7 @@ describe('the code of the part Widen a column', () => {
       ['vanilla/tableBehavior/resizeHandle.ts', `${onGitHub}/pages/Demos/Tables/frame/vanilla/tableBehavior/resizeHandle.ts`],
       ['vanilla/tableBehavior/namedSizes.ts', `${onGitHub}/pages/Demos/Tables/frame/vanilla/tableBehavior/namedSizes.ts`],
       ['vanilla/tableBehavior/measuredTable.ts', `${onGitHub}/pages/Demos/Tables/frame/vanilla/tableBehavior/measuredTable.ts`],
-      ['vanilla/tableBehavior/columnWidths.ts', `${onGitHub}/pages/Demos/Tables/frame/vanilla/tableBehavior/columnWidths.ts`],
+      ['vanilla/tableBehavior/headerShares.ts', `${onGitHub}/pages/Demos/Tables/frame/vanilla/tableBehavior/headerShares.ts`],
       ['vanilla/tableBehavior/wireParts.ts', `${onGitHub}/pages/Demos/Tables/frame/vanilla/tableBehavior/wireParts.ts`],
       ['frame/vanilla/dragSortable.ts', `${onGitHub}/pages/Demos/Tables/frame/vanilla/dragSortable.ts`],
       ['frame/vanilla/framedShares.ts', `${onGitHub}/pages/Demos/Tables/frame/vanilla/framedShares.ts`],
