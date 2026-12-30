@@ -1,5 +1,5 @@
 export {Header, type Listing} from './Header';
-export {LastMoveContext} from './lastMoveContext';
+export {LastHistoryStepContext} from './lastHistoryStepContext';
 export {PageFocusContext} from './pageFocusContext';
-export {useLastMove} from './useLastMove';
+export {useLastHistoryStep} from './useLastHistoryStep';
 export {usePageFocus} from './usePageFocus';

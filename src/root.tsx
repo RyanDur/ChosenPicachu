@@ -7,7 +7,7 @@ import './BasePage.css';
 import {environment} from '@transport';
 import {Frame} from '@frame';
 import {AddressRenaming} from '@frame/AddressRenaming';
-import {Header, useLastMove} from '@page';
+import {Header, useLastHistoryStep} from '@page';
 import {closedListings, PageError} from '@page/closedRoom';
 import {classes} from '@components';
 import {SiteProviders} from './SiteProviders';
@@ -15,7 +15,7 @@ import {SiteProviders} from './SiteProviders';
 const base = import.meta.env.BASE_URL;
 
 export const Layout: FC<PropsWithChildren> = ({children}) => {
-  const pushedLast = useLastMove() === NavigationType.Push;
+  const pushedLast = useLastHistoryStep() === NavigationType.Push;
   return <html lang="en">
     <head>
       <meta charSet="UTF-8"/>
