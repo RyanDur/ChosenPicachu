@@ -1,6 +1,8 @@
 import {maybe, Maybe} from '@ryandur/sand';
 import {Square} from '../squares';
+import {Move} from '../move';
 import {pieces, Placement, Side} from '../pieces';
+import {placement} from './placement';
 
 const kingOf = (placed: Placement, side: Side): Maybe<Square> =>
   maybe([...placed].find(([, piece]) => piece.kind === 'king' && piece.side === side)).map(([square]) => square);
@@ -14,4 +16,6 @@ const kingUnderAttack = (placed: Placement, side: Side): Maybe<Square> =>
 const isOn = (placed: Placement, side: Side): boolean =>
   kingUnderAttack(placed, side).map(() => true).orElse(false);
 
-export const check = {isOn, kingUnderAttack};
+const isLeftBy = (placed: Placement, move: Move, side: Side): boolean => isOn(placement.moved(placed, move), side);
+
+export const check = {isOn, isLeftBy, kingUnderAttack};
