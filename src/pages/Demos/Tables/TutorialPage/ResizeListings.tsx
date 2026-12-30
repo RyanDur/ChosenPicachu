@@ -40,7 +40,7 @@ import tableBuildCssPath from '../builds/TableBuild.css?path';
 import tableBuildPath from '../builds/WidenedColumnsTable/WidenedColumnsTableBuild.tsx?path';
 import frameHtml from '../builds/WidenedColumnsTable/vanilla/widened-columns-table.html?sample';
 import frameResizeHandleSource from '../frame/vanilla/tableBehavior/resizeHandle.ts?sample';
-import frameResizeSource from '../frame/vanilla/tableBehavior/resize.ts?sample';
+import frameColumnWidthsSource from '../frame/vanilla/tableBehavior/columnWidths.ts?sample';
 import wirePartsPath from '../frame/vanilla/tableBehavior/wireParts.ts?path';
 import dragSortableSource from '../frame/vanilla/dragSortable.ts?sample';
 import framedSharesSource from '../frame/vanilla/framedShares.ts?sample';
@@ -345,10 +345,10 @@ const scriptPieces: Record<World, ReactNode> = {
     </li>
     <li className="piece muted-rule-above">
       <pre className="snippet listing"><code><InkedLines label="TS" lines={[
-        ...carve.unit(frameResizeSource, 'const labelHandle = '), lines.blank,
-        ...carve.unit(frameResizeSource, 'const dressColumn = '), lines.blank,
-        ...carve.unit(frameResizeSource, 'const undressColumn = '), lines.blank,
-        ...carve.unit(frameResizeSource, 'const dress = ')
+        ...carve.unit(frameColumnWidthsSource, 'const labelHandle = '), lines.blank,
+        ...carve.unit(frameColumnWidthsSource, 'const dressColumn = '), lines.blank,
+        ...carve.unit(frameColumnWidthsSource, 'const undressColumn = '), lines.blank,
+        ...carve.unit(frameColumnWidthsSource, 'const dress = ')
       ]}/></code></pre>
       <PieceNote when="Runs when the shares change, when a resize begins or ends, and when columns change places.">How
         a share reaches the page. After the store changes, <code className="monospaced">dress</code> goes through the
@@ -426,7 +426,7 @@ const workingCode: Record<World, readonly string[]> = {
     shareTraversalPath, columnSharesPath, widenedColumnsTablePath, tableBuildPath, draggableColumnPath,
     columnSource.path, looksSource.path, tableCss.path, tableBuildCssPath],
   vanilla: [...sharedCode, frameResizeHandleSource.path, byNamePath, measuredTableSource.path,
-    frameResizeSource.path, wirePartsPath,
+    frameColumnWidthsSource.path, wirePartsPath,
     dragSortableSource.path, framedSharesSource.path, chosenSharesPath, columnsResizedMessagePath,
     sharesForgottenMessagePath, columnSharesPath, tableBuildPath, tableFramePath, columnSharesHookPath, tableCss.path,
     tableBuildCssPath, frameHtml.path]

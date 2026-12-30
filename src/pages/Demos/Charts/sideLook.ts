@@ -1,4 +1,4 @@
-export const sideOf = {
+export const sideLook = {
   up: 'buy-side',
   down: 'sell-side',
   rising: 'buy-side',

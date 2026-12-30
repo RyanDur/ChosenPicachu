@@ -10,7 +10,7 @@ import {DemoLink} from '@pages/Demos/DemoLink';
 import {chartsBook, maybeDefinitionAddress} from '@pages/Demos/Charts/partPages';
 import {tableParts, tableTutorials} from '../partPages';
 import arrangementSource from '@components/DragSortableTable/model/arrangement.ts?sample';
-import liftSource from '@components/DragSortableTable/model/lift.ts?sample';
+import pointerLiftSource from '@components/DragSortableTable/model/pointerLift.ts?sample';
 import surveySource from '@components/DragSortableTable/model/survey.ts?sample';
 import ownSizesSource from '@components/DragSortableTable/measuring/ownSizes.ts?sample';
 import measuresSource from '@components/DragSortableTable/model/measures.ts?sample';
@@ -100,9 +100,9 @@ const sharedPieces = <>
   </li>
   <li className="piece muted-rule-above">
     <pre className="snippet listing"><code><InkedLines label="TS" lines={[
-      ...carve.unit(liftSource, 'const claim = '), lines.blank,
-      ...carve.unit(liftSource, 'const pointerIn = '), lines.blank,
-      ...carve.unit(liftSource, 'const column = (')
+      ...carve.unit(pointerLiftSource, 'const claim = '), lines.blank,
+      ...carve.unit(pointerLiftSource, 'const pointerIn = '), lines.blank,
+      ...carve.unit(pointerLiftSource, 'const column = (')
     ]}/></code></pre>
     <PieceNote when="Runs once for each drag, on pointerdown.">The lift. It runs when the pointer goes down on a
       header. The first and the last column are anchored, so for those it leaves at once. <code
@@ -410,7 +410,7 @@ const markupPieces = <AnnotatedListing heading={listingHeadings.markup}>
   </li>
 </AnnotatedListing>;
 
-const sharedCode = [arrangementSource, marketReadsSource, liftSource, surveySource, travelSource, arrowsSource];
+const sharedCode = [arrangementSource, marketReadsSource, pointerLiftSource, surveySource, travelSource, arrowsSource];
 
 const workingCode: Record<World, readonly string[]> = {
   react: [...[...sharedCode, tableSource, ownSizesSource, measuresSource, draggableColumnSource].map(({path}) => path),

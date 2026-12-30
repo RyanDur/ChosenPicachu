@@ -1,5 +1,5 @@
 import {has, not} from '@ryandur/sand';
-import {scan} from './typeScriptScan';
+import {scan} from './scan';
 import {typeScriptWords} from './typeScriptWords';
 
 export type Kind = 'plain' | 'keyword' | 'string' | 'number' | 'comment' | 'tag' | 'attribute' | 'type' | 'call';

@@ -1,6 +1,6 @@
 import {has} from '@ryandur/sand';
 import {TableState, tableState, travel} from '@components/DragSortableTable/model';
-import {MountedTable, mountedTable} from './tableState';
+import {MountedTable, mountedTable} from './mountedTable';
 import {cellMotion} from './cellMotion';
 import {TableContext} from './context';
 

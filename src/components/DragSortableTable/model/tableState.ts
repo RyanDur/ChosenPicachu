@@ -3,7 +3,7 @@ import {has, maybe, Maybe, not, nothing, some} from '@ryandur/sand';
 import {ColumnWidths, Grip, shares} from './shares';
 import {Direction, SortKey} from './sorting';
 import {Drift, PointerPosition, travel} from './travel';
-import {Grab} from './lift';
+import {Grab} from './pointerLift';
 import {Survey, survey} from './survey';
 import {arrangements} from './arrangement';
 import {unions} from '@components/unions';

@@ -1,6 +1,6 @@
 import {not, has} from '@ryandur/sand';
 import {ColumnShove, RowShove, Settling} from '@components/DragSortableTable/model';
-import {MountedTable, mountedTable} from './tableState';
+import {MountedTable, mountedTable} from './mountedTable';
 
 type ShoveDirection = ColumnShove['toward'] | RowShove['toward'];
 

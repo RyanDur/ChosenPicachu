@@ -8,7 +8,7 @@ import {World} from '../../readerSettings';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {tableParts, tableTutorials} from '../partPages';
 import arrangementSource from '@components/DragSortableTable/model/arrangement.ts?sample';
-import liftSource from '@components/DragSortableTable/model/lift.ts?sample';
+import pointerLiftSource from '@components/DragSortableTable/model/pointerLift.ts?sample';
 import surveySource from '@components/DragSortableTable/model/survey.ts?sample';
 import measuresSource from '@components/DragSortableTable/model/measures.ts?sample';
 import byNamePath from '../frame/vanilla/tableBehavior/byName.ts?path';
@@ -93,7 +93,7 @@ const sharedPieces = <>
   </li>
   <li className="piece muted-rule-above">
     <pre className="snippet listing"><code><InkedLines label="TS" lines={[
-      ...carve.unit(liftSource, 'const row = ('), lines.blank,
+      ...carve.unit(pointerLiftSource, 'const row = ('), lines.blank,
       ...carve.unit(surveySource, 'const sizeOf = <'), lines.blank,
       ...carve.unit(surveySource, 'const stackedLength = <'), lines.blank,
       ...carve.unit(surveySource, 'const rowsTop = ('), lines.blank,
@@ -236,7 +236,7 @@ const scriptPieces: Record<World, ReactNode> = {
         className="monospaced">closest('tr')</code>, and <code className="monospaced">frameRows.named</code> reads the
         row’s name from its header cell. <code className="monospaced">gripping</code> gives the grip its listeners: the
         lift on pointerdown, the follow while it is held, and the arrow keys. <code
-        className="monospaced">lifting.row</code> and <code className="monospaced">arrows.row</code> are the same
+        className="monospaced">pointerLift.row</code> and <code className="monospaced">arrows.row</code> are the same
         functions the React build uses, imported from the table’s model. {whyTheGripCarries}</PieceNote>
     </li>
     <li className="piece muted-rule-above">
@@ -308,7 +308,7 @@ const markupPieces = <AnnotatedListing heading={listingHeadings.markup}>
 </AnnotatedListing>;
 
 const sharedCode = [
-  ...[arrangementSource, marketReadsSource, arrangedViewSource, liftSource, surveySource].map(({path}) => path),
+  ...[arrangementSource, marketReadsSource, arrangedViewSource, pointerLiftSource, surveySource].map(({path}) => path),
   travelPath, arrowsPath, gripNameSource.path
 ];
 

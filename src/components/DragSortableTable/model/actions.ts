@@ -5,7 +5,7 @@ import {ColumnWidths, Grip} from './shares';
 import {Carry, ColumnShove, GripPointer, RowShove, Settling} from './tableState';
 import {PointerPosition} from './travel';
 import {PixelSizes} from './survey';
-import {Grab} from './lift';
+import {Grab} from './pointerLift';
 
 import {Landing} from './report';
 

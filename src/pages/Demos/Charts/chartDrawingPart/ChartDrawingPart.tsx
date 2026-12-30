@@ -11,7 +11,7 @@ import {chartsBook, chartsBookPlace} from '../partPages';
 import {useChosenChart} from '../chosenChart';
 import {ChartPartSection} from '../ChartPartSection';
 import {LineDrawing, handDrawnLine, PrintedPoint, ChartDrawingsContext} from './drawings';
-import {sideOf} from '../sides';
+import {sideLook} from '../sideLook';
 import {useBuckets, BucketButtons} from './buckets';
 import {listingLines, listingNotes} from './listing';
 import {DrawnCandles} from './DrawnCandles';
@@ -38,8 +38,8 @@ const pointsLines = (points: readonly PrintedPoint[]): string[] => {
 };
 
 const verdictWordsOf: Record<LineDrawing['side'], {against: string; color: string}> = {
-  [sideOf.rising]: {against: 'at or above', color: 'green'},
-  [sideOf.falling]: {against: 'below', color: 'orange'}
+  [sideLook.rising]: {against: 'at or above', color: 'green'},
+  [sideLook.falling]: {against: 'below', color: 'orange'}
 };
 
 const resultOf = ({prices, newestPrice, side}: LineDrawing): string =>
