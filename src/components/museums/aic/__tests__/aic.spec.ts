@@ -5,7 +5,7 @@ import {Museum} from '@components/museums/museum';
 import {faker} from '@faker-js/faker';
 
 describe('art from AIC', () => {
-  const pieceResponse = museumResponses.aic.pieceAnswer();
+  const pieceResponse = museumResponses.aic.piece;
 
   describe('a page of works', () => {
     test('turns an AIC page of works into art', async () => {
@@ -31,7 +31,7 @@ describe('art from AIC', () => {
 
       const actual = await collections.work({id: String(pieceResponse.data.id), museum: Museum.AIC}).orNull();
 
-      expect(actual).toEqual(museumArt.aic.pieceFrom(pieceResponse));
+      expect(actual).toEqual(museumArt.aic.piece);
     });
 
     test('describes an AIC piece by its terms when AIC sends no thumbnail', async () => {
