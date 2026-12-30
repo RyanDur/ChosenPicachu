@@ -73,6 +73,15 @@ describe('what a pull request changes', () => {
       .toEqual({site: 'true', browsed: 'false'}));
   test('should run the tests and no journey for a script’s own spec', () =>
     expect(decidedFor(['scripts/__tests__/walk.spec.mjs'])).toEqual({site: 'true', browsed: 'false'}));
+  test('should run the tests and no journey for the lints, the review, the hooks and the workflows', () =>
+    expect(decidedFor(['eslint.config.cjs', 'stylelint.config.cjs', 'scripts/lint/page.mjs', 'scripts/review/ask.mjs',
+      '.githooks/pre-push', '.claude/session-start.sh', '.github/workflows/checks.yml', '.oxlintrc.json', 'scripts/looks/before.mjs']))
+      .toEqual({site: 'true', browsed: 'false'}));
+  test('should walk the journeys for each file the site is made from outside src', () =>
+    expect(['public/favicon.svg', 'backend/users/core.ts', 'package-lock.json', 'vite.config.cjs', 'scripts/prerender.mjs']
+      .filter(file => decidedFor([file, 'AGENTS.md']).browsed === 'false')).toEqual([]));
+  test('should run the tests and no journey for the backend’s own spec', () =>
+    expect(decidedFor(['backend/users/__tests__/users.spec.ts'])).toEqual({site: 'true', browsed: 'false'}));
   test('should walk the journeys once a file the site ships changes beside its spec', () =>
     expect(decidedFor(['src/pages/Home/__tests__/Home.spec.tsx', 'src/pages/Home/HomePage.tsx']))
       .toEqual({site: 'true', browsed: 'true'}));
