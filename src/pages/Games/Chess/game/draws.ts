@@ -1,5 +1,6 @@
 import {has, maybe, Maybe, not, nothing, some} from '@ryandur/sand';
-import {Move, Side} from '@components/chess';
+import {Move} from '@components/chess';
+import {Side} from '@components/chess/pieces';
 
 type DrawOffer = {readonly by: Side; readonly isPlayers: boolean};
 

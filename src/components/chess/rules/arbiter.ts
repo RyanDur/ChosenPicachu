@@ -1,12 +1,11 @@
 import {failure, not, Result, success} from '@ryandur/sand';
 import {unions} from '@components/unions';
-import {Rank, Square, squares} from '../squares';
-import {Kind, pieces, Side} from '../pieces';
+import {Square} from '../squares';
+import {Kind, pieces, Placement, Side} from '../pieces';
 import {Castle} from './castles';
 import {castlingRights} from './castlingRights';
 import {Move} from '../move';
-import {Placement, placement} from './placement';
-import {reach} from './reach';
+import {placement} from './placement';
 import {enPassant} from './enPassant';
 import {check} from './check';
 
@@ -36,7 +35,7 @@ const pickUp = (standing: GameStanding, square: Square): Result<Square, Refusal>
   stillOn(standing, square).mBind(allowed => refusesOtherSide(standing, allowed));
 
 const reachedFrom = ({placed, moves}: Standing, from: Square): readonly Square[] =>
-  [...reach.of(placed, from), ...enPassant.openTo(placed, moves, from).map(square => [square]).orElse([])];
+  [...pieces.reach(placed, from), ...enPassant.openTo(placed, moves, from).map(square => [square]).orElse([])];
 
 const withinReach = (standing: Standing, move: Move): Result<Move, Refusal> =>
   placement.pieceOn(standing.placed, move.from)
@@ -75,27 +74,11 @@ const hasMove = (standing: Standing): boolean => {
 
 const offers = (standing: GameStanding, move: Move): boolean => judge(standing, move).isSuccess;
 
-const lastRanks: Readonly<Record<Side, Rank>> = {white: 8, black: 1};
-
-const promotes = (placed: Placement, {from, to}: Move): boolean => placement.pieceOn(placed, from)
-  .map(({side, kind}) => kind === 'pawn' && squares.onRank(lastRanks[side]).includes(to))
-  .orElse(false);
-
-const movementRules: Readonly<Record<Kind, string>> = {
-  rook: ' A rook moves along its row or its column, and stops at the first piece in its way.',
-  bishop: ' A bishop moves along a diagonal, and stops at the first piece in its way.',
-  queen: ' A queen moves along a row, a column or a diagonal, and stops at the first piece in its way.',
-  knight: ' A knight moves two squares one way and one square to the side.',
-  king: ' A king moves one square in any direction.',
-  pawn: ' A pawn moves forward one square, or two from its starting square, when the way is empty.'
-    + ' It takes one square forward on a diagonal.'
-};
-
 const reasonFor = (refusal: Refusal): string => unions.caseOf(refusal, {
   gameOver: (): string => 'The game is over, so no piece can move.',
   otherSidesPiece: ({side}): string =>
     `That piece is ${pieces.sideNamed(side)}’s, and it is ${pieces.sideNamed(pieces.otherSide(side))}’s move.`,
-  outOfReach: (refused): string => `That move was turned away.${movementRules[refused.kind]}`,
+  outOfReach: (refused): string => `That move was turned away. ${pieces.ruleOf(refused.kind)}`,
   cannotCastle: (): string => 'That move was turned away. '
     + 'To castle, the king and that rook must not have moved, the squares between them must be empty, '
     + 'and the king must not be in check or cross an attacked square.',
@@ -104,4 +87,4 @@ const reasonFor = (refusal: Refusal): string => unions.caseOf(refusal, {
   exposesKing: (): string => 'That move was turned away. It would leave your own king attacked.'
 });
 
-export const arbiter = {pickUp, judge, offers, hasMove, promotes, reasonFor};
+export const arbiter = {pickUp, judge, offers, hasMove, reasonFor};

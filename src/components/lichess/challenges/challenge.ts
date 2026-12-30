@@ -3,7 +3,7 @@ import * as schema from 'schemawax';
 import {reducers, store} from '@components/store';
 import {bodyLines, http, HTTPError, jsonText} from '@transport';
 import {Clock} from '@components/chess/clock';
-import {Side} from '@components/chess';
+import {Side} from '@components/chess/pieces';
 import {tokenHeader} from '../tokenHeader';
 import {ChallengeAttemptChange, challengeAttemptChange} from './challengeAttemptChange';
 import {lichessClock} from '../clocks';

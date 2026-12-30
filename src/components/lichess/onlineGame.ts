@@ -1,7 +1,8 @@
 import {asyncFailure, maybe, Result} from '@ryandur/sand';
 import * as schema from 'schemawax';
 import {decoded, http, HTTPError} from '@transport';
-import {Move, Side} from '@components/chess';
+import {Move} from '@components/chess';
+import {Side} from '@components/chess/pieces';
 import {Clock} from '@components/chess/clock';
 import {tokenHeader} from './tokenHeader';
 import {lichessClock} from './clocks';

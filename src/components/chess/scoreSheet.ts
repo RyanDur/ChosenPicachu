@@ -1,6 +1,6 @@
 import {has, is, maybe, Maybe, not} from '@ryandur/sand';
-import {arbiter, Castle, check, Placement, placement} from './rules';
-import {Kind, Piece, pieces, Side} from './pieces';
+import {arbiter, Castle, check, placement} from './rules';
+import {Kind, Piece, pieces, Placement, Side} from './pieces';
 import {Move} from './move';
 import {Square} from './squares';
 

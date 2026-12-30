@@ -1,6 +1,6 @@
 import {http, HttpResponse} from 'msw';
 import {server} from '@__test_support/server';
-import {Side} from '@components/chess';
+import {Side} from '@components/chess/pieces';
 
 type LichessJson = Record<string, unknown>;
 

@@ -2,8 +2,8 @@ import {has, maybe, Maybe, not, nothing} from '@ryandur/sand';
 import {actions, reducers} from '@components/store';
 import {unions} from '@components/unions';
 import {Square} from './squares';
-import {Piece, pieces, Promoted, Side} from './pieces';
-import {Castle, BoardSquare, Placement, placement, check, arbiter, GameStanding, Refusal, Standing} from './rules';
+import {Piece, pieces, Placement, Promoted, Side} from './pieces';
+import {Castle, BoardSquare, placement, check, arbiter, GameStanding, Refusal, Standing} from './rules';
 import {Move} from './move';
 import {Ending, endings, Players, ToldEnding, material, positions} from './endings';
 import {Position} from './fen';
@@ -214,7 +214,7 @@ const pressedHolding = (standing: GameStanding, from: Square, square: Square): C
   if (sameSide(standing.placed, from, square)) return picked({square});
   return arbiter.judge(standing, {from, to: square})
     .either(
-      (move): Change => arbiter.promotes(standing.placed, move) ? lastRankReached({move}) : put({move}),
+      (move): Change => pieces.promotes(standing.placed, from, square) ? lastRankReached({move}) : put({move}),
       refusal => turnedAway({square, refusal})
     );
 };
@@ -367,7 +367,7 @@ const read = (played: Game, replayPoint?: ReplayPoint): Reading => {
       const squareReading = placement.on(placed, square);
       const offer = maybe(played.picked).map(from => offerFor(gameStanding, {from, to: square})).orElse('none');
       const promotes = offer !== 'none'
-        && maybe(played.picked).map(from => arbiter.promotes(placed, {from, to: square})).orElse(false);
+        && maybe(played.picked).map(from => pieces.promotes(placed, from, square)).orElse(false);
       const isInCheck = attackedKing.map(king => king === square).orElse(false);
       return {
         named: () => [

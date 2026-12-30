@@ -1,4 +1,4 @@
-import {Side} from '@components/chess';
+import {Side} from '@components/chess/pieces';
 import type {LichessBrowser} from './lichessBrowser';
 
 export type ColorChoice = Side | 'either';
