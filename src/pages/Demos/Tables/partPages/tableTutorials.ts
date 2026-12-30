@@ -49,15 +49,15 @@ const storyIdOf = (tutorial: Tutorial): Maybe<string> => maybe(storyIds[tutorial
 
 const fragmentOf = (tutorial: Tutorial): Maybe<string> => storyIdOf(tutorial).map(id => `#${id}`);
 
-const retiredStories = new Map<string, Tutorial>([['#sort-column-story', 'column']]);
+const retiredFragments = new Map<string, Tutorial>([['#sort-column-story', 'column']]);
 
 const tells = (heir: Tutorial, hash: string): boolean =>
-  fragmentOf(heir).map(fragment => fragment === hash).orElse(false) || retiredStories.get(hash) === heir;
+  fragmentOf(heir).map(fragment => fragment === hash).orElse(false) || retiredFragments.get(hash) === heir;
 
 const telling = (heirs: readonly Tutorial[], hash: string): Maybe<Tutorial> =>
   maybe(heirs.find(heir => tells(heir, hash)));
 
-const fragmentKept = (hash: string): string => retiredStories.has(hash) ? '' : hash;
+const fragmentKept = (hash: string): string => retiredFragments.has(hash) ? '' : hash;
 
 const firstOpened = (heirs: readonly Tutorial[], opened: readonly string[]): Maybe<Tutorial> =>
   maybe(opened.flatMap(name => heirs.filter(heir => heir === name))[0]);

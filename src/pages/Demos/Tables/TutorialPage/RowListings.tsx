@@ -42,7 +42,7 @@ import rowsMovedPath from '../rowOrder/rowsMovedMessage.ts?path';
 import dragSortableSource from '../frame/vanilla/dragSortable.ts?sample';
 import frameRowGripSource from '../frame/vanilla/tableBehavior/rowGrip.ts?sample';
 import frameRowsSource from '../frame/vanilla/tableBehavior/rows.ts?sample';
-import keepingFocusPath from '../frame/vanilla/tableBehavior/keepingFocus.ts?path';
+import focusKeeperPath from '../frame/vanilla/tableBehavior/focusKeeper.ts?path';
 import carryPath from '../frame/vanilla/tableBehavior/carry.ts?path';
 import lookbackKeyPath from '../frame/vanilla/lookbackKey.ts?path';
 import framedRowOrderSource from '../frame/vanilla/framedRowOrder.ts?sample';
@@ -263,8 +263,8 @@ const scriptPieces: Record<World, ReactNode> = {
         it, <code className="monospaced">reseat</code> leaves. Otherwise it puts each <code
         className="monospaced">tr</code> at its place with <code className="monospaced">insertBefore</code>, which
         moves a row that is already on the page. A browser takes the focus from an element when it is moved, so <code
-        className="monospaced">keepingFocus</code> gives it back to the grip that had it. Last, each grip’s name is
-        rewritten to its new place, such as “move row 2”, and only when it differs.</PieceNote>
+        className="monospaced">focusKeeper.during</code> gives it back to the grip that had it. Last, each grip’s name
+        is rewritten to its new place, such as “move row 2”, and only when it differs.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
       <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(framedRowOrderSource, 'const sharedWithThePage')}/></code></pre>
@@ -321,7 +321,7 @@ const workingCode: Record<World, readonly string[]> = {
   vanilla: [...sharedCode, ownSizesPath, namedSizesPath, surveyedTableSource.path,
     frameRowGripSource.path, carryPath, dragSortableSource.path,
     bootSource.path, lookbackKeyPath,
-    frameRowsSource.path, keepingFocusPath, framedRowOrderSource.path, chosenRowsPath, rowsMovedPath, tableBuildPath,
+    frameRowsSource.path, focusKeeperPath, framedRowOrderSource.path, chosenRowsPath, rowsMovedPath, tableBuildPath,
     rowOrderHookPath, rowOrderPath, reportSource.path, rowGripCss.path, sortableTableCssPath, frameHtml.path]
 };
 

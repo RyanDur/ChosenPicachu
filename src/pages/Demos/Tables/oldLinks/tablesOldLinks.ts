@@ -5,12 +5,12 @@ import type {DecodedChoices} from '@navigation/searchParams';
 import {stations} from '../../headings';
 import {RetiredTableChoices, retiredTableChoices} from './retiredTableChoices';
 import {tableTutorials, Tutorial, TablePart, tableParts} from '../partPages';
-import {livingStories} from './livingStories';
+import {retiredStories} from './retiredStories';
 
 const tellers = new Map<string, TablePart>([
-  [livingStories.ids.still, 'the-still-table'],
-  [livingStories.ids.flow, 'the-live-table-and-the-store'],
-  [livingStories.ids.store, 'the-live-table-and-the-store']
+  [retiredStories.ids.still, 'the-still-table'],
+  [retiredStories.ids.flow, 'the-live-table-and-the-store'],
+  [retiredStories.ids.store, 'the-live-table-and-the-store']
 ]);
 
 const arrivingAt = (hash: string) => (pathname: string): Path => ({pathname, search: '', hash});
@@ -36,7 +36,7 @@ const pageForNamedTutorial = (asked: RetiredTableChoices, hash: string): Maybe<P
 
 const pageTelling = (story: string): Maybe<string> => maybe(tellers.get(story)).map(tableParts.addressOf);
 
-const fragmentOf = (story: string): string => `#${livingStories.titleIdOf(story)}`;
+const fragmentOf = (story: string): string => `#${retiredStories.titleIdOf(story)}`;
 
 const pageForFragment = (hash: string): Maybe<string> =>
   maybe([...tellers.keys()].find(story => fragmentOf(story) === hash)).mBind(pageTelling);

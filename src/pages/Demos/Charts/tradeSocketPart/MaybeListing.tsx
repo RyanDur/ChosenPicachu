@@ -6,7 +6,7 @@ import exchangeSource from '@components/market/exchange.ts?sample';
 import coinbaseSource from '@components/market/coinbase.ts?sample';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {chartsBook} from '../partPages';
-import {pieceRuns} from '../pieceRuns';
+import {pieceTimings} from '../pieceTimings';
 import {heldTradesHeadingId} from './heldTradesHeadingId';
 
 const heldForThePage = '// … held for the page, which the section below explains';
@@ -70,7 +70,7 @@ export const MaybeListing: FC = () => <AnnotatedListing heading={listingHeadings
       ...carve.unit(coinbaseSource, 'const tradeFields'), lines.blank,
       ...carve.unit(coinbaseSource, 'const MatchDecoder')
     ]}/></code></pre>
-    <PieceNote when={pieceRuns.once}>The decoder. <code className="monospaced">MatchDecoder</code> lists each field a
+    <PieceNote when={pieceTimings.once}>The decoder. <code className="monospaced">MatchDecoder</code> lists each field a
       match has and its kind. We write it with schemawax, a small library for checking data that comes from outside the
       page.</PieceNote>
   </li>

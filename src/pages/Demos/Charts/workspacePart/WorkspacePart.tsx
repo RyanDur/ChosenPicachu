@@ -16,7 +16,7 @@ import {MessyDeskLink} from './MessyDeskLink';
 import {DeskLinkCopyButton} from './DeskLinkCopyButton';
 import {DeskCopyProvider} from './deskCopy';
 import {useDeskLink} from './useDeskLink';
-import {deskExhibit} from './deskExhibit';
+import {deskExhibitWords} from './deskExhibitWords';
 import {DeskListing} from './DeskListing';
 import {DeskWorkingCode} from './DeskWorkingCode';
 import {AxesListing} from './AxesListing';
@@ -39,7 +39,7 @@ export const WorkspacePart: FC = () => {
     <PartBody>
       <PartOpening><p className="paragraph">{chartsBook.overviews[chartsBook.theWorkspace].says}</p></PartOpening>
       <section className="part-demo">
-        <Exhibit name={deskExhibit.name}>
+        <Exhibit name={deskExhibitWords.name}>
           <p className="paragraph">Each chart answers one question about the same trades. The price line shows where the
             price went. Pressure shows whether buyers or sellers took it there. Read one above the other, the two answer
             a question that neither answers alone: the price rose, and buyers drove it. The workspace is where a trader
@@ -88,7 +88,8 @@ export const WorkspacePart: FC = () => {
           <OmissionNote/>
           <BackLine/>
           <LinkLine/>
-          <p className="paragraph"><strong className="bold">{`${deskExhibit.name}.`}</strong> {deskExhibit.says}</p>
+          <p className="paragraph"><strong className="bold">{`${deskExhibitWords.name}.`}</strong> {deskExhibitWords.says}
+          </p>
         </Exhibit>
         <DeskListing/>
         <DeskWorkingCode/>

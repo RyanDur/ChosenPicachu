@@ -9,7 +9,7 @@ import {InkedLines} from '@components/samples/InkedLines';
 import {MdnLink} from '@components/MdnLink';
 import {AnnotatedListing, listingHeadings, PieceNote} from '../../../tutorial/AnnotatedListing';
 import {maybeDefinitionAddress} from '../../partPages';
-import {pieceRuns} from '../../pieceRuns';
+import {pieceTimings} from '../../pieceTimings';
 import {pressureDefinitionAddress} from './pressureDefinitionAddress';
 import priceSource from '../../PriceChart/PriceChart.tsx?sample';
 import axesSource from '../../Axes/Axes.tsx?sample';
@@ -36,7 +36,7 @@ export const AxesListing: FC = () => <section aria-labelledby={axesHeadingId} cl
         ...carve.unit(axisExtentSource, 'export type AxisExtent'), lines.blank,
         ...carve.unit(chartAxesContextSource, 'export type ChartAxes')
       ]}/></code></pre>
-      <PieceNote when={pieceRuns.never}>The types. <code className="monospaced">Bounds</code> is what the labels are
+      <PieceNote when={pieceTimings.never}>The types. <code className="monospaced">Bounds</code> is what the labels are
         drawn from: the high, the low and the times. <code className="monospaced">AxisExtent</code> holds the bounds,
         or nothing before the first candle arrives. <code className="monospaced">ChartAxes</code> is all that <code
         className="monospaced">Axes</code> is told about its chart.</PieceNote>
@@ -57,7 +57,7 @@ export const AxesListing: FC = () => <section aria-labelledby={axesHeadingId} cl
     </li>
     <li className="piece muted-rule-above">
       <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(chartAxesContextSource, 'export const ChartAxesContext')}/></code></pre>
-      <PieceNote when={pieceRuns.once}>Where the chart’s details go. <code
+      <PieceNote when={pieceTimings.once}>Where the chart’s details go. <code
         className="monospaced">ChartAxesContext</code> is a React <PartTermLink
         part="lets-build-this-feature">context</PartTermLink>, and it holds nothing until a chart fills it.</PieceNote>
     </li>

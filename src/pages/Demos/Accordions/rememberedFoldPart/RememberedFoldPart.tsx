@@ -4,7 +4,7 @@ import {Tabs} from '@pages/Demos/tab';
 import {TabLink} from '@pages/Demos/TabLink';
 import {DemoLink} from '@pages/Demos/DemoLink';
 
-import {tabHeadings} from '../tabHeadings';
+import {exhibitSourceHeadingId} from '../exhibitSourceHeadingId';
 import {useControls} from '../../readerSettings/useControls';
 import {Exhibit} from '../../Exhibit';
 import {FoldType} from '../../readerSettings';
@@ -23,7 +23,7 @@ import {ChevronDiagram} from './ChevronDiagram';
 import exclusiveAccordionSource from './ExclusiveAccordion.tsx?sample';
 import inclusiveAccordionSource from './InclusiveAccordion.tsx?sample';
 import accordionsCss from '../Accordions.css?sample';
-import oldWayMotionCss from '../OldWayMotion.css?sample';
+import handBuiltFoldMotionCss from '../HandBuiltFoldMotion.css?sample';
 import placementCss from '../../../../styles/placement.css?sample';
 import surfaceCss from '../../../../styles/surface.css?sample';
 import timingCss from '../../../../styles/timing.css?sample';
@@ -90,7 +90,7 @@ export const RememberedFoldPart: FC = () => {
             which way it is. A <MdnLink path="Web/HTML/Element/input/checkbox">checkbox</MdnLink> remembers: it is
             either checked or not, and pressing it switches between the two. So each fold is a list item
             holding three things, in this order: the checkbox, its label, and the text. An id is
-            an <TabLink to={Tabs.accordions} heading={tabHeadings.exhibitSource}>attribute</TabLink> whose
+            an <TabLink to={Tabs.accordions} heading={exhibitSourceHeadingId}>attribute</TabLink> whose
             value is one no other element on the page shares. The
             label’s <MdnLink path="Web/HTML/Attributes/for">for</MdnLink> attribute names the checkbox’s
             id. That link makes a press anywhere on the label press the checkbox. Each id includes
@@ -100,7 +100,7 @@ export const RememberedFoldPart: FC = () => {
             checked or not. Radios that share a name form a group, and checking one unchecks the others. So each
             fold is a list item holding three things, in this order: the radio, its label, and the
             text. An id is
-            an <TabLink to={Tabs.accordions} heading={tabHeadings.exhibitSource}>attribute</TabLink> whose
+            an <TabLink to={Tabs.accordions} heading={exhibitSourceHeadingId}>attribute</TabLink> whose
             value is one no other element on the page shares. The
             label’s <MdnLink path="Web/HTML/Attributes/for">for</MdnLink> attribute names the radio’s id. That link
             makes a press anywhere on the label press the radio. Each id includes the fold’s place in the list, so no
@@ -231,8 +231,8 @@ export const RememberedFoldPart: FC = () => {
                 ...lines.fromTheExhibit(carve.unit(accordionsCss, '.info {\n      overflow: hidden;')), lines.blank,
                 ...lines.fromTheExhibit(carve.unit(accordionsCss, '.info-toggle:not(:checked) ~ .info {')),
                 ...{
-                  reveal: [lines.blank, ...lines.fromTheExhibit(carve.unit(oldWayMotionCss, '& .info {\n      transition: height'))],
-                  drawer: [lines.blank, ...lines.fromTheExhibit(carve.unit(oldWayMotionCss, '& .info {\n      transition: height'))],
+                  reveal: [lines.blank, ...lines.fromTheExhibit(carve.unit(handBuiltFoldMotionCss, '& .info {\n      transition: height'))],
+                  drawer: [lines.blank, ...lines.fromTheExhibit(carve.unit(handBuiltFoldMotionCss, '& .info {\n      transition: height'))],
                   static: []
                 }[foldMotion]
               ]}/>
@@ -271,7 +271,7 @@ export const RememberedFoldPart: FC = () => {
               }[foldMotion]}</p>
               <Snippet label="CSS" lines={carve.unit(surfaceCss, '.focus-ringed {')}/>
               {foldMotion !== 'static' &&
-                <Snippet label="CSS" lines={lines.fromTheExhibit(carve.unit(oldWayMotionCss, '& .info {\n      transition: height'))}/>}
+                <Snippet label="CSS" lines={lines.fromTheExhibit(carve.unit(handBuiltFoldMotionCss, '& .info {\n      transition: height'))}/>}
             </li>
             {foldType === 'exclusive' && <li className="passage">
               <p className="paragraph">Every radio in the build has the name group, so checking a fold unchecks the

@@ -1,4 +1,4 @@
 import {createPath} from 'react-router';
-import {firstPart} from '../chosenChart';
+import {drawingPartAddress} from '../chosenChart';
 
-export const candleDefinitionAddress = createPath(firstPart.building('candles'));
+export const candleDefinitionAddress = createPath(drawingPartAddress.of('candles'));

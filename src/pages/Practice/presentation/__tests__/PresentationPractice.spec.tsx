@@ -6,7 +6,7 @@ import {outOfReadingOrder} from '@__test_support/readingOrder';
 
 const ruleLocationCaption = 'Where a rule lives. The shared words live in src/styles, by concern. A style sheet that ' +
   'only one component wears lives in that component’s directory. One that several wear sits above them, as Table.css ' +
-  'and Header.css do in DragSortableTable, whose SortMenu wears raised-card, a word from surface.';
+  'and ColumnHeader.css do in DragSortableTable, whose SortMenu wears raised-card, a word from surface.';
 
 describe('the Presentation practice tab', () => {
   test('should open the Presentation tab from its address', async () => {

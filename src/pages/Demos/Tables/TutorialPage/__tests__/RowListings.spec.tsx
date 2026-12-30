@@ -101,7 +101,7 @@ describe('the code of the part Move a row', () => {
       ['ArrangedRowsTable/vanilla/boot.ts', `${onGitHub}/pages/Demos/Tables/builds/ArrangedRowsTable/vanilla/boot.ts`],
       ['frame/vanilla/lookbackKey.ts', `${onGitHub}/pages/Demos/Tables/frame/vanilla/lookbackKey.ts`],
       ['vanilla/tableBehavior/rows.ts', `${onGitHub}/pages/Demos/Tables/frame/vanilla/tableBehavior/rows.ts`],
-      ['vanilla/tableBehavior/keepingFocus.ts', `${onGitHub}/pages/Demos/Tables/frame/vanilla/tableBehavior/keepingFocus.ts`],
+      ['vanilla/tableBehavior/focusKeeper.ts', `${onGitHub}/pages/Demos/Tables/frame/vanilla/tableBehavior/focusKeeper.ts`],
       ['frame/vanilla/framedRowOrder.ts', `${onGitHub}/pages/Demos/Tables/frame/vanilla/framedRowOrder.ts`],
       ['Tables/rowOrder/chosenRows.ts', `${onGitHub}/pages/Demos/Tables/rowOrder/chosenRows.ts`],
       ['Tables/rowOrder/rowsMovedMessage.ts', `${onGitHub}/pages/Demos/Tables/rowOrder/rowsMovedMessage.ts`],

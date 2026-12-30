@@ -63,7 +63,7 @@ const ownBreakpoints = {
   'src/styles/placement.css': ['440px']
 };
 
-const motionWithAReason = ['src/pages/Demos/Accordions/OldWayMotion.css'];
+const motionWithAReason = ['src/pages/Demos/Accordions/HandBuiltFoldMotion.css'];
 
 const supportedBrowsers = ['last 2 Chrome versions', 'last 2 Edge versions', 'last 2 Firefox versions',
   'last 2 Safari versions', 'last 2 iOS versions', 'last 2 Samsung versions',

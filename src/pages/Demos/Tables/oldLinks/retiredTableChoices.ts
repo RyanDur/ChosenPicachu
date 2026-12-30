@@ -2,7 +2,7 @@ import * as schema from 'schemawax';
 import {Maybe, maybe} from '@ryandur/sand';
 import type {DecodedChoices} from '@navigation/searchParams';
 import {retiredChoices} from '../../oldLinks';
-import {livingStories} from './livingStories';
+import {retiredStories} from './retiredStories';
 
 const tutorial = 'tut';
 const openedStories = 'sort';
@@ -18,9 +18,9 @@ const listed = (value?: string): string[] => maybe(value).orElse('').split(',');
 const askedIn = (decoded: DecodedChoices): RetiredTableChoices => ({
   tutorial: maybe(decoded[tutorial]),
   openedStories: listed(decoded[openedStories]),
-  namedStories: listed(decoded[livingStories.param])
+  namedStories: listed(decoded[retiredStories.param])
 });
 
 export const retiredTableChoices = {askedIn, ...retiredChoices.from({
-  [tutorial]: schema.string, [openedStories]: schema.string, [livingStories.param]: schema.string
+  [tutorial]: schema.string, [openedStories]: schema.string, [retiredStories.param]: schema.string
 })};

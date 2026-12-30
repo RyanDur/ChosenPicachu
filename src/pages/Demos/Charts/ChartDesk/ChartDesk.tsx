@@ -5,7 +5,7 @@ import {maybe, has, not} from '@ryandur/sand';
 import {useEnvironment} from '@environment';
 import {CarriedLink} from '@navigation/carriedLink';
 import {ChartKind, chartKinds} from '../chartKinds';
-import {firstPart} from '../chosenChart';
+import {drawingPartAddress} from '../chosenChart';
 import {feedStatus} from './feedStatus';
 import {classes, useHydration} from '@components';
 import {marketReads} from '@components/market';
@@ -107,7 +107,7 @@ export const ChartDesk: FC = () => {
         onDragOver={travel}
         onDrop={event => event.preventDefault()}
         onDragEnd={release}>
-        <CarriedLink className="doorway focal" to={createPath(firstPart.building(kind))} onKeyDown={keys(at)}
+        <CarriedLink className="doorway focal" to={createPath(drawingPartAddress.of(kind))} onKeyDown={keys(at)}
           ref={handOff?.kind === kind ? takesTheFocus(handOff) : undefined}>
           <span className="off-screen">{doorwayNames[kind]}</span>
         </CarriedLink>
