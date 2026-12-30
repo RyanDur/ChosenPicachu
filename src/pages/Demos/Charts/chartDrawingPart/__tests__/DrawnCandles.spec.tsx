@@ -72,7 +72,7 @@ describe('drawing the candles', () => {
 
     expect(await drawnCandles.workingCode()).toEqual([
       ['Candles/candleShapes.ts', repository.file('src/pages/Demos/Charts/Candles/candleShapes.ts')],
-      ['Charts/Bar.tsx', repository.file('src/pages/Demos/Charts/Bar.tsx')]
+      ['Bar/Bar.tsx', repository.file('src/pages/Demos/Charts/Bar/Bar.tsx')]
     ]);
   });
 
