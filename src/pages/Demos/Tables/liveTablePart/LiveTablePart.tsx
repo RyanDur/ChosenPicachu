@@ -57,7 +57,7 @@ import numberCellSource from '../frame/vanilla/tableBehavior/numberCell.ts?sampl
 import directionWordPath from '../builds/DirectionWord.tsx?path';
 import liveScriptPath from '../builds/LiveTable/vanilla/live.main.ts?path';
 import stillCssPath from '../builds/still-table.css?path';
-import tableRoomCssPath from '../table-room.css?path';
+import tableRoomCssPath from '../TableRoom.css?path';
 import tickingCssPath from '../builds/Ticking.css?path';
 import surfaceCss from '../../../../styles/surface.css?sample';
 import {AcceptanceExamples, PartStory, TraderPreview} from '../stories';

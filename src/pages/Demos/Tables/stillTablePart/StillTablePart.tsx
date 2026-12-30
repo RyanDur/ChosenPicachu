@@ -12,7 +12,7 @@ import stillTableSource from '../builds/StillTable/StillTable.tsx?sample';
 import useNumberCellsSource from '../builds/StillTable/useNumberCells.ts?sample';
 import stillHtml from '../builds/StillTable/vanilla/still-table.html?sample';
 import stillCss from '../builds/still-table.css?sample';
-import tableRoomCss from '../table-room.css?sample';
+import tableRoomCss from '../TableRoom.css?sample';
 import surfaceCss from '../../../../styles/surface.css?sample';
 import snapshotPath from '../builds/StillTable/snapshot.ts?path';
 import fillSource from '../builds/StillTable/vanilla/fill.ts?sample';

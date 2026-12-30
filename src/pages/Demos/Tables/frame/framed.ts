@@ -1,7 +1,7 @@
 import {maybe} from '@ryandur/sand';
 import {FeedSettings} from '@components/market';
 import scaffold from './frame.html?raw';
-import tableRoomCss from '../table-room.css?frame';
+import tableRoomCss from '../TableRoom.css?frame';
 import {FrameStyleSheet} from './siteStyleSheets';
 
 type FrameScript = {

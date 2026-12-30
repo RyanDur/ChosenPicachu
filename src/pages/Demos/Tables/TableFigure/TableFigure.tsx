@@ -1,7 +1,7 @@
 import {FC, PropsWithChildren} from 'react';
 import '@pages/Demos/LittleWindow.css';
 import './TableFigure.css';
-import '../table-room.css';
+import '../TableRoom.css';
 
 type Instructed = PropsWithChildren<{instruction: string}>;
 
