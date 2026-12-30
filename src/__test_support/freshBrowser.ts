@@ -3,7 +3,7 @@ import {onTestFinished} from 'vitest';
 import {maybe, not} from '@ryandur/sand';
 import {store} from '@components/store';
 import {type Page, phoneQuery} from '@page/pageWindow';
-import {environment} from '@transport';
+import {workersContainer} from '@components/roster/__test_support/workersContainer';
 
 type Layout = 'phone' | 'desktop';
 
@@ -38,11 +38,11 @@ type TabListener = {
   readonly listener: EventListenerOrEventListenerObject;
 };
 
+type Offered = Partial<Pick<Page, 'origin' | 'navigator' | 'navigation'>>;
+
 type StorageChange = {readonly key: string; readonly oldValue: string | null; readonly newValue: string | null};
 
 const room = 5_000_000;
-
-const runnersOrigin = maybe(environment.origin).orElse('');
 
 const filler = 'filler';
 
@@ -103,7 +103,11 @@ const hearsNoFocusEvents = (): void => focusEvents.forEach(type => window.addEve
 const hearsFocusEventsAgain = (): void =>
   focusEvents.forEach(type => window.removeEventListener(type, goesUnheard, true));
 
-export const freshBrowser = (origin = runnersOrigin): FreshBrowser => {
+export const freshBrowser = ({
+  origin = window.origin,
+  navigator = {serviceWorker: workersContainer({controlled: true}).workers},
+  navigation
+}: Offered = {}): FreshBrowser => {
   const kept = nothingKept();
   const blocking = store<boolean, boolean>({slice: {initial: false, reduce: (_, next) => next}});
   const away = store<readonly symbol[], readonly symbol[]>({slice: {initial: [], reduce: (_, next) => next}});
@@ -212,7 +216,8 @@ export const freshBrowser = (origin = runnersOrigin): FreshBrowser => {
         },
         crypto: window.crypto,
         getComputedStyle: element => window.getComputedStyle(element),
-        navigator: {},
+        navigator,
+        navigation,
         history: {scrollRestoration: 'auto'},
         location: {
           get search() {

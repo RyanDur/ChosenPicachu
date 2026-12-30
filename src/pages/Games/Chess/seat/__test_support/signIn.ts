@@ -56,7 +56,7 @@ const drawsBlack = () => {
   return {draws, drawing};
 };
 
-const siteBrowser = (): FreshBrowser => freshBrowser('https://site.test');
+const siteBrowser = (): FreshBrowser => freshBrowser({origin: 'https://site.test'});
 
 const visits = (at: string, browser: FreshBrowser, page: Tab, cameFrom?: string): Visit => {
   const leftBefore = page.wentTo().length;
