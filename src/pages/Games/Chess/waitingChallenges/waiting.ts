@@ -1,7 +1,7 @@
 import {Maybe, maybe, not} from '@ryandur/sand';
 import {actions, reducers} from '@components/store';
 import type {ChallengesHeard} from '@components/lichess';
-import type {DeclineReason, IncomingChallenge, WhyNotAnswered} from '@components/lichess/challenges';
+import type {DeclineReason, IncomingChallenge, AnswerFailure} from '@components/lichess/challenges';
 
 type Standing = 'asking' | 'busy' | 'silent';
 
@@ -29,7 +29,7 @@ export type WaitingChange =
   | About & {readonly type: 'asked'; readonly answer: Answer}
   | About & {readonly type: 'accepted'}
   | About & {readonly type: 'declined'; readonly reason?: DeclineReason}
-  | About & {readonly type: 'notAnswered'; readonly why: WhyNotAnswered};
+  | About & {readonly type: 'notAnswered'; readonly why: AnswerFailure};
 
 const noChallenge: IncomingChallenge = {id: '', color: 'either', isRated: false};
 
@@ -79,10 +79,10 @@ const hears = reducers.from<Waiting, ChallengesHeard>({
 });
 
 const isNotAnswered = (
-  waiting: Waiting, asked: Asked, challenge: IncomingChallenge, why: WhyNotAnswered
+  waiting: Waiting, asked: Asked, challenge: IncomingChallenge, why: AnswerFailure
 ): Waiting => {
   const {id} = challenge;
-  const stands: Record<WhyNotAnswered, () => Waiting> = {
+  const stands: Record<AnswerFailure, () => Waiting> = {
     busy: () => asks(waiting, {...asked, standing: 'busy'}),
     silent: () => asks(waiting, {...asked, standing: 'silent'}),
     gone: () => ({

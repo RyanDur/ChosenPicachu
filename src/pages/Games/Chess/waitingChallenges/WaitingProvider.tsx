@@ -3,12 +3,12 @@ import {useNavigate} from 'react-router';
 import {has, Result} from '@ryandur/sand';
 import {useCarriedAddress} from '@navigation/searchParams';
 import {usePlayer} from '@components/lichess';
-import {DeclineReason, IncomingChallenge, WhyNotAnswered} from '@components/lichess/challenges';
+import {DeclineReason, IncomingChallenge, AnswerFailure} from '@components/lichess/challenges';
 import {chessPlaces} from '../chessAddress';
 import {WaitingContext} from './waitingContext';
 import {Answer, waiting, WaitingChange} from './waiting';
 
-type Sends = () => Result.Async<void, WhyNotAnswered>;
+type Sends = () => Result.Async<void, AnswerFailure>;
 
 export const WaitingProvider: FC<PropsWithChildren> = ({children}) => {
   const {signedInAs, hearsChallenges, acceptsChallenge, declinesChallenge} = usePlayer();

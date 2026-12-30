@@ -1,6 +1,6 @@
 import {createContext, ReactNode} from 'react';
 import {asyncFailure, Maybe, nothing, Result} from '@ryandur/sand';
-import {ChallengeNews, DeclineReason, WhyNotAnswered} from './challenges';
+import {ChallengeNews, DeclineReason, AnswerFailure} from './challenges';
 import {StartFailure, GameActionFailure} from './onlineGame';
 import {GameNews} from './followedGame';
 import {
@@ -32,8 +32,8 @@ export type LichessPlayer = {
   readonly followsGame: (followed: GameFollowed, tell: (news: GameNews) => void) => () => void;
   readonly readsChatWhileWaiting: (asked: ChatAsked, tell: (news: GameNews) => void) => () => void;
   readonly hearsChallenges: (tell: (news: ChallengesHeard) => void) => () => void;
-  readonly acceptsChallenge: (id: string) => Result.Async<void, WhyNotAnswered>;
-  readonly declinesChallenge: (id: string, reason?: DeclineReason) => Result.Async<void, WhyNotAnswered>;
+  readonly acceptsChallenge: (id: string) => Result.Async<void, AnswerFailure>;
+  readonly declinesChallenge: (id: string, reason?: DeclineReason) => Result.Async<void, AnswerFailure>;
   readonly challengesAFriend: (asked: FriendAsked, tell: (news: ChallengeNews) => void) => () => void;
   readonly listsGames: (leaving: AbortSignal) => Result.Async<GamesListed, WhyNotListed>;
   readonly friendsPermission: (wanted: Permission) => FriendsPermission;

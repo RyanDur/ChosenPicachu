@@ -9,7 +9,7 @@ import {
   account, NotSignedIn, SignedIn, KeptSignIn, keptSignIn, Permission, permissions, Back, roundTrip, WhyNotLeft
 } from './signIn';
 import {
-  challenge, ChallengeNews, challengeAnswers, DeclineReason, WhyNotAnswered, ChallengesNews, incomingChallenges
+  challenge, ChallengeNews, challengeAnswers, DeclineReason, AnswerFailure, ChallengesNews, incomingChallenges
 } from './challenges';
 import {onlineGame, StartedGame, StartFailure, GameActionFailure} from './onlineGame';
 import {followedChat, WhyNotWhole, gameStream, GameNews, ChatLine, gameChat, Names, Said} from './followedGame';
@@ -171,10 +171,10 @@ export type PlayerSignIn = {
   readonly hearsChallenges: (
     asked: {readonly lichess: string}, tell: (news: ChallengesHeard) => void
   ) => () => void;
-  readonly acceptsChallenge: (asked: GameNamed) => Result.Async<void, WhyNotAnswered>;
+  readonly acceptsChallenge: (asked: GameNamed) => Result.Async<void, AnswerFailure>;
   readonly declinesChallenge: (
     asked: GameNamed & {readonly reason?: DeclineReason}
-  ) => Result.Async<void, WhyNotAnswered>;
+  ) => Result.Async<void, AnswerFailure>;
   readonly challengesAFriend: (
     asked: FriendAsked & {readonly lichess: string}, tell: (news: ChallengeNews) => void
   ) => () => void;
@@ -486,9 +486,9 @@ export const playerSignIn = (browser: Browser, hearsOfStorage: (tell: () => void
       isTheLast: ({type}) => type === 'signInEnded',
       tell
     }),
-    acceptsChallenge: asked => asThePlayer<void, WhyNotAnswered>(({token}) =>
+    acceptsChallenge: asked => asThePlayer<void, AnswerFailure>(({token}) =>
       challengeAnswers.accept({...asked, lichessRequests, token})),
-    declinesChallenge: asked => asThePlayer<void, WhyNotAnswered>(({token}) =>
+    declinesChallenge: asked => asThePlayer<void, AnswerFailure>(({token}) =>
       challengeAnswers.decline({...asked, lichessRequests, token})),
     challengesAFriend: (asked, tell) => unions.someCaseOf(player.state.seat, {
       signedIn: ({who}): () => void => challengesAs(who, asked, tell)

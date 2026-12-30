@@ -62,23 +62,23 @@ describe('hearing the challenges sent to the player', () => {
     expect(await clockToldOf({type: 'unlimited'})).toBeUndefined();
   });
 
-  const whyNotPlayedOf = async (sent: Parameters<typeof sentChallenges.waiting>[0]): Promise<unknown> => {
+  const unplayableReasonOf = async (sent: Parameters<typeof sentChallenges.waiting>[0]): Promise<unknown> => {
     const {streams, told} = listens();
     (await streams.opens(1)).sends(sentChallenges.waiting(sent));
     const news = await told(1);
-    return news.type === 'challengesListed' && news.challenges[0].whyNotPlayed;
+    return news.type === 'challengesListed' && news.challenges[0].unplayableReason;
   };
 
   test('should tell that bullet is too fast for this site', async () => {
-    expect(await whyNotPlayedOf({speed: 'bullet'})).toBe('tooFast');
+    expect(await unplayableReasonOf({speed: 'bullet'})).toBe('tooFast');
   });
 
   test('should tell that blitz is not', async () => {
-    expect(await whyNotPlayedOf({speed: 'blitz'})).toBeUndefined();
+    expect(await unplayableReasonOf({speed: 'blitz'})).toBeUndefined();
   });
 
   test('should tell a game that is not standard chess, however fast', async () => {
-    expect(await whyNotPlayedOf({variant: 'chess960', speed: 'bullet'})).toBe('notStandard');
+    expect(await unplayableReasonOf({variant: 'chess960', speed: 'bullet'})).toBe('notStandard');
   });
 
   test('should pass over a challenge the player sent', async () => {
