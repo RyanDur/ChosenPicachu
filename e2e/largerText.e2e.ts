@@ -2,7 +2,7 @@ import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {
   boxOf, chessDashboard, chessGame, siteFeedback, galleryPage, gameChat, standInGithub, openChessGame, playerSeat,
-  browserTextSize, recordPage as theRecord, documentScroll, siteFrame, standInGames, standInLichess, tablesDemo,
+  browserTextSize, recordPage, documentScroll, siteFrame, standInGames, standInLichess, tablesDemo,
   threeItemsFigure, usersPage, stackingQuestion, zIndexTab
 } from './__test_support';
 
@@ -58,7 +58,7 @@ test('a reader whose browser text is half again as large writes a note in Feedba
   });
 
   await test.step('scrolls down to Send', async () => {
-    await feedback.scrollsToTheFoot();
+    await feedback.scrollsToFoot();
     await expect.soft(feedback.send).toBeInViewport({ratio: 1});
   });
 
@@ -77,7 +77,7 @@ test('a reader whose browser text is half again as large scrolls down to Send in
   await feedback.open.click();
   await feedback.words.fill('The sort menu hides behind the header.');
 
-  await feedback.scrollsToTheFoot();
+  await feedback.scrollsToFoot();
 
   await expect(feedback.send).toBeInViewport({ratio: 1});
   await feedback.send.click();
@@ -131,7 +131,7 @@ test('a reader whose browser text is half again as large has nothing to scroll t
   await siteFrame(page).hydrated();
   expect.soft(await documentScroll.leftBeside(page)).toBe(0);
 
-  await zIndexTab(page).opensTheStory(story);
+  await zIndexTab(page).opensStory(story);
 
   await expect(zIndexTab(page).startingPlaceIn(story)).toBeVisible();
   expect(await documentScroll.leftBeside(page)).toBe(0);
@@ -154,13 +154,13 @@ test('a reader whose browser text is half again as large opens the answer to whi
 });
 
 test('a reader whose browser text is half again as large opens the record’s research and then a fuller story on a small phone, and has nothing to scroll to sideways', async ({page}) => {
-  const record = theRecord(page);
+  const record = recordPage(page);
   const moment = record.moment('Authors need control of the look');
   await page.setViewportSize(fewWordsWide);
   await page.goto('record/');
   await siteFrame(page).hydrated();
 
-  await record.opensTheResearch();
+  await record.opensResearch();
 
   await expect(record.structureResearch).toBeVisible();
   expect.soft(await documentScroll.leftBeside(page)).toBe(0);
@@ -184,7 +184,7 @@ test('a reader whose browser text is half again as large has nothing to scroll t
 
 test('a reader whose browser text is half again as large has nothing to scroll to sideways on a far page of the gallery', async ({page}) => {
   const gallery = galleryPage(page);
-  await gallery.answerEveryWallFromTheRecording();
+  await gallery.answerEveryWallFromRecording();
   await page.setViewportSize({width: 320, height: 700});
   await page.goto('gallery/?gallery-tab=vam&gallery-page=1000');
   await siteFrame(page).hydrated();
@@ -198,10 +198,10 @@ test('a reader whose browser text is half again as large follows Clone in the ac
   await page.setViewportSize(smallPhone);
   await users.opens();
 
-  const cloned = await users.opensTheLastRowButOnesActionsAtTheFoot();
+  const cloned = await users.opensSecondLastRowActionsAtFoot();
 
-  await expect(users.cloneInTheOpenActions).toBeInViewport({ratio: 0.99});
-  await users.cloneInTheOpenActions.click();
+  await expect(users.cloneInOpenActions).toBeInViewport({ratio: 0.99});
+  await users.cloneInOpenActions.click();
   await expect.poll(() => users.shownName()).toBe(cloned);
 });
 
@@ -212,7 +212,7 @@ test('a reader whose browser text is half again as large opens the gallery on a 
   await siteFrame(page).hydrated();
   await expect(gallery.count).toHaveText(/^Page 1 of /);
 
-  await expect.poll(() => gallery.isClearOfTheBars(gallery.settings)).toBe(true);
+  await expect.poll(() => gallery.isClearOfBars(gallery.settings)).toBe(true);
 });
 
 test('a reader whose browser text is half again as large sees the last of the three items whole on a small phone', async ({page}) => {
@@ -254,7 +254,7 @@ test('a reader whose browser text is half again as large sets the chess clock on
   await page.setViewportSize(smallPhone);
   await chessDashboard.opens(page);
 
-  await chessDashboard.opensTheClockSetting(page);
+  await chessDashboard.opensClockSetting(page);
 
   const number = await boxOf(chessDashboard.startingTime(page), 'the clock has no number');
   const unit = await boxOf(chessDashboard.startingUnit(page), 'the number has no unit');
@@ -265,7 +265,7 @@ test('a reader whose browser text is half again as large makes a pawn a knight o
   await page.setViewportSize(smallPhoneSideways);
   await openChessGame(page);
 
-  await chessGame.whiteReachesTheLastRow(page);
+  await chessGame.whiteReachesLastRow(page);
 
   await expect(chessGame.promotionChoice(page, 'Knight')).toBeInViewport({ratio: 0.99});
   await chessGame.promotionChoice(page, 'Knight').click();

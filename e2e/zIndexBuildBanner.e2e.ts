@@ -4,7 +4,7 @@ import {bannerPlacementExhibit, focusRing, hydration, paintWait, documentScroll,
 
 const address = 'demos/z-index/lets-build-this-feature/';
 
-const savesBeforeTheScriptRuns = async (page: Page): Promise<void> => {
+const savesBeforeScript = async (page: Page): Promise<void> => {
   await hydration(page).holdBack(`${address}?demos-banner-goes=down`);
   await page.goto(`${address}?demos-banner-goes=down`);
   await bannerPlacementExhibit(page).saves();
@@ -17,7 +17,7 @@ test('with nothing set, Save opens the banner in the middle of the window', asyn
   await exhibit.saves();
 
   await expect(exhibit.banner).toBeVisible();
-  await expect.poll(exhibit.placeInTheWindow).toEqual({down: 'middle', across: 'middle'});
+  await expect.poll(exhibit.placeInWindow).toEqual({down: 'middle', across: 'middle'});
 });
 
 test('with a side set, Save opens the banner in the middle of the window', async ({page}) => {
@@ -29,7 +29,7 @@ test('with a side set, Save opens the banner in the middle of the window', async
   await exhibit.saves();
 
   await expect(exhibit.banner).toBeVisible();
-  await expect.poll(exhibit.placeInTheWindow).toEqual({down: 'middle', across: 'middle'});
+  await expect.poll(exhibit.placeInWindow).toEqual({down: 'middle', across: 'middle'});
 });
 
 test('with the bottom right place chosen, Save lands the banner at the window’s bottom right corner', async ({page}) => {
@@ -41,7 +41,7 @@ test('with the bottom right place chosen, Save lands the banner at the window’
   await exhibit.saves();
 
   await expect(exhibit.banner).toBeVisible();
-  await expect.poll(exhibit.placeInTheWindow).toEqual({down: 'bottom', across: 'right'});
+  await expect.poll(exhibit.placeInWindow).toEqual({down: 'bottom', across: 'right'});
 });
 
 test('the banner stays open through a press elsewhere on the little page', async ({page}) => {
@@ -49,7 +49,7 @@ test('the banner stays open through a press elsewhere on the little page', async
   await page.goto(address);
   await exhibit.saves();
 
-  await exhibit.pressesTheLittlePage();
+  await exhibit.pressesLittlePage();
 
   await expect(exhibit.banner).toBeVisible();
 });
@@ -96,12 +96,12 @@ test('with four banners up and “below” chosen, closing the first and pressin
   await page.goto(`${address}?demos-banner-goes=down`);
   await siteFrame(page).hydrated();
   for (const _ of [1, 2, 3, 4]) await exhibit.saves();
-  await exhibit.dismissesThe('Saved.');
+  await exhibit.dismissesBanner('Saved.');
 
   await exhibit.saves();
 
   await expect(exhibit.news).toHaveText([/^Copied\./, /^Sent\./, /^Synced\./, /^Saved\./]);
-  await expect.poll(exhibit.eachBelowTheOneBefore).toBe(true);
+  await expect.poll(exhibit.eachBelowPrevious).toBe(true);
 });
 
 test('a reader who closes one banner with the mouse and the next with Enter sees the focus on the one after', {tag: '@firefox'}, async ({page}) => {
@@ -109,7 +109,7 @@ test('a reader who closes one banner with the mouse and the next with Enter sees
   await page.goto(`${address}?demos-banner-goes=down`);
   await siteFrame(page).hydrated();
   for (const _ of [1, 2, 3]) await exhibit.saves();
-  await exhibit.dismissesThe('Saved.');
+  await exhibit.dismissesBanner('Saved.');
   await expect(exhibit.dismissOf('Copied.')).toBeFocused();
 
   await page.keyboard.press('Enter');
@@ -123,11 +123,11 @@ test('closing the last banner with the mouse leaves the page where the reader sc
   await page.goto(`${address}?demos-banner-goes=down`);
   await siteFrame(page).hydrated();
   await exhibit.saves();
-  await exhibit.wheelsThePageDown();
+  await exhibit.wheelsPageDown();
   const scrolled = await documentScroll.y(page);
   expect(scrolled).toBeGreaterThan(0);
 
-  await exhibit.dismissesThe('Saved.');
+  await exhibit.dismissesBanner('Saved.');
 
   await expect(exhibit.news).toHaveCount(0);
   await paintWait.twoFrames(page);
@@ -136,14 +136,14 @@ test('closing the last banner with the mouse leaves the page where the reader sc
 
 test('with “below” in the address and a banner opened before the page’s script ran, the next Save adds a second below it', {tag: '@serverRendered'}, async ({page}) => {
   const exhibit = bannerPlacementExhibit(page);
-  await savesBeforeTheScriptRuns(page);
+  await savesBeforeScript(page);
   await hydration(page).release();
   await siteFrame(page).hydrated();
 
   await exhibit.saves();
 
   await expect(exhibit.news).toHaveText([/^Saved\./, /^Copied\./]);
-  await expect.poll(exhibit.eachBelowTheOneBefore).toBe(true);
+  await expect.poll(exhibit.eachBelowPrevious).toBe(true);
 });
 
 test('with one banner up, choosing “to the left” and pressing Save adds a second banner left of the first, and Tab from Save meets the second first', async ({page}) => {
@@ -156,7 +156,7 @@ test('with one banner up, choosing “to the left” and pressing Save adds a se
   await exhibit.saves();
 
   await expect(exhibit.news).toHaveText([/^Copied\./, /^Saved\./]);
-  await expect.poll(exhibit.eachRightOfTheOneBefore).toBe(true);
+  await expect.poll(exhibit.eachRightOfPrevious).toBe(true);
 
   await exhibit.tabsOnFromSave();
 
@@ -170,7 +170,7 @@ test('with two banners up, a press in the gap between them reaches the button be
   await exhibit.saves();
   await exhibit.saves();
 
-  await exhibit.pressesToTheRightThroughTheGapBetweenTheFirstTwoBanners();
+  await exhibit.pressesToRightThroughBannerGap();
 
-  await expect(exhibit.toTheRight).toHaveAttribute('aria-pressed', 'true');
+  await expect(exhibit.toRightButton).toHaveAttribute('aria-pressed', 'true');
 });

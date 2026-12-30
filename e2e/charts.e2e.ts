@@ -84,7 +84,7 @@ test('a reader who picks a chart from the + menu by keyboard is back on the + bu
   await expect(charts.adder).toBeFocused();
 });
 
-const fourChartsInAShortWindow = async (page: Page): Promise<void> => {
+const fourChartsInShortWindow = async (page: Page): Promise<void> => {
   await page.setViewportSize({width: 1280, height: 800});
   await page.goto('demos/charts/the-workspace/?demos-charts=price,candles,pressure,pie');
   await siteFrame(page).hydrated();
@@ -92,7 +92,7 @@ const fourChartsInAShortWindow = async (page: Page): Promise<void> => {
 
 test('deleting a chart the reader has scrolled out of view brings the next one into view', async ({page}) => {
   const charts = chartsPage(page);
-  await fourChartsInAShortWindow(page);
+  await fourChartsInShortWindow(page);
   await charts.doorway('Price line').focus();
   await wheel.away(page, {
     points: () => page.mouse.move(640, 700),
@@ -111,7 +111,7 @@ test('deleting a chart the reader has scrolled out of view brings the next one i
 
 test('a chart moved down by an arrow key is still in view, with the focus on its link', async ({page}) => {
   const charts = chartsPage(page);
-  await fourChartsInAShortWindow(page);
+  await fourChartsInShortWindow(page);
   await charts.doorway('Candles').focus();
 
   await page.keyboard.press('ArrowDown');
@@ -124,7 +124,7 @@ test('a chart moved down by an arrow key is still in view, with the focus on its
 
 test('a chart moved up by an arrow key is still in view, with the focus on its link', async ({page}) => {
   const charts = chartsPage(page);
-  await fourChartsInAShortWindow(page);
+  await fourChartsInShortWindow(page);
   await charts.doorway('Candles').focus();
 
   await page.keyboard.press('ArrowUp');
@@ -137,7 +137,7 @@ test('a chart moved up by an arrow key is still in view, with the focus on its l
 
 test('deleting a chart just moved by an arrow key leaves the next chart in view', async ({page}) => {
   const charts = chartsPage(page);
-  await fourChartsInAShortWindow(page);
+  await fourChartsInShortWindow(page);
   await charts.doorway('Candles').focus();
   await page.keyboard.press('ArrowDown');
   await expect(charts.report).toHaveText('Candles moved to 3 of 4');
@@ -158,7 +158,7 @@ test.describe('on a desk with every chart', () => {
   test('a press in the middle of the price line drawing opens the first part, building that chart', async ({page}) => {
     await page.goto(fullDeskPage);
 
-    await chartsPage(page).clickTheMiddleOfTheDrawing('Price line');
+    await chartsPage(page).clickMiddleOfDrawing('Price line');
 
     await expect(page).toHaveURL(firstPartAddress('price'));
   });
@@ -166,7 +166,7 @@ test.describe('on a desk with every chart', () => {
   test('a press in the middle of the candles drawing opens the first part, building that chart', async ({page}) => {
     await page.goto(fullDeskPage);
 
-    await chartsPage(page).clickTheMiddleOfTheDrawing('Candles');
+    await chartsPage(page).clickMiddleOfDrawing('Candles');
 
     await expect(page).toHaveURL(firstPartAddress('candles'));
   });
@@ -174,7 +174,7 @@ test.describe('on a desk with every chart', () => {
   test('a press in the middle of the pressure drawing opens the first part, building that chart', async ({page}) => {
     await page.goto(fullDeskPage);
 
-    await chartsPage(page).clickTheMiddleOfTheDrawing('Pressure');
+    await chartsPage(page).clickMiddleOfDrawing('Pressure');
 
     await expect(page).toHaveURL(firstPartAddress('pressure'));
   });
@@ -183,7 +183,7 @@ test.describe('on a desk with every chart', () => {
     const charts = chartsPage(page);
     await page.goto(fullDeskPage);
 
-    await (hasTouch ? charts.tapTheMiddleOfTheDrawing('Pie') : charts.clickTheMiddleOfTheDrawing('Pie'));
+    await (hasTouch ? charts.tapMiddleOfDrawing('Pie') : charts.clickMiddleOfDrawing('Pie'));
 
     await expect(page).toHaveURL(firstPartAddress('pie'));
   });
@@ -193,9 +193,9 @@ const priceLineCarriedPastPie = async (page: Page) => {
   await page.goto('demos/charts/the-workspace/?demos-charts=price,pie');
   await siteFrame(page).hydrated();
   const charts = chartsPage(page);
-  const carried = await charts.carryByTheGrip('Price line');
-  await carried.toHeightsBelowThePress(0.6);
-  await expect(charts.inTheLastSeat('Price line')).toBeVisible();
+  const carried = await charts.carryByGrip('Price line');
+  await carried.carryBelowPress(0.6);
+  await expect(charts.lastSeatRegion('Price line')).toBeVisible();
   await expect.poll(charts.stillSliding).toBe(0);
   return {charts, carried};
 };
@@ -204,19 +204,19 @@ test.describe('a mouse carrying a chart past its neighbor', {tag: '@desktop'}, (
   test('the chart keeps its neighbor\'s seat when it comes a quarter of its height back, and takes its own again at half', async ({page}) => {
     const {charts, carried} = await priceLineCarriedPastPie(page);
 
-    await carried.toHeightsBelowThePress(0.6 - 1 / 4);
+    await carried.carryBelowPress(0.6 - 1 / 4);
     await expect.poll(charts.stillSliding).toBe(0);
-    await expect(charts.inTheLastSeat('Price line')).toBeVisible();
+    await expect(charts.lastSeatRegion('Price line')).toBeVisible();
 
-    await carried.toHeightsBelowThePress(0.6 - 1 / 2);
-    await expect(charts.inTheLastSeat('Pie')).toBeVisible();
+    await carried.carryBelowPress(0.6 - 1 / 2);
+    await expect(charts.lastSeatRegion('Pie')).toBeVisible();
   });
 
   test('a carried chart takes its neighbor\'s seat at once, and the address takes the new order and the drop its name once it is let go', async ({page}) => {
     const {charts, carried} = await priceLineCarriedPastPie(page);
     await expect(charts.verdict).toHaveText('2 charts on the desk: Price line, Pie.');
 
-    await carried.toHeightsBelowThePress(0.7);
+    await carried.carryBelowPress(0.7);
     await page.mouse.up();
 
     await expect(charts.verdict).toHaveText('2 charts on the desk: Pie, Price line.');
@@ -227,7 +227,7 @@ test.describe('a mouse carrying a chart past its neighbor', {tag: '@desktop'}, (
     await page.goto('demos/charts/the-workspace/?demos-charts=price,candles,pie');
     const charts = chartsPage(page);
 
-    await charts.dragByTheDrawingOntoTheNext('Price line');
+    await charts.dragByDrawingOntoNext('Price line');
     await charts.doorway('Pie').press('ArrowUp');
 
     await expect(charts.verdict).toHaveText('3 charts on the desk: Price line, Pie, Candles.');
@@ -238,12 +238,12 @@ test.describe('a mouse carrying a chart past its neighbor', {tag: '@desktop'}, (
     await siteFrame(page).hydrated();
     const charts = chartsPage(page);
 
-    await (await charts.carryByTheGrip('Price line')).toHeightsBelowThePress(0.6);
+    await (await charts.carryByGrip('Price line')).carryBelowPress(0.6);
     await expect(charts.report).toHaveText('Price line moved to 2 of 2');
     await page.mouse.up();
     await expect(charts.verdict).toHaveText('2 charts on the desk: Pie, Price line.');
 
-    await (await charts.carryByTheGrip('Pie')).toHeightsBelowThePress(0.6);
+    await (await charts.carryByGrip('Pie')).carryBelowPress(0.6);
     await expect(charts.report).toHaveText('Pie moved to 2 of 2');
   });
 
@@ -251,14 +251,14 @@ test.describe('a mouse carrying a chart past its neighbor', {tag: '@desktop'}, (
     await page.goto('demos/charts/the-workspace/?demos-charts=price,pie');
     await siteFrame(page).hydrated();
     const charts = chartsPage(page);
-    await (await charts.carryByTheGrip('Price line')).toHeightsBelowThePress(0.6);
+    await (await charts.carryByGrip('Price line')).carryBelowPress(0.6);
     await page.mouse.up();
     await expect(charts.verdict).toHaveText('2 charts on the desk: Pie, Price line.');
 
     await charts.doorway('Price line').press('ArrowUp');
 
     await expect(charts.verdict).toHaveText('2 charts on the desk: Price line, Pie.');
-    await expect(charts.inTheLastSeat('Pie')).toBeVisible();
+    await expect(charts.lastSeatRegion('Pie')).toBeVisible();
   });
 });
 
@@ -267,7 +267,7 @@ test('a finger pressed on a chart\'s grip and taken over by the browser leaves t
   await page.goto('demos/charts/the-workspace/?demos-charts=price,candles');
   const charts = chartsPage(page);
 
-  const finger = await charts.fingerOnTheGrip('Price line');
+  const finger = await charts.fingerOnGrip('Price line');
   await expect(charts.seat('Price line')).toHaveAttribute('draggable', 'true');
 
   await finger.canceled();

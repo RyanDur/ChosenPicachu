@@ -21,7 +21,7 @@ export const pileExhibit = (page: Page) => {
     exhibit.getByRole('region', {name: /^What the browser draws/}).getByText(card, {exact: true});
   return {
     isOnTop: (card: Card) => (): Promise<boolean> =>
-      drawingOverlap.takesAPressWhereAllMeet(drawn(card), pileCards.map(drawn)),
+      drawingOverlap.takesPressAtSharedPoint(drawn(card), pileCards.map(drawn)),
     arrangement: async (): Promise<CardArrangement> => {
       const boxes = await drawingOverlap.boxesOnceAllDrawn(pileCards.map(drawn));
       return boxes.length === 0 ? 'neither' : cardArrangement(boxes);
@@ -29,7 +29,7 @@ export const pileExhibit = (page: Page) => {
     stepsTo: (step: Step): Promise<void> => pillSwitch(page, 'Step').choose(step),
     step: (step: Step): Locator => pillSwitch(page, 'Step').pill(step),
     arrow: (card: Card, way: 'up' | 'down'): Locator => exhibit.getByRole('button', {name: `Move the ${card} line ${way}`}),
-    movesTheLineOf: async (card: Card, way: 'up' | 'down'): Promise<void> => {
+    movesLineOf: async (card: Card, way: 'up' | 'down'): Promise<void> => {
       await siteFrame(page).hydrated();
       await exhibit.getByRole('button', {name: `Move the ${card} line ${way}`}).click();
     },
@@ -38,7 +38,7 @@ export const pileExhibit = (page: Page) => {
       await exhibit.getByRole('button', {name: `Move the ${card} line ${way}`}).focus();
       await page.keyboard.press('Enter');
     },
-    givesAZIndexTo: (card: 'None' | Card): Promise<void> => pillSwitch(page, 'Give a z-index to').choose(card),
+    givesZIndexTo: (card: 'None' | Card): Promise<void> => pillSwitch(page, 'Give a z-index to').choose(card),
     verdict: exhibit.getByRole('status')
   };
 };

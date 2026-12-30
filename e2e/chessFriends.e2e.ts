@@ -20,7 +20,7 @@ test('a player turning pages by keyboard keeps their place on the last one', asy
 test('a player sends a challenge by Enter in the friend’s field', async ({page, context}) => {
   await standInFriends.follows(context, standInFriends.manyOf(3));
   await standInGames.opensFor(context, {opponent: 'person'});
-  await standInGames.acceptsAChallenge(context);
+  await standInGames.acceptsChallenge(context);
   await friendsTab.opensSignedIn(page);
   await friendsTab.challenge(page, 'iris_mori').click();
   await expect(chessDashboard.playHeading(page)).toBeFocused();
@@ -28,5 +28,5 @@ test('a player sends a challenge by Enter in the friend’s field', async ({page
 
   await chessDashboard.friend(page).press('Enter');
 
-  await expect(chessDashboard.saidOfTheChallenge(page)).toContainText('Sent to iris_mori.');
+  await expect(chessDashboard.challengeStatus(page)).toContainText('Sent to iris_mori.');
 });

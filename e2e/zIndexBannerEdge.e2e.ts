@@ -9,7 +9,7 @@ test('where card two meets the banner written in card one, card two is drawn ove
 
   await page.goto(address);
 
-  await expect.poll(banner.takesAPressWhereCardTwoMeetsTheBanner('card two')).toBe(true);
+  await expect.poll(banner.takesPressAtCardTwoOverlap('card two')).toBe(true);
 });
 
 test('where card two meets the banner moved to the page, the banner is drawn over card two', async ({page}) => {
@@ -17,7 +17,7 @@ test('where card two meets the banner moved to the page, the banner is drawn ove
 
   await page.goto(`${address}?demos-banner=moved-to-the-page`);
 
-  await expect.poll(banner.takesAPressWhereCardTwoMeetsTheBanner('the banner')).toBe(true);
+  await expect.poll(banner.takesPressAtCardTwoOverlap('the banner')).toBe(true);
 });
 
 test('once a bigger number arrives, the help button is drawn over the end of the banner', async ({page}) => {
@@ -26,5 +26,5 @@ test('once a bigger number arrives, the help button is drawn over the end of the
 
   await banner.stepsTo('3 · A bigger number arrives');
 
-  await expect.poll(banner.takesAPressAtTheBannersEnd('the help button')).toBe(true);
+  await expect.poll(banner.takesPressAtBannersEnd('the help button')).toBe(true);
 });

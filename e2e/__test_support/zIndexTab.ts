@@ -15,13 +15,13 @@ export const zIndexTab = (page: Page) => {
   return {
     partLink,
     raiser,
-    raisesABanner: (): Promise<void> => raiser.click(),
+    raisesBanner: (): Promise<void> => raiser.click(),
     storyNamed,
     startingPlaceIn: (story: string): Locator =>
       storyNamed(story).getByRole('paragraph').filter({hasText: 'The distance to the starting place is'}),
     stepIn: (story: string, step: string): Locator => storyNamed(story).getByRole('listitem')
       .filter({has: page.getByRole('heading', {name: step, exact: true})}).first(),
-    opensTheStory: async (story: string): Promise<Locator> => {
+    opensStory: async (story: string): Promise<Locator> => {
       await siteFrame(page).hydrated();
       const group = storyNamed(story);
       const steps = group.getByRole('list', {name: 'the steps', exact: true}).first();
@@ -32,7 +32,7 @@ export const zIndexTab = (page: Page) => {
     banners,
     dismissals: alert.getByRole('button', {name: /^dismiss/}),
     newestBanner: (): Locator => banners.last(),
-    dismissesTheNewest: (): Promise<void> => dismisses(banners.last()),
-    dismissesTheOldest: (): Promise<void> => dismisses(banners.first())
+    dismissesNewest: (): Promise<void> => dismisses(banners.last()),
+    dismissesOldest: (): Promise<void> => dismisses(banners.first())
   };
 };

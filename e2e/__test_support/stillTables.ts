@@ -58,7 +58,7 @@ const stillTableOf = ({page, world, holder, shown}: Parts) => {
     spokenLine: page.getByRole('paragraph').filter({hasText: /^A screen reader says:/}),
     refusal: holder.getByText('The market didn’t answer. Reload to try again.'),
     open: (widths: Widths): Promise<void> => arrivesAt(`demos-widths=${widths}`),
-    followsALinkToANumber: (pressed: string): Promise<void> => arrivesAt(`demos-pressed=${pressed}`),
+    followsLinkToNumber: (pressed: string): Promise<void> => arrivesAt(`demos-pressed=${pressed}`),
     vwapStartsAt,
     otherNumbers,
     showOtherNumbers: (): Promise<void> => otherNumbers.click(),
@@ -75,9 +75,9 @@ export const stillTables = {
       shown: page.getByTitle(frameTitle)});
     return {
       ...still,
-      reloadsTheFrame: (): Promise<void> =>
-        shownAfter(still.shown, frameDocument(still.shown).reloadUntilItHasThePagesChoices()),
-      drawnInThePage: tableIn(page),
+      reloadsFrame: (): Promise<void> =>
+        shownAfter(still.shown, frameDocument(still.shown).reloadUntilChoicesArrive()),
+      pageTable: tableIn(page),
       assemblyHeld: async (): Promise<{letGo: () => void}> => {
         const held = Promise.withResolvers<void>();
         await page.route(stillTableAssemblyScript, async route => {

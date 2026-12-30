@@ -12,13 +12,13 @@ test('a keyboard reader who follows a line in Presentation\'s story reaches that
 
   await tabKey.press(page);
 
-  await expect(recordPage(page).linkInTheMoment('The browsers need to agree', 'The Box Acid Test')).toBeFocused();
+  await expect(recordPage(page).linkInMoment('The browsers need to agree', 'The Box Acid Test')).toBeFocused();
 });
 
 test('an address that names a moment inside a year of two lands on that moment, with the year\'s fold open', async ({page}) => {
   await page.goto('record/#pages-need-to-respond');
   const moment = recordPage(page).moment('Pages need to respond');
 
-  await expect(recordPage(page).titleOfTheMoment('Pages need to respond')).toBeVisible();
+  await expect(recordPage(page).momentTitle('Pages need to respond')).toBeVisible();
   await expect(moment).toBeFocused();
 });

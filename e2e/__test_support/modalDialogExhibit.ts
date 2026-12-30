@@ -13,13 +13,13 @@ export const modalDialogExhibit = (page: Page) => {
   const openedWith = pillSwitch(page, 'Open the dialog with');
   const chosenPill = (way: OpenedWith) => page.getByRole('group', {name: 'Open the dialog with', exact: true})
     .getByRole('radio', {name: way, exact: true, checked: true});
-  const showsTheWay = (way: OpenedWith): Promise<void> => chosenPill(way).waitFor({state: 'attached'});
+  const showsWay = (way: OpenedWith): Promise<void> => chosenPill(way).waitFor({state: 'attached'});
   const deleteCard = exhibit.getByRole('button', {name: 'Delete card', exact: true});
   const littlePage = exhibit.getByRole('region', {name: 'The little page', exact: true});
   const dialog = page.getByRole('dialog', {name: 'Delete this card?', exact: true});
   const cardTwosWords = exhibit.getByText('Card two', {exact: true});
   const open = littlePage.getByRole('button', {name: 'Open', exact: true});
-  const openTheDialogFromTheHTML = async (): Promise<void> => {
+  const openDialogFromHTML = async (): Promise<void> => {
     await deleteCard.focus();
     await page.keyboard.press('Enter');
     await dialog.waitFor();
@@ -32,23 +32,23 @@ export const modalDialogExhibit = (page: Page) => {
     open,
     openWith: async (way: OpenedWith): Promise<void> => {
       await openedWith.choose(way);
-      await showsTheWay(way);
+      await showsWay(way);
     },
-    showsTheWay,
-    tabFromTheLittlePage: async (): Promise<void> => {
+    showsWay,
+    tabFromLittlePage: async (): Promise<void> => {
       await siteFrame(page).hydrated();
       await littlePage.focus();
       await page.keyboard.press('Tab');
     },
-    openTheDialog: async (): Promise<void> => {
+    openDialog: async (): Promise<void> => {
       await siteFrame(page).hydrated();
-      await openTheDialogFromTheHTML();
+      await openDialogFromHTML();
     },
-    openTheDialogFromTheHTML,
+    openDialogFromHTML,
     closeBy: async (way: ClosedBy): Promise<void> => way === 'Escape'
       ? page.keyboard.press('Escape')
       : dialog.getByRole('button', {name: way, exact: true}).press('Enter'),
-    placeInTheWindow: () => browserWindow.placeOf(page, dialog),
+    placeInWindow: () => browserWindow.placeOf(page, dialog),
     underItsButtonOverCardTwo: async (): Promise<boolean> => {
       const [button, shown, words, cardTwosEnd] = [
         await boxOf(deleteCard), await boxOf(dialog), await boxOf(cardTwosWords), await boxOf(open)

@@ -10,7 +10,7 @@ const groupAttached = (page: Page, group: string): Promise<void> =>
   page.getByRole('group', {name: group, exact: true})
     .getByRole('radio').first().waitFor({state: 'attached'});
 
-const chosenWithinAMoment = (page: Page, group: string, name: string): Promise<boolean> =>
+const chosenWithinMoment = (page: Page, group: string, name: string): Promise<boolean> =>
   endsInTime(page.getByRole('group', {name: group, exact: true})
     .getByRole('radio', {name, exact: true, checked: true})
     .waitFor({state: 'attached', timeout: assertionPatience}));
@@ -21,11 +21,11 @@ export const untappablePills = async (page: Page, group: string): Promise<string
   const pills = pillSwitch(page, group);
   const [names, startedOn] = [await pills.names(), await pills.chosen()];
   const unchosen: string[] = names.length < 2 ? ['fewer than two pills'] : [];
-  const eachTapMovesTheChoice = [...names.filter(name => name !== startedOn), startedOn];
+  const tapOrder = [...names.filter(name => name !== startedOn), startedOn];
 
-  for (const name of eachTapMovesTheChoice) {
+  for (const name of tapOrder) {
     await finger.tap(page, pills.wordsOf(name));
-    if (not(await chosenWithinAMoment(page, group, name))) unchosen.push(name);
+    if (not(await chosenWithinMoment(page, group, name))) unchosen.push(name);
   }
   return unchosen;
 };

@@ -16,11 +16,11 @@ export const siteFrame = (page: Page) => {
     header: page.getByRole('banner'),
     railLink,
     pageLinks: nav.getByRole('link'),
-    linkInTheClosedMenu: (name: string): Locator => nav.getByRole('link', {name, exact: true, includeHidden: true}),
+    linkInClosedMenu: (name: string): Locator => nav.getByRole('link', {name, exact: true, includeHidden: true}),
     readyPart: (role: Parameters<Page['getByRole']>[0]): Locator => page.getByRole(role).first(),
     home: nav.getByRole('link', {name: 'Home', exact: true}),
     menu,
-    bringsUpThePages: async (): Promise<void> => {
+    bringsUpPages: async (): Promise<void> => {
       if (not(await menu.isVisible())) return;
       await nav.waitFor({state: 'hidden', timeout: assertionPatience});
       await menu.click();

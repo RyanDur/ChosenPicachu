@@ -65,20 +65,20 @@ test.describe('a keyboard reader', {tag: '@iPhone'}, () => {
     await page.keyboard.press('Enter');
 
     await expect(page).toHaveURL(/\/record\/$/);
-    await expect(site.linkInTheClosedMenu('Record')).toHaveAttribute('aria-current', 'page');
+    await expect(site.linkInClosedMenu('Record')).toHaveAttribute('aria-current', 'page');
     await expect(site.menu).toBeFocused();
     await expect(site.menu).toBeVisible();
   });
 });
 
-const widensPastAPhone = async (page: Page): Promise<void> => {
+const widensPastPhone = async (page: Page): Promise<void> => {
   await page.setViewportSize(devices.iPadUpright.viewport);
   await expect(siteFrame(page).menu).toBeHidden();
   // the browser tells a media query's change in its next rendering step, which a style read doesn't wait for
   await paintWait.twoFrames(page);
 };
 
-const opensTheMenuBeforeTheScript = async (page: Page): Promise<{takesOver: () => void}> => {
+const opensMenuBeforeScript = async (page: Page): Promise<{takesOver: () => void}> => {
   const script = Promise.withResolvers<void>();
   await page.route('**/assets/entry.client-*.js', async route => {
     await script.promise;
@@ -108,10 +108,10 @@ test.describe('a split view widened past a phone', {tag: '@iPadSplitView'}, () =
 
   test('finds the site menu closed once the view is a phone’s width again, though it was opened before the script took over', {tag: '@serverRendered'}, async ({page}) => {
     const site = siteFrame(page);
-    const script = await opensTheMenuBeforeTheScript(page);
+    const script = await opensMenuBeforeScript(page);
     script.takesOver();
     await site.hydrated();
-    await widensPastAPhone(page);
+    await widensPastPhone(page);
 
     await page.setViewportSize(devices.iPadSplitView.viewport);
 
@@ -121,8 +121,8 @@ test.describe('a split view widened past a phone', {tag: '@iPadSplitView'}, () =
 
   test('finds the site menu closed once the view is a phone’s width again, though it was opened and the view widened before the script took over', async ({page}) => {
     const site = siteFrame(page);
-    const script = await opensTheMenuBeforeTheScript(page);
-    await widensPastAPhone(page);
+    const script = await opensMenuBeforeScript(page);
+    await widensPastPhone(page);
     script.takesOver();
     await site.hydrated();
 

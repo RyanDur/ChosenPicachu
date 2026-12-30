@@ -11,16 +11,16 @@ const isWebKitNoise = (message: string): boolean =>
   canceledByLeaving.test(message) || message === loopLeftUndelivered;
 
 // no real site has a name that ends in .test
-const isOnTheStage = (address: string): boolean => /^(localhost|.+\.test)$/.test(new URL(address).hostname);
+const isOnStage = (address: string): boolean => /^(localhost|.+\.test)$/.test(new URL(address).hostname);
 const isAsked = (address: string): boolean => /^(http|ws)s?:/.test(address);
 
 // the portraits' address comes whole from the random-avatar-generator package, in the page and in the users' worker,
 // which can't read the site's settings, so nothing points it at the stage, and the stage refuses it like any other site
 const portraitSite = 'https://avataaars.io/';
 
-export const test = base.extend<{noUncaughtErrors: void; noStubOutlivesTheJourney: void; noLiveAddress: void}>({
+export const test = base.extend<{noUncaughtErrors: void; noStubOutlivesJourney: void; noLiveAddress: void}>({
   // a stub still fetching for the page when the journey ends fails with "Test ended", reported outside any test
-  noStubOutlivesTheJourney: [async ({context}, use) => {
+  noStubOutlivesJourney: [async ({context}, use) => {
     await use();
     await Promise.all([
       context.unrouteAll({behavior: 'ignoreErrors'}),
@@ -41,10 +41,10 @@ export const test = base.extend<{noUncaughtErrors: void; noStubOutlivesTheJourne
   }, {auto: true}],
   noLiveAddress: [async ({context, baseURL}, use) => {
     // the smoke journeys read the published site, where the museums are the real ones
-    if (not(maybe(baseURL).map(isOnTheStage).orElse(false))) return use();
+    if (not(maybe(baseURL).map(isOnStage).orElse(false))) return use();
     const live = new Set<string>();
     const noted = (address: string): void => {
-      if (isAsked(address) && not(isOnTheStage(address)) && not(address.startsWith(portraitSite))) live.add(address);
+      if (isAsked(address) && not(isOnStage(address)) && not(address.startsWith(portraitSite))) live.add(address);
     };
     context.on('request', asked => noted(asked.url()));
     context.on('page', page => page.on('websocket', socket => noted(socket.url())));

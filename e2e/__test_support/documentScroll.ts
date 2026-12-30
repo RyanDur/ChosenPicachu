@@ -13,7 +13,7 @@ const leftBelow = (page: Page): Promise<number> =>
     return scrollHeight - clientHeight - window.scrollY;
   });
 
-const reachesTheFoot = async (page: Page): Promise<void> => {
+const reachesFoot = async (page: Page): Promise<void> => {
   await page.waitForFunction(() => {
     const {scrollHeight, clientHeight} = document.documentElement;
     return scrollHeight - clientHeight - window.scrollY < 1;
@@ -35,7 +35,7 @@ const atRest = async (page: Page): Promise<number> => {
 // fires no event for it, and a reload any sooner finds no place saved and opens at the top
 const restMilliseconds = 400;
 
-const atRestForAMoment = async (page: Page): Promise<number> => {
+const savedPosition = async (page: Page): Promise<number> => {
   await expect(async () => {
     const resting = await y(page);
     const since = Date.now();
@@ -48,5 +48,5 @@ const atRestForAMoment = async (page: Page): Promise<number> => {
 };
 
 export const documentScroll = {
-  atRest, y, leftBelow, leftBeside, reachesTheFoot, atRestForAMoment
+  atRest, y, leftBelow, leftBeside, reachesFoot, savedPosition
 };

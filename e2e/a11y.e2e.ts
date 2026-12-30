@@ -81,7 +81,7 @@ test('a player signs in with Lichess, looks at the reasons to decline a challeng
   });
 
   await test.step('opens the reasons to decline it', async () => {
-    await waitingChallengeList.withAReason(page).click();
+    await waitingChallengeList.offerToDeclineWithReason(page).click();
     await expect(waitingChallengeList.reason(page, 'Not now, maybe later')).toBeVisible();
 
     expect.soft(await violations(page)).toEqual([]);
@@ -104,11 +104,11 @@ test('a player signs in with Lichess, looks at the reasons to decline a challeng
 
 test('a player’s own boards and the anonymous ones have no accessibility violations', async ({page, context}) => {
   await standInLichess.answersFor(context, 'Ryan_D');
-  await chessDashboard.signsInWithAnAnonymousBoard(page);
+  await chessDashboard.signsInWithAnonymousBoard(page);
   await chessDashboard.copiesToTheirBoards(page);
   await expect(chessDashboard.boards(page, 'Your boards')).toHaveCount(1);
   // axe's target-size rule counts a control the press's scroll leaves part-way under the sticky tab bar as too small
-  await wheel.toTheTop(page);
+  await wheel.toTop(page);
   await expect.poll(() => documentScroll.y(page)).toBe(0);
 
   expect(await violations(page)).toEqual([]);
@@ -163,7 +163,7 @@ test('a player signs in to open a game against the computer, with no accessibili
   });
 
   await test.step('signs in, and the game opens', async () => {
-    await playerSeat.openerInTheHeader(page).click();
+    await playerSeat.openerInHeader(page).click();
     await playerSeat.goesOn(page);
     await standInLichess.saysYes(page);
     await expect(chessGame.board(page)).toBeVisible();
@@ -190,7 +190,7 @@ test('the record has no accessibility violations with its folds open', async ({p
   const record = recordPage(page);
   await page.goto('record/');
   await expect(record.lastTimelineStory).toBeVisible();
-  await record.opensTheResearch();
+  await record.opensResearch();
 
   const found = await violations(page);
   for (const story of await record.everyTimelineStory()) {

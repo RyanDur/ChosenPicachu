@@ -11,9 +11,9 @@ export const paintOrderExhibit = (page: Page) => {
   const drawn = (card: Card): Locator => pile.getByRole('listitem').filter({hasText: card});
   return {
     isOnTop: (card: Card) => (): Promise<boolean> =>
-      drawingOverlap.takesAPressWhereAllMeet(drawn(card), pileCards.map(drawn)),
-    takesAPress: (card: Card) => (): Promise<boolean> =>
-      drawingOverlap.takesAPressWhereAllMeet(drawn(card), [drawn(card)]),
+      drawingOverlap.takesPressAtSharedPoint(drawn(card), pileCards.map(drawn)),
+    takesPress: (card: Card) => (): Promise<boolean> =>
+      drawingOverlap.takesPressAtSharedPoint(drawn(card), [drawn(card)]),
     noTwoCardsMeet: async (): Promise<boolean> => {
       const boxes = await drawingOverlap.boxesOnceAllDrawn(pileCards.map(drawn));
       return boxes.length > 0

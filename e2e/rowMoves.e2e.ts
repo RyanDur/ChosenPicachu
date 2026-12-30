@@ -9,13 +9,13 @@ test('a reader of Move a row in the vanilla world drags the bottom row to the to
   const stage = tableWorlds.rowPartInVanilla;
   const table = await tableWorlds.opened(page, stage);
   const rowsHeld = tableWorlds.movedRowsToldLine(page, 'The arrangement the store holds:');
-  await table.bringGripToTheMiddle(5);
-  const rowsBeforeTheGrab = await tableWorlds.rowsAsTold(page, stage);
+  await table.bringGripToMiddle(5);
+  const rowsBeforeGrab = await tableWorlds.rowsAsTold(page, stage);
   const hold = await table.holdRow(5);
 
   await test.step('at the grab, tells where the rows start and how tall they are', async () => {
     await expect.soft(tableWorlds.movedRowsToldLine(page, 'Measured at the grab:'))
-      .toHaveText(`Measured at the grab: ${rowsBeforeTheGrab} The drag takes no more measurements.`);
+      .toHaveText(`Measured at the grab: ${rowsBeforeGrab} The drag takes no more measurements.`);
   });
 
   await test.step('while the row is held, tells the rows in the order it has reached', async () => {

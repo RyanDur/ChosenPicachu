@@ -6,9 +6,9 @@ export const liveTables = {
       page.getByRole('list', {name: 'The path of a trade'}).getByRole('listitem').filter({hasText: name});
     return {
       heldThisHour: (count: number): Locator => page.getByText(`${count} trades in the last hour`, {exact: true}).first(),
-      saysUnderTheTable: (words: RegExp): Locator => page.getByText(words),
-      stepOnThePath: step,
-      newsOnTheStep: (name: string): Locator => step(name).getByRole('paragraph')
+      saysUnderTable: (words: RegExp): Locator => page.getByText(words),
+      stepOnPath: step,
+      newsOnStep: (name: string): Locator => step(name).getByRole('paragraph')
     };
   }
 };

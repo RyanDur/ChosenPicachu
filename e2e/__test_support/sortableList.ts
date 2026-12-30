@@ -13,12 +13,12 @@ import {middleOf} from './middleOf';
 type CarriedItem = {
   readonly carryBackAcross: (neighbor: string) => Promise<void>;
   readonly drop: () => Promise<void>;
-  readonly letGoInTheGap: () => Promise<void>;
-  readonly letGoAwayFromTheList: () => Promise<void>;
+  readonly letGoInGap: () => Promise<void>;
+  readonly letGoAwayFromList: () => Promise<void>;
 };
 
 type PressedItem = {
-  readonly takenOverByTheBrowser: () => Promise<void>;
+  readonly takenOverByBrowser: () => Promise<void>;
 };
 
 export const sortableList = (page: Page) => {
@@ -38,7 +38,7 @@ export const sortableList = (page: Page) => {
   };
   // the middle of a seat is where the list decides whether a carried item has passed it, and engines round it either
   // way
-  const pastTheMiddleOf = async (aimedAt: Locator, from: Point): Promise<Point> => {
+  const pointPastMiddleOf = async (aimedAt: Locator, from: Point): Promise<Point> => {
     const middle = await middleInView(aimedAt);
     const box = await boxOf(aimedAt, 'the list never stood');
     const along = (start: number, size: number, coming: number, center: number): number =>
@@ -47,19 +47,19 @@ export const sortableList = (page: Page) => {
       ? {x: along(box.x, box.width, from.x, middle.x), y: middle.y}
       : {x: middle.x, y: along(box.y, box.height, from.y, middle.y)};
   };
-  const listenForTheDragEnd = (): Promise<void> => page.evaluate(() => {
-    Reflect.set(window, 'heardTheDragEnd', false);
-    document.addEventListener('dragend', () => Reflect.set(window, 'heardTheDragEnd', true), {once: true});
+  const listenForDragEnd = (): Promise<void> => page.evaluate(() => {
+    Reflect.set(window, 'heardDragEnd', false);
+    document.addEventListener('dragend', () => Reflect.set(window, 'heardDragEnd', true), {once: true});
   });
-  const letGoUntilTheDragEnds = async (): Promise<void> => {
+  const letGoAndAwaitDragEnd = async (): Promise<void> => {
     await page.mouse.up();
-    await page.waitForFunction(() => Reflect.get(window, 'heardTheDragEnd') === true, undefined,
+    await page.waitForFunction(() => Reflect.get(window, 'heardDragEnd') === true, undefined,
       {timeout: assertionPatience});
   };
   const carryAcross = async (item: string, neighbor: string): Promise<void> => {
     const from = await middleInView(await pressable(gripFor(item)));
-    const past = await pastTheMiddleOf(seatOf(neighbor), from);
-    await listenForTheDragEnd();
+    const past = await pointPastMiddleOf(seatOf(neighbor), from);
+    await listenForDragEnd();
     await carryToNewOrder(page, from, past, () => items.allInnerTexts());
   };
   return {
@@ -71,10 +71,10 @@ export const sortableList = (page: Page) => {
     heard: page.getByRole('status', {name: 'What a screen reader hears', exact: true}),
     wordsDropped: (): Promise<unknown> => dragReadings.drop.words(list),
     atRest: (): Promise<boolean> => dragReadings.itemsAtRest(list),
-    focusTheGripOf: async (item: string): Promise<void> => {
+    focusGripOf: async (item: string): Promise<void> => {
       await (await pressable(gripFor(item))).focus();
     },
-    pressBesideAGripAndDropOnItsNeighbor: async (): Promise<void> => {
+    pressBesideGripAndDrop: async (): Promise<void> => {
       const grip = await pressable(items.first().getByRole('button', {name: /^grip for/, disabled: false}));
       const box = await boxOf(grip, 'the grip never stood');
       await grip.dragTo(items.nth(1),
@@ -88,57 +88,57 @@ export const sortableList = (page: Page) => {
       await page.mouse.move(to.x, to.y, {steps: 12});
       await page.mouse.up();
     },
-    letGoTheMomentItCrosses: async (item: string, neighbor: string): Promise<void> => {
+    letGoAsItCrosses: async (item: string, neighbor: string): Promise<void> => {
       await carryAcross(item, neighbor);
-      await letGoUntilTheDragEnds();
+      await letGoAndAwaitDragEnd();
     },
     carry: async (item: string, onto: string): Promise<CarriedItem> => {
       const from = await middleInView(await pressable(gripFor(item)));
-      const to = await pastTheMiddleOf(seatOf(onto), from);
-      await listenForTheDragEnd();
+      const to = await pointPastMiddleOf(seatOf(onto), from);
+      await listenForDragEnd();
       await dragReadings.drop.listenFor(list);
       await carryByPointer(page, from, to);
       // CI's WebKit log showed that when the list makes room as we hover, and so puts an element under the pointer, a
       // move onto it fires dragenter and no dragover. The nudges go across the carry, not along it: along it, an aim
       // that lands a pixel inside the edge of the item's letter crosses that edge on every nudge, and each crossing is
       // a dragenter again.
-      const acrossTheCarry = (nudge: number): Point =>
+      const carryPoint = (nudge: number): Point =>
         Math.abs(to.x - from.x) > Math.abs(to.y - from.y) ? {x: to.x, y: to.y + nudge} : {x: to.x + nudge, y: to.y};
-      await nudgeToDragover(page, list, 'within', [1, 0, 1, 0, 1, 0, 1, 0].map(acrossTheCarry));
-      let pointer = acrossTheCarry(1);
+      await nudgeToDragover(page, list, 'within', [1, 0, 1, 0, 1, 0, 1, 0].map(carryPoint));
+      let pointer = carryPoint(1);
       return {
         carryBackAcross: async (neighbor: string): Promise<void> => {
-          const past = await pastTheMiddleOf(seatOf(neighbor), pointer);
+          const past = await pointPastMiddleOf(seatOf(neighbor), pointer);
           await page.mouse.move(past.x, past.y, {steps: 12});
           pointer = past;
         },
-        drop: letGoUntilTheDragEnds,
-        letGoInTheGap: async (): Promise<void> => {
+        drop: letGoAndAwaitDragEnd,
+        letGoInGap: async (): Promise<void> => {
           const first = await boxOf(items.first(), 'the first item never stood');
           const second = await boxOf(items.nth(1), 'the second item never stood');
           const gap = {x: (first.x + first.width + second.x) / 2, y: first.y + first.height / 2};
           await page.mouse.move(gap.x, gap.y, {steps: 12});
           await nudgeToDragover(page, list, 'at itself',
             [0, 1, 0, 1, 0, 1, 0, 1].map(nudge => ({x: gap.x, y: gap.y + nudge})));
-          await letGoUntilTheDragEnds();
+          await letGoAndAwaitDragEnd();
         },
-        letGoAwayFromTheList: async (): Promise<void> => {
+        letGoAwayFromList: async (): Promise<void> => {
           const box = await boxOf(list, 'the list never stood');
           const listBottom = box.y + box.height;
           const roomAbove = box.y;
           const roomBelow = maybe(page.viewportSize()).map(({height}) => height).orElse(listBottom) - listBottom;
-          const middleOfTheWiderRoom = roomBelow > roomAbove ? listBottom + roomBelow / 2 : roomAbove / 2;
-          await page.mouse.move(pointer.x, middleOfTheWiderRoom, {steps: 12});
-          await letGoUntilTheDragEnds();
+          const widerRoomMiddle = roomBelow > roomAbove ? listBottom + roomBelow / 2 : roomAbove / 2;
+          await page.mouse.move(pointer.x, widerRoomMiddle, {steps: 12});
+          await letGoAndAwaitDragEnd();
         }
       };
     },
-    fingerOnTheGrip: async (item: string): Promise<PressedItem> => {
+    fingerOnGrip: async (item: string): Promise<PressedItem> => {
       const devtools = await page.context().newCDPSession(page);
       const pressed = await middleInView(await pressable(gripFor(item)));
       await devtools.send('Input.dispatchTouchEvent', {type: 'touchStart', touchPoints: [pressed]});
       return {
-        takenOverByTheBrowser: async (): Promise<void> => {
+        takenOverByBrowser: async (): Promise<void> => {
           await devtools.send('Input.dispatchTouchEvent', {type: 'touchCancel', touchPoints: []});
         }
       };

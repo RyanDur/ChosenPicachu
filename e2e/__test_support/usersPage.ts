@@ -21,11 +21,11 @@ export const usersPage = (page: Page) => {
   const candidates = page.getByRole('region', {name: 'User Candidates'});
   const columns = candidates.getByRole('columnheader');
   const firstRowActions = page.getByRole('button', {name: /^Actions for /}).first();
-  const lastRowButOneName = names.nth(-2);
-  const lastRowButOneActions = page.getByRole('button', {name: /^Actions for /}).nth(-2);
+  const secondLastRowName = names.nth(-2);
+  const secondLastRowActions = page.getByRole('button', {name: /^Actions for /}).nth(-2);
   const firstRowMenu = async (): Promise<Locator> =>
     page.getByLabel(`${await firstRowActions.getAttribute('aria-label')}, chosen`);
-  const viewInTheFirstRowsActions = async (): Promise<Locator> =>
+  const viewInFirstRowActions = async (): Promise<Locator> =>
     (await firstRowMenu()).getByRole('link', {name: 'View'});
   const homeState = home.getByLabel(/^State/);
   const addButton = form.getByRole('button', {name: 'Add'});
@@ -46,7 +46,7 @@ export const usersPage = (page: Page) => {
   return {
     people: page.getByRole('table'),
     names,
-    firstInTheRoster: names.first(),
+    firstInRoster: names.first(),
     opens: async (): Promise<void> => {
       await page.goto('users/');
       await names.first().waitFor({timeout: arrivalPatience});
@@ -54,29 +54,29 @@ export const usersPage = (page: Page) => {
     roster: dragSortTable(page, candidates),
     firstRowActions,
     firstRowMenu,
-    opensTheLastRowButOnesActionsAtTheFoot: async (): Promise<string> => {
-      const name = await lastRowButOneName.innerText();
+    opensSecondLastRowActionsAtFoot: async (): Promise<string> => {
+      const name = await secondLastRowName.innerText();
       await page.keyboard.press('End');
-      await documentScroll.reachesTheFoot(page);
-      await lastRowButOneActions.click();
+      await documentScroll.reachesFoot(page);
+      await secondLastRowActions.click();
       return name;
     },
-    cloneInTheOpenActions: page.getByRole('link', {name: 'Clone'}).filter({visible: true}),
-    opensTheFirstRowsActionsByKeyboard: (): Promise<void> => firstRowActions.press('Enter'),
-    opensTheFirstRowsActions: (): Promise<void> => firstRowActions.click(),
-    followsViewByKeyboard: async (): Promise<void> => (await viewInTheFirstRowsActions()).press('Enter'),
-    followsViewInANewTab: async (): Promise<void> =>
-      (await viewInTheFirstRowsActions()).click({modifiers: ['ControlOrMeta']}),
+    cloneInOpenActions: page.getByRole('link', {name: 'Clone'}).filter({visible: true}),
+    opensFirstRowActionsByKeyboard: (): Promise<void> => firstRowActions.press('Enter'),
+    opensFirstRowActions: (): Promise<void> => firstRowActions.click(),
+    followsViewByKeyboard: async (): Promise<void> => (await viewInFirstRowActions()).press('Enter'),
+    followsViewInNewTab: async (): Promise<void> =>
+      (await viewInFirstRowActions()).click({modifiers: ['ControlOrMeta']}),
     shownName: async (): Promise<string> =>
       `${await form.getByLabel('First Name').inputValue()} ${await form.getByLabel('Last Name').inputValue()}`,
     homeState,
-    tapTheHomeStateAt: async (end: 'start' | 'end'): Promise<void> => {
+    tapHomeStateAt: async (end: 'start' | 'end'): Promise<void> => {
       await homeState.scrollIntoViewIfNeeded();
       const box = await boxOf(homeState, 'the home address has no State choice');
       await page.touchscreen.tap(end === 'start' ? box.x + 4 : box.x + box.width - 4, box.y + box.height / 2);
     },
     lastColumn: columns.last(),
-    pointAtTheRoster: async (): Promise<void> => columns.first().hover(),
+    pointAtRoster: async (): Promise<void> => columns.first().hover(),
     scrollSideways: async (): Promise<void> => page.mouse.wheel(3000, 0),
     rowOf,
     befriends: async (person: Person, friend: string): Promise<void> => {

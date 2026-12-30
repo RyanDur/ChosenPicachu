@@ -9,12 +9,12 @@ test('a reader adds a person to the roster, corrects them, and still finds them 
   await site.hydrated();
 
   await test.step('chooses Users from the site’s pages, and finds people there', async () => {
-    await site.bringsUpThePages();
+    await site.bringsUpPages();
     await site.railLink('Users').click();
 
     await expect(page).toHaveURL(/\/users\//);
     await expect(site.title).toHaveText('Users');
-    await expect(users.firstInTheRoster).toBeVisible({timeout: arrivalPatience});
+    await expect(users.firstInRoster).toBeVisible({timeout: arrivalPatience});
   });
 
   await test.step('adds Ada, and the form empties for the next person', async () => {
@@ -25,7 +25,7 @@ test('a reader adds a person to the roster, corrects them, and still finds them 
   });
 
   const friend = await test.step('gives Ada a friend from the roster', async () => {
-    const chosen = await users.firstInTheRoster.innerText();
+    const chosen = await users.firstInRoster.innerText();
     await users.befriends(adaLovelace, chosen);
 
     await expect(users.friendsOf(adaLovelace)).toHaveText([chosen]);
@@ -51,11 +51,11 @@ test('a reader adds a person to the roster, corrects them, and still finds them 
   });
 
   await test.step('goes to Home, comes back, and finds Ada with her new city and her friend', async () => {
-    await site.bringsUpThePages();
+    await site.bringsUpPages();
     await site.railLink('Home').click();
     await expect(page).toHaveURL(/\/ChosenPicachu\/$/);
     await expect(users.people).toBeHidden();
-    await site.bringsUpThePages();
+    await site.bringsUpPages();
     await site.railLink('Users').click();
 
     await expect(users.rowOf(adaLovelace)).toContainText('Marylebone', {timeout: arrivalPatience});
@@ -66,6 +66,6 @@ test('a reader adds a person to the roster, corrects them, and still finds them 
     await users.chooses('Remove', adaLovelace);
 
     await expect(users.rowOf(adaLovelace)).toBeHidden();
-    await expect(users.firstInTheRoster).toBeVisible();
+    await expect(users.firstInRoster).toBeVisible();
   });
 });

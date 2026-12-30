@@ -12,13 +12,13 @@ test('a reader of the still table in Vanilla meets the frame once it has applied
   const assembly = await vanilla.assemblyHeld();
   await page.goto('demos/tables/the-still-table/?demos-world=vanilla&demos-numbers=set-2');
   await siteFrame(page).hydrated();
-  await expect(vanilla.drawnInThePage).toBeVisible();
+  await expect(vanilla.pageTable).toBeVisible();
 
   assembly.letGo();
 
   await expect(vanilla.thisHour).toHaveText(secondSet);
   await expect(vanilla.shown).toBeVisible();
-  await expect(vanilla.drawnInThePage).toHaveCount(0);
+  await expect(vanilla.pageTable).toHaveCount(0);
 });
 
 test('a reader of the still table in Vanilla keeps the numbers and the pressed cell they chose when another window tells the frame other choices, and when they reload the frame, with no wait to run out', async ({page}) => {
@@ -28,22 +28,22 @@ test('a reader of the still table in Vanilla keeps the numbers and the pressed c
   await vanilla.showOtherNumbers();
   await expect(vanilla.thisHour).toHaveText(secondSet);
   await vanilla.numberAt('last 5 minutes', 'vwap').click();
-  const vwapInTheSecondSet = 'A screen reader says: last 5 minutes, vwap, $97,421.37';
-  await expect(vanilla.spokenLine).toHaveText(vwapInTheSecondSet);
+  const vwapInSecondSet = 'A screen reader says: last 5 minutes, vwap, $97,421.37';
+  await expect(vanilla.spokenLine).toHaveText(vwapInSecondSet);
 
   await test.step('another window tells the frame the third set', async () => {
     await secondWindow(page).tells(vanilla.shown, {widths: 'dealt', numbers: 'set-3'});
 
     await expect.soft(vanilla.thisHour).toHaveText(secondSet);
-    await expect.soft(vanilla.spokenLine).toHaveText(vwapInTheSecondSet);
+    await expect.soft(vanilla.spokenLine).toHaveText(vwapInSecondSet);
   });
 
   await test.step('the frame is reloaded', async () => {
-    await vanilla.reloadsTheFrame();
+    await vanilla.reloadsFrame();
 
     await expect(vanilla.thisHour).toHaveText(secondSet);
-    await expect(vanilla.drawnInThePage).toHaveCount(0);
-    await expect(vanilla.spokenLine).toHaveText(vwapInTheSecondSet);
+    await expect(vanilla.pageTable).toHaveCount(0);
+    await expect(vanilla.spokenLine).toHaveText(vwapInSecondSet);
     await vanilla.section.focus();
     await page.keyboard.press('Tab');
     await expect(vanilla.numberAt('last 5 minutes', 'vwap')).toBeFocused();
@@ -119,9 +119,9 @@ for (const [world, build] of [['react', 'React'], ['vanilla', 'Vanilla']] as con
   });
 }
 
-const pressedAnotherAfterChangingTheNumbers = async (page: Page) => {
+const pressesAnotherAfterChange = async (page: Page) => {
   const still = stillTables.vanilla(page);
-  await still.followsALinkToANumber('five-minutes,vwap');
+  await still.followsLinkToNumber('five-minutes,vwap');
   await still.showOtherNumbers();
   await expect(still.spokenLine).toHaveText('A screen reader says: last 5 minutes, vwap, $97,421.37');
   await still.numberAt('this hour', 'trades').click();
@@ -131,7 +131,7 @@ const pressedAnotherAfterChangingTheNumbers = async (page: Page) => {
 
 test('a reader of the still table in Vanilla who goes Back to an earlier number moves on from it with the arrow keys', {tag: '@firefox'},
   async ({page}) => {
-    const still = await pressedAnotherAfterChangingTheNumbers(page);
+    const still = await pressesAnotherAfterChange(page);
 
     await page.goBack();
     await expect(still.spokenLine).toHaveText(vwapSaid);
@@ -158,7 +158,7 @@ test('a reader of the still table in Vanilla who goes Back to before they presse
 
 test('a reader who has left the still table in Vanilla for a control outside it stays on that control on Back', {tag: '@firefox'},
   async ({page}) => {
-    const still = await pressedAnotherAfterChangingTheNumbers(page);
+    const still = await pressesAnotherAfterChange(page);
     await still.otherNumbers.focus();
 
     await page.goBack();

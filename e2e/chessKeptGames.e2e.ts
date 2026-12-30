@@ -6,7 +6,7 @@ import {
 
 test('the first move leaves the focus on its square, and a second is played from the keyboard', {tag: '@webkit'}, async ({page}) => {
   await chessDashboard.opens(page);
-  await chessDashboard.startsAGame(page);
+  await chessDashboard.startsGame(page);
   await chessGame.whiteOpens(page);
   await expect(chessGame.square(page, 'e4')).toBeFocused();
 
@@ -40,9 +40,9 @@ test('a game open in two tabs follows the moves made in each', async ({page, con
   await expect(chessGame.piece(otherTab, 'f3, white knight')).toBeVisible();
 });
 
-const askedWhatThePawnBecomes = async (page: Page, context: BrowserContext): Promise<Page> => {
+const asksWhatPawnBecomes = async (page: Page, context: BrowserContext): Promise<Page> => {
   await openChessGame(page);
-  await chessGame.whiteReachesTheLastRow(page);
+  await chessGame.whiteReachesLastRow(page);
   await expect(chessGame.promotion(page)).toBeVisible();
   const otherTab = await context.newPage();
   await otherTab.goto(page.url());
@@ -51,7 +51,7 @@ const askedWhatThePawnBecomes = async (page: Page, context: BrowserContext): Pro
 };
 
 test('the question of what a pawn becomes closes when another tab plays instead', async ({page, context}) => {
-  const otherTab = await askedWhatThePawnBecomes(page, context);
+  const otherTab = await asksWhatPawnBecomes(page, context);
 
   await chessGame.presses(otherTab, 'd2', 'd4');
 

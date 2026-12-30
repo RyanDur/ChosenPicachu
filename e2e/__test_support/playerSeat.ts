@@ -38,7 +38,7 @@ const signsOut = async (page: Page): Promise<void> => {
 
 export const playerSeat = {
   opener,
-  openerInTheHeader: (page: Page): Locator => page.getByRole('banner').getByRole('button', {name: 'Sign in'}),
+  openerInHeader: (page: Page): Locator => page.getByRole('banner').getByRole('button', {name: 'Sign in'}),
   account,
   signOutButton,
   dialog,

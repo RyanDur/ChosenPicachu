@@ -19,7 +19,7 @@ for (const stage of tableWorlds.stages) {
     });
 
     await test.step('a drag says nothing on the way, and its share once when it lands, even as the focus leaves or stays on another handle', async () => {
-      await table.listenToTheMoveReport();
+      await table.listenToMoveReport();
       const before = await table.announcedShare('lookback');
       const {width} = await table.drawnWidths('lookback', 'trades');
       const hold = await table.holdHandle('lookback');
@@ -89,7 +89,7 @@ for (const stage of tableWorlds.stages) {
     const vwap = table.resizeHandle('vwap');
 
     await test.step('a handle pressed and let go, or dragged away and back, says nothing until a key moves it', async () => {
-      await table.listenToTheMoveReport();
+      await table.listenToMoveReport();
       const pressed = await table.holdHandle('vwap');
       await pressed.letGo();
       const carried = await table.holdHandle('vwap');
@@ -162,7 +162,7 @@ test('a keyboard in vanilla resizes columns by two points a press, and says each
     const lookback = await table.announcedShare('lookback');
     const neighbor = await table.announcedShare('trades');
     const {width, neighborWidth} = await table.drawnWidths('lookback', 'trades');
-    await table.listenToTheMoveReport();
+    await table.listenToMoveReport();
 
     await page.keyboard.press('ArrowRight');
 
@@ -184,7 +184,7 @@ test('a keyboard in vanilla resizes columns by two points a press, and says each
     await table.focusHandle('vwap');
     const vwap = await table.announcedShare('vwap');
     const {width} = await table.drawnWidths('vwap', 'change');
-    await table.listenToTheMoveReport();
+    await table.listenToMoveReport();
 
     await page.keyboard.down('ArrowRight');
     await page.keyboard.down('ArrowRight');
@@ -199,7 +199,7 @@ test('a keyboard in vanilla resizes columns by two points a press, and says each
   await test.step('an arrow still held as the focus leaves says the share then', async () => {
     await table.focusHandle('lookback');
     const lookback = await table.announcedShare('lookback');
-    await table.listenToTheMoveReport();
+    await table.listenToMoveReport();
 
     await page.keyboard.down('ArrowRight');
     await page.keyboard.press('Tab');

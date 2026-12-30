@@ -21,8 +21,8 @@ export const topLayerExhibit = (page: Page) => {
     open: exhibit.getByRole('button', {name: 'Open', exact: true}),
     nineThousand: exhibit.getByRole('checkbox', {name: /Give card one z-index: 9999\.$/}),
     nineThousandWords: exhibit.getByText(/^Curious whether a z-index changes any of this\?/),
-    bringsCardOneToTheMiddleOfTheWindow: (): Promise<void> => wheel.away(page, {
-      points: () => browserWindow.pointsInsideTheEdgeOf(page, exhibit),
+    centersCardOne: (): Promise<void> => wheel.away(page, {
+      points: () => browserWindow.pointsInsideEdgeOf(page, exhibit),
       stillToScroll: async () => {
         const {y, height} = await boxOf(cardOne);
         return y + height / 2 - browserWindow.heightOf(page) / 2;
@@ -32,8 +32,8 @@ export const topLayerExhibit = (page: Page) => {
       const [shown, card] = [await boxOf(list), await boxOf(cardOne)];
       return shown.y < card.y + card.height && card.y < shown.y + shown.height;
     },
-    placeInTheWindow: () => browserWindow.placeOf(page, list),
-    placeTheList: async (place: Place): Promise<void> => {
+    placeInWindow: () => browserWindow.placeOf(page, list),
+    placeList: async (place: Place): Promise<void> => {
       await places.choose(place);
       await places.pill(place).and(page.getByRole('radio', {checked: true}))
         .waitFor({state: 'attached'});

@@ -28,7 +28,7 @@ const meet = (boxes: Box[]): boolean => {
   return width > 0 && height > 0;
 };
 
-const middleOfTheOverlap = (boxes: Box[]): Point => {
+const overlapMiddle = (boxes: Box[]): Point => {
   if (not(meet(boxes))) throw new Error('the boxes never meet');
   return middleOf(overlapOf(boxes));
 };
@@ -39,10 +39,10 @@ const boxesOnceAllDrawn = async (drawn: Locator[]): Promise<Box[]> => {
   return found.length === drawn.length ? found : [];
 };
 
-const beforeThePollGivesUp = (): number => Date.now() + assertionPatience - pressPatienceMilliseconds;
+const pollDeadline = (): number => Date.now() + assertionPatience - pressPatienceMilliseconds;
 
 const meetingPoint = async (
-  pressed: Locator, meeting: Locator[], giveUpAt = beforeThePollGivesUp()
+  pressed: Locator, meeting: Locator[], giveUpAt = pollDeadline()
 ): Promise<Point | 'not drawn yet'> => {
   const [on, ...boxes] = await boxesOnceAllDrawn([pressed, ...meeting]);
   if (boxes.length === 0) return 'not drawn yet';
@@ -50,7 +50,7 @@ const meetingPoint = async (
     await paintWait.twoFrames(pressed.page());
     return meetingPoint(pressed, meeting, giveUpAt);
   }
-  const middle = middleOfTheOverlap(boxes);
+  const middle = overlapMiddle(boxes);
   return {x: middle.x - on.x, y: middle.y - on.y};
 };
 
@@ -59,7 +59,7 @@ const landsOn = (pressed: Locator, position: Point): Promise<boolean> =>
 
 // a trial click that something covers scrolls and tries again, which can slide the target out from under it; it
 // leaves a box that is only partly in view where it is, so its first try can press below the window
-const takesAPressWhereAllMeet = async (
+const takesPressAtSharedPoint = async (
   pressed: Locator, meeting: Locator[], centered = pressed
 ): Promise<boolean> => {
   await siteFrame(pressed.page()).hydrated();
@@ -70,14 +70,14 @@ const takesAPressWhereAllMeet = async (
   return after !== 'not drawn yet' && Math.abs(after.x - position.x) <= 1 && Math.abs(after.y - position.y) <= 1;
 };
 
-const takesAPressWhereTheyMeet = (drawing: Locator, pressed: OverlappedBox): Promise<boolean> => {
+const takesPressAtOverlap = (drawing: Locator, pressed: OverlappedBox): Promise<boolean> => {
   const drawn: Record<OverlappedBox, Locator> = {
     'the list': drawing.getByRole('list'),
     'card B': drawing.getByText('Card B · z-index: 1', {exact: true})
   };
-  return takesAPressWhereAllMeet(drawn[pressed], Object.values(drawn));
+  return takesPressAtSharedPoint(drawn[pressed], Object.values(drawn));
 };
 
 export const drawingOverlap = {
-  boxesOnceAllDrawn, meet, middleOf: middleOfTheOverlap, takesAPressWhereAllMeet, takesAPressWhereTheyMeet
+  boxesOnceAllDrawn, meet, middleOf: overlapMiddle, takesPressAtSharedPoint, takesPressAtOverlap
 };

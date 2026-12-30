@@ -10,8 +10,8 @@ export const nestedContextExhibit = (page: Page) => {
   const steps = pillSwitch(page, 'Step');
   return {
     stepsTo: (step: NestingStep): Promise<void> => steps.choose(step),
-    takesAPressWhereTheyMeet: (pressed: OverlappedBox) => (): Promise<boolean> =>
-      drawingOverlap.takesAPressWhereTheyMeet(drawing, pressed),
+    takesPressAtOverlap: (pressed: OverlappedBox) => (): Promise<boolean> =>
+      drawingOverlap.takesPressAtOverlap(drawing, pressed),
     verdict: exhibit.getByRole('status', {name: 'what the browser drew'})
   };
 };

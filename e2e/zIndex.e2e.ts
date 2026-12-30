@@ -58,7 +58,7 @@ test('pressing a line’s arrow in the tab’s pile by keyboard moves the line o
 test('reloading the tab’s pile after moving a line still says where the line landed, in the order the address keeps', async ({page}) => {
   const pile = pileExhibit(page);
   await page.goto('demos/z-index/?demos-pile=overlap');
-  await pile.movesTheLineOf('Third', 'up');
+  await pile.movesLineOf('Third', 'up');
   await expect(page).toHaveURL(/[?&]demos-lines=/);
 
   await page.reload();
@@ -67,7 +67,7 @@ test('reloading the tab’s pile after moving a line still says where the line l
   await expect(pile.verdict).toHaveText('Third’s line is now second of three. Second is on top. It comes last in the code.');
 });
 
-const givenAZIndexLandsOnTop = async (page: Page, giving: () => Promise<void>, given: Card): Promise<void> => {
+const landsOnTopWithZIndex = async (page: Page, giving: () => Promise<void>, given: Card): Promise<void> => {
   const pile = pileExhibit(page);
   await page.goto('demos/z-index/');
   await pile.stepsTo('4 · Z-index');
@@ -79,7 +79,7 @@ const givenAZIndexLandsOnTop = async (page: Page, giving: () => Promise<void>, g
 };
 
 test('First given a z-index by a pointer comes to the top of the tab’s pile, and the page says why', ({page}) =>
-  givenAZIndexLandsOnTop(page, () => pileExhibit(page).givesAZIndexTo('First'), 'First'));
+  landsOnTopWithZIndex(page, () => pileExhibit(page).givesZIndexTo('First'), 'First'));
 
 test('First raised while part one’s pile is spread covers no other card, so the raise changes nothing the reader sees', async ({page}) => {
   await page.goto(partOne);
@@ -90,9 +90,9 @@ test('First raised while part one’s pile is spread covers no other card, so th
 
   await expect(page).toHaveURL(/\?demos-pile-cards=expanded&demos-raised=first$/);
   await expect.poll(pile.noTwoCardsMeet).toBe(true);
-  await expect.poll(pile.takesAPress('First')).toBe(true);
-  await expect.poll(pile.takesAPress('Second')).toBe(true);
-  await expect.poll(pile.takesAPress('Third')).toBe(true);
+  await expect.poll(pile.takesPress('First')).toBe(true);
+  await expect.poll(pile.takesPress('Second')).toBe(true);
+  await expect.poll(pile.takesPress('Third')).toBe(true);
 });
 
 test('Second raised while part one’s pile is spread comes down on top when it is collapsed', async ({page}) => {

@@ -9,11 +9,11 @@ test('the menu built as a popover opens in the middle of the window and stays th
   const menu = anchoredMenuExhibit(page);
   await page.goto(address);
   await menu.open();
-  await expect.poll(menu.placeInTheWindow).toEqual({down: 'middle', across: 'middle'});
+  await expect.poll(menu.placeInWindow).toEqual({down: 'middle', across: 'middle'});
 
-  await menu.wheelsDownTheLittlePage(80);
+  await menu.wheelsDownLittlePage(80);
 
-  await expect.poll(menu.placeInTheWindow).toEqual({down: 'middle', across: 'middle'});
+  await expect.poll(menu.placeInWindow).toEqual({down: 'middle', across: 'middle'});
 });
 
 test('the menu anchored to its button opens below the button and follows it when the little page scrolls', async ({page}) => {
@@ -23,7 +23,7 @@ test('the menu anchored to its button opens below the button and follows it when
   await menu.open();
   await expect.poll(menu.listTopOffItsButton).toBeLessThanOrEqual(1);
 
-  await menu.wheelsDownTheLittlePage(80);
+  await menu.wheelsDownLittlePage(80);
 
   await expect.poll(menu.listTopOffItsButton).toBeLessThanOrEqual(1);
 });
@@ -44,9 +44,9 @@ test.describe('the anchored menu leaves with its button', () => {
     await page.goto(`${address}?demos-menu=anchor`);
     await menu.open();
 
-    await menu.wheelsSortByOutOfTheLittlePage();
+    await menu.wheelsSortByAway();
     await expect(menu.list).toBeHidden();
-    await menu.wheelsSortByBackIntoTheLittlePage();
+    await menu.wheelsSortByBack();
 
     await expect(menu.list).toBeHidden();
   });
@@ -56,7 +56,7 @@ test.describe('the anchored menu leaves with its button', () => {
     await page.goto(`${address}?demos-menu=anchor&demos-parts=hidden`);
     await menu.open();
 
-    await menu.wheelsSortByUnderTheBarsAbove();
+    await menu.wheelsSortByUnderBarsAbove();
 
     await expect(menu.list).toBeHidden();
   });
@@ -65,7 +65,7 @@ test.describe('the anchored menu leaves with its button', () => {
     const menu = anchoredMenuExhibit(page);
     await page.goto(`${address}?demos-menu=anchor`);
 
-    await menu.opensWithAStripOfSortByBesideTheBars();
+    await menu.opensByVisibleStrip();
 
     await expect(menu.list).toBeVisible();
   });
@@ -74,10 +74,10 @@ test.describe('the anchored menu leaves with its button', () => {
 test('a menu opened near the bottom of what the reader sees opens above its button, and is gone once its button goes under the site’s bars', {tag: ['@phoneSideways', '@iPhone', '@iPadUpright', '@desktop']}, async ({page}) => {
   const menu = anchoredMenuExhibit(page);
   await page.goto(`${address}?demos-menu=second-placement`);
-  await menu.openNearTheBottomOfTheView();
+  await menu.openNearBottomOfView();
   await expect.poll(menu.listBottomOffItsButton).toBeLessThanOrEqual(1);
 
-  await menu.wheelsSortByUnderTheSiteBars();
+  await menu.wheelsSortByUnderSiteBars();
 
   await expect(menu.list).toBeHidden();
 });
@@ -86,10 +86,10 @@ test('a menu opened in a desktop window made narrower, whose bars reach further,
   const menu = anchoredMenuExhibit(page);
   await page.goto(`${address}?demos-menu=anchor`);
   await menu.openWithRoomBelow();
-  await menu.resizesTheWindowTo({width: 1000, height: 900});
+  await menu.resizesWindowTo({width: 1000, height: 900});
   await expect(menu.list).toBeVisible();
 
-  await menu.wheelsSortByUnderTheSiteBars();
+  await menu.wheelsSortByUnderSiteBars();
 
   await expect(menu.list).toBeHidden();
 });
@@ -98,9 +98,9 @@ test('resizing the window after hiding the parts closes the open menu throws no 
   const menu = anchoredMenuExhibit(page);
   await page.goto(`${address}?demos-menu=anchor`);
   await menu.open();
-  await partsPanel(page).hideThePartsByKey();
+  await partsPanel(page).hidePartsByKey();
 
-  await menu.resizesTheWindowTo({width: 1000, height: 900});
+  await menu.resizesWindowTo({width: 1000, height: 900});
 
   await expect(menu.list).toBeHidden();
 });

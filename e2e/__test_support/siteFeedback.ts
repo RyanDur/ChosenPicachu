@@ -15,12 +15,12 @@ export const siteFeedback = (page: Page) => {
   const onGitHub = (told: Locator): Locator => told.getByRole('link', {name: 'Read it on GitHub'});
   const send = dialog.getByRole('button', {name: 'Send'});
   const sendOrCancel = dialog.getByRole('group', {name: 'Send or cancel'});
-  const scrollsToTheFoot = (): Promise<void> => wheel.away(page, {
+  const scrollsToFoot = (): Promise<void> => wheel.away(page, {
     points: () => dialog.hover(),
     stillToScroll: async () => await footOf(sendOrCancel) - await footOf(dialog)
   });
   return {
-    scrollsToTheFoot,
+    scrollsToFoot,
     open,
     dialog,
     words: dialog.getByRole('textbox', {name: 'What did you find?'}),

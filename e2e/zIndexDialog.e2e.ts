@@ -3,7 +3,7 @@ import {test} from './__test_support/journey';
 import {modalDialogExhibit, tabKey} from './__test_support';
 
 const address = 'demos/z-index/a-modal-with-the-dialog-element/';
-const middleOfTheWindow = {down: 'middle', across: 'middle'};
+const windowMiddle = {down: 'middle', across: 'middle'};
 
 const tabsWithoutReachingOpen = async (page: Page): Promise<void> => {
   const exhibit = modalDialogExhibit(page);
@@ -23,15 +23,15 @@ test.describe('with script turned off', {tag: '@serverRendered'}, () => {
     const exhibit = modalDialogExhibit(page);
     await page.goto(address);
 
-    await exhibit.openTheDialogFromTheHTML();
+    await exhibit.openDialogFromHTML();
 
-    await expect.poll(exhibit.placeInTheWindow).toEqual(middleOfTheWindow);
+    await expect.poll(exhibit.placeInWindow).toEqual(windowMiddle);
   });
 
   test('a modal opened from the HTML alone keeps Tab from Open, on the page behind it', async ({page}) => {
     const exhibit = modalDialogExhibit(page);
     await page.goto(address);
-    await exhibit.openTheDialogFromTheHTML();
+    await exhibit.openDialogFromHTML();
 
     await tabsWithoutReachingOpen(page);
   });
@@ -41,7 +41,7 @@ test('the Tab key goes from the little page to Delete card', {tag: '@webkit'}, a
   const exhibit = modalDialogExhibit(page);
   await page.goto(address);
 
-  await exhibit.tabFromTheLittlePage();
+  await exhibit.tabFromLittlePage();
 
   await expect(exhibit.deleteCard).toBeFocused();
 });
@@ -50,7 +50,7 @@ test('a dialog opened with show() lets the Tab key go on past its buttons to Ope
   const exhibit = modalDialogExhibit(page);
   await page.goto(address);
   await exhibit.openWith('show()');
-  await exhibit.openTheDialog();
+  await exhibit.openDialog();
 
   await page.keyboard.press('Tab');
   await expect(exhibit.confirm).toBeFocused();
@@ -62,7 +62,7 @@ test('a dialog opened with show() lets the Tab key go on past its buttons to Ope
 test('a dialog opened with show-modal closes on Cancel', async ({page}) => {
   const exhibit = modalDialogExhibit(page);
   await page.goto(address);
-  await exhibit.openTheDialog();
+  await exhibit.openDialog();
 
   await exhibit.closeBy('Cancel');
 
@@ -72,7 +72,7 @@ test('a dialog opened with show-modal closes on Cancel', async ({page}) => {
 test('a dialog opened with show-modal closes on Delete', async ({page}) => {
   const exhibit = modalDialogExhibit(page);
   await page.goto(address);
-  await exhibit.openTheDialog();
+  await exhibit.openDialog();
 
   await exhibit.closeBy('Delete');
 
@@ -82,7 +82,7 @@ test('a dialog opened with show-modal closes on Delete', async ({page}) => {
 test('a closed modal gives the focus back to Delete card', async ({page}) => {
   const exhibit = modalDialogExhibit(page);
   await page.goto(address);
-  await exhibit.openTheDialog();
+  await exhibit.openDialog();
 
   await exhibit.closeBy('Escape');
 
@@ -94,7 +94,7 @@ test('a modal taken away by Back gives the focus back to Delete card', async ({p
   await page.goto(address);
   await exhibit.openWith('show()');
   await exhibit.openWith('show-modal');
-  await exhibit.openTheDialog();
+  await exhibit.openDialog();
 
   await page.goBack();
 
@@ -106,7 +106,7 @@ test('a dialog opened with show() opens under its button, over card two', async 
   await page.goto(address);
   await exhibit.openWith('show()');
 
-  await exhibit.openTheDialog();
+  await exhibit.openDialog();
 
   await expect.poll(exhibit.underItsButtonOverCardTwo).toBe(true);
 });
@@ -117,12 +117,12 @@ test('a dialog left open with show() opens with show-modal after Forward to the 
   await exhibit.openWith('show()');
   await exhibit.openWith('show-modal');
   await page.goBack();
-  await exhibit.showsTheWay('show()');
-  await exhibit.openTheDialog();
+  await exhibit.showsWay('show()');
+  await exhibit.openDialog();
   await page.goForward();
-  await exhibit.showsTheWay('show-modal');
+  await exhibit.showsWay('show-modal');
 
-  await exhibit.openTheDialog();
+  await exhibit.openDialog();
 
-  await expect.poll(exhibit.placeInTheWindow).toEqual(middleOfTheWindow);
+  await expect.poll(exhibit.placeInWindow).toEqual(windowMiddle);
 });

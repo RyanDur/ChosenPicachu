@@ -2,13 +2,13 @@ import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {standInMarket, stoppedClock, terms, liveTables} from './__test_support';
 
-const theLiveExhibit = 'The table, kept current by a store';
+const liveExhibitName = 'The table, kept current by a store';
 
 test.describe('with a definition open', {tag: ['@iPhone', '@firefox', '@webkit']}, () => {
   test('a second tap on the term leaves its definition open', async ({page}) => {
     await page.clock.install();
     await page.goto('demos/tables/the-live-table-and-the-store/');
-    const {word, definition} = await terms(page).tappedOnThePart(theLiveExhibit, 'middleware');
+    const {word, definition} = await terms(page).tappedOnPart(liveExhibitName, 'middleware');
     await expect(definition).toBeVisible();
 
     await word.tap();
@@ -20,7 +20,7 @@ test.describe('with a definition open', {tag: ['@iPhone', '@firefox', '@webkit']
 
   test('a tap on the page closes it', async ({page}) => {
     await page.goto('demos/tables/the-live-table-and-the-store/');
-    const {definition} = await terms(page).tappedOnThePart(theLiveExhibit, 'middleware');
+    const {definition} = await terms(page).tappedOnPart(liveExhibitName, 'middleware');
     await expect(definition).toBeVisible();
 
     await terms(page).elsewhere.tap();
@@ -32,7 +32,7 @@ test.describe('with a definition open', {tag: ['@iPhone', '@firefox', '@webkit']
 test.describe('opening a definition', {tag: '@desktop'}, () => {
   test('a mouse resting on a term opens its definition, and leaving it closes it', async ({page}) => {
     await page.goto('demos/tables/the-live-table-and-the-store/');
-    const {word, definition} = await terms(page).definedOnThePart(theLiveExhibit, 'middleware');
+    const {word, definition} = await terms(page).definedOnPart(liveExhibitName, 'middleware');
 
     await test.step('resting on the term', async () => {
       await word.hover();
@@ -50,7 +50,7 @@ test.describe('opening a definition', {tag: '@desktop'}, () => {
     const trades = await standInMarket(page).sendsTradesWhenTold();
     await clock.showing(new Date());
     await page.goto('demos/tables/the-live-table-and-the-store/');
-    const {word, definition} = await terms(page).definedOnThePart(theLiveExhibit, 'middleware');
+    const {word, definition} = await terms(page).definedOnPart(liveExhibitName, 'middleware');
     await word.hover();
 
     await trades.arrive(3);
@@ -69,7 +69,7 @@ test.describe('opening a definition', {tag: '@desktop'}, () => {
   test('a click on a term the mouse has just reached, then Escape, leaves its definition closed', async ({page}) => {
     await page.clock.install();
     await page.goto('demos/tables/the-live-table-and-the-store/');
-    const {word, definition} = await terms(page).definedOnThePart(theLiveExhibit, 'middleware');
+    const {word, definition} = await terms(page).definedOnPart(liveExhibitName, 'middleware');
     await word.hover();
     await word.click();
     await expect(definition).toBeVisible();

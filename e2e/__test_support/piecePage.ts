@@ -8,12 +8,12 @@ const artInstitutePieceAddress = /\/aic\/\d+\?/;
 
 export const piecePage = (page: Page) => {
   const piece = page.getByRole('figure');
-  const heightOfThePicture = async (): Promise<number> =>
+  const pictureHeight = async (): Promise<number> =>
     maybe(await piece.getByRole('img', {includeHidden: true}).boundingBox()).map(({height}) => height).orElse(0);
   return {
     piece,
     pictureNamed: (name: string): Locator => piece.getByRole('img', {name, exact: true}),
-    opensAPieceWhosePictureStopsHalfway: async (): Promise<void> => {
+    opensPieceWithStalledPicture: async (): Promise<void> => {
       const picture = readFileSync('scripts/lighthouse/fixtures/assets/vam-0-800.jpg');
       await page.route(artInstitutePieceAddress, route => route.fulfill({
         json: {data: artInstitutePainting.record}
@@ -23,7 +23,7 @@ export const piecePage = (page: Page) => {
         response.write(picture.subarray(0, picture.length / 2));
       });
       await page.goto(`gallery/${artInstitutePainting.record.id}?gallery-tab=aic`, {waitUntil: 'commit'});
-      await expect.poll(heightOfThePicture, 'the first half of the picture never came').toBeGreaterThan(0);
+      await expect.poll(pictureHeight, 'the first half of the picture never came').toBeGreaterThan(0);
     },
     loadingSign: piece.getByRole('progressbar', {name: 'loading', exact: true})
   };

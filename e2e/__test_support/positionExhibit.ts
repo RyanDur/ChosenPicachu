@@ -30,7 +30,7 @@ export const positionExhibit = (page: Page) => {
     await choose();
     await verdict.filter({hasNotText: exactly(before)}).waitFor();
   };
-  const wheelsTheLittlePage = async (pixels: number): Promise<void> => {
+  const wheelsLittlePage = async (pixels: number): Promise<void> => {
     await littlePage.hover();
     for (let left = pixels; left > 0; left -= wheelNotchPixels) {
       await page.mouse.wheel(0, Math.min(wheelNotchPixels, left));
@@ -51,7 +51,7 @@ export const positionExhibit = (page: Page) => {
       shownOnceChosen(parentPills.pill(position), () => parentPills.choose(position)),
     spotOf,
     secondIsOnTopWhereItMeetsFirst: (): Promise<boolean> =>
-      drawingOverlap.takesAPressWhereAllMeet(boxNamed('Second'), [boxNamed('First'), boxNamed('Second')]),
-    wheelsTheLittlePage
+      drawingOverlap.takesPressAtSharedPoint(boxNamed('Second'), [boxNamed('First'), boxNamed('Second')]),
+    wheelsLittlePage
   };
 };

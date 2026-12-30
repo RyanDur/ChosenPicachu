@@ -3,7 +3,7 @@ import {test} from './__test_support/journey';
 import {siteFrame, topLayerExhibit, isUncovered} from './__test_support';
 
 const address = 'demos/z-index/why-the-popover-wins/';
-const middleOfTheWindow = {down: 'middle', across: 'middle'};
+const windowMiddle = {down: 'middle', across: 'middle'};
 
 test.describe('the menu in the top layer', {tag: '@iPhone'}, () => {
 
@@ -13,13 +13,13 @@ test.describe('the menu in the top layer', {tag: '@iPhone'}, () => {
     const menu = topLayerExhibit(page);
     await menu.nineThousand.click();
     await expect(menu.nineThousand).toBeChecked();
-    await menu.bringsCardOneToTheMiddleOfTheWindow();
+    await menu.centersCardOne();
 
     await menu.sortBy.click();
 
     await expect(menu.list).toBeVisible();
     await expect.poll(menu.listIsLevelWithCardOne).toBe(true);
-    await expect.poll(menu.placeInTheWindow).toEqual(middleOfTheWindow);
+    await expect.poll(menu.placeInWindow).toEqual(windowMiddle);
     await expect.poll(() => isUncovered(menu.list)).toBe(true);
   });
 });
@@ -90,10 +90,10 @@ test.describe('placing the list', {tag: '@iPhone'}, () => {
     await siteFrame(page).hydrated();
     const menu = topLayerExhibit(page);
 
-    await menu.placeTheList('bottom middle');
+    await menu.placeList('bottom middle');
     await menu.sortBy.click();
 
-    await expect.poll(menu.placeInTheWindow).toEqual({down: 'bottom', across: 'middle'});
+    await expect.poll(menu.placeInWindow).toEqual({down: 'bottom', across: 'middle'});
   });
 
   test('a reader picks bottom corner, opens the list, and finds it in the window’s bottom left corner', async ({page}) => {
@@ -101,10 +101,10 @@ test.describe('placing the list', {tag: '@iPhone'}, () => {
     await siteFrame(page).hydrated();
     const menu = topLayerExhibit(page);
 
-    await menu.placeTheList('bottom corner');
+    await menu.placeList('bottom corner');
     await menu.sortBy.click();
 
-    await expect.poll(menu.placeInTheWindow).toEqual({down: 'bottom', across: 'left'});
+    await expect.poll(menu.placeInWindow).toEqual({down: 'bottom', across: 'left'});
   });
 });
 
@@ -120,5 +120,5 @@ test('with the list open and left alone, a keyboard reader picks top corner and 
 
   await expect(menu.placePill('top corner')).toBeChecked();
   await expect(menu.list).toBeVisible();
-  await expect.poll(menu.placeInTheWindow).toEqual({down: 'top', across: 'right'});
+  await expect.poll(menu.placeInWindow).toEqual({down: 'top', across: 'right'});
 });

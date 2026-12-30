@@ -16,9 +16,9 @@ export const fixedBannerExhibit = (page: Page) => {
   const drawn: Record<LittlePageBox, Locator> = {'the banner': banner, 'card two': cardTwo, 'the help button': help};
   return {
     stepsTo: (step: BannerStep): Promise<void> => steps.choose(step),
-    takesAPressWhereCardTwoMeetsTheBanner: (pressed: LittlePageBox) => (): Promise<boolean> =>
-      drawingOverlap.takesAPressWhereAllMeet(drawn[pressed], [banner, cardTwo], littlePage),
-    takesAPressAtTheBannersEnd: (pressed: LittlePageBox) => (): Promise<boolean> =>
-      drawingOverlap.takesAPressWhereAllMeet(drawn[pressed], [dismiss], littlePage)
+    takesPressAtCardTwoOverlap: (pressed: LittlePageBox) => (): Promise<boolean> =>
+      drawingOverlap.takesPressAtSharedPoint(drawn[pressed], [banner, cardTwo], littlePage),
+    takesPressAtBannersEnd: (pressed: LittlePageBox) => (): Promise<boolean> =>
+      drawingOverlap.takesPressAtSharedPoint(drawn[pressed], [dismiss], littlePage)
   };
 };

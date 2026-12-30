@@ -8,15 +8,15 @@ test('a signed-in player challenges a friend to a game of chess, plays and talks
   const site = siteFrame(page);
   await standInLichess.answersFor(context, 'Ryan_D');
   await standInFriends.follows(context, standInFriends.manyOf(3));
-  await standInGames.acceptsAChallenge(context);
+  await standInGames.acceptsChallenge(context);
   const game = await standInGames.opensFor(context, {opponent: 'person'});
   await game.takesEachMove();
-  await game.takesAResignation();
+  await game.takesResignation();
   await page.goto('');
   await site.hydrated();
 
   await test.step('chooses Games from the site’s pages, and signs in with Lichess', async () => {
-    await site.bringsUpThePages();
+    await site.bringsUpPages();
     await site.railLink('Games').click();
     await expect(site.title).toHaveText('Games');
     await playerSeat.signsIn(page);
@@ -34,22 +34,22 @@ test('a signed-in player challenges a friend to a game of chess, plays and talks
 
   await test.step('sends the challenge, and goes to the game once they accept', async () => {
     await chessDashboard.challenges(page);
-    await expect(chessDashboard.saidOfTheChallenge(page)).toContainText('Sent to iris_mori. They accepted.');
+    await expect(chessDashboard.challengeStatus(page)).toContainText('Sent to iris_mori. They accepted.');
     await chessDashboard.goesToGame(page);
 
     await expect(chessGame.against(page, 'iris_mori')).toBeVisible();
-    await expect(chessGame.saysOnTheMovesCard(page, 'Your move. You play white.')).toBeVisible();
+    await expect(chessGame.saysOnMovesCard(page, 'Your move. You play white.')).toBeVisible();
   });
 
   await test.step('moves, waits for their friend, and sees their answer', async () => {
     await chessGame.presses(page, 'e2', 'e4');
     await expect(chessGame.piece(page, 'e4, white pawn')).toBeVisible();
-    await expect(chessGame.saysOnTheMovesCard(page, 'iris_mori to move. You play white.')).toBeVisible();
+    await expect(chessGame.saysOnMovesCard(page, 'iris_mori to move. You play white.')).toBeVisible();
     await expect.poll(game.movesPlayed).toEqual(['e2e4']);
     game.plays('e7e5');
 
     await expect(chessGame.square(page, 'e5')).toHaveAccessibleName('e5, black pawn');
-    await expect(chessGame.saysOnTheMovesCard(page, 'Your move. You play white.')).toBeVisible();
+    await expect(chessGame.saysOnMovesCard(page, 'Your move. You play white.')).toBeVisible();
   });
 
   await test.step('reads what their friend says, answers, and goes on typing', async () => {
@@ -67,26 +67,26 @@ test('a signed-in player challenges a friend to a game of chess, plays and talks
 
   await test.step('leaves for the dashboard, goes on with the game from there, and is answered again', async () => {
     await standInGames.listsOneGoing(context, 'person', {position: 'twoMoves'});
-    await chessGame.returnsToTheDashboard(page);
+    await chessGame.returnsToDashboard(page);
     await expect(chessDashboard.boards(page, 'Your boards')).toContainText(['You against iris_mori']);
     await expect(chessDashboard.boards(page, 'Your boards')).toContainText(['Your move']);
     await chessDashboard.goesOnWithTheirGame(page);
 
     await expect(chessGame.square(page, 'e5')).toHaveAccessibleName('e5, black pawn');
-    await expect(chessGame.saysOnTheMovesCard(page, 'Your move. You play white.')).toBeVisible();
+    await expect(chessGame.saysOnMovesCard(page, 'Your move. You play white.')).toBeVisible();
     await chessGame.presses(page, 'g1', 'f3');
     await expect.poll(game.movesPlayed).toEqual(['e2e4', 'e7e5', 'g1f3']);
     game.plays('b8c6');
 
     await expect(chessGame.square(page, 'c6')).toHaveAccessibleName('c6, black knight');
     await expect(chessGame.square(page, 'f3')).toHaveAccessibleName('f3, white knight');
-    await expect(chessGame.saysOnTheMovesCard(page, 'Your move. You play white.')).toBeVisible();
+    await expect(chessGame.saysOnMovesCard(page, 'Your move. You play white.')).toBeVisible();
   });
 
   await test.step('resigns', async () => {
     await chessGame.resigns(page);
 
-    await expect(chessGame.saysOnTheMovesCard(page, 'You resigned. iris_mori wins.')).toBeVisible();
+    await expect(chessGame.saysOnMovesCard(page, 'You resigned. iris_mori wins.')).toBeVisible();
   });
 
   await test.step('goes back, and finds how it ended before Lichess lists it', async () => {
@@ -100,7 +100,7 @@ test('a signed-in player challenges a friend to a game of chess, plays and talks
 
   await test.step('finds it once, not twice, after a reload once Lichess lists it', async () => {
     await standInGames.listsOneResigned(context);
-    const answered = standInGames.answersForTheFinishedOnes(page);
+    const answered = standInGames.answersForFinishedGames(page);
     await page.reload();
     await answered;
 

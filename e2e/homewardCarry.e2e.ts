@@ -10,7 +10,7 @@ for (const stage of tableWorlds.stages) {
     const trades = await tableWorlds.opened(page, stage);
 
     await test.step('a column is carried home', async () => {
-      await trades.listenToTheMoveReport();
+      await trades.listenToMoveReport();
       const hold = await trades.holdColumn('trades');
       await hold.carryTo(trades.columnHeader('sells'));
       await hold.carryHome();
@@ -22,7 +22,7 @@ for (const stage of tableWorlds.stages) {
     });
 
     await test.step('a row is carried home', async () => {
-      await trades.listenToTheMoveReport();
+      await trades.listenToMoveReport();
       const hold = await trades.holdRow(1);
       await hold.carryTo(trades.row(/last 15 minutes/));
       await hold.carryHome();

@@ -9,7 +9,7 @@ const lessMotionEntrance = 'If your system asks for less motion, a new banner ap
 test('the entrance step says where the banner starts, and that a new banner appears in place once the reader asks for less motion', async ({page}) => {
   await page.emulateMedia({reducedMotion: 'no-preference'});
   await page.goto(`${buildPage}?demos-enter=right`);
-  await zIndexTab(page).opensTheStory('The user can have multiple banners');
+  await zIndexTab(page).opensStory('The user can have multiple banners');
   const says = zIndexTab(page).startingPlaceIn('The user can have multiple banners');
   await says.scrollIntoViewIfNeeded();
 
@@ -42,7 +42,7 @@ test('a site banner waits out the open Feedback dialog, which stays open, and sh
   await siteFrame(page).hydrated();
   const banners = zIndexTab(page);
   const feedback = siteFeedback(page);
-  await banners.raisesABanner();
+  await banners.raisesBanner();
   await expect(banners.newestBanner()).toBeVisible();
 
   await feedback.open.click();
@@ -61,17 +61,17 @@ test('a site banner dismissed just before the Feedback dialog opens is gone once
   await siteFrame(page).hydrated();
   const banners = zIndexTab(page);
   const feedback = siteFeedback(page);
-  await banners.raisesABanner();
+  await banners.raisesBanner();
   await expect(banners.newestBanner()).toBeVisible();
 
-  await banners.dismissesTheNewest();
+  await banners.dismissesNewest();
   await feedback.open.click();
   await expect(feedback.dialog).toBeVisible();
   await page.keyboard.press('Escape');
 
   await expect(feedback.dialog).toBeHidden();
   await expect(banners.banners).toHaveCount(0);
-  await banners.raisesABanner();
+  await banners.raisesBanner();
   await expect(banners.banners).toHaveCount(1);
   await expect(banners.newestBanner()).toBeVisible();
 });
@@ -79,12 +79,12 @@ test('a site banner dismissed just before the Feedback dialog opens is gone once
 test('a reader who dismisses one of two site banners is left with the other', async ({page}) => {
   await page.goto(buildPage);
   const banners = zIndexTab(page);
-  await banners.raisesABanner();
-  await banners.raisesABanner();
+  await banners.raisesBanner();
+  await banners.raisesBanner();
   await expect(banners.banners).toHaveCount(2);
   const kept = await banners.newestBanner().textContent();
 
-  await banners.dismissesTheOldest();
+  await banners.dismissesOldest();
 
   await expect(banners.banners).toHaveCount(1);
   await expect(banners.newestBanner()).toHaveText(kept ?? '');
@@ -93,10 +93,10 @@ test('a reader who dismisses one of two site banners is left with the other', as
 test('in a stack that grows sideways, a dismissed banner leaves', async ({page}) => {
   await page.goto(`${buildPage}?demos-stack=left`);
   const banners = zIndexTab(page);
-  await banners.raisesABanner();
+  await banners.raisesBanner();
   await expect(banners.banners).toHaveCount(1);
 
-  await banners.dismissesTheNewest();
+  await banners.dismissesNewest();
 
   await expect(banners.banners).toHaveCount(0);
 });

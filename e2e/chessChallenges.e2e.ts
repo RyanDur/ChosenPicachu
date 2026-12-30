@@ -22,7 +22,7 @@ test('a challenged player sees who challenges them and to what, and accepts into
 
   await waitingChallengeList.accept(page).click();
 
-  await expect(chessGame.saysOnTheMovesCard(page, /You play black\.$/)).toBeVisible();
+  await expect(chessGame.saysOnMovesCard(page, /You play black\.$/)).toBeVisible();
   await expect(page).toHaveURL(/games-board=Xe0KZgVJ/);
 });
 

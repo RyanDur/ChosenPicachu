@@ -18,6 +18,6 @@ const tap = async (page: Page, aimedAt: Locator): Promise<void> => {
 
 const wordsOf = (control: Locator): Locator => control.getByText(/\S/).first();
 
-const tapTheWordsOf = (page: Page, control: Locator): Promise<void> => tap(page, wordsOf(control));
+const tapWordsOf = (page: Page, control: Locator): Promise<void> => tap(page, wordsOf(control));
 
-export const finger = {missPixels, tap, wordsOf, tapTheWordsOf};
+export const finger = {missPixels, tap, wordsOf, tapWordsOf};
