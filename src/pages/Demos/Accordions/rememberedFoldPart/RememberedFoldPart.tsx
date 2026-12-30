@@ -1,4 +1,4 @@
-import {FC} from 'react';
+import {FC, ReactElement} from 'react';
 import {PartTermLink} from '@pages/Demos/ZIndexDemo';
 import {Tabs} from '@pages/Demos/tab';
 import {TabLink} from '@pages/Demos/TabLink';
@@ -10,7 +10,7 @@ import {Exhibit} from '../../Exhibit';
 import {FoldType} from '../../readerSettings';
 import {carve, Line, lines, Snippet} from '@components/samples';
 import {MdnLink} from '@components/MdnLink';
-import {dealtFolds, foldInput} from '../exhibitFolds';
+import {dealtFolds, foldInput, matchFoldType} from '../exhibitFolds';
 import {customPropertiesTaughtAt} from '../partPages';
 import {ExclusiveAccordion} from './ExclusiveAccordion';
 import {InclusiveAccordion} from './InclusiveAccordion';
@@ -59,6 +59,11 @@ const exhibitNames: Record<FoldType, string> = {
   exclusive: 'Accordion using a radio group and a known height'
 };
 
+const announcements: Record<FoldType, string> = {
+  inclusive: ' a checkbox, checked or not checked.',
+  exclusive: ' a radio, one of six.'
+};
+
 const theArrowsTurn = [
   lines.blank,
   ...carve.between(timingCss, '--accordion-arrow-turn-duration:', '--accordion-arrow-turn-duration:'), lines.blank,
@@ -70,9 +75,10 @@ export const RememberedFoldPart: FC = () => {
   const input = foldInput.of(foldType);
   return <>
     <Exhibit name={exhibitNames[foldType]}>
-      {foldType === 'exclusive'
-        ? <ExclusiveAccordion className={foldMotion} folds={dealtFolds.known.exclusive}/>
-        : <InclusiveAccordion className={foldMotion} folds={dealtFolds.known.inclusive}/>}
+      {matchFoldType(foldType, {
+        inclusive: (): ReactElement => <InclusiveAccordion className={foldMotion} folds={dealtFolds.known.inclusive}/>,
+        exclusive: (): ReactElement => <ExclusiveAccordion className={foldMotion} folds={dealtFolds.known.exclusive}/>
+      }).orNull()}
       <p className="paragraph"><strong className="bold">No script:</strong> HTML and CSS alone.</p>
     </Exhibit>
     <ol className="passages raised-card padded">
@@ -81,26 +87,27 @@ export const RememberedFoldPart: FC = () => {
           Everything below is HTML and CSS: what the elements hold, and what a selector can match.</p>
       </li>
       <li className="passage">
-        {foldType === 'inclusive'
-          ? <p className="paragraph">To open and close a fold, something has to remember which way it is.
-            A <MdnLink path="Web/HTML/Element/input/checkbox">checkbox</MdnLink> remembers: it is either
-            checked or not, and pressing it switches between the two. So each fold is a list item
+        {matchFoldType(foldType, {
+          inclusive: (): ReactElement => <p className="paragraph">To open and close a fold, something has to remember
+            which way it is. A <MdnLink path="Web/HTML/Element/input/checkbox">checkbox</MdnLink> remembers: it is
+            either checked or not, and pressing it switches between the two. So each fold is a list item
             holding three things, in this order: the checkbox, its label, and the text. An id is
             an <TabLink to={Tabs.accordions} heading={tabHeadings.exhibitSource}>attribute</TabLink> whose
             value is one no other element on the page shares. The
             label’s <MdnLink path="Web/HTML/Attributes/for">for</MdnLink> attribute names the checkbox’s
             id. That link makes a press anywhere on the label press the checkbox. Each id includes
-            the fold’s place in the list, so no two checkboxes share one.</p>
-          : <p className="paragraph">To open and close a fold, something has to remember which way it is.
-            A <MdnLink path="Web/HTML/Element/input/radio">radio</MdnLink> remembers: it is either checked or
-            not. Radios that share a name form a group, and checking one unchecks the others. So each
+            the fold’s place in the list, so no two checkboxes share one.</p>,
+          exclusive: (): ReactElement => <p className="paragraph">To open and close a fold, something has to remember
+            which way it is. A <MdnLink path="Web/HTML/Element/input/radio">radio</MdnLink> remembers: it is either
+            checked or not. Radios that share a name form a group, and checking one unchecks the others. So each
             fold is a list item holding three things, in this order: the radio, its label, and the
             text. An id is
             an <TabLink to={Tabs.accordions} heading={tabHeadings.exhibitSource}>attribute</TabLink> whose
             value is one no other element on the page shares. The
             label’s <MdnLink path="Web/HTML/Attributes/for">for</MdnLink> attribute names the radio’s id. That link
             makes a press anywhere on the label press the radio. Each id includes the fold’s place in the list, so no
-            two radios share one.</p>}
+            two radios share one.</p>
+        }).orNull()}
         <Snippet label="HTML" lines={plainFolds[foldType]} saysWritten/>
       </li>
       <li className="passage">
@@ -293,7 +300,7 @@ export const RememberedFoldPart: FC = () => {
             </li>}
             <li className="passage">
               <p className="paragraph">A screen reader announces each fold as what its markup says it is:
-                {foldType === 'inclusive' ? ' a checkbox, checked or not checked.' : ' a radio, one of six.'}</p>
+                {announcements[foldType]}</p>
             </li>
           </ol>
         </details>

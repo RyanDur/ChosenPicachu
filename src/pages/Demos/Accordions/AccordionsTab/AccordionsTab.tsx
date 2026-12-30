@@ -1,4 +1,4 @@
-import {FC} from 'react';
+import {FC, ReactElement} from 'react';
 import {FoldType} from '../../readerSettings';
 import {useControls} from '../../readerSettings/useControls';
 import {Exhibit} from '../../Exhibit';
@@ -11,6 +11,7 @@ import {InclusiveDetails} from './InclusiveDetails';
 import {ExclusiveDetails} from './ExclusiveDetails';
 import {accordionParts} from '../partPages';
 import {PartsLayout} from '../../PartsLayout';
+import {matchFoldType} from '../exhibitFolds';
 import {FoldTypeDial} from '../foldDials';
 import {tabHeadings} from '../tabHeadings';
 import '../../Passages.css';
@@ -51,7 +52,10 @@ export const AccordionsTab: FC = () => {
     </header>
     <Exhibit name={accordionParts.titleOf('html-alone-heading')} heading="html-alone-heading" writtenIn={['html']}>
       <figure className="snapping">
-        {foldType === 'exclusive' ? <ExclusiveDetails/> : <InclusiveDetails/>}
+        {matchFoldType(foldType, {
+          inclusive: (): ReactElement => <InclusiveDetails/>,
+          exclusive: (): ReactElement => <ExclusiveDetails/>
+        }).orNull()}
       </figure>
       <footer className="field silver-rule-above bottom-rounded-corners">
         <ul>

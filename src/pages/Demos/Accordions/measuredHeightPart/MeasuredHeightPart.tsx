@@ -1,10 +1,10 @@
-import {FC} from 'react';
+import {FC, ReactElement} from 'react';
 import {PartLink as ZIndexPartLink} from '@pages/Demos/ZIndexDemo';
 import {useControls} from '../../readerSettings/useControls';
 import {Exhibit} from '../../Exhibit';
 import {FoldType} from '../../readerSettings';
 import {carve, Line, lines, Sample, Snippet} from '@components/samples';
-import {dealtFolds, Fold, foldInput} from '../exhibitFolds';
+import {dealtFolds, Fold, foldInput, matchFoldType} from '../exhibitFolds';
 import {ExclusiveMeasuredAccordion} from './ExclusiveMeasuredAccordion';
 import {InclusiveMeasuredAccordion} from './InclusiveMeasuredAccordion';
 import {RememberedFoldLink} from '../partLinks';
@@ -29,6 +29,11 @@ const openFoldsSamples: Record<FoldType, Line[]> = {
 const exhibitNames: Record<FoldType, string> = {
   inclusive: 'Accordion using checkboxes and a measured height',
   exclusive: 'Accordion using a radio group and a measured height'
+};
+
+const pressedStates: Record<FoldType, string> = {
+  inclusive: 'checked or unchecked',
+  exclusive: 'checked'
 };
 
 const foldMeasuredByScript: Fold[] = [{
@@ -101,9 +106,12 @@ export const MeasuredHeightPart: FC = () => {
             the measuring runs in two steps React takes before the browser paints: the first pins where the motion
             starts, and the second sets where it ends.</p>
           <Exhibit name={exhibitNames[foldType]}>
-            {foldType === 'exclusive'
-              ? <ExclusiveMeasuredAccordion className={foldMotion} folds={dealtFolds.measured.exclusive}/>
-              : <InclusiveMeasuredAccordion className={foldMotion} folds={dealtFolds.measured.inclusive}/>}
+            {matchFoldType(foldType, {
+              inclusive: (): ReactElement =>
+                <InclusiveMeasuredAccordion className={foldMotion} folds={dealtFolds.measured.inclusive}/>,
+              exclusive: (): ReactElement =>
+                <ExclusiveMeasuredAccordion className={foldMotion} folds={dealtFolds.measured.exclusive}/>
+            }).orNull()}
             <p className="paragraph"><strong className="bold">Script:</strong> A few lines measure each fold’s
               height.</p>
           </Exhibit>
@@ -186,7 +194,7 @@ export const MeasuredHeightPart: FC = () => {
             <li className="passage">
               <p className="paragraph">Closing runs the other way: the script sets the open height as the start and
                 0 as the end, and the transition moves between them. The change event is the one the browser sends
-                to the {input} a press has just {foldType === 'exclusive' ? 'checked' : 'checked or unchecked'}, and to
+                to the {input} a press has just {pressedStates[foldType]}, and to
                 no other. By the time it fires, Firefox and Safari have already applied the pressed box’s new style.
                 So the script pins the start first, with <code className="monospaced">unmoving</code>, as the plain
                 script does.</p>
