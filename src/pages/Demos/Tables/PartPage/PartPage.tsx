@@ -44,7 +44,7 @@ export const PartPage: FC = () => {
       those needs, and build the story in pieces. After each piece we put the table in front of the trader again.</p>}
     <PartBody>
       <PartOpening><p className="paragraph">{introductions[part]}</p></PartOpening>
-      <section className="part-demo start-aligned">
+      <section className="part-demo">
         <Part/>
       </section>
       <PartFoot/>

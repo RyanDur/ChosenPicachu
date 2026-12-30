@@ -1,5 +1,4 @@
 import {FC, ReactNode} from 'react';
-import {classes} from '@components';
 import {PartSection, PartBody, CurrentPartContext, PartOpening} from '@pages/Demos/part';
 import {PartFoot} from '@pages/Demos/part/PartFoot';
 import {Neighbor, neighbors} from '@pages/Demos/part/neighbors';
@@ -63,8 +62,6 @@ const partWritings: Record<ZIndexPart, PartWriting> = {
   }
 };
 
-const partLook: Partial<Record<ZIndexPart, string>> = {'lets-build-this-feature': 'start-aligned'};
-
 export const PartPage: FC = () => useShownPart().whenShown(part => {
   const asNeighbor = (neighbor: ZIndexPart): Neighbor =>
     ({type: 'part', title: zIndexParts.numbered(neighbor), address: zIndexParts.addressOf(neighbor)});
@@ -76,7 +73,7 @@ export const PartPage: FC = () => useShownPart().whenShown(part => {
     <PartSection>
       <PartBody>
         <PartOpening>{partWritings[part].introduction}</PartOpening>
-        <section className={classes.of('part-demo', partLook[part])}>{partWritings[part].exhibitAndPassages}</section>
+        <section className="part-demo">{partWritings[part].exhibitAndPassages}</section>
         <PartFoot/>
       </PartBody>
     </PartSection>

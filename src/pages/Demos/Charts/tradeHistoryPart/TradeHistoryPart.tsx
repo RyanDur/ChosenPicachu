@@ -70,7 +70,7 @@ export const TradeHistoryPart: FC = () =>
     <CurrentPartContext value={chartsBookPlace.partOf(chartsBook.joinThePast)}><PartSection>
       <PartBody>
         <PartOpening><p className="paragraph">{chartsBook.told[chartsBook.joinThePast].says}</p></PartOpening>
-        <section className="part-demo start-aligned"><FeedProvider>
+        <section className="part-demo"><FeedProvider>
           <Exhibit name={exhibitName}>
             <PastSection/>
             <PastFoot/>

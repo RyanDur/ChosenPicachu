@@ -39,7 +39,7 @@ export const WorkspacePart: FC = () => {
   return <CurrentPartContext value={chartsBookPlace.partOf(chartsBook.theWorkspace)}><PartSection>
     <PartBody>
       <PartOpening><p className="paragraph">{chartsBook.told[chartsBook.theWorkspace].says}</p></PartOpening>
-      <section className="part-demo start-aligned">
+      <section className="part-demo">
         <Exhibit name={deskExhibit.name}>
           <p className="paragraph">Each chart answers one question about the same trades. The price line shows where the
             price went. Pressure shows whether buyers or sellers took it there. Read one above the other, the two answer

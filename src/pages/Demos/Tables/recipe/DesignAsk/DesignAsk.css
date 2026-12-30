@@ -63,7 +63,6 @@
 }
 
 .design-choices {
-  justify-self: stretch;
   border-collapse: collapse;
 
   .choice-cell {

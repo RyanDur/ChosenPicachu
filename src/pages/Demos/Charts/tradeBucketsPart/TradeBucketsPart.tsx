@@ -18,7 +18,7 @@ export const TradeBucketsPart: FC = () =>
       <ChartPartSection>
         <PartBody>
           <PartOpening><p className="paragraph">{chartsBook.told[chartsBook.groupTradesIntoBuckets].says}</p></PartOpening>
-          <section className="part-demo start-aligned"><FeedProvider>
+          <section className="part-demo"><FeedProvider>
             <Exhibit name={exhibitName}>
               <LiveBuckets/>
               <p className="paragraph"><strong className="bold">{`${exhibitName}.`}</strong> The chart chosen in the
