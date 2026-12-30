@@ -88,11 +88,13 @@ export const AxesListing: FC = () => <section aria-labelledby={axesHeadingId} cl
         highest price, the lowest, and the one midway between them. Along the bottom it marks the time. How far apart
         the time marks sit comes from the period: every ten minutes on the hour chart, every four hours on the day
         chart, every two days on the week chart. Where the chart is too narrow for them all, the style sheet hides
-        some, so no two touch. <code className="monospaced">Axes</code> reads its chart’s period from the address, where
-        the menu that picks the hour, day or week keeps it, and puts each mark on the reader’s own clock, at a whole
-        ten minutes, a whole hour or a midnight, whether or not a candle starts there. <code
-        className="monospaced">placed</code> works out how far along the axis each mark stands, as a percentage of the
-        time shown, with the room after the newest candle counted in.</PieceNote>
+        some, so no two touch. <code className="monospaced">usePageTime</code>, a hook of the site’s own, gives the
+        reader’s time zone, and the marks and their words are worked out in that zone. <code
+        className="monospaced">Axes</code> reads its chart’s period from the address, where the menu that picks the
+        hour, day or week keeps it, and puts each mark on the reader’s own clock, at a whole ten minutes, a whole hour
+        or a midnight, whether or not a candle starts there. <code className="monospaced">placed</code> works out how
+        far along the axis each mark stands, as a percentage of the time shown, with the room after the newest candle
+        counted in.</PieceNote>
     </li>
   </AnnotatedListing>
   <AnnotatedListing heading={listingHeadings.styleSheet}>

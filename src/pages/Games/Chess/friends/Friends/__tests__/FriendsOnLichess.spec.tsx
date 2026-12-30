@@ -6,6 +6,7 @@ import {FreshBrowser} from '@__test_support/freshBrowser';
 import {pageTakeover} from '@__test_support/pageTakeover';
 import {PrerenderedPage} from '@__test_support/PrerenderedPage';
 import {TestApp} from '@__test_support/TestApp';
+import {readerTime} from '@page/pageTime/__test_support';
 import {banners} from '@banners/Banners/__test_support/banners';
 import {followedPlayers, lichessGame, listedGames} from '@components/lichess/__test_support';
 import {Room} from '../../../../route';
@@ -505,13 +506,13 @@ describe('when someone last played a player they follow', () => {
   });
 
   test('should be counted from the day the list is looked at', async () => {
-    vi.setSystemTime(new Date(2026, 11, 19, 23, 59));
+    const {time, movesTo} = readerTime.heldIn('America/Chicago', '2026-12-20T05:59:00Z');
     followedPlayers.areAt([followedPlayers.someone('marco_egret')]);
-    followedPlayers.playedAt({marco_egret: Date.now()});
-    opensAs(both);
+    followedPlayers.playedAt({marco_egret: Date.parse('2026-12-20T05:59:00Z')});
+    render(<TestApp at={friends.address} page={browserOf(both).tab()} time={time}/>);
     await waitFor(async () => expect(await friends.lastPlayed('marco_egret')).toBe('today'));
     await friends.opens('Games');
-    vi.setSystemTime(new Date(2026, 11, 20, 0, 1));
+    movesTo('2026-12-20T06:01:00Z');
 
     await friends.opens('Friends');
 

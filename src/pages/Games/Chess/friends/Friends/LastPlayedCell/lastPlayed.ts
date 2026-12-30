@@ -1,26 +1,17 @@
 import {maybe} from '@ryandur/sand';
-import {millisecondsInDay} from 'date-fns/constants';
+import {CalendarDay, dayCounts} from '@components/dates';
 
 type Stretch = {readonly unit: Intl.RelativeTimeFormatUnit; readonly days: number};
 
-const day: Stretch = {unit: 'day', days: 1};
+const oneDay: Stretch = {unit: 'day', days: 1};
 
-const longestFirst: readonly Stretch[] = [{unit: 'year', days: 365}, {unit: 'month', days: 30}, {unit: 'week', days: 7}, day];
+const longestFirst: readonly Stretch[] = [{unit: 'year', days: 365}, {unit: 'month', days: 30}, {unit: 'week', days: 7}, oneDay];
 
 const inWords = new Intl.RelativeTimeFormat('en-US', {numeric: 'auto'});
 
-const midnightBefore = (at: number): number => {
-  const then = new Date(at);
-  return new Date(then.getFullYear(), then.getMonth(), then.getDate()).getTime();
-};
-
-// a day is 23 or 25 hours long when the clocks change
-const daysBetween = (at: number, now: number): number =>
-  Math.max(0, Math.round((midnightBefore(now) - midnightBefore(at)) / millisecondsInDay));
-
-const said = (at: number, now: number): string => {
-  const ago = daysBetween(at, now);
-  const {unit, days} = maybe(longestFirst.find(stretch => ago >= stretch.days)).orElse(day);
+const said = (played: CalendarDay, today: CalendarDay): string => {
+  const ago = Math.max(0, dayCounts.days(played, today));
+  const {unit, days} = maybe(longestFirst.find(stretch => ago >= stretch.days)).orElse(oneDay);
   return inWords.format(-Math.floor(ago / days), unit);
 };
 

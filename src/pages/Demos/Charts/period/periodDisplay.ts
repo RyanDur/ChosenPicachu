@@ -1,13 +1,13 @@
-import {differenceInCalendarDays, eachDayOfInterval, eachMinuteOfInterval, getHours, getMinutes, Interval} from 'date-fns';
-import {millisecondsInHour, millisecondsInMinute} from 'date-fns/constants';
 import {empty} from '@ryandur/sand';
+import {timeLengths} from '@components/dates';
+import {Stretch, zonedSteps, zonedTime} from '@components/dates/zonedTime';
 import {Period, periods} from '@components/market/candles';
 
 const bucketLabelOf = (period: Period): string => {
   const bucketMilliseconds = periods.bucketMilliseconds[period];
-  return bucketMilliseconds < millisecondsInHour
-    ? `${bucketMilliseconds / millisecondsInMinute}m each`
-    : `${bucketMilliseconds / millisecondsInHour}h each`;
+  return bucketMilliseconds < timeLengths.millisecondsInHour
+    ? `${bucketMilliseconds / timeLengths.millisecondsInMinute}m each`
+    : `${bucketMilliseconds / timeLengths.millisecondsInHour}h each`;
 };
 
 const bucketLabel: Record<Period, string> = {
@@ -16,28 +16,26 @@ const bucketLabel: Record<Period, string> = {
   [Period.week]: bucketLabelOf(Period.week)
 };
 
-type Ticks = (times: readonly number[]) => readonly number[];
+type Ticks = (times: readonly number[], timeZone: string) => readonly number[];
 
-const keptTicks = (each: (interval: Interval) => Date[], keeps: (tick: Date) => boolean): Ticks => times => {
-  if (empty(times)) return [];
-  const first = times[0];
-  return each({start: first, end: times[times.length - 1]})
-    .filter(tick => tick.getTime() >= first && keeps(tick))
-    .map(tick => tick.getTime());
-};
+type Steps = (shown: Stretch, timeZone: string) => readonly number[];
 
-const minuteByMinute = (keeps: (minute: Date) => boolean): Ticks => keptTicks(eachMinuteOfInterval, keeps);
+const ticksAt = (steps: Steps): Ticks => (times, timeZone) => empty(times)
+  ? []
+  : steps({from: times[0], to: times[times.length - 1]}, timeZone);
 
 const ticks: Record<Period, Ticks> = {
-  [Period.hour]: minuteByMinute(minute => getMinutes(minute) % 10 === 0),
-  [Period.day]: minuteByMinute(minute => getMinutes(minute) === 0 && getHours(minute) % 4 === 0),
-  [Period.week]: keptTicks(eachDayOfInterval, day => differenceInCalendarDays(day, new Date(1970, 0, 1)) % 2 === 0)
+  [Period.hour]: ticksAt((shown, timeZone) => zonedSteps.minutes(shown)
+    .filter(minute => zonedTime.minute(minute, timeZone) % 10 === 0)),
+  [Period.day]: ticksAt((shown, timeZone) => zonedSteps.hours(shown, timeZone)
+    .filter(hour => zonedTime.hour(hour, timeZone) % 4 === 0)),
+  [Period.week]: ticksAt(zonedSteps.everyOtherDay)
 };
 
-const timePattern: Record<Period, string> = {
-  [Period.hour]: 'HH:mm',
-  [Period.day]: 'HH:mm',
-  [Period.week]: 'MMM d'
+const timeText: Record<Period, (moment: number, timeZone: string) => string> = {
+  [Period.hour]: zonedTime.hourAndMinute,
+  [Period.day]: zonedTime.hourAndMinute,
+  [Period.week]: zonedTime.monthAndDay
 };
 
-export const periodDisplay = {bucketLabel, ticks, timePattern};
+export const periodDisplay = {bucketLabel, ticks, timeText};

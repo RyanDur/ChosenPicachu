@@ -1,12 +1,5 @@
-import {
-  millisecondsInDay,
-  millisecondsInHour,
-  millisecondsInSecond,
-  millisecondsInWeek,
-  secondsInHour,
-  secondsInMinute
-} from 'date-fns/constants';
 import {maybe} from '@ryandur/sand';
+import {timeLengths} from '@components/dates';
 import {Period} from './period';
 
 type Lengths = {
@@ -15,9 +8,9 @@ type Lengths = {
 };
 
 const lengthsByPeriod: Record<Period, Lengths> = {
-  [Period.hour]: {bucketSeconds: secondsInMinute, lengthMilliseconds: millisecondsInHour},
-  [Period.day]: {bucketSeconds: secondsInHour, lengthMilliseconds: millisecondsInDay},
-  [Period.week]: {bucketSeconds: 6 * secondsInHour, lengthMilliseconds: millisecondsInWeek}
+  [Period.hour]: {bucketSeconds: timeLengths.secondsInMinute, lengthMilliseconds: timeLengths.millisecondsInHour},
+  [Period.day]: {bucketSeconds: timeLengths.secondsInHour, lengthMilliseconds: timeLengths.millisecondsInDay},
+  [Period.week]: {bucketSeconds: 6 * timeLengths.secondsInHour, lengthMilliseconds: timeLengths.millisecondsInWeek}
 };
 
 const perPeriod = (fromLengths: (lengths: Lengths) => number): Record<Period, number> => ({
@@ -30,7 +23,7 @@ const bucketSeconds = perPeriod(lengths => lengths.bucketSeconds);
 
 const lengthMilliseconds = perPeriod(lengths => lengths.lengthMilliseconds);
 
-const bucketMilliseconds = perPeriod(lengths => lengths.bucketSeconds * millisecondsInSecond);
+const bucketMilliseconds = perPeriod(lengths => lengths.bucketSeconds * timeLengths.millisecondsInSecond);
 
 type TimedEntry = {readonly openedAt: number};
 

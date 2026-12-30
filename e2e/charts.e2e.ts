@@ -4,6 +4,21 @@ import {
   boxOf, chartsPage, focusRing, hydration, paintWait, documentScroll, siteBars, siteFrame, wheel
 } from './__test_support';
 
+test.describe('in Kathmandu', () => {
+  test.use({timezoneId: 'Asia/Kathmandu'});
+
+  test('the price line marks the time a clock there shows', async ({page}) => {
+    const charts = chartsPage(page);
+    await charts.scriptedMarket(Array.from({length: 30}, (_, minute) => 50000 + minute));
+
+    await page.goto('demos/charts/the-workspace/?demos-charts=price');
+
+    await expect(charts.firstTimeMark).toBeVisible();
+    const clockThere = new Intl.DateTimeFormat('en-GB', {timeStyle: 'short', timeZone: 'Asia/Kathmandu'});
+    await expect(charts.firstTimeMark).toHaveText(clockThere.format(await charts.firstTimeMarked()));
+  });
+});
+
 test('a link saved with an old name keeps the reader’s place on the page while the address takes the new name', {tag: '@serverRendered'}, async ({page}) => {
   const {charts, release} = await opensWithoutItsScript(page, 'demos/charts/the-workspace/?charts=price');
   await charts.doorway('Price line').focus();
