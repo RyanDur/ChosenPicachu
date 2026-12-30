@@ -6,7 +6,7 @@ import {candleShapes} from './candleShapes';
 import {chartCaption, useShownCandles} from '../period';
 import {PeriodMenu} from '../PeriodMenu';
 import {Axes, axisExtent, ChartAxesContext} from '../Axes';
-import '../chart-card.css';
+import '../ChartCard.css';
 import './Candles.css';
 import {chartKinds} from '../chartKinds';
 import {ChartHeading} from '../ChartHeading';
