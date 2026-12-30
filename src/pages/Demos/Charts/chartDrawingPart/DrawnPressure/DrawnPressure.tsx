@@ -5,7 +5,7 @@ import {AnnotatedListing, listingHeadings, PieceNote} from '../../../tutorial/An
 import {InkedLines} from '@components/samples/InkedLines';
 import {ResultNote} from '../../../Exhibit';
 import {pressureShapes} from '../../Pressure';
-import {barDepth} from '../../Bar';
+import {barDepth} from '../../barDepth';
 import {handDrawnPressure} from '../drawings';
 import {useBuckets, BucketButtons, BucketCountsCaption} from '../buckets';
 import {listingLines, listingNotes, ShapeCssListing, scriptInTenths} from '../listing';
@@ -102,7 +102,7 @@ export const DrawnPressure: FC = () => {
     <HtmlListing/>
     <ShapeCssListing/>
     <ResultNote label="Script:">{scriptInTenths}</ResultNote>
-    <WorkingCode paths={['src/pages/Demos/Charts/Pressure/pressureShapes.ts', 'src/pages/Demos/Charts/Bar/Bar.tsx']}/>
+    <WorkingCode paths={['src/pages/Demos/Charts/Pressure/pressureShapes.ts', 'src/pages/Demos/Charts/Bar.tsx']}/>
     <output className="paragraph bold">{`The tallest side is ${peak} bitcoin, and it reaches half the height.`}</output>
     <p className="paragraph">A bar is placed by its foot. A bought bar stands on the middle line, so its foot is the
       line. A sold bar hangs from the line, so its foot is the line plus its own height.</p>

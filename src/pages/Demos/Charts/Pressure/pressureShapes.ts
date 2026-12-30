@@ -2,7 +2,7 @@ import {empty, maybe} from '@ryandur/sand';
 import {Trade} from '@components/market';
 import {candles} from '@components/market/candles';
 import {bucketPlaces} from '../bucketPlaces';
-import {Place} from '../Bar';
+import {Place} from '../shapes';
 import {tally} from '../tally';
 
 export type PressureBucket = {

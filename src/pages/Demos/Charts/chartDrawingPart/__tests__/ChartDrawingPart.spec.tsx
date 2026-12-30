@@ -165,7 +165,7 @@ describe('the drawing’s listings', () => {
     expect(await chartDrawingPart.workingCode()).toEqual([
       ['chartDrawingPart/drawings/handDrawnLine.ts', repository.file('src/pages/Demos/Charts/chartDrawingPart/drawings/handDrawnLine.ts')],
       ['chartDrawingPart/drawings/printed.ts', repository.file('src/pages/Demos/Charts/chartDrawingPart/drawings/printed.ts')],
-      ['PriceChart/sparkline.ts', repository.file('src/pages/Demos/Charts/PriceChart/sparkline.ts')]
+      ['Charts/sparkline.ts', repository.file('src/pages/Demos/Charts/sparkline.ts')]
     ]);
   });
 });

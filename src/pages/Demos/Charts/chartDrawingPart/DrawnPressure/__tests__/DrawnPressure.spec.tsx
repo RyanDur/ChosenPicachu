@@ -82,7 +82,7 @@ describe('drawing the pressure', () => {
 
     expect(await drawnPressure.workingCode()).toEqual([
       ['Pressure/pressureShapes.ts', repository.file('src/pages/Demos/Charts/Pressure/pressureShapes.ts')],
-      ['Bar/Bar.tsx', repository.file('src/pages/Demos/Charts/Bar/Bar.tsx')]
+      ['Charts/Bar.tsx', repository.file('src/pages/Demos/Charts/Bar.tsx')]
     ]);
   });
 
