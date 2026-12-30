@@ -151,7 +151,6 @@ describe('choosing a clock', () => {
 
   test('should stop saying so once the player goes back to another time', async () => {
     signIn.gamesAfter(gamesWith('games-clock=whole&games-time=30'), gamesWith(tenPlusFive), signIn.siteBrowser());
-    await clockChoice.opener();
     await clockChoice.startingWith('500');
     await clockChoice.leavesTheField();
 
@@ -173,7 +172,6 @@ describe('choosing a clock', () => {
 
   test('should still say so when the player changes how many play', async () => {
     signIn.gamesAt(gamesWith(tenPlusFive));
-    await clockChoice.opener();
     await clockChoice.startingWith('500');
     await clockChoice.adding('75');
 
@@ -185,7 +183,6 @@ describe('choosing a clock', () => {
 
   test('should keep the time it had when the player empties the field and leaves it', async () => {
     signIn.gamesAt(gamesWith(tenPlusFive));
-    await clockChoice.opener();
 
     await clockChoice.empties();
     expect(clockChoice.startingWithField()).toHaveValue(null);
@@ -196,7 +193,6 @@ describe('choosing a clock', () => {
 
   test('should add no seconds when the player empties what is added', async () => {
     signIn.gamesAt(gamesWith(tenPlusFive));
-    await clockChoice.opener();
 
     await clockChoice.addsNothing();
 
@@ -233,7 +229,6 @@ describe('a time still being typed', () => {
 
   test('should be said on the card before it is in the address', async () => {
     signIn.gamesAt(tenMinutes);
-    await clockChoice.opener();
 
     await clockChoice.startingWith('20');
 
@@ -243,7 +238,6 @@ describe('a time still being typed', () => {
 
   test('should be in the address as soon as the player leaves the field', async () => {
     signIn.gamesAt(tenMinutes);
-    await clockChoice.opener();
     await clockChoice.startingWith('20');
 
     await clockChoice.leavesTheField();
@@ -253,7 +247,6 @@ describe('a time still being typed', () => {
 
   test('should keep both numbers when one is typed straight after the other', async () => {
     signIn.gamesAt(tenMinutes);
-    await clockChoice.opener();
 
     await clockChoice.startingWith('20');
     await clockChoice.adding('5');
@@ -263,7 +256,6 @@ describe('a time still being typed', () => {
 
   test('should be dropped when the player goes back', async () => {
     signIn.gamesAfter(thirtyMinutes, tenMinutes, signIn.siteBrowser());
-    await clockChoice.opener();
     await clockChoice.startingWith('20');
 
     await clockChoice.goesBackWhileTyping();
@@ -280,16 +272,26 @@ describe('a time emptied one digit at a time', () => {
   const oneMinute = gamesWith('games-time=1');
   const thirtyMinutes = gamesWith('games-time=30');
 
+  const emptiesPausingAtOneMinute = async (): Promise<void> => {
+    await clockChoice.deletesADigit();
+    await heldClock.moves(longerThanTypingSettles);
+    await signIn.reaches(oneMinute);
+    await clockChoice.deletesADigit();
+    await heldClock.moves(longerThanTypingSettles);
+  };
+
+  const goesBackToThirtyMinutes = async (): Promise<void> => {
+    await clockChoice.goesBackWhileTyping();
+    await signIn.reaches(thirtyMinutes);
+  };
+
   beforeEach(() => heldClock.hold());
 
   afterEach(() => vi.useRealTimers());
 
   test('should be the time it was before, once the player leaves the field', async () => {
     signIn.gamesAt(gamesWith('games-time=120'));
-    await clockChoice.opener();
-    await clockChoice.deletesADigit();
-    await clockChoice.deletesADigit();
-    await clockChoice.deletesADigit();
+    await clockChoice.deletesDigits(3);
 
     await clockChoice.leavesTheField();
 
@@ -298,10 +300,8 @@ describe('a time emptied one digit at a time', () => {
 
   test('should be the time it was before on the card, while the field is still empty', async () => {
     signIn.gamesAt(tenMinutes);
-    await clockChoice.opener();
 
-    await clockChoice.deletesADigit();
-    await clockChoice.deletesADigit();
+    await clockChoice.deletesDigits(2);
 
     expect(clockChoice.startingWithField()).toHaveValue(null);
     expect(await clockChoice.opener()).toHaveAccessibleName('The clock: 10 minutes each. Change it.');
@@ -309,13 +309,8 @@ describe('a time emptied one digit at a time', () => {
 
   test('should be the time it was before, when the digit left was already in the address', async () => {
     signIn.gamesAt(tenMinutes);
-    await clockChoice.opener();
-    await clockChoice.deletesADigit();
-    await heldClock.moves(longerThanTypingSettles);
-    await signIn.reaches(oneMinute);
 
-    await clockChoice.deletesADigit();
-    await heldClock.moves(longerThanTypingSettles);
+    await emptiesPausingAtOneMinute();
 
     expect(signIn.address()).toBe(tenMinutes);
     expect(await clockChoice.opener()).toHaveAccessibleName('The clock: 10 minutes each. Change it.');
@@ -323,12 +318,7 @@ describe('a time emptied one digit at a time', () => {
 
   test('should be back in the field once the player leaves it, when the digit left was already in the address', async () => {
     signIn.gamesAt(tenMinutes);
-    await clockChoice.opener();
-    await clockChoice.deletesADigit();
-    await heldClock.moves(longerThanTypingSettles);
-    await signIn.reaches(oneMinute);
-    await clockChoice.deletesADigit();
-    await heldClock.moves(longerThanTypingSettles);
+    await emptiesPausingAtOneMinute();
 
     await clockChoice.leavesTheField();
 
@@ -337,9 +327,7 @@ describe('a time emptied one digit at a time', () => {
 
   test('should be the time typed next, when the player types another', async () => {
     signIn.gamesAt(tenMinutes);
-    await clockChoice.opener();
-    await clockChoice.deletesADigit();
-    await clockChoice.deletesADigit();
+    await clockChoice.deletesDigits(2);
 
     await clockChoice.typesOn('25');
     await clockChoice.leavesTheField();
@@ -350,12 +338,10 @@ describe('a time emptied one digit at a time', () => {
 
   test('should be the time the player set last, when they come back to the field to empty it', async () => {
     signIn.gamesAt(tenMinutes);
-    await clockChoice.opener();
     await clockChoice.startingWith('25');
     await clockChoice.leavesTheField();
 
-    await clockChoice.deletesADigit();
-    await clockChoice.deletesADigit();
+    await clockChoice.deletesDigits(2);
     await clockChoice.leavesTheField();
 
     expect(clockChoice.startingWithField()).toHaveValue(25);
@@ -363,12 +349,9 @@ describe('a time emptied one digit at a time', () => {
 
   test('should be the time in the address the player goes back to', async () => {
     signIn.gamesAfter(thirtyMinutes, tenMinutes, signIn.siteBrowser());
-    await clockChoice.opener();
-    await clockChoice.deletesADigit();
-    await clockChoice.deletesADigit();
+    await clockChoice.deletesDigits(2);
 
-    await clockChoice.goesBackWhileTyping();
-    await signIn.reaches(thirtyMinutes);
+    await goesBackToThirtyMinutes();
     await heldClock.moves(longerThanTypingSettles);
 
     expect(signIn.address()).toBe(thirtyMinutes);
@@ -377,11 +360,8 @@ describe('a time emptied one digit at a time', () => {
 
   test('should be the time gone back to, in the field once the player leaves it', async () => {
     signIn.gamesAfter(thirtyMinutes, tenMinutes, signIn.siteBrowser());
-    await clockChoice.opener();
-    await clockChoice.deletesADigit();
-    await clockChoice.deletesADigit();
-    await clockChoice.goesBackWhileTyping();
-    await signIn.reaches(thirtyMinutes);
+    await clockChoice.deletesDigits(2);
+    await goesBackToThirtyMinutes();
     await heldClock.moves(longerThanTypingSettles);
 
     await clockChoice.leavesTheField();
@@ -391,11 +371,8 @@ describe('a time emptied one digit at a time', () => {
 
   test('should be the time gone back to, when the player types over that one and empties it too', async () => {
     signIn.gamesAfter(thirtyMinutes, tenMinutes, signIn.siteBrowser());
-    await clockChoice.opener();
-    await clockChoice.deletesADigit();
-    await clockChoice.deletesADigit();
-    await clockChoice.goesBackWhileTyping();
-    await signIn.reaches(thirtyMinutes);
+    await clockChoice.deletesDigits(2);
+    await goesBackToThirtyMinutes();
 
     await clockChoice.typesOn('5');
     await clockChoice.deletesADigit();
