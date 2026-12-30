@@ -1,4 +1,4 @@
-import {maybe, Maybe, not, nothing} from '@ryandur/sand';
+import {maybe, Maybe, not, nothing, some} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {Clock} from '@components/chess/clock';
 import {Reading, Side} from '@components/chess';
@@ -31,6 +31,11 @@ const isOpponentsMove = (kind: GameKind, turn: Side): boolean => unions.caseOf(k
   online: ({side}): boolean => side !== turn
 });
 
+const playersSide = (kind: GameKind): Maybe<Side> => unions.caseOf(kind, {
+  local: (): Maybe<Side> => nothing(),
+  online: ({side}): Maybe<Side> => some(side)
+});
+
 const isPlayedHere = (kind: GameKind): boolean => unions.caseOf(kind, {
   local: (): boolean => true,
   online: (): boolean => false
@@ -46,4 +51,6 @@ const mayMove = (kind: GameKind, reading: Reading, hasCaughtUp: boolean): boolea
     online: ({side}): boolean => hasCaughtUp && reading.isToMove(side)
   });
 
-export const gameKind = {of, online, personAcross, isPlayedHere, isAgainstAPerson, isOpponentsMove, mayMove};
+export const gameKind = {
+  of, online, personAcross, playersSide, isPlayedHere, isAgainstAPerson, isOpponentsMove, mayMove
+};
