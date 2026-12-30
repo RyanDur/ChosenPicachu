@@ -1,12 +1,10 @@
 import {has} from '@ryandur/sand';
-import {Labeled, Seated} from '@components/DragSortableTable/model';
+import {ColumnLabel, TableRow} from '@components/DragSortableTable/model';
 import {User} from './profile';
-
-export type ColumnLabel = Labeled;
 
 type UserColumns = {
   all: readonly {name: string; data: ColumnLabel}[];
-  seated: (users: readonly User[]) => readonly Seated[];
+  seated: (users: readonly User[]) => readonly TableRow[];
   worksFromHome: (user: User) => string;
 };
 

@@ -29,7 +29,7 @@ const resizing = (context: ResizableTable, column: string, handle: HTMLElement):
       : tableActions.handleDragged({
         column,
         neighbor: shares.neighborOf(context.order(), column),
-        pointerAt: {clientX: event.clientX, pointerId: event.pointerId}
+        pointer: {clientX: event.clientX, pointerId: event.pointerId}
       })));
   (['pointerup', 'pointercancel', 'lostpointercapture'] as const).forEach(landing =>
     handle.addEventListener(landing, event =>

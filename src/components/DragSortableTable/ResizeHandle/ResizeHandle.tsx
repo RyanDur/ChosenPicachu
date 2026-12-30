@@ -50,7 +50,7 @@ export const ResizeHandle: FC<{column: string}> = ({column}) => {
   const followed = (event: PointerEvent<HTMLElement>): void => event.buttons === 0
     ? release(event)
     : dispatch(tableActions.handleDragged({
-      column, neighbor, pointerAt: {clientX: event.clientX, pointerId: event.pointerId}
+      column, neighbor, pointer: {clientX: event.clientX, pointerId: event.pointerId}
     }));
 
   return <button ref={keepResizeButton} type="button"

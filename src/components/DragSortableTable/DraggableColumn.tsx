@@ -13,7 +13,7 @@ import {
   lifting,
   looks,
   measures,
-  Moving,
+  PointerPosition,
   PixelSizes,
   shares,
   Survey,
@@ -71,9 +71,9 @@ export const DraggableColumn: FC<ComponentProps<'th'> & {column: string}> = ({
   };
 
   const lift = (grab: Grab): void => dispatch(tableActions.lifted({carry: {type: 'column', held: column}, grab}));
-  const moved = (held: ColumnDrag) => (moving: Moving): void => {
-    dispatch(tableActions.drifted(moving));
-    travel.eager(survey.columnUnder(order, held.survey), column, neighbor => beside(neighbor, held.survey))(moving);
+  const moved = (held: ColumnDrag) => (pointer: PointerPosition): void => {
+    dispatch(tableActions.drifted(pointer));
+    travel.eager(survey.columnUnder(order, held.survey), column, neighbor => beside(neighbor, held.survey))(pointer);
   };
   const release = (): void => {
     tableState.dragOfColumn(tableNow(), column).mBind(tableState.landing).map(landed);

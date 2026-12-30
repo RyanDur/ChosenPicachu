@@ -1,7 +1,7 @@
 import {FC, PropsWithChildren} from 'react';
 import {Body, Cell, Column, DraggableColumn, Headers, Row, SortMenu, Table} from '@components/DragSortableTable';
 import {RowHeader} from '@components/DragSortableTable/RowHeader';
-import {DragSortableProvider, useArrangedTable} from '@components/DragSortableTable/arranging';
+import {SortableTableProvider, useArrangedTable} from '@components/DragSortableTable/arranging';
 import {tableReports, tableReads} from '@components/DragSortableTable/model';
 import {marketReads} from '@components/market';
 import {cells} from '@components/market/lookbacks';
@@ -17,7 +17,7 @@ export const OrderedRowsTable: FC<PropsWithChildren> = ({children}) => {
   const keptRows = useKeptRows();
   const rows = useMarketRead(marketReads.rows);
   const sortable = useArrangedTable(useMarketRead(marketReads.columns), cells.seated(rows));
-  return <DragSortableProvider value={sortable}>
+  return <SortableTableProvider value={sortable}>
     <section aria-label="live aggregations" className="still-table ticking contained focus-ringed" tabIndex={0}>
       <Table id="live-aggregations">
         <caption className="off-screen">Live totals by lookback</caption>
@@ -75,5 +75,5 @@ export const OrderedRowsTable: FC<PropsWithChildren> = ({children}) => {
       <output className="off-screen" htmlFor="live-aggregations" aria-label="move report">{tableReports.spoken(tableReads.report(sortable))}</output>
     </section>
     {children}
-  </DragSortableProvider>;
+  </SortableTableProvider>;
 };

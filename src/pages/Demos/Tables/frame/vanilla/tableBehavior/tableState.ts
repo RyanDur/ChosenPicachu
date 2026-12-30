@@ -1,10 +1,10 @@
 import {Maybe, maybe} from '@ryandur/sand';
-import {Labeled, Report, TableColumn, TableStore} from '@components/DragSortableTable/model';
+import {ColumnLabel, Report, TableColumn, TableStore} from '@components/DragSortableTable/model';
 import {Measures} from '@components/market/lookbacks';
 
 export type MountedTable = {
   store: TableStore;
-  columns: () => readonly TableColumn<Labeled>[];
+  columns: () => readonly TableColumn<ColumnLabel>[];
   rows: () => readonly Measures[];
   order: () => readonly string[];
   standing: () => readonly string[];
@@ -15,11 +15,11 @@ export type MountedTable = {
 };
 
 export type TableSource = {
-  readonly columns: () => readonly TableColumn<Labeled>[];
+  readonly columns: () => readonly TableColumn<ColumnLabel>[];
   readonly rows: () => readonly Measures[];
 };
 
-export type Reconciler = (before: readonly TableColumn<Labeled>[]) => void;
+export type Reconciler = (before: readonly TableColumn<ColumnLabel>[]) => void;
 
 const columnOfHeader = (th: Element): string => maybe(th.getAttribute('data-column')).either(
   column => column,

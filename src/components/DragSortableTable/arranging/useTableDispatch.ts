@@ -1,5 +1,5 @@
 import {Dispatch, useContext} from 'react';
 import {TableAction} from '../model';
-import {DragSortableContext} from './dragSortableContext';
+import {SortableTableContext} from './sortableTableContext';
 
-export const useTableDispatch = (): Dispatch<TableAction> => useContext(DragSortableContext).dispatch;
+export const useTableDispatch = (): Dispatch<TableAction> => useContext(SortableTableContext).dispatch;

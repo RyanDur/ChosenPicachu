@@ -1,5 +1,5 @@
 import {useContext} from 'react';
 import {TableState} from '../model';
-import {DragSortableContext} from './dragSortableContext';
+import {SortableTableContext} from './sortableTableContext';
 
-export const useTableNow = (): (() => TableState) => useContext(DragSortableContext).now;
+export const useTableNow = (): (() => TableState) => useContext(SortableTableContext).now;

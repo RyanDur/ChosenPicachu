@@ -1,5 +1,5 @@
 import {has, maybe, Maybe} from '@ryandur/sand';
-import {arrangements, arrows, Grab, Labeled, Moving, PixelSizes, RowNudge, TableColumn, Carry, TableState, tableStore, tableActions, tableState, survey, travel, lifting, measures} from '@components/DragSortableTable/model';
+import {arrangements, arrows, Grab, ColumnLabel, PointerPosition, PixelSizes, RowNudge, TableColumn, Carry, TableState, tableStore, tableActions, tableState, survey, travel, lifting, measures} from '@components/DragSortableTable/model';
 import {
   columnWidths,
   TableSource,
@@ -103,16 +103,16 @@ const rowLanded = ({store, standing, table}: MountedTable): void => {
   }
 };
 
-const moved = (context: MountedTable, moving: Moving): void => {
+const moved = (context: MountedTable, position: PointerPosition): void => {
   const {store: hand, order, standing} = context;
-  hand.dispatch(tableActions.drifted(moving));
+  hand.dispatch(tableActions.drifted(position));
   const {drag} = hand.state;
   if (has(drag) && drag.type === 'column') {
     travel.eager(survey.columnUnder(order(), drag.survey), drag.held,
-      neighbor => columnBeside(context, drag.held, neighbor))(moving);
+      neighbor => columnBeside(context, drag.held, neighbor))(position);
   } else if (has(drag) && drag.type === 'row') {
     travel.eager(survey.rowUnder(standing(), drag.survey), drag.held,
-      neighbor => rowBeside(context, drag.held, neighbor))(moving);
+      neighbor => rowBeside(context, drag.held, neighbor))(position);
   }
 };
 
@@ -147,7 +147,7 @@ const withVerbs = (parts: MountedTable): TableContext => {
   const context: TableContext = {
     ...parts,
     lifted: (carry, grab) => lift(context, carry, grab),
-    moved: moving => moved(context, moving),
+    moved: position => moved(context, position),
     dropped: () => {
       rowLanded(context);
       drop(context);
@@ -158,7 +158,7 @@ const withVerbs = (parts: MountedTable): TableContext => {
   return context;
 };
 
-const reconciled = (context: MountedTable, before: readonly TableColumn<Labeled>[]): void => {
+const reconciled = (context: MountedTable, before: readonly TableColumn<ColumnLabel>[]): void => {
   if (tableState.givenUnderHand(context.store.state, context.order())) {
     context.store.dispatch(tableActions.released());
   }
