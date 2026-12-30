@@ -8,7 +8,8 @@ import {bearing} from '../bearing';
 import {ChallengeProgressChange, challengeProgressChange} from './challengeProgressChange';
 import {lichessClock} from '../clocks';
 import {StartFailure} from '../onlineGame';
-import {patience, Requests} from '../requestQueue';
+import {PlayerRequest} from '../playerRequest';
+import {patience} from '../requestQueue';
 
 type Waiting = {readonly type: 'waiting'; readonly id: string};
 
@@ -22,10 +23,7 @@ type NotSent = {readonly type: 'notSent'; readonly why: ChallengeFailure};
 
 export type ChallengeNews = Waiting | Accepted | Ended | NotSent;
 
-type ChallengeRequest = {
-  readonly lichessRequests: Requests;
-  readonly lichess: string;
-  readonly token: string;
+type ChallengeRequest = PlayerRequest & {
   readonly friend: string;
   readonly isListed: boolean;
   readonly side: Side;

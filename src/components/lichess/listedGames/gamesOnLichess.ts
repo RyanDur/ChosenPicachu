@@ -10,7 +10,8 @@ import {bearing} from '../bearing';
 import {gamesMissingFor, MissingGamesReason, GameListFailure} from './gamesMissingFor';
 import {lichessClock} from '../clocks';
 import {Opponent, pairing, Pairing} from '../pairing';
-import {patience, Requests} from '../requestQueue';
+import {PlayerRequest} from '../playerRequest';
+import {patience} from '../requestQueue';
 import {reportedEnding} from '../reportedEnding';
 
 export type LichessGame = Pairing & {readonly id: string; readonly position: Position};
@@ -26,13 +27,7 @@ export type GameList = {readonly going: readonly OngoingGame[]} & (
 
 type OngoingGames = {readonly going: readonly OngoingGame[]; readonly hidden: readonly string[]};
 
-type GameListRequest = {
-  readonly lichessRequests: Requests;
-  readonly lichess: string;
-  readonly token: string;
-  readonly name: string;
-  readonly leaving: AbortSignal;
-};
+type GameListRequest = PlayerRequest & {readonly name: string; readonly leaving: AbortSignal};
 
 const newest = '50';
 
