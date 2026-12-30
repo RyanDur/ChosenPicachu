@@ -1,8 +1,8 @@
 import {FC} from 'react';
-import {DirectionWord} from '../../DirectionWord';
+import {DirectionWord} from '../DirectionWord';
 import {useTableSnapshot} from '../StillTable';
 import '../still-table.css';
-import '../../ticking.css';
+import '../Ticking.css';
 
 export const LiveTable: FC = () => {
   const {rows, busy} = useTableSnapshot();

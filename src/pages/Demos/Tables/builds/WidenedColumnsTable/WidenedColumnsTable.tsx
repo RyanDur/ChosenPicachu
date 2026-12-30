@@ -6,12 +6,12 @@ import {ResizeHandle} from '@components/DragSortableTable/ResizeHandle';
 import {measures, tableReports, tableReads} from '@components/DragSortableTable/model';
 import {cells, marketReads} from '@components/market';
 import {useMarketRead} from '@components/market/Trading';
-import {DirectionWord} from '../../DirectionWord';
+import {DirectionWord} from '../DirectionWord';
 import {useColumnsKept, useOrderingKept, useRowsKept} from '../../keptArrangement';
 import {useSharesKept} from './useSharesKept';
 import '../still-table.css';
 import './widened-columns.css';
-import '../../ticking.css';
+import '../Ticking.css';
 
 export const WidenedColumnsTable: FC<PropsWithChildren> = ({children}) => {
   const orderingKept = useOrderingKept();

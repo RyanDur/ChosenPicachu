@@ -54,7 +54,7 @@ import eagerSource from '../frame/vanilla/eager.ts?sample';
 import carryPath from '../frame/vanilla/tableBehavior/carry.ts?path';
 import stillCssPath from '../builds/still-table.css?path';
 import tableRoomCssPath from '../table-room.css?path';
-import tickingCssPath from '../ticking.css?path';
+import tickingCssPath from '../builds/Ticking.css?path';
 import surfaceCssPath from '../../../../styles/surface.css?path';
 import bootSource from '../builds/ArrangedColumnsTable/vanilla/boot.ts?sample';
 import {Term} from './Term';

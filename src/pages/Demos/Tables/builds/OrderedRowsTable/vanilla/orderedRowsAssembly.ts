@@ -2,7 +2,7 @@ import rowGripCss from '@components/DragSortableTable/RowHeader/RowGrip/RowGrip.
 import menuCss from '@components/Menu/Menu.css?frame';
 import {FeedSettings} from '@components/market';
 import stillCss from '../../still-table.css?frame';
-import tickingCss from '../../../ticking.css?frame';
+import tickingCss from '../../Ticking.css?frame';
 import orderedRowsJs from './orderedRows.main.ts?frame';
 import orderedRowsHtml from './ordered-rows-table.html?raw';
 import {FrameStyleSheet, siteStyleSheets} from '../../../frame/siteStyleSheets';
@@ -16,7 +16,7 @@ const sheets: readonly FrameStyleSheet[] = [
   {name: 'RowGrip.css', css: rowGripCss},
   {name: 'Menu.css', css: menuCss},
   {name: 'still-table.css', css: stillCss},
-  {name: 'ticking.css', css: tickingCss}
+  {name: 'Ticking.css', css: tickingCss}
 ];
 
 export const orderedRowsAssembly = {
