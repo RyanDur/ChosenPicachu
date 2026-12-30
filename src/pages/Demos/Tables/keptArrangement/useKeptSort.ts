@@ -12,8 +12,8 @@ export const useKeptSort = () => {
   const {ordering, keepChosen} = useColumnSort();
   const showing = useMarketRead(state => state.arrangement.sort);
 
-  const given = useEffectEvent((chosen: Maybe<Sort>): void => {
-    columnSort.given(chosen, showing).map(dispatch);
+  const given = useEffectEvent((addressed: Maybe<Sort>): void => {
+    columnSort.given(addressed, showing).map(dispatch);
   });
   useEffect(() => given(ordering), [ordering]);
   useSortTraversal(useCallback(traversed => {
@@ -21,6 +21,6 @@ export const useKeptSort = () => {
   }, [dispatch, showing]));
 
   return {
-    chosen: ({column, direction}: Sorted): void => keepChosen(direction.map(chosen => ({column, direction: chosen})))
+    chosen: ({column, direction}: Sorted): void => keepChosen(direction.map(picked => ({column, direction: picked})))
   };
 };

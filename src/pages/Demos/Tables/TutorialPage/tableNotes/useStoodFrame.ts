@@ -4,6 +4,6 @@ import {FrameFacts, frameFacts, useFrameFacts} from '../../frame';
 
 export const useStoodFrame = (): Maybe<FrameFacts> => {
   const {world} = useControls();
-  const {state} = useFrameFacts();
-  return world === 'vanilla' && frameFacts.hasStood(state) ? some(state) : nothing();
+  const {facts} = useFrameFacts();
+  return world === 'vanilla' && frameFacts.hasStood(facts) ? some(facts) : nothing();
 };
