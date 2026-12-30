@@ -1,5 +1,5 @@
 import {createContext, ReactNode} from 'react';
-import type {ChallengeTerms} from '@components/lichess';
+import type {ChallengeTerms} from '@components/lichess/challenges';
 
 type HeldChallenge = {
   readonly isAsking: boolean;

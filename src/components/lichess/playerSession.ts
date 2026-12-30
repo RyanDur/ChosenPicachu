@@ -1,11 +1,8 @@
 import {Maybe, Result} from '@ryandur/sand';
 import {unions} from '@components/unions';
-import {Clock} from '@components/chess/clock';
 import type {LichessBrowser} from './lichessBrowser';
 import {heldSignIn, SignInState, Permission, permissions, signInReturn, SignInReturn} from './signIn';
-import {
-  challenge, ChallengeNews, challengeAnswers, DeclineReason, AnswerFailure, ChallengeListNews, incomingChallenges
-} from './challenges';
+import {challengeActs, ChallengeActs} from './challenges';
 import {followedGameActs, FollowedGameActs} from './followedGame';
 import {
   FriendList, lichessFriends, FriendPresences, FriendListFailure, FollowFailure, PresenceFailure, lichessPlayers,
@@ -14,7 +11,6 @@ import {
 import {minuteOfRest, requests} from './requestQueue';
 import {gameActs, GameActs} from './gameActs';
 import {playerAccess} from './playerAccess';
-import {ColorChoice, sideToPlay} from './sideToPlay';
 import {ReadFailure} from './readFailure';
 
 export type FriendsPermission = 'given' | 'notGiven' | 'beingGiven';
@@ -30,22 +26,7 @@ const permissionIn = (
 
 type LichessAddresses = {readonly lichess: string; readonly returnTo: string};
 
-export type ChallengeTerms = {
-  readonly friend: string;
-  readonly isListed: boolean;
-  readonly color: ColorChoice;
-  readonly clock?: Clock;
-};
-
-type HeardIn = {readonly type: 'heardIn'; readonly tab: 'this' | 'another'};
-
-export type ChallengeStreamNews = ChallengeListNews | HeardIn;
-
-export type PlayerActs = GameActs & FollowedGameActs & {
-  readonly hearsChallenges: (tell: (news: ChallengeStreamNews) => void) => () => void;
-  readonly acceptsChallenge: (id: string) => Result.Async<void, AnswerFailure>;
-  readonly declinesChallenge: (id: string, reason?: DeclineReason) => Result.Async<void, AnswerFailure>;
-  readonly challengesFriend: (terms: ChallengeTerms, tell: (news: ChallengeNews) => void) => () => void;
+export type PlayerActs = GameActs & FollowedGameActs & ChallengeActs & {
   readonly friendsPermission: (wanted: Permission) => FriendsPermission;
   readonly listsFriends: (leaving: AbortSignal) => Result.Async<FriendList, FriendListFailure | 'signedOut'>;
   readonly lastPlayedWith: (
@@ -88,28 +69,7 @@ export const playerSession = (
     acts: {
       ...gameActs({access, crypto: browser.crypto, lichess, lichessRequests}),
       ...followedGameActs({access, learned: held.learned, rest, lichess, lichessRequests}),
-      hearsChallenges: tell => access.follows<ChallengeListNews>({
-        turnOf: ({name}) => `chess-challenges:${name.toLowerCase()}`,
-        inTab: tab => tell({type: 'heardIn', tab}),
-        listens: ({token, name}, hears) => incomingChallenges.listen({lichess, token, player: name, rest}, hears),
-        isLast: ({type}) => type === 'signInEnded',
-        tell
-      }),
-      acceptsChallenge: id => access.sends<void, AnswerFailure>(({token}) =>
-        challengeAnswers.accept({id, lichess, lichessRequests, token})),
-      declinesChallenge: (id, reason) => access.sends<void, AnswerFailure>(({token}) =>
-        challengeAnswers.decline({id, reason, lichess, lichessRequests, token})),
-      challengesFriend: ({color, ...terms}, tell) => access.whileSignedIn(({token}, refused) =>
-        challenge.send({
-          ...terms, side: sideToPlay.from(color, browser.crypto), lichess, lichessRequests, token
-        }, news => {
-          if (news.type === 'notSent' && news.why === 'signInEnded') refused();
-          tell(news);
-        })
-      ).either(letsGo => letsGo, () => {
-        tell({type: 'notSent', why: 'signedOut'});
-        return () => undefined;
-      }),
+      ...challengeActs({access, crypto: browser.crypto, rest, lichess, lichessRequests}),
       friendsPermission: wanted => permissionIn(held.now(), wanted),
       listsFriends: leaving => access.reads<FriendList, FriendListFailure>(({token}) =>
         lichessFriends.list({leaving, lichess, lichessRequests, token})),
