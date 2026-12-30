@@ -1,13 +1,13 @@
 import {maybe, not} from '@ryandur/sand';
 
-type Sent<Item extends PropertyKey> = {readonly to: Item; readonly arrived: boolean};
+type SentFocus<Item extends PropertyKey> = {readonly to: Item; readonly arrived: boolean};
 
 export type KeyedFocus<Item extends PropertyKey> = {
-  readonly sentTo?: Sent<Item>;
+  readonly sentTo?: SentFocus<Item>;
   readonly timesTo: Readonly<Partial<Record<Item, number>>>;
 };
 
-export type FocusOnAnItem = {readonly focusKey: () => string; readonly takesTheFocus: () => boolean};
+export type ItemFocus = {readonly focusKey: () => string; readonly takesTheFocus: () => boolean};
 
 const timesSentTo = <Item extends PropertyKey>({timesTo}: KeyedFocus<Item>, item: Item) => maybe<number>(timesTo[item]);
 
@@ -21,7 +21,7 @@ const cameIn = <Item extends PropertyKey>(focus: KeyedFocus<Item>): KeyedFocus<I
   .map((sent): KeyedFocus<Item> => ({...focus, sentTo: {...sent, arrived: true}}))
   .orElse(focus);
 
-const on = <Item extends PropertyKey>(focus: KeyedFocus<Item>, item: Item, named: string): FocusOnAnItem => ({
+const on = <Item extends PropertyKey>(focus: KeyedFocus<Item>, item: Item, named: string): ItemFocus => ({
   focusKey: () => timesSentTo(focus, item).map(times => `${named} sent ${times}`).orElse(named),
   takesTheFocus: () => maybe(focus.sentTo)
     .mBind(sent => maybe(sent.to === item ? sent : undefined))

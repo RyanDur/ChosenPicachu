@@ -1,3 +1,3 @@
 export {boardFocus} from './boardFocus';
-export type {FocusOnAnItem} from './keyedFocus';
+export type {ItemFocus} from './keyedFocus';
 export {movesFocus} from './movesFocus';

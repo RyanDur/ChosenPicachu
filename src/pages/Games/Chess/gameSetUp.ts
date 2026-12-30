@@ -6,7 +6,7 @@ import {Opponent, Pairing} from '@components/lichess';
 import {GameKind} from './gameKind';
 import {turnedBoard} from './boardLook';
 
-type Seated = {readonly side: Side; readonly name: string; readonly color?: Side};
+type NamedSeat = {readonly side: Side; readonly name: string; readonly color?: Side};
 
 type OpponentNames = {
   readonly seatName: string;
@@ -112,9 +112,9 @@ const namesAround = (kind: GameKind): string => unions.caseOf(kind, {
   online: (): string => 'names-around-the-board'
 });
 
-const seats = (kind: GameKind, player: string): readonly Seated[] => unions.caseOf(kind, {
-  local: (): readonly Seated[] => [{side: 'white', name: 'White'}, {side: 'black', name: 'Black'}],
-  online: ({opponent, side}): readonly Seated[] => {
+const seats = (kind: GameKind, player: string): readonly NamedSeat[] => unions.caseOf(kind, {
+  local: (): readonly NamedSeat[] => [{side: 'white', name: 'White'}, {side: 'black', name: 'Black'}],
+  online: ({opponent, side}): readonly NamedSeat[] => {
     const theirs = pieces.otherSide(side);
     return [{side: theirs, name: namesOf(opponent).seatName, color: theirs}, {side, name: player, color: side}];
   }

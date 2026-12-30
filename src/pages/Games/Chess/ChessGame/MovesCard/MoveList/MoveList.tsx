@@ -9,7 +9,7 @@ import './MoveList.css';
 
 type MoveAttributes = ComponentProps<typeof PlayedMove>;
 
-type MoveSaid = {readonly words: string; readonly notation: string; readonly formal: string};
+type MoveText = {readonly words: string; readonly notation: string; readonly formal: string};
 
 type Destination = (at: number, last: number) => number;
 
@@ -22,7 +22,7 @@ const destinations: Readonly<Partial<Record<string, Destination>>> = {
   End: (_at, last) => last
 };
 
-const nameOf = ({words, notation}: MoveSaid): string => `${words}, ${notation}`;
+const nameOf = ({words, notation}: MoveText): string => `${words}, ${notation}`;
 
 export const MoveList: FC = () => {
   const {played: {moves}, reading, sheet, moveShown, goTo, focusInTheMoves} = useChessGame();
@@ -36,7 +36,7 @@ export const MoveList: FC = () => {
     .mBind(focused => maybe(focused.stepsBack === stepsBack && focused.at <= newest ? focused.at : undefined))
     .orElse(Math.max(0, moveShown - 1));
   const setStop = (at: number): void => setLastFocused({at, stepsBack});
-  const moveAt = (at: number, move: MoveSaid): MoveAttributes => ({
+  const moveAt = (at: number, move: MoveText): MoveAttributes => ({
     title: move.formal,
     tabIndex: stop === at ? 0 : -1,
     autoFocus: focusInTheMoves.on(at).takesTheFocus(),

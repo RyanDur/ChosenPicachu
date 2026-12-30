@@ -1,5 +1,5 @@
 import {actions, reducers} from '@components/store';
-import {FocusOnAnItem, KeyedFocus, keyedFocus} from './keyedFocus';
+import {ItemFocus, KeyedFocus, keyedFocus} from './keyedFocus';
 
 export type MovesFocus = KeyedFocus<number>;
 
@@ -9,7 +9,7 @@ type MovesFocusChange =
 
 const initial: MovesFocus = {timesTo: {}};
 
-const on = (focus: MovesFocus, at: number): FocusOnAnItem => keyedFocus.on(focus, at, 'move');
+const on = (focus: MovesFocus, at: number): ItemFocus => keyedFocus.on(focus, at, 'move');
 
 const reduce = reducers.from<MovesFocus, MovesFocusChange>({
   sent: (focus, {at}): MovesFocus => keyedFocus.sentTo(focus, at),
