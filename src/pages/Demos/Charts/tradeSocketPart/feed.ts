@@ -8,11 +8,11 @@ type Counts = {
   kept: number;
 };
 
-type Announced = {connection: Connection; counts?: Counts};
+type Announcement = {connection: Connection; counts?: Counts};
 
 export type Feed = Counts & {
   newestFirst: readonly MadeUpMessage[];
-  announced: Maybe<Announced>;
+  announcement: Maybe<Announcement>;
 };
 
 export type FeedAction =
@@ -20,7 +20,7 @@ export type FeedAction =
   | {type: 'messageBrought'; connection: Connection; checksWritten: ChecksWritten}
   | {type: 'connectionChanged'; connection: Connection};
 
-type Starting = {count: number; checksWritten: ChecksWritten};
+type FeedStart = {count: number; checksWritten: ChecksWritten};
 
 const shownAtOnce = 6;
 
@@ -35,13 +35,13 @@ const arrival = (feed: Feed, checksWritten: ChecksWritten): Feed => {
 };
 
 const announcing = (feed: Feed, connection: Connection): Feed =>
-  ({...feed, announced: maybe({connection, counts: {arrived: feed.arrived, kept: feed.kept}})});
+  ({...feed, announcement: maybe({connection, counts: {arrived: feed.arrived, kept: feed.kept}})});
 
-const heardSilently = (feed: Feed, connection: Connection): Feed => ({...feed, announced: maybe({connection})});
+const heardSilently = (feed: Feed, connection: Connection): Feed => ({...feed, announcement: maybe({connection})});
 
-const nothingArrived: Feed = {arrived: 0, kept: 0, newestFirst: [], announced: nothing()};
+const nothingArrived: Feed = {arrived: 0, kept: 0, newestFirst: [], announcement: nothing()};
 
-const startingWith = ({count, checksWritten}: Starting): Feed =>
+const startingWith = ({count, checksWritten}: FeedStart): Feed =>
   [...Array(count).keys()].reduce(feed => arrival(feed, checksWritten), nothingArrived);
 
 const action = actions.creatorsOf<FeedAction>();
@@ -53,7 +53,7 @@ const connectionChanged = action('connectionChanged');
 const reduce = reducers.from<Feed, FeedAction>({
   messageArrived: (feed, {checksWritten}): Feed => arrival(feed, checksWritten),
   messageBrought: (feed, {connection, checksWritten}): Feed => announcing(arrival(feed, checksWritten), connection),
-  connectionChanged: (feed, {connection}): Feed => feed.announced.either(
+  connectionChanged: (feed, {connection}): Feed => feed.announcement.either(
     lastAnnounced => lastAnnounced.connection === connection ? feed : announcing(feed, connection),
     () => heardSilently(feed, connection)
   )

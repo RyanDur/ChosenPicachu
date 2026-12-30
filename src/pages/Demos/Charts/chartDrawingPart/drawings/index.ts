@@ -10,5 +10,5 @@ export {handDrawnPressure} from './handDrawnPressure';
 export type {PressureDrawing} from './handDrawnPressure';
 export {madeUpBuckets} from './madeUpBuckets';
 export type {MadeUpBucket} from './madeUpBuckets';
-export {printed} from './printed';
+export {printedNumber} from './printedNumber';
 export {useChartDrawings} from './useChartDrawings';

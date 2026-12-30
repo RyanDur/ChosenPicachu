@@ -9,7 +9,7 @@ import {DemoLink} from '@pages/Demos/DemoLink';
 import {ResultLine, ResultNote} from '@pages/Demos/Exhibit';
 import {chartsBook} from '../../partPages';
 import {useChosenChart} from '../../chosenChart';
-import {theBuckets} from './theBuckets';
+import {tradeBuckets} from './tradeBuckets';
 import {BucketsListing} from './BucketsListing';
 
 const drawingPart = chartsBook.drawTheChart;
@@ -17,14 +17,14 @@ const pastPart = chartsBook.joinThePast;
 
 const FeedDrawingsProvider: FC<PropsWithChildren> = ({children}) => {
   const [{arrived}] = useFeed();
-  return <ChartDrawingsContext.Provider value={theBuckets.drawnAfter(arrived)}>
+  return <ChartDrawingsContext.Provider value={tradeBuckets.drawnAfter(arrived)}>
     {children}
   </ChartDrawingsContext.Provider>;
 };
 
 const TradeCountLine: FC = () => {
   const [{arrived}] = useFeed();
-  const {trades, liveBuckets} = theBuckets.countedAfter(arrived);
+  const {trades, liveBuckets} = tradeBuckets.countedAfter(arrived);
   return <p className="paragraph bold">{`${trades} trades so far, in ${liveBuckets} live buckets. `
     + 'Each trade changes the newest bucket, and the shapes follow.'}</p>;
 };

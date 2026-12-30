@@ -50,7 +50,7 @@ export const TradeSocketPart: FC = () =>
   <OpeningMessageCountContext.Provider value={4}>
     <CurrentPartContext value={chartsBookPlace.partOf(chartsBook.openASocket)}><PartSection>
       <PartBody>
-        <PartOpening><p className="paragraph">{chartsBook.told[chartsBook.openASocket].says}</p></PartOpening>
+        <PartOpening><p className="paragraph">{chartsBook.overviews[chartsBook.openASocket].says}</p></PartOpening>
         <section className="part-demo"><FeedProvider>
           <Exhibit name={exhibitName}>
             <FeedSection/>

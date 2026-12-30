@@ -217,7 +217,7 @@ const LineDrawingSection: FC = () => {
       added. The listing shows what they wrote for the buckets drawn now.</ResultNote>
     <WorkingCode paths={[
       'src/pages/Demos/Charts/chartDrawingPart/drawings/handDrawnLine.ts',
-      'src/pages/Demos/Charts/chartDrawingPart/drawings/printed.ts',
+      'src/pages/Demos/Charts/chartDrawingPart/drawings/printedNumber.ts',
       'src/pages/Demos/Charts/sparkline.ts'
     ]}/>
     <output className="paragraph bold">{resultOf(line)}</output>

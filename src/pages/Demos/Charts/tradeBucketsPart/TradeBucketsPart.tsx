@@ -16,7 +16,7 @@ export const TradeBucketsPart: FC = () =>
     <CurrentPartContext value={chartsBookPlace.partOf(chartsBook.groupTradesIntoBuckets)}>
       <ChartPartSection>
         <PartBody>
-          <PartOpening><p className="paragraph">{chartsBook.told[chartsBook.groupTradesIntoBuckets].says}</p></PartOpening>
+          <PartOpening><p className="paragraph">{chartsBook.overviews[chartsBook.groupTradesIntoBuckets].says}</p></PartOpening>
           <section className="part-demo"><FeedProvider>
             <Exhibit name={exhibitName}>
               <LiveBuckets/>
