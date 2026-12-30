@@ -10,7 +10,7 @@ import {useMarketRead} from '@components/market/Trading';
 import {DirectionWord} from '../DirectionWord';
 import {useColumnsKept, useOrderingKept, useRowsKept} from '../../keptArrangement';
 import {useSharesKept} from './useSharesKept';
-import '../StillTable.css';
+import '../TableBuild.css';
 import './WidenedColumnsTable.css';
 import '../Ticking.css';
 

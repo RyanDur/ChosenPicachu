@@ -197,7 +197,7 @@ export const PresentationPractice: FC = () =>
       not import, since each component imports its own. A component’s style sheet holds its structure only, the grid and
       placement of that one component, named for it and kept beside it. A family of components shares a style sheet at
       the family’s root, as the
-      tables’ <code className="monospaced">StillTable.css</code> sits beside the folders of the tables that share
+      tables’ <code className="monospaced">TableBuild.css</code> sits beside the folders of the tables that share
       it.</p>
     <p className="paragraph">Stylelint rules hold three of the five: place, value and
       selector. <code className="monospaced">selector-max-type</code>, for a tag selector outside the reset,

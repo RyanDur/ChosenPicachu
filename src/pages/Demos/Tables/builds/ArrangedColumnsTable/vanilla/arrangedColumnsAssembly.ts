@@ -1,5 +1,5 @@
 import {FeedSettings} from '@components/market';
-import stillCss from '../../StillTable.css?frame';
+import tableBuildCss from '../../TableBuild.css?frame';
 import tickingCss from '../../Ticking.css?frame';
 import arrangedColumnsJs from './arrangedColumns.main.ts?frame';
 import arrangedColumnsHtml from './arranged-columns-table.html?raw';
@@ -11,7 +11,7 @@ import {arrangedColumnsFrame} from './arrangedColumnsFrame';
 const sheets: readonly FrameStyleSheet[] = [
   ...siteStyleSheets,
   ...movableTableStyleSheets,
-  {name: 'StillTable.css', css: stillCss},
+  {name: 'TableBuild.css', css: tableBuildCss},
   {name: 'Ticking.css', css: tickingCss}
 ];
 

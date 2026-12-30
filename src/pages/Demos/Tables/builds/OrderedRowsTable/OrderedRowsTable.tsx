@@ -8,7 +8,7 @@ import {cells} from '@components/market/lookbacks';
 import {useMarketRead} from '@components/market/Trading';
 import {DirectionWord} from '../DirectionWord';
 import {useColumnsKept, useOrderingKept, useRowsKept} from '../../keptArrangement';
-import '../StillTable.css';
+import '../TableBuild.css';
 import '../Ticking.css';
 
 export const OrderedRowsTable: FC<PropsWithChildren> = ({children}) => {

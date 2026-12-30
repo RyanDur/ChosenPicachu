@@ -11,7 +11,7 @@ import type {World} from '../../readerSettings';
 import stillTableSource from '../builds/StillTable/StillTable.tsx?sample';
 import useNumberCellsSource from '../builds/StillTable/useNumberCells.ts?sample';
 import stillHtml from '../builds/StillTable/vanilla/still-table.html?sample';
-import stillCss from '../builds/StillTable.css?sample';
+import tableBuildCss from '../builds/TableBuild.css?sample';
 import tableRoomCss from '../TableRoom.css?sample';
 import surfaceCss from '../../../../styles/surface.css?sample';
 import snapshotPath from '../builds/StillTable/snapshot.ts?path';
@@ -191,7 +191,7 @@ const sizedStylePieces = <AnnotatedListing heading={listingHeadings.styleSheet}>
 const dealtStylePieces = <AnnotatedListing heading={listingHeadings.styleSheet}>
   <li className="piece muted-rule-above">
     <pre className="snippet listing"><code><InkedLines label="CSS" lines={[
-      ...carve.between(stillCss, '.still-table {', 'min-width: 60.6rem;'),
+      ...carve.between(tableBuildCss, '.still-table {', 'min-width: 60.6rem;'),
       lines.plain('  }'), lines.aside('  /* … the cells and the widths, below */'), lines.plain('}')
     ]}/></code></pre>
     <PieceNote when="Never changes."><code className="monospaced">table-layout: fixed</code> tells the browser to take
@@ -200,7 +200,7 @@ const dealtStylePieces = <AnnotatedListing heading={listingHeadings.styleSheet}>
       section scrolls sideways.</PieceNote>
   </li>
   <li className="piece muted-rule-above">
-    <pre className="snippet listing"><code><InkedLines label="CSS" lines={carve.between(stillCss, '.lookback { width', '.change { width')}/>
+    <pre className="snippet listing"><code><InkedLines label="CSS" lines={carve.between(tableBuildCss, '.lookback { width', '.change { width')}/>
     </code></pre>
     <PieceNote when="Never changes.">The width each column opens at, as a share of the table. The widths are in the
       style sheet because a width is layout, and the HTML holds only the data.
@@ -208,17 +208,17 @@ const dealtStylePieces = <AnnotatedListing heading={listingHeadings.styleSheet}>
       and a handle.</PieceNote>
   </li>
   <li className="piece muted-rule-above">
-    <pre className="snippet listing"><code><InkedLines label="CSS" lines={carve.between(stillCss, '.body .cell {', '}')}/></code></pre>
+    <pre className="snippet listing"><code><InkedLines label="CSS" lines={carve.between(tableBuildCss, '.body .cell {', '}')}/></code></pre>
     <PieceNote when="Never changes.">What a cell does with a number longer than its column: it keeps to one line and
       cuts the number short, with three dots where it was cut.</PieceNote>
   </li>
   <li className="piece muted-rule-above">
     <pre className="snippet listing"><code><InkedLines label="CSS" lines={[
-      ...carve.between(stillCss, '  .cell {', 'text-align: left;'), lines.plain('}'), lines.blank,
-      ...carve.between(stillCss, '.cell.numbers-lined-up {', '}'), lines.blank,
-      ...carve.between(stillCss, '.fancy-table .header-cell.numbers-lined-up {', '}'), lines.blank,
+      ...carve.between(tableBuildCss, '  .cell {', 'text-align: left;'), lines.plain('}'), lines.blank,
+      ...carve.between(tableBuildCss, '.cell.numbers-lined-up {', '}'), lines.blank,
+      ...carve.between(tableBuildCss, '.fancy-table .header-cell.numbers-lined-up {', '}'), lines.blank,
       ...carve.between(tableRoomCss, '.table-room {', '}'), lines.blank,
-      ...carve.unit(stillCss, '@container table-room (width <= 700px)')
+      ...carve.unit(tableBuildCss, '@container table-room (width <= 700px)')
     ]}/></code></pre>
     <PieceNote when="Never changes.">Where the words sit in each cell: the room around them, the height of the header
       row, the lookbacks against the start of their column, and the numbers against the end of theirs, so their digits
@@ -340,14 +340,14 @@ const workingCode: Record<World, readonly string[]> = {
   react: [stillTableSource.path, useNumberCellsSource.path, numberCellsSource.path, pressedNumberSource.path,
     usePressedNumberPath, ...numberNoteCode, snapshotHookSource.path, ...fetchCode, numberSetsPath,
     stillTableBuildPath, marketRefusalPath, columnWidthsChoicePath, numbersChoicePath, readerChoicesContextPath,
-    chosenStillTablePath, useReaderChoicesPath, stillCss.path, tableRoomCss.path, tableSizingCssPath,
+    chosenStillTablePath, useReaderChoicesPath, tableBuildCss.path, tableRoomCss.path, tableSizingCssPath,
     surfaceCss.path],
   vanilla: [stillHtml.path, stillScriptPath, stillFramePath, fillSource.path, framedFillSource.path,
     pressedCellsSource.path, numberCellsSource.path, pressedNumberSource.path, numberPressedMessagePath,
     numberSaidMessagePath, frameNumberNoteSource.path, usePressedNumberPath, ...numberNoteCode, marketRefusalPath,
     shownNumbersPath, storePath, columnWidthsChoicePath, numbersChoicePath, readerChoicesContextPath,
     chosenStillTablePath, useReaderChoicesPath, tableFramePath, choicesMessagePath, choicesAppliedMessagePath,
-    readerSettingsPath, ...fetchCode, numberSetsPath, tableSnapshotContextPath, stillCss.path, tableRoomCss.path,
+    readerSettingsPath, ...fetchCode, numberSetsPath, tableSnapshotContextPath, tableBuildCss.path, tableRoomCss.path,
     tableSizingCssPath, surfaceCss.path]
 };
 

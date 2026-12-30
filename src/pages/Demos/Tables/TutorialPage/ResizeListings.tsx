@@ -36,7 +36,7 @@ import chosenSharesPath from '../columnShares/chosenShares.ts?path';
 import columnsResizedMessagePath from '../columnShares/columnsResizedMessage.ts?path';
 import sharesForgottenMessagePath from '../columnShares/sharesForgottenMessage.ts?path';
 import widenedColumnsTablePath from '../builds/WidenedColumnsTable/WidenedColumnsTable.tsx?path';
-import stillCssPath from '../builds/StillTable.css?path';
+import tableBuildCssPath from '../builds/TableBuild.css?path';
 import tableBuildPath from '../builds/WidenedColumnsTable/WidenedColumnsTableBuild.tsx?path';
 import frameHtml from '../builds/WidenedColumnsTable/vanilla/widened-columns-table.html?sample';
 import frameHandleSource from '../frame/vanilla/tableBehavior/handle.ts?sample';
@@ -424,11 +424,11 @@ const workingCode: Record<World, readonly string[]> = {
     arrangedTablePath,
     sortMenuPath, resizeDispatchSource.path, useResizeDispatchPath, sharesKeptSource.path, columnSharesHookPath,
     sharesTraversedPath, columnSharesPath, widenedColumnsTablePath, tableBuildPath, draggableColumnPath,
-    columnSource.path, looksSource.path, tableCss.path, stillCssPath],
+    columnSource.path, looksSource.path, tableCss.path, tableBuildCssPath],
   vanilla: [...sharedCode, frameHandleSource.path, byNamePath, measuredTableSource.path,
     frameResizeSource.path, framePartsPath,
     eagerSource.path, framedSharesSource.path, chosenSharesPath, columnsResizedMessagePath, sharesForgottenMessagePath,
-    columnSharesPath, tableBuildPath, tableFramePath, columnSharesHookPath, tableCss.path, stillCssPath,
+    columnSharesPath, tableBuildPath, tableFramePath, columnSharesHookPath, tableCss.path, tableBuildCssPath,
     frameHtml.path]
 };
 

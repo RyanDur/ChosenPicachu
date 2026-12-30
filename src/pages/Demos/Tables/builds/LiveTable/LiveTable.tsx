@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {DirectionWord} from '../DirectionWord';
 import {useTableSnapshot} from '../StillTable';
-import '../StillTable.css';
+import '../TableBuild.css';
 import '../Ticking.css';
 
 export const LiveTable: FC = () => {

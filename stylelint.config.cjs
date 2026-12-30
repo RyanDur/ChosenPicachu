@@ -46,7 +46,7 @@ const ownBreakpoints = {
   'src/pages/Demos/DemoTabs/DemoTabs.css': ['47.5em'],
   'src/pages/Demos/PartsLayout.css': ['12em', '44em', '22em'],
   'src/pages/Demos/NumberedListing.css': ['760px'],
-  'src/pages/Demos/Tables/builds/StillTable.css': ['700px'],
+  'src/pages/Demos/Tables/builds/TableBuild.css': ['700px'],
   'src/pages/Demos/Passages.css': ['92ch'],
   'src/pages/Demos/Tables/builds/LiveTable/LiveTableBuild/TradePath/TradePath.css': ['620px'],
   'src/pages/Demos/ZIndexDemo/PileExhibit/PileLines/PileLines.css': ['270px'],
