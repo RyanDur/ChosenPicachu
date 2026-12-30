@@ -1,0 +1,1 @@
+export {PlatformExhibit} from './PlatformExhibit';

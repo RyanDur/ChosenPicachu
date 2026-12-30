@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {RememberedFoldCitation} from '@pages/Demos/Accordions';
+import {RememberedFoldCitation} from '@pages/Demos/Accordions/partLinks';
 import {TabLink} from '@pages/Demos/TabLink';
 import {PartLink, PartTermLink} from '@pages/Demos/ZIndexDemo';
 import {DemoLink} from '@pages/Demos/DemoLink';
