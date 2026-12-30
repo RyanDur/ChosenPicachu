@@ -4,7 +4,7 @@ import {keptSignIn} from '../keptSignIn';
 
 const noon = Date.UTC(2026, 11, 19, 12);
 const given = ['board:play', 'follow:read'];
-const signedIn = {token: 'lio_madeUp', name: 'Ryan_D', ends: noon + 1, permissions: given};
+const signIn = {token: 'lio_madeUp', name: 'Ryan_D', ends: noon + 1, permissions: given};
 const another = {token: 'lio_another', name: 'Grace', ends: noon + 1, permissions: given};
 
 const blockedTab = storageRefused.altogether(freshBrowser().tab());
@@ -20,14 +20,14 @@ describe('the sign-in kept in this browser', () => {
 
   test('should be the player who signed in', () => {
     const page = freshBrowser().tab();
-    keptSignIn.writeTo(page, signedIn, false);
+    keptSignIn.writeTo(page, signIn, false);
 
-    expect(keptSignIn.readFrom(page, noon).orNull()).toEqual({...signedIn, kept: false});
+    expect(keptSignIn.readFrom(page, noon).orNull()).toEqual({...signIn, kept: false});
   });
 
   test('should have been given only the games when it was kept before permissions were', () => {
     const page = freshBrowser().tab();
-    const {token, name, ends} = signedIn;
+    const {token, name, ends} = signIn;
     page.localStorage.setItem(keptSignIn.storageKey, JSON.stringify({token, name, ends}));
 
     expect(keptSignIn.readFrom(page, noon).orNull())
@@ -36,25 +36,25 @@ describe('the sign-in kept in this browser', () => {
 
   test('should remember what is learned later about whose account it is', () => {
     const page = freshBrowser().tab();
-    keptSignIn.writeTo(page, signedIn, true);
+    keptSignIn.writeTo(page, signIn, true);
 
-    keptSignIn.learnIn(page, {token: signedIn.token, isAChilds: true});
+    keptSignIn.learnIn(page, {token: signIn.token, isAChilds: true});
 
-    expect(keptSignIn.readFrom(page, noon).orNull()).toEqual({...signedIn, isAChilds: true, kept: true});
+    expect(keptSignIn.readFrom(page, noon).orNull()).toEqual({...signIn, isAChilds: true, kept: true});
   });
 
   test('should not take what is learned about one sign-in for another', () => {
     const page = freshBrowser().tab();
     keptSignIn.writeTo(page, another, true);
 
-    keptSignIn.learnIn(page, {token: signedIn.token, isAChilds: true});
+    keptSignIn.learnIn(page, {token: signIn.token, isAChilds: true});
 
     expect(keptSignIn.readFrom(page, noon).orNull()).toEqual({...another, kept: true});
   });
 
   test('should tell a sign-in kept on this computer from one that ends with the tab', () => {
     const page = freshBrowser().tab();
-    keptSignIn.writeTo(page, signedIn, true);
+    keptSignIn.writeTo(page, signIn, true);
 
     expect(keptSignIn.readFrom(page, noon).map(({kept}) => kept).orNull()).toBe(true);
   });
@@ -62,7 +62,7 @@ describe('the sign-in kept in this browser', () => {
   test('should end with the tab', () => {
     const browser = freshBrowser();
     const page = browser.tab();
-    keptSignIn.writeTo(page, signedIn, false);
+    keptSignIn.writeTo(page, signIn, false);
 
     expect(nameKept(browser.tab())).toBeNull();
   });
@@ -70,7 +70,7 @@ describe('the sign-in kept in this browser', () => {
   test('should outlast the tab when the player asked to be kept signed in', () => {
     const browser = freshBrowser();
     const page = browser.tab();
-    keptSignIn.writeTo(page, signedIn, true);
+    keptSignIn.writeTo(page, signIn, true);
 
     expect(nameKept(browser.tab())).toBe('Ryan_D');
   });
@@ -78,7 +78,7 @@ describe('the sign-in kept in this browser', () => {
   test('should no longer outlast the tab when the next player did not ask', () => {
     const browser = freshBrowser();
     const page = browser.tab();
-    keptSignIn.writeTo(page, signedIn, true);
+    keptSignIn.writeTo(page, signIn, true);
     keptSignIn.writeTo(page, another, false);
 
     expect(nameKept(browser.tab())).toBeNull();
@@ -86,7 +86,7 @@ describe('the sign-in kept in this browser', () => {
 
   test('should be the last player when one kept on the computer follows one in the tab', () => {
     const page = freshBrowser().tab();
-    keptSignIn.writeTo(page, signedIn, false);
+    keptSignIn.writeTo(page, signIn, false);
     keptSignIn.writeTo(page, another, true);
 
     expect(nameKept(page)).toBe('Grace');
@@ -94,22 +94,22 @@ describe('the sign-in kept in this browser', () => {
 
   test('should be over when Lichess said it ends', () => {
     const page = freshBrowser().tab();
-    keptSignIn.writeTo(page, signedIn, true);
+    keptSignIn.writeTo(page, signIn, true);
 
-    expect(nameKept(page, signedIn.ends)).toBeNull();
+    expect(nameKept(page, signIn.ends)).toBeNull();
   });
 
   test('should be the player kept on the computer when the tab’s own sign-in is over', () => {
     const page = freshBrowser().tab();
     keptSignIn.writeTo(page, another, true);
-    page.sessionStorage.setItem(keptSignIn.storageKey, JSON.stringify({...signedIn, ends: noon}));
+    page.sessionStorage.setItem(keptSignIn.storageKey, JSON.stringify({...signIn, ends: noon}));
 
     expect(nameKept(page)).toBe('Grace');
   });
 
   test('should be nobody when what was kept cannot be read', () => {
     const page = freshBrowser().tab();
-    keptSignIn.writeTo(page, signedIn, true);
+    keptSignIn.writeTo(page, signIn, true);
     page.localStorage.setItem(keptSignIn.storageKey, '{"token":');
 
     expect(nameKept(page)).toBeNull();
@@ -117,7 +117,7 @@ describe('the sign-in kept in this browser', () => {
 
   test('should be nobody once forgotten, in the tab and on the computer', () => {
     const page = freshBrowser().tab();
-    keptSignIn.writeTo(page, signedIn, true);
+    keptSignIn.writeTo(page, signIn, true);
 
     keptSignIn.forgetIn(page);
 
@@ -125,7 +125,7 @@ describe('the sign-in kept in this browser', () => {
   });
 
   test('should say so when the browser keeps nothing', () => {
-    expect(keptSignIn.writeTo(blockedTab, signedIn, true).either(() => 'kept', why => why)).toBe('blocked');
+    expect(keptSignIn.writeTo(blockedTab, signIn, true).either(() => 'kept', why => why)).toBe('blocked');
   });
 
   test('should say the browser is full when there is no more room', () => {
@@ -133,13 +133,13 @@ describe('the sign-in kept in this browser', () => {
     const page = browser.tab();
     browser.fillsUp();
 
-    expect(keptSignIn.writeTo(page, signedIn, true).either(() => 'kept', why => why)).toBe('full');
+    expect(keptSignIn.writeTo(page, signIn, true).either(() => 'kept', why => why)).toBe('full');
   });
 
   test('should still be the player before when there is no room for the next', () => {
     const browser = freshBrowser();
     const page = browser.tab();
-    keptSignIn.writeTo(page, signedIn, false);
+    keptSignIn.writeTo(page, signIn, false);
     browser.fillsUp();
 
     keptSignIn.writeTo(page, another, true);

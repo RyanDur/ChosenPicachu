@@ -7,7 +7,7 @@ import {PlayerRequest} from '../playerRequest';
 import {patience} from '../requestQueue';
 import {ReadFailure, readFailure} from '../readFailure';
 
-export type SignedIn = {
+export type SignIn = {
   readonly token: string;
   readonly name: string;
   readonly ends: number;
@@ -35,7 +35,7 @@ const player = schema.object({required: {username: schema.string}});
 // Lichess writes `kid` only for a child's account, and leaves it out of its documents
 const childs = schema.object({optional: {kid: schema.boolean}}).andThen(({kid = false}) => kid);
 
-type AccountHolder = Pick<SignedIn, 'name' | 'isAChilds'>;
+type AccountHolder = Pick<SignIn, 'name' | 'isAChilds'>;
 
 const reasons: Partial<Record<HTTPError, AccountFailure>> = {
   [HTTPError.TOO_MANY_REQUESTS]: 'busy',
@@ -82,14 +82,14 @@ const nameOf = (lichess: string, token: string, signal: AbortSignal): Result.Asy
 
 const signIn = (
   {lichess, code, secret, returnTo, permissions, now}: Approval
-): Result.Async<SignedIn, AccountFailure> => {
+): Result.Async<SignIn, AccountFailure> => {
   const signal = patience.runsOutAfter(patience.whenStaying);
   return http.postForm<unknown>(`${lichess}/api/token`, {
     grant_type: 'authorization_code', code, code_verifier: secret, redirect_uri: returnTo, client_id: clientId
   }, {signal})
     .mBind(decoded.by(tokenGiven))
     .mBind(({access_token: token, expires_in: seconds}) => nameOf(lichess, token, signal)
-      .map((holder): SignedIn => ({
+      .map((holder): SignIn => ({
         token, ...holder, ends: now + seconds * millisecondsInASecond, permissions
       })))
     .or(error => asyncFailure(accountFailure(error)));

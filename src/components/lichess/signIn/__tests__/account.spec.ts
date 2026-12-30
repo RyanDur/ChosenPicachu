@@ -25,7 +25,7 @@ const revoked = (): string[] => {
   return told;
 };
 
-const whyNot = async (): Promise<string> =>
+const failure = async (): Promise<string> =>
   (await account.signIn(approval).value).either(() => 'signed in', why => why);
 
 describe('the player’s Lichess account', () => {
@@ -96,32 +96,32 @@ describe('the player’s Lichess account', () => {
   test('should say Lichess is busy when it asks for a wait', async () => {
     server.use(http.post(`${lichess}/api/token`, () => new HttpResponse(null, {status: 429})));
 
-    expect(await whyNot()).toBe('busy');
+    expect(await failure()).toBe('busy');
   });
 
   test('should say Lichess did not answer when it cannot be reached', async () => {
     server.use(http.post(`${lichess}/api/token`, () => HttpResponse.error()));
 
-    expect(await whyNot()).toBe('silent');
+    expect(await failure()).toBe('silent');
   });
 
   test('should say Lichess refused when it turns the code down', async () => {
     server.use(http.post(`${lichess}/api/token`, () => HttpResponse.json({error: 'invalid_grant'}, {status: 400})));
 
-    expect(await whyNot()).toBe('refused');
+    expect(await failure()).toBe('refused');
   });
 
   test('should say Lichess refused when its answer cannot be read', async () => {
     server.use(http.post(`${lichess}/api/token`, () => HttpResponse.json({token_type: 'Bearer'})));
 
-    expect(await whyNot()).toBe('refused');
+    expect(await failure()).toBe('refused');
   });
 
   test('should give the token back when the name cannot be had', async () => {
     const told = revoked();
     server.use(tokenGiven(), http.get(`${lichess}/api/account`, () => new HttpResponse(null, {status: 429})));
 
-    expect(await whyNot()).toBe('busy');
+    expect(await failure()).toBe('busy');
     await vi.waitFor(() => expect(told).toEqual(['Bearer lio_madeUp']));
   });
 
@@ -132,7 +132,7 @@ describe('the player’s Lichess account', () => {
       http.delete(`${lichess}/api/token`, () => HttpResponse.error())
     );
 
-    expect(await whyNot()).toBe('busy');
+    expect(await failure()).toBe('busy');
   });
 
   test('should say why without waiting for the token to be taken back', async () => {
@@ -145,7 +145,7 @@ describe('the player’s Lichess account', () => {
       })
     );
 
-    expect(await whyNot()).toBe('busy');
+    expect(await failure()).toBe('busy');
   });
 
   test('should take this site’s access away when the player signs out', async () => {
