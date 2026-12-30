@@ -10,8 +10,8 @@ import {
 import {Paths} from '@navigation';
 import {artGallery} from '@pages/Gallery/ArtGallery/__test_support';
 import {limits} from '@pages/Gallery/limits';
-import {pageControl} from '@pages/Gallery/PageControl/__test_support';
-import {search} from '@pages/Gallery/Search/__test_support';
+import {pageControl} from '@pages/Gallery/settings/PageControl/__test_support';
+import {search} from '@pages/Gallery/settings/Search/__test_support';
 
 describe('The page controls', () => {
   describe('going to a specific page', () => {

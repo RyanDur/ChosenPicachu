@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {PageControl} from '@pages/Gallery/PageControl';
+import {PageControl} from '@pages/Gallery/settings/PageControl';
 import './standingSettings.css';
 
 export const GalleryAside: FC = () =>

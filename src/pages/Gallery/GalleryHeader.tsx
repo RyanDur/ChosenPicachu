@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {Header} from '@page';
-import {GallerySettings} from '@pages/Gallery/Settings/GallerySettings';
+import {GallerySettings} from '@pages/Gallery/settings/GallerySettings';
 import {galleryListing} from './galleryListing';
 
 export const GalleryHeader: FC = () =>

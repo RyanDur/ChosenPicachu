@@ -1,5 +1,5 @@
 import {screen, waitFor} from '@testing-library/react';
-import {galleryAside} from '@pages/Gallery/Settings/__test_support';
+import {galleryAside} from '@pages/Gallery/settings/__test_support';
 import userEvent from '@testing-library/user-event';
 
 const pageField = (): HTMLElement => galleryAside.region().getByRole('spinbutton', {name: 'Page'});

@@ -1,6 +1,6 @@
 import {FC, useId} from 'react';
 import {has, maybe} from '@ryandur/sand';
-import {Search} from '@pages/Gallery/Search';
+import {Search} from '@pages/Gallery/settings/Search';
 import {useGallery} from '@pages/Gallery/wall';
 import {museums} from '@components/museums';
 import {GallerySettingsPopover} from './GallerySettingsPopover';
