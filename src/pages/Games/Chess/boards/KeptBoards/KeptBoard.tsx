@@ -12,7 +12,7 @@ import {useOnlineGames} from '../../onlineGames';
 import {removals, useRemoval} from '../removal';
 import {RemovalQuestion} from './RemovalQuestion';
 import {movesCounted} from '../../movesCounted';
-import '../../chessStanding.css';
+import '../../ChessStanding.css';
 
 export const KeptBoard: FC = () => {
   const {id, kind, tags, movesPlayed, hasEnded, said, timeLeftSaid} = useStillGame();

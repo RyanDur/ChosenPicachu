@@ -1,5 +1,5 @@
 import {Side} from '@components/chess';
-import './pieceLook.css';
+import './ChessPiece.css';
 
 const sideLook: Readonly<Record<Side, string>> = {white: 'white-piece', black: 'black-piece'};
 
