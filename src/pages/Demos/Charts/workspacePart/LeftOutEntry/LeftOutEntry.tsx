@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {has} from '@ryandur/sand';
 import {omissions} from './omissions';
-import {useDesk} from '../../useDesk';
+import {useDesk} from '../../desk';
 import {ResultNote} from '@pages/Demos/Exhibit';
 
 export const LeftOutEntry: FC = () => {

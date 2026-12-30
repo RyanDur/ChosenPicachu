@@ -4,7 +4,7 @@ import {not} from '@ryandur/sand';
 import {useHydration} from '@components';
 import {Period} from '@components/market/candles';
 import {PeriodChartKind} from './chartKinds';
-import {useDesk} from './useDesk';
+import {useDesk} from './desk';
 
 const spoken: Record<PeriodChartKind, string> = {price: 'price', candles: 'candle'};
 

@@ -1,5 +1,5 @@
 import {has, is, Maybe, maybe, nothing, some, not} from '@ryandur/sand';
-import {ChartKind, chartKinds} from './chartKinds';
+import {ChartKind, chartKinds} from '../chartKinds';
 import {Period} from '@components/market/candles';
 import {unions} from '@components/unions';
 
