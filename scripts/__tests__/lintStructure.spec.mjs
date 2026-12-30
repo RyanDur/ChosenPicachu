@@ -248,6 +248,8 @@ tester.run('noun-name', structure.rules['noun-name'], {
     {name: 'should refuse a builder outside test support', code: 'export const aUser = () => ({});', filename: home, errors: nounWanted},
     {name: 'should refuse a type in test support that starts with an article', code: 'export type AUser = {};', filename: testSupport, errors: nounWanted},
     {name: 'should refuse an article inside a name in test support', code: 'export const asOnADesk = {};', filename: testSupport, errors: nounWanted},
+    {name: 'should refuse an article on a plain object in test support', code: 'export const aDeskQuery = {hidden: true};', filename: testSupport, errors: nounWanted},
+    {name: 'should refuse an article on a type in test support, whatever its case', code: 'export type aUser = {};', filename: testSupport, errors: nounWanted},
     {name: 'should refuse a builder with a question word after its article', code: 'export const aUserWhoLeft = () => ({});', filename: testSupport, errors: nounWanted},
     {name: 'should refuse a name in test support that starts with the', code: 'export const theUser = {};', filename: testSupport, errors: nounWanted}
   ]
