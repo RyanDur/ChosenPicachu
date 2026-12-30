@@ -1,4 +1,4 @@
-import {unconfigured} from '@transport';
+import {emptyEnvironment} from '@transport';
 import {liveFill} from './liveFill';
 
-liveFill.into(document, {...unconfigured, ...window.__environment});
+liveFill.into(document, {...emptyEnvironment, ...window.__environment});

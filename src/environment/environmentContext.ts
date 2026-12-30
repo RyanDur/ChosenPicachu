@@ -1,4 +1,4 @@
 import {createContext} from 'react';
-import {Environment, unconfigured} from '@transport';
+import {Environment, emptyEnvironment} from '@transport';
 
-export const EnvironmentContext = createContext<Environment>(unconfigured);
+export const EnvironmentContext = createContext<Environment>(emptyEnvironment);

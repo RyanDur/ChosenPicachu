@@ -9,4 +9,4 @@ export {queryString} from './queryString';
 export {errorsByStatus} from './errorsByStatus';
 export {storageRefusal, type StorageRefusal} from './storageRefusal';
 export {errorPhrases} from './errorPhrases';
-export {unconfigured} from './unconfigured';
+export {emptyEnvironment} from './emptyEnvironment';

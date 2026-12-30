@@ -1,6 +1,6 @@
 import type {Environment} from './environment';
 
-export const unconfigured: Environment = {
+export const emptyEnvironment: Environment = {
   tradeFeed: '',
   tradeProduct: '',
   tradeHistory: '',

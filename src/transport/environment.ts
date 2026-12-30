@@ -1,4 +1,4 @@
-import {unconfigured} from './unconfigured';
+import {emptyEnvironment} from './emptyEnvironment';
 
 export type Workers = {
   readonly controller: object | null;
@@ -49,7 +49,7 @@ declare global {
 export const environment: Environment = import.meta.env.SSR
   ? __BUILT_ENVIRONMENT__
   : {
-    ...window.__environment ?? unconfigured,
+    ...window.__environment ?? emptyEnvironment,
     workers: navigator.serviceWorker,
     origin: window.location.origin,
     clipboard: navigator.clipboard,
