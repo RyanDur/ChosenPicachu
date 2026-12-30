@@ -5,14 +5,14 @@ import {bearing} from '../bearing';
 import {patience, Requests} from '../requestQueue';
 import {ReadFailure, readFailure} from '../readFailure';
 
-export type Said = {readonly name: string; readonly text: string};
+export type NamedLine = {readonly name: string; readonly text: string};
 
 // Lichess sends the earlier lines after a live one, so a line is numbered in the order this page learned of it
-export type Learned = Said & {readonly learned: number};
+export type NumberedLine = NamedLine & {readonly number: number};
 
-export type ChatLine = {readonly by: 'player' | 'opponent'; readonly text: string; readonly learned: number};
+export type ChatLine = {readonly by: 'player' | 'opponent'; readonly text: string; readonly number: number};
 
-type Asked = {
+type ChatRequest = {
   readonly lichessRequests: Requests;
   readonly lichess: string;
   readonly token: string;
@@ -32,31 +32,34 @@ const saidNow = schema.object({
   }
 });
 
-const read = ({lichessRequests, lichess, token, id, leaving}: Asked): Result.Async<readonly Said[], ReadFailure> =>
+const read = (
+  {lichessRequests, lichess, token, id, leaving}: ChatRequest
+): Result.Async<readonly NamedLine[], ReadFailure> =>
   lichessRequests.askGivingWay(cutInto => http.get<unknown>(`${lichess}/api/board/game/${id}/chat`, {
     ...bearing(token),
     signal: patience.runsOutOnLeaving(patience.whenStaying, AbortSignal.any([leaving, cutInto]))
   }).mBind(decoded.by(saidBefore))).or(error => asyncFailure(readFailure.from(error)));
 
-const saidIn = (line: string): Maybe<Said> =>
+const saidIn = (line: string): Maybe<NamedLine> =>
   jsonText.readBy(saidNow)(line).map(({username: name, text}) => ({name, text}));
 
 // Lichess names a player by a lower-case id in the lines from before, and as they write it in the ones that arrive
 const isSameName = (one: string, other: string): boolean => one.toLowerCase() === other.toLowerCase();
 
-const isSame = (one: Said, other: Said): boolean => isSameName(one.name, other.name) && one.text === other.text;
+const isSame = (one: NamedLine, other: NamedLine): boolean =>
+  isSameName(one.name, other.name) && one.text === other.text;
 
 // Lichess writes lines of its own in the same chat, under a name that is neither player's
-const between = ({player, opponent}: Names, said: readonly Learned[]): readonly ChatLine[] =>
-  said.flatMap(({name, text, learned}): readonly ChatLine[] => {
-    if (isSameName(name, player)) return [{by: 'player', text, learned}];
-    return isSameName(name, opponent) ? [{by: 'opponent', text, learned}] : [];
+const between = ({player, opponent}: Names, lines: readonly NumberedLine[]): readonly ChatLine[] =>
+  lines.flatMap(({name, text, number}): readonly ChatLine[] => {
+    if (isSameName(name, player)) return [{by: 'player', text, number}];
+    return isSameName(name, opponent) ? [{by: 'opponent', text, number}] : [];
   });
 
-const isSaidBy = ({player, opponent}: Names, {name}: Said): boolean =>
+const isSaidBy = ({player, opponent}: Names, {name}: NamedLine): boolean =>
   [player, opponent].some(either => isSameName(either, name));
 
-const saidBy = (names: Names, lines: readonly ChatLine[]): readonly Learned[] =>
-  lines.map(({by, text, learned}): Learned => ({name: names[by], text, learned}));
+const saidBy = (names: Names, lines: readonly ChatLine[]): readonly NumberedLine[] =>
+  lines.map(({by, text, number}): NumberedLine => ({name: names[by], text, number}));
 
 export const gameChat = {read, saidIn, isSame, between, isSaidBy, saidBy};

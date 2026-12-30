@@ -6,7 +6,7 @@ const here = {id: 'Xe0KZgVJ', player: 'Ryan_D'};
 
 const elsewhere = {id: 'iet0Heir', player: 'Ryan_D'};
 
-const hi = {by: 'opponent', text: 'hi', learned: 0} as const;
+const hi = {by: 'opponent', text: 'hi', number: 0} as const;
 
 const chat: GameNews = {type: 'chat', lines: [hi]};
 
@@ -67,7 +67,7 @@ describe('a line the player says in a followed game', () => {
   const isOut = (held: typeof sent): boolean => saying.isOut(held.saying);
 
   test('should be out until it is in the chat', () => {
-    const back = following.reduce(answered, following.told({asked: here, news: {type: 'chat', lines: [{by: 'player', text: 'good luck', learned: 1}]}}));
+    const back = following.reduce(answered, following.told({asked: here, news: {type: 'chat', lines: [{by: 'player', text: 'good luck', number: 1}]}}));
 
     expect(isOut(answered)).toBe(true);
     expect(isOut(back)).toBe(false);

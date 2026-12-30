@@ -1,14 +1,14 @@
 import {asyncFailure} from '@ryandur/sand';
 import {lichessChat} from '../../__test_support/lichessChat';
-import {ChatHeard, followedChat, WhyNotWhole} from '../followedChat';
-import {gameChat, Said} from '../gameChat';
+import {ChatNews, followedChat, ChatReadFailure} from '../followedChat';
+import {gameChat, NamedLine} from '../gameChat';
 import {minuteOfRest, requests} from '../../requestQueue';
 
 const lichess = 'https://lichess.test';
 
-type Told = {readonly lines: readonly Said[]; readonly missing?: ChatHeard['missing']};
+type Told = {readonly lines: readonly NamedLine[]; readonly missing?: ChatNews['missing']};
 
-const whoSaidWhat = ({lines, missing}: ChatHeard): Told =>
+const whoSaidWhat = ({lines, missing}: ChatNews): Told =>
   ({lines: lines.map(({name, text}) => ({name, text})), missing});
 
 const follows = () => {
@@ -31,7 +31,7 @@ const goodLuck = {name: 'iris_mori', text: 'good luck'};
 
 const written = ({name, text}: typeof hi) => lichessChat.line(name, text);
 
-const refusedFor = (why: WhyNotWhole | 'withheld') => {
+const refusedFor = (why: ChatReadFailure | 'withheld') => {
   const told: Told[] = [];
   const asked: string[] = [];
   const followed = followedChat({
@@ -163,7 +163,7 @@ describe('following what is said in a game', () => {
     followed.opened([]);
     await vi.waitFor(() => expect(chat.tokens).toHaveLength(1));
     followed.hears(goodLuck);
-    followed.opened([{...goodLuck, learned: 0}]);
+    followed.opened([{...goodLuck, number: 0}]);
 
     followed.hears(hi);
 
