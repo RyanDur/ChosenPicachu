@@ -1,6 +1,6 @@
 import {Maybe, maybe, nothing, some} from '@ryandur/sand';
 import {TableMiddleware, tableStore} from '../store';
-import {columnShares} from '../../__test_support';
+import {threeColumnShares} from '../../__test_support';
 import {tableActions} from '../actions';
 import {Direction} from '../sorting';
 import {tableReducer} from '../reducer';
@@ -24,7 +24,7 @@ describe('the table store', () => {
     const heard: (readonly number[])[] = [];
     store.subscribe(() => heard.push(widths(store.state)));
 
-    store.dispatch(tableActions.measured({widths: columnShares(40, 30), floors: noFloors}));
+    store.dispatch(tableActions.measured({widths: threeColumnShares(40, 30), floors: noFloors}));
 
     expect(widths(store.state)).toEqual([40, 30, 30]);
     expect(heard).toEqual([[40, 30, 30]]);
@@ -33,7 +33,7 @@ describe('the table store', () => {
   test('the reducer applies its own actions', () => {
     const measuredState = tableReducer(
       tableState.resting,
-      tableActions.measured({widths: columnShares(40, 30), floors: noFloors})
+      tableActions.measured({widths: threeColumnShares(40, 30), floors: noFloors})
     );
 
     expect(widths(measuredState)).toEqual([40, 30, 30]);
@@ -41,7 +41,7 @@ describe('the table store', () => {
 
   test('floors measured again, as when the window narrows, leave the shares a link was raised to', () => {
     const store = tableStore();
-    store.dispatch(tableActions.widthsGiven({widths: columnShares(40, 30), floors: {trades: 35}}));
+    store.dispatch(tableActions.widthsGiven({widths: threeColumnShares(40, 30), floors: {trades: 35}}));
 
     store.dispatch(tableActions.floorsMeasured({floors: {trades: 45}}));
 
@@ -50,7 +50,7 @@ describe('the table store', () => {
 
   test('floors measured again unchanged leave the table as it was, so nothing redraws', () => {
     const store = tableStore();
-    store.dispatch(tableActions.measured({widths: columnShares(40, 30), floors: {trades: 20}}));
+    store.dispatch(tableActions.measured({widths: threeColumnShares(40, 30), floors: {trades: 20}}));
     const before = store.state;
 
     store.dispatch(tableActions.floorsMeasured({floors: {trades: 20}}));
@@ -78,9 +78,9 @@ describe('the table store', () => {
     let heard = 0;
     const leave = store.subscribe(() => heard++);
 
-    store.dispatch(tableActions.measured({widths: columnShares(40, 30), floors: noFloors}));
+    store.dispatch(tableActions.measured({widths: threeColumnShares(40, 30), floors: noFloors}));
     leave();
-    store.dispatch(tableActions.measured({widths: columnShares(50, 20), floors: noFloors}));
+    store.dispatch(tableActions.measured({widths: threeColumnShares(50, 20), floors: noFloors}));
 
     expect(heard).toBe(1);
   });
@@ -89,7 +89,7 @@ describe('the table store', () => {
     const store = tableStore();
 
     expect(store.state).toBe(store.state);
-    store.dispatch(tableActions.measured({widths: columnShares(40, 30), floors: noFloors}));
+    store.dispatch(tableActions.measured({widths: threeColumnShares(40, 30), floors: noFloors}));
     expect(store.state).toBe(store.state);
   });
 
@@ -101,7 +101,7 @@ describe('the table store', () => {
     };
     const store = tableStore(watching);
 
-    store.dispatch(tableActions.measured({widths: columnShares(40, 30), floors: noFloors}));
+    store.dispatch(tableActions.measured({widths: threeColumnShares(40, 30), floors: noFloors}));
 
     expect(seen).toEqual([[]]);
     expect(widths(store.state)).toEqual([40, 30, 30]);
@@ -124,12 +124,12 @@ describe('the table store', () => {
       passed.push('inner');
       next(action);
       if (passed.length === 2) {
-        api.dispatch(tableActions.measured({widths: columnShares(50, 20), floors: noFloors}));
+        api.dispatch(tableActions.measured({widths: threeColumnShares(50, 20), floors: noFloors}));
       }
     };
     const store = tableStore(outer, inner);
 
-    store.dispatch(tableActions.measured({widths: columnShares(40, 30), floors: noFloors}));
+    store.dispatch(tableActions.measured({widths: threeColumnShares(40, 30), floors: noFloors}));
 
     expect(passed).toEqual(['outer', 'inner', 'outer', 'inner']);
     expect(widths(store.state)).toEqual([50, 20, 30]);
@@ -141,11 +141,11 @@ describe('the table store', () => {
     store.subscribe((previous, current, dispatch) => {
       heard.push([widths(previous), widths(current())]);
       if (heard.length === 1) {
-        dispatch(tableActions.measured({widths: columnShares(50, 20), floors: noFloors}));
+        dispatch(tableActions.measured({widths: threeColumnShares(50, 20), floors: noFloors}));
       }
     });
 
-    store.dispatch(tableActions.measured({widths: columnShares(40, 30), floors: noFloors}));
+    store.dispatch(tableActions.measured({widths: threeColumnShares(40, 30), floors: noFloors}));
 
     expect(heard).toEqual([
       [[], [40, 30, 30]],
@@ -163,7 +163,7 @@ describe('the table store', () => {
     const store = tableStore(recording);
     store.subscribe(previous => order.push(`listener saw ${widths(previous).join()} become ${widths(store.state).join()}`));
 
-    store.dispatch(tableActions.measured({widths: columnShares(40, 30), floors: noFloors}));
+    store.dispatch(tableActions.measured({widths: threeColumnShares(40, 30), floors: noFloors}));
 
     expect(order).toEqual(['middleware', 'listener saw  become 40,30,30', 'middleware after']);
   });
