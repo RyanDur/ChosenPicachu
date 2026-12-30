@@ -13,7 +13,7 @@ import {
 } from 'react';
 import {Outlet, Route, RouteObject, RouterProvider, createMemoryRouter, createRoutesFromElements, matchRoutes, useLocation, useNavigate} from 'react-router';
 import {arrival, ArrivalContext} from '@navigation/arrival';
-import {SettledCheckContext, settledIn} from '@navigation/settled';
+import {SettledCheckContext, settledIn} from '@navigation/settledCheck';
 import {PageFocusContext} from '@page';
 import {PagePaintsContext} from '@page/pagePaints';
 import {PageContext} from '@page/pageWindow';

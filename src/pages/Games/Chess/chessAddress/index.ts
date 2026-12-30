@@ -1,6 +1,6 @@
 export {chessPlaces} from './chessPlaces';
-export {clockInTheAddress} from './clockInTheAddress';
-export type {ClockChoices, ClockKind} from './clockInTheAddress';
+export {addressClock} from './addressClock';
+export type {ClockChoices, ClockKind} from './addressClock';
 export {useBoardId} from './useBoardId';
 export {useClockSetting} from './useClockSetting';
 export {useMovesCard} from './useMovesCard';

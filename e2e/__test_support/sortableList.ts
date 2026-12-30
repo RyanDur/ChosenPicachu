@@ -5,8 +5,8 @@ import {dragReads} from './dragReads';
 import {pointerCarry} from './pointerCarry';
 import {finger} from './finger';
 import {assertionPatience} from './patience';
-import {nudgeUntilADragoverIsHeard} from './dragoverHeard';
-import {carryUntilTheOrderChanges} from './carryUntilTheOrderChanges';
+import {nudgeToDragover} from './nudgeToDragover';
+import {carryToNewOrder} from './carryToNewOrder';
 import type {Point} from './point';
 import {middleOf} from './middleOf';
 
@@ -60,7 +60,7 @@ export const sortableList = (page: Page) => {
     const from = await middleInView(await pressable(gripFor(item)));
     const past = await pastTheMiddleOf(seatOf(neighbor), from);
     await listenForTheDragEnd();
-    await carryUntilTheOrderChanges(page, from, past, () => items.allInnerTexts());
+    await carryToNewOrder(page, from, past, () => items.allInnerTexts());
   };
   return {
     items,
@@ -104,7 +104,7 @@ export const sortableList = (page: Page) => {
       // a dragenter again.
       const acrossTheCarry = (nudge: number): Point =>
         Math.abs(to.x - from.x) > Math.abs(to.y - from.y) ? {x: to.x, y: to.y + nudge} : {x: to.x + nudge, y: to.y};
-      await nudgeUntilADragoverIsHeard(page, list, 'within', [1, 0, 1, 0, 1, 0, 1, 0].map(acrossTheCarry));
+      await nudgeToDragover(page, list, 'within', [1, 0, 1, 0, 1, 0, 1, 0].map(acrossTheCarry));
       let pointer = acrossTheCarry(1);
       return {
         carryBackAcross: async (neighbor: string): Promise<void> => {
@@ -118,7 +118,7 @@ export const sortableList = (page: Page) => {
           const second = await boxOf(items.nth(1), 'the second item never stood');
           const gap = {x: (first.x + first.width + second.x) / 2, y: first.y + first.height / 2};
           await page.mouse.move(gap.x, gap.y, {steps: 12});
-          await nudgeUntilADragoverIsHeard(page, list, 'at itself',
+          await nudgeToDragover(page, list, 'at itself',
             [0, 1, 0, 1, 0, 1, 0, 1].map(nudge => ({x: gap.x, y: gap.y + nudge})));
           await letGoUntilTheDragEnds();
         },

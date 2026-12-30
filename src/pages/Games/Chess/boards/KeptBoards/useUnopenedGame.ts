@@ -3,7 +3,7 @@ import {Maybe, maybe, nothing, some} from '@ryandur/sand';
 import {usePlayer} from '@components/lichess';
 import {GameRefusal, AnswerStanding, useFollowedGame} from '../../game/followedGame';
 import {useKeptGames} from '../../keptGames';
-import {notKeptSaid} from './notKeptSaid';
+import {unkeptGameText} from './unkeptGameText';
 import {useBoardId} from '../../chessAddress';
 
 const unreadableSaid = 'That game could not be read.';
@@ -43,12 +43,12 @@ export const useUnopenedGame = (): UnopenedGame => {
       .map(() => maybe(refused).map(why => refusedSaid[why]).orElse(unansweredSaid[unanswered]))
       .orElse(signInFirst));
     if (blocked) return nothing();
-    if (isReadable) return some(isAnothers(asked) ? anothersSaid : notKeptSaid);
+    if (isReadable) return some(isAnothers(asked) ? anothersSaid : unkeptGameText);
     return some(unreadableSaid);
   };
   return {
     waitsOnLichess,
-    saysNotKept: () => said().map(why => why === notKeptSaid).orElse(false),
+    saysNotKept: () => said().map(why => why === unkeptGameText).orElse(false),
     whenSaid: show => said().map(show).orNull()
   };
 };

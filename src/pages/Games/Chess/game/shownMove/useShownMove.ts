@@ -1,7 +1,7 @@
 import {useEffect, useEffectEvent, useReducer} from 'react';
 import {NavigationType, useLocation, useNavigation, useNavigationType} from 'react-router';
 import {maybe, Maybe, not} from '@ryandur/sand';
-import {useSettledCheck} from '@navigation/settled';
+import {useSettledCheck} from '@navigation/settledCheck';
 import {useDecodedSearchParams} from '@navigation/searchParams';
 import {Game, ReplayPoint} from '@components/chess';
 import {chessPlaces} from '../../chessAddress';

@@ -2,7 +2,7 @@ import {ws} from 'msw';
 import {not} from '@ryandur/sand';
 import {WebSocketClientConnectionProtocol as Client} from '@mswjs/interceptors/WebSocket';
 import {server} from '@__test_support/server';
-import {paintsAtOnce, tradeFrame} from '../../__test_support';
+import {instantPaints, tradeFrame} from '../../__test_support';
 import {FeedTrouble} from '../../exchange';
 import {MarketAction} from '../../marketActions';
 import type {Paints} from '../../paints';
@@ -21,7 +21,7 @@ const coinbaseOnSubscribe = (answer: (client: Client) => void): void =>
     });
   }));
 
-const aStream = (address = exchangeAt, paints: Paints = paintsAtOnce) => {
+const aStream = (address = exchangeAt, paints: Paints = instantPaints) => {
   const dispatched: MarketAction[] = [];
   const told: FeedTrouble[] = [];
   const stop = plainStream.open(

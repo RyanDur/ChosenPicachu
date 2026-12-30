@@ -2,7 +2,7 @@ import {waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
 import {environment} from '@transport';
 import {heldClock} from '@__test_support/heldClock';
-import {tabFromBeforeThePublish} from '@__test_support/tabFromBeforeThePublish';
+import {outdatedTab} from '@__test_support/outdatedTab';
 import {lichessGame} from '@components/lichess/__test_support';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
 import {drawOffer} from '../Chess/ChessGame/DrawOffer/__test_support/drawOffer';
@@ -113,7 +113,7 @@ describe('the menu of a game against a person', () => {
   });
 
   test('should let the player move while a tab open since before the site was published follows the game', async () => {
-    await tabFromBeforeThePublish.holds(locks, 'chess-game:Xe0KZgVJ');
+    await outdatedTab.holds(locks, 'chess-game:Xe0KZgVJ');
     const browser = signIn.siteBrowser();
     signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_madeUp');
     keptGames.writeTo(browser.tab(), keptAfterOneMoveEach);

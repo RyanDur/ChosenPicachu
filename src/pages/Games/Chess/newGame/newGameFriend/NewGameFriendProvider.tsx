@@ -1,7 +1,7 @@
 import {FC, PropsWithChildren, useReducer} from 'react';
 import {useLocation} from 'react-router';
 import {maybe} from '@ryandur/sand';
-import {useSettledCheck} from '@navigation/settled';
+import {useSettledCheck} from '@navigation/settledCheck';
 import {useNewGame} from '../../chessAddress';
 import {useDelayedWrite} from '../../useDelayedWrite';
 import {friendNameDraft} from './friendNameDraft';

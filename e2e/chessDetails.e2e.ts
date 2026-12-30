@@ -1,9 +1,9 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {chessGame, openAChessGame, pressTab} from './__test_support';
+import {chessGame, openChessGame, pressTab} from './__test_support';
 
 test('a player who hides the details leaves the board by Tab without meeting the Game menu', async ({page}) => {
-  await openAChessGame(page);
+  await openChessGame(page);
 
   await chessGame.hidesTheDetails(page);
   await expect(chessGame.movesCard(page)).toBeHidden();
@@ -16,7 +16,7 @@ test('a player who hides the details leaves the board by Tab without meeting the
 });
 
 test('a player who shows the details again has the Game menu back, one Tab from the board', async ({page}) => {
-  await openAChessGame(page);
+  await openChessGame(page);
   await chessGame.hidesTheDetails(page);
   await expect(chessGame.movesCard(page)).toBeHidden();
 
@@ -30,7 +30,7 @@ test('a player who shows the details again has the Game menu back, one Tab from 
 
 test('two players who hide the details on a small phone held sideways read both sides’ names whole', async ({page}) => {
   await page.setViewportSize({width: 640, height: 320});
-  await openAChessGame(page);
+  await openChessGame(page);
 
   await chessGame.hidesTheDetails(page);
 

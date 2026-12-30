@@ -9,7 +9,7 @@ import {TimeLeft} from '@components/chess/clock';
 import {lichessGame} from '@components/lichess/__test_support';
 import {chessGame} from '../../__test_support/chessGame';
 import {chessDashboard} from '../../../ChessClub/ChessDashboard/__test_support/chessDashboard';
-import {openAKeptGame} from '../../../__test_support/openAKeptGame';
+import {openKeptGame} from '../../../__test_support/openKeptGame';
 import {KeptGame, keptGames} from '../../../keptGames';
 import {signIn} from '../../../seat/__test_support/signIn';
 
@@ -39,7 +39,7 @@ describe('the clocks beside the names', () => {
   afterEach(() => vi.useRealTimers());
 
   test('should count down for the side to move', async () => {
-    openAKeptGame(tenMinutes);
+    openKeptGame(tenMinutes);
     expect(await chessGame.clock('White’s clock')).toHaveTextContent('10:00');
 
     await heldClock.moves(5 * aSecond);
@@ -48,7 +48,7 @@ describe('the clocks beside the names', () => {
   });
 
   test('should hold still for the side that waits', async () => {
-    openAKeptGame(tenMinutes);
+    openKeptGame(tenMinutes);
     await chessGame.found();
 
     await heldClock.moves(5 * aSecond);
@@ -57,7 +57,7 @@ describe('the clocks beside the names', () => {
   });
 
   test('should wait until both sides have moved', async () => {
-    openAKeptGame({...tenMinutes, moves: [{from: 'e2', to: 'e4'}]});
+    openKeptGame({...tenMinutes, moves: [{from: 'e2', to: 'e4'}]});
     await chessGame.found();
 
     await heldClock.moves(5 * aSecond);
@@ -66,20 +66,20 @@ describe('the clocks beside the names', () => {
   });
 
   test('should say the days for a move, which do not count down', async () => {
-    openAKeptGame({...tenMinutes, clock: {type: 'eachMove', days: 2}});
+    openKeptGame({...tenMinutes, clock: {type: 'eachMove', days: 2}});
 
     expect(await chessGame.clock('White’s clock')).toHaveTextContent('2 days');
   });
 
   test('should not be there in a game without one', async () => {
-    openAKeptGame({...tenMinutes, clock: undefined});
+    openKeptGame({...tenMinutes, clock: undefined});
     await chessGame.found();
 
     expect(chessGame.clocksIfAny()).toHaveLength(0);
   });
 
   test('should end the game for the side that runs out', async () => {
-    openAKeptGame({
+    openKeptGame({
       ...tenMinutes, moves: [...bothMovedOnce, {from: 'g1', to: 'f3'}], timeLeft: {white: 60_000, black: aSecond}
     });
     await chessGame.found();
@@ -90,7 +90,7 @@ describe('the clocks beside the names', () => {
   });
 
   test('should let no piece be picked up once the time has run out', async () => {
-    openAKeptGame({...tenMinutes, timeLeft: {white: aSecond, black: 60_000}});
+    openKeptGame({...tenMinutes, timeLeft: {white: aSecond, black: 60_000}});
     await chessGame.found();
     await heldClock.moves(2 * aSecond);
 
@@ -100,7 +100,7 @@ describe('the clocks beside the names', () => {
   });
 
   test('should end the game as a draw when the other side has only a king', async () => {
-    openAKeptGame({...tenMinutes, moves: blackHasOnlyAKing, timeLeft: {white: aSecond, black: 60_000}});
+    openKeptGame({...tenMinutes, moves: blackHasOnlyAKing, timeLeft: {white: aSecond, black: 60_000}});
     await chessGame.found();
 
     await heldClock.moves(2 * aSecond);
@@ -110,14 +110,14 @@ describe('the clocks beside the names', () => {
   });
 
   test('should show the time that was left when the game is opened again', async () => {
-    openAKeptGame({...tenMinutes, timeLeft: {white: 60_000, black: 42_000}});
+    openKeptGame({...tenMinutes, timeLeft: {white: 60_000, black: 42_000}});
 
     expect(await chessGame.clock('Black’s clock')).toHaveTextContent('00:42');
   });
 
   test('should keep the time left when the players go back to the dashboard', async () => {
     const page = freshBrowser().tab();
-    openAKeptGame(tenMinutes, page);
+    openKeptGame(tenMinutes, page);
     await chessGame.found();
     await heldClock.moves(5 * aSecond);
 
@@ -130,7 +130,7 @@ describe('the clocks beside the names', () => {
   test('should leave the game as another tab kept it when their own had run lower', async () => {
     const browser = freshBrowser();
     const otherTab = browser.tab();
-    openAKeptGame({...tenMinutes, timeLeft: {white: 3 * aSecond, black: 60_000}}, browser.tab());
+    openKeptGame({...tenMinutes, timeLeft: {white: 3 * aSecond, black: 60_000}}, browser.tab());
     await chessGame.found();
     heldClock.passesBeforeAnyTimer(5 * aSecond);
 
@@ -145,7 +145,7 @@ describe('the clocks beside the names', () => {
   test('should go to the dashboard, and stay there, when another tab removes the game', async () => {
     const browser = freshBrowser();
     const page = browser.tab();
-    openAKeptGame(tenMinutes, page);
+    openKeptGame(tenMinutes, page);
     await chessGame.found();
 
     keptGames.removeFrom(browser.tab(), tenMinutes.id);

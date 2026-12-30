@@ -1,7 +1,7 @@
 import type {Locator, Page} from '@playwright/test';
 import {boxOf, type Box} from './box';
 import {drawingReads} from './drawingReads';
-import {inTheWindow} from './inTheWindow';
+import {browserWindow} from './browserWindow';
 import {wheel} from './wheel';
 
 const boxesOf = async (shown: Locator): Promise<Box[]> => Promise.all((await shown.all()).map(item => boxOf(item)));
@@ -32,11 +32,11 @@ export const bannerPlacementExhibit = (page: Page) => {
     dismissesThe: (words: string): Promise<void> => dismissOf(words).click(),
     dismissOf,
     wheelsThePageDown: async (): Promise<void> => {
-      await inTheWindow.pointsBesideWhatItHolds(page, exhibit);
+      await browserWindow.pointsInsideTheEdgeOf(page, exhibit);
       await wheel.documentDown(page, 500);
-      await inTheWindow.pointsBesideWhatItHolds(page, exhibit);
+      await browserWindow.pointsInsideTheEdgeOf(page, exhibit);
       await wheel.documentDown(page, 500);
-      await inTheWindow.pointsBesideWhatItHolds(page, exhibit);
+      await browserWindow.pointsInsideTheEdgeOf(page, exhibit);
       await wheel.documentDown(page, 500);
     },
     tabsOnFromSave: async (): Promise<void> => {
@@ -61,7 +61,7 @@ export const bannerPlacementExhibit = (page: Page) => {
       };
       const middleOfTheGap = gap.y + gap.height / 2;
       await wheel.away(page, {
-        points: () => inTheWindow.pointsBesideWhatItHolds(page, exhibit),
+        points: () => browserWindow.pointsInsideTheEdgeOf(page, exhibit),
         stillToScroll: async () => {
           const {y, height} = await boxOf(toTheRight);
           return y + height / 2 - middleOfTheGap;
@@ -72,6 +72,6 @@ export const bannerPlacementExhibit = (page: Page) => {
     },
     dismisses: (): Promise<void> => dismissOf('Saved.').click(),
     landsAt: (named: string): Promise<void> => places.getByRole('button', {name: named, exact: true}).click(),
-    placeInTheWindow: () => inTheWindow.placeOf(page, banner)
+    placeInTheWindow: () => browserWindow.placeOf(page, banner)
   };
 };

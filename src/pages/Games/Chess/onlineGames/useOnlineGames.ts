@@ -3,7 +3,7 @@ import {maybe, Maybe, not, nothing, some} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {PlayersTimeLeft} from '@components/chess/clock';
 import {StillBoard} from '@components/chess';
-import {LichessGame, GameList, noneListed, MissingGamesReason} from '@components/lichess/listedGames';
+import {LichessGame, GameList, emptyGameList, MissingGamesReason} from '@components/lichess/listedGames';
 import {GameKind} from '../gameKind';
 import {useKeptGames} from '../keptGames';
 import {OnlineGamesContext} from './onlineGamesContext';
@@ -38,7 +38,7 @@ export const useOnlineGames = (): OnlineGamesView => {
   const {yours, isYours} = useKeptGames();
   const {games, askedAt} = unions.someCaseOf(online, {
     listed: (answer): DatedGameList => answer
-  }).orElse({games: noneListed, askedAt: Infinity});
+  }).orElse({games: emptyGameList, askedAt: Infinity});
   const isListed = (id: string): boolean => [...games.going, ...games.finished].some(game => game.id === id);
   const wasPlayedSince = (id: string): boolean => yours.some(kept => kept.id === id && kept.lastPlayed > askedAt);
   const isUpToDate = ({id}: {readonly id: string}): boolean => not(wasPlayedSince(id));

@@ -5,7 +5,7 @@ import {CarriedLink} from '@navigation/carriedLink';
 import {useStillGame} from '../../game/stillGame';
 import {BoardDiagram} from '../../BoardDiagram';
 import {chessPlaces} from '../../chessAddress';
-import {copyings, useCopying} from '../copying';
+import {gameCopies, useGameCopy} from '../gameCopy';
 import {BoardCopy} from './BoardCopy';
 import {gameSetUp} from '../../gameSetUp';
 import {useOnlineGames} from '../../onlineGames';
@@ -18,9 +18,9 @@ export const KeptBoard: FC = () => {
   const {id, kind, tags, movesPlayed, hasEnded, said, timeLeftSaid} = useStillGame();
   const isRemovable = not(useOnlineGames().mayBeListed(id, kind));
   const {removal, dispatch} = useRemoval();
-  const {dispatch: dispatchCopying} = useCopying();
+  const {dispatch: dispatchGameCopy} = useGameCopy();
   const asksToRemove = (): void => {
-    dispatchCopying(copyings.removalAsked());
+    dispatchGameCopy(gameCopies.removalAsked());
     dispatch(removals.asked({id}));
   };
   const standingId = useId();

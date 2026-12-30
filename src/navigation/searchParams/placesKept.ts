@@ -2,7 +2,7 @@ import {matchPath} from 'react-router';
 import {is, Maybe, maybe, not} from '@ryandur/sand';
 import {Paths} from '../paths';
 import {addressQuery} from './addressQuery';
-import {choicesAsWritten} from './choicesAsWritten';
+import {writtenChoices} from './writtenChoices';
 import type {DecodedChoices} from './decodedChoices';
 
 const named = new Map<string, string>([
@@ -33,4 +33,4 @@ const leftIn = (tabbedPage: string, left: DecodedChoices): Maybe<string> =>
 
 const names = [...named.values()];
 
-export const placesKept = {carriedOn, leftIn, decoders: choicesAsWritten.decodersOf(names), names};
+export const placesKept = {carriedOn, leftIn, decoders: writtenChoices.decodersOf(names), names};

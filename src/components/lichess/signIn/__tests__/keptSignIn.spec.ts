@@ -1,5 +1,5 @@
 import {freshBrowser, type Tab} from '@__test_support/freshBrowser';
-import {storageRefused} from '@__test_support/storageRefused';
+import {blockedStorage} from '@__test_support/blockedStorage';
 import {keptSignIn} from '../keptSignIn';
 
 const noon = Date.UTC(2026, 11, 19, 12);
@@ -7,7 +7,7 @@ const given = ['board:play', 'follow:read'];
 const signIn = {token: 'lio_madeUp', name: 'Ryan_D', ends: noon + 1, permissions: given};
 const another = {token: 'lio_another', name: 'Grace', ends: noon + 1, permissions: given};
 
-const blockedTab = storageRefused.altogether(freshBrowser().tab());
+const blockedTab = blockedStorage.altogether(freshBrowser().tab());
 
 const nameKept = (page: Tab, at = noon): string | null =>
   keptSignIn.readFrom(page, at).map(({name}) => name).orNull();

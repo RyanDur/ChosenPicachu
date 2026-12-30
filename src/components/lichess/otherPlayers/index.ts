@@ -1,5 +1,5 @@
-export {friendsOnLichess} from './friendsOnLichess';
-export type {FriendList, Presence, FriendPresences, FriendListFailure, FollowFailure, PresenceFailure} from './friendsOnLichess';
-export {playersOnLichess} from './playersOnLichess';
-export type {RatedPlayers, SearchFailure} from './playersOnLichess';
+export {lichessFriends} from './lichessFriends';
+export type {FriendList, Presence, FriendPresences, FriendListFailure, FollowFailure, PresenceFailure} from './lichessFriends';
+export {lichessPlayers} from './lichessPlayers';
+export type {RatedPlayers, SearchFailure} from './lichessPlayers';
 export type {Friend} from './writtenPlayer';

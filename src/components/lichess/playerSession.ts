@@ -15,10 +15,10 @@ import {
 import {onlineGame, StartedGame, StartFailure, GameActionFailure} from './onlineGame';
 import {followedChat, ChatReadFailure, gameStream, GameNews, ChatLine, gameChat, Names, NamedLine} from './followedGame';
 import {
-  FriendList, friendsOnLichess, FriendPresences, FriendListFailure, FollowFailure, PresenceFailure, playersOnLichess,
+  FriendList, lichessFriends, FriendPresences, FriendListFailure, FollowFailure, PresenceFailure, lichessPlayers,
   RatedPlayers, SearchFailure
 } from './otherPlayers';
-import {GameListFailure, gamesOnLichess, GameList} from './listedGames';
+import {GameListFailure, lichessGames, GameList} from './listedGames';
 import {minuteOfRest, requests} from './requestQueue';
 import {oneTab} from './oneTab';
 import {SignInChange, signInChange} from './signInChange';
@@ -507,17 +507,17 @@ export const playerSession = (browser: Browser, hearsOfStorage: (tell: () => voi
       return () => undefined;
     }),
     listsGames: asked => readsAsThePlayer<GameList, GameListFailure>(({token, name}) =>
-      gamesOnLichess.list({...asked, lichessRequests, token, name})),
+      lichessGames.list({...asked, lichessRequests, token, name})),
     friendsPermission: wanted => permissionIn(player.state.signInState, wanted),
     listsFriends: asked => readsAsThePlayer<FriendList, FriendListFailure>(({token}) =>
-      friendsOnLichess.list({...asked, lichessRequests, token})),
+      lichessFriends.list({...asked, lichessRequests, token})),
     lastPlayedWith: asked => readsAsThePlayer<Maybe<number>, ReadFailure>(({token, name}) =>
-      friendsOnLichess.lastPlayedWith({...asked, lichessRequests, token, name})),
-    seesFriends: asked => friendsOnLichess.see({...asked, lichessRequests}),
-    findsPlayers: asked => playersOnLichess.find({...asked, lichessRequests}),
-    ratesPlayers: asked => playersOnLichess.rate({...asked, lichessRequests}),
+      lichessFriends.lastPlayedWith({...asked, lichessRequests, token, name})),
+    seesFriends: asked => lichessFriends.see({...asked, lichessRequests}),
+    findsPlayers: asked => lichessPlayers.find({...asked, lichessRequests}),
+    ratesPlayers: asked => lichessPlayers.rate({...asked, lichessRequests}),
     followsPlayer: asked => asThePlayer<void, FollowFailure>(({token}) =>
-      friendsOnLichess.follow({...asked, lichessRequests, token})),
+      lichessFriends.follow({...asked, lichessRequests, token})),
     signsOut: lichess => {
       account.signOut(lichess, tokensForgotten());
     },

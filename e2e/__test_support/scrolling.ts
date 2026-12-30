@@ -4,7 +4,7 @@ import {painted} from './painted';
 import {arrivalPatience} from './patience';
 import {reading} from './reading';
 
-export type ReadsWhereItIs = () => Promise<number>;
+export type PositionReader = () => Promise<number>;
 
 const documentY = (page: Page): Promise<number> => page.evaluate(() => window.scrollY);
 

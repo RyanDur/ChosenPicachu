@@ -1,7 +1,7 @@
 import {expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {
-  chessDashboard, chessGame, playerSeat, standInChallenges, standInGames, standInLichess, waitingForYou
+  chessDashboard, chessGame, playerSeat, standInChallenges, standInGames, standInLichess, waitingChallengeList
 } from './__test_support';
 
 const opensSignedIn = async (page: Page): Promise<void> => {
@@ -15,12 +15,12 @@ test('a challenged player sees who challenges them and to what, and accepts into
   await standInChallenges.waitsFor(context);
   await standInGames.opensFor(context, {side: 'black', opponent: 'person'});
   await opensSignedIn(page);
-  await expect(waitingForYou.challengeFrom(page, 'iris_mori')).toBeVisible();
-  await expect(waitingForYou.proposed(page))
+  await expect(waitingChallengeList.from(page, 'iris_mori')).toBeVisible();
+  await expect(waitingChallengeList.proposed(page))
     .toHaveText(['online', 'you play black', '10 minutes each, plus 5 seconds a move']);
   await expect(chessDashboard.gamesTab(page, 'Games, 1 challenge waiting')).toBeVisible();
 
-  await waitingForYou.accept(page).click();
+  await waitingChallengeList.accept(page).click();
 
   await expect(chessGame.saysOnTheMovesCard(page, /You play black\.$/)).toBeVisible();
   await expect(page).toHaveURL(/games-board=Xe0KZgVJ/);
@@ -30,11 +30,11 @@ test('a player who declines with a reason is told what was said, and keeps their
   const {declinedWith} = await standInChallenges.waitsFor(context);
   await opensSignedIn(page);
 
-  await waitingForYou.declinesByKeyboard(page, 'That clock is too fast for me');
+  await waitingChallengeList.declinesByKeyboard(page, 'That clock is too fast for me');
 
   await expect(chessDashboard.says(page,
     'You declined iris_mori’s challenge, and they were told the clock is too fast for you.')).toBeVisible();
-  await expect(waitingForYou.region(page)).toBeHidden();
+  await expect(waitingChallengeList.region(page)).toBeHidden();
   await expect(chessDashboard.playHeading(page)).toBeFocused();
   expect(declinedWith).toEqual(['reason=tooFast']);
 });

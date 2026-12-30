@@ -19,7 +19,7 @@ const readByLocators = 'a journey reads the page through locators and web-first 
 const looksRefused = ['getComputedStyle', 'computedStyleMap', 'toHaveCSS']
   .map(property => ({property, message: lookInAJourney}));
 const readsWithAReason = [
-  'e2e/__test_support/anotherWindow.ts', 'e2e/__test_support/dragReads.ts', 'e2e/__test_support/dragoverHeard.ts',
+  'e2e/__test_support/anotherWindow.ts', 'e2e/__test_support/dragReads.ts', 'e2e/__test_support/nudgeToDragover.ts',
   'e2e/__test_support/fade.ts',
   'e2e/__test_support/focusRing.ts',
   'e2e/__test_support/frameOf.ts',
@@ -533,7 +533,7 @@ module.exports = [
   },
   {
     files: ['src/**/*.{ts,tsx}'],
-    ignores: ['**/__tests__/**', '**/__test_support/**', 'src/entry.client.tsx', 'src/hydrateTheSite.tsx',
+    ignores: ['**/__tests__/**', '**/__test_support/**', 'src/entry.client.tsx', 'src/hydrateSite.tsx',
       'src/transport/environment.ts', ...vanilla],
     plugins: {page},
     rules: {'page/no-page-globals': 'error'}

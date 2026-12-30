@@ -8,7 +8,7 @@ import {demoPages} from '@pages/Demos';
 import {Tabs, demoTab} from '@pages/Demos/tab';
 import {practiceAddress} from '@pages/Practice';
 import {opening} from '@pages/Gallery';
-import {addingLeaves} from '@pages/Users';
+import {openingNames} from '@pages/Users';
 import {usePopoverClosing} from '@page/popoverClosing';
 import {siteNav} from './siteNav';
 import {useUnknownPage} from './useUnknownPage';
@@ -18,7 +18,7 @@ type PathLinkProps = PropsWithChildren<{
   readonly to: string;
 }>;
 
-const leftOnTheWay = (to: string): readonly string[] => to === Paths.users ? addingLeaves : [];
+const leftOnTheWay = (to: string): readonly string[] => to === Paths.users ? openingNames : [];
 
 const PathLink: FC<PathLinkProps> = ({id, to, children}) => useUnknownPage()
   ? <CarriedLink id={id} className="path rail-path bold attentive field void-dot-before reachable" to={to}

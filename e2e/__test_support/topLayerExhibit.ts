@@ -1,6 +1,6 @@
 import type {Page} from '@playwright/test';
 import {boxOf} from './box';
-import {inTheWindow} from './inTheWindow';
+import {browserWindow} from './browserWindow';
 import {pillSwitch} from './pillSwitch';
 import {wheel} from './wheel';
 
@@ -22,17 +22,17 @@ export const topLayerExhibit = (page: Page) => {
     nineThousand: exhibit.getByRole('checkbox', {name: /Give card one z-index: 9999\.$/}),
     nineThousandWords: exhibit.getByText(/^Curious whether a z-index changes any of this\?/),
     bringsCardOneToTheMiddleOfTheWindow: (): Promise<void> => wheel.away(page, {
-      points: () => inTheWindow.pointsBesideWhatItHolds(page, exhibit),
+      points: () => browserWindow.pointsInsideTheEdgeOf(page, exhibit),
       stillToScroll: async () => {
         const {y, height} = await boxOf(cardOne);
-        return y + height / 2 - inTheWindow.heightOf(page) / 2;
+        return y + height / 2 - browserWindow.heightOf(page) / 2;
       }
     }),
     listIsLevelWithCardOne: async (): Promise<boolean> => {
       const [shown, card] = [await boxOf(list), await boxOf(cardOne)];
       return shown.y < card.y + card.height && card.y < shown.y + shown.height;
     },
-    placeInTheWindow: () => inTheWindow.placeOf(page, list),
+    placeInTheWindow: () => browserWindow.placeOf(page, list),
     placeTheList: async (place: Place): Promise<void> => {
       await places.choose(place);
       await places.pill(place).and(page.getByRole('radio', {checked: true}))

@@ -1,7 +1,7 @@
 import {BrowserContext, expect, Page} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {
-  chessDashboard, chessGame, openAChessGame, siteFrame, stoppedClock
+  chessDashboard, chessGame, openChessGame, siteFrame, stoppedClock
 } from './__test_support';
 
 test('the first move leaves the focus on its square, and a second is played from the keyboard', {tag: '@webkit'}, async ({page}) => {
@@ -22,7 +22,7 @@ test('the first move leaves the focus on its square, and a second is played from
 });
 
 test('a game open in two tabs follows the moves made in each', async ({page, context}) => {
-  await openAChessGame(page);
+  await openChessGame(page);
   await chessGame.whiteOpens(page);
   const otherTab = await context.newPage();
   await otherTab.goto(page.url());
@@ -41,7 +41,7 @@ test('a game open in two tabs follows the moves made in each', async ({page, con
 });
 
 const askedWhatThePawnBecomes = async (page: Page, context: BrowserContext): Promise<Page> => {
-  await openAChessGame(page);
+  await openChessGame(page);
   await chessGame.whiteReachesTheLastRow(page);
   await expect(chessGame.promotion(page)).toBeVisible();
   const otherTab = await context.newPage();
@@ -62,7 +62,7 @@ test('the question of what a pawn becomes closes when another tab plays instead'
 
 test('players who reload a timed game go on with the time they had left', async ({page}) => {
   await stoppedClock(page).showing(new Date('2026-12-20T12:00:00Z'));
-  await openAChessGame(page);
+  await openChessGame(page);
   await chessGame.whiteOpens(page);
   await chessGame.blackAnswers(page);
   await page.clock.runFor(4000);

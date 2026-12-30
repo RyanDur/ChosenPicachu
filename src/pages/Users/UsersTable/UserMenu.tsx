@@ -3,7 +3,7 @@ import {FC} from 'react';
 import {profile, usersActions, useUsersDispatch, useUser} from '@components/roster';
 import {CarriedLink, linkClick} from '@navigation/carriedLink';
 import {openings} from '../openings';
-import {addingLeaves} from '@pages/Users';
+import {openingNames} from '@pages/Users';
 
 export const UserMenu: FC<{userId: string}> = ({userId}) => {
   const dispatch = useUsersDispatch();
@@ -30,7 +30,7 @@ export const UserMenu: FC<{userId: string}> = ({userId}) => {
             onClick={() => dispatch(usersActions.userRemoved({user}))}>Remove</button>
         </li>
         <li>
-          <CarriedLink to={openings.copying(user.id)} leaving={addingLeaves}
+          <CarriedLink to={openings.copying(user.id)} leaving={openingNames}
             className="choosable">Clone</CarriedLink>
         </li>
       </Menu>

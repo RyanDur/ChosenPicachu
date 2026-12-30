@@ -15,8 +15,8 @@ describe('a page file, made comparable across builds', () => {
   });
 
   test('should take a hash that holds an underscore', () => {
-    expect(pageFiles.blanked('src="hydrateTheSite-IYaw_oF2.js"', ['hydrateTheSite-IYaw_oF2.js']))
-      .toBe('src="hydrateTheSite.js"');
+    expect(pageFiles.blanked('src="hydrateSite-IYaw_oF2.js"', ['hydrateSite-IYaw_oF2.js']))
+      .toBe('src="hydrateSite.js"');
   });
 
   test('should name a style sheet by its name alone', () => {

@@ -1,13 +1,13 @@
 import type {Page} from '@page/pageWindow';
 import {freshBrowser} from '@__test_support/freshBrowser';
-import {storageRefused} from '@__test_support/storageRefused';
+import {blockedStorage} from '@__test_support/blockedStorage';
 import {KeptGame, keptGames} from '..';
 
 const afterOneMove: KeptGame = {type: 'local', id: 'one', lastPlayed: 1, moves: [{from: 'e2', to: 'e4'}]};
 
 const shelfIn = (page: Page) => keptGames.readFrom(page).orElse({games: [], unreadable: []});
 
-const blockedTab = storageRefused.altogether(freshBrowser().tab());
+const blockedTab = blockedStorage.altogether(freshBrowser().tab());
 
 describe('the games kept in a browser', () => {
   test('should be none before a game is kept', () => {

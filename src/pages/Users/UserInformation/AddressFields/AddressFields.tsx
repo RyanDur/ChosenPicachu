@@ -1,7 +1,7 @@
 import {FC, PropsWithChildren, useId} from 'react';
 import {FancyInput, FancySelect} from '../fancyFields';
 import {classes, PropsWithClassName} from '@components';
-import {stateAbbreviations} from './states';
+import {stateAbbreviations} from './stateAbbreviations';
 import {AddressName, useAddressDraft} from '../draft';
 import {useOpening} from '../../useOpening';
 import {not} from '@ryandur/sand';

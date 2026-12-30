@@ -1,7 +1,7 @@
 import {not} from '@ryandur/sand';
 import {useDecodedSearchParams} from '@navigation/searchParams';
 import {Clock} from '@components/chess/clock';
-import {ClockChoices, clockInTheAddress} from './clockInTheAddress';
+import {ClockChoices, addressClock} from './addressClock';
 
 type ClockSetting = {
   readonly chosen: ClockChoices;
@@ -12,9 +12,9 @@ type ClockSetting = {
 
 export const useClockSetting = (): ClockSetting => {
   const {keep, ...shown} = useDecodedSearchParams<ClockChoices, ClockChoices>(
-    clockInTheAddress.params, clockInTheAddress.atFirst
+    addressClock.params, addressClock.atFirst
   );
-  const chosen = clockInTheAddress.taken({
+  const chosen = addressClock.taken({
     'games-clock': shown['games-clock'],
     'games-time': shown['games-time'],
     'games-unit': shown['games-unit'],
@@ -22,12 +22,12 @@ export const useClockSetting = (): ClockSetting => {
     'games-days': shown['games-days']
   });
   const keeps = (replace: boolean) => (changed: Partial<ClockChoices>): void => {
-    const written = clockInTheAddress.written({...chosen, ...changed});
-    keep(written, {replace, without: clockInTheAddress.names.filter(name => not(name in written))});
+    const written = addressClock.written({...chosen, ...changed});
+    keep(written, {replace, without: addressClock.names.filter(name => not(name in written))});
   };
   return {
     chosen,
-    clock: clockInTheAddress.from(chosen).orElse(undefined),
+    clock: addressClock.from(chosen).orElse(undefined),
     chooses: keeps(false),
     replaces: keeps(true)
   };

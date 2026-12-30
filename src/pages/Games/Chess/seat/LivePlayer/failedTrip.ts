@@ -1,8 +1,8 @@
 import {Maybe, nothing, some} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import type {TripFailure, SignInFailure, ApprovalFailure} from '@components/lichess';
-import {approvalNotGiven} from '../approvalNotGiven';
-import {signInNotKept} from '../signInNotKept';
+import {approvalFailureText} from '../approvalFailureText';
+import {signInKeepFailureText} from '../signInKeepFailureText';
 
 type FailedTrip = TripFailure & {readonly isSignedIn: boolean};
 
@@ -15,22 +15,22 @@ const stillSignedOut: Record<AnnouncedReason, string> = {
   silent: 'Lichess did not answer, so you are still signed out. Try again in a minute.',
   busy: 'Lichess is busy, so you are still signed out. Try again in a minute.',
   refused: signInRefused,
-  anotherPlayer: approvalNotGiven.anotherPlayer,
-  ...signInNotKept
+  anotherPlayer: approvalFailureText.anotherPlayer,
+  ...signInKeepFailureText
 };
 
 const notSignedIn: Record<Exclude<SignInFailure, 'declined' | 'signedOutMeanwhile'>, string> = {
   silent: 'Lichess did not answer, so it did not sign you in. Try again in a minute.',
   busy: 'Lichess is busy, so it did not sign you in. Try again in a minute.',
   refused: signInRefused,
-  ...signInNotKept
+  ...signInKeepFailureText
 };
 
 const besideSomeone = (failed: TripFailure): Maybe<string> => unions.caseOf(failed, {
   signIn: ({why}): Maybe<string> => why === 'declined' || why === 'signedOutMeanwhile'
     ? nothing() : some(notSignedIn[why]),
   approval: ({why}): Maybe<string> => why === 'declined' || why === 'signedOutMeanwhile'
-    ? nothing() : some(approvalNotGiven[why]),
+    ? nothing() : some(approvalFailureText[why]),
   notFromThisTab: (): Maybe<string> => nothing()
 });
 

@@ -3,14 +3,14 @@ import {Paths} from '@navigation';
 import type {Page} from '@page/pageWindow';
 import {appAddress} from '@__test_support/address';
 import {FreshBrowser, freshBrowser} from '@__test_support/freshBrowser';
-import {storageRefused} from '@__test_support/storageRefused';
+import {blockedStorage} from '@__test_support/blockedStorage';
 import {TestApp} from '@__test_support/TestApp';
 import {site} from '@pages/__test_support/site';
 import {anotherTab} from '../Chess/__test_support/anotherTab';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
 import {chessDashboard} from '../Chess/ChessClub/ChessDashboard/__test_support/chessDashboard';
 import {chessReplay} from '../Chess/ChessGame/MovesCard/__test_support/chessReplay';
-import {openAChessGame} from '../Chess/__test_support/openAChessGame';
+import {openChessGame} from '../Chess/__test_support/openChessGame';
 import {openWithStorageBlocked} from '../Chess/__test_support/openWithStorageBlocked';
 import {keptGames, KeptGame} from '../Chess/keptGames';
 
@@ -40,7 +40,7 @@ describe('keeping a chess game', () => {
 
   test('should keep a game from its first move', async () => {
     const page = freshBrowser().tab();
-    openAChessGame(page);
+    openChessGame(page);
 
     await chessGame.whitePlays();
 
@@ -49,7 +49,7 @@ describe('keeping a chess game', () => {
 
   test('should keep the same game on from its first move', async () => {
     const page = freshBrowser().tab();
-    openAChessGame(page);
+    openChessGame(page);
 
     await chessGame.whitePlays();
     await blackAnswers();
@@ -58,7 +58,7 @@ describe('keeping a chess game', () => {
   });
 
   test('should leave the focus on the square just played when the game is first kept', async () => {
-    openAChessGame();
+    openChessGame();
 
     await chessGame.whitePlays();
 
@@ -68,7 +68,7 @@ describe('keeping a chess game', () => {
   test('should take the players to the dashboard when they play on in a game that was removed', async () => {
     const browser = freshBrowser();
     const page = browser.tab();
-    openAChessGame(page);
+    openChessGame(page);
     await chessGame.whitePlays();
     removedElsewhere(browser, page);
 
@@ -80,7 +80,7 @@ describe('keeping a chess game', () => {
 
   test('should not keep a game with no move played', async () => {
     const page = freshBrowser().tab();
-    openAChessGame(page);
+    openChessGame(page);
 
     await chessGame.press('e2');
 
@@ -89,7 +89,7 @@ describe('keeping a chess game', () => {
 
   test('should keep how the players ended a game', async () => {
     const page = freshBrowser().tab();
-    openAChessGame(page);
+    openChessGame(page);
     await chessGame.whitePlays();
 
     await chessGame.chooseFromTheMenu('Black resigns');
@@ -98,7 +98,7 @@ describe('keeping a chess game', () => {
   });
 
   test('should list the game on the dashboard the players go back to', async () => {
-    openAChessGame();
+    openChessGame();
     await chessGame.whitePlays();
 
     await chessGame.followFromTheMenu('Back to the dashboard');
@@ -107,7 +107,7 @@ describe('keeping a chess game', () => {
   });
 
   test('should put a player who continues a game from the keyboard one Tab from its board', async () => {
-    openAChessGame();
+    openChessGame();
     await chessGame.whitePlays();
     await chessGame.followFromTheMenu('Back to the dashboard');
     await waitFor(() => expect(chessDashboard.playHeading()).toHaveFocus());
@@ -122,7 +122,7 @@ describe('keeping a chess game', () => {
   test('should keep a finished game when the players play again', async () => {
     const page = freshBrowser().tab();
     vi.setSystemTime(new Date('2026-12-19T12:00:00.000Z'));
-    openAChessGame(page);
+    openChessGame(page);
     await chessGame.whitePlays();
     await chessGame.chooseFromTheMenu('Black resigns');
 
@@ -206,7 +206,7 @@ describe('keeping a chess game', () => {
   test('should say beside the board that a full browser does not keep a game it never had room for', async () => {
     const browser = freshBrowser();
     browser.fillsUp();
-    openAChessGame(browser.tab());
+    openChessGame(browser.tab());
 
     await chessGame.whitePlays();
     await blackAnswers();
@@ -218,7 +218,7 @@ describe('keeping a chess game', () => {
 
   test('should say beside the board that a full browser keeps no more moves', async () => {
     const browser = freshBrowser();
-    openAChessGame(browser.tab());
+    openChessGame(browser.tab());
     await chessGame.whitePlays();
     browser.fillsUp();
 
@@ -231,7 +231,7 @@ describe('keeping a chess game', () => {
 
   test('should tell a screen reader how a game ended and then that the browser is full', async () => {
     const browser = freshBrowser();
-    openAChessGame(browser.tab());
+    openChessGame(browser.tab());
     await chessGame.whitePlays();
     browser.fillsUp();
 
@@ -244,7 +244,7 @@ describe('keeping a chess game', () => {
   test('should say nothing about a full browser once the game it stopped keeping is removed', async () => {
     const browser = freshBrowser();
     const page = browser.tab();
-    openAChessGame(page);
+    openChessGame(page);
     await chessGame.whitePlays();
     browser.fillsUp();
     await blackAnswers();
@@ -276,7 +276,7 @@ describe('a chess game the players come back to with Back', () => {
   const comesBackToAGameResignedElsewhere = async (): Promise<Page> => {
     const browser = freshBrowser();
     const page = browser.tab();
-    openAChessGame(page);
+    openChessGame(page);
     await chessGame.whitePlays();
     await blackAnswers();
     await page.isLeftForAnotherPage();
@@ -305,7 +305,7 @@ describe('a chess game the players come back to with Back', () => {
   test('should still hold the moves a full browser could not keep', async () => {
     const browser = freshBrowser();
     const page = browser.tab();
-    openAChessGame(page);
+    openChessGame(page);
     await chessGame.whitePlays();
     browser.fillsUp();
     await blackAnswers();
@@ -339,8 +339,8 @@ describe('a chess game the players come back to with Back', () => {
   });
 
   test('should play on in a browser that blocks storage', async () => {
-    const page = storageRefused.altogether(freshBrowser().tab());
-    openAChessGame(page);
+    const page = blockedStorage.altogether(freshBrowser().tab());
+    openChessGame(page);
     await chessGame.whitePlays();
     await page.isLeftForAnotherPage();
 
@@ -369,7 +369,7 @@ describe('a chess game the players come back to with Back', () => {
 describe('a chess game changed in another tab', () => {
   test('should leave a player on the move in the list they were on', async () => {
     const browser = freshBrowser();
-    openAChessGame(browser.tab());
+    openChessGame(browser.tab());
     await chessGame.whitePlays();
     await blackAnswers();
     await chessGame.tabIntoTheMoves();
@@ -385,7 +385,7 @@ describe('a chess game changed in another tab', () => {
 
   test('should no longer ask what a pawn becomes once it has ended', async () => {
     const browser = freshBrowser();
-    openAChessGame(browser.tab());
+    openChessGame(browser.tab());
     await chessGame.bringAPawnToTheLastRow();
     expect(chessGame.promotionOffers()).toContain('Queen');
 

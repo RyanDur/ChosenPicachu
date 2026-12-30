@@ -2,10 +2,10 @@ import {FC} from 'react';
 import {Header} from '@page';
 import {PageError} from '@page/closedRoom';
 import {RecordPage} from './RecordPage';
-import {listing} from './listing';
+import {listingBuilder} from './listingBuilder';
 import {calendar} from './calendar';
 
-const header = <Header pageName="The record" listed={listing.ofRecord(calendar.inOrder.length)}/>;
+const header = <Header pageName="The record" listed={listingBuilder.ofRecord(calendar.inOrder.length)}/>;
 
 export const ErrorBoundary: FC = () => <>{header}<main className="app-main field in-view"><PageError/></main></>;
 

@@ -1,6 +1,6 @@
 import type {Locator, Page} from '@playwright/test';
 import {chessGame} from './chessGame';
-import {openAChessGame} from './openAChessGame';
+import {openChessGame} from './openChessGame';
 import {playerSeat} from './playerSeat';
 import {siteFrame} from './siteFrame';
 
@@ -49,7 +49,7 @@ export const chessDashboard = {
   goesOnWithTheirGame: (page: Page): Promise<void> =>
     boards(page, 'Your boards').getByRole('link', {name: 'Continue'}).click(),
   signsInWithAnAnonymousBoard: async (page: Page): Promise<void> => {
-    await openAChessGame(page);
+    await openChessGame(page);
     await chessGame.whiteOpens(page);
     await chessGame.returnsToTheDashboard(page);
     await playerSeat.signsIn(page);

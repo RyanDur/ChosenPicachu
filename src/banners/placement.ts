@@ -6,4 +6,4 @@ export type Placement = {
   readonly stack: Stack;
 };
 
-export const unplaced: Placement = {enter: 'above', stack: 'down'};
+export const defaultPlacement: Placement = {enter: 'above', stack: 'down'};

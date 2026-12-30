@@ -2,7 +2,7 @@ import type {Locator, Page} from '@playwright/test';
 import {maybe} from '@ryandur/sand';
 import type {Box} from './box';
 import {boxOf} from './box';
-import {inTheWindow} from './inTheWindow';
+import {browserWindow} from './browserWindow';
 
 export type BarsEdge = {readonly side: 'top' | 'bottom'; readonly at: number};
 
@@ -25,7 +25,7 @@ export const siteBars = (page: Page) => {
     partsHeadToItsShowPartsButton
   ];
   const barsIn = async (): Promise<{height: number; above: Box[]; below: Box[]}> => {
-    const height = inTheWindow.heightOf(page);
+    const height = browserWindow.heightOf(page);
     const boxes = await standingBoxes(bars);
     return {
       height,

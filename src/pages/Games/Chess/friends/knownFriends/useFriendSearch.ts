@@ -1,7 +1,7 @@
 import {useContext} from 'react';
 import {has, not} from '@ryandur/sand';
 import {unions} from '@components/unions';
-import {playersOnLichess, SearchFailure} from '@components/lichess/otherPlayers';
+import {lichessPlayers, SearchFailure} from '@components/lichess/otherPlayers';
 import {FollowAttempt, friendBook, FriendBook, UnaddedReason} from './friendBook';
 import {FriendsContext} from './friendsContext';
 
@@ -38,7 +38,7 @@ const followingSaid = (following: FollowAttempt): string => unions.caseOf(follow
   notAdded: ({name, why}): string => notAddedSaid[why](name)
 });
 
-const typeLetters = `Type ${playersOnLichess.lettersToSearch} letters or more`;
+const typeLetters = `Type ${lichessPlayers.lettersToSearch} letters or more`;
 
 const foundSaid = (known: FriendBook, search: string): string => {
   const found = friendBook.notFollowedYet(known, search);
@@ -48,7 +48,7 @@ const foundSaid = (known: FriendBook, search: string): string => {
   if (has(friendBook.namesFound(known, search))) return friendBook.foundThePlayer(known, search)
     ? 'Everyone else found is already in your list.'
     : 'Everyone found is already in your list.';
-  if (search.length < playersOnLichess.lettersToSearch) {
+  if (search.length < lichessPlayers.lettersToSearch) {
     return `Nobody on Lichess is named “${search}”. ${typeLetters} to search by how a name starts.`;
   }
   return has(friendBook.matching(known, search).friends)
@@ -65,8 +65,8 @@ const listSaid = (known: FriendBook, search: string): ListSentences => has(frien
 const searchSaid = (known: FriendBook, search: string, isWritten: boolean): string => {
   if (not(has(search)) || known.listing.type !== 'listed') return '';
   const {list, typeMore} = listSaid(known, search);
-  if (search.length < playersOnLichess.shortestName) return `${list} ${typeMore}`;
-  if (not(playersOnLichess.canBeSearchedFor(search))) return list;
+  if (search.length < lichessPlayers.shortestName) return `${list} ${typeMore}`;
+  if (not(lichessPlayers.canBeSearchedFor(search))) return list;
   return friendBook.foundFor(known, search).map(answer => unions.caseOf(answer, {
     found: (): string => foundSaid(known, search),
     notFound: ({why}): string => notFoundSaid[why]

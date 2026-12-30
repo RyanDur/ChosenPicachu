@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {usePlayer} from '@components/lichess';
-import {useChallenge} from '../../challenging';
+import {useChallenge} from '../../friendChallenge';
 import {useHeldFocus} from '../../keyboardFocus';
 import {SignInButton} from './SignInButton';
 import {useSpeedWarning} from './useSpeedWarning';

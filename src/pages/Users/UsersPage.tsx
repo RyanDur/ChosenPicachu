@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {Paths} from '@navigation';
-import {addingLeaves} from './addingLeaves';
+import {openingNames} from './openingNames';
 import {UsersTable} from './UsersTable';
 import {LiveRoster} from './LiveRoster';
 import {useOpening} from './useOpening';
@@ -16,7 +16,7 @@ const FormAndRoster: FC = () => {
     <section id="user-candidates" aria-labelledby="roster-title" className="user-candidates users raised-card padded contained">
       <h2 id="roster-title" className="roster-title title bold">User Candidates</h2>
       {open.type === 'viewing' &&
-          <CarriedLink to={Paths.users} leaving={addingLeaves} id="add-new-user" className="add-new-user button primary">Add New User</CarriedLink>}
+          <CarriedLink to={Paths.users} leaving={openingNames} id="add-new-user" className="add-new-user button primary">Add New User</CarriedLink>}
       <UsersTable/>
     </section>
   </>;

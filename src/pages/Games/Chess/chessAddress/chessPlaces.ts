@@ -3,7 +3,7 @@ import {has} from '@ryandur/sand';
 import {Paths} from '@navigation';
 import {addressQuery, numberParam} from '@navigation/searchParams';
 import {Clock} from '@components/chess/clock';
-import {clockInTheAddress} from './clockInTheAddress';
+import {addressClock} from './addressClock';
 
 const boardParam = {'games-board': schema.string};
 
@@ -58,7 +58,7 @@ export const chessPlaces = {
   friendsList,
   toFriendsList: (page: number, search = ''): string => `${friends(page, search)}#${friendsList}`,
   moveNames: Object.keys(moveParam),
-  leftAtTheBoard: [...leftBeforeTheFirstMove, ...clockInTheAddress.names],
+  leftAtTheBoard: [...leftBeforeTheFirstMove, ...addressClock.names],
   leftBeforeTheFirstMove,
   gameNames: Object.keys({...boardParam, ...moveParam}),
   newGame,
@@ -68,7 +68,7 @@ export const chessPlaces = {
   landsOnTheGame: (hash: string): boolean => hash === `#${gameRegion}`,
   toGame: (id: string): string => `${Paths.games}?games-board=${id}#${gameRegion}`,
   toNewGame: (clock?: Clock): string => {
-    const asked = addressQuery.fromChoices({'games-board': newGame, ...clockInTheAddress.writtenFor(clock)});
+    const asked = addressQuery.fromChoices({'games-board': newGame, ...addressClock.writtenFor(clock)});
     return `${Paths.games}${asked}#${gameRegion}`;
   },
   dashboard: `${Paths.games}#${playHeading}`

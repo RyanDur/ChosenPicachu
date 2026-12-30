@@ -4,9 +4,9 @@ import {boxOf} from './box';
 import {pointerCarry} from './pointerCarry';
 import {siteFrame} from './siteFrame';
 import {dragReads} from './dragReads';
-import {nudgeUntilADragoverIsHeard} from './dragoverHeard';
-import {carryUntilTheOrderChanges} from './carryUntilTheOrderChanges';
-import {stepUntilTheOrderChanges} from './stepUntilTheOrderChanges';
+import {nudgeToDragover} from './nudgeToDragover';
+import {carryToNewOrder} from './carryToNewOrder';
+import {stepToNewOrder} from './stepToNewOrder';
 import type {Point} from './point';
 import {middleOf} from './middleOf';
 
@@ -44,7 +44,7 @@ export const threeItemsFigure = (page: Page, name: ExhibitName) => {
     return {
       carryBack: async (): Promise<void> => {
         const {orderChanged, orderBefore, stoppedAt} =
-          await stepUntilTheOrderChanges(page, pointer, from, () => items.allInnerTexts());
+          await stepToNewOrder(page, pointer, from, () => items.allInnerTexts());
         pointer = stoppedAt;
         if (not(orderChanged)) throw new Error(`the carry back never traded: still ${orderBefore}`);
       },
@@ -53,7 +53,7 @@ export const threeItemsFigure = (page: Page, name: ExhibitName) => {
         const last = await boxOf(lastItem, 'the last item never stood');
         const inThePadding = {x: (last.x + last.width + list.x + list.width) / 2, y: last.y + last.height / 2};
         await page.mouse.move(inThePadding.x, inThePadding.y, {steps: 12});
-        await nudgeUntilADragoverIsHeard(page, theList, 'at itself',
+        await nudgeToDragover(page, theList, 'at itself',
           [1, 0, 1, 0, 1, 0, 1, 0].map(nudge => ({x: inThePadding.x, y: inThePadding.y + nudge})));
         await page.mouse.up();
       },
@@ -66,7 +66,7 @@ export const threeItemsFigure = (page: Page, name: ExhibitName) => {
       await siteFrame(page).hydrated();
       await theFigure.scrollIntoViewIfNeeded();
       const from = await middleOfItem(itemNamed(item));
-      await carryUntilTheOrderChanges(page, from, await middleOfItem(itemNamed(onto)), () => items.allInnerTexts());
+      await carryToNewOrder(page, from, await middleOfItem(itemNamed(onto)), () => items.allInnerTexts());
       await page.mouse.up();
     },
     eventsSent,

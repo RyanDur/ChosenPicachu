@@ -1,6 +1,6 @@
 import type {Page} from '@playwright/test';
 import {boxOf} from './box';
-import {inTheWindow} from './inTheWindow';
+import {browserWindow} from './browserWindow';
 import {pillSwitch} from './pillSwitch';
 import {siteFrame} from './siteFrame';
 
@@ -48,7 +48,7 @@ export const modalDialogExhibit = (page: Page) => {
     closeBy: async (way: ClosedBy): Promise<void> => way === 'Escape'
       ? page.keyboard.press('Escape')
       : dialog.getByRole('button', {name: way, exact: true}).press('Enter'),
-    placeInTheWindow: () => inTheWindow.placeOf(page, dialog),
+    placeInTheWindow: () => browserWindow.placeOf(page, dialog),
     underItsButtonOverCardTwo: async (): Promise<boolean> => {
       const [button, shown, words, cardTwosEnd] = [
         await boxOf(deleteCard), await boxOf(dialog), await boxOf(cardTwosWords), await boxOf(open)

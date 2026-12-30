@@ -2,7 +2,7 @@ import {describe, expect, it, onTestFinished, vi} from 'vitest';
 import {http, HttpResponse, ws} from 'msw';
 import {WebSocketClientConnectionProtocol as Client} from '@mswjs/interceptors/WebSocket';
 import {HISTORY, server} from '@__test_support/server';
-import {paintsAtOnce, tradeFrame} from '../__test_support';
+import {instantPaints, tradeFrame} from '../__test_support';
 import {Period, periodHistory} from '../candles';
 import {FeedTrouble} from '../exchange';
 import {exchange, marketActions, marketReads, marketStore} from '..';
@@ -11,7 +11,7 @@ const candles = `${HISTORY}/products/BTC-USD/candles`;
 const aStoreOverAHistoryAnswering = (rows: unknown[]) => {
   server.use(http.get(candles, () => HttpResponse.json(rows)));
   const told: FeedTrouble[] = [];
-  const store = marketStore(exchange({tradeFeed: '', tradeHistory: HISTORY, tradeProduct: 'BTC-USD'}, paintsAtOnce, trouble => told.push(trouble)));
+  const store = marketStore(exchange({tradeFeed: '', tradeHistory: HISTORY, tradeProduct: 'BTC-USD'}, instantPaints, trouble => told.push(trouble)));
   return {store, told};
 };
 const readableRow = [1700000060, 1, 3, 2, 2.5, 1];
@@ -55,7 +55,7 @@ describe('the exchange as middleware', () => {
       tradeFeed: 'ws://exchange.test',
       tradeHistory: '',
       tradeProduct: 'BTC-USD'
-    }, paintsAtOnce, () => undefined));
+    }, instantPaints, () => undefined));
     expect(marketReads.feedStatus(store.state)).toBe('connecting');
 
     store.dispatch(marketActions.feedRequested());
@@ -90,7 +90,7 @@ describe('the exchange as middleware', () => {
       client.send(tradeFrame(101));
     });
     const store = marketStore(exchange(
-      {tradeFeed: 'ws://exchange.test', tradeHistory: '', tradeProduct: 'BTC-USD'}, paintsAtOnce, () => undefined));
+      {tradeFeed: 'ws://exchange.test', tradeHistory: '', tradeProduct: 'BTC-USD'}, instantPaints, () => undefined));
 
     store.dispatch(marketActions.feedRequested());
 
@@ -136,7 +136,7 @@ describe('the exchange as middleware', () => {
       tradeFeed: 'ws://exchange.test',
       tradeHistory: '',
       tradeProduct: 'BTC-USD'
-    }, paintsAtOnce, () => undefined));
+    }, instantPaints, () => undefined));
     store.dispatch(marketActions.feedRequested());
     await vi.waitFor(() => expect(marketReads.feedStatus(store.state)).toBe('streaming'));
 
@@ -168,7 +168,7 @@ describe('the exchange as middleware', () => {
       tradeFeed: 'ws://exchange.test',
       tradeHistory: '',
       tradeProduct: 'BTC-USD'
-    }, paintsAtOnce, () => undefined));
+    }, instantPaints, () => undefined));
 
     store.dispatch(marketActions.feedOpened());
 
@@ -177,7 +177,7 @@ describe('the exchange as middleware', () => {
 
   it('asking for a period fetches its candles into the store', async () => {
     server.use(http.get(`${HISTORY}/products/BTC-USD/candles`, () => HttpResponse.json([[1700000000, 1, 3, 2, 2.5, 1]])));
-    const store = marketStore(exchange({tradeFeed: '', tradeHistory: HISTORY, tradeProduct: 'BTC-USD'}, paintsAtOnce, () => undefined));
+    const store = marketStore(exchange({tradeFeed: '', tradeHistory: HISTORY, tradeProduct: 'BTC-USD'}, instantPaints, () => undefined));
     expect(marketReads.periodHistoryOf(Period.hour)(store.state)).toEqual({type: 'unasked'});
 
     store.dispatch(marketActions.candlesAsked({period: Period.hour}));
@@ -198,7 +198,7 @@ describe('the exchange as middleware', () => {
       asked.push(new URL(request.url).search);
       return HttpResponse.json([]);
     }));
-    const store = marketStore(exchange({tradeFeed: '', tradeHistory: HISTORY, tradeProduct: 'BTC-USD'}, paintsAtOnce, () => undefined));
+    const store = marketStore(exchange({tradeFeed: '', tradeHistory: HISTORY, tradeProduct: 'BTC-USD'}, instantPaints, () => undefined));
 
     store.dispatch(marketActions.candlesAsked({period: Period.hour}));
 
@@ -210,7 +210,7 @@ describe('the exchange as middleware', () => {
   it('a refused history of trades is refused in the store, and the trouble is told', async () => {
     server.use(http.get(`${HISTORY}/products/BTC-USD/trades`, () => HttpResponse.json([], {status: 500})));
     const told: FeedTrouble[] = [];
-    const store = marketStore(exchange({tradeFeed: '', tradeHistory: HISTORY, tradeProduct: 'BTC-USD'}, paintsAtOnce, trouble => told.push(trouble)));
+    const store = marketStore(exchange({tradeFeed: '', tradeHistory: HISTORY, tradeProduct: 'BTC-USD'}, instantPaints, trouble => told.push(trouble)));
 
     store.dispatch(marketActions.feedRequested());
 
@@ -220,7 +220,7 @@ describe('the exchange as middleware', () => {
 
   it('a market with no history of trades to ask leaves it unasked, and no trouble is told', () => {
     const told: FeedTrouble[] = [];
-    const store = marketStore(exchange({tradeFeed: '', tradeHistory: '', tradeProduct: 'BTC-USD'}, paintsAtOnce, trouble => told.push(trouble)));
+    const store = marketStore(exchange({tradeFeed: '', tradeHistory: '', tradeProduct: 'BTC-USD'}, instantPaints, trouble => told.push(trouble)));
 
     store.dispatch(marketActions.feedRequested());
 
@@ -231,7 +231,7 @@ describe('the exchange as middleware', () => {
   it('a period whose history is refused is unavailable, and the trouble is told', async () => {
     server.use(http.get(`${HISTORY}/products/BTC-USD/candles`, () => HttpResponse.json([], {status: 500})));
     const told: FeedTrouble[] = [];
-    const store = marketStore(exchange({tradeFeed: '', tradeHistory: HISTORY, tradeProduct: 'BTC-USD'}, paintsAtOnce, trouble => told.push(trouble)));
+    const store = marketStore(exchange({tradeFeed: '', tradeHistory: HISTORY, tradeProduct: 'BTC-USD'}, instantPaints, trouble => told.push(trouble)));
 
     store.dispatch(marketActions.candlesAsked({period: Period.day}));
 
@@ -286,7 +286,7 @@ describe('the exchange as middleware', () => {
 
   it('a period with no history to ask is unavailable, and no trouble is told', () => {
     const told: FeedTrouble[] = [];
-    const store = marketStore(exchange({tradeFeed: '', tradeHistory: '', tradeProduct: 'BTC-USD'}, paintsAtOnce, trouble => told.push(trouble)));
+    const store = marketStore(exchange({tradeFeed: '', tradeHistory: '', tradeProduct: 'BTC-USD'}, instantPaints, trouble => told.push(trouble)));
 
     store.dispatch(marketActions.candlesAsked({period: Period.hour}));
 
@@ -309,7 +309,7 @@ describe('the exchange as middleware', () => {
       return HttpResponse.json([], {status: 500});
     }));
     const told: FeedTrouble[] = [];
-    const store = marketStore(exchange({tradeFeed: '', tradeHistory: HISTORY, tradeProduct: 'BTC-USD'}, paintsAtOnce, trouble => told.push(trouble)));
+    const store = marketStore(exchange({tradeFeed: '', tradeHistory: HISTORY, tradeProduct: 'BTC-USD'}, instantPaints, trouble => told.push(trouble)));
     store.dispatch(marketActions.candlesAsked({period: Period.hour}));
 
     store.dispatch(marketActions.feedReleased());
@@ -332,7 +332,7 @@ describe('the exchange as middleware', () => {
       answered.push(ask);
       return HttpResponse.json([[1700000000 + ask, 1, 3, 2, 2.5, 1]]);
     }));
-    const store = marketStore(exchange({tradeFeed: '', tradeHistory: HISTORY, tradeProduct: 'BTC-USD'}, paintsAtOnce, () => undefined));
+    const store = marketStore(exchange({tradeFeed: '', tradeHistory: HISTORY, tradeProduct: 'BTC-USD'}, instantPaints, () => undefined));
 
     store.dispatch(marketActions.candlesAsked({period: Period.hour}));
     store.dispatch(marketActions.candlesAsked({period: Period.hour}));

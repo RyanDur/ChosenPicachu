@@ -3,7 +3,7 @@ import {TestApp} from '@__test_support/TestApp';
 import {render, waitFor} from '@testing-library/react';
 import {site} from '@pages/__test_support';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
-import {openAChessGame} from '../Chess/__test_support/openAChessGame';
+import {openChessGame} from '../Chess/__test_support/openChessGame';
 
 describe('Games', () => {
   test('the games page is named Games', async () => {
@@ -31,19 +31,19 @@ describe('Games', () => {
   });
 
   test('the game names its two sides, White first and Black after', async () => {
-    openAChessGame();
+    openChessGame();
 
     expect(await chessGame.sidesNamed()).toEqual(['White', 'Black']);
   });
 
   test('should say White is to move when a game starts', async () => {
-    openAChessGame();
+    openChessGame();
 
     expect(await chessGame.turnSaid()).toBe('White to move');
   });
 
   test('should say Black is to move once White has moved', async () => {
-    openAChessGame();
+    openChessGame();
     await chessGame.press('e2');
 
     await chessGame.press('e4');
@@ -52,13 +52,13 @@ describe('Games', () => {
   });
 
   test('should mark White as the side to move when a game starts', async () => {
-    openAChessGame();
+    openChessGame();
 
     expect(await chessGame.sidesMarkedToMove()).toEqual(['White']);
   });
 
   test('should mark Black as the side to move once White has moved', async () => {
-    openAChessGame();
+    openChessGame();
     await chessGame.press('e2');
 
     await chessGame.press('e4');
@@ -67,7 +67,7 @@ describe('Games', () => {
   });
 
   test('should read Black’s name before the words that it is to move', async () => {
-    openAChessGame();
+    openChessGame();
     await chessGame.press('e2');
 
     await chessGame.press('e4');
@@ -76,7 +76,7 @@ describe('Games', () => {
   });
 
   test('should tell a screen reader the move and then the turn', async () => {
-    openAChessGame();
+    openChessGame();
     await chessGame.press('e2');
 
     await chessGame.press('e4');
@@ -85,13 +85,13 @@ describe('Games', () => {
   });
 
   test('should tell a screen reader whose move it is before the first move', async () => {
-    openAChessGame();
+    openChessGame();
 
     expect(await chessGame.heard()).toBe('White to move');
   });
 
   test('should tell a screen reader which piece was picked up, and that it was let go', async () => {
-    openAChessGame();
+    openChessGame();
 
     await chessGame.press('e2');
     expect(await chessGame.heard()).toBe('White pawn, e2, picked up');
@@ -101,7 +101,7 @@ describe('Games', () => {
   });
 
   test('the games page sets a game of chess for two players at one screen', async () => {
-    openAChessGame();
+    openChessGame();
 
     expect(await chessGame.gameFound()).toContainElement(await chessGame.found());
   });
@@ -109,13 +109,13 @@ describe('Games', () => {
 
 describe('the moves of the game', () => {
   test('should be none before the first move', async () => {
-    openAChessGame();
+    openChessGame();
 
     expect(await chessGame.movesHeard()).toEqual([]);
   });
 
   test('should be read to a screen reader in words, White’s and then Black’s', async () => {
-    openAChessGame();
+    openChessGame();
     await chessGame.press('g1');
     await chessGame.press('f3');
     await chessGame.press('e7');
@@ -126,7 +126,7 @@ describe('the moves of the game', () => {
   });
 
   test('should be written in chess notation', async () => {
-    openAChessGame();
+    openChessGame();
 
     await chessGame.pressInTurn('g1', 'f3', 'e7', 'e5', 'f3', 'e5');
 
@@ -136,7 +136,7 @@ describe('the moves of the game', () => {
   });
 
   test('should leave Black’s place empty until Black has moved', async () => {
-    openAChessGame();
+    openChessGame();
     await chessGame.press('e2');
 
     await chessGame.press('e4');
@@ -145,7 +145,7 @@ describe('the moves of the game', () => {
   });
 
   test('should tell a screen reader the move shown is the current step while the game goes on', async () => {
-    openAChessGame();
+    openChessGame();
     await chessGame.press('e2');
 
     await chessGame.press('e4');
@@ -156,7 +156,7 @@ describe('the moves of the game', () => {
 
 describe('the moves from the keyboard', () => {
   const afterThreeMoves = async (): Promise<void> => {
-    openAChessGame();
+    openChessGame();
     await chessGame.pressInTurn('e2', 'e4', 'e7', 'e5', 'g1', 'f3');
     await chessGame.tabIntoTheMoves();
   };
@@ -271,7 +271,7 @@ describe('a move in words', () => {
   const inWords = 'Knight to King’s Bishop three';
 
   const afterAKnightMove = async (): Promise<void> => {
-    openAChessGame();
+    openChessGame();
     await chessGame.pressInTurn('g1', 'f3');
   };
 
@@ -320,7 +320,7 @@ describe('a move in words', () => {
 
 describe('the chess board', () => {
   test('should name each of its sixty-four squares, a to h down and 1 to 8 across, with what stands on it', async () => {
-    openAChessGame();
+    openChessGame();
 
     const names = await chessGame.squareNames();
 
@@ -329,7 +329,7 @@ describe('the chess board', () => {
   });
 
   test('should take Tab to its one tab stop, on e2', async () => {
-    openAChessGame();
+    openChessGame();
 
     await chessGame.tabInto();
 
@@ -337,7 +337,7 @@ describe('the chess board', () => {
   });
 
   test('should let Tab leave the board from its one tab stop', async () => {
-    openAChessGame();
+    openChessGame();
     await chessGame.tabInto();
 
     await chessGame.tabOut();
@@ -346,7 +346,7 @@ describe('the chess board', () => {
   });
 
   test('should keep the square that has the focus when an arrow key presses against the board’s edge', async () => {
-    openAChessGame();
+    openChessGame();
     await chessGame.tabInto();
     await chessGame.stepToTheEdge('ArrowLeft');
     const heard = chessGame.focusesHeard();
@@ -357,7 +357,7 @@ describe('the chess board', () => {
   });
 
   test('should move the reader’s place to the next square with an arrow key', async () => {
-    openAChessGame();
+    openChessGame();
     await chessGame.tabInto();
 
     await chessGame.step('ArrowDown');
@@ -366,7 +366,7 @@ describe('the chess board', () => {
   });
 
   test('should step from a square pressed and slid off before letting go', async () => {
-    openAChessGame();
+    openChessGame();
     await chessGame.pressAndSlideOff('c7');
 
     await chessGame.step('ArrowRight');
@@ -375,7 +375,7 @@ describe('the chess board', () => {
   });
 
   test('should leave Alt with an arrow key to the browser', async () => {
-    openAChessGame();
+    openChessGame();
     await chessGame.tabInto();
 
     await chessGame.stepHolding('Alt', 'ArrowRight');
@@ -384,7 +384,7 @@ describe('the chess board', () => {
   });
 
   test('should leave Control with an arrow key to the browser', async () => {
-    openAChessGame();
+    openChessGame();
     await chessGame.tabInto();
 
     await chessGame.stepHolding('Control', 'ArrowRight');
@@ -393,7 +393,7 @@ describe('the chess board', () => {
   });
 
   test('should leave Meta with an arrow key to the browser', async () => {
-    openAChessGame();
+    openChessGame();
     await chessGame.tabInto();
 
     await chessGame.stepHolding('Meta', 'ArrowLeft');
@@ -402,13 +402,13 @@ describe('the chess board', () => {
   });
 
   test('should describe its keys', async () => {
-    openAChessGame();
+    openChessGame();
 
     expect(await chessGame.found()).toHaveAccessibleDescription();
   });
 
   test('should name a pressed piece as picked up', async () => {
-    openAChessGame();
+    openChessGame();
 
     await chessGame.press('e2');
 
@@ -416,7 +416,7 @@ describe('the chess board', () => {
   });
 
   test('should move a picked piece to the empty square pressed next', async () => {
-    openAChessGame();
+    openChessGame();
     await chessGame.press('e2');
 
     await chessGame.press('e4');
@@ -425,7 +425,7 @@ describe('the chess board', () => {
   });
 
   test('should take the other side’s piece when a picked piece is put on it', async () => {
-    openAChessGame();
+    openChessGame();
     await chessGame.press('e2');
     await chessGame.press('e4');
     await chessGame.press('d7');
@@ -438,7 +438,7 @@ describe('the chess board', () => {
   });
 
   test('should ask what a pawn becomes when it reaches the last row', async () => {
-    openAChessGame();
+    openChessGame();
 
     await chessGame.bringAPawnToTheLastRow();
 
@@ -446,7 +446,7 @@ describe('the chess board', () => {
   });
 
   test('should stand the piece the player chose on the last row', async () => {
-    openAChessGame();
+    openChessGame();
     await chessGame.bringAPawnToTheLastRow();
 
     await chessGame.become('Knight');
@@ -455,7 +455,7 @@ describe('the chess board', () => {
   });
 
   test('should close the choice once a piece is chosen', async () => {
-    openAChessGame();
+    openChessGame();
     await chessGame.bringAPawnToTheLastRow();
 
     await chessGame.become('Queen');
@@ -464,7 +464,7 @@ describe('the chess board', () => {
   });
 
   test('should say the move and what the pawn became', async () => {
-    openAChessGame();
+    openChessGame();
     await chessGame.bringAPawnToTheLastRow();
 
     await chessGame.become('Queen');
@@ -474,7 +474,7 @@ describe('the chess board', () => {
   });
 
   test('should put the player back on the pawn when they take the move back', async () => {
-    openAChessGame();
+    openChessGame();
     await chessGame.bringAPawnToTheLastRow();
 
     await chessGame.takeTheMoveBack();
@@ -484,7 +484,7 @@ describe('the chess board', () => {
   });
 
   test('should take a pawn in passing off the board', async () => {
-    openAChessGame();
+    openChessGame();
     await chessGame.pressInTurn('e2', 'e4', 'a7', 'a6', 'e4', 'e5', 'd7', 'd5');
 
     await chessGame.pressInTurn('e5', 'd6');
@@ -494,7 +494,7 @@ describe('the chess board', () => {
   });
 
   test('should turn away taking in passing one move later', async () => {
-    openAChessGame();
+    openChessGame();
     await chessGame.pressInTurn('e2', 'e4', 'a7', 'a6', 'e4', 'e5', 'd7', 'd5', 'h2', 'h3', 'h7', 'h6');
 
     await chessGame.pressInTurn('e5', 'd6');
@@ -505,7 +505,7 @@ describe('the chess board', () => {
   });
 
   test('should move the rook with the king when a player castles', async () => {
-    openAChessGame();
+    openChessGame();
     await chessGame.makeRoomToCastle();
 
     await chessGame.pressInTurn('e1', 'g1');
@@ -515,7 +515,7 @@ describe('the chess board', () => {
   });
 
   test('should say what castling needs to a player whose king has moved', async () => {
-    openAChessGame();
+    openChessGame();
     await chessGame.makeRoomToCastle();
     await chessGame.pressInTurn('e1', 'e2', 'a7', 'a6', 'e2', 'e1', 'a6', 'a5');
 
@@ -528,7 +528,7 @@ describe('the chess board', () => {
   });
 
   test('should not offer castling across an attacked square', async () => {
-    openAChessGame();
+    openChessGame();
     await chessGame.pressInTurn(
       'g2', 'g3', 'b7', 'b6', 'f1', 'h3', 'c8', 'a6', 'g1', 'f3', 'h7', 'h6', 'e2', 'e4', 'g7', 'g6'
     );
@@ -539,7 +539,7 @@ describe('the chess board', () => {
   });
 
   test('should say that Black is in check, on the page and on the king’s square', async () => {
-    openAChessGame();
+    openChessGame();
     await chessGame.press('e2');
     await chessGame.press('e4');
     await chessGame.press('f7');
@@ -553,7 +553,7 @@ describe('the chess board', () => {
   });
 
   test('should offer only a new game and the dashboard after a checkmate', async () => {
-    openAChessGame();
+    openChessGame();
     await chessGame.press('f2');
     await chessGame.press('f3');
     await chessGame.press('e7');
@@ -569,7 +569,7 @@ describe('the chess board', () => {
   });
 
   test('should say that a draw can be claimed the third time a position comes up', async () => {
-    openAChessGame();
+    openChessGame();
 
     await chessGame.bringThePositionUpThreeTimes();
 
@@ -582,7 +582,7 @@ describe('the chess board', () => {
   });
 
   test('should end in a draw when a player claims one, and take no more moves', async () => {
-    openAChessGame();
+    openChessGame();
     await chessGame.bringThePositionUpThreeTimes();
 
     await chessGame.chooseFromTheMenu('Claim a draw');
@@ -594,7 +594,7 @@ describe('the chess board', () => {
   });
 
   test('should stop offering the claim once the players play on to a new position', async () => {
-    openAChessGame();
+    openChessGame();
     await chessGame.bringThePositionUpThreeTimes();
 
     await chessGame.pressInTurn('e2', 'e4');
@@ -604,7 +604,7 @@ describe('the chess board', () => {
   });
 
   test('should say why a press was turned away in the claim’s place until a piece is picked up', async () => {
-    openAChessGame();
+    openChessGame();
     await chessGame.bringThePositionUpThreeTimes();
 
     await chessGame.press('e7');
@@ -616,7 +616,7 @@ describe('the chess board', () => {
   });
 
   test('should let go of a picked piece with Escape', async () => {
-    openAChessGame();
+    openChessGame();
     await chessGame.press('e2');
 
     await chessGame.escape();
@@ -625,7 +625,7 @@ describe('the chess board', () => {
   });
 
   test('should pick up and put down with Enter', async () => {
-    openAChessGame();
+    openChessGame();
     await chessGame.tabInto();
     await chessGame.enter();
     await chessGame.step('ArrowRight');
@@ -637,7 +637,7 @@ describe('the chess board', () => {
   });
 
   test('should make a pressed square the board’s tab stop', async () => {
-    openAChessGame();
+    openChessGame();
     await chessGame.press('c7');
 
     await chessGame.tabOut();
@@ -647,13 +647,13 @@ describe('the chess board', () => {
   });
 
   test('should offer a draw and White’s resigning on White’s move', async () => {
-    openAChessGame();
+    openChessGame();
 
     expect(await chessGame.menuOffers()).toEqual(['Agree a draw', 'White resigns', 'Back to the dashboard']);
   });
 
   test('should say why a press on the other side’s piece was turned away', async () => {
-    openAChessGame();
+    openChessGame();
 
     await chessGame.press('e7');
 
@@ -661,7 +661,7 @@ describe('the chess board', () => {
   });
 
   test('should tell a screen reader why a press was turned away', async () => {
-    openAChessGame();
+    openChessGame();
 
     await chessGame.press('e7');
 
@@ -669,7 +669,7 @@ describe('the chess board', () => {
   });
 
   test('should give no reason until a press is turned away', async () => {
-    openAChessGame();
+    openChessGame();
 
     await chessGame.press('e2');
 
@@ -677,7 +677,7 @@ describe('the chess board', () => {
   });
 
   test('should clear the reason with Escape', async () => {
-    openAChessGame();
+    openChessGame();
     await chessGame.press('e7');
 
     await chessGame.escape();
@@ -686,7 +686,7 @@ describe('the chess board', () => {
   });
 
   test('should say why a press was turned away once the game has ended', async () => {
-    openAChessGame();
+    openChessGame();
     await chessGame.chooseFromTheMenu('Agree a draw');
 
     await chessGame.press('e2');
@@ -695,7 +695,7 @@ describe('the chess board', () => {
   });
 
   test('should offer Black’s resigning on Black’s move', async () => {
-    openAChessGame();
+    openChessGame();
     await chessGame.press('e2');
     await chessGame.press('e4');
 
@@ -703,7 +703,7 @@ describe('the chess board', () => {
   });
 
   test('should say who resigned and who wins', async () => {
-    openAChessGame();
+    openChessGame();
     await chessGame.press('e2');
     await chessGame.press('e4');
 
@@ -713,7 +713,7 @@ describe('the chess board', () => {
   });
 
   test('should say that the players agreed a draw', async () => {
-    openAChessGame();
+    openChessGame();
 
     await chessGame.chooseFromTheMenu('Agree a draw');
 
@@ -721,7 +721,7 @@ describe('the chess board', () => {
   });
 
   test('should tell a screen reader the result alone', async () => {
-    openAChessGame();
+    openChessGame();
     await chessGame.press('e2');
     await chessGame.press('e4');
 
@@ -731,7 +731,7 @@ describe('the chess board', () => {
   });
 
   test('should mark neither side to move once the game has ended', async () => {
-    openAChessGame();
+    openChessGame();
 
     await chessGame.chooseFromTheMenu('White resigns');
 
@@ -739,7 +739,7 @@ describe('the chess board', () => {
   });
 
   test('should pick nothing up once the game has ended', async () => {
-    openAChessGame();
+    openChessGame();
     await chessGame.chooseFromTheMenu('White resigns');
 
     await chessGame.press('e2');
@@ -748,7 +748,7 @@ describe('the chess board', () => {
   });
 
   test('should say that a square does nothing once the game has ended', async () => {
-    openAChessGame();
+    openChessGame();
 
     await chessGame.chooseFromTheMenu('White resigns');
 
@@ -756,13 +756,13 @@ describe('the chess board', () => {
   });
 
   test('should not say that a square does nothing while the game is on', async () => {
-    openAChessGame();
+    openChessGame();
 
     expect(await chessGame.square('e2')).not.toHaveAttribute('aria-disabled', 'true');
   });
 
   test('should still step between squares once the game has ended', async () => {
-    openAChessGame();
+    openChessGame();
     await chessGame.chooseFromTheMenu('White resigns');
     await chessGame.press('e2');
 
@@ -772,7 +772,7 @@ describe('the chess board', () => {
   });
 
   test('should offer neither a draw nor resigning once the game has ended', async () => {
-    openAChessGame();
+    openChessGame();
 
     await chessGame.chooseFromTheMenu('Agree a draw');
 
@@ -780,7 +780,7 @@ describe('the chess board', () => {
   });
 
   test('should keep the tab stop on the square the reader moved to', async () => {
-    openAChessGame();
+    openChessGame();
     await chessGame.tabInto();
     await chessGame.step('ArrowRight');
 

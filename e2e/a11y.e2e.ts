@@ -8,7 +8,7 @@ import type {Finding} from './__test_support/axe';
 import {
   arrivalPatience, chartsPage, chessDashboard, chessGame, devices, friendsTab, gameChat, hydration, playerSeat,
   recordPage, scrolling, siteFrame, standInChallenges, standInFriends, standInGames, standInLichess, violationsOf,
-  waitingForYou, wheel
+  waitingChallengeList, wheel
 } from './__test_support';
 
 const standards = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
@@ -75,14 +75,14 @@ test('a player signs in with Lichess, looks at the reasons to decline a challeng
   await test.step('comes back signed in to a challenge waiting', async () => {
     await playerSeat.goesOn(page);
     await standInLichess.saysYes(page);
-    await expect(waitingForYou.region(page)).toBeVisible();
+    await expect(waitingChallengeList.region(page)).toBeVisible();
 
     expect.soft(await violations(page)).toEqual([]);
   });
 
   await test.step('opens the reasons to decline it', async () => {
-    await waitingForYou.withAReason(page).click();
-    await expect(waitingForYou.reason(page, 'Not now, maybe later')).toBeVisible();
+    await waitingChallengeList.withAReason(page).click();
+    await expect(waitingChallengeList.reason(page, 'Not now, maybe later')).toBeVisible();
 
     expect.soft(await violations(page)).toEqual([]);
   });

@@ -2,7 +2,7 @@ import type {BrowserContext, Page} from '@playwright/test';
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {
-  blockStorage, chessDashboard, chessGame, devices, friendsTab, openAChessGame, playerSeat, siteBars, siteFrame,
+  blockStorage, chessDashboard, chessGame, devices, friendsTab, openChessGame, playerSeat, siteBars, siteFrame,
   standInFriends, standInGames, standInLichess
 } from './__test_support';
 
@@ -75,7 +75,7 @@ test.describe('a game of chess on a phone held upright', () => {
   });
 
   test('a player who picks a pawn up and then widens the window plays it with the arrows as drawn there', async ({page}) => {
-    await openAChessGame(page);
+    await openChessGame(page);
     await chessGame.square(page, 'e2').click();
     await page.keyboard.press('ArrowUp');
     await expect(chessGame.square(page, 'e3')).toBeFocused();
