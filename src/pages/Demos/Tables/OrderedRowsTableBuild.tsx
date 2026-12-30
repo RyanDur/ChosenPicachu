@@ -4,12 +4,12 @@ import {useControls} from '../readerSettings/useControls';
 import {worldBuild} from './world';
 import {OrderedRowsTable} from './builds/OrderedRowsTable';
 import {orderedRowsFrame} from './builds/OrderedRowsTable/vanilla';
-import {ReadyFrameGate, FrameHeardProvider, FrameSourceContext, PendingFrameGate} from './frame';
+import {
+  ReadyFrameGate, FrameHeardProvider, FrameSourceContext, PendingFrameGate, ReaderChoicesContext, useAddressedChoices
+} from './frame';
 import {TableFrame} from './frame/TableFrame';
 import {orderedBy} from './ordering';
 import {rowOrder} from './rowOrder';
-import {ReaderChoicesContext} from './readerChoicesContext';
-import {useAddressedChoices} from './useAddressedChoices';
 import {useOrderedBy, useRowOrder} from './keptArrangement';
 
 export const OrderedRowsTableBuild: FC<PropsWithChildren> = ({children}) => {

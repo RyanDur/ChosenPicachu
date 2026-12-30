@@ -46,7 +46,7 @@ import choicesMessagePath from '../readerChoices/choicesMessage.ts?path';
 import choicesAppliedPath from '../readerChoices/choicesAppliedMessage.ts?path';
 import columnsMovedPath from '../columnOrder/columnsMovedMessage.ts?path';
 import tableFramePath from '../frame/TableFrame/TableFrame.tsx?path';
-import addressedChoicesPath from '../useAddressedChoices.ts?path';
+import addressedChoicesPath from '../frame/useAddressedChoices.ts?path';
 import frameColumnsSource from '../frame/vanilla/tableBehavior/columns.ts?sample';
 import framedColumnsSource from '../frame/vanilla/framedColumns.ts?sample';
 import frameHtml from '../builds/ArrangedColumnsTable/vanilla/arranged-columns-table.html?sample';

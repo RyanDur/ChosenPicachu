@@ -7,3 +7,6 @@ export {useFrameHeard} from './useFrameHeard';
 export type {FrameHeard} from './frameHeard';
 export {frameHeard} from './frameHeard';
 export {frameHeardChange} from './frameHeardChange';
+export {ReaderChoicesContext} from './readerChoicesContext';
+export {useAddressedChoices} from './useAddressedChoices';
+export {useReaderChoices} from './useReaderChoices';

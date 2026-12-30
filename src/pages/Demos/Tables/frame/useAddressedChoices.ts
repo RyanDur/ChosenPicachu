@@ -1,9 +1,9 @@
 import {useMemo} from 'react';
 import {Maybe, some} from '@ryandur/sand';
-import {useControls} from '../readerSettings/useControls';
-import {ReaderChoices} from './readerChoices';
-import {columnOrder} from './columnOrder';
-import {useColumnOrder} from './keptArrangement';
+import {useControls} from '../../readerSettings/useControls';
+import {ReaderChoices} from '../readerChoices';
+import {columnOrder} from '../columnOrder';
+import {useColumnOrder} from '../keptArrangement';
 
 export const useAddressedChoices = (): Maybe<ReaderChoices> => {
   const {widths, numbers} = useControls();
