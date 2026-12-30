@@ -5,7 +5,7 @@ import {bodyLines, http, HTTPError, jsonText} from '@transport';
 import {Clock} from '@components/chess/clock';
 import {Side} from '@components/chess';
 import {bearing} from '../bearing';
-import {SentChallengeChange, sentChallengeChange} from './sentChallengeChange';
+import {ChallengeAttemptChange, challengeAttemptChange} from './challengeAttemptChange';
 import {lichessClock} from '../clocks';
 import {StartFailure} from '../onlineGame';
 import {PlayerRequest} from '../playerRequest';
@@ -30,14 +30,14 @@ type ChallengeRequest = PlayerRequest & {
   readonly clock?: Clock;
 };
 
-type SentChallenge = {readonly id: Maybe<string>; readonly isAnswered: boolean; readonly isOver: boolean};
+type ChallengeAttempt = {readonly id: Maybe<string>; readonly isAnswered: boolean; readonly isOver: boolean};
 
-const initial: SentChallenge = {id: nothing(), isAnswered: false, isOver: false};
+const initial: ChallengeAttempt = {id: nothing(), isAnswered: false, isOver: false};
 
-const reduce = reducers.from<SentChallenge, SentChallengeChange>({
-  identified: (sentChallenge, {id}): SentChallenge => ({...sentChallenge, id: some(id)}),
-  answered: (sentChallenge): SentChallenge => ({...sentChallenge, isAnswered: true}),
-  ended: (sentChallenge): SentChallenge => ({...sentChallenge, isOver: true})
+const reduce = reducers.from<ChallengeAttempt, ChallengeAttemptChange>({
+  identified: (attempt, {id}): ChallengeAttempt => ({...attempt, id: some(id)}),
+  answered: (attempt): ChallengeAttempt => ({...attempt, isAnswered: true}),
+  ended: (attempt): ChallengeAttempt => ({...attempt, isOver: true})
 });
 
 const sent = schema.object({required: {id: schema.string}});
@@ -67,16 +67,16 @@ const send = (
   {lichessRequests, lichess, token, friend, isListed, side, clock}: ChallengeRequest,
   tell: (news: ChallengeNews) => void
 ): () => void => {
-  const sentChallenge = store<SentChallenge, SentChallengeChange>({slice: {initial, reduce}});
+  const attempt = store<ChallengeAttempt, ChallengeAttemptChange>({slice: {initial, reduce}});
   const connection = new AbortController();
 
   const letsGo = (): void => {
-    sentChallenge.dispatch(sentChallengeChange.ended());
+    attempt.dispatch(challengeAttemptChange.ended());
     connection.abort();
   };
 
   const ends = (news: ChallengeNews): void => {
-    if (sentChallenge.state.isOver) return;
+    if (attempt.state.isOver) return;
     letsGo();
     tell(news);
   };
@@ -84,18 +84,18 @@ const send = (
   // Lichess makes the challenge only once its answer starts, so one never answered was never sent
   const waitsForTheAnswer = (): void => {
     setTimeout(() => {
-      if (not(sentChallenge.state.isAnswered)) connection.abort();
+      if (not(attempt.state.isAnswered)) connection.abort();
     }, patience.whenStaying);
   };
 
-  const isAnswered = (): void => sentChallenge.dispatch(sentChallengeChange.answered());
+  const isAnswered = (): void => attempt.dispatch(challengeAttemptChange.answered());
 
   const hears = (line: string): void => {
     jsonText.readBy(sent)(line).map(({id}) => {
-      sentChallenge.dispatch(sentChallengeChange.identified({id}));
+      attempt.dispatch(challengeAttemptChange.identified({id}));
       tell({type: 'waiting', id});
     });
-    sentChallenge.state.id.and(jsonText.readBy(answered)(line))
+    attempt.state.id.and(jsonText.readBy(answered)(line))
       .map(([id, {done}]) => ends(done === 'accepted' ? {type: done, id} : {type: done}));
   };
 
