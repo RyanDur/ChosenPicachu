@@ -42,7 +42,7 @@ test('on the keyboard part, an item pulled by its letter stays, one let go on th
     const carried = await list.carry('A', 'C');
     await expect(list.items).toHaveText(['B', 'C', 'A']);
 
-    await carried.letGoAwayFromList();
+    await carried.letGoOutside();
 
     await expect(list.items).toHaveText(['A', 'B', 'C']);
     await expect.soft(list.heard).toHaveText('A went back to 1 of 3');
@@ -56,7 +56,7 @@ test('on the keyboard part, an item pulled by its letter stays, one let go on th
     await carried.carryBackAcross('B');
     await expect(list.heard).toHaveText('A moved to 1 of 3');
 
-    await carried.letGoAwayFromList();
+    await carried.letGoOutside();
 
     await expect(list.items).toHaveText(['A', 'B', 'C']);
     await expect.soft(list.heard).toHaveText('A moved to 1 of 3');

@@ -49,7 +49,7 @@ export const usersTable = {
   titled: (name: string): HTMLElement => screen.getByRole('table', {name}),
 
   addNewUser: (): HTMLElement => screen.getByRole('link', {name: 'Add New User'}),
-  startNewUser: (): Promise<void> => userEvent.click(screen.getByRole('link', {name: 'Add New User'})),
+  startNew: (): Promise<void> => userEvent.click(screen.getByRole('link', {name: 'Add New User'})),
   addNewUserIfAny: (): HTMLElement | null => screen.queryByRole('link', {name: 'Add New User'}),
 
   worksFromHomeColumn: (): string[] => rows().map(worksFromHome),

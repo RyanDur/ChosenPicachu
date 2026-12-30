@@ -51,10 +51,10 @@ export const bannerPlacementExhibit = {
   find: exhibitRegion,
   place,
   saves: (): Promise<void> => pressesInWindow('Save'),
-  dismissesBanner: (news: string): Promise<void> => pressesInWindow(`dismiss ${news}`),
+  dismissesNews: (news: string): Promise<void> => pressesInWindow(`dismiss ${news}`),
   save,
   dismissalOf,
-  dismissesBannerByKeyboard: async (news: string): Promise<void> => {
+  dismissesNewsByKeyboard: async (news: string): Promise<void> => {
     (await dismissalOf(news)).focus();
     await userEvent.keyboard('{Enter}');
   },
@@ -88,7 +88,7 @@ export const bannerPlacementExhibit = {
   pressedTimings: async (): Promise<string[]> => within(await timingGroup())
     .queryAllByRole('button', {pressed: true}).map(({textContent}) => textContent ?? ''),
   itsRoomOpens: async (named: Timing): Promise<void> => userEvent.click(await timing(named)),
-  bannerStatus: async (): Promise<HTMLElement> =>
+  status: async (): Promise<HTMLElement> =>
     within(await exhibitRegion()).getByRole('status', {name: 'what the banner did'}),
   paragraphs: async (): Promise<string[]> => within(await exhibitRegion()).getAllByRole('paragraph')
     .map(({textContent}) => (textContent ?? '').replace(/\s+/g, ' ').trim()),

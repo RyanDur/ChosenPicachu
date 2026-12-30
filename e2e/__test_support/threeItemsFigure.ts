@@ -12,7 +12,7 @@ import {middleOf} from './middleOf';
 
 type HoveringItem = {
   readonly carryBack: () => Promise<void>;
-  readonly letGoBesideItems: () => Promise<void>;
+  readonly letGoInPadding: () => Promise<void>;
   readonly letGo: () => Promise<void>;
 };
 
@@ -48,7 +48,7 @@ export const threeItemsFigure = (page: Page, name: ExhibitName) => {
         pointer = stoppedAt;
         if (not(orderChanged)) throw new Error(`the carry back never traded: still ${orderBefore}`);
       },
-      letGoBesideItems: async (): Promise<void> => {
+      letGoInPadding: async (): Promise<void> => {
         const list = await boxOf(itemList, 'the list never stood');
         const last = await boxOf(lastItem, 'the last item never stood');
         const paddingPoint = {x: (last.x + last.width + list.x + list.width) / 2, y: last.y + last.height / 2};

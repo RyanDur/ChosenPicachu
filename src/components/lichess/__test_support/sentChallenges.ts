@@ -33,7 +33,7 @@ const written = ({
 // lila's EventStream.scala adds `compat` to a challenge that comes now, and not to one that was waiting already
 const waiting = (sent: ChallengeFields = {}): Line => ({type: 'challenge', challenge: written(sent)});
 
-const anonymousChallenge = (): Line =>
+const anonymous = (): Line =>
   ({type: 'challenge', challenge: {...written({}), challenger: null}});
 
 const arriving = (sent: ChallengeFields = {}): Line => ({...waiting(sent), compat: {bot: false, board: true}});
@@ -57,6 +57,6 @@ const acceptsAt = (lichess: string) => heldAnswers.at(`${lichess}/api/challenge/
 const declinesAt = (lichess: string) => heldAnswers.at(`${lichess}/api/challenge/:id/decline`, 'id');
 
 export const sentChallenges = {
-  waiting, anonymousChallenge, arriving, canceled, declined, gameStarts, streamsAt, refuses,
+  waiting, anonymous, arriving, canceled, declined, gameStarts, streamsAt, refuses,
   acceptsAt, declinesAt
 };

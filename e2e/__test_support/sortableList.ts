@@ -14,7 +14,7 @@ type CarriedItem = {
   readonly carryBackAcross: (neighbor: string) => Promise<void>;
   readonly drop: () => Promise<void>;
   readonly letGoInGap: () => Promise<void>;
-  readonly letGoAwayFromList: () => Promise<void>;
+  readonly letGoOutside: () => Promise<void>;
 };
 
 type PressedItem = {
@@ -122,7 +122,7 @@ export const sortableList = (page: Page) => {
             [0, 1, 0, 1, 0, 1, 0, 1].map(nudge => ({x: gap.x, y: gap.y + nudge})));
           await letGoAndAwaitDragEnd();
         },
-        letGoAwayFromList: async (): Promise<void> => {
+        letGoOutside: async (): Promise<void> => {
           const box = await boxOf(list, 'the list never stood');
           const listBottom = box.y + box.height;
           const roomAbove = box.y;

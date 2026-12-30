@@ -75,7 +75,7 @@ describe('a challenge waiting for the player', () => {
   test('should be from another player when they have no account', async () => {
     const {stream} = await opens();
 
-    stream.sends(sentChallenges.anonymousChallenge());
+    stream.sends(sentChallenges.anonymous());
 
     expect(await waitingChallengeList.names()).toEqual(['Another player challenges you']);
   });

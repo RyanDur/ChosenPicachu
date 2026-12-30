@@ -12,6 +12,6 @@ export const contextTriggersExhibit = (page: Page) => {
     wears: (trigger: TriggerLabel): Promise<void> => wears.choose(trigger),
     chosen: (): Promise<string> => wears.chosen(),
     takesPressAtOverlap: (pressed: OverlappedBox) => (): Promise<boolean> =>
-      drawingOverlap.takesPressAtOverlap(drawing, pressed)
+      drawingOverlap.listOrCardTakesPress(drawing, pressed)
   };
 };

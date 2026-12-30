@@ -60,6 +60,6 @@ describe('part 9’s table', () => {
     render(<TestApp at="/" feed={feed}><LiveMarket><WidenedColumnsTable/></LiveMarket></TestApp>);
     await standInFeed.waitsForSubscriber(feed);
 
-    expect(widenedColumnsTable.columnsWithoutResizeHandle()).toEqual([]);
+    expect(widenedColumnsTable.withoutResizeHandle()).toEqual([]);
   });
 });

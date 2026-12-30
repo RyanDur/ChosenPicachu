@@ -56,33 +56,33 @@ test.describe('a move in words', () => {
   test('a player who presses a move they are already reading in words goes on reading it', async ({page}) => {
     await opensAfterKnightMove(page);
     await chessGame.moveScored(page, 'knight to f3').hover();
-    await expect(chessGame.wordsInGame(page, inWords)).toBeVisible();
+    await expect(chessGame.words(page, inWords)).toBeVisible();
 
     await chessGame.moveScored(page, 'knight to f3').click();
 
-    await expect(chessGame.wordsInGame(page, inWords)).toBeVisible();
+    await expect(chessGame.words(page, inWords)).toBeVisible();
   });
 
   test('a player who reaches a move with the keyboard reads it in words, and Escape puts them away', async ({page}) => {
     await opensAfterKnightMove(page);
     await chessGame.offerOfMenu(page).focus();
     await tabKey.press(page);
-    await expect(chessGame.wordsInGame(page, inWords)).toBeVisible();
+    await expect(chessGame.words(page, inWords)).toBeVisible();
 
     await page.keyboard.press('Escape');
 
-    await expect(chessGame.wordsInGame(page, inWords)).toBeHidden();
+    await expect(chessGame.words(page, inWords)).toBeHidden();
     await expect(chessGame.moveScored(page, 'knight to f3')).toBeFocused();
   });
 
   test('a player who taps a move on a phone reads it in words until they tap elsewhere', {tag: ['@iPhone', '@webkit']}, async ({page}) => {
     await opensAfterKnightMove(page);
     await chessGame.moveScored(page, 'knight to f3').tap();
-    await expect(chessGame.wordsInGame(page, inWords)).toBeVisible();
+    await expect(chessGame.words(page, inWords)).toBeVisible();
 
     await chessGame.movesHeading(page).tap();
 
-    await expect(chessGame.wordsInGame(page, inWords)).toBeHidden();
+    await expect(chessGame.words(page, inWords)).toBeHidden();
   });
 
   test('the Game menu stays open while the mouse crosses a move', async ({page}) => {
@@ -94,7 +94,7 @@ test.describe('a move in words', () => {
     await page.mouse.move(x + width / 2, y + height / 2);
     await page.clock.runFor(1000);
 
-    await expect(chessGame.wordsInGame(page, inWords)).toBeHidden();
+    await expect(chessGame.words(page, inWords)).toBeHidden();
     await expect(chessGame.menu(page)).toBeVisible();
   });
 });

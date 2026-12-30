@@ -12,7 +12,7 @@ const card = async (at: number, listed?: BoardsListed): Promise<HTMLElement> =>
 
 const shown = (): Promise<HTMLElement> => screen.findByRole('group', named);
 
-const computerGameQuestion = (): Promise<HTMLElement> =>
+const forComputerGame = (): Promise<HTMLElement> =>
   screen.findByRole('group', {name: 'Remove this game from this browser? It stays open on Lichess.'});
 
 const asker = async (at: number, listed?: BoardsListed): Promise<HTMLElement> =>
@@ -37,7 +37,7 @@ const removesIt = async (): Promise<void> => userEvent.click(await removeButton(
 
 const removesComputerGame = async (): Promise<void> => {
   await asksAbout(0, 'Your boards');
-  await userEvent.click(within(await computerGameQuestion()).getByRole('button', {name: 'Remove'}));
+  await userEvent.click(within(await forComputerGame()).getByRole('button', {name: 'Remove'}));
 };
 
 const removesFirst = async (): Promise<void> => {
@@ -48,7 +48,7 @@ const removesFirst = async (): Promise<void> => {
 const refusalSaid = (): HTMLElement => screen.getByText(refusal);
 
 export const removalQuestion = {
-  shown, computerGameQuestion,
+  shown, forComputerGame,
   asker, keepButton, removeButton, asksAbout, askedOn, leavesWayInto, keepsIt,
   removesIt, removesFirst, removesComputerGame,
   refusal, refusalSaid

@@ -26,5 +26,5 @@ test('once a bigger number arrives, the help button is drawn over the end of the
 
   await banner.stepsTo('3 · A bigger number arrives');
 
-  await expect.poll(banner.takesPressAtBannersEnd('the help button')).toBe(true);
+  await expect.poll(banner.takesPressAtDismiss('the help button')).toBe(true);
 });

@@ -19,7 +19,7 @@ test('a list that makes room as we hover keeps the room it made, whether the ite
     const held = await list.holdAcross('A', 'C');
     await expect(list.order).toHaveText(['B', 'C', 'A']);
 
-    await held.letGoBesideItems();
+    await held.letGoInPadding();
 
     await expect(list.eventsSent).toContainText('drop on the list → dragend');
     await expect(list.order).toHaveText(['B', 'C', 'A']);

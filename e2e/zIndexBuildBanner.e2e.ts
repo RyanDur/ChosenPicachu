@@ -71,7 +71,7 @@ test('with the side set for a reader who asks for less motion, the exhibit says 
   await page.goto(`${address}?demos-banner-from=left`);
   await siteFrame(page).hydrated();
 
-  await expect(exhibit.bannerStatus).toHaveText(
+  await expect(exhibit.status).toHaveText(
     'The banner opens in the middle of the window, and stays until we press ×.', {useInnerText: true});
 });
 
@@ -96,7 +96,7 @@ test('with four banners up and “below” chosen, closing the first and pressin
   await page.goto(`${address}?demos-banner-goes=down`);
   await siteFrame(page).hydrated();
   for (const _ of [1, 2, 3, 4]) await exhibit.saves();
-  await exhibit.dismissesBanner('Saved.');
+  await exhibit.dismissesNews('Saved.');
 
   await exhibit.saves();
 
@@ -109,7 +109,7 @@ test('a reader who closes one banner with the mouse and the next with Enter sees
   await page.goto(`${address}?demos-banner-goes=down`);
   await siteFrame(page).hydrated();
   for (const _ of [1, 2, 3]) await exhibit.saves();
-  await exhibit.dismissesBanner('Saved.');
+  await exhibit.dismissesNews('Saved.');
   await expect(exhibit.dismissOf('Copied.')).toBeFocused();
 
   await page.keyboard.press('Enter');
@@ -127,7 +127,7 @@ test('closing the last banner with the mouse leaves the page where the reader sc
   const scrolled = await documentScroll.y(page);
   expect(scrolled).toBeGreaterThan(0);
 
-  await exhibit.dismissesBanner('Saved.');
+  await exhibit.dismissesNews('Saved.');
 
   await expect(exhibit.news).toHaveCount(0);
   await paintWait.twoFrames(page);
@@ -170,7 +170,7 @@ test('with two banners up, a press in the gap between them reaches the button be
   await exhibit.saves();
   await exhibit.saves();
 
-  await exhibit.pressesToRightThroughBannerGap();
+  await exhibit.pressesToRightThroughGap();
 
   await expect(exhibit.toRightButton).toHaveAttribute('aria-pressed', 'true');
 });

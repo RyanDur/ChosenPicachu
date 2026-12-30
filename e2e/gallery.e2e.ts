@@ -202,8 +202,8 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
   });
 
   test('has nothing to scroll to sideways on a piece whose picture is partly here', async ({page}) => {
-    const {opensPieceWithStalledPicture, loadingSign} = piecePage(page);
-    await opensPieceWithStalledPicture();
+    const {opensWithStalledPicture, loadingSign} = piecePage(page);
+    await opensWithStalledPicture();
     await expect(loadingSign).toBeVisible();
 
     expect(await documentScroll.leftBeside(page)).toBe(0);

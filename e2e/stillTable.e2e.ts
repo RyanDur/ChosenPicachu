@@ -12,13 +12,13 @@ test('a reader of the still table in Vanilla meets the frame once it has applied
   const assembly = await vanilla.assemblyHeld();
   await page.goto('demos/tables/the-still-table/?demos-world=vanilla&demos-numbers=set-2');
   await siteFrame(page).hydrated();
-  await expect(vanilla.pageTable).toBeVisible();
+  await expect(vanilla.inPage).toBeVisible();
 
   assembly.letGo();
 
   await expect(vanilla.thisHour).toHaveText(secondSet);
   await expect(vanilla.shown).toBeVisible();
-  await expect(vanilla.pageTable).toHaveCount(0);
+  await expect(vanilla.inPage).toHaveCount(0);
 });
 
 test('a reader of the still table in Vanilla keeps the numbers and the pressed cell they chose when another window tells the frame other choices, and when they reload the frame, with no wait to run out', async ({page}) => {
@@ -42,7 +42,7 @@ test('a reader of the still table in Vanilla keeps the numbers and the pressed c
     await vanilla.reloadsFrame();
 
     await expect(vanilla.thisHour).toHaveText(secondSet);
-    await expect(vanilla.pageTable).toHaveCount(0);
+    await expect(vanilla.inPage).toHaveCount(0);
     await expect(vanilla.screenReaderLine).toHaveText(vwapInSecondSet);
     await vanilla.section.focus();
     await page.keyboard.press('Tab');

@@ -130,7 +130,7 @@ export const standInGames = {
   listsOneGoing,
   listsNoneGoing,
   listsOneResigned,
-  answersForFinishedGames: (page: Page): Promise<unknown> =>
+  answersForFinished: (page: Page): Promise<unknown> =>
     page.waitForResponse(answer => answer.url().includes(finishedGames) && not(isAboutOneFriend(answer.url()))),
   address: `games/?games-board=${firstGame}#chess-game`,
   opensFor: async (context: BrowserContext, {side = 'white', opponent = 'computer', minutes}: OpenedGame = {}) => {

@@ -77,7 +77,7 @@ export const stillTables = {
       ...still,
       reloadsFrame: (): Promise<void> =>
         shownAfter(still.shown, frameDocument(still.shown).reloadUntilChoicesArrive()),
-      pageTable: tableIn(page),
+      inPage: tableIn(page),
       assemblyHeld: async (): Promise<{letGo: () => void}> => {
         const held = Promise.withResolvers<void>();
         await page.route(stillTableAssemblyScript, async route => {

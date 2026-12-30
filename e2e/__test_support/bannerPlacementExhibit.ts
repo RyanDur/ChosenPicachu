@@ -29,7 +29,7 @@ export const bannerPlacementExhibit = (page: Page) => {
       return shown.length > 1 && shown.slice(1).every(({x}, index) => x >= shown[index].x + shown[index].width);
     },
     goes: (named: string): Promise<void> => directions.getByRole('button', {name: named, exact: true}).click(),
-    dismissesBanner: (words: string): Promise<void> => dismissOf(words).click(),
+    dismissesNews: (words: string): Promise<void> => dismissOf(words).click(),
     dismissOf,
     wheelsPageDown: async (): Promise<void> => {
       await browserWindow.pointsInsideEdgeOf(page, exhibit);
@@ -43,14 +43,14 @@ export const bannerPlacementExhibit = (page: Page) => {
       await save.focus();
       await page.keyboard.press('Tab');
     },
-    bannerStatus: exhibit.getByRole('status', {name: 'what the banner did', exact: true}),
+    status: exhibit.getByRole('status', {name: 'what the banner did', exact: true}),
     saves: async (): Promise<void> => {
       await exhibit.scrollIntoViewIfNeeded();
       await save.click();
     },
     pressesLittlePage: (): Promise<void> =>
       exhibit.getByRole('region', {name: 'The banner’s little page', exact: true}).click({position: {x: 4, y: 4}}),
-    pressesToRightThroughBannerGap: async (): Promise<void> => {
+    pressesToRightThroughGap: async (): Promise<void> => {
       await news.nth(1).waitFor();
       const [first, second] = await boxesOf(news);
       const gap = {

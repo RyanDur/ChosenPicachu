@@ -100,7 +100,7 @@ test('a signed-in player challenges a friend to a game of chess, plays and talks
 
   await test.step('finds it once, not twice, after a reload once Lichess lists it', async () => {
     await standInGames.listsOneResigned(context);
-    const answered = standInGames.answersForFinishedGames(page);
+    const answered = standInGames.answersForFinished(page);
     await page.reload();
     await answered;
 

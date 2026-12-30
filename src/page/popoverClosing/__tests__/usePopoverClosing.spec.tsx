@@ -44,8 +44,8 @@ describe('a popover that closes on Back and past a phone', () => {
 
     page.goesThroughHistoryTo('/');
 
-    await waitFor(() => expect(closingPopovers.detachedPopoverClosingsStatus()).toHaveTextContent('1'));
-    expect(closingPopovers.detachedPopoverStatus()).toHaveTextContent('settled');
+    await waitFor(() => expect(closingPopovers.detachedCount()).toHaveTextContent('1'));
+    expect(closingPopovers.detachedStatus()).toHaveTextContent('settled');
   });
 
   test('should still close on Back once a popover inside it has closed', async () => {
@@ -68,6 +68,6 @@ describe('a popover that closes on Back and past a phone', () => {
     page.goesThroughHistoryTo('/');
 
     await waitFor(() => expect(closingPopovers.isKeptPopoverOpen()).toBe(false));
-    expect(closingPopovers.refusedClosingsStatus()).toHaveTextContent('0');
+    expect(closingPopovers.refusedCount()).toHaveTextContent('0');
   });
 });

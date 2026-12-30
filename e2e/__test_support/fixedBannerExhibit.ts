@@ -18,7 +18,7 @@ export const fixedBannerExhibit = (page: Page) => {
     stepsTo: (step: BannerStep): Promise<void> => steps.choose(step),
     takesPressAtCardTwoOverlap: (pressed: LittlePageBox) => (): Promise<boolean> =>
       drawingOverlap.takesPressAtSharedPoint(drawn[pressed], [banner, cardTwo], littlePage),
-    takesPressAtBannersEnd: (pressed: LittlePageBox) => (): Promise<boolean> =>
+    takesPressAtDismiss: (pressed: LittlePageBox) => (): Promise<boolean> =>
       drawingOverlap.takesPressAtSharedPoint(drawn[pressed], [dismiss], littlePage)
   };
 };
