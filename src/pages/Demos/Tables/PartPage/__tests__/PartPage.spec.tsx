@@ -86,7 +86,7 @@ describe('the tables tab’s parts, each on its own page', () => {
 
     expect(await appAddress.movedOnFrom(demosAt('tables'))).toBe(needPage);
     expect(await tablesTab.place()).toBeVisible();
-    expect(tablesTab.whatTheTraderToldShown()).toBeVisible();
+    expect(tablesTab.traderNeedSection()).toBeVisible();
   });
 
   test('the need’s page should show no table, only the need', async () => {
@@ -236,7 +236,7 @@ describe('the tables tab’s parts, each on its own page', () => {
 
     expect(aggregations.shown()).not.toBeInTheDocument();
     expect(tablesTab.titleShown(unanswered)).toBeVisible();
-    expect(tablesTab.whatTheTraderToldShown()).not.toBeInTheDocument();
+    expect(tablesTab.traderNeedSection()).not.toBeInTheDocument();
     expect(tablesTab.titleShown('Slice the design into stories')).not.toBeInTheDocument();
   });
 

@@ -243,7 +243,7 @@ export const dragSortTable = (page: Page, holder: Locator | FrameLocator) => {
       await siteFrame(page).hydrated();
       await dragReadings.moveReport.listenTo(holder.getByRole('status', {name: 'move report'}));
     },
-    whatTheMoveReportSaid: (): Promise<unknown[]> =>
+    saidMoveReports: (): Promise<unknown[]> =>
       dragReadings.moveReport.said(holder.getByRole('status', {name: 'move report'})),
     opensTheSortMenu: async (column: string): Promise<void> => {
       await holder.getByRole('button', {name: `sort ${column}`}).click();

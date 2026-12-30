@@ -18,7 +18,7 @@ for (const stage of tableWorlds.stages) {
 
       await expect.poll(trades.columnOrder).toEqual(columnsAsDealt);
       await trades.moveColumnByKey('trades', 'ArrowRight');
-      await expect.poll(trades.whatTheMoveReportSaid).toEqual(['trades moved to column 3 of 7']);
+      await expect.poll(trades.saidMoveReports).toEqual(['trades moved to column 3 of 7']);
     });
 
     await test.step('a row is carried home', async () => {
@@ -30,7 +30,7 @@ for (const stage of tableWorlds.stages) {
 
       await expect.poll(trades.rowOrder).toEqual(lookbacksAsDealt);
       await trades.moveRowByKey(1, 'ArrowDown');
-      await expect.poll(trades.whatTheMoveReportSaid).toEqual(['this minute moved to 2 of 5']);
+      await expect.poll(trades.saidMoveReports).toEqual(['this minute moved to 2 of 5']);
     });
   });
 }
