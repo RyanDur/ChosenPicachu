@@ -11,7 +11,7 @@ import {dragSortBook} from '../partPages';
 import {CarriedLetterNote} from '../CarriedLetterNote';
 import {KeyboardNote} from '../KeyboardNote';
 import {ThreeItemsFigure} from '../threeItems/ThreeItemsFigure';
-import {ThreeItemsProvider} from '../threeItems/threeItemsStore';
+import {ThreeItemsProvider} from '../threeItems/threeItemsState';
 import {ThreeItemsBehavior, ThreeItemsBehaviorContext} from '../threeItems/threeItemsBehavior';
 import {threeItems} from '../threeItems';
 import {ChoiceExplanation} from '../choiceExplanation';
