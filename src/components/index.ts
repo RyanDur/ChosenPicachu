@@ -5,4 +5,4 @@ export type {PropsWithClassName} from './propsWithClassName';
 export {hydration} from './hydration';
 export {HydrationContext} from './hydrationContext';
 export {useHydration} from './useHydration';
-export {useShownOnApproach} from './useShownOnApproach';
+export {useApproachPopover} from './useApproachPopover';

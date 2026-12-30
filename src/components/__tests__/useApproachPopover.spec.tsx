@@ -1,11 +1,11 @@
 import {render} from '@testing-library/react';
 import {FC} from 'react';
-import {useShownOnApproach} from '@components';
+import {useApproachPopover} from '@components';
 import {heldClock} from '@__test_support/heldClock';
 import {moveToHear} from '../__test_support/moveToHear';
 
 const Explained: FC<{autoFocus?: boolean}> = ({autoFocus}) => {
-  const {opener, shown} = useShownOnApproach();
+  const {opener, shown} = useApproachPopover();
   return <>
     <p><button {...opener} type="button" autoFocus={autoFocus}>Nf3</button></p>
     <p {...shown}>{moveToHear.inWords}</p>

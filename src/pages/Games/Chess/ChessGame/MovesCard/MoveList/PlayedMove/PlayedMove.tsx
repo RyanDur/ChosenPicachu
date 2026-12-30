@@ -1,6 +1,6 @@
 import {ButtonHTMLAttributes, FC, PropsWithChildren} from 'react';
 import {is, maybe} from '@ryandur/sand';
-import {classes, useShownOnApproach} from '@components';
+import {classes, useApproachPopover} from '@components';
 import {useChessGame} from '../../../../game';
 import './PlayedMove.css';
 
@@ -8,7 +8,7 @@ type Props = Pick<ButtonHTMLAttributes<HTMLButtonElement>,
   'aria-current' | 'aria-label' | 'autoFocus' | 'onClick' | 'onKeyDown' | 'tabIndex' | 'title'>;
 
 export const PlayedMove: FC<PropsWithChildren<Props>> = ({title, onClick, ...button}) => {
-  const {opener, shown} = useShownOnApproach();
+  const {opener, shown} = useApproachPopover();
   const marked = useChessGame().reading.hasEnded() && is(button['aria-current']);
   return <>
     <button {...button} {...opener} type="button"

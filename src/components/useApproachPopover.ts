@@ -6,19 +6,19 @@ import {unions} from '@components/unions';
 import {usePopoverClosing} from '@page/popoverClosing';
 import {approach} from './approach';
 
-type Opener = Required<Pick<HTMLAttributes<HTMLElement>,
+type OpenerProps = Required<Pick<HTMLAttributes<HTMLElement>,
   'onPointerEnter' | 'onPointerLeave' | 'onFocus' | 'onBlur' | 'onClick'>> & {readonly style: CSSProperties};
 
-type Shown = Required<Pick<HTMLAttributes<HTMLElement>, 'id' | 'popover' | 'onBeforeToggle' | 'onToggle'>>
+type PopoverProps = Required<Pick<HTMLAttributes<HTMLElement>, 'id' | 'popover' | 'onBeforeToggle' | 'onToggle'>>
   & {readonly style: CSSProperties; readonly ref: RefCallback<HTMLElement>};
 
-type ShownOnApproach = {readonly opener: Opener; readonly shown: Shown};
+type ApproachPopover = {readonly opener: OpenerProps; readonly shown: PopoverProps};
 
-type StopsShowing = (() => void) | undefined;
+type Cleanup = (() => void) | undefined;
 
 const millisecondsTheMouseRests = 120;
 
-export const useShownOnApproach = (): ShownOnApproach => {
+export const useApproachPopover = (): ApproachPopover => {
   const anchor = `--approached-${useId().replace(/[^a-zA-Z0-9-]/g, '')}`;
   const [popover, setPopover] = useState<HTMLElement | null>(null);
   const [approached, dispatch] = useReducer(approach.reduce, approach.initial);
@@ -30,12 +30,12 @@ export const useShownOnApproach = (): ShownOnApproach => {
   useLayoutEffect(() => {
     if (popover) {
       return unions.caseOf(approached, {
-        away: (): StopsShowing => undefined,
-        mouseResting: (): StopsShowing => {
+        away: (): Cleanup => undefined,
+        mouseResting: (): Cleanup => {
           const intent = setTimeout(() => popover.togglePopover(true), millisecondsTheMouseRests);
           return () => clearTimeout(intent);
         },
-        focusedOrPressed: (): StopsShowing => {
+        focusedOrPressed: (): Cleanup => {
           popover.togglePopover(true);
           return undefined;
         }
