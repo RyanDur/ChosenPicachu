@@ -17,16 +17,15 @@ import panelSource from './MeasuredPanel/MeasuredPanel.tsx?sample';
 import plainFoldSource from './plainFoldScript.ts?sample';
 import accordionsCss from './Accordions.css?sample';
 import oldWayMotionCss from './OldWayMotion.css?sample';
-import {AccordionBuild} from './accordionBuild';
 import '../Passages.css';
 import './PartDepth.css';
 
 const sharedOpenFolds = (source: Sample): Line[] =>
   lines.fromTheExhibit(carve.elided(carve.between(source, 'const [open, dispatch] = useReducer(', '</OpenFoldsContext.Provider>;'), '<section', '</OpenFoldsContext.Provider>;', '{/* …the folds */}'));
 
-const measuredBuilds: Record<FoldType, AccordionBuild> = {
-  inclusive: {Accordion: InclusiveMeasuredAccordion, sample: sharedOpenFolds(inclusiveMeasuredAccordionSource)},
-  exclusive: {Accordion: ExclusiveMeasuredAccordion, sample: sharedOpenFolds(exclusiveMeasuredAccordionSource)}
+const openFoldsSamples: Record<FoldType, Line[]> = {
+  inclusive: sharedOpenFolds(inclusiveMeasuredAccordionSource),
+  exclusive: sharedOpenFolds(exclusiveMeasuredAccordionSource)
 };
 
 const exhibitNames: Record<FoldType, string> = {
@@ -42,7 +41,6 @@ const foldMeasuredByScript: Fold[] = [{
 export const MeasuredHeightPart: FC = () => {
   const {foldType, foldMotion} = useControls();
   const input = foldInput.of(foldType);
-  const {Accordion: Measured, sample} = measuredBuilds[foldType];
   return <>
     <Exhibit name="A fold measured by script">
       <p className="paragraph field">It is one fold, and its text is uncovered from the top down. Press the bar. With
@@ -105,7 +103,9 @@ export const MeasuredHeightPart: FC = () => {
             the measuring runs in two steps React takes before the browser paints: the first pins where the motion
             starts, and the second sets where it ends.</p>
           <Exhibit name={exhibitNames[foldType]}>
-            <Measured className={foldMotion} folds={dealtFolds.measured[foldType]}/>
+            {foldType === 'exclusive'
+              ? <ExclusiveMeasuredAccordion className={foldMotion} folds={dealtFolds.measured.exclusive}/>
+              : <InclusiveMeasuredAccordion className={foldMotion} folds={dealtFolds.measured.inclusive}/>}
             <p className="paragraph"><strong className="bold">Script:</strong> A few lines measure each fold’s
               height.</p>
           </Exhibit>
@@ -121,7 +121,7 @@ export const MeasuredHeightPart: FC = () => {
                 z-index part <ZIndexPartLink
                 part="why-the-popover-wins"/>, and context in <ZIndexPartLink part="lets-build-this-feature"/>.</p>
               <Snippet label="TS" lines={lines.fromTheExhibit([
-                ...sample, lines.blank,
+                ...openFoldsSamples[foldType], lines.blank,
                 ...carve.unit(foldRulesSource, 'export const foldRules')
               ])}/>
             </li>

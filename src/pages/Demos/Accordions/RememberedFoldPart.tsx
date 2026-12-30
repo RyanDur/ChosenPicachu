@@ -30,7 +30,6 @@ import oldWayMotionCss from './OldWayMotion.css?sample';
 import placementCss from '../../../styles/placement.css?sample';
 import surfaceCss from '../../../styles/surface.css?sample';
 import timingCss from '../../../styles/timing.css?sample';
-import {AccordionBuild} from './accordionBuild';
 import '../Passages.css';
 import './PartDepth.css';
 
@@ -51,9 +50,9 @@ const plainFolds: Record<FoldType, Line[]> = {
   exclusive: foldOf('radio', 'type="radio" name="group"')
 };
 
-const knownHeightBuilds: Record<FoldType, AccordionBuild> = {
-  inclusive: {Accordion: InclusiveAccordion, sample: lines.fromTheExhibit(carve.between(inclusiveAccordionSource, '<li key={heading} className="fold">', '</li>'))},
-  exclusive: {Accordion: ExclusiveAccordion, sample: lines.fromTheExhibit(carve.between(exclusiveAccordionSource, '<li className="fold" key={heading}>', '</li>'))}
+const foldSamples: Record<FoldType, Line[]> = {
+  inclusive: lines.fromTheExhibit(carve.between(inclusiveAccordionSource, '<li key={heading} className="fold">', '</li>')),
+  exclusive: lines.fromTheExhibit(carve.between(exclusiveAccordionSource, '<li className="fold" key={heading}>', '</li>'))
 };
 
 const exhibitNames: Record<FoldType, string> = {
@@ -70,10 +69,11 @@ const theArrowsTurn = [
 export const RememberedFoldPart: FC = () => {
   const {foldType, foldMotion} = useControls();
   const input = foldInput.of(foldType);
-  const {Accordion: KnownHeight, sample} = knownHeightBuilds[foldType];
   return <>
     <Exhibit name={exhibitNames[foldType]}>
-      <KnownHeight className={foldMotion} folds={dealtFolds.known[foldType]}/>
+      {foldType === 'exclusive'
+        ? <ExclusiveAccordion className={foldMotion} folds={dealtFolds.known.exclusive}/>
+        : <InclusiveAccordion className={foldMotion} folds={dealtFolds.known.inclusive}/>}
       <p className="paragraph"><strong className="bold">No script:</strong> HTML and CSS alone.</p>
     </Exhibit>
     <ol className="passages raised-card padded">
@@ -135,7 +135,7 @@ export const RememberedFoldPart: FC = () => {
                 this site’s script is written in, which writes class
                 as <code className="monospaced">className</code> and for
                 as <code className="monospaced">htmlFor</code>.</p>
-              <Snippet label="TS" lines={sample}/>
+              <Snippet label="TS" lines={foldSamples[foldType]}/>
             </li>
             <li className="passage">
               <p className="paragraph">You want the reader to see a bar, not a {input}, so you hide the {input}.

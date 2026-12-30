@@ -3,7 +3,8 @@ import {useControls} from '../readerSettings/useControls';
 import {Exhibit} from '../Exhibit';
 import {FoldType} from '../readerSettings';
 import {Fold} from './accordionProps';
-import {platformBuilds} from './platformBuilds';
+import {ExclusiveToggleAccordion} from './ExclusiveToggleAccordion';
+import {InclusiveToggleAccordion} from './InclusiveToggleAccordion';
 
 const exhibitNames: Record<FoldType, string> = {
   inclusive: 'Inclusive accordion using details elements',
@@ -12,9 +13,10 @@ const exhibitNames: Record<FoldType, string> = {
 
 export const PlatformExhibit: FC<{folds: Record<FoldType, Fold[]>}> = ({folds}) => {
   const {foldType, foldMotion} = useControls();
-  const {Accordion: Platform} = platformBuilds[foldType];
   return <Exhibit name={exhibitNames[foldType]}>
-    <Platform className={foldMotion} folds={folds[foldType]}/>
+    {foldType === 'exclusive'
+      ? <ExclusiveToggleAccordion className={foldMotion} folds={folds.exclusive}/>
+      : <InclusiveToggleAccordion className={foldMotion} folds={folds.inclusive}/>}
     <p className="paragraph"><strong className="bold">No script:</strong> details elements, with HTML and CSS alone.</p>
   </Exhibit>;
 };
