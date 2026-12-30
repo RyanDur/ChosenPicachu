@@ -32,7 +32,7 @@ import orderedByPath from '../ordering/orderedBy.ts?path';
 import orderingTraversedPath from '../keptArrangement/useOrderingTraversed.ts?path';
 import orderedByMessagePath from '../ordering/orderedByMessage.ts?path';
 import framedMenusPath from '../frame/vanilla/framedMenus.ts?path';
-import historyTraversedMessagePath from '../historyTraversedMessage.ts?path';
+import historyTraversedMessagePath from '../frame/historyTraversedMessage.ts?path';
 import frameMenusSource from '../frame/vanilla/tableBehavior/menus.ts?sample';
 import frameRowsPath from '../frame/vanilla/tableBehavior/rows.ts?path';
 import eagerPath from '../frame/vanilla/eager.ts?path';

@@ -2,7 +2,7 @@ import {maybe} from '@ryandur/sand';
 import {FeedSettings} from '@components/market';
 import scaffold from './frame.html?raw';
 import tableRoomCss from '../table-room.css?frame';
-import {Sheet} from '../cascade';
+import {FrameStyleSheet} from './siteStyleSheets';
 
 type FrameScript = {
   environment: FeedSettings;
@@ -11,7 +11,7 @@ type FrameScript = {
 
 type FramePieces = {
   title: string;
-  sheets: readonly Sheet[];
+  sheets: readonly FrameStyleSheet[];
   html: string;
   script?: FrameScript;
 };

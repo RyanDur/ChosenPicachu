@@ -4,14 +4,14 @@ import stillCss from '../../still-table.css?frame';
 import tickingCss from '../../../ticking.css?frame';
 import arrangedRowsJs from './arrangedRows.main.ts?frame';
 import arrangedRowsHtml from './arranged-rows-table.html?raw';
-import {Sheet, siteSheets} from '../../../cascade';
+import {FrameStyleSheet, siteStyleSheets} from '../../../frame/siteStyleSheets';
 import {frameScaffold} from '../../../frame';
-import {movableTableSheets} from '../../../movableTableSheets';
+import {movableTableStyleSheets} from '../../../movableTableStyleSheets';
 import {arrangedRowsFrame} from './arrangedRowsFrame';
 
-const sheets: readonly Sheet[] = [
-  ...siteSheets,
-  ...movableTableSheets,
+const sheets: readonly FrameStyleSheet[] = [
+  ...siteStyleSheets,
+  ...movableTableStyleSheets,
   {name: 'RowGrip.css', css: rowGripCss},
   {name: 'still-table.css', css: stillCss},
   {name: 'ticking.css', css: tickingCss}

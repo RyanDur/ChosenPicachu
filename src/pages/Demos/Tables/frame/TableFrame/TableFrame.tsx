@@ -23,7 +23,7 @@ import {orderedByMessage, OrderedBy} from '../../ordering';
 import {
   columnShares, columnsResizedMessage, chosenShares, SharesChosen, sharesForgottenMessage, SharesForgotten
 } from '../../columnShares';
-import {historyTraversedMessage, HistoryTraversed} from '../../historyTraversedMessage';
+import {historyTraversedMessage, HistoryTraversed} from '../historyTraversedMessage';
 import './TableFrame.css';
 
 const millisecondsTheFrameHasToApplyTheChoices = 1000;

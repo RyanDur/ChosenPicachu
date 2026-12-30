@@ -5,14 +5,14 @@ import stillCss from '../../still-table.css?frame';
 import tickingCss from '../../../ticking.css?frame';
 import orderedRowsJs from './orderedRows.main.ts?frame';
 import orderedRowsHtml from './ordered-rows-table.html?raw';
-import {Sheet, siteSheets} from '../../../cascade';
+import {FrameStyleSheet, siteStyleSheets} from '../../../frame/siteStyleSheets';
 import {frameScaffold} from '../../../frame';
-import {movableTableSheets} from '../../../movableTableSheets';
+import {movableTableStyleSheets} from '../../../movableTableStyleSheets';
 import {orderedRowsFrame} from './orderedRowsFrame';
 
-const sheets: readonly Sheet[] = [
-  ...siteSheets,
-  ...movableTableSheets,
+const sheets: readonly FrameStyleSheet[] = [
+  ...siteStyleSheets,
+  ...movableTableStyleSheets,
   {name: 'RowGrip.css', css: rowGripCss},
   {name: 'Menu.css', css: menuCss},
   {name: 'still-table.css', css: stillCss},

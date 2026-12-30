@@ -2,9 +2,9 @@ import tableCss from '@components/DragSortableTable/Table.css?frame';
 import headerCss from '@components/DragSortableTable/Header.css?frame';
 import sortableCss from '@components/DragSortableTable/sortable.css?frame';
 import motionCss from '@components/DragSortableTable/motion.css?frame';
-import {Sheet} from './cascade';
+import {FrameStyleSheet} from './frame/siteStyleSheets';
 
-export const movableTableSheets: readonly Sheet[] = [
+export const movableTableStyleSheets: readonly FrameStyleSheet[] = [
   {name: 'Table.css', css: tableCss},
   {name: 'Header.css', css: headerCss},
   {name: 'sortable.css', css: sortableCss},

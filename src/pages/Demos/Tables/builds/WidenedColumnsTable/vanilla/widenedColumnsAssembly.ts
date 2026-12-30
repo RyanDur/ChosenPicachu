@@ -6,14 +6,14 @@ import widenedCss from '../widened-columns.css?frame';
 import tickingCss from '../../../ticking.css?frame';
 import widenedColumnsJs from './widenedColumns.main.ts?frame';
 import widenedColumnsHtml from './widened-columns-table.html?raw';
-import {Sheet, siteSheets} from '../../../cascade';
+import {FrameStyleSheet, siteStyleSheets} from '../../../frame/siteStyleSheets';
 import {frameScaffold} from '../../../frame';
-import {movableTableSheets} from '../../../movableTableSheets';
+import {movableTableStyleSheets} from '../../../movableTableStyleSheets';
 import {widenedColumnsFrame} from './widenedColumnsFrame';
 
-const sheets: readonly Sheet[] = [
-  ...siteSheets,
-  ...movableTableSheets,
+const sheets: readonly FrameStyleSheet[] = [
+  ...siteStyleSheets,
+  ...movableTableStyleSheets,
   {name: 'RowGrip.css', css: rowGripCss},
   {name: 'Menu.css', css: menuCss},
   {name: 'still-table.css', css: stillCss},
