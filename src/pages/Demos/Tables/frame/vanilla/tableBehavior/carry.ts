@@ -18,7 +18,7 @@ const dress = (mounted: MountedTable, state: TableState): void => {
       cellMotion.change(cell, {off: ['carried']});
       ['--seat-x', '--seat-y', '--drift-x', '--drift-y'].forEach(property => cell.style.removeProperty(property));
     });
-  const {seat, drift} = tableState.settlingAt(state, mounted.order(), mounted.standing());
+  const {seat, drift} = tableState.cellOffset(state, mounted.order(), mounted.standing());
   carriedCells(mounted, state).forEach(cell => {
     cellMotion.change(cell, {on: ['carried']});
     cell.style.setProperty('--seat-x', `${seat.x}px`);

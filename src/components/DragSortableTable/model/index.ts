@@ -21,7 +21,7 @@ export type {TableStore} from './store';
 export {tableStore} from './store';
 export type {PixelSizes, Survey, TableBox} from './survey';
 export {survey} from './survey';
-export type {Carry, ColumnDrag, ColumnShove, Drag, ColumnLabel, Resized, RowDrag, RowShove, TableRow, Settling, TableColumn, TableState, TableView} from './tableState';
+export type {Carry, ColumnDrag, ColumnShove, Drag, ColumnLabel, Resized, RowDrag, RowShove, TableRow, CellOffset, TableColumn, TableState, TableView} from './tableState';
 export {tableState} from './tableState';
 export type {PointerPosition} from './travel';
 export {travel} from './travel';

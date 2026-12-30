@@ -24,7 +24,7 @@ export const RowHeader: FC<ComponentProps<'th'> & {column: string; row: string; 
   const rowSeat = useTableRead(tableReads.seatOfRow(row));
   const columnDrift = useTableRead(tableReads.driftOfColumn(column));
   const rowDrift = useTableRead(tableReads.driftOfRow(row));
-  const settling = useTableRead(tableReads.settlingOfRowIn(row, standing));
+  const offset = useTableRead(tableReads.rowOffsetIn(row, standing));
   const {measured} = useTableMeasures();
   const cellKey = useMemo(() => ({column, row}), [column, row]);
   const measuredCell = useMeasuringRef(selfMeasures.rowHeader, cellKey);
@@ -57,7 +57,7 @@ export const RowHeader: FC<ComponentProps<'th'> & {column: string; row: string; 
   };
   const release = (): void => {
     drag.map(held => tableState.rowLanding(held, standing).either(landed, carriedHome));
-    settling.map(settled => dispatch(tableActions.dropped({carry: {type: 'row', held: row}, from: settled, landing: {name: label, order: standing}})));
+    offset.map(from => dispatch(tableActions.dropped({carry: {type: 'row', held: row}, from, landing: {name: label, order: standing}})));
   };
 
   return <th {...th} ref={measuredCell} scope="row" aria-label={label}

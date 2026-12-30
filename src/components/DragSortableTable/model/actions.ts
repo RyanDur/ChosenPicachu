@@ -2,7 +2,7 @@ import {actions} from '@components/store';
 import {Maybe} from '@ryandur/sand';
 import {Direction} from './sorting';
 import {ColumnWidths, Grip} from './shares';
-import {Carry, ColumnShove, GripPointer, RowShove, Settling} from './tableState';
+import {Carry, ColumnShove, GripPointer, RowShove, CellOffset} from './tableState';
 import {PointerPosition} from './travel';
 import {PixelSizes} from './survey';
 import {Grab} from './pointerLift';
@@ -24,8 +24,8 @@ export type TableAction =
   | {readonly type: 'arrowLifted'; readonly column: string}
   | {readonly type: 'handleLeft'; readonly column: string}
   | {readonly type: 'handleReleased'; readonly column: string; readonly pointerId: number}
-  | {readonly type: 'dropped'; readonly carry: Carry; readonly from: Settling; readonly landing: Landing}
-  | {readonly type: 'unsettled'; readonly carry: Carry; readonly from: Settling}
+  | {readonly type: 'dropped'; readonly carry: Carry; readonly from: CellOffset; readonly landing: Landing}
+  | {readonly type: 'unsettled'; readonly carry: Carry; readonly from: CellOffset}
   | {readonly type: 'settled'; readonly carry: Carry}
   | {readonly type: 'shovedColumns'; readonly names: readonly string[]; readonly shove: ColumnShove}
   | {readonly type: 'shovedRows'; readonly keys: readonly string[]; readonly shove: RowShove}

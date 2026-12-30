@@ -34,7 +34,7 @@ const columnTo = (context: MountedTable, name: string, to: number, widths: Pixel
     const over = survey.distanceCrossed(current, widths, from, to);
     columnShoving(context, name, to, widths);
     context.store.dispatch(tableActions.columnWalkedTo({name, to, widths, order: current}));
-    cellMotion.settleColumn(context, name, tableState.settlingFromSeat({x: to > from ? -over : over, y: 0}));
+    cellMotion.settleColumn(context, name, tableState.offsetFromSeat({x: to > from ? -over : over, y: 0}));
     const landing = arrangements.movedTo(current, name, to);
     if (arrangements.reordered(current, landing)) {
       tableEvents.tell(context.table, 'column-landed', {column: name, order: landing});
@@ -58,7 +58,7 @@ const rowNudged = (context: MountedTable, row: string, {from, to, heights}: RowN
   const before = context.standing();
   rowShoving(context, row, before, {to, heights});
   const crossed = survey.distanceCrossed(before, heights, from, to);
-  cellMotion.settleRow(context, row, tableState.settlingFromSeat({x: 0, y: to > from ? -crossed : crossed}));
+  cellMotion.settleRow(context, row, tableState.offsetFromSeat({x: 0, y: to > from ? -crossed : crossed}));
 };
 
 const rowTo = (context: MountedTable, row: string, {to, heights}: RowNudge): void => {
@@ -80,7 +80,7 @@ const drop = (context: MountedTable): void => {
   const {store: hand, order, standing} = context;
   const {drag} = hand.state;
   if (has(drag)) {
-    const from = tableState.settlingAt(hand.state, order(), standing());
+    const from = tableState.cellOffset(hand.state, order(), standing());
     hand.dispatch(tableActions.dropped({carry: drag, from, landing: {name: drag.held, order: drag.type === 'column' ? order() : standing()}}));
     if (drag.type === 'column') {
       cellMotion.settleColumn(context, drag.held, from);
@@ -129,7 +129,7 @@ const tellThePage = ({order, store, table}: MountedTable): void => {
 const surveyOf = ({drag}: TableState) => maybe(drag).map(held => held.survey).orNull();
 
 const dress = (context: MountedTable, previous: TableState, next: TableState): void => {
-  if (previous.widths !== next.widths || previous.sizing !== next.sizing) {
+  if (previous.widths !== next.widths || previous.resize !== next.resize) {
     headerShares.dress(context);
   }
   if (previous.drag !== next.drag) {
