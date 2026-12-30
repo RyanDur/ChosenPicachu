@@ -23,7 +23,7 @@ export const OrderedRowsTable: FC<PropsWithChildren> = ({children}) => {
         <caption className="off-screen">Live totals by lookback</caption>
         <thead>
           <Headers onColumnMoved={keptColumns.moved} onColumnLanded={keptColumns.landed}
-            onSorted={keptSort.sorted}>
+            onSorted={keptSort.chosen}>
             <Column column="lookback" className="lookback"/>
             <DraggableColumn column="trades" className="trades">
               <SortMenu column="trades"/>

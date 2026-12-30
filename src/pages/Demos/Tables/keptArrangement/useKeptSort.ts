@@ -21,6 +21,6 @@ export const useKeptSort = () => {
   }, [dispatch, showing]));
 
   return {
-    sorted: ({column, direction}: Sorted): void => keepChosen(direction.map(chosen => ({column, direction: chosen})))
+    chosen: ({column, direction}: Sorted): void => keepChosen(direction.map(chosen => ({column, direction: chosen})))
   };
 };

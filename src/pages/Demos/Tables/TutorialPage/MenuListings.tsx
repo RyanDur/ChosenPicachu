@@ -153,14 +153,14 @@ const scriptPieces: Record<World, ReactNode> = {
     </li>
     <li className="piece muted-rule-above">
       <pre className="snippet listing"><code><InkedLines label="TS" lines={[
-        ...carve.between(orderedRowsTableSource, '<Headers onColumnMoved', 'onSorted={keptSort.sorted}>'),
+        ...carve.between(orderedRowsTableSource, '<Headers onColumnMoved', 'onSorted={keptSort.chosen}>'),
         lines.blank,
         ...carve.unit(keptSortSource, 'export const useKeptSort'), lines.blank,
         ...carve.between(draggableColumnSource, 'aria-sort={sorted}', 'aria-sort={sorted}')
       ]}/></code></pre>
-      <PieceNote when={'sorted runs each time the trader chooses. given runs when the page arrives and each time the ' +
+      <PieceNote when={'chosen runs each time the trader chooses. given runs when the page arrives and each time the ' +
         'ordering in the address changes. The header is drawn each time the columns change.'}>The page’s answer, and the
-        header’s. When the table says a column was sorted, <code className="monospaced">sorted</code> writes the column
+        header’s. When the table says a column was sorted, <code className="monospaced">chosen</code> writes the column
         and the direction into the address, and a reset takes them out, so a copied link opens with the same
         ordering. <code className="monospaced">given</code> reads the ordering from the address and dispatches the
         action above to the store that holds the trades. It does the same when the reader goes Back or Forward. The

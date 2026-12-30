@@ -28,7 +28,7 @@ export const WidenedColumnsTable: FC<PropsWithChildren> = ({children}) => {
         <caption className="off-screen">Live totals by lookback</caption>
         <thead>
           <Headers onColumnMoved={keptColumns.moved} onColumnLanded={keptColumns.landed}
-            onSorted={keptSort.sorted} onColumnResized={keptShares.resized}>
+            onSorted={keptSort.chosen} onColumnResized={keptShares.resized}>
             <Column column="lookback" className="lookback">
               <ResizeHandle column="lookback"/>
             </Column>
