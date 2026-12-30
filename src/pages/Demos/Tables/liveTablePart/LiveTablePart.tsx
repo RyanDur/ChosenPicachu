@@ -152,7 +152,7 @@ const storePieces = <>
       ...carve.unit(heldTradesSource, 'const rows ='), lines.blank,
       ...carve.unit(heldTradesSource, 'const markedAgainstLastShown ='), lines.blank,
       ...carve.unit(heldTradesSource, 'const rowsComparedAgainst ='), lines.blank,
-      ...carve.unit(heldTradesSource, 'const markedAgainstWhatTheLiveTableShowed ='), lines.blank,
+      ...carve.unit(heldTradesSource, 'const markedAgainstLiveTable ='), lines.blank,
       ...carve.unit(heldTradesSource, 'export const heldTrades ='), lines.blank,
       ...carve.between(marketReadsSource, 'lookbackRows: ({trades})', 'lookbackRows: ({trades})')
     ]}/></code></pre>

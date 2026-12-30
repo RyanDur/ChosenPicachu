@@ -6,7 +6,7 @@ const colored = [
 
 export const typeScriptWords = {
   colored,
-  beforeAValue: [
+  beforeValue: [
     'return', 'case', 'as', 'satisfies', 'extends', 'from', 'import', 'export', 'default', 'throw', 'in', 'of', 'typeof',
     'void', 'await', 'yield', 'else', 'module', 'is', 'keyof'
   ]

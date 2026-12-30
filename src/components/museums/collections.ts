@@ -26,6 +26,6 @@ type Collections = {
 export const collections: Collections = {
   pageOfWorks: ({museum, ...query}) => collectionOf[museum].allArt(query),
   work: ({museum, id}) => collectionOf[museum].art(id),
-  whetherOpen: ({museum, worksOnAWall}) => collectionOf[museum].open(worksOnAWall),
+  whetherOpen: ({museum, wallWorkCount}) => collectionOf[museum].open(wallWorkCount),
   suggestions: ({museum, ...query}) => collectionOf[museum].searchOptions(query)
 };

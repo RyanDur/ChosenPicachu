@@ -48,8 +48,8 @@ const plainFolds: Record<FoldType, Line[]> = {
 };
 
 const foldSamples: Record<FoldType, Line[]> = {
-  inclusive: lines.fromTheExhibit(carve.between(inclusiveAccordionSource, '<li key={heading} className="fold">', '</li>')),
-  exclusive: lines.fromTheExhibit(carve.between(exclusiveAccordionSource, '<li className="fold" key={heading}>', '</li>'))
+  inclusive: lines.fromExhibit(carve.between(inclusiveAccordionSource, '<li key={heading} className="fold">', '</li>')),
+  exclusive: lines.fromExhibit(carve.between(exclusiveAccordionSource, '<li className="fold" key={heading}>', '</li>'))
 };
 
 const exhibitNames: Record<FoldType, string> = {
@@ -65,7 +65,7 @@ const announcements: Record<FoldType, string> = {
 const arrowTurnRules = [
   lines.blank,
   ...carve.between(timingCss, '--accordion-arrow-turn-duration:', '--accordion-arrow-turn-duration:'), lines.blank,
-  ...lines.fromTheExhibit(carve.unit(accordionsCss, ':is(.reveal, .drawer) &:not(.close) .info-toggle ~ .info-label::after {'))
+  ...lines.fromExhibit(carve.unit(accordionsCss, ':is(.reveal, .drawer) &:not(.close) .info-toggle ~ .info-label::after {'))
 ];
 
 export const RememberedFoldPart: FC = () => {
@@ -117,7 +117,7 @@ export const RememberedFoldPart: FC = () => {
           elements with the same parent. That is why the order is fixed: the style sheet can only look forward from
           the {input}.
           While it is not checked, this rule collapses the text.</p>
-        <Snippet label="CSS" lines={lines.fromTheExhibit(carve.unit(accordionsCss, '.info-toggle:not(:checked) ~ .info {'))}/>
+        <Snippet label="CSS" lines={lines.fromExhibit(carve.unit(accordionsCss, '.info-toggle:not(:checked) ~ .info {'))}/>
         <SiblingSelectorDiagram/>
       </li>
       <li className="passage">
@@ -166,7 +166,7 @@ export const RememberedFoldPart: FC = () => {
                 both, the style sheet’s rule and then the shared classes. The attentive rule leaves out a button
                 marked unavailable with <code className="monospaced">aria-disabled</code>, so that button keeps its
                 focus but draws no approach color or glow.</p>
-              <Snippet label="CSS" lines={lines.fromTheExhibit(carve.unit(accordionsCss, '&:not(.close) .info-label {'))}/>
+              <Snippet label="CSS" lines={lines.fromExhibit(carve.unit(accordionsCss, '&:not(.close) .info-label {'))}/>
               <Snippet label="CSS" lines={[
                 ...carve.between(surfaceCss, '.inverse-filled {', 'background: var(--field-inverse);'),
                 lines.aside('  /* …its focus, hover and disabled rules */'), lines.plain('}'), lines.blank,
@@ -193,9 +193,9 @@ export const RememberedFoldPart: FC = () => {
                   name: <code className="monospaced">--accordion-arrow-turn-duration</code> is named in the site’s
                   timing.css, and <code className="monospaced">var()</code> reads it here.</>}</p>
               <Snippet label="CSS" lines={[
-                ...lines.fromTheExhibit(carve.unit(accordionsCss, '&:not(.close) .info-label {')), lines.blank,
-                ...lines.fromTheExhibit(carve.unit(accordionsCss, '.opening-arrow::after {')), lines.blank,
-                ...lines.fromTheExhibit(carve.unit(accordionsCss, '.info-toggle:checked ~ .info-label::after {')),
+                ...lines.fromExhibit(carve.unit(accordionsCss, '&:not(.close) .info-label {')), lines.blank,
+                ...lines.fromExhibit(carve.unit(accordionsCss, '.opening-arrow::after {')), lines.blank,
+                ...lines.fromExhibit(carve.unit(accordionsCss, '.info-toggle:checked ~ .info-label::after {')),
                 ...foldMotion === 'static' ? [] : arrowTurnRules
               ]}/>
               <Snippet label="CSS" lines={carve.unit(surfaceCss, '.corner-after::after {')}/>
@@ -227,12 +227,12 @@ export const RememberedFoldPart: FC = () => {
                 static: ' With static, nothing moves: the panel is at its full height or at 0, at once.'
               }[foldMotion]}</p>
               <Snippet label="CSS" lines={[
-                ...lines.fromTheExhibit(carve.unit(accordionsCss, '.info,\n    .info-text {')), lines.blank,
-                ...lines.fromTheExhibit(carve.unit(accordionsCss, '.info {\n      overflow: hidden;')), lines.blank,
-                ...lines.fromTheExhibit(carve.unit(accordionsCss, '.info-toggle:not(:checked) ~ .info {')),
+                ...lines.fromExhibit(carve.unit(accordionsCss, '.info,\n    .info-text {')), lines.blank,
+                ...lines.fromExhibit(carve.unit(accordionsCss, '.info {\n      overflow: hidden;')), lines.blank,
+                ...lines.fromExhibit(carve.unit(accordionsCss, '.info-toggle:not(:checked) ~ .info {')),
                 ...{
-                  reveal: [lines.blank, ...lines.fromTheExhibit(carve.unit(handBuiltFoldMotionCss, '& .info {\n      transition: height'))],
-                  drawer: [lines.blank, ...lines.fromTheExhibit(carve.unit(handBuiltFoldMotionCss, '& .info {\n      transition: height'))],
+                  reveal: [lines.blank, ...lines.fromExhibit(carve.unit(handBuiltFoldMotionCss, '& .info {\n      transition: height'))],
+                  drawer: [lines.blank, ...lines.fromExhibit(carve.unit(handBuiltFoldMotionCss, '& .info {\n      transition: height'))],
                   static: []
                 }[foldMotion]
               ]}/>
@@ -246,13 +246,13 @@ export const RememberedFoldPart: FC = () => {
                 static: ''
               }[foldMotion]}</p>
               <Snippet label="CSS" lines={[
-                ...lines.fromTheExhibit(carve.unit(accordionsCss, '.info-text {\n      overflow-y')), lines.blank,
-                ...lines.fromTheExhibit(carve.unit(accordionsCss, '.info-paragraph {')),
+                ...lines.fromExhibit(carve.unit(accordionsCss, '.info-text {\n      overflow-y')), lines.blank,
+                ...lines.fromExhibit(carve.unit(accordionsCss, '.info-paragraph {')),
                 ...{
                   reveal: [],
                   drawer: [
-                    lines.blank, ...lines.fromTheExhibit(carve.unit(accordionsCss, '.drawer & .info {')), lines.blank,
-                    ...lines.fromTheExhibit(carve.unit(accordionsCss, '.drawer & .info-text {'))
+                    lines.blank, ...lines.fromExhibit(carve.unit(accordionsCss, '.drawer & .info {')), lines.blank,
+                    ...lines.fromExhibit(carve.unit(accordionsCss, '.drawer & .info-text {'))
                   ],
                   static: []
                 }[foldMotion]
@@ -271,7 +271,7 @@ export const RememberedFoldPart: FC = () => {
               }[foldMotion]}</p>
               <Snippet label="CSS" lines={carve.unit(surfaceCss, '.focus-ringed {')}/>
               {foldMotion !== 'static' &&
-                <Snippet label="CSS" lines={lines.fromTheExhibit(carve.unit(handBuiltFoldMotionCss, '& .info {\n      transition: height'))}/>}
+                <Snippet label="CSS" lines={lines.fromExhibit(carve.unit(handBuiltFoldMotionCss, '& .info {\n      transition: height'))}/>}
             </li>
             {foldType === 'exclusive' && <li className="passage">
               <p className="paragraph">Every radio in the build has the name group, so checking a fold unchecks the
@@ -283,7 +283,7 @@ export const RememberedFoldPart: FC = () => {
               <p className="paragraph">A checked radio stays checked when you press it again, so a fold cannot close
                 itself. So the list starts with a Close radio, checked at first, and choosing it unchecks
                 whichever fold was open.</p>
-              <Snippet label="HTML" lines={lines.fromTheExhibit(carve.between(exclusiveAccordionSource, '<li className="fold close">', '</li>'))}/>
+              <Snippet label="HTML" lines={lines.fromExhibit(carve.between(exclusiveAccordionSource, '<li className="fold close">', '</li>'))}/>
             </li>}
             {foldType === 'exclusive' && <li className="passage">
               <p className="paragraph">The Close bar is shorter than the others and has no text beneath it, so it
@@ -294,7 +294,7 @@ export const RememberedFoldPart: FC = () => {
                 its <code className="monospaced">reachable</code> class makes it at least 44px tall, and the bar grows
                 with it. Its label wears the same dark look as the other bars, without their arrow, so it answers a
                 press the same way.</p>
-              <Snippet label="CSS" lines={lines.fromTheExhibit(carve.unit(accordionsCss, '&.close {'))}/>
+              <Snippet label="CSS" lines={lines.fromExhibit(carve.unit(accordionsCss, '&.close {'))}/>
             </li>}
             <li className="passage">
               <p className="paragraph">A screen reader announces each fold as what its markup says it is:

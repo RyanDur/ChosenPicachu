@@ -36,9 +36,9 @@ const markup: Line[] = [
   lines.plain('<ul id="sort" class="sort-list" popover>…</ul>')
 ];
 
-const listMarginRule: Line[] = lines.fromTheExhibit(carve.unit(sheet, '.sort-list {\n        margin'));
+const listMarginRule: Line[] = lines.fromExhibit(carve.unit(sheet, '.sort-list {\n        margin'));
 
-const anchorRules: Line[] = lines.fromTheExhibit([
+const anchorRules: Line[] = lines.fromExhibit([
   ...carve.unit(sheet, '.sort-by {'),
   ...carve.unit(sheet, '.sort-list {\n            position-anchor')
 ]);
@@ -70,7 +70,7 @@ const explanations: Record<Step, StepExplanation> = {
     rules: [
       ...listMarginRule, lines.blank,
       ...anchorRules, lines.blank,
-      ...lines.marked(lines.fromTheExhibit(carve.unit(sheet, '.sort-list {\n            position-try')))
+      ...lines.marked(lines.fromExhibit(carve.unit(sheet, '.sort-list {\n            position-try')))
     ],
     verdict: 'The list opens below its button. Where the button nears the bottom edge of your window, the list moves above it.',
     placementReason: 'position-try-fallbacks gives the browser a second placement to try when the first one runs past the edge of your window. flip-block is the first placement turned over from top to bottom, so the second try is above the button. Both placements are measured from the anchor, which is why the anchor came first. Scroll the page until the Sort by button nears the bottom of your window: the list runs out of room below and moves above its button. If your window is too tall for the button to get that low, make it shorter or zoom in. On a phone, when the list has no room between Sort by and the site’s bars at the bottom of the screen, it opens above Sort by.'

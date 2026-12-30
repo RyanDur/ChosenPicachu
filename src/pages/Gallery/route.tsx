@@ -14,7 +14,7 @@ export const ErrorBoundary = GalleryError;
 
 export const Room: FC = () =>
   <GalleryProviders gallery={Paths.artGallery}>
-    <MuseumsAvailabilityProvider worksOnAWall={openingChoices.size}>
+    <MuseumsAvailabilityProvider wallWorkCount={openingChoices.size}>
       <GalleryHeader/>
       <aside className="filter field backdrop-below settings-standing" aria-label="gallery settings">
         <PageControl/>

@@ -21,13 +21,13 @@ const action = (lastDelivery: Maybe<DeliveryFacts>): string => lastDelivery
     : `tradesArrived: ${counts.grouped(tradeCount)} trades, the newest ${tradeSaid(newest)}`)
   .orElse('waiting for the first trade');
 
-const store = (tradesInTheHour: number): string =>
-  `${counts.grouped(tradesInTheHour)} ${tradesInTheHour === 1 ? 'trade' : 'trades'} in the last hour`;
+const store = (hourTradeCount: number): string =>
+  `${counts.grouped(hourTradeCount)} ${hourTradeCount === 1 ? 'trade' : 'trades'} in the last hour`;
 
 const read = `${tradeTotals.lookbacks.length} rows worked out from them`;
 
 const table = (cellsWritten: number): string =>
-  `${cellsWritten} of ${cells.inTheTable} cells written`;
+  `${cellsWritten} of ${cells.count} cells written`;
 
 type TradePathStep = {readonly name: string; readonly says: string};
 

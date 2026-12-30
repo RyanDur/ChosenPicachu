@@ -8,7 +8,7 @@ import {image} from '@pages/Gallery/Image/__test_support';
 
 describe('the image', () => {
   const {id, title, altText: alt, picture} = aPiece();
-  const sizes = pictureSizes.inTheGallery;
+  const sizes = pictureSizes.gallery;
   const itsPiece = `${Paths.artGallery}${id}`;
   const shownImage = image({title, alt});
 

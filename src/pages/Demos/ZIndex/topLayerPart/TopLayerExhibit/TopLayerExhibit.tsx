@@ -42,7 +42,7 @@ const markup = (place: Place): Line[] => [
 
 const ourRule = (selector: string): Line[] => [
   lines.plain('/* our rule */'),
-  ...lines.marked(lines.fromTheExhibit(carve.unit(sheet, selector)))
+  ...lines.marked(lines.fromExhibit(carve.unit(sheet, selector)))
 ];
 
 const anchorNote =
@@ -55,7 +55,7 @@ const explanations: Record<Place, PlacementExplanation> = {
       site’s reset zeroes a list’s margin and takes that centering away, so the list gets <code
       className="monospaced">margin: auto</code> back.</>,
     commonUse: 'A notice that belongs to the whole page.',
-    rules: lines.marked(lines.fromTheExhibit(carve.unit(sheet, '.sort-list {')))
+    rules: lines.marked(lines.fromExhibit(carve.unit(sheet, '.sort-list {')))
   },
   'top-corner': {
     verdict: 'The list opens in the window’s top right corner, over the page.',
@@ -87,7 +87,7 @@ const explanations: Record<Place, PlacementExplanation> = {
 };
 
 const cardOneRule: Line[] =
-  lines.marked(lines.fromTheExhibit(carve.unit(sheet, '.one {\n            position: relative')));
+  lines.marked(lines.fromExhibit(carve.unit(sheet, '.one {\n            position: relative')));
 
 const cardOneRises = 'Card one now rises over card two’s edge, and the list stays above both.';
 

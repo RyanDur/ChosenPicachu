@@ -44,7 +44,7 @@ describe('the phone query a script reads', () => {
 
 describe('the picture sizes a sizes attribute reads', () => {
   it('should ask the gallery its window a few words wide, its narrow short window, its narrow window, then its columns with no gutters, in that order', () => {
-    expect(pictureSizes.inTheGallery)
+    expect(pictureSizes.gallery)
       .toBe('(width < 16em) 100vw, (width <= 68.75em) and (height <= 600px) 50vw, (width <= 68.75em) 100vw, (width <= 96.6875em) 50vw, 25vw');
   });
 

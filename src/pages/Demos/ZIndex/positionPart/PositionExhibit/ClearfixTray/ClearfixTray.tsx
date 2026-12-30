@@ -37,13 +37,13 @@ const explanations: Record<Step, StepExplanation> = {
       text can wrap around it. For years we floated boxes to set them side by side. The parent stops making room for
       them, as it does for an absolute box, and what comes after the parent moves up.</>,
     verdict: 'The parent collapses to a line. First and Second hang outside it, and the rest of the page slides up under them.',
-    rules: lines.fromTheExhibit(lines.marked(floated)),
+    rules: lines.fromExhibit(lines.marked(floated)),
     parentLooks: 'floats'
   },
   'the-clearfix': {
     story: 'The clearfix was our fix. It adds an empty, unseen box at the end of the parent and tells that box to sit below every float. The parent stretches down to reach it, so it holds its floats again.',
     verdict: 'The parent holds its floats again, with one more rule and an unseen box.',
-    rules: lines.fromTheExhibit([...floated, lines.blank, ...lines.marked(carve.unit(sheet, '.parent::after {'))]),
+    rules: lines.fromExhibit([...floated, lines.blank, ...lines.marked(carve.unit(sheet, '.parent::after {'))]),
     parentLooks: 'floats clearfixed'
   },
   'what-we-have-now': {
@@ -51,7 +51,7 @@ const explanations: Record<Step, StepExplanation> = {
       parent hold its floats, with no extra box. We also float far less than we did, because flex and grid set boxes
       side by side and keep them in the flow.</>,
     verdict: 'The parent holds its floats, with one declaration.',
-    rules: lines.fromTheExhibit([...floated, lines.blank, ...lines.marked(carve.unit(sheet, '.parent {'))]),
+    rules: lines.fromExhibit([...floated, lines.blank, ...lines.marked(carve.unit(sheet, '.parent {'))]),
     parentLooks: 'floats flow-rooted'
   }
 };

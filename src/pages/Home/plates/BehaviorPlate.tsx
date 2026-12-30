@@ -7,7 +7,7 @@ import {Spot, drawnPage} from './drawnPage';
 import './Plate.css';
 
 const sparkRadius = 1.2;
-const besideTheSpark = sparkRadius * 4.4;
+const sparkWordsOffset = sparkRadius * 4.4;
 const turnHeadWidth = sparkRadius * 1.3;
 const lineUnder = drawnPage.letterSize * 1.3;
 const eventNameSize = drawnPage.letterSize * 1.3;
@@ -21,7 +21,7 @@ export const BehaviorPlate: FC<PropsWithClassName> = ({className}) => {
     <TurnHead id={turnHead} markerWidth={turnHeadWidth}/>
     {drawnPage.events.map(({word, call, spark, motion}) => {
       const rightward = readsRightward(spark);
-      const wordsAcross = rightward ? spark.u + besideTheSpark : spark.u - besideTheSpark;
+      const wordsAcross = rightward ? spark.u + sparkWordsOffset : spark.u - sparkWordsOffset;
       const anchor = rightward ? 'start' : 'end';
       const nameLine = spark.v + sparkRadius;
       return <Fragment key={word}>

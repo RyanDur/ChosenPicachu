@@ -45,13 +45,13 @@ const cardLines = (inCardOne: Line[]): Line[] => [
   lines.plain('</section>')
 ];
 
-const baseRules: Line[] = lines.fromTheExhibit([
+const baseRules: Line[] = lines.fromExhibit([
   ...carve.unit(sheet, '.little-card {'), lines.blank, ...carve.unit(sheet, '.banner {\n        position: fixed')
 ]);
 
 const helpButtonLines: Line[] = lines.marked([lines.plain('<button class="help">Help</button>')]);
 
-const helpRule: Line[] = lines.marked(lines.fromTheExhibit(carve.unit(sheet, '.help {\n        position: fixed')));
+const helpRule: Line[] = lines.marked(lines.fromExhibit(carve.unit(sheet, '.help {\n        position: fixed')));
 
 const explanations: Record<Step, StepExplanation> = {
   'written-in-a-card': {

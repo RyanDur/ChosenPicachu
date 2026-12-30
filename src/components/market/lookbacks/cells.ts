@@ -87,7 +87,7 @@ const waiting: readonly Measures[] = tradeTotals.lookbacks.map(({lookback, name}
 type Cells = {
   measures: readonly {name: MeasureName; data: MeasureLabel}[];
   numberNames: readonly NumberName[];
-  inTheTable: number;
+  count: number;
   hasArrived: (measure: Measure) => boolean;
   seated: (rows: readonly Measures[]) => readonly TableRow[];
   from: (aggregate: LookbackTotals) => Measures;
@@ -95,6 +95,6 @@ type Cells = {
   waiting: readonly Measures[];
 };
 
-const inTheTable = tradeTotals.lookbacks.length * numberNames.length;
+const count = tradeTotals.lookbacks.length * numberNames.length;
 
-export const cells: Cells = {measures, numberNames, inTheTable, hasArrived, seated, from, markedAgainst, waiting};
+export const cells: Cells = {measures, numberNames, count, hasArrived, seated, from, markedAgainst, waiting};
