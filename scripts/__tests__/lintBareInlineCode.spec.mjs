@@ -1,6 +1,6 @@
 import {RuleTester} from 'eslint';
 import {builtinRules} from 'eslint/use-at-your-own-risk';
-import {bareInlineCode} from '../lint/inlineCode.mjs';
+import {bareInlineCode} from '../lint/bareInlineCode.mjs';
 
 const tester = new RuleTester({languageOptions: {parserOptions: {ecmaFeatures: {jsx: true}}}});
 const options = [bareInlineCode];
