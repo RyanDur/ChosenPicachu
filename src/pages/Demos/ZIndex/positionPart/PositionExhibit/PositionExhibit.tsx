@@ -18,7 +18,7 @@ import './PositionExhibit.css';
 
 type PositionExplanation = {
   story: ReactNode;
-  whereWeMeetIt: string;
+  commonUse: string;
   verdict: string;
   measuredFromWords: string;
   stackingContext: ReactNode;
@@ -35,14 +35,14 @@ const formsNoneUnlessAZIndex = <>It forms no {stackingContextLink}, unless we al
   a <code className="monospaced">z-index</code>.</>;
 const formsOneByItself = <>It forms a {stackingContextLink} by itself.</>;
 
-const whereWeMeetAnAbsoluteBox = 'A badge on a corner, a menu under its button, a close button in a dialog’s corner.';
+const absoluteBoxUse = 'A badge on a corner, a menu under its button, a close button in a dialog’s corner.';
 
 const explanations: Record<MeasureOrigin, PositionExplanation> = {
   nowhere: {
     story: <>Every box starts as <code className="monospaced">position: static</code>. The browser places it in the
       page’s {flowLink}, the run of boxes that make room for each other, and ignores <code
       className="monospaced">top</code> and <code className="monospaced">left</code>.</>,
-    whereWeMeetIt: 'Every box, until we say otherwise.',
+    commonUse: 'Every box, until we say otherwise.',
     verdict: 'Second sits between First and Third. The 16px and 24px do nothing.',
     measuredFromWords: 'nowhere. The browser ignores top and left.',
     stackingContext: formsNone
@@ -51,7 +51,7 @@ const explanations: Record<MeasureOrigin, PositionExplanation> = {
     story: <><code className="monospaced">position: relative</code> moves the box from the place the flow gave it,
       by <code className="monospaced">top</code> and <code className="monospaced">left</code>. The flow keeps that place
       open, so the boxes around it do not move.</>,
-    whereWeMeetIt: 'A small nudge, or a parent we want a badge or a menu placed against.',
+    commonUse: 'A small nudge, or a parent we want a badge or a menu placed against.',
     verdict: 'Second moves 16px down and 24px right. Its old place stays open, and Third does not move.',
     measuredFromWords: 'the box’s own place in the flow, shown as the dashed red outline.',
     stackingContext: formsNoneUnlessAZIndex
@@ -62,7 +62,7 @@ const explanations: Record<MeasureOrigin, PositionExplanation> = {
       className="monospaced">left</code> from the nearest {positionedLink} ancestor, an ancestor being any element
       the box sits inside. Here that is the parent, because we gave it <code className="monospaced">position:
         relative</code>. Out of the flow, it no longer stretches across its parent, so we give it a width.</>,
-    whereWeMeetIt: whereWeMeetAnAbsoluteBox,
+    commonUse: absoluteBoxUse,
     verdict: 'Second leaves the flow, and Third moves up into its place. Second sits 16px down and 24px in from the parent’s corner, drawn over First. It scrolls with the page.',
     measuredFromWords: 'the parent’s corner, at the red dot. The parent is outlined in red because it is positioned.',
     stackingContext: formsNoneUnlessAZIndex
@@ -73,7 +73,7 @@ const explanations: Record<MeasureOrigin, PositionExplanation> = {
       corner of the page itself. The little page stands in for it here. Expect this whenever no ancestor of an
       absolute box is positioned and none has a {transformLink}, the property that moves, turns or scales a box, or
       a <code className="monospaced">filter</code>, the property that blurs or tints one.</>,
-    whereWeMeetIt: whereWeMeetAnAbsoluteBox,
+    commonUse: absoluteBoxUse,
     verdict: 'Second sits 16px down and 24px in from the page’s corner, over the top of the page and outside its parent. It still scrolls with the page.',
     measuredFromWords: 'the little page’s corner, at the red dot.',
     stackingContext: formsNoneUnlessAZIndex
@@ -84,7 +84,7 @@ const explanations: Record<MeasureOrigin, PositionExplanation> = {
       not the page. When the page scrolls, the box stays where it is. The little window’s view, the area under its bar,
       has a {transformLink}, the property that moves, turns or scales a box, so fixed is measured from it and not
       from the browser’s window. Out of the flow, it no longer stretches across its parent, so we give it a width.</>,
-    whereWeMeetIt: 'A banner, a chat button, a header pinned to the window.',
+    commonUse: 'A banner, a chat button, a header pinned to the window.',
     verdict: 'Second leaves the flow and stays put in the window while the page scrolls under it.',
     measuredFromWords: 'the corner of the window’s view, under its bar, at the red dot.',
     stackingContext: formsOneByItself
@@ -92,7 +92,7 @@ const explanations: Record<MeasureOrigin, PositionExplanation> = {
   'scroll-edge': {
     story: <><code className="monospaced">position: sticky</code> leaves the box in the flow until scrolling would
       carry it past the edge we name, here <code className="monospaced">top: 0</code>. Then it stays at that edge.</>,
-    whereWeMeetIt: 'A table’s header row, or a heading that stays while its section scrolls.',
+    commonUse: 'A table’s header row, or a heading that stays while its section scrolls.',
     verdict: 'Second scrolls with the page, then stays at the top while the rest of its parent scrolls under it. It leaves when its parent does.',
     measuredFromWords: 'the top edge of the box that scrolls, shown as the red line.',
     stackingContext: formsOneByItself
@@ -158,7 +158,7 @@ export const PositionExhibit: FC = () => {
       <p className="paragraph">{explanation.story}</p>
       <dl className="where-we-meet-it">
         <dt className="caption uppercase">Where we meet it</dt>
-        <dd className="paragraph">{explanation.whereWeMeetIt}</dd>
+        <dd className="paragraph">{explanation.commonUse}</dd>
       </dl>
       <Snippet label="HTML" lines={markupShown(chosenPosition, measuredFrom)} saysWritten/>
       <Snippet label="CSS" lines={rulesShown(chosenPosition, measuredFrom)}/>

@@ -26,31 +26,31 @@ const ways: Choice<Way>[] = [
 ];
 
 type WayExplanation = {
-  verdict: string; whatTheWayDid: ReactNode; whereWeMeetIt: string; tabOrder: string; closing: string;
+  verdict: string; mechanism: ReactNode; commonUse: string; tabOrder: string; closing: string;
 };
 
 const explanations: Record<Way, WayExplanation> = {
   show: {
     verdict: 'The dialog opens under its button, centered across the page, and overlaps card two.',
-    whatTheWayDid: <>show() opens the dialog where we wrote it. The browser’s own rule gives an open dialog position:
+    mechanism: <>show() opens the dialog where we wrote it. The browser’s own rule gives an open dialog position:
       absolute and centers it from side to side, so it leaves the flow and the cards stay where they were. It is still a
       box on the page. It stacks by the rules
       of <PartTermLink part="why-third-is-on-top">parts {firstStackingPart} to {lastStackingPart}</PartTermLink>, and
       the page around it keeps working. No command opens a dialog as one more box on the page, so this way still needs
       script.</>,
-    whereWeMeetIt: 'A panel that stays open while we keep working, such as a find box.',
+    commonUse: 'A panel that stays open while we keep working, such as a find box.',
     tabOrder: 'the little page, Delete card, then Cancel and Delete, then Open.',
     closing: 'the form with method="dialog" closes the dialog when we press either of its buttons, with no script.'
   },
   modal: {
     verdict: 'The dialog opens in the middle of the window, over both cards, and the page behind it dims.',
-    whatTheWayDid: <>Pressing a button
+    mechanism: <>Pressing a button
       whose <code className="monospaced">command</code> is <code className="monospaced">show-modal</code> moves the
       dialog to the top layer, the layer the popover used
       in <PartTermLink part="why-the-popover-wins">part {popoverPart}</PartTermLink>, and centers it in the window.
       Behind it the browser draws a backdrop, a box that covers the window, and we style it with ::backdrop. The
       browser also makes the rest of the page inert: it takes no clicks, and the Tab key passes over it.</>,
-    whereWeMeetIt: 'A question that needs an answer first: confirm a delete, sign in, discard changes.',
+    commonUse: 'A question that needs an answer first: confirm a delete, sign in, discard changes.',
     tabOrder: 'Cancel, then Delete. The buttons on the page get no stop until the dialog closes.',
     closing: 'a form with method="dialog" inside the dialog closes it, with no script, when we press either of its buttons, and so does Escape. The browser then gives focus back to what had it before the dialog opened: Delete card, when we pressed it from the keyboard.'
   }
@@ -95,7 +95,7 @@ const showScript: Line[] = [lines.plain('// when we press Delete card'), ...line
 
 export const ModalDialogExhibit: FC = () => {
   const {step: way, choose} = useExhibitStep('demos-opens-with', ways, 'modal');
-  const {verdict, whatTheWayDid, whereWeMeetIt, tabOrder, closing} = explanations[way];
+  const {verdict, mechanism, commonUse, tabOrder, closing} = explanations[way];
   const dialog = useRef<HTMLDialogElement>(null);
   const dialogId = useId();
   const questionId = useId();
@@ -162,8 +162,8 @@ export const ModalDialogExhibit: FC = () => {
         {way === 'show' && <Snippet label="TS" lines={showScript} saysWritten/>}
       </section>
       <output className="paragraph bold" aria-label="what the dialog did">{verdict}</output>
-      <output aria-label="how the way works" className="paragraph">{whatTheWayDid}</output>
-      <ResultLine label="Where we meet it:">{whereWeMeetIt}</ResultLine>
+      <output aria-label="how the way works" className="paragraph">{mechanism}</output>
+      <ResultLine label="Where we meet it:">{commonUse}</ResultLine>
       <ResultLine label="Tab order:">{tabOrder}</ResultLine>
       <ResultLine label="Closing:">{closing}</ResultLine>
     </figure>
