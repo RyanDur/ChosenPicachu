@@ -8,7 +8,7 @@ import {freshBrowser} from '@__test_support/freshBrowser';
 import {heldClock} from '@__test_support/heldClock';
 import {site} from '@pages/__test_support/site';
 import {ChessClub} from '../Chess/ChessClub';
-import {anotherTab} from '../Chess/__test_support/anotherTab';
+import {secondTab} from '../Chess/__test_support/secondTab';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
 import {chessDashboard} from '../Chess/ChessClub/ChessDashboard/__test_support/chessDashboard';
 import {chessReplay} from '../Chess/ChessGame/MovesCard/__test_support/chessReplay';
@@ -581,9 +581,9 @@ describe('playing a finished game through', () => {
     chessReplay.opensFinished('&games-move=0', browser);
     await chessReplay.pressesPlayThrough('Play it through from here');
     await heldClock.moves(untilTheFirstMove);
-    anotherTab.changesTheGame(browser, game =>
+    secondTab.changesTheGame(browser, game =>
       ({...game, ending: undefined, moves: [...game.moves, {from: 'f1', to: 'c4'}]}));
-    anotherTab.changesTheGame(browser, game => ({...game, ending: {type: 'resigned', side: 'black'}}));
+    secondTab.changesTheGame(browser, game => ({...game, ending: {type: 'resigned', side: 'black'}}));
 
     await heldClock.moves(untilTheNextMove);
 
@@ -599,7 +599,7 @@ describe('playing a finished game through', () => {
     await heldClock.moves(longerThanAStepSettles);
     const whenRemoved = chessReplay.address();
 
-    anotherTab.removesTheGames(browser);
+    secondTab.removesTheGames(browser);
     await heldClock.moves(untilTheNextMove);
 
     expect(await chessDashboard.says('That game is not kept in this browser.')).toBeVisible();

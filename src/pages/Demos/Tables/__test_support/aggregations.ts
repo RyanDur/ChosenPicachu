@@ -6,24 +6,24 @@ import {dragSortableTable} from '@components/DragSortableTable/__test_support';
 import {broadcast, Feed, feedIsSubscribed} from '@components/market/__test_support';
 import {Hand, hand} from './hand';
 import {sortMenu} from '@components/DragSortableTable/__test_support/sortMenu';
-import {ticked} from './ticked';
-import {untilTheTablesTabRenders} from './patience';
+import {tickedCell} from './tickedCell';
+import {tablesTabPatience} from './tablesTabPatience';
 
 const card = (): HTMLElement => screen.getByRole('region', {name: 'live aggregations'});
 
-const arrived = (): Promise<HTMLElement> => screen.findByRole('region', {name: 'live aggregations'}, untilTheTablesTabRenders);
+const arrived = (): Promise<HTMLElement> => screen.findByRole('region', {name: 'live aggregations'}, tablesTabPatience);
 
 const rowOf = (lookback: string): HTMLElement => within(card()).getByRole('row', {name: new RegExp(`^${lookback}`)});
 
 const numbersIn = (lookback: string): string[] =>
-  dragSortableTable.texts(rowOf(lookback)).map(text => ticked.numberIn(text ?? ''));
+  dragSortableTable.texts(rowOf(lookback)).map(text => tickedCell.numberIn(text ?? ''));
 
 const cellOf = (lookback: string, measure: string): HTMLElement => {
   const measures = within(card()).getAllByRole('columnheader').map(header => header.getAttribute('aria-label'));
   return within(rowOf(lookback)).getAllByRole('cell')[measures.indexOf(measure) - 1];
 };
 
-const tradesIn = (lookback: string): string => ticked.numberIn(cellOf(lookback, 'trades').textContent ?? '');
+const tradesIn = (lookback: string): string => tickedCell.numberIn(cellOf(lookback, 'trades').textContent ?? '');
 
 const afterItsFirstTrade = async (feed: Feed, trade: string): Promise<void> => {
   await feedIsSubscribed(feed);
@@ -69,9 +69,9 @@ export const aggregations = {
   statusesIn: (exhibit: string): HTMLElement[] =>
     within(screen.getByRole('region', {name: exhibit})).getAllByRole('status'),
   framedBy: async (exhibit: string): Promise<HTMLElement> =>
-    within(await screen.findByRole('region', {name: exhibit}, untilTheTablesTabRenders)).getByRole('region', {name: 'live aggregations'}),
+    within(await screen.findByRole('region', {name: exhibit}, tablesTabPatience)).getByRole('region', {name: 'live aggregations'}),
   findExhibitTitle: (name: string): Promise<HTMLElement> =>
-    screen.findByRole('heading', {name}, untilTheTablesTabRenders),
+    screen.findByRole('heading', {name}, tablesTabPatience),
   card,
   shown: (): HTMLElement | null => screen.queryByRole('region', {name: /^(live aggregations|the still table)$/}),
   header: (measure: string): HTMLElement => within(card()).getByRole('columnheader', {name: new RegExp(`^${measure}`)}),

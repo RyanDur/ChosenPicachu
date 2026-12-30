@@ -1,9 +1,9 @@
 import {expect, type Locator, type Page} from '@playwright/test';
 import {not} from '@ryandur/sand';
 import {boxOf} from './box';
-import {pointerCarry} from './pointerCarry';
+import {carryByPointer} from './carryByPointer';
 import {siteFrame} from './siteFrame';
-import {dragReads} from './dragReads';
+import {dragReadings} from './dragReadings';
 import {nudgeToDragover} from './nudgeToDragover';
 import {carryToNewOrder} from './carryToNewOrder';
 import {stepToNewOrder} from './stepToNewOrder';
@@ -39,7 +39,7 @@ export const threeItemsFigure = (page: Page, name: ExhibitName) => {
     await theFigure.scrollIntoViewIfNeeded();
     const from = await middleOfItem(itemNamed(item));
     const to = await middleOfItem(itemNamed(onto));
-    await pointerCarry(page, from, to);
+    await carryByPointer(page, from, to);
     let pointer = to;
     return {
       carryBack: async (): Promise<void> => {
@@ -75,7 +75,7 @@ export const threeItemsFigure = (page: Page, name: ExhibitName) => {
     first: items.first(),
     last: lastItem,
     named: itemNamed,
-    atRest: (): Promise<boolean> => dragReads.itemsAtRest(theList),
+    atRest: (): Promise<boolean> => dragReadings.itemsAtRest(theList),
     holdAcross,
     holdOver: async (item: string, onto: string): Promise<HeldOver> => {
       const held = await holdAcross(item, onto);

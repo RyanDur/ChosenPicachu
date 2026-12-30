@@ -5,7 +5,7 @@ import {routeToServer} from './routeToServer';
 // WebKit checks the address a route sends a request on to as another site's, and Lichess lets any site in
 const letsAnySiteIn = {'access-control-allow-origin': '*', 'access-control-allow-headers': 'authorization'};
 
-const lineFor = (line: object): string => `${JSON.stringify(line)}\n`;
+const textOf = (line: object): string => `${JSON.stringify(line)}\n`;
 
 // Lichess keeps these answers open and adds a line to them as things happen
 const servedAt = async (context: BrowserContext, address: string, opensWith: () => object) => {
@@ -18,12 +18,12 @@ const servedAt = async (context: BrowserContext, address: string, opensWith: () 
     followers.add(response);
     response.on('close', () => followers.delete(response));
     response.writeHead(200, {'content-type': 'application/x-ndjson', ...letsAnySiteIn});
-    response.write(lineFor(opensWith()));
+    response.write(textOf(opensWith()));
   });
   return {
-    adds: (line: object): void => followers.forEach(follower => follower.write(lineFor(line))),
-    endsWith: (line: object): void => followers.forEach(follower => follower.end(lineFor(line)))
+    adds: (line: object): void => followers.forEach(follower => follower.write(textOf(line))),
+    endsWith: (line: object): void => followers.forEach(follower => follower.end(textOf(line)))
   };
 };
 
-export const openLines = {lineFor, servedAt};
+export const lineStreams = {textOf, servedAt};

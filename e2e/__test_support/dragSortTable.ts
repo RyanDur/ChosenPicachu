@@ -1,7 +1,7 @@
 import type {FrameLocator, Locator, Page} from '@playwright/test';
 import {siteFrame} from './siteFrame';
 import {type Box, boxOf} from './box';
-import {dragReads} from './dragReads';
+import {dragReadings} from './dragReadings';
 import {reading} from './reading';
 
 type Point = {x: number; y: number};
@@ -27,7 +27,7 @@ export type Hold = {
 
 const held = async (page: Page, grip: Locator, along: 'x' | 'y', pressedAt: (grip: Locator) => Promise<Point>): Promise<Hold> => {
   await siteFrame(page).hydrated();
-  await dragReads.centeredInView(grip);
+  await dragReadings.centeredInView(grip);
   const home = await pressedAt(grip);
   let at = home;
   const moveTo = async (to: Point): Promise<void> => {
@@ -138,7 +138,7 @@ export const dragSortTable = (page: Page, holder: Locator | FrameLocator) => {
     },
     dragEdge: async (name: string, {by, moves}: {by: number; moves: number}): Promise<void> => {
       await siteFrame(page).hydrated();
-      await dragReads.centeredInView(resizeHandle(name));
+      await dragReadings.centeredInView(resizeHandle(name));
       const middle = centerOf(await boxOf(resizeHandle(name)));
       const screenWidth = page.viewportSize()?.width ?? Infinity;
       const released = Math.min(Math.max(middle.x + by, 1), screenWidth - 1);
@@ -150,7 +150,7 @@ export const dragSortTable = (page: Page, holder: Locator | FrameLocator) => {
     grip,
     bringGripToTheMiddle: async (row: number): Promise<void> => {
       await siteFrame(page).hydrated();
-      await dragReads.centeredInView(grip(row));
+      await dragReadings.centeredInView(grip(row));
     },
     resizeHandle,
     focusHandle: async (name: string): Promise<void> => {
@@ -210,7 +210,7 @@ export const dragSortTable = (page: Page, holder: Locator | FrameLocator) => {
         await cell.getAttribute('aria-label') ?? (await cell.textContent() ?? '').trim())),
     holdColumn,
     holdRow,
-    selectedText: (): Promise<string> => dragReads.selectedText(holder.getByRole('table')),
+    selectedText: (): Promise<string> => dragReadings.selectedText(holder.getByRole('table')),
     reading: async (): Promise<string[]> => (await holder.getByRole('table').ariaSnapshot()).split('\n')
       .map(line => line.trim())
       .filter(line => /^- (table|caption|columnheader|rowheader|img)\b/.test(line)),
@@ -241,10 +241,10 @@ export const dragSortTable = (page: Page, holder: Locator | FrameLocator) => {
     },
     listenToTheMoveReport: async (): Promise<void> => {
       await siteFrame(page).hydrated();
-      await dragReads.moveReport.listenTo(holder.getByRole('status', {name: 'move report'}));
+      await dragReadings.moveReport.listenTo(holder.getByRole('status', {name: 'move report'}));
     },
     whatTheMoveReportSaid: (): Promise<unknown[]> =>
-      dragReads.moveReport.whatWasSaid(holder.getByRole('status', {name: 'move report'})),
+      dragReadings.moveReport.whatWasSaid(holder.getByRole('status', {name: 'move report'})),
     opensTheSortMenu: async (column: string): Promise<void> => {
       await holder.getByRole('button', {name: `sort ${column}`}).click();
       const menu = holder.getByLabel(`sort ${column} by`);

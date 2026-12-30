@@ -5,7 +5,7 @@ import {pillSwitch} from './pillSwitch';
 import {siteFrame} from './siteFrame';
 import type {BarsEdge} from './siteBars';
 import {siteBars} from './siteBars';
-import {painted} from './painted';
+import {paintWait} from './paintWait';
 import {wheel} from './wheel';
 
 const aFewPixels = 8;
@@ -93,7 +93,7 @@ export const anchoredMenuExhibit = (page: Page) => {
     },
     resizesTheWindowTo: async (size: {readonly width: number; readonly height: number}): Promise<void> => {
       await page.setViewportSize(size);
-      await painted.twoFrames(page);
+      await paintWait.twoFrames(page);
     },
     opensWithAStripOfSortByBesideTheBars: async (): Promise<void> => {
       await siteFrame(page).hydrated();
@@ -102,7 +102,7 @@ export const anchoredMenuExhibit = (page: Page) => {
       const {x, y, width, height} = await boxOf(sortBy);
       await page.mouse.click(x + width / 2, side === 'top' ? y + height - aPressInsideTheStrip : y + aPressInsideTheStrip);
       await list.waitFor();
-      await painted.twoFrames(page);
+      await paintWait.twoFrames(page);
     },
     list,
     wheelsDownTheLittlePage: async (by: number): Promise<void> => {

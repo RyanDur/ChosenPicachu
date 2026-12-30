@@ -1,6 +1,6 @@
 import {expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {anotherWindow, market, siteFrame, stillTables, stoppedClock} from './__test_support';
+import {secondWindow, market, siteFrame, stillTables, stoppedClock} from './__test_support';
 
 const vwapSaid = 'A screen reader says: last 5 minutes, vwap, $97,405.66';
 const theSecondSet = ['755', '402', '353', '1031.45', '$97,360.11', '+$1,036.20'];
@@ -32,7 +32,7 @@ test('a reader of the still table in Vanilla keeps the numbers and the pressed c
   await expect(vanilla.whatAScreenReaderSays).toHaveText(vwapInTheSecondSet);
 
   await test.step('another window tells the frame the third set', async () => {
-    await anotherWindow(page).tells(vanilla.shown, {widths: 'dealt', numbers: 'set-3'});
+    await secondWindow(page).tells(vanilla.shown, {widths: 'dealt', numbers: 'set-3'});
 
     await expect.soft(vanilla.thisHour).toHaveText(theSecondSet);
     await expect.soft(vanilla.whatAScreenReaderSays).toHaveText(vwapInTheSecondSet);

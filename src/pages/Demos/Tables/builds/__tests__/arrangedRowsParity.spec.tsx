@@ -1,11 +1,11 @@
-import {bothWorlds} from '../../frame/__test_support';
+import {worldShapes} from '../../frame/__test_support';
 import {ArrangedRowsTable} from '../ArrangedRowsTable';
 import arrangedRowsHtml from '../ArrangedRowsTable/vanilla/arranged-rows-table.html?raw';
 import {arrangedRowsBoot} from '../ArrangedRowsTable/vanilla/boot';
 
 describe('the two worlds of part 7 deal the same table', () => {
   test('should stand the frame markup exactly as the react table renders', async () => {
-    const {react, vanilla} = await bothWorlds.shapesOf(<ArrangedRowsTable/>, arrangedRowsHtml, arrangedRowsBoot.into);
+    const {react, vanilla} = await worldShapes.of(<ArrangedRowsTable/>, arrangedRowsHtml, arrangedRowsBoot.into);
 
     expect(vanilla).toEqual(react);
   });

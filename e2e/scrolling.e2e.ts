@@ -2,7 +2,7 @@ import {Locator, expect} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {assertionPatience} from './__test_support/patience';
 import {
-  boxOf, chessDashboard, demosPage, feedbackOn, friendsTab, painted, practicePage, recordPage, scrolling,
+  boxOf, chessDashboard, demosPage, siteFeedback, friendsTab, paintWait, practicePage, recordPage, scrolling,
   siteFrame, standInFriends, standInLichess, wheel, zIndexTab
 } from './__test_support';
 
@@ -51,7 +51,7 @@ test.describe('a keyboard and a mouse', {tag: '@desktop'}, () => {
     await scrolling.clickWhereItIs(page, demosPage(page).tab('Z-index'));
 
     await expect(zIndexTab(page).partLink('Why Third is on top')).toBeAttached();
-    await painted.twoFrames(page);
+    await paintWait.twoFrames(page);
     expect(await topOf(tabs)).toBe(where);
   });
 
@@ -76,13 +76,13 @@ test.describe('a keyboard and a mouse', {tag: '@desktop'}, () => {
     await held.hover();
     const before = await scrolling.documentY(page);
     expect(await wheel.documentDown(page, 200)).toBeGreaterThan(before);
-    await scrolling.clickWhereItIs(page, feedbackOn(page).open);
-    await expect(feedbackOn(page).dialog).toBeVisible();
+    await scrolling.clickWhereItIs(page, siteFeedback(page).open);
+    await expect(siteFeedback(page).dialog).toBeVisible();
     const where = await scrolling.documentY(page);
 
     await page.mouse.wheel(0, 1000);
 
-    await painted.twoFrames(page);
+    await paintWait.twoFrames(page);
     expect(await scrolling.documentY(page)).toBe(where);
   });
 });

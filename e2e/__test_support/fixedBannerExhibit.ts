@@ -1,5 +1,5 @@
 import type {Locator, Page} from '@playwright/test';
-import {drawingReads} from './drawingReads';
+import {drawingOverlap} from './drawingOverlap';
 import {pillSwitch} from './pillSwitch';
 
 type BannerStep = '1 · Written in a card' | '2 · Moved to the page' | '3 · A bigger number arrives';
@@ -17,8 +17,8 @@ export const fixedBannerExhibit = (page: Page) => {
   return {
     stepsTo: (step: BannerStep): Promise<void> => steps.choose(step),
     takesAPressWhereCardTwoMeetsTheBanner: (pressed: Drawn) => (): Promise<boolean> =>
-      drawingReads.takesAPressWhereAllMeet(drawn[pressed], [banner, cardTwo], littlePage),
+      drawingOverlap.takesAPressWhereAllMeet(drawn[pressed], [banner, cardTwo], littlePage),
     takesAPressAtTheBannersEnd: (pressed: Drawn) => (): Promise<boolean> =>
-      drawingReads.takesAPressWhereAllMeet(drawn[pressed], [dismiss], littlePage)
+      drawingOverlap.takesAPressWhereAllMeet(drawn[pressed], [dismiss], littlePage)
   };
 };

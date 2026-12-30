@@ -7,7 +7,7 @@ import tableHtml from '../../builds/WidenedColumnsTable/vanilla/widened-columns-
 import {orderingBoot} from '../vanilla/ordering';
 import {Hand, hand} from '../../__test_support/hand';
 import {sortMenu} from '@components/DragSortableTable/__test_support/sortMenu';
-import {ticked} from '../../__test_support/ticked';
+import {tickedCell} from '../../__test_support/tickedCell';
 
 type Stage = {
   readonly feed?: Feed;
@@ -54,8 +54,8 @@ export const vanillaFrame = {
   row,
   grip,
   cell,
-  markOn: (lookback: string, column: string): string => ticked.heardIn(cell(lookback, column)),
-  numberIn: (lookback: string, column: string): string => ticked.numberIn(cell(lookback, column).textContent),
+  markOn: (lookback: string, column: string): string => tickedCell.heardIn(cell(lookback, column)),
+  numberIn: (lookback: string, column: string): string => tickedCell.numberIn(cell(lookback, column).textContent),
   columnOrder,
   lookbackNames: (): string[] => screen.getAllByRole('rowheader').map(rowHeader => rowHeader.textContent.trim()),
   moveReport: (): HTMLElement => screen.getByRole('status', {name: 'move report'}),

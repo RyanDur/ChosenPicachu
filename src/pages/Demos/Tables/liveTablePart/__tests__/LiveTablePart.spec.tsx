@@ -8,7 +8,7 @@ import {
 } from '@components/market/__test_support';
 import {stillTable} from '../../builds/StillTable/__test_support/stillTable';
 import {tradePath} from '../../builds/LiveTable/LiveTableBuild/TradePath/__test_support/tradePath';
-import {ticked} from '../../__test_support/ticked';
+import {tickedCell} from '../../__test_support/tickedCell';
 import {tablesTab} from '@pages/Demos/Tables/__test_support';
 import {partStory} from '@pages/Demos/Tables/stories/__test_support';
 
@@ -81,7 +81,7 @@ describe('the live table on its part', () => {
   test('should keep the vanilla path and the line on what the frame tells, though the page’s market holds a trade',
     async () => {
       const feed = await theLivePartStreaming();
-      await waitFor(() => expect(stillTable.numbersOf('this hour').map(ticked.numberIn)).toContain('0'));
+      await waitFor(() => expect(stillTable.numbersOf('this hour').map(tickedCell.numberIn)).toContain('0'));
       broadcast(feed, [tradeFrame(50001, now, '0.2', 'bought')]);
       await demosPage.findSays(/^1 trade held/);
 
@@ -95,7 +95,7 @@ describe('the live table on its part', () => {
     standInTradeHistory.answers(recentTradesNewestFirst);
     render(<TestApp at={theLivePart}/>);
 
-    await waitFor(() => expect(stillTable.numbersOf('this hour').map(ticked.numberIn))
+    await waitFor(() => expect(stillTable.numbersOf('this hour').map(tickedCell.numberIn))
       .toEqual(['4', '3', '1', '0.41', '$50,001.93', '+$3.00']));
     expect(await stillTable.found()).toHaveAttribute('aria-busy', 'false');
   });
@@ -183,7 +183,7 @@ describe('the live table on its part', () => {
 
   test('should say how many trades the store holds and how many cells the last write changed', async () => {
     const feed = await theLivePartStreaming();
-    await waitFor(() => expect(stillTable.numbersOf('this hour').map(ticked.numberIn)).toContain('0'));
+    await waitFor(() => expect(stillTable.numbersOf('this hour').map(tickedCell.numberIn)).toContain('0'));
 
     broadcast(feed, [tradeFrame(50001, now - 1, '0.1', 'sold'), tradeFrame(50002, now, '0.2', 'bought')]);
 
@@ -192,7 +192,7 @@ describe('the live table on its part', () => {
 
   test('should count a lone trade held as one', async () => {
     const feed = await theLivePartStreaming();
-    await waitFor(() => expect(stillTable.numbersOf('this hour').map(ticked.numberIn)).toContain('0'));
+    await waitFor(() => expect(stillTable.numbersOf('this hour').map(tickedCell.numberIn)).toContain('0'));
 
     broadcast(feed, [tradeFrame(50001, now, '0.2', 'bought')]);
 
@@ -214,7 +214,7 @@ describe('the live table on its part', () => {
   test('before the first trade, should say the store holds none in the last hour, and nothing of a write', async () => {
     await theLivePartStreaming();
 
-    await waitFor(() => expect(stillTable.numbersOf('this hour').map(ticked.numberIn)).toContain('0'));
+    await waitFor(() => expect(stillTable.numbersOf('this hour').map(tickedCell.numberIn)).toContain('0'));
 
     expect(demosPage.says('No trades held in the last hour.')).toBeVisible();
   });
@@ -223,14 +223,14 @@ describe('the live table on its part', () => {
     async () => {
       const feed = await theLivePartStreaming();
       broadcast(feed, [tradeFrame(50001, now, '0.2', 'bought')]);
-      await waitFor(() => expect(ticked.numberIn(stillTable.numberAt('this minute', 'buys'))).toBe('1'));
+      await waitFor(() => expect(tickedCell.numberIn(stillTable.numberAt('this minute', 'buys'))).toBe('1'));
       const [rowsBefore, columnsBefore] = [stillTable.rowNames(), stillTable.columnNames()];
 
       broadcast(feed, [tradeFrame(50002, now + 1, '0.3', 'sold')]);
 
-      await waitFor(() => expect(ticked.numberIn(stillTable.numberAt('this minute', 'sells'))).toBe('1'));
+      await waitFor(() => expect(tickedCell.numberIn(stillTable.numberAt('this minute', 'sells'))).toBe('1'));
       expect([stillTable.rowNames(), stillTable.columnNames()]).toEqual([rowsBefore, columnsBefore]);
-      expect(ticked.numberIn(stillTable.numberAt('this minute', 'buys'))).toBe('1');
+      expect(tickedCell.numberIn(stillTable.numberAt('this minute', 'buys'))).toBe('1');
     });
 
   test('should link to the charts part that opens the socket', async () => {

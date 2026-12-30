@@ -39,8 +39,8 @@ const listenForTheDrop = (onThePage: Locator): Promise<void> => onThePage.evalua
 const wordsDropped = (onThePage: Locator): Promise<unknown> =>
   onThePage.evaluate(() => Reflect.get(globalThis, 'wordsDropped'));
 
-export const dragReads = {
+export const dragReadings = {
   centeredInView, selectedText, stillSliding, itemsAtRest,
   moveReport: {listenTo, whatWasSaid},
-  drop: {listenFor: listenForTheDrop, wordsDropped}
+  drop: {listenFor: listenForTheDrop, words: wordsDropped}
 };

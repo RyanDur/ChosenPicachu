@@ -1,6 +1,6 @@
 import type {Locator, Page} from '@playwright/test';
 import {boxOf} from './box';
-import {drawingReads} from './drawingReads';
+import {drawingOverlap} from './drawingOverlap';
 import {pillSwitch} from './pillSwitch';
 import {siteFrame} from './siteFrame';
 
@@ -49,7 +49,7 @@ export const positionExhibit = (page: Page) => {
       shownOnceChosen(parentPills.pill(position), () => parentPills.choose(position)),
     spotOf,
     secondIsOnTopWhereItMeetsFirst: (): Promise<boolean> =>
-      drawingReads.takesAPressWhereAllMeet(boxNamed('Second'), [boxNamed('First'), boxNamed('Second')]),
+      drawingOverlap.takesAPressWhereAllMeet(boxNamed('Second'), [boxNamed('First'), boxNamed('Second')]),
     wheelsTheLittlePage
   };
 };

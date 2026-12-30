@@ -1,5 +1,5 @@
 import type {BrowserContext} from '@playwright/test';
-import {openLines} from './openLines';
+import {lineStreams} from './lineStreams';
 
 // the id is the one standInGames opens its first game with: a challenge's id becomes its game's
 const fromIris = {
@@ -13,7 +13,7 @@ const fromIris = {
 export const standInChallenges = {
   waitsFor: async (context: BrowserContext) => {
     const declinedWith: (string | null)[] = [];
-    await openLines.servedAt(context, '**/lichess/api/stream/event', () => ({type: 'challenge', challenge: fromIris}));
+    await lineStreams.servedAt(context, '**/lichess/api/stream/event', () => ({type: 'challenge', challenge: fromIris}));
     await context.route('**/lichess/api/challenge/*/accept', route => route.fulfill({json: {ok: true}}));
     await context.route('**/lichess/api/challenge/*/decline', async route => {
       declinedWith.push(route.request().postData());

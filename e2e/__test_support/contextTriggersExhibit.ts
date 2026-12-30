@@ -1,5 +1,5 @@
 import type {Page} from '@playwright/test';
-import {drawingReads, type Pressed} from './drawingReads';
+import {drawingOverlap, type Pressed} from './drawingOverlap';
 import {pillSwitch} from './pillSwitch';
 
 export type TriggerLabel = 'nothing' | 'z-index: 1' | 'opacity: 0.9' | 'transform: rotate(-1deg)' | 'isolation: isolate';
@@ -12,6 +12,6 @@ export const contextTriggersExhibit = (page: Page) => {
     wears: (trigger: TriggerLabel): Promise<void> => wears.choose(trigger),
     chosen: (): Promise<string> => wears.chosen(),
     takesAPressWhereTheyMeet: (pressed: Pressed) => (): Promise<boolean> =>
-      drawingReads.takesAPressWhereTheyMeet(drawing, pressed)
+      drawingOverlap.takesAPressWhereTheyMeet(drawing, pressed)
   };
 };

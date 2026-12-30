@@ -2,7 +2,7 @@ import {FC} from 'react';
 import {MemoryRouter} from 'react-router';
 import {render} from '@testing-library/react';
 import {Lookback} from '@components/market/lookbacks';
-import {measuresFor} from '../__test_support/measures';
+import {lookbackMeasures} from '../__test_support/lookbackMeasures';
 import {StillTable} from '../StillTable';
 import {TableSnapshotContext} from '../tableSnapshotContext';
 import {stillTable} from '../__test_support/stillTable';
@@ -11,7 +11,7 @@ import {tableShape} from '../../../frame/__test_support';
 
 const keys: readonly Lookback[] = ['minute', 'five-minutes', 'fifteen-minutes', 'hour', 'session'];
 const lookbacks = ['this minute', 'last 5 minutes', 'last 15 minutes', 'this hour', 'session'];
-const rows = [12, 58, 171, 702, 4118].map((trades, at) => measuresFor(keys[at], lookbacks[at], trades));
+const rows = [12, 58, 171, 702, 4118].map((trades, at) => lookbackMeasures(keys[at], lookbacks[at], trades));
 
 const FilledTable: FC = () =>
   <TableSnapshotContext value={{rows, busy: false, refused: false}}><StillTable/></TableSnapshotContext>;

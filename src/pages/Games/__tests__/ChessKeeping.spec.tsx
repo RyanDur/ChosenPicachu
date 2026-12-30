@@ -6,7 +6,7 @@ import {FreshBrowser, freshBrowser} from '@__test_support/freshBrowser';
 import {blockedStorage} from '@__test_support/blockedStorage';
 import {TestApp} from '@__test_support/TestApp';
 import {site} from '@pages/__test_support/site';
-import {anotherTab} from '../Chess/__test_support/anotherTab';
+import {secondTab} from '../Chess/__test_support/secondTab';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
 import {chessDashboard} from '../Chess/ChessClub/ChessDashboard/__test_support/chessDashboard';
 import {chessReplay} from '../Chess/ChessGame/MovesCard/__test_support/chessReplay';
@@ -280,7 +280,7 @@ describe('a chess game the players come back to with Back', () => {
     await chessGame.whitePlays();
     await blackAnswers();
     await page.isLeftForAnotherPage();
-    anotherTab.changesTheGame(browser, game => ({...game, ending: {type: 'resigned', side: 'white'}}));
+    secondTab.changesTheGame(browser, game => ({...game, ending: {type: 'resigned', side: 'white'}}));
     await page.isBackAsItWasLeft();
     return page;
   };
@@ -358,7 +358,7 @@ describe('a chess game the players come back to with Back', () => {
     render(<TestApp at={Paths.games} page={page}/>);
     expect(await chessDashboard.diagrams()).toEqual(['The board after 1 move']);
     await page.isLeftForAnotherPage();
-    anotherTab.removesTheGames(browser);
+    secondTab.removesTheGames(browser);
 
     await page.isBackAsItWasLeft();
 
@@ -375,7 +375,7 @@ describe('a chess game changed in another tab', () => {
     await chessGame.tabIntoTheMoves();
     await chessGame.moveKey('Home');
 
-    anotherTab.changesTheGame(browser, game => ({...game, moves: [...game.moves, {from: 'g1', to: 'f3'}]}));
+    secondTab.changesTheGame(browser, game => ({...game, moves: [...game.moves, {from: 'g1', to: 'f3'}]}));
 
     expect(await chessGame.playedMoveOnceListed('knight to f3, Nf3')).toBeVisible();
     expect(await chessGame.playedMove('pawn to e4, e4')).toHaveFocus();
@@ -389,7 +389,7 @@ describe('a chess game changed in another tab', () => {
     await chessGame.bringAPawnToTheLastRow();
     expect(chessGame.promotionOffers()).toContain('Queen');
 
-    anotherTab.changesTheGame(browser, game => ({...game, ending: {type: 'resigned', side: 'white'}}));
+    secondTab.changesTheGame(browser, game => ({...game, ending: {type: 'resigned', side: 'white'}}));
 
     expect(await chessGame.resultSaid('White resigned. Black wins.')).toBeVisible();
     expect(chessGame.promotionIfAny()).toBeNull();

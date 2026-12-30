@@ -1,8 +1,8 @@
 import type {Locator, Page} from '@playwright/test';
 import {maybe} from '@ryandur/sand';
 import {boxOf} from './box';
-import {dragReads} from './dragReads';
-import {pointerCarry} from './pointerCarry';
+import {dragReadings} from './dragReadings';
+import {carryByPointer} from './carryByPointer';
 import {finger} from './finger';
 import {assertionPatience} from './patience';
 import {nudgeToDragover} from './nudgeToDragover';
@@ -69,8 +69,8 @@ export const sortableList = (page: Page) => {
     item: seatOf,
     grip: gripNamed,
     heard: page.getByRole('status', {name: 'What a screen reader hears', exact: true}),
-    wordsDropped: (): Promise<unknown> => dragReads.drop.wordsDropped(list),
-    atRest: (): Promise<boolean> => dragReads.itemsAtRest(list),
+    wordsDropped: (): Promise<unknown> => dragReadings.drop.words(list),
+    atRest: (): Promise<boolean> => dragReadings.itemsAtRest(list),
     focusTheGripOf: async (item: string): Promise<void> => {
       await (await pressable(gripFor(item))).focus();
     },
@@ -96,8 +96,8 @@ export const sortableList = (page: Page) => {
       const from = await middleInView(await pressable(gripFor(item)));
       const to = await pastTheMiddleOf(seatOf(onto), from);
       await listenForTheDragEnd();
-      await dragReads.drop.listenFor(list);
-      await pointerCarry(page, from, to);
+      await dragReadings.drop.listenFor(list);
+      await carryByPointer(page, from, to);
       // CI's WebKit log showed that when the list makes room as we hover, and so puts an element under the pointer, a
       // move onto it fires dragenter and no dragover. The nudges go across the carry, not along it: along it, an aim
       // that lands a pixel inside the edge of the item's letter crosses that edge on every nudge, and each crossing is

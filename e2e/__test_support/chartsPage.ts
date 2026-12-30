@@ -1,6 +1,6 @@
 import type {Locator, Page} from '@playwright/test';
 import {boxOf} from './box';
-import {dragReads} from './dragReads';
+import {dragReadings} from './dragReadings';
 import {middleOf} from './middleOf';
 import {siteFrame} from './siteFrame';
 
@@ -53,7 +53,7 @@ export const chartsPage = (page: Page) => {
     ]);
     const x = grip.x + grip.width / 2;
     const pressedAt = grip.y + grip.height / 2;
-    await dragReads.drop.listenFor(chart);
+    await dragReadings.drop.listenFor(chart);
     await page.mouse.move(x, pressedAt);
     await page.mouse.down();
     await page.mouse.move(x, pressedAt + 10, {steps: 5});
@@ -69,7 +69,7 @@ export const chartsPage = (page: Page) => {
   const middleOfTheDrawing = async (region: string): Promise<{x: number; y: number}> => {
     await siteFrame(page).hydrated();
     const drawing = page.getByRole('region', {name: region, exact: true}).getByRole('figure');
-    await dragReads.centeredInView(drawing);
+    await dragReadings.centeredInView(drawing);
     return middleOf(await boxOf(drawing, `the ${region} drawing is not shown`));
   };
   const clickTheMiddleOfTheDrawing = async (region: string): Promise<void> => {
@@ -120,7 +120,7 @@ export const chartsPage = (page: Page) => {
     },
     carryByTheGrip,
     dragByTheDrawingOntoTheNext,
-    wordsDropped: (): Promise<unknown> => dragReads.drop.wordsDropped(report),
+    wordsDropped: (): Promise<unknown> => dragReadings.drop.words(report),
     fingerOnTheGrip,
     priceShown: (price: string): Locator => priceCard.getByText(price),
     priceCardScope: async (): Promise<string> =>
@@ -137,7 +137,7 @@ export const chartsPage = (page: Page) => {
     leftOut: page.getByRole('paragraph').filter({hasText: /^What the page left out:/}),
     backLine: page.getByRole('paragraph').filter({hasText: /^Back: /}),
     linkToThisDesk,
-    stillSliding: (): Promise<number> => dragReads.stillSliding(page.getByRole('listitem')),
+    stillSliding: (): Promise<number> => dragReadings.stillSliding(page.getByRole('listitem')),
     copyLink: page.getByRole('button', {name: 'copy the link to this desk', exact: true}),
     copyOutcome: (words: string): Locator => page.getByRole('status').filter({hasText: words}),
     periodShown: (chart: string, period: string): Locator => page.getByRole('button', {name: new RegExp(`^${chart} period ${period}\\b`)}),

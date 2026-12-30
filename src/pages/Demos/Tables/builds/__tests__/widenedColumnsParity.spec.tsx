@@ -5,7 +5,7 @@ import {
 } from '@components/market/__test_support';
 import {LiveMarket} from '@pages/Demos/LiveMarket';
 import {aggregations} from '@pages/Demos/Tables/__test_support';
-import {bothWorlds, vanillaFrame} from '../../frame/__test_support';
+import {worldShapes, vanillaFrame} from '../../frame/__test_support';
 import {WidenedColumnsTable} from '../WidenedColumnsTable';
 import widenedColumnsHtml from '../WidenedColumnsTable/vanilla/widened-columns-table.html?raw';
 import {orderingBoot} from '../../frame/vanilla/ordering';
@@ -17,7 +17,7 @@ describe('the two worlds of part 9 deal the same table', () => {
   });
 
   test('should stand the frame markup exactly as the react table renders', async () => {
-    const {react, vanilla} = await bothWorlds.shapesOf(<WidenedColumnsTable/>, widenedColumnsHtml, orderingBoot.into);
+    const {react, vanilla} = await worldShapes.of(<WidenedColumnsTable/>, widenedColumnsHtml, orderingBoot.into);
 
     expect(vanilla).toEqual(react);
   });
@@ -30,7 +30,7 @@ describe('the two worlds of part 9 deal the same table', () => {
     await aggregations.afterItsFirstTrade(reactFeed, first);
     broadcast(reactFeed, [second]);
     await waitFor(() => expect(aggregations.spokenIn('this minute', 'trades')).toBe('2 up'));
-    const react = bothWorlds.shapeNow();
+    const react = worldShapes.now();
     unmount();
 
     const frameFeed = await listeningFeed();
@@ -41,6 +41,6 @@ describe('the two worlds of part 9 deal the same table', () => {
     broadcast(frameFeed, [second]);
     await waitFor(() => expect(vanillaFrame.markOn('this minute', 'vwap')).toBe('up'));
 
-    expect(bothWorlds.shapeNow()).toEqual(react);
+    expect(worldShapes.now()).toEqual(react);
   });
 });

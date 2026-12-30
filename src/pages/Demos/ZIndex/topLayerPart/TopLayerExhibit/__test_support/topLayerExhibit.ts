@@ -1,7 +1,6 @@
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {exhibitSamples} from '@pages/Demos/__test_support';
-import {exhibitReads} from '../../../__test_support/exhibitReads';
 
 type Place = 'left alone' | 'top corner' | 'bottom middle' | 'bottom corner';
 
@@ -19,7 +18,8 @@ export const topLayerExhibit = {
   togglesCardOne: async (): Promise<void> => userEvent.click(await raiseCardOne()),
   placePill,
   placesTheList: async (place: Place): Promise<void> => userEvent.click(await placePill(place)),
-  whatTheListDid: async (): Promise<HTMLElement> => exhibitReads.whatTheListDid(await exhibitRegion()),
+  whatTheListDid: async (): Promise<HTMLElement> =>
+    within(await exhibitRegion()).getByRole('status', {name: 'what the list did'}),
   comparedWith: async (): Promise<HTMLElement> =>
     within(await exhibitRegion()).getByRole('status', {name: 'Compared with:'}),
   whereWeMeetIt: async (): Promise<HTMLElement> =>

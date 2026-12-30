@@ -1,7 +1,7 @@
 import {expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {
-  addressTrail, demosPage, hydration, painted, pillSwitch, scrolling, siteFrame, tablesDemo
+  addressTrail, demosPage, hydration, paintWait, pillSwitch, scrolling, siteFrame, tablesDemo
 } from './__test_support';
 
 test('a link saved with an old name and a setting the demos no longer offer settles with the new name, and the old name never comes back', {tag: '@serverRendered'},
@@ -36,7 +36,7 @@ test('a reader who scrolls a tables part opened from a link with a retired choic
 
     await expect(page).toHaveURL(/\/demos\/tables\/the-still-table\/$/);
     await siteFrame(page).hydrated();
-    await painted.twoFrames(page);
+    await paintWait.twoFrames(page);
     expect(await scrolling.documentY(page)).toBeGreaterThanOrEqual(scrolledTo);
   });
 

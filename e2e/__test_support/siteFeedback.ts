@@ -7,7 +7,7 @@ const footOf = async (locator: Locator): Promise<number> => {
   return y + height;
 };
 
-export const feedbackOn = (page: Page) => {
+export const siteFeedback = (page: Page) => {
   const dialog = page.getByRole('dialog', {name: 'Feedback'});
   const open = page.getByRole('button', {name: 'Feedback', exact: true});
   const status = dialog.getByRole('status');

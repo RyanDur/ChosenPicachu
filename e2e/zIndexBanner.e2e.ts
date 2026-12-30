@@ -1,6 +1,6 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/historyWrites';
-import {feedbackOn, siteFrame, wholeOnTop, zIndexTab} from './__test_support';
+import {siteFeedback, siteFrame, wholeOnTop, zIndexTab} from './__test_support';
 
 const buildPage = 'demos/z-index/lets-build-this-feature/';
 
@@ -41,7 +41,7 @@ test('a site banner waits out the open Feedback dialog, which stays open, and sh
   await page.goto(buildPage);
   await siteFrame(page).hydrated();
   const banners = zIndexTab(page);
-  const feedback = feedbackOn(page);
+  const feedback = siteFeedback(page);
   await banners.raisesABanner();
   await expect(banners.newestBanner()).toBeVisible();
 
@@ -60,7 +60,7 @@ test('a site banner dismissed just before the Feedback dialog opens is gone once
   await page.goto(buildPage);
   await siteFrame(page).hydrated();
   const banners = zIndexTab(page);
-  const feedback = feedbackOn(page);
+  const feedback = siteFeedback(page);
   await banners.raisesABanner();
   await expect(banners.newestBanner()).toBeVisible();
 
