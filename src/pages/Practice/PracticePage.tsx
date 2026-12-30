@@ -1,6 +1,7 @@
-import {FC} from 'react';
+import {FC, ReactElement} from 'react';
+import {matchOn} from '@ryandur/sand';
 import {CarriedLink} from '@navigation/carriedLink';
-import {Concern, concerns} from '@pages/Record/concerns';
+import {concerns} from '@pages/Record/concerns';
 import {practiceAddress} from './practiceAddress';
 import {useAddressedConcern} from './useAddressedConcern';
 import {StructurePractice} from './structure';
@@ -11,16 +12,10 @@ import './Practice.css';
 
 const appContinuum = 'https://www.appcontinuum.io/';
 
-const practices: Record<Concern, FC> = {
-  'Structure': StructurePractice,
-  'Presentation': PresentationPractice,
-  'Behavior': BehaviorPractice
-};
+const matchConcern = matchOn([...concerns.inOrder]);
 
-export const PracticePage: FC = () => useAddressedConcern().whenShown(concern => {
-  const Practice = practices[concern];
-
-  return <>
+export const PracticePage: FC = () => useAddressedConcern().whenShown(concern =>
+  <>
     <header className="practice-opening">
       <p className="paragraph">Each tab below is one of the three concerns and says how I organize it: the rules I keep,
         the moments in the Record that taught them, and the test that tells me a rule holds. The demos show the rules at
@@ -51,7 +46,10 @@ export const PracticePage: FC = () => useAddressedConcern().whenShown(concern =>
     </nav>
     <section className="practice" aria-labelledby="practice-title">
       <h2 className="sub-title" id="practice-title">how I organize it</h2>
-      <Practice/>
+      {matchConcern(concern, {
+        Structure: (): ReactElement => <StructurePractice/>,
+        Presentation: (): ReactElement => <PresentationPractice/>,
+        Behavior: (): ReactElement => <BehaviorPractice/>
+      }).orNull()}
     </section>
-  </>;
-});
+  </>);

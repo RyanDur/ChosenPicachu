@@ -1,6 +1,6 @@
-import {FC, Fragment, useId} from 'react';
+import {FC, Fragment, ReactElement, useId} from 'react';
 import {EventWord, Region, SheetRegion, Spot, drawnPage} from '../plates';
-import {motions, TurnHead} from '../plates/motions';
+import {matchMotion, Ripple, Turn, TurnHead} from '../plates/motions';
 import {MarkupLines} from '../plates/MarkupLines';
 import './PagePlatesDrawing.css';
 
@@ -96,10 +96,13 @@ export const PagePlatesDrawing: FC = () => {
       <polygon className="drawn-line drawn paper-filled" points={regionPoints(drawnPage.plate, elevations.behavior)}/>
       {drawnPage.events.map(({word, spark, motion}) => {
         const center = projected(spark, elevations.behavior);
-        const Moving = motions[motion];
         return <Fragment key={word}>
-          <Moving cx={center.x} cy={center.y} rx={sparkRadius} ry={sparkRadius * ellipseRatio}
-            markerEnd={`url(#${turnHead})`}/>
+          {matchMotion(motion, {
+            turning: (): ReactElement => <Turn cx={center.x} cy={center.y} rx={sparkRadius}
+              ry={sparkRadius * ellipseRatio} markerEnd={`url(#${turnHead})`}/>,
+            rippling: (): ReactElement => <Ripple cx={center.x} cy={center.y} rx={sparkRadius}
+              ry={sparkRadius * ellipseRatio}/>
+          }).orNull()}
           <circle className="markup-attribute-filled" cx={center.x} cy={center.y} r={sparkRadius}/>
           <text className="drawn-caption monospaced markup-attribute-filled paper-haloed"
             x={nameStartOf(center)} y={nameLineOf(center)}>{word}</text>

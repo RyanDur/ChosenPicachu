@@ -1,4 +1,5 @@
-import {FC, ReactNode} from 'react';
+import {FC, ReactElement, ReactNode} from 'react';
+import {matchOn} from '@ryandur/sand';
 import {PartSection, PartBody, CurrentPartContext, PartOpening} from '@pages/Demos/part';
 import {PartFoot} from '@pages/Demos/part/PartFoot';
 import {Tabs, demoTab} from '@pages/Demos/tab';
@@ -12,13 +13,7 @@ import {TraderNeed} from './TraderNeed';
 import '../../PartPage.css';
 import {useShownTablePart} from './useShownTablePart';
 
-const parts: Record<TablePart, FC> = {
-  'the-need-and-its-clues': TraderNeed,
-  'the-sketch': DesignAsk,
-  'the-slices': TablesStories,
-  'the-still-table': StillTablePart,
-  'the-live-table-and-the-store': LiveTablePart
-};
+const matchPart = matchOn([...tableParts.inOrder]);
 
 const introductions: Record<TablePart, ReactNode> = {
   'the-need-and-its-clues': 'Before a design and before a story, someone tells us what gets in their way.',
@@ -34,7 +29,6 @@ const opensTheTab = (part: TablePart): boolean => part === tableParts.inOrder[0]
 export const PartPage: FC = () => {
   const part = useShownTablePart();
   const {name, ordinal} = tableParts.told(part);
-  const Part = parts[part];
   const {previous, next} = tablesBookNeighbors.of(part);
   const place = `${demoTab.names[Tabs.tables]} · part ${ordinal} of ${tablesBook.inTheBook}`;
   const headingId = tableParts.headingIdOf(part);
@@ -45,7 +39,13 @@ export const PartPage: FC = () => {
     <PartBody>
       <PartOpening><p className="paragraph">{introductions[part]}</p></PartOpening>
       <section className="part-demo">
-        <Part/>
+        {matchPart(part, {
+          'the-need-and-its-clues': (): ReactElement => <TraderNeed/>,
+          'the-sketch': (): ReactElement => <DesignAsk/>,
+          'the-slices': (): ReactElement => <TablesStories/>,
+          'the-still-table': (): ReactElement => <StillTablePart/>,
+          'the-live-table-and-the-store': (): ReactElement => <LiveTablePart/>
+        }).orNull()}
       </section>
       <PartFoot/>
     </PartBody>
