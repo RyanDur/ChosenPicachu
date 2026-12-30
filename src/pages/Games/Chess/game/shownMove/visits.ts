@@ -10,13 +10,13 @@ type GameMoment = {readonly moves: Moves; readonly during: Happening};
 
 type Playback = {readonly moves: Moves; readonly millisecondsUntilTheNextMove: number};
 
-type ReachedPoint = ReplayPoint & {
+type VisitReplayPoint = ReplayPoint & {
   readonly saidByTheSlider: boolean;
   readonly during: Happening;
   readonly playback?: Playback;
 };
 
-export type Visit = {readonly key: string; readonly asked?: number; readonly reached?: ReachedPoint};
+export type Visit = {readonly key: string; readonly asked?: number; readonly replayPoint?: VisitReplayPoint};
 
 type VisitChange =
   | {readonly type: 'visited'; readonly visit: Visit}
@@ -29,15 +29,16 @@ const millisecondsUntilTheFirstMove = 500;
 
 const millisecondsBetweenMoves = 700;
 
-const moveShown = ({reached}: Visit, moves: Moves): number => maybe(reached).map(({upTo}) => upTo).orElse(moves.length);
+const moveShown = ({replayPoint}: Visit, moves: Moves): number =>
+  maybe(replayPoint).map(({upTo}) => upTo).orElse(moves.length);
 
-const millisecondsUntilTheNextMove = ({reached}: Visit, moves: Moves): Maybe<number> =>
-  maybe(reached).mBind(({playback}) => maybe(playback))
+const millisecondsUntilTheNextMove = ({replayPoint}: Visit, moves: Moves): Maybe<number> =>
+  maybe(replayPoint).mBind(({playback}) => maybe(playback))
     .mBind(playback => maybe(playback.moves === moves ? playback.millisecondsUntilTheNextMove : undefined));
 
-const stoppedAt = (visit: Visit, upTo: number, during: Happening): Visit => ({...visit, reached: {
+const stoppedAt = (visit: Visit, upTo: number, during: Happening): Visit => ({...visit, replayPoint: {
   upTo,
-  steppedForward: maybe(visit.reached).map(({steppedForward}) => steppedForward).orElse(false),
+  steppedForward: maybe(visit.replayPoint).map(({steppedForward}) => steppedForward).orElse(false),
   saidByTheSlider: false,
   during
 }});
@@ -45,12 +46,12 @@ const stoppedAt = (visit: Visit, upTo: number, during: Happening): Visit => ({..
 const reduce = reducers.from<Visit, VisitChange>({
   visited: (_, {visit: next}): Visit => next,
   readdressed: (visit, {key, asked}): Visit => ({...visit, key, asked}),
-  wentTo: (visit, {upTo, saidByTheSlider, moves, during}): Visit => ({...visit, reached: {
+  wentTo: (visit, {upTo, saidByTheSlider, moves, during}): Visit => ({...visit, replayPoint: {
     upTo, steppedForward: upTo === moveShown(visit, moves) + 1, saidByTheSlider, during
   }}),
   started: (visit, {moves, during}): Visit => {
     const at = moveShown(visit, moves);
-    return {...visit, reached: {
+    return {...visit, replayPoint: {
       upTo: at === moves.length ? 0 : at,
       steppedForward: false,
       saidByTheSlider: false,
@@ -60,7 +61,7 @@ const reduce = reducers.from<Visit, VisitChange>({
   },
   playedOn: (visit, {moves, during}): Visit => {
     const at = moveShown(visit, moves);
-    return at === moves.length ? stoppedAt(visit, at, during) : {...visit, reached: {
+    return at === moves.length ? stoppedAt(visit, at, during) : {...visit, replayPoint: {
       upTo: at + 1,
       steppedForward: true,
       saidByTheSlider: false,
@@ -69,8 +70,8 @@ const reduce = reducers.from<Visit, VisitChange>({
     }};
   },
   stopped: (visit, {moves, during}): Visit => stoppedAt(visit, moveShown(visit, moves), during),
-  slid: (visit): Visit => maybe(visit.reached)
-    .map((reached): Visit => ({...visit, reached: {...reached, steppedForward: false}})).orElse(visit)
+  slid: (visit): Visit => maybe(visit.replayPoint)
+    .map((replayPoint): Visit => ({...visit, replayPoint: {...replayPoint, steppedForward: false}})).orElse(visit)
 });
 
 const change = actions.creatorsOf<VisitChange>();

@@ -10,7 +10,7 @@ import {Visit, visits} from './visits';
 type ShownMove = {
   readonly at: number;
   readonly replayPoint?: ReplayPoint;
-  readonly whenJustReached: (said: string) => Maybe<string>;
+  readonly whenJustReplayed: (said: string) => Maybe<string>;
   readonly goTo: MoveJump;
   readonly slideTo: MoveJump;
   readonly playing: boolean;
@@ -36,7 +36,7 @@ export const useShownMove = ({moves, lastHappening}: Game, ended: boolean): Show
   const visitFrom = (): Visit => ({
     key,
     asked,
-    reached: maybe(asked).mBind(move => maybe(ended && isAMove(move) ? move : undefined))
+    replayPoint: maybe(asked).mBind(move => maybe(ended && isAMove(move) ? move : undefined))
       .map(upTo => ({upTo, steppedForward: false, saidByTheSlider: false, during: lastHappening}))
       .orElse(undefined)
   });
@@ -46,7 +46,7 @@ export const useShownMove = ({moves, lastHappening}: Game, ended: boolean): Show
   if (visit.key !== key) {
     dispatch(keepsTheMove ? visits.readdressed({key, asked}) : visits.visited({visit: visitFrom()}));
   }
-  const {reached} = visit;
+  const {replayPoint} = visit;
   const at = visits.moveShown(visit, moves);
   const addressed = at === last ? undefined : at;
   const unwritten = ended && asked !== addressed;
@@ -83,8 +83,9 @@ export const useShownMove = ({moves, lastHappening}: Game, ended: boolean): Show
 
   return {
     at,
-    replayPoint: reached,
-    whenJustReached: said => maybe(reached).mBind(point => maybe(point.during === lastHappening ? point : undefined))
+    replayPoint,
+    whenJustReplayed: said => maybe(replayPoint)
+      .mBind(point => maybe(point.during === lastHappening ? point : undefined))
       .map(({saidByTheSlider}) => saidByTheSlider || playing ? '' : said),
     goTo: move => playersGoTo(move, false),
     slideTo: move => playersGoTo(move, true),
