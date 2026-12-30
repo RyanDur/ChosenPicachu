@@ -52,7 +52,7 @@ import framedColumnsSource from '../frame/vanilla/framedColumns.ts?sample';
 import frameHtml from '../builds/ArrangedColumnsTable/vanilla/arranged-columns-table.html?sample';
 import eagerSource from '../frame/vanilla/eager.ts?sample';
 import carryPath from '../frame/vanilla/tableBehavior/carry.ts?path';
-import stillCssPath from '../builds/StillTable.css?path';
+import tableBuildCssPath from '../builds/TableBuild.css?path';
 import tableRoomCssPath from '../TableRoom.css?path';
 import tickingCssPath from '../builds/Ticking.css?path';
 import surfaceCssPath from '../../../../styles/surface.css?path';
@@ -417,13 +417,13 @@ const workingCode: Record<World, readonly string[]> = {
     tableStatePath, reducerPath, arrangedColumnsTableSource.path, tableBuildPath, columnsKeptSource.path,
     columnOrderHookPath, columnOrderPath, landedEntryPath, readerArrivedPath, columnsTraversedSource.path,
     ...[rowSource, headersSource, placingSource, reportSource, sortableCss].map(({path}) => path),
-    stillCssPath, tableRoomCssPath, tickingCssPath],
+    tableBuildCssPath, tableRoomCssPath, tickingCssPath],
   vanilla: [...[...sharedCode, ownSizesSource, byNameSource, surveyedTableSource].map(({path}) => path),
     eagerSource.path, carryPath, bootSource.path, framedColumnsSource.path,
     chosenColumnsPath, choicesMessagePath, choicesAppliedPath, columnsMovedPath, tableBuildPath, tableFramePath,
     columnOrderHookPath, landedEntryPath, columnsTraversedSource.path, addressedChoicesPath,
     columnOrderPath, frameColumnsSource.path,
-    reportSource.path, sortableCss.path, stillCssPath, tableRoomCssPath, tickingCssPath, frameHtml.path,
+    reportSource.path, sortableCss.path, tableBuildCssPath, tableRoomCssPath, tickingCssPath, frameHtml.path,
     surfaceCssPath]
 };
 

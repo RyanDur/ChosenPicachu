@@ -56,7 +56,7 @@ import fillSource from '../builds/LiveTable/vanilla/fill.ts?sample';
 import numberCellSource from '../frame/vanilla/tableBehavior/numberCell.ts?sample';
 import directionWordPath from '../builds/DirectionWord.tsx?path';
 import liveScriptPath from '../builds/LiveTable/vanilla/live.main.ts?path';
-import stillCssPath from '../builds/StillTable.css?path';
+import tableBuildCssPath from '../builds/TableBuild.css?path';
 import tableRoomCssPath from '../TableRoom.css?path';
 import tickingCssPath from '../builds/Ticking.css?path';
 import surfaceCss from '../../../../styles/surface.css?sample';
@@ -279,12 +279,12 @@ const workingCode: Record<World, readonly string[]> = {
     ...tradePathCode, tradesHeldCountPath,
     directionWordPath, useTableSnapshotPath, tableSnapshotContextPath, liveMarketPath, tradingSource.path,
     useExchangeSource.path, marketContextPath, liveSnapshotSource.path, marketReadPath,
-    stillSnapshotPath, ...marketCode, stillCssPath, tableRoomCssPath, tickingCssPath, tableFigureCssPath,
+    stillSnapshotPath, ...marketCode, tableBuildCssPath, tableRoomCssPath, tickingCssPath, tableFigureCssPath,
     tradePathCssPath, surfaceCss.path],
   vanilla: [tableBuildPath, frameTradesProviderPath, ...tradesHeldCode, tradesHeldMessagePath, tradesAskedMessagePath,
     tableFramePath, frameHeardProviderPath, frameHeardChangePath, frameHeardPath, tableFigurePath, ...tradePathCode,
     tradesHeldCountPath, liveHtmlPath, liveScriptPath, fillSource.path, numberCellSource.path, ...marketCode,
-    marketRefusalPath, marketTroublePath, stillCssPath, tableRoomCssPath, tickingCssPath, tableFigureCssPath,
+    marketRefusalPath, marketTroublePath, tableBuildCssPath, tableRoomCssPath, tickingCssPath, tableFigureCssPath,
     tradePathCssPath, surfaceCss.path]
 };
 
