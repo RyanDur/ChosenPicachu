@@ -16,7 +16,7 @@ import {
   sortMenus,
   moveReport,
   frameRows,
-  settle
+  cellMotion
 } from './tableBehavior';
 import {tableFacts} from '../../tableFacts';
 
@@ -24,7 +24,7 @@ const columnShoving = (context: MountedTable, name: string, to: number, widths: 
   const current = context.order();
   const from = current.indexOf(name);
   tableEvents.tell(context.table, 'column-moved', {column: name, to});
-  settle.shoveColumns(context, survey.displacedBetween(current, from, to), {toward: to > from ? 'start' : 'end', by: maybe(widths[name]).orElse(0)});
+  cellMotion.shoveColumns(context, survey.displacedBetween(current, from, to), {toward: to > from ? 'start' : 'end', by: maybe(widths[name]).orElse(0)});
 };
 
 const columnTo = (context: MountedTable, name: string, to: number, widths: PixelSizes): void => {
@@ -34,7 +34,7 @@ const columnTo = (context: MountedTable, name: string, to: number, widths: Pixel
     const over = survey.distanceCrossed(current, widths, from, to);
     columnShoving(context, name, to, widths);
     context.store.dispatch(tableActions.columnWalkedTo({name, to, widths, order: current}));
-    settle.column(context, name, tableState.settlingFromSeat({x: to > from ? -over : over, y: 0}));
+    cellMotion.settleColumn(context, name, tableState.settlingFromSeat({x: to > from ? -over : over, y: 0}));
     const landing = arrangements.movedTo(current, name, to);
     if (arrangements.reordered(current, landing)) {
       tableEvents.tell(context.table, 'column-landed', {column: name, order: landing});
@@ -51,14 +51,14 @@ const columnBeside = (context: MountedTable, name: string, neighbor: string): vo
 
 const rowShoving = (context: MountedTable, row: string, before: readonly string[], {to, heights}: Pick<RowNudge, 'to' | 'heights'>): void => {
   const from = before.indexOf(row);
-  settle.shoveRows(context, survey.displacedBetween(before, from, to), {toward: to > from ? 'up' : 'down', by: maybe(heights[row]).orElse(0)});
+  cellMotion.shoveRows(context, survey.displacedBetween(before, from, to), {toward: to > from ? 'up' : 'down', by: maybe(heights[row]).orElse(0)});
 };
 
 const rowNudged = (context: MountedTable, row: string, {from, to, heights}: RowNudge): void => {
   const before = context.standing();
   rowShoving(context, row, before, {to, heights});
   const crossed = survey.distanceCrossed(before, heights, from, to);
-  settle.row(context, row, tableState.settlingFromSeat({x: 0, y: to > from ? -crossed : crossed}));
+  cellMotion.settleRow(context, row, tableState.settlingFromSeat({x: 0, y: to > from ? -crossed : crossed}));
 };
 
 const rowTo = (context: MountedTable, row: string, {to, heights}: RowNudge): void => {
@@ -83,12 +83,12 @@ const drop = (context: MountedTable): void => {
     const from = tableState.settlingAt(hand.state, order(), standing());
     hand.dispatch(tableActions.dropped({carry: drag, from, landing: {name: drag.held, order: drag.type === 'column' ? order() : standing()}}));
     if (drag.type === 'column') {
-      settle.column(context, drag.held, from);
+      cellMotion.settleColumn(context, drag.held, from);
       if (arrangements.reordered(tableState.orderAtLift(drag), order())) {
         tableEvents.tell(context.table, 'column-landed', {column: drag.held, order: order()});
       }
     } else {
-      settle.row(context, drag.held, from);
+      cellMotion.settleRow(context, drag.held, from);
     }
   }
 };
@@ -117,7 +117,7 @@ const moved = (context: MountedTable, moving: Moving): void => {
 };
 
 const lift = (context: MountedTable, carry: Carry, grab: Grab): void => {
-  settle.untraced(context);
+  cellMotion.clearTraces(context);
   context.store.dispatch(tableActions.lifted({carry, grab}));
 };
 
