@@ -129,8 +129,8 @@ export const RememberedFoldPart: FC = () => {
           <summary id="known-depth" className="fold-bar bold">How the known height works</summary>
           <ol className="passages">
             <li className="passage">
-              <p className="paragraph">The fold is the three parts from the runs above: the {input}, its label and
-                the text. The sample beside this run is the same fold
+              <p className="paragraph">The fold is the three parts from the passages above: the {input}, its label and
+                the text. The sample beside this passage is the same fold
                 in <PartTermLink part="why-the-popover-wins">React</PartTermLink>, the library
                 this site’s script is written in, which writes class
                 as <code className="monospaced">className</code> and for

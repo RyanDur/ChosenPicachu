@@ -179,7 +179,7 @@ describe('the drawings of a box remembering the fold', () => {
 });
 
 describe('how the known height works', () => {
-  const threeParts = /^The fold is the three parts from the runs above/;
+  const threeParts = /^The fold is the three parts from the passages above/;
 
   test('should show, with exclusive chosen, what the closed fold holds once its bar is pressed', async () => {
     render(<TestApp at={demosAt(remembers, '?demos-fold-type=exclusive')}/>);
