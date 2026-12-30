@@ -24,11 +24,11 @@ const readsWithAReason = [
   'e2e/__test_support/focusRing.ts',
   'e2e/__test_support/frameDocument.ts',
   'e2e/__test_support/hydration.ts',
-  'e2e/__test_support/keyboard.ts',
+  'e2e/__test_support/tabKey.ts',
   'e2e/__test_support/paintWait.ts',
-  'e2e/__test_support/scrolling.ts',
+  'e2e/__test_support/documentScroll.ts',
   'e2e/__test_support/sortableList.ts',
-  'e2e/__test_support/wholeOnTop.ts'
+  'e2e/__test_support/isUncovered.ts'
 ];
 
 const shape = {

@@ -2,7 +2,7 @@ import {expect, type Locator, type Page} from '@playwright/test';
 import {readFileSync} from 'node:fs';
 import {maybe} from '@ryandur/sand';
 import {routeToServer} from './routeToServer';
-import {artInstitute} from './artInstitute';
+import {artInstitutePainting} from './artInstitutePainting';
 
 const theArtInstitutesPieces = /\/aic\/\d+\?/;
 
@@ -16,13 +16,13 @@ export const piecePage = (page: Page) => {
     opensAPieceWhosePictureStopsHalfway: async (): Promise<void> => {
       const picture = readFileSync('scripts/lighthouse/fixtures/assets/vam-0-800.jpg');
       await page.route(theArtInstitutesPieces, route => route.fulfill({
-        json: {data: artInstitute.aSundayOnLaGrandeJatte}
+        json: {data: artInstitutePainting.answer}
       }));
-      await routeToServer(page.context(), artInstitute.pictures, (_, response) => {
+      await routeToServer(page.context(), artInstitutePainting.pictures, (_, response) => {
         response.writeHead(200, {'content-type': 'image/jpeg', 'content-length': picture.length});
         response.write(picture.subarray(0, picture.length / 2));
       });
-      await page.goto(`gallery/${artInstitute.aSundayOnLaGrandeJatte.id}?gallery-tab=aic`, {waitUntil: 'commit'});
+      await page.goto(`gallery/${artInstitutePainting.answer.id}?gallery-tab=aic`, {waitUntil: 'commit'});
       await expect.poll(heightOfThePicture, 'the first half of the picture never came').toBeGreaterThan(0);
     },
     loadingSign: piece.getByRole('progressbar', {name: 'loading', exact: true})

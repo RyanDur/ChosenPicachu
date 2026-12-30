@@ -2,7 +2,7 @@ import {not} from '@ryandur/sand';
 import type {Page} from '@playwright/test';
 import {assertionPatience} from './patience';
 import {finger} from './finger';
-import {inTime} from './inTime';
+import {endsInTime} from './endsInTime';
 import {pillSwitch} from './pillSwitch';
 import {siteFrame} from './siteFrame';
 
@@ -11,7 +11,7 @@ const groupAttached = (page: Page, group: string): Promise<void> =>
     .getByRole('radio').first().waitFor({state: 'attached'});
 
 const chosenWithinAMoment = (page: Page, group: string, name: string): Promise<boolean> =>
-  inTime(page.getByRole('group', {name: group, exact: true})
+  endsInTime(page.getByRole('group', {name: group, exact: true})
     .getByRole('radio', {name, exact: true, checked: true})
     .waitFor({state: 'attached', timeout: assertionPatience}));
 

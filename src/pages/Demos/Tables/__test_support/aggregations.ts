@@ -4,7 +4,7 @@ import {computeAccessibleName} from 'dom-accessibility-api';
 import userEvent from '@testing-library/user-event';
 import {dragSortableTable} from '@components/DragSortableTable/__test_support';
 import {standInFeed, Feed} from '@components/market/__test_support';
-import {Hand, hand} from './hand';
+import {MouseButton, mouseButton} from './mouseButton';
 import {sortMenu} from '@components/DragSortableTable/__test_support/sortMenu';
 import {tickedCell} from './tickedCell';
 import {tablesTabPatience} from './tablesTabPatience';
@@ -36,8 +36,8 @@ const afterItsFirstTrade = async (feed: Feed, trade: string): Promise<void> => {
   });
 };
 
-const handOn = (measure: string): Hand =>
-  hand.on(within(card()).getByRole('columnheader', {name: new RegExp(`^${measure}`)}));
+const handOn = (measure: string): MouseButton =>
+  mouseButton.on(within(card()).getByRole('columnheader', {name: new RegExp(`^${measure}`)}));
 
 const resizeHandle = (measure: string): HTMLElement =>
   within(card()).getByRole('button', {name: new RegExp(`^resize ${measure}`)});
@@ -57,7 +57,7 @@ const holdArrowOnHandle = async (measure: string, {repeats}: {repeats: number}):
   };
 };
 
-const handOnGrip = (row: number): Hand => hand.on(within(card()).getByRole('button', {name: `move row ${row}`}));
+const handOnGrip = (row: number): MouseButton => mouseButton.on(within(card()).getByRole('button', {name: `move row ${row}`}));
 
 const columnsWithAButton = (named: RegExp): (string | null)[] => within(card()).getAllByRole('columnheader')
   .filter(header => is(within(header).queryByRole('button', {name: named})))

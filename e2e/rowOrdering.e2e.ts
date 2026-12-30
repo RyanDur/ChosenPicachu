@@ -1,7 +1,7 @@
 import {expect, Page} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {partsPanel} from './__test_support/partsPanel';
-import {dragSortTable, frameDocument, market, partFoot, type Stage, tableWorlds} from './__test_support';
+import {dragSortTable, frameDocument, standInMarket, partFoot, type Stage, tableWorlds} from './__test_support';
 
 const held = 'The arrangement the store holds:';
 const handed = 'The order the read hands the table:';
@@ -9,8 +9,8 @@ const handed = 'The order the read hands the table:';
 const tradersRows = 'this minute, last 5 minutes, last 15 minutes, this hour, session';
 const byVolumeDescending = 'this hour, session, this minute, last 5 minutes, last 15 minutes';
 const openedOnTwoTrades = async (page: Page, stage: Stage) => {
-  await market(page).answers();
-  await market(page).keepsItsFeedQuiet();
+  await standInMarket(page).answers();
+  await standInMarket(page).keepsItsFeedQuiet();
   const table = await tableWorlds.opened(page, stage);
   await expect(table.row(/^this hour/)).toContainText('0.35');
   return table;

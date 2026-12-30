@@ -1,6 +1,6 @@
 import {render} from '@testing-library/react';
 import {appAddress} from '@__test_support/appAddress';
-import {tabbing} from '@__test_support/tabbing';
+import {tabKey} from '@__test_support/tabKey';
 import {site} from '@pages/__test_support';
 import {TestApp} from '@__test_support/TestApp';
 import {Paths} from '@navigation';
@@ -101,7 +101,7 @@ describe('the practice page', () => {
     await practicePage.arrivedOn('Structure');
     const progress = practicePage.link('progress');
 
-    await tabbing.to(progress);
+    await tabKey.to(progress);
 
     expect(progress).toHaveFocus();
   });

@@ -1,6 +1,6 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {dragSortTable, hydration, tableWorlds, tabsTo} from './__test_support';
+import {dragSortTable, hydration, tableWorlds, tabKey} from './__test_support';
 
 const address = 'demos/tables/resize/?demos-world=react';
 
@@ -12,7 +12,7 @@ test('before its script runs, the part Widen a column gives no grip, handle or c
   await test.step('nothing can be moved yet', async () => {
     await expect(trades.grip(1)).toBeDisabled();
     await expect(trades.resizeHandle('volume')).toBeDisabled();
-    await tabsTo(page, trades.columnHeader('trades'));
+    await tabKey.to(page, trades.columnHeader('trades'));
     await expect.soft(trades.columnHeader('trades')).not.toBeFocused();
   });
 
@@ -37,7 +37,7 @@ test('before its script runs, the part Widen a column gives no grip, handle or c
 
   await test.step('Tab stops on the column, and an arrow moves it', async () => {
     await trades.resizeHandle('lookback').focus();
-    await tabsTo(page, trades.columnHeader('trades'));
+    await tabKey.to(page, trades.columnHeader('trades'));
     await expect(trades.columnHeader('trades')).toBeFocused();
     await page.keyboard.press('ArrowRight');
     await expect.poll(trades.columnOrder).toEqual(['lookback', 'buys', 'trades', 'sells', 'volume', 'vwap', 'change']);

@@ -8,7 +8,7 @@ import {standInFeed} from '@components/market/__test_support';
 import {chartPageAt, demosPage, demosAt} from '@pages/Demos/__test_support';
 import {partFoot} from '@pages/Demos/part/PartFoot/__test_support/partFoot';
 import {chartDesk} from '../../ChartDesk/__test_support/chartDesk';
-import {clipboards} from '../__test_support/clipboards';
+import {standInClipboard} from '../__test_support/standInClipboard';
 import {workspacePart} from '../__test_support/workspacePart';
 import {PrerenderedWorkspace} from '../__test_support/PrerenderedWorkspace';
 
@@ -160,7 +160,7 @@ describe('the workspace part', () => {
 
   test('should announce only what answers a press, the copy outcome and the desk report, apart from the feed lamp', async () => {
     render(<TestApp at={chartPageAt('the-workspace', '?demos-charts=pie,bogus')}
-      environment={{origin: 'https://reader.example', clipboard: clipboards.accepting()}}/>);
+      environment={{origin: 'https://reader.example', clipboard: standInClipboard.accepting()}}/>);
     await workspacePart.lineLabeled('What the page left out:');
     await workspacePart.copiesTheLink();
 
@@ -410,7 +410,7 @@ describe('the workspace part', () => {
     const here = chartPageAt('the-workspace', '?demos-charts=candles,price');
 
     test('should copy this desk\'s link and say so beside the button', async () => {
-      const clipboard = clipboards.accepting();
+      const clipboard = standInClipboard.accepting();
       render(<TestApp at={here} environment={{origin: 'https://reader.example', clipboard}}/>);
 
       await workspacePart.copiesTheLink();
@@ -420,7 +420,7 @@ describe('the workspace part', () => {
     });
 
     test('should say when the browser refuses the copy', async () => {
-      render(<TestApp at={here} environment={{origin: 'https://reader.example', clipboard: clipboards.refusing}}/>);
+      render(<TestApp at={here} environment={{origin: 'https://reader.example', clipboard: standInClipboard.refusing}}/>);
 
       await workspacePart.copiesTheLink();
 
@@ -436,7 +436,7 @@ describe('the workspace part', () => {
     });
 
     test('should keep offering the copy by name once it has refused', async () => {
-      render(<TestApp at={here} environment={{origin: 'https://reader.example', clipboard: clipboards.refusing}}/>);
+      render(<TestApp at={here} environment={{origin: 'https://reader.example', clipboard: standInClipboard.refusing}}/>);
       await workspacePart.copiesTheLink();
       await workspacePart.copyOutcome('the browser refused the copy');
 
@@ -444,7 +444,7 @@ describe('the workspace part', () => {
     });
 
     test('should empty the outcome while a second copy is asked, so its answer is said anew', async () => {
-      const clipboard = clipboards.answeringWhenTold();
+      const clipboard = standInClipboard.answeringWhenTold();
       render(<TestApp at={here} environment={{origin: 'https://reader.example', clipboard}}/>);
       await workspacePart.copiesTheLink();
       clipboard.copies(0);
@@ -458,7 +458,7 @@ describe('the workspace part', () => {
     });
 
     test('should say the latest press\'s answer when an earlier one lands after it', async () => {
-      const clipboard = clipboards.answeringWhenTold();
+      const clipboard = standInClipboard.answeringWhenTold();
       render(<TestApp at={here} environment={{origin: 'https://reader.example', clipboard}}/>);
       await workspacePart.copiesTheLink();
       await workspacePart.copiesTheLink();
@@ -472,7 +472,7 @@ describe('the workspace part', () => {
     });
 
     test('should not say an earlier copy again when the reader comes back to that desk', async () => {
-      render(<TestApp cameFrom="/" at={here} environment={{origin: 'https://reader.example', clipboard: clipboards.accepting()}}/>);
+      render(<TestApp cameFrom="/" at={here} environment={{origin: 'https://reader.example', clipboard: standInClipboard.accepting()}}/>);
       await workspacePart.copiesTheLink();
       await workspacePart.copyOutcome('link copied');
       await workspacePart.triesTheMessyDesk();
@@ -485,7 +485,7 @@ describe('the workspace part', () => {
     });
 
     test('should clear a refusal once the desk has changed', async () => {
-      render(<TestApp at={here} environment={{origin: 'https://reader.example', clipboard: clipboards.refusing}}/>);
+      render(<TestApp at={here} environment={{origin: 'https://reader.example', clipboard: standInClipboard.refusing}}/>);
       await workspacePart.copiesTheLink();
       await workspacePart.copyOutcome('the browser refused the copy');
 
@@ -496,7 +496,7 @@ describe('the workspace part', () => {
     });
 
     test('should clear a copy once the desk has changed', async () => {
-      render(<TestApp at={here} environment={{origin: 'https://reader.example', clipboard: clipboards.accepting()}}/>);
+      render(<TestApp at={here} environment={{origin: 'https://reader.example', clipboard: standInClipboard.accepting()}}/>);
       await workspacePart.copiesTheLink();
       await workspacePart.copyOutcome('link copied');
 

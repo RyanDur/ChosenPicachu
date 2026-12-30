@@ -1,6 +1,6 @@
 import {BrowserContext, expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {dragSortTable, pillSwitch, reading, Stage, tableWorlds} from './__test_support';
+import {dragSortTable, pillSwitch, waitUntilSteady, Stage, tableWorlds} from './__test_support';
 import {partsPanel} from './__test_support/partsPanel';
 
 const narrowVwap = 'demos-shares=lookback:30.4,trades:10.1,buys:10.1,sells:10.1,volume:13,vwap:8,change:18.3';
@@ -13,7 +13,7 @@ const vwapFloorByKeys = async (context: BrowserContext, stage: Stage): Promise<n
   const before = await keyed.announcedShare('vwap');
   await keyed.narrowByKeys('vwap', 40);
   await expect.poll(() => keyed.announcedShare('vwap')).toBeLessThan(before);
-  await reading.stopsChanging(page, () => keyed.announcedShare('vwap'));
+  await waitUntilSteady(page, () => keyed.announcedShare('vwap'));
   const floor = await keyed.announcedShare('vwap');
   await keyed.narrowByKeys('vwap', 1);
   await expect(keyed.resizeHandle('vwap')).toHaveAccessibleName(`resize vwap, ${floor}%`);
@@ -29,7 +29,7 @@ test.describe('the part Widen a column in react, its parts hidden', {tag: '@desk
     const before = await held.textContent();
     await table.dragEdge('vwap', {by: 3, moves: 2});
     await expect(held).not.toHaveText(String(before));
-    await reading.stopsChanging(page, () => held.textContent());
+    await waitUntilSteady(page, () => held.textContent());
     const resized = await held.textContent();
 
     await partsPanel(page).hideTheParts();

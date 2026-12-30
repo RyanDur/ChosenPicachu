@@ -1,6 +1,10 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {boxOf, chessDashboard, chessGame, siteFeedback, galleryPage, gameChat, github, openChessGame, playerSeat, browserTextSize, recordPage as theRecord, scrolling, siteFrame, standInGames, standInLichess, tablesDemo, threeItemsFigure, usersPage, stackingQuestion, zIndexTab} from './__test_support';
+import {
+  boxOf, chessDashboard, chessGame, siteFeedback, galleryPage, gameChat, standInGithub, openChessGame, playerSeat,
+  browserTextSize, recordPage as theRecord, documentScroll, siteFrame, standInGames, standInLichess, tablesDemo,
+  threeItemsFigure, usersPage, stackingQuestion, zIndexTab
+} from './__test_support';
 
 test.use({
   launchOptions: [({browserName}, use, {project}) =>
@@ -25,7 +29,7 @@ test('a reader whose browser text is half again as large opens the menu on Home 
 });
 
 test('a reader whose browser text is half again as large has Send in view as Feedback opens, in a window with room for two lines of the note but not five', async ({page}) => {
-  await github.answers(page);
+  await standInGithub.answers(page);
   const feedback = siteFeedback(page);
   await page.setViewportSize({width: 375, height: 720});
   await page.goto('');
@@ -38,7 +42,7 @@ test('a reader whose browser text is half again as large has Send in view as Fee
 });
 
 test('a reader whose browser text is half again as large writes a note in Feedback on a small phone, scrolls down to Send, and sends it', {tag: ['@iPhone', '@firefox']}, async ({page}) => {
-  await github.answers(page);
+  await standInGithub.answers(page);
   const feedback = siteFeedback(page);
   await page.setViewportSize({width: 240, height: 568});
   await page.goto('');
@@ -65,7 +69,7 @@ test('a reader whose browser text is half again as large writes a note in Feedba
 });
 
 test('a reader whose browser text is half again as large scrolls down to Send in Feedback on a small phone held sideways, and sends a note', async ({page}) => {
-  await github.answers(page);
+  await standInGithub.answers(page);
   const feedback = siteFeedback(page);
   await page.setViewportSize(smallPhoneSideways);
   await page.goto('');
@@ -85,7 +89,7 @@ test('a reader whose browser text is half again as large has nothing to scroll t
   await page.goto('demos/charts/join-the-past/');
   await siteFrame(page).hydrated();
 
-  expect(await scrolling.leftBeside(page)).toBe(0);
+  expect(await documentScroll.leftBeside(page)).toBe(0);
 });
 
 test('a reader whose browser text is half again as large has nothing to scroll to sideways beside the workspace on a small phone', async ({page}) => {
@@ -93,7 +97,7 @@ test('a reader whose browser text is half again as large has nothing to scroll t
   await page.goto('demos/charts/the-workspace/');
   await siteFrame(page).hydrated();
 
-  expect(await scrolling.leftBeside(page)).toBe(0);
+  expect(await documentScroll.leftBeside(page)).toBe(0);
 });
 
 test('a reader whose browser text is half again as large has nothing to scroll to sideways beside the dialog on a small phone', async ({page}) => {
@@ -101,7 +105,7 @@ test('a reader whose browser text is half again as large has nothing to scroll t
   await page.goto('demos/z-index/a-modal-with-the-dialog-element/');
   await siteFrame(page).hydrated();
 
-  expect(await scrolling.leftBeside(page)).toBe(0);
+  expect(await documentScroll.leftBeside(page)).toBe(0);
 });
 
 test('a reader whose browser text is half again as large has nothing to scroll to sideways on the Structure tab of Practice on a small phone', async ({page}) => {
@@ -109,7 +113,7 @@ test('a reader whose browser text is half again as large has nothing to scroll t
   await page.goto('practice/structure/');
   await siteFrame(page).hydrated();
 
-  expect(await scrolling.leftBeside(page)).toBe(0);
+  expect(await documentScroll.leftBeside(page)).toBe(0);
 });
 
 test('a reader whose browser text is half again as large has nothing to scroll to sideways on the Presentation tab of Practice on a small phone', async ({page}) => {
@@ -117,7 +121,7 @@ test('a reader whose browser text is half again as large has nothing to scroll t
   await page.goto('practice/presentation/');
   await siteFrame(page).hydrated();
 
-  expect(await scrolling.leftBeside(page)).toBe(0);
+  expect(await documentScroll.leftBeside(page)).toBe(0);
 });
 
 test('a reader whose browser text is half again as large has nothing to scroll to sideways where a tutorial builds the menu and its banner on a small phone, before or after opening a story', async ({page}) => {
@@ -125,12 +129,12 @@ test('a reader whose browser text is half again as large has nothing to scroll t
   await page.setViewportSize(smallPhone);
   await page.goto('demos/z-index/lets-build-this-feature/');
   await siteFrame(page).hydrated();
-  expect.soft(await scrolling.leftBeside(page)).toBe(0);
+  expect.soft(await documentScroll.leftBeside(page)).toBe(0);
 
   await zIndexTab(page).opensTheStory(story);
 
   await expect(zIndexTab(page).startingPlaceIn(story)).toBeVisible();
-  expect(await scrolling.leftBeside(page)).toBe(0);
+  expect(await documentScroll.leftBeside(page)).toBe(0);
 });
 
 test('a reader whose browser text is half again as large opens the answer to which card is on top on a small phone and has nothing to scroll to sideways, nor in a window a little wider', async ({page}) => {
@@ -142,11 +146,11 @@ test('a reader whose browser text is half again as large opens the answer to whi
   await asking.summary.click();
 
   await expect(asking.answer).toBeVisible();
-  expect.soft(await scrolling.leftBeside(page)).toBe(0);
+  expect.soft(await documentScroll.leftBeside(page)).toBe(0);
 
   await page.setViewportSize(fewWordsWide);
 
-  expect(await scrolling.leftBeside(page)).toBe(0);
+  expect(await documentScroll.leftBeside(page)).toBe(0);
 });
 
 test('a reader whose browser text is half again as large opens the record’s research and then a fuller story on a small phone, and has nothing to scroll to sideways', async ({page}) => {
@@ -159,12 +163,12 @@ test('a reader whose browser text is half again as large opens the record’s re
   await record.opensTheResearch();
 
   await expect(record.structureResearch).toBeVisible();
-  expect.soft(await scrolling.leftBeside(page)).toBe(0);
+  expect.soft(await documentScroll.leftBeside(page)).toBe(0);
 
   await record.fullerStoryOf(moment).click();
 
   await expect(record.fullerStoryTold(moment)).toBeVisible();
-  expect(await scrolling.leftBeside(page)).toBe(0);
+  expect(await documentScroll.leftBeside(page)).toBe(0);
 });
 
 test('a reader whose browser text is half again as large has nothing to scroll to sideways on the gallery’s wall on a small phone, with a long word in its titles', async ({page}) => {
@@ -175,7 +179,7 @@ test('a reader whose browser text is half again as large has nothing to scroll t
   await siteFrame(page).hydrated();
   await expect(gallery.firstPiece).toHaveAccessibleName(/Wandsworth-Featherstonehaugh/);
 
-  expect(await scrolling.leftBeside(page)).toBe(0);
+  expect(await documentScroll.leftBeside(page)).toBe(0);
 });
 
 test('a reader whose browser text is half again as large has nothing to scroll to sideways on a far page of the gallery', async ({page}) => {
@@ -186,7 +190,7 @@ test('a reader whose browser text is half again as large has nothing to scroll t
   await siteFrame(page).hydrated();
   await expect(gallery.count).toHaveText(/^Page 1,000 of /);
 
-  expect(await scrolling.leftBeside(page)).toBe(0);
+  expect(await documentScroll.leftBeside(page)).toBe(0);
 });
 
 test('a reader whose browser text is half again as large follows Clone in the actions of the last row but one on a small phone, all of it in the window', async ({page}) => {
@@ -227,7 +231,7 @@ test('a reader whose browser text is half again as large has nothing to scroll t
   await page.goto('demos/tables/the-sketch/');
   await siteFrame(page).hydrated();
 
-  expect(await scrolling.leftBeside(page)).toBe(0);
+  expect(await documentScroll.leftBeside(page)).toBe(0);
 });
 
 test('a reader whose browser text is half again as large moves the sketch of the table along with the arrow keys to its last measure on a small phone', async ({page}) => {

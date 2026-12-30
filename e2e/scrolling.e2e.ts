@@ -2,7 +2,7 @@ import {Locator, expect} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {assertionPatience} from './__test_support/patience';
 import {
-  boxOf, chessDashboard, demosPage, siteFeedback, friendsTab, paintWait, practicePage, recordPage, scrolling,
+  boxOf, chessDashboard, demosPage, siteFeedback, friendsTab, paintWait, practicePage, recordPage, documentScroll,
   siteFrame, standInFriends, standInLichess, wheel, zIndexTab, clickInPlace
 } from './__test_support';
 
@@ -19,7 +19,7 @@ test('a followed link lands at the top of the next page, and going back shows th
   await test.step('the link followed', async () => {
     await away.click();
     await expect(demosPage(page).tabs).toBeVisible();
-    expect.soft(await scrolling.documentAtRest(page)).toBe(0);
+    expect.soft(await documentScroll.atRest(page)).toBe(0);
   });
 
   await test.step('Back', async () => {
@@ -44,7 +44,7 @@ test.describe('a keyboard and a mouse', {tag: '@desktop'}, () => {
     await page.goto('demos/tables/the-live-table-and-the-store/');
     await siteFrame(page).hydrated();
     await demosPage(page).section('the live table').scrollIntoViewIfNeeded();
-    await expect.poll(() => scrolling.documentY(page)).toBeGreaterThan(0);
+    await expect.poll(() => documentScroll.y(page)).toBeGreaterThan(0);
     const tabs = demosPage(page).tabs;
     const where = await topOf(tabs);
 
@@ -59,13 +59,13 @@ test.describe('a keyboard and a mouse', {tag: '@desktop'}, () => {
     await page.goto('practice/structure/');
     await siteFrame(page).hydrated();
     await practicePage(page).part('From the content to the element').scrollIntoViewIfNeeded();
-    await expect.poll(() => scrolling.documentY(page)).toBeGreaterThan(0);
-    const where = await scrolling.documentAtRest(page);
+    await expect.poll(() => documentScroll.y(page)).toBeGreaterThan(0);
+    const where = await documentScroll.atRest(page);
 
     await clickInPlace(page, practicePage(page).tab('Behavior'));
 
     await expect(practicePage(page).title('Behavior')).toBeAttached();
-    expect(await scrolling.documentAtRest(page)).toBe(where);
+    expect(await documentScroll.atRest(page)).toBe(where);
   });
 
   test('the wheel moves the page, and an open Feedback dialog holds it still', async ({page}) => {
@@ -74,16 +74,16 @@ test.describe('a keyboard and a mouse', {tag: '@desktop'}, () => {
     const held = demosPage(page).partTitle('Watch the market live');
     await held.scrollIntoViewIfNeeded();
     await held.hover();
-    const before = await scrolling.documentY(page);
+    const before = await documentScroll.y(page);
     expect(await wheel.documentDown(page, 200)).toBeGreaterThan(before);
     await clickInPlace(page, siteFeedback(page).open);
     await expect(siteFeedback(page).dialog).toBeVisible();
-    const where = await scrolling.documentY(page);
+    const where = await documentScroll.y(page);
 
     await page.mouse.wheel(0, 1000);
 
     await paintWait.twoFrames(page);
-    expect(await scrolling.documentY(page)).toBe(where);
+    expect(await documentScroll.y(page)).toBe(where);
   });
 });
 
@@ -100,7 +100,7 @@ test('a chess player signed in, in a window too short for either tab, keeps thei
   await test.step('from Friends to Games', async () => {
     await clickInPlace(page, friendsTab.tab(page, 'Games'));
     await expect(chessDashboard.newGame(page)).toBeAttached();
-    expect(await scrolling.documentAtRest(page)).toBe(downFriends);
+    expect(await documentScroll.atRest(page)).toBe(downFriends);
   });
 
   await test.step('from Games back to Friends', async () => {
@@ -108,6 +108,6 @@ test('a chess player signed in, in a window too short for either tab, keeps thei
     expect(downGames).toBeGreaterThan(downFriends);
     await clickInPlace(page, friendsTab.tab(page, 'Friends'));
     await expect(friendsTab.list(page)).toBeAttached();
-    expect(await scrolling.documentAtRest(page)).toBe(downGames);
+    expect(await documentScroll.atRest(page)).toBe(downGames);
   });
 });

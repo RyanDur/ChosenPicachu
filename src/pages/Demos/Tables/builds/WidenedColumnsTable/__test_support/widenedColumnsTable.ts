@@ -1,7 +1,7 @@
 import {maybe, not} from '@ryandur/sand';
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import {hand} from '../../../__test_support/hand';
+import {mouseButton} from '../../../__test_support/mouseButton';
 import {sortMenu} from '@components/DragSortableTable/__test_support/sortMenu';
 
 type MenuChoice = 'ascending' | 'descending' | 'reset';
@@ -44,9 +44,9 @@ export const widenedColumnsTable = {
   openedMenuChoice: (column: string, choice: MenuChoice): Promise<HTMLElement> => sortMenu.choice(column, choice),
   choose: async (column: string, choice: MenuChoice): Promise<void> => sortMenu.choose(column, choice),
   pressSortToggle: async (column: string): Promise<void> =>
-    hand.on(within(header(column)).getByRole('button', {name: `sort ${column}`})).press(),
+    mouseButton.on(within(header(column)).getByRole('button', {name: `sort ${column}`})).press(),
   pressSortChoice: async (column: string, choice: MenuChoice): Promise<void> =>
-    hand.on(await sortMenu.choice(column, choice)).press(),
+    mouseButton.on(await sortMenu.choice(column, choice)).press(),
   focusColumn: (name: string): void => header(name).focus(),
   focusRow: (lookback: string): void => grip(lookback).focus(),
   press: async (...keys: string[]): Promise<void> => {

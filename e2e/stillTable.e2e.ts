@@ -1,13 +1,13 @@
 import {expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {secondWindow, market, siteFrame, stillTables, stoppedClock} from './__test_support';
+import {secondWindow, standInMarket, siteFrame, stillTables, stoppedClock} from './__test_support';
 
 const vwapSaid = 'A screen reader says: last 5 minutes, vwap, $97,405.66';
 const theSecondSet = ['755', '402', '353', '1031.45', '$97,360.11', '+$1,036.20'];
 
 test('a reader of the still table in Vanilla meets the frame once it has applied their choices, with no wait to run out', async ({page}) => {
   await stoppedClock(page).showing(new Date('2026-12-10T12:00:00Z'));
-  await market(page).answers();
+  await standInMarket(page).answers();
   const vanilla = stillTables.vanilla(page);
   const assembly = await vanilla.assemblyHeld();
   await page.goto('demos/tables/the-still-table/?demos-world=vanilla&demos-numbers=set-2');
@@ -51,7 +51,7 @@ test('a reader of the still table in Vanilla keeps the numbers and the pressed c
 });
 
 test('a reader of the still table in Vanilla whose market refuses no longer sees the line saying so once they ask for other numbers', async ({page}) => {
-  await market(page).refuses();
+  await standInMarket(page).refuses();
   await page.goto('demos/tables/the-still-table/?demos-world=vanilla');
   await siteFrame(page).hydrated();
   const {refusal, thisHour, showOtherNumbers} = stillTables.vanilla(page);
@@ -66,7 +66,7 @@ test('a reader of the still table in Vanilla whose market refuses no longer sees
 for (const [world, build] of [['react', 'React'], ['vanilla', 'Vanilla']] as const) {
   test(`a reader of the still table in ${build} asks for other numbers, which move vwap while the columns are sized by them and not once the style sheet deals them, and presses a number to hear it, on to the last by quick arrows`, {tag: '@webkit'}, async ({page}) => {
     const still = stillTables[world](page);
-    await market(page).answers();
+    await standInMarket(page).answers();
     await page.goto(`demos/tables/the-still-table/?demos-world=${world}&demos-widths=sized`);
     await siteFrame(page).hydrated();
     await expect(still.thisHour).toHaveText(stillTables.marketHourCells);

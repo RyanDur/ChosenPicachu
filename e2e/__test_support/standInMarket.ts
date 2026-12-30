@@ -18,7 +18,7 @@ const aTrade = (id: number): string => JSON.stringify({
 
 const history = '**/trade-history/products/*/trades*';
 
-export const market = (page: Page) => ({
+export const standInMarket = (page: Page) => ({
   answers: async (): Promise<void> => {
     await page.route(history, route => route.fulfill({json: recentTrades}));
   },

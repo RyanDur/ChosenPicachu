@@ -1,6 +1,6 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {chessGame, devices, finishedChessGame, pressTab} from './__test_support';
+import {chessGame, devices, finishedChessGame, tabKey} from './__test_support';
 
 test.describe('a finished game of chess on a phone held upright', () => {
   test.beforeEach(async ({page}) => page.setViewportSize(devices.iPhone.viewport));
@@ -12,11 +12,11 @@ test.describe('a finished game of chess on a phone held upright', () => {
     await expect(chessGame.everyStepUnderTheBoard(page)).toHaveCount(5);
     await chessGame.square(page, 'a6').focus();
 
-    await pressTab(page);
+    await tabKey.press(page);
     await expect(chessGame.stepUnderTheBoard(page, 'To the start of the game')).toBeFocused();
-    for (let step = 1; step < 5; step++) await pressTab(page);
+    for (let step = 1; step < 5; step++) await tabKey.press(page);
     await expect(chessGame.stepUnderTheBoard(page, 'Play it through from here')).toBeFocused();
-    await pressTab(page);
+    await tabKey.press(page);
 
     await expect(chessGame.menuOnTheMovesCard(page)).toBeFocused();
   });

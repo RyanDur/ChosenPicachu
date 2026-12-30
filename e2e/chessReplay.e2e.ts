@@ -1,6 +1,6 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {chessGame, finishedChessGame, scrolling} from './__test_support';
+import {chessGame, finishedChessGame, documentScroll} from './__test_support';
 
 test('players look through a long game, and its list is at the move shown but where they take it themselves', async ({page}) => {
   await finishedChessGame.opensALongOne(page);
@@ -48,12 +48,12 @@ test('players step under the board with the list below the screen, and it follow
   await page.setViewportSize({width: 390, height: 400});
   await finishedChessGame.opensALongOne(page);
   await chessGame.stepUnderTheBoard(page, 'Forward one move').scrollIntoViewIfNeeded();
-  const where = await scrolling.documentY(page);
+  const where = await documentScroll.y(page);
 
   await chessGame.stepUnderTheBoard(page, 'To the start of the game').click();
 
   await expect(chessGame.moveShown(page)).toHaveText('Moves 0 of 150');
-  await expect.poll(() => scrolling.documentY(page)).toBe(where);
+  await expect.poll(() => documentScroll.y(page)).toBe(where);
   await chessGame.moveLine(page).scrollIntoViewIfNeeded();
   await expect(chessGame.moveListedAt(page, 1)).toBeInViewport();
 });

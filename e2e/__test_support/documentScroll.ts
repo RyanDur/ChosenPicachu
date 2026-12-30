@@ -1,11 +1,11 @@
 import {expect, type Page} from '@playwright/test';
 import {paintWait} from './paintWait';
 import {arrivalPatience} from './patience';
-import {reading} from './reading';
+import {waitUntilSteady} from './waitUntilSteady';
 
 export type PixelReader = () => Promise<number>;
 
-const documentY = (page: Page): Promise<number> => page.evaluate(() => window.scrollY);
+const y = (page: Page): Promise<number> => page.evaluate(() => window.scrollY);
 
 const leftBelow = (page: Page): Promise<number> =>
   page.evaluate(() => {
@@ -26,27 +26,27 @@ const leftBeside = (page: Page): Promise<number> =>
     return scrollWidth - clientWidth;
   });
 
-const documentAtRest = async (page: Page): Promise<number> => {
-  await reading.stopsChanging(page, () => documentY(page));
-  return documentY(page);
+const atRest = async (page: Page): Promise<number> => {
+  await waitUntilSteady(page, () => y(page));
+  return y(page);
 };
 
 // WebKit saves the reader's place 300ms after the page last moved (pageScrollHysteresisDuration in its WebPage.cpp). It
 // fires no event for it, and a reload any sooner finds no place saved and opens at the top
 const restMilliseconds = 400;
 
-const whereTheReaderStaysAMoment = async (page: Page): Promise<number> => {
+const atRestForAMoment = async (page: Page): Promise<number> => {
   await expect(async () => {
-    const resting = await documentY(page);
+    const resting = await y(page);
     const since = Date.now();
     while (Date.now() - since < restMilliseconds) {
       await paintWait.twoFrames(page);
-      expect(await documentY(page), 'the page is still moving').toBe(resting);
+      expect(await y(page), 'the page is still moving').toBe(resting);
     }
   }).toPass({timeout: arrivalPatience, intervals: [50]});
-  return documentY(page);
+  return y(page);
 };
 
-export const scrolling = {
-  documentAtRest, documentY, leftBelow, leftBeside, reachesTheFoot, whereTheReaderStaysAMoment
+export const documentScroll = {
+  atRest, y, leftBelow, leftBeside, reachesTheFoot, atRestForAMoment
 };

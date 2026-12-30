@@ -1,4 +1,4 @@
-import './src/__test_support/env';
+import './src/__test_support/testEnvironment';
 import * as matchers from '@testing-library/jest-dom/matchers';
 import '@testing-library/jest-dom/vitest';
 import {afterAll, afterEach, beforeAll, beforeEach, expect, vi} from 'vitest';

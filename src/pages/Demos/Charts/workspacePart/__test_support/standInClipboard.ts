@@ -1,4 +1,4 @@
-export const clipboards = {
+export const standInClipboard = {
   accepting: (): {written: string[]; writeText: (text: string) => Promise<void>} => {
     const written: string[] = [];
     return {written, writeText: async text => void written.push(text)};

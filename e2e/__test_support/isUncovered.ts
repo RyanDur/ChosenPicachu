@@ -2,7 +2,7 @@ import type {Locator} from '@playwright/test';
 
 const roundCornerInset = 10;
 
-export const wholeOnTop = (locator: Locator): Promise<boolean> => locator.evaluate((element, inset) => {
+export const isUncovered = (locator: Locator): Promise<boolean> => locator.evaluate((element, inset) => {
   const {left, top, right, bottom} = element.getBoundingClientRect();
   const points = [
     [left + inset, top + inset], [right - inset, top + inset],

@@ -7,8 +7,8 @@ import {pages} from './pages';
 import type {Finding} from './__test_support/axeViolations';
 import {
   arrivalPatience, chartsPage, chessDashboard, chessGame, devices, friendsTab, gameChat, hydration, playerSeat,
-  recordPage, scrolling, siteFrame, standInChallenges, standInFriends, standInGames, standInLichess, axeViolations,
-  waitingChallengeList, wheel
+  recordPage, documentScroll, siteFrame, standInChallenges, standInFriends, standInGames, standInLichess,
+  axeViolations, waitingChallengeList, wheel
 } from './__test_support';
 
 const standards = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
@@ -109,7 +109,7 @@ test('a player’s own boards and the anonymous ones have no accessibility viola
   await expect(chessDashboard.boards(page, 'Your boards')).toHaveCount(1);
   // axe's target-size rule counts a control the press's scroll leaves part-way under the sticky tab bar as too small
   await wheel.toTheTop(page);
-  await expect.poll(() => scrolling.documentY(page)).toBe(0);
+  await expect.poll(() => documentScroll.y(page)).toBe(0);
 
   expect(await violations(page)).toEqual([]);
 });

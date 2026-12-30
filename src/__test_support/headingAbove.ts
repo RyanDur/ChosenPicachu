@@ -13,11 +13,11 @@ const levelOf = (heading: Element): number => maybe(/^H([1-6])$/.exec(heading.ta
     throw new Error(`${heading.tagName.toLowerCase()} "${heading.textContent}" has no heading level`);
   });
 
-const ranked = (heading: Element): string | undefined =>
+const outranking = (heading: Element): string | undefined =>
   screen.getAllByRole('heading')
     .filter(above => above.compareDocumentPosition(heading) & Node.DOCUMENT_POSITION_FOLLOWING)
     .filter(above => levelOf(above) < levelOf(heading))
     .map(above => above.textContent)
     .pop();
 
-export const headingsOver = {nearest, ranked};
+export const headingAbove = {nearest, outranking};

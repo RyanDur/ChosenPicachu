@@ -1,4 +1,4 @@
-export {chartPageAt, demosAt} from './demos';
+export {chartPageAt, demosAt} from './demoAddresses';
 export {demosPage} from './demosPage';
 export {dials} from './dials';
 export {exhibitSamples} from './exhibitSamples';

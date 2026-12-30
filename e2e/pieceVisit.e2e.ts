@@ -1,6 +1,6 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {galleryPage, paintWait, piecePage, scrolling, siteFrame, clickInPlace} from './__test_support';
+import {galleryPage, paintWait, piecePage, documentScroll, siteFrame, clickInPlace} from './__test_support';
 
 test('a reader finds a piece they like in the Gallery, and comes back to the page they were on', {tag: ['@iPhone', '@desktop', '@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
   const site = siteFrame(page);
@@ -45,7 +45,7 @@ test('a reader finds a piece they like in the Gallery, and comes back to the pag
     await expect(gallery.loadingSignOn(gallery.firstPiece)).toHaveCount(0);
     await gallery.scrollsHalfwayDownTheWall();
     await paintWait.twoFrames(page);
-    expect(await scrolling.documentY(page)).toBeGreaterThan(0);
+    expect(await documentScroll.y(page)).toBeGreaterThan(0);
     await clickInPlace(page, gallery.nextPage);
 
     await expect(gallery.count).toHaveText(/^Page 2 of /);

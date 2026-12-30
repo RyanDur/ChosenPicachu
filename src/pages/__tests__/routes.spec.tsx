@@ -4,7 +4,7 @@ import {renderFallbackPage} from '@__test_support/renderFallbackPage';
 import {render, waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
 import {Route} from 'react-router';
-import {scrolling} from '@components/__test_support/scrolling';
+import {scrollLandings} from '@components/__test_support/scrollLandings';
 import {site} from '../__test_support';
 import {chartPageAt, demosAt} from '@pages/Demos/__test_support';
 import {demoTabs} from '@pages/Demos/DemoTabs/__test_support/demoTabs';
@@ -630,17 +630,17 @@ describe('leaving a page', () => {
   test('a new page starts at the top', async () => {
     render(<TestApp at="/"/>);
     await site.pageTitled();
-    const landings = scrolling.recordLandings();
+    const landings = scrollLandings.record();
 
     await site.followRail('Record');
 
-    await waitFor(() => expect(landings).toContainEqual(scrolling.atTheTop('page')));
+    await waitFor(() => expect(landings).toContainEqual(scrollLandings.atTheTop('page')));
   });
 
   test('switching Demos tabs keeps the reader where they were on the page', async () => {
     render(<TestApp at={demosAt('accordions')}/>);
     await demoTabs.arrivedOn('Accordions');
-    const landings = scrolling.recordLandings();
+    const landings = scrollLandings.record();
 
     await demoTabs.open('Charts');
 
@@ -651,7 +651,7 @@ describe('leaving a page', () => {
   test('switching Practice tabs keeps the reader where they were on the page', async () => {
     render(<TestApp at={practicePage.address('structure')}/>);
     await practicePage.arrivedOn('Structure');
-    const landings = scrolling.recordLandings();
+    const landings = scrollLandings.record();
 
     await practicePage.pickTab('Behavior');
 
@@ -660,7 +660,7 @@ describe('leaving a page', () => {
   });
 
   test('arriving at a place on the page keeps that place', async () => {
-    const landings = scrolling.recordLandings();
+    const landings = scrollLandings.record();
 
     render(<TestApp at={`${Paths.record}#the-record`}/>);
     await site.pageTitled();

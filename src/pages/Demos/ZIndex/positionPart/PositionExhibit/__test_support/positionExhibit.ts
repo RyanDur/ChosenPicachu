@@ -1,7 +1,7 @@
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {exhibitSamples} from '@pages/Demos/__test_support';
-import {tabbing} from '@__test_support/tabbing';
+import {tabKey} from '@__test_support/tabKey';
 
 type Position = 'static' | 'relative' | 'absolute' | 'fixed' | 'sticky';
 type ParentPillWords = 'position: relative' | 'not positioned';
@@ -17,7 +17,7 @@ export const positionExhibit = {
     within(pillsOf('Second’s position is')).getByRole('radio', {name: 'static'}).focus();
     await userEvent.keyboard('{ArrowRight}'.repeat(presses));
   },
-  tabsToTheLittlePage: async (): Promise<void> => tabbing.to(within(exhibit()).getByRole('region', {name: 'The little page'})),
+  tabsToTheLittlePage: async (): Promise<void> => tabKey.to(within(exhibit()).getByRole('region', {name: 'The little page'})),
   littlePage: (): HTMLElement => within(exhibit()).getByRole('region', {name: 'The little page'}),
   pill: (position: Position): HTMLElement =>
     within(pillsOf('Second’s position is')).getByRole('radio', {name: position}),

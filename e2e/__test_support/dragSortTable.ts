@@ -2,7 +2,7 @@ import type {FrameLocator, Locator, Page} from '@playwright/test';
 import {siteFrame} from './siteFrame';
 import {type Box, boxOf} from './box';
 import {dragReadings} from './dragReadings';
-import {reading} from './reading';
+import {waitUntilSteady} from './waitUntilSteady';
 
 type Point = {x: number; y: number};
 
@@ -248,7 +248,7 @@ export const dragSortTable = (page: Page, holder: Locator | FrameLocator) => {
     opensTheSortMenu: async (column: string): Promise<void> => {
       await holder.getByRole('button', {name: `sort ${column}`}).click();
       const menu = holder.getByLabel(`sort ${column} by`);
-      await reading.stopsChanging(page, async () => (await boxOf(menu, 'no sort menu opened')).y);
+      await waitUntilSteady(page, async () => (await boxOf(menu, 'no sort menu opened')).y);
     },
     sortMenuChoice: (column: string, direction: string): Locator =>
       holder.getByLabel(`sort ${column} by`).getByRole('button', {name: direction}),
