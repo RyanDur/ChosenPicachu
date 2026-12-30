@@ -5,7 +5,7 @@ import {fastestGame} from '@components/lichess/clocks';
 import {useNewGameClock} from '../newGameClock';
 import {useAgainst} from '../newGameFriend';
 
-type TooFastOnline = {
+type SpeedWarning = {
   readonly isTooFast: boolean;
   readonly tooFastSaid: string;
   readonly enoughSaid: string;
@@ -15,7 +15,7 @@ const tooFastSaid = 'Too fast for an online game.';
 
 const shortestSaid = counted.of(fastestGame.shortest.amount, fastestGame.shortest.unit);
 
-export const useTooFastOnline = (): TooFastOnline => {
+export const useTooFastOnline = (): SpeedWarning => {
   const against = useAgainst();
   const {clock} = useNewGameClock();
   const enough = against === 'someoneHere' ? nothing() : maybe(clock).mBind(chosen => unions.caseOf(chosen, {

@@ -3,7 +3,7 @@ import {has, Maybe, maybe, not, Result} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {StorageRefusal} from '@transport';
 import {copyings, useCopying} from '../copying';
-import {NotKept, useKeptGames} from '../../keptGames';
+import {KeepFailure, useKeptGames} from '../../keptGames';
 import {NoOnlineGamesProvider} from '../../onlineGames';
 import {removals, useRemoval} from '../removal';
 import {AnonymousBoards} from './AnonymousBoards';
@@ -33,7 +33,7 @@ export const KeptBoards: FC = () => {
   const heading = usePlaceForTheFocus();
   const copiesTheGame = (id: string): void => {
     const browserRefused = (): void => dispatchCopying(copyings.refused({id}));
-    const answersNotKept: Record<NotKept, () => void> = {
+    const answersNotKept: Record<KeepFailure, () => void> = {
       blocked: () => {
         if (canBeRead()) return browserRefused();
         heading.takesTheFocus();

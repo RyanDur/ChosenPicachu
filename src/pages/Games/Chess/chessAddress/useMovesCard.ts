@@ -1,9 +1,9 @@
 import {useDecodedSearchParams} from '@navigation/searchParams';
 import {chessPlaces} from './chessPlaces';
 
-type MovesCardShown = {readonly shown: boolean; readonly hideOrShow: () => void};
+type MovesCardToggle = {readonly shown: boolean; readonly hideOrShow: () => void};
 
-export const useMovesCard = (): MovesCardShown => {
+export const useMovesCard = (): MovesCardToggle => {
   const {'games-details': chosen, keep} =
     useDecodedSearchParams(chessPlaces.movesCardParam, {'games-details': 'shown'});
   const shown = chosen === 'shown';

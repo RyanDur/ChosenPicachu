@@ -10,7 +10,7 @@ import {chessPlaces, useMovesCard} from '../../chessAddress';
 import {closesTheGameMenu} from './closesTheGameMenu';
 import {gameMenuId} from './gameMenuId';
 import {gameSetUp} from '../../gameSetUp';
-import {Chosen, menuChoices, useMenuChoice} from '../menuChoice';
+import {MenuPick, menuChoices, useMenuChoice} from '../menuChoice';
 import {useComputerGame} from '../../starting';
 import './GameMenu.css';
 
@@ -23,14 +23,14 @@ export const GameMenu: FC = () => {
   const playedHere = gameSetUp.isPlayedHere(kind);
   const {asksFor} = useComputerGame();
   const {choice, dispatch: dispatchChoice} = useMenuChoice();
-  const chooses = (chose: Chosen) => (): void => dispatchChoice(menuChoices.chosen({chose}));
+  const chooses = (chose: MenuPick) => (): void => dispatchChoice(menuChoices.chosen({chose}));
   const playsAgain = (): void => unions.someCaseOf(kind, {
     online: ({opponent, side, clock}): void => unions.someCaseOf(opponent, {
       computer: ({level}): void =>
         asksFor({level, color: side, clock}, said => dispatch(game.explained({because: said})))
     }).orElse(undefined)
   }).orElse(undefined);
-  const runs = (chose: Chosen): void => unions.caseOf(chose, {
+  const runs = (chose: MenuPick): void => unions.caseOf(chose, {
     claimsADraw: (): void => dispatch(game.drawClaimed()),
     agreesADraw: (): void => dispatch(game.drawAgreed()),
     resigns: (): void => dispatch(game.resigned(played)),

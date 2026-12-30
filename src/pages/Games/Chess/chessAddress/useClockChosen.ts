@@ -3,14 +3,14 @@ import {useDecodedSearchParams} from '@navigation/searchParams';
 import {Clock} from '@components/chess/clock';
 import {ClockChoices, clockInTheAddress} from './clockInTheAddress';
 
-type ClockChosen = {
+type ClockSetting = {
   readonly chosen: ClockChoices;
   readonly clock?: Clock;
   readonly chooses: (changed: Partial<ClockChoices>) => void;
   readonly replaces: (changed: Partial<ClockChoices>) => void;
 };
 
-export const useClockChosen = (): ClockChosen => {
+export const useClockChosen = (): ClockSetting => {
   const {keep, ...shown} = useDecodedSearchParams<ClockChoices, ClockChoices>(
     clockInTheAddress.params, clockInTheAddress.atFirst
   );

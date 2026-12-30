@@ -13,9 +13,9 @@ type OnlineGame = StillBoard & {
   readonly playersTimeLeft?: PlayersTimeLeft;
 };
 
-type Listed = {readonly games: GameList; readonly askedAt: number};
+type DatedGameList = {readonly games: GameList; readonly askedAt: number};
 
-type Online = Pick<GameList, 'going' | 'finished'> & {
+type OnlineGamesView = Pick<GameList, 'going' | 'finished'> & {
   readonly said: string;
   readonly areAllHere: boolean;
   readonly mayBeListed: (id: string, kind: GameKind) => boolean;
@@ -33,11 +33,11 @@ const asIn = (
   {opponent, side, clock, position}: LichessGame, ended: StillBoard['ended']
 ): OnlineGame => ({kind: {type: 'online', opponent, side, clock}, position, ended});
 
-export const useOnlineGames = (): Online => {
+export const useOnlineGames = (): OnlineGamesView => {
   const online = useContext(OnlineGamesContext);
   const {yours, isYours} = useKeptGames();
   const {games, askedAt} = unions.someCaseOf(online, {
-    listed: (answer): Listed => answer
+    listed: (answer): DatedGameList => answer
   }).orElse({games: noneListed, askedAt: Infinity});
   const isListed = (id: string): boolean => [...games.going, ...games.finished].some(game => game.id === id);
   const wasPlayedSince = (id: string): boolean => yours.some(kept => kept.id === id && kept.lastPlayed > askedAt);

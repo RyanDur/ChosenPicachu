@@ -71,32 +71,32 @@ const timeLeft = schema.object({required: {white: schema.number, black: schema.n
 
 const leftOut = {ending, clock, timeLeft, owner: schema.string};
 
-type WithoutAnId = Omit<LocalGame, 'id'> | Omit<OnlineGame, 'id'>;
+type UnkeyedGame = Omit<LocalGame, 'id'> | Omit<OnlineGame, 'id'>;
 
 // schemawax reads the fields in this order, so a game of another kind is refused before its moves are read
 const againstTheComputer = schema.object({
   required: {type: schema.literal('computer'), ...played, level: schema.number, side}, optional: leftOut
-}).andThen(({type, level, ...online}): WithoutAnId => ({...online, type: 'online', opponent: {type, level}}));
+}).andThen(({type, level, ...online}): UnkeyedGame => ({...online, type: 'online', opponent: {type, level}}));
 
 const againstAPerson = schema.object({
   required: {type: schema.literal('person'), ...played, side}, optional: {...leftOut, name: schema.string}
-}).andThen(({type, name, ...online}): WithoutAnId => ({...online, type: 'online', opponent: {type, name}}));
+}).andThen(({type, name, ...online}): UnkeyedGame => ({...online, type: 'online', opponent: {type, name}}));
 
 // games kept before there were kinds say none, and were all local
 const onThisScreen = schema.object({required: played, optional: {...leftOut, type: schema.literal('local')}})
-  .andThen((local): WithoutAnId => ({...local, type: 'local'}));
+  .andThen((local): UnkeyedGame => ({...local, type: 'local'}));
 
 const written = schema.oneOf(againstTheComputer, againstAPerson, onThisScreen);
 
 const gameIn = (id: string, text: string): Maybe<KeptGame> =>
   jsonText.readBy(written)(text).map((game): KeptGame => ({...game, id}));
 
-type ToWrite = Omit<LocalGame, 'id'> | Omit<OnlineGame, 'id' | 'type' | 'opponent'> & Opponent;
+type WrittenGame = Omit<LocalGame, 'id'> | Omit<OnlineGame, 'id' | 'type' | 'opponent'> & Opponent;
 
-const writtenFor = (game: WithoutAnId): ToWrite =>
+const writtenFor = (game: UnkeyedGame): WrittenGame =>
   unions.caseOf(game, {
-    local: (local): ToWrite => local,
-    online: ({opponent, ...online}): ToWrite => ({...online, ...opponent})
+    local: (local): WrittenGame => local,
+    online: ({opponent, ...online}): WrittenGame => ({...online, ...opponent})
   });
 
 const entriesIn = ({localStorage}: Browser): readonly Entry[] =>

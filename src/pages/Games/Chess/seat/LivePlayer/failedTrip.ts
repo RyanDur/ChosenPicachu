@@ -4,13 +4,13 @@ import type {TripFailure, SignInFailure, ApprovalFailure} from '@components/lich
 import {approvalNotGiven} from '../approvalNotGiven';
 import {signInNotKept} from '../signInNotKept';
 
-type Failed = TripFailure & {readonly isSignedIn: boolean};
+type FailedTrip = TripFailure & {readonly isSignedIn: boolean};
 
-type WorthSaying = Exclude<ApprovalFailure, 'signedOutMeanwhile'>;
+type AnnouncedReason = Exclude<ApprovalFailure, 'signedOutMeanwhile'>;
 
 const signInRefused = 'Lichess could not sign you in. Try again.';
 
-const stillSignedOut: Record<WorthSaying, string> = {
+const stillSignedOut: Record<AnnouncedReason, string> = {
   declined: 'You said no on Lichess, so you are still signed out.',
   silent: 'Lichess did not answer, so you are still signed out. Try again in a minute.',
   busy: 'Lichess is busy, so you are still signed out. Try again in a minute.',
@@ -37,7 +37,7 @@ const besideSomeone = (failed: TripFailure): Maybe<string> => unions.caseOf(fail
 const stillSignedOutAfter = (why: ApprovalFailure): Maybe<string> =>
   why === 'signedOutMeanwhile' ? nothing() : some(stillSignedOut[why]);
 
-const said = (failed: Failed): Maybe<string> =>
+const said = (failed: FailedTrip): Maybe<string> =>
   failed.isSignedIn ? besideSomeone(failed) : stillSignedOutAfter(failed.why);
 
 export const failedTrip = {said};

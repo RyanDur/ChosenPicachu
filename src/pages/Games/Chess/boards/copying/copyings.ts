@@ -1,12 +1,12 @@
 import {actions, reducers} from '@components/store';
 import {unions} from '@components/unions';
 
-type Answered = {readonly id: string; readonly times: number};
+type AnsweredCopy = {readonly id: string; readonly times: number};
 
 type Answer =
   | {readonly type: 'notCopied'}
-  | ({readonly type: 'copied'} & Answered)
-  | ({readonly type: 'refused'} & Answered)
+  | ({readonly type: 'copied'} & AnsweredCopy)
+  | ({readonly type: 'refused'} & AnsweredCopy)
   | {readonly type: 'gone'; readonly times: number};
 
 export type Copying = {readonly player?: string} & Answer;

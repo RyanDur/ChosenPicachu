@@ -4,7 +4,7 @@ import {unions} from '@components/unions';
 import {game, Game, GameAction, Move, GameRecord} from '@components/chess';
 import {TimeLeft} from '@components/chess/clock';
 import {GameActionFailure} from '@components/lichess';
-import {NotKept} from '../../keptGames';
+import {KeepFailure} from '../../keptGames';
 import {drawFailures, DrawRequest, Draws, draws, UnheardRequest} from '../draws';
 import {GameClock, gameClock} from './gameClock';
 import {notPlayed} from './notPlayed';
@@ -21,7 +21,7 @@ export type OpenGame = {
   readonly isResigning: boolean;
   readonly draws: Draws;
   readonly hasHeardFromLichess: boolean;
-  readonly notKept?: NotKept;
+  readonly notKept?: KeepFailure;
   readonly newlyNotKept: boolean;
   readonly everKept: boolean;
   readonly movesMadeHere: number;
@@ -33,7 +33,7 @@ type OpenGameOptions = {
   readonly isKept: boolean;
   readonly keep: (
     played: GameRecord & {readonly timeLeft?: TimeLeft; readonly everKept: boolean}
-  ) => Result<void, NotKept>;
+  ) => Result<void, KeepFailure>;
   readonly clock?: GameClock;
   readonly now?: () => number;
   readonly plays?: (move: Move) => Result.Async<void, GameActionFailure>;

@@ -4,7 +4,7 @@ import {maybe} from '@ryandur/sand';
 import {useSettledCheck} from '@navigation/settled';
 import {useNewGame} from '../../chessAddress';
 import {useWrittenOnceStill} from '../../useWrittenOnceStill';
-import {friendTyped} from './friendTyped';
+import {friendNameDraft} from './friendNameDraft';
 import {NewGameFriendContext} from './newGameFriendContext';
 
 export const NewGameFriendProvider: FC<PropsWithChildren> = ({children}) => {
@@ -12,12 +12,12 @@ export const NewGameFriendProvider: FC<PropsWithChildren> = ({children}) => {
   const location = useLocation();
   const {key: visit} = location;
   const settledAt = useSettledCheck();
-  const [typed, dispatch] = useReducer(friendTyped.reduce, visit, friendTyped.initial);
-  if (typed.visit !== visit) dispatch(friendTyped.addressChanged({visit, written}));
+  const [typed, dispatch] = useReducer(friendNameDraft.reduce, visit, friendNameDraft.initial);
+  if (typed.visit !== visit) dispatch(friendNameDraft.addressChanged({visit, written}));
   const {unwritten} = typed;
 
   const writesTheAddress = (name: string): void => {
-    dispatch(friendTyped.written({name}));
+    dispatch(friendNameDraft.written({name}));
     forFriend(name);
   };
   const writes = (): void => {
@@ -27,7 +27,7 @@ export const NewGameFriendProvider: FC<PropsWithChildren> = ({children}) => {
 
   return <NewGameFriendContext.Provider value={{
     friend: maybe(unwritten).orElse(written),
-    types: name => dispatch(friendTyped.changedTo({name})),
+    types: name => dispatch(friendNameDraft.changedTo({name})),
     leavesTheField: writes
   }}>{children}</NewGameFriendContext.Provider>;
 };
