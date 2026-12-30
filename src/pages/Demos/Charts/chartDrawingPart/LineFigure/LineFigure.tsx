@@ -1,8 +1,9 @@
 import {FC} from 'react';
 import {classes} from '@components';
-import {handDrawnLine, useChartDrawings} from './drawings';
-import '../../LittleWindow.css';
-import './ChartFigure.css';
+import {handDrawnLine, useChartDrawings} from '../drawings';
+import '../../../LittleWindow.css';
+import '../ChartFigure.css';
+import './LineFigure.css';
 
 export const LineFigure: FC = () => {
   const {first, newest, points, highest, lowest, side} = useChartDrawings().line;
