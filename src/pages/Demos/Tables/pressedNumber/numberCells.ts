@@ -4,7 +4,7 @@ import {pressedNumber, PressedNumber} from './pressedNumber';
 
 type Key = Pick<KeyboardEvent, 'altKey' | 'metaKey' | 'ctrlKey' | 'key' | 'preventDefault'>;
 
-type NumberCell = {readonly number: PressedNumber; readonly cell: HTMLTableCellElement};
+type PlacedNumber = {readonly number: PressedNumber; readonly cell: HTMLTableCellElement};
 
 export type CellPress = {
   readonly pressed: Maybe<PressedNumber>;
@@ -16,12 +16,12 @@ const cellIn = (body: HTMLTableSectionElement, number: PressedNumber): Maybe<HTM
   return maybe(body.rows[row]).mBind(({cells}) => maybe(cells[column]));
 };
 
-const clicked = ({number, cell}: NumberCell, {press}: CellPress): void => {
+const clicked = ({number, cell}: PlacedNumber, {press}: CellPress): void => {
   press(number);
   cell.focus();
 };
 
-const keyed = (event: Key, {number, cell}: NumberCell, {pressed, press}: CellPress): void => {
+const keyed = (event: Key, {number, cell}: PlacedNumber, {pressed, press}: CellPress): void => {
   const next = modifiers.leftToTheBrowser(event) ? nothing() : pressedNumber.keyed(event.key, number, pressed);
   next.map(to => {
     event.preventDefault();

@@ -93,7 +93,7 @@ const BuiltStoresNote: FC = () => {
 export const TutorialPage: FC = () =>
   useTutorialOnThePage().whenShown(tutorial => {
     const ordinal = tableTutorials.ordinalOf(tutorial);
-    const place = `${demoTab.names[Tabs.tables]} · part ${ordinal} of ${tablesBook.inTheBook}`;
+    const place = `${demoTab.names[Tabs.tables]} · part ${ordinal} of ${tablesBook.partCount}`;
     const part = {
       heading: tableTutorials.nameOf(tutorial),
       headingId: `${tutorial}-heading`,

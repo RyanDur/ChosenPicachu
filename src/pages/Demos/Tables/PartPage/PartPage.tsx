@@ -30,7 +30,7 @@ export const PartPage: FC = () => {
   const part = useShownTablePart();
   const {name, ordinal} = tableParts.overviewOf(part);
   const {previous, next} = tablesBookNeighbors.of(part);
-  const place = `${demoTab.names[Tabs.tables]} · part ${ordinal} of ${tablesBook.inTheBook}`;
+  const place = `${demoTab.names[Tabs.tables]} · part ${ordinal} of ${tablesBook.partCount}`;
   const headingId = tableParts.headingIdOf(part);
   return <CurrentPartContext value={{heading: name, headingId, place, previous, next}}><PartSection>
     {opensTheTab(part) && <p className="paragraph">This tab is about how a feature gets built. We talk with a trader

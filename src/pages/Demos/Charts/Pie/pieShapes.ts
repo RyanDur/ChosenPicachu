@@ -15,11 +15,11 @@ export type SideWedge = Wedge & {side: keyof SideTotals};
 
 const TAU = 2 * Math.PI;
 
-export type WeightedSlice = {
+export type PieWeight = {
   weight: number;
 };
 
-const wedges = <Part extends WeightedSlice>(parts: readonly Part[]): readonly (Part & Wedge)[] => {
+const wedges = <Part extends PieWeight>(parts: readonly Part[]): readonly (Part & Wedge)[] => {
   const whole = parts.reduce((sum, {weight}) => sum + weight, 0);
   return whole === 0
     ? []
