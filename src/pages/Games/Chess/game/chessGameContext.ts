@@ -1,7 +1,7 @@
 import {createContext, Dispatch} from 'react';
 import {TimeLeft} from '@components/chess/clock';
 import {ScoreSheet, scoreSheet, Square} from '@components/chess';
-import {game, Game, GameAction, Reading} from '@components/chess/game';
+import {game, gameReading, Game, GameAction, Reading} from '@components/chess/game';
 import {GameKind} from '../gameKind';
 import {FocusPlace} from '../keyboardFocus';
 import {ItemFocus} from './gameFocus';
@@ -58,7 +58,7 @@ type HeldChessGame = {
 
 export const ChessGameContext = createContext<HeldChessGame>({
   id: '', kind: {type: 'local'}, played: game.start, hasCaughtUp: false, movesMadeHere: 0,
-  reading: game.read(game.start), sheet: scoreSheet.of([]), moveShown: 0, heard: '',
+  reading: gameReading.of(game.start), sheet: scoreSheet.of([]), moveShown: 0, heard: '',
   goTo: () => undefined, slideTo: () => undefined, playing: false, playOrStop: () => undefined,
   pieceSlid: () => undefined,
   focusInMoves: {

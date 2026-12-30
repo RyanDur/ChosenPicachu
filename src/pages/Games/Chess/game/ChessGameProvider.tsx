@@ -2,7 +2,7 @@ import {FC, PropsWithChildren, useEffect, useEffectEvent, useMemo, useReducer, u
 import {has, maybe, not} from '@ryandur/sand';
 import {useDecodedSearchParams} from '@navigation/searchParams';
 import {scoreSheet, Square} from '@components/chess';
-import {game, gameChange, GameRecord} from '@components/chess/game';
+import {gameChange, gameReading, GameRecord} from '@components/chess/game';
 import {LagReason, usePlayer} from '@components/lichess';
 import {addressClock, useClockSetting, chessPlaces} from '../chessAddress';
 import {recordedGame} from '../recordedGame';
@@ -73,9 +73,9 @@ export const ChessGameProvider: FC<PropsWithChildren<{id: string}>> = ({id, chil
 
   const {played} = open;
   const sheet = useMemo(() => scoreSheet.of(played.moves), [played.moves]);
-  const ended = useMemo(() => game.read(played).hasEnded(), [played]);
+  const ended = useMemo(() => gameReading.of(played).hasEnded(), [played]);
   const {at, replayPoint, whenJustReplayed, goTo, slideTo, playing, playOrStop, slid} = useShownMove(played, ended);
-  const reading = useMemo(() => game.read(played, replayPoint), [played, replayPoint]);
+  const reading = useMemo(() => gameReading.of(played, replayPoint), [played, replayPoint]);
   const [movesFocused, dispatchMovesFocus] = useReducer(movesFocus.reduce, movesFocus.initial);
   const [boardFocused, dispatchBoardFocus] = useReducer(boardFocus.reduce, boardFocus.initial);
   const region = useFocusPlace({preventScroll: true});

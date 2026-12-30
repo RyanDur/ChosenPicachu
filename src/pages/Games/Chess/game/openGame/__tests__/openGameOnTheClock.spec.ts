@@ -2,7 +2,7 @@ import {has, success} from '@ryandur/sand';
 import {store} from '@components/store';
 import {TimeLeft} from '@components/chess/clock';
 import {Square} from '@components/chess';
-import {game, gameChange} from '@components/chess/game';
+import {game, gameChange, gameReading} from '@components/chess/game';
 import {openGame} from '../openGame';
 import {openGameChange} from '../openGameChange';
 
@@ -89,7 +89,7 @@ describe('an open game on the clock', () => {
 
     open.dispatch(openGameChange.timePassed({at: oneMinute}));
 
-    expect(game.read(open.state.played).said()).toBe('White ran out of time. Black wins.');
+    expect(gameReading.of(open.state.played).said()).toBe('White ran out of time. Black wins.');
   });
 
   test('should not play a move pressed after the time is gone', () => {
@@ -233,7 +233,7 @@ describe('an open game on Lichess’s clock', () => {
 
     open.dispatch(openGameChange.timePassed({at: 5000}));
 
-    expect(game.read(open.state.played).hasEnded()).toBe(false);
+    expect(gameReading.of(open.state.played).hasEnded()).toBe(false);
   });
 
   test('should leave the times to Lichess when the page is hidden', () => {

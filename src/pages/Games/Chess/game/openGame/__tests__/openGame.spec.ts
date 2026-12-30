@@ -1,6 +1,6 @@
 import {asyncFailure, asyncSuccess, success} from '@ryandur/sand';
 import {store} from '@components/store';
-import {game, gameChange, Game} from '@components/chess/game';
+import {game, gameChange, gameReading, Game} from '@components/chess/game';
 import {draws} from '../../draws';
 import {openGame} from '../openGame';
 import {openGameChange} from '../openGameChange';
@@ -144,7 +144,7 @@ describe('an open game on Lichess', () => {
 
     open.dispatch(openGameChange.followed({record: {moves: [kingsPawn, knight]}}));
 
-    expect(game.read(open.state.played).on('f6').cameFrom().orNull()).toBe('g8');
+    expect(gameReading.of(open.state.played).on('f6').cameFrom().orNull()).toBe('g8');
   });
 });
 

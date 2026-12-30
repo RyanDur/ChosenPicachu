@@ -1,10 +1,10 @@
 import {not, some} from '@ryandur/sand';
-import {game} from '@components/chess/game';
+import {gameReading} from '@components/chess/game';
 import {GameList, emptyGameList} from '@components/lichess/listedGames';
 import {recordedGame} from '../../recordedGame';
 import {KeptGame} from '../../keptGames';
 
-const hasEnded = (kept: KeptGame): boolean => game.read(recordedGame.of(kept, some(kept))).hasEnded();
+const hasEnded = (kept: KeptGame): boolean => gameReading.of(recordedGame.of(kept, some(kept))).hasEnded();
 
 export const boardOrder = {
   stillGoingFirst: (
