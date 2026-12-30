@@ -51,26 +51,26 @@ export type Drag =
 export type ColumnDrag = Extract<Drag, {type: 'column'}>;
 export type RowDrag = Extract<Drag, {type: 'row'}>;
 
-export type Settling = {
+export type CellOffset = {
   readonly seat: Drift;
   readonly drift: Drift;
 };
 
 export type Resized = {readonly column: string; readonly shares: ColumnWidths};
 
-type Sizing =
+type ColumnResize =
   | {readonly type: 'keyed'; readonly column: string; readonly from: number}
   | {
     readonly type: 'gripped'; readonly column: string; readonly from: number; readonly grip: Grip;
     readonly pointerId: number; readonly began: ColumnWidths;
   };
 
-export type PointerSizing = Exclude<Sizing, {type: 'keyed'}>;
+export type PointerResize = Exclude<ColumnResize, {type: 'keyed'}>;
 
 export type GripPointer = {readonly clientX: number; readonly pointerId: number};
 
 export type Traces<Shove> = {
-  readonly settlingFrom?: Settling;
+  readonly settlingFrom?: CellOffset;
   readonly shoved?: Shove;
 };
 
@@ -80,7 +80,7 @@ export type TableState = {
   readonly columnTraces: Readonly<Record<string, Traces<ColumnShove>>>;
   readonly rowTraces: Readonly<Record<string, Traces<RowShove>>>;
   readonly drag?: Drag;
-  readonly sizing?: Sizing;
+  readonly resize?: ColumnResize;
   readonly report?: Report;
 };
 
@@ -111,8 +111,8 @@ const trade = (state: TableState, column: string, neighbor: string, delta: numbe
     .map(previous => measure(state, shares.traded(column, neighbor, delta, state.floors)(previous), state.floors))
     .orElse(state);
 
-const endSizing = ({sizing, ...state}: TableState): TableState =>
-  maybe(sizing)
+const endResize = ({resize, ...state}: TableState): TableState =>
+  maybe(resize)
     .mBind(({column, from}) => maybe(state.widths).mBind(widths => maybe(widths[column]))
       .map((share): TableState => shares.wholePercent(share) === shares.wholePercent(from) ? state : {...state, report: {type: 'share', name: column, share}}))
     .orElse(state);
@@ -122,47 +122,47 @@ const resized = (before: TableState, after: TableState): Maybe<Resized> =>
     .mBind(report => report !== before.report && report.type === 'share' ? some(report.name) : nothing())
     .mBind(column => maybe(after.widths).map((shares): Resized => ({column, shares})));
 
-const ownSizing = (state: TableState, column: string): Maybe<Sizing> =>
-  maybe(state.sizing).mBind(sizing => sizing.column === column ? some(sizing) : nothing());
+const ownResize = (state: TableState, column: string): Maybe<ColumnResize> =>
+  maybe(state.resize).mBind(resize => resize.column === column ? some(resize) : nothing());
 
-const sizingOf = (state: TableState, column: string): TableState =>
-  ownSizing(state, column).either(() => state, () => endSizing(state));
+const resizeOf = (state: TableState, column: string): TableState =>
+  ownResize(state, column).either(() => state, () => endResize(state));
 
 const startedAt = (state: TableState, column: string): Maybe<number> =>
-  ownSizing(state, column).map(({from}) => from).or(() => maybe(state.widths).mBind(widths => maybe(widths[column])));
+  ownResize(state, column).map(({from}) => from).or(() => maybe(state.widths).mBind(widths => maybe(widths[column])));
 
 const tradeBy = (state: TableState, column: string, neighbor: string, delta: number): TableState => {
-  const ours = sizingOf(state, column);
+  const ours = resizeOf(state, column);
   return startedAt(ours, column)
-    .map((from): TableState => trade({...ours, sizing: maybe(ours.sizing).orElse<Sizing>({type: 'keyed', column, from})}, column, neighbor, delta))
+    .map((from): TableState => trade({...ours, resize: maybe(ours.resize).orElse<ColumnResize>({type: 'keyed', column, from})}, column, neighbor, delta))
     .orElse(ours);
 };
 
-const pointerSizing = (sizing: Sizing): Maybe<PointerSizing> =>
-  sizing.type === 'keyed' ? nothing() : some(sizing);
+const pointerResize = (resize: ColumnResize): Maybe<PointerResize> =>
+  resize.type === 'keyed' ? nothing() : some(resize);
 
 const gripFor = (state: TableState, column: string, at: Grip, pointerId: number): TableState => {
-  const ours = sizingOf(state, column);
+  const ours = resizeOf(state, column);
   return startedAt(ours, column)
     .mBind(from => widthsOf(ours)
-      .map((began): TableState => ({...ours, sizing: {type: 'gripped', column, from, grip: at, pointerId, began}})))
+      .map((began): TableState => ({...ours, resize: {type: 'gripped', column, from, grip: at, pointerId, began}})))
     .orElse(ours);
 };
 
-const heldByAnother = (state: TableState, pointerId: number): Maybe<PointerSizing> =>
-  maybe(state.sizing).mBind(pointerSizing).mBind(sizing => sizing.pointerId === pointerId ? nothing() : some(sizing));
+const heldByAnother = (state: TableState, pointerId: number): Maybe<PointerResize> =>
+  maybe(state.resize).mBind(pointerResize).mBind(resize => resize.pointerId === pointerId ? nothing() : some(resize));
 
 const grip = (state: TableState, column: string, at: Grip, pointerId: number): TableState =>
   heldByAnother(state, pointerId).either(() => state, () => gripFor(state, column, at, pointerId));
 
-const gripOf = (state: TableState, column: string, pointerId: number): Maybe<PointerSizing> =>
-  ownSizing(state, column).mBind(pointerSizing)
-    .mBind(sizing => sizing.pointerId === pointerId ? some(sizing) : nothing());
+const gripOf = (state: TableState, column: string, pointerId: number): Maybe<PointerResize> =>
+  ownResize(state, column).mBind(pointerResize)
+    .mBind(resize => resize.pointerId === pointerId ? some(resize) : nothing());
 
-const pointerHolder = (state: TableState): Maybe<PointerSizing> => maybe(state.sizing).mBind(pointerSizing);
+const pointerHolder = (state: TableState): Maybe<PointerResize> => maybe(state.resize).mBind(pointerResize);
 
 const pointerHolds = (state: TableState, column: string): boolean =>
-  ownSizing(state, column).mBind(pointerSizing).map(() => true).orElse(false);
+  ownResize(state, column).mBind(pointerResize).map(() => true).orElse(false);
 
 const dragHandle = (
   state: TableState, column: string, neighbor: string, {clientX, pointerId}: GripPointer
@@ -173,10 +173,10 @@ const dragHandle = (
     .orElse(state);
 
 const ungripOf = (state: TableState, column: string, pointerId: number): TableState =>
-  gripOf(state, column, pointerId).map(() => endSizing(state)).orElse(state);
+  gripOf(state, column, pointerId).map(() => endResize(state)).orElse(state);
 
-const endKeyedSizingOf = (state: TableState, column: string): TableState =>
-  ownSizing(state, column).map(sizing => sizing.type === 'keyed' ? endSizing(state) : state).orElse(state);
+const endKeyedResizeOf = (state: TableState, column: string): TableState =>
+  ownResize(state, column).map(resize => resize.type === 'keyed' ? endResize(state) : state).orElse(state);
 
 const namedShare = (state: TableState, column: string): Maybe<number> =>
   startedAt(state, column);
@@ -196,12 +196,12 @@ const unsettledTrace = <Shove>(
 ): Readonly<Record<string, Traces<Shove>>> =>
   Object.fromEntries(Object.entries(traces).filter(([tracedKey]) => tracedKey !== key));
 
-const unsettle = (state: TableState, carry: Carry, from: Settling): TableState =>
+const unsettle = (state: TableState, carry: Carry, from: CellOffset): TableState =>
   carry.type === 'column'
     ? {...state, columnTraces: traced(state.columnTraces, carry.held, {settlingFrom: from})}
     : {...state, rowTraces: traced(state.rowTraces, carry.held, {settlingFrom: from})};
 
-const settlingFromSeat = (seat: Drift): Settling => ({seat, drift: travel.still});
+const offsetFromSeat = (seat: Drift): CellOffset => ({seat, drift: travel.still});
 
 const settle = (state: TableState, carry: Carry): TableState =>
   carry.type === 'column'
@@ -279,7 +279,7 @@ const seatOffset = (
     ? {x: drag.stoodAt - survey.columnLeft(order, drag.survey)(drag.held), y: 0}
     : {x: 0, y: drag.stoodAt - survey.rowTop(standing, drag.survey)(drag.held)});
 
-const settlingAt = (state: TableState, order: readonly string[], standing: readonly string[]): Settling =>
+const cellOffset = (state: TableState, order: readonly string[], standing: readonly string[]): CellOffset =>
   ({
     seat: seatOffset(state, order, standing).orElse(travel.still),
     drift: maybe(state.drag).map(drag => drag.drift).orElse(travel.still)
@@ -306,10 +306,10 @@ export const tableState = {
   pointerHolds,
   dragHandle,
   ungripOf,
-  endKeyedSizingOf,
+  endKeyedResizeOf,
   namedShare,
   unsettle,
-  settlingFromSeat,
+  offsetFromSeat,
   settle,
   shoveColumns,
   shoveRows,
@@ -325,5 +325,5 @@ export const tableState = {
   givenUnderHand,
   ground,
   seatOffset,
-  settlingAt
+  cellOffset
 };

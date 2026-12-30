@@ -245,7 +245,7 @@ describe('a held row', () => {
   });
 
   test('stays under the pointer once the row above it gives way', () => {
-    expect(tableState.settlingAt(lifted, [], ['minute', 'session', 'hour']).seat).toEqual({x: 0, y: 40});
+    expect(tableState.cellOffset(lifted, [], ['minute', 'session', 'hour']).seat).toEqual({x: 0, y: 40});
   });
 });
 
@@ -298,7 +298,7 @@ describe('a held column', () => {
   });
 });
 
-describe('a sizing', () => {
+describe('a resize', () => {
   test('says nothing when it ends on the whole percent it began at, however far the fractions drifted', () => {
     const ended = after(
       tableActions.measured({
@@ -622,7 +622,7 @@ describe('a held row carried past its neighbors', () => {
     }));
     store.dispatch(tableActions.dropped({
       carry,
-      from: tableState.settlingFromSeat({x: 0, y: 0}),
+      from: tableState.offsetFromSeat({x: 0, y: 0}),
       landing: {name: 'session', order: ['session', 'minute', 'hour']}
     }));
 

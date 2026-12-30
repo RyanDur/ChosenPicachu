@@ -1,7 +1,7 @@
 import {Report} from './report';
 import {maybe, Maybe, not, nothing, some} from '@ryandur/sand';
 import {shares} from './shares';
-import {TableColumn, ColumnDrag, ColumnShove, ColumnLabel, Traces, RowDrag, RowShove, Settling, TableView, tableState} from './tableState';
+import {TableColumn, ColumnDrag, ColumnShove, ColumnLabel, Traces, RowDrag, RowShove, CellOffset, TableView, tableState} from './tableState';
 import {survey} from './survey';
 import {Drift} from './travel';
 
@@ -65,11 +65,11 @@ const driftOfColumn = (name: string) => (view: TableView): Maybe<Drift> =>
 const driftOfRow = (key: string) => (view: TableView): Maybe<Drift> =>
   rowDrag(key)(view).map(drag => drag.drift);
 
-const settlingOfColumnIn = (name: string, order: readonly string[]) => (view: TableView): Maybe<Settling> =>
-  columnDrag(name)(view).map(() => tableState.settlingAt(view.state, order, standing(view)));
+const columnOffsetIn = (name: string, order: readonly string[]) => (view: TableView): Maybe<CellOffset> =>
+  columnDrag(name)(view).map(() => tableState.cellOffset(view.state, order, standing(view)));
 
-const settlingOfRowIn = (key: string, standing: readonly string[]) => (view: TableView): Maybe<Settling> =>
-  rowDrag(key)(view).map(() => tableState.settlingAt(view.state, order(view), standing));
+const rowOffsetIn = (key: string, standing: readonly string[]) => (view: TableView): Maybe<CellOffset> =>
+  rowDrag(key)(view).map(() => tableState.cellOffset(view.state, order(view), standing));
 
 export const tableReads = {
   order,
@@ -96,6 +96,6 @@ export const tableReads = {
   seatOfRow,
   driftOfColumn,
   driftOfRow,
-  settlingOfColumnIn,
-  settlingOfRowIn
+  columnOffsetIn,
+  rowOffsetIn
 };

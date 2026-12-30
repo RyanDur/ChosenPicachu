@@ -69,7 +69,7 @@ const columnWalked = (state: TableState, walk: ColumnWalk): TableState => {
   const told = to === from ? state : {...state, report: {type: 'column' as const, name, landedAt: to, outOf: order.length}};
   const shoved = columnsShoved(told, walk);
   const over = survey.distanceCrossed(order, widths, from, to);
-  return tableState.unsettle(shoved, {type: 'column', held: name}, tableState.settlingFromSeat({x: to > from ? -over : over, y: 0}));
+  return tableState.unsettle(shoved, {type: 'column', held: name}, tableState.offsetFromSeat({x: to > from ? -over : over, y: 0}));
 };
 
 const rowBeside = (state: TableState, crossing: RowCrossing): TableState =>
@@ -80,7 +80,7 @@ const rowWalked = (state: TableState, walk: RowWalk): TableState => {
   const from = standing.indexOf(row);
   const told = to === from ? state : {...state, report: {type: 'row' as const, name: label, landedAt: to, outOf: standing.length}};
   const over = survey.distanceCrossed(standing, heights, from, to);
-  return tableState.unsettle(rowsShoved(told, walk), {type: 'row', held: row}, tableState.settlingFromSeat({x: 0, y: to > from ? -over : over}));
+  return tableState.unsettle(rowsShoved(told, walk), {type: 'row', held: row}, tableState.offsetFromSeat({x: 0, y: to > from ? -over : over}));
 };
 
 const motion = reducers.fromSome<TableState, TableAction>({
@@ -110,8 +110,8 @@ const widths = reducers.fromSome<TableState, TableAction>({
   floorsMeasured: (state, {floors}): TableState => tableState.takeFloors(state, floors),
   widthsForgotten: (state): TableState => tableState.forget(state),
   tradedBy: (state, {column, neighbor, delta}): TableState => tableState.tradeBy(state, column, neighbor, delta),
-  arrowLifted: (state, {column}): TableState => tableState.endKeyedSizingOf(state, column),
-  handleLeft: (state, {column}): TableState => tableState.endKeyedSizingOf(state, column),
+  arrowLifted: (state, {column}): TableState => tableState.endKeyedResizeOf(state, column),
+  handleLeft: (state, {column}): TableState => tableState.endKeyedResizeOf(state, column),
   gripped: (state, {column, grip, pointerId}): TableState => tableState.grip(state, column, grip, pointerId),
   handleDragged: (state, {column, neighbor, pointer}): TableState =>
     tableState.dragHandle(state, column, neighbor, pointer),

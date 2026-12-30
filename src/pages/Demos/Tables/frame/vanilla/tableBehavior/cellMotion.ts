@@ -1,5 +1,5 @@
 import {not, has} from '@ryandur/sand';
-import {ColumnShove, RowShove, Settling} from '@components/DragSortableTable/model';
+import {ColumnShove, RowShove, CellOffset} from '@components/DragSortableTable/model';
 import {MountedTable, mountedTable} from './mountedTable';
 
 type ShoveDirection = ColumnShove['toward'] | RowShove['toward'];
@@ -41,7 +41,7 @@ const clearTraces = ({table}: MountedTable): void =>
 const untilSettled = (cells: readonly HTMLTableCellElement[]): void =>
   cells[0]?.addEventListener('animationend', () => undressed(cells), {once: true});
 
-const settling = (cells: readonly HTMLTableCellElement[], from: Settling): void => {
+const settling = (cells: readonly HTMLTableCellElement[], from: CellOffset): void => {
   cells.forEach(cell => {
     cell.style.setProperty('--settle-x', `${from.seat.x}px`);
     cell.style.setProperty('--settle-y', `${from.seat.y}px`);
@@ -60,10 +60,10 @@ const shoving = (cells: readonly HTMLTableCellElement[], {toward, by}: ColumnSho
   untilSettled(cells);
 };
 
-const settleColumn = (mounted: MountedTable, name: string, from: Settling): void =>
+const settleColumn = (mounted: MountedTable, name: string, from: CellOffset): void =>
   settling(mountedTable.columnCells(mounted, name), from);
 
-const settleRow = ({lanes}: MountedTable, key: string, from: Settling): void =>
+const settleRow = ({lanes}: MountedTable, key: string, from: CellOffset): void =>
   settling([...(lanes.get(key)?.cells ?? [])], from);
 
 const shoveColumns = (mounted: MountedTable, columns: readonly string[], shove: ColumnShove): void =>
