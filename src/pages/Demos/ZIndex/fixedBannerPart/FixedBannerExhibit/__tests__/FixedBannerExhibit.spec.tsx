@@ -31,13 +31,13 @@ describe('the banner exhibit, in why a fixed banner still loses', () => {
   test('should say, with the banner written in a card, that card two is drawn over it', async () => {
     render(<TestApp at={demosAt(fixedBanner)}/>);
 
-    expect(await fixedBannerExhibit.verdict()).toHaveTextContent(/^Card two is drawn over the banner\.$/);
+    expect(await fixedBannerExhibit.browserStatus()).toHaveTextContent(/^Card two is drawn over the banner\.$/);
   });
 
   test('should say, with the banner moved to the page, that it is drawn over card two and its dismiss button is the last stop', async () => {
     render(<TestApp at={demosAt(fixedBanner, '?demos-banner=moved-to-the-page')}/>);
 
-    expect(await fixedBannerExhibit.verdict()).toHaveTextContent(
+    expect(await fixedBannerExhibit.browserStatus()).toHaveTextContent(
       /^The banner is drawn over card two, and its dismiss button is now the last stop for the Tab key\.$/);
   });
 
@@ -45,7 +45,7 @@ describe('the banner exhibit, in why a fixed banner still loses', () => {
     render(<TestApp at={demosAt(fixedBanner, '?banner=moved-to-the-page')}/>);
 
     await waitFor(() => expect(appAddress.search()).toHaveTextContent(/^\?demos-banner=moved-to-the-page$/));
-    expect(await fixedBannerExhibit.verdict()).toHaveTextContent(
+    expect(await fixedBannerExhibit.browserStatus()).toHaveTextContent(
       /^The banner is drawn over card two, and its dismiss button is now the last stop for the Tab key\.$/);
   });
 
@@ -80,7 +80,7 @@ describe('the banner exhibit, in why a fixed banner still loses', () => {
   test('should say, once a bigger number arrives, that the help button is drawn over the banner’s end', async () => {
     render(<TestApp at={demosAt(fixedBanner, '?demos-banner=a-bigger-number-arrives')}/>);
 
-    expect(await fixedBannerExhibit.verdict()).toHaveTextContent(/^The help button is drawn over the banner’s end\.$/);
+    expect(await fixedBannerExhibit.browserStatus()).toHaveTextContent(/^The help button is drawn over the banner’s end\.$/);
   });
 
   test('should say, once a bigger number arrives, that the banner is compared with the help button too', async () => {

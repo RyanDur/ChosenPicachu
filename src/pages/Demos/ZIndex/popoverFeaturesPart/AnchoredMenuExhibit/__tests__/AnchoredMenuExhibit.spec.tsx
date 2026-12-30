@@ -41,7 +41,7 @@ describe('the menu beside its button, in let’s build this feature', () => {
 
     await anchoredMenuExhibit.stepsTo('2 · Anchor it');
 
-    expect(await anchoredMenuExhibit.verdict()).toHaveTextContent('The list opens below its button and follows it.');
+    expect(await anchoredMenuExhibit.listStatus()).toHaveTextContent('The list opens below its button and follows it.');
   });
 
   test('should open at the anchor step when a copied address says so', async () => {
@@ -71,7 +71,7 @@ describe('the menu beside its button, in let’s build this feature', () => {
 
     await anchoredMenuExhibit.stepsTo('3 · A second placement');
 
-    expect(await anchoredMenuExhibit.verdict()).toHaveTextContent('The list opens below its button. Where the ' +
+    expect(await anchoredMenuExhibit.listStatus()).toHaveTextContent('The list opens below its button. Where the ' +
       'button nears the bottom edge of your window, the list moves above it.');
   });
 

@@ -26,7 +26,7 @@ const radioNamed = async (name: ConnectionPill | ChecksPill): Promise<HTMLElemen
 
 export const tradeSocketPart = {
   inThisDrawing: async (): Promise<HTMLElement> => labeledLines.shown(await exhibit(), 'In this drawing:'),
-  keptLimit: async (): Promise<HTMLElement> => labeledLines.shown(await exhibit(), 'How many we keep:'),
+  keepCount: async (): Promise<HTMLElement> => labeledLines.shown(await exhibit(), 'How many we keep:'),
   place: async (): Promise<HTMLElement> =>
     within(await part()).getByText(/^Charts · part /),
   messages: async (): Promise<string[]> => (await messagesIn()).map(message => message.textContent ?? ''),

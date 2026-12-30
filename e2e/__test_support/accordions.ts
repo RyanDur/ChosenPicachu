@@ -133,7 +133,7 @@ const tab = (page: Page) => {
       await siteFrame(page).hydrated();
       await buildNote.click();
     },
-    opensHowItIsBuilt: (): Promise<void> => buildNote.click(),
+    opensBuildNote: (): Promise<void> => buildNote.click(),
     foldOf,
     htmlAloneFold,
     exhibitsSource: page.getByRole('heading', {name: 'The exhibit’s source'}),

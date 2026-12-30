@@ -25,7 +25,7 @@ export const usersPage = (page: Page) => {
   const secondLastRowActions = page.getByRole('button', {name: /^Actions for /}).nth(-2);
   const firstRowMenu = async (): Promise<Locator> =>
     page.getByLabel(`${await firstRowActions.getAttribute('aria-label')}, chosen`);
-  const viewInFirstRowActions = async (): Promise<Locator> =>
+  const viewInFirstRowMenu = async (): Promise<Locator> =>
     (await firstRowMenu()).getByRole('link', {name: 'View'});
   const homeState = home.getByLabel(/^State/);
   const addButton = form.getByRole('button', {name: 'Add'});
@@ -64,9 +64,9 @@ export const usersPage = (page: Page) => {
     cloneInOpenActions: page.getByRole('link', {name: 'Clone'}).filter({visible: true}),
     opensFirstRowActionsByKeyboard: (): Promise<void> => firstRowActions.press('Enter'),
     opensFirstRowActions: (): Promise<void> => firstRowActions.click(),
-    followsViewByKeyboard: async (): Promise<void> => (await viewInFirstRowActions()).press('Enter'),
+    followsViewByKeyboard: async (): Promise<void> => (await viewInFirstRowMenu()).press('Enter'),
     followsViewInNewTab: async (): Promise<void> =>
-      (await viewInFirstRowActions()).click({modifiers: ['ControlOrMeta']}),
+      (await viewInFirstRowMenu()).click({modifiers: ['ControlOrMeta']}),
     shownName: async (): Promise<string> =>
       `${await form.getByLabel('First Name').inputValue()} ${await form.getByLabel('Last Name').inputValue()}`,
     homeState,

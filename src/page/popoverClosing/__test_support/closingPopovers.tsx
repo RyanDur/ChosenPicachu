@@ -61,9 +61,9 @@ export const closingPopovers = {
     await userEvent.click(screen.getByRole('button', {name: 'Open the popover without its element'}));
     await userEvent.click(screen.getByRole('button', {name: 'Take the element out'}));
   },
-  elementlessClosingsStatus: (): HTMLElement =>
+  detachedPopoverClosingsStatus: (): HTMLElement =>
     screen.getByRole('status', {name: 'closings of the popover without its element'}),
-  elementlessStatus: (): HTMLElement => screen.getByRole('status', {name: 'the popover without its element'}),
+  detachedPopoverStatus: (): HTMLElement => screen.getByRole('status', {name: 'the popover without its element'}),
   oneTakenOut: (): Promise<void> => userEvent.click(screen.getByRole('button', {name: 'Take the popover out'})),
   insideOpensAndCloses: async (): Promise<void> => {
     await userEvent.click(screen.getByRole('button', {name: 'Open the popover inside'}));

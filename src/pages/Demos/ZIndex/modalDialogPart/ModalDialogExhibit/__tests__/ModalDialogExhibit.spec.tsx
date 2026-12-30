@@ -71,17 +71,17 @@ describe('the question that holds the page, in a modal with the dialog element',
   test('should tell what the dialog did in a line of its own', async () => {
     render(<TestApp at={demosAt(modalDialogPath)}/>);
 
-    expect(await modalDialogExhibit.verdict()).toBeInTheDocument();
+    expect(await modalDialogExhibit.dialogStatus()).toBeInTheDocument();
   });
 
   test('should tell something else in that line once the reader chooses the other way', async () => {
     render(<TestApp at={demosAt(modalDialogPath, '?demos-opens-with=show')}/>);
-    const atShow = (await modalDialogExhibit.verdict()).textContent;
+    const atShow = (await modalDialogExhibit.dialogStatus()).textContent;
     expect(atShow).not.toBe('');
 
     await modalDialogExhibit.opensWith('show-modal');
 
-    expect((await modalDialogExhibit.verdict()).textContent).not.toBe(atShow);
+    expect((await modalDialogExhibit.dialogStatus()).textContent).not.toBe(atShow);
   });
 
   test('should say no command opens a dialog as one more box on the page, so show() still needs script', async () => {

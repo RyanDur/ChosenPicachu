@@ -45,7 +45,7 @@ describe('the part on what else forms a stacking context', () => {
     const exhibit = await contextTriggersExhibit.find();
 
     expect(contextTriggersExhibit.cardA(exhibit)).toHaveTextContent(/^Card A · no context/);
-    expect(contextTriggersExhibit.verdict(exhibit)).toHaveTextContent(
+    expect(contextTriggersExhibit.browserStatus(exhibit)).toHaveTextContent(
       /^The list opens over card B\. Card A forms no stacking context\.$/);
   });
 
@@ -56,7 +56,7 @@ describe('the part on what else forms a stacking context', () => {
     await contextTriggersExhibit.putOn(exhibit, 'opacity: 0.9');
 
     expect(contextTriggersExhibit.cardA(exhibit)).toHaveTextContent(/^Card A · a context/);
-    expect(contextTriggersExhibit.verdict(exhibit)).toHaveTextContent(
+    expect(contextTriggersExhibit.browserStatus(exhibit)).toHaveTextContent(
       /^The list drops under card B\. Card A now forms a stacking context\.$/);
   });
 });

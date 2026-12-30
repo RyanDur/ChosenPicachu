@@ -12,6 +12,6 @@ export const nestedContextExhibit = (page: Page) => {
     stepsTo: (step: NestingStep): Promise<void> => steps.choose(step),
     takesPressAtOverlap: (pressed: OverlappedBox) => (): Promise<boolean> =>
       drawingOverlap.takesPressAtOverlap(drawing, pressed),
-    verdict: exhibit.getByRole('status', {name: 'what the browser drew'})
+    browserStatus: exhibit.getByRole('status', {name: 'what the browser drew'})
   };
 };
