@@ -25,14 +25,14 @@ const retiredOrigin = schema.literalUnion('keep', 'hide');
 
 const dragSourceFadingFor: Record<schema.Output<typeof retiredOrigin>, DragSourceFading> = {keep: 'stays', hide: 'fades'};
 
-const atTheTop = (pathname: string): Path => ({pathname, search: '', hash: ''});
+const pageTop = (pathname: string): Path => ({pathname, search: '', hash: ''});
 
 const partsThatTookThem = new Map<string, string>([
   ['#native-keyboard-story', dragSortBook.keyboardReorderPart.address],
   ['#step-held-in-state', dragSortBook.reorderTimingPart.address]
 ]);
 
-const placesAtTheTop = [
+const topHashes = [
   ...[1, 2, 3].map(station => `#${stations.idOf(station)}`),
   '#native-sort-story',
   `#${designHeading.id}`,
@@ -49,21 +49,21 @@ const jumpingThere: Path = {
   hash: ''
 };
 
-const onTheDrop: ReorderTiming = 'drop';
+const dropTiming: ReorderTiming = 'drop';
 
 const staticWasChosen = (decoded: DecodedChoices): boolean => decoded[motionKey] === staticMotion;
 
-const reorderingOnTheDrop = (decoded: DecodedChoices): Path => ({
+const dropReorderPath = (decoded: DecodedChoices): Path => ({
   pathname: dragSortBook.reorderTimingPart.address,
   search: addressQuery.fromChoices({
-    [reorderTimingSetting.key]: onTheDrop,
+    [reorderTimingSetting.key]: dropTiming,
     [reorderAnimationSetting.key]: staticWasChosen(decoded) ? jumps : undefined
   }),
   hash: ''
 });
 
-const reorderingOnTheDropIfLazy = (decoded: DecodedChoices): Maybe<Path> =>
-  decoded[key] === lazy ? some(reorderingOnTheDrop(decoded)) : nothing();
+const lazyDropReorderPath = (decoded: DecodedChoices): Maybe<Path> =>
+  decoded[key] === lazy ? some(dropReorderPath(decoded)) : nothing();
 
 const jumpingThereIfStatic = (decoded: DecodedChoices): Maybe<Path> =>
   staticWasChosen(decoded) ? some(jumpingThere) : nothing();
@@ -77,27 +77,27 @@ const dragSourceWith = (fading: DragSourceFading): Path => ({
 const dragSourceAsSaved = (decoded: DecodedChoices): Maybe<Path> =>
   maybe(retiredOrigin.decode(decoded[originKey])).map(origin => dragSourceWith(dragSourceFadingFor[origin]));
 
-const partThatTookIt = (hash: string): Maybe<Path> => maybe(partsThatTookThem.get(hash)).map(atTheTop);
+const partThatTookIt = (hash: string): Maybe<Path> => maybe(partsThatTookThem.get(hash)).map(pageTop);
 
 const namesAPlaceStillHere = (hash: string): boolean => hash === `#${draggableItemHeadingId}`;
 
 const dialDestination = (decoded: DecodedChoices): Maybe<Path> =>
-  reorderingOnTheDropIfLazy(decoded).or(() => jumpingThereIfStatic(decoded)).or(() => dragSourceAsSaved(decoded));
+  lazyDropReorderPath(decoded).or(() => jumpingThereIfStatic(decoded)).or(() => dragSourceAsSaved(decoded));
 
-const keptByTheDialsThere = (part: Path, decoded: DecodedChoices): Path =>
-  dialDestination(decoded).map(byTheDials => byTheDials.pathname === part.pathname ? byTheDials : part).orElse(part);
+const partPathWithDials = (part: Path, decoded: DecodedChoices): Path =>
+  dialDestination(decoded).map(dialPath => dialPath.pathname === part.pathname ? dialPath : part).orElse(part);
 
-const topOfTheTabFor = (hash: string): Maybe<Path> =>
-  placesAtTheTop.includes(hash) ? some(atTheTop(dragSortBook.draggableItemPart.address)) : nothing();
+const tabTopFor = (hash: string): Maybe<Path> =>
+  topHashes.includes(hash) ? some(pageTop(dragSortBook.draggableItemPart.address)) : nothing();
 
 export const dragSortOldLinks: OldLinks = {
   movedFrom: (pathname, decoded, hash) => {
     if (pathname !== dragSortBook.draggableItemPart.address) return nothing();
     if (namesAPlaceStillHere(hash)) return nothing();
     return partThatTookIt(hash)
-      .map(part => keptByTheDialsThere(part, decoded))
+      .map(part => partPathWithDials(part, decoded))
       .or(() => dialDestination(decoded))
-      .or(() => topOfTheTabFor(hash));
+      .or(() => tabTopFor(hash));
   },
   retired: retiredChoices.from({[key]: retiredPace, [motionKey]: retiredMotion, [originKey]: retiredOrigin})
 };

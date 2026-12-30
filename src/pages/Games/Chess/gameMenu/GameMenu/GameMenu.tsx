@@ -80,7 +80,7 @@ export const GameMenu: FC = () => {
       {reading.hasEnded() && unions.caseOf(kind, {
         local: ({clock}): ReactNode => <li>
           <CarriedLink className="choosable" to={chessPlaces.toNewGame(clock)}
-            leaving={chessPlaces.leftAtTheBoard} replace={false}>Play again</CarriedLink>
+            leaving={chessPlaces.namesDroppedAtBoard} replace={false}>Play again</CarriedLink>
         </li>,
         online: ({opponent}): ReactNode => unions.someCaseOf(opponent, {
           computer: (): ReactNode => whenSignedIn(() => <li>

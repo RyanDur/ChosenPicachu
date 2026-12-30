@@ -81,13 +81,13 @@ export const NewGame: FC = () => {
           {isTooFast ? tooFastSaid : said}
         </SignInGate>}
         {against === 'friend' && whenAccepted(id => <> <CarriedLink className="club-linked reachable"
-          to={chessPlaces.toGame(id)} leaving={chessPlaces.leftAtTheBoard}>Go to the game.</CarriedLink></>)}
+          to={chessPlaces.toGame(id)} leaving={chessPlaces.namesDroppedAtBoard}>Go to the game.</CarriedLink></>)}
         {against === 'someoneHere' && <StorageNote/>}
       </output>
     </p>
     {against === 'computer' && <ComputerGameButton/>}
     {against === 'friend' && <ChallengeButton form={friendForm}/>}
     {against === 'someoneHere' && <CarriedLink className="new-game-go club-pressable smoked-while-disabled" to={chessPlaces.toGame(chessPlaces.newGame)}
-      leaving={chessPlaces.leftBeforeTheFirstMove}>Start a game</CarriedLink>}
+      leaving={chessPlaces.namesDroppedBeforeMoves}>Start a game</CarriedLink>}
   </section>;
 };

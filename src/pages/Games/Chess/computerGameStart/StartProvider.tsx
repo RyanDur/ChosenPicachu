@@ -7,7 +7,7 @@ import {StartContext} from './startContext';
 
 export const StartProvider: FC<PropsWithChildren> = ({children}) => {
   const [start, dispatch] = useReducer(starts.reduce, starts.initial);
-  const carried = useCarriedAddress().without(chessPlaces.leftAtTheBoard);
+  const carried = useCarriedAddress().without(chessPlaces.namesDroppedAtBoard);
   const navigate = useNavigate();
 
   const goesToTheBoard = useEffectEvent((id: string) => {

@@ -24,7 +24,7 @@ import './TradeHistoryPart.css';
 
 const exhibitName = 'The past, then the live trades';
 
-const socketPart = chartsBook.openASocket;
+const socketPart = chartsBook.tradeSocketPart;
 
 const PastSection: FC = () =>
   <section className="trade-history-part">
@@ -32,7 +32,7 @@ const PastSection: FC = () =>
       path="Web/API/Fetch_API">HTTP</MdnLink>. Trades are grouped into equal buckets of time, and each bucket becomes
       one <DemoLink
       to={candleDefinitionAddress}>candle</DemoLink>, its open, high, low and close. The chart shows one
-      period, <DemoLink to={chartsBook.address(chartsBook.joinThePast)}
+      period, <DemoLink to={chartsBook.address(chartsBook.tradeHistoryPart)}
       heading={periodListingHeadingId}>the last hour, day or week</DemoLink>, as the trader chooses. We ask the exchange
       for the chosen period’s recent candles when the page’s script starts and each time the reader chooses a period,
       and check them as <DemoLink
@@ -66,9 +66,9 @@ const PastFoot: FC = () => useControls().past === 'fetched'
 
 export const TradeHistoryPart: FC = () =>
   <OpeningMessageCountContext.Provider value={9}>
-    <CurrentPartContext value={chartsBookPlace.partOf(chartsBook.joinThePast)}><PartSection>
+    <CurrentPartContext value={chartsBookPlace.partOf(chartsBook.tradeHistoryPart)}><PartSection>
       <PartBody>
-        <PartOpening><p className="paragraph">{chartsBook.overviews[chartsBook.joinThePast].says}</p></PartOpening>
+        <PartOpening><p className="paragraph">{chartsBook.overviews[chartsBook.tradeHistoryPart].says}</p></PartOpening>
         <section className="part-demo"><FeedProvider>
           <Exhibit name={exhibitName}>
             <PastSection/>

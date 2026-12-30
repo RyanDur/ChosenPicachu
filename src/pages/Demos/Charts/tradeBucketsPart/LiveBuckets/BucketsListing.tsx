@@ -28,7 +28,7 @@ import {DemoLink} from '@pages/Demos/DemoLink';
 import {chartsBook, maybeDefinitionAddress} from '../../partPages';
 import {pieceTimings} from '../../pieceTimings';
 
-const drawingPart = chartsBook.drawTheChart;
+const drawingPart = chartsBook.chartDrawingPart;
 
 const scaling = carve.between(sparklineSource, '  const prices = ',
   'return series.map(timed => ({x: scaleX(timed.at), y: scaleY(timed.price)}));');
@@ -148,8 +148,8 @@ const PressureCountPieces: FC = () => <>
       trade in a bucket opens it, and each later one is added to it. It looks only at the last bucket it has kept. The
       find may come back empty, so <code className="monospaced">maybe</code> wraps it in a Maybe, a value that holds the
       bucket or nothing, as <DemoLink to={maybeDefinitionAddress}>part {chartsBook
-      .ordinalOf(chartsBook.openASocket)}</DemoLink> explains: <code className="monospaced">map</code> adds the trade
-      to that bucket, and <code className="monospaced">orElse</code> opens a new one with <code
+      .ordinalOf(chartsBook.tradeSocketPart)}</DemoLink> explains: <code className="monospaced">map</code> adds the
+      trade to that bucket, and <code className="monospaced">orElse</code> opens a new one with <code
       className="monospaced">openedBy</code>. The chart keeps only its period’s last buckets, with <code
       className="monospaced">periods.lastOf</code>, which at the hour is up to 60 minutes.</PieceNote>
   </li>

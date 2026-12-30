@@ -8,10 +8,10 @@ import {ChartPage, chartsBook} from './partPages';
 import {useShownPart} from './useShownPart';
 
 const pages: Record<ChartPage, ReactElement> = {
-  [chartsBook.openASocket]: <TradeSocketPart/>,
-  [chartsBook.joinThePast]: <TradeHistoryPart/>,
-  [chartsBook.groupTradesIntoBuckets]: <TradeBucketsPart/>,
-  [chartsBook.workspace]: <WorkspacePart/>
+  [chartsBook.tradeSocketPart]: <TradeSocketPart/>,
+  [chartsBook.tradeHistoryPart]: <TradeHistoryPart/>,
+  [chartsBook.tradeBucketsPart]: <TradeBucketsPart/>,
+  [chartsBook.workspacePart]: <WorkspacePart/>
 };
 
 export const Room: FC = () => useShownPart().partOrFirst(pages, <ChartDrawingPart/>);

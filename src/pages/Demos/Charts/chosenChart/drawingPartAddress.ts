@@ -6,7 +6,7 @@ import {chartSetting} from './chartSetting';
 
 export const drawingPartAddress = {
   of: (kind: ChartKind): Path => ({
-    pathname: chartsBook.address(chartsBook.drawTheChart),
+    pathname: chartsBook.address(chartsBook.chartDrawingPart),
     search: addressQuery.fromChoices({[chartSetting.name]: kind}),
     hash: ''
   })

@@ -15,7 +15,7 @@ export const ChallengeInboxProvider: FC<PropsWithChildren> = ({children}) => {
   const player = signedInAs().orElse(undefined);
   const [heard, dispatch] = useReducer(challengeInbox.reduce, player, challengeInbox.initial);
   const held = challengeInbox.about(heard, player);
-  const carried = useCarriedAddress().without(chessPlaces.leftAtTheBoard);
+  const carried = useCarriedAddress().without(chessPlaces.namesDroppedAtBoard);
   const navigate = useNavigate();
 
   const hears = useEffectEvent(() => hearsChallenges(news => dispatch(challengeInbox.told({player, news}))));

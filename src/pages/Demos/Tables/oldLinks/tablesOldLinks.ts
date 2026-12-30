@@ -48,7 +48,7 @@ const pageForNamedStory = (asked: RetiredTableChoices, pathname: string, hash: s
   maybe(asked.namedStories.find(story => tellers.has(story)))
     .mBind(first => empty(hash) ? pageTelling(first) : maybe(pathname));
 
-const fromTheTab = (pathname: string, decoded: DecodedChoices, hash: string): Maybe<Path> => {
+const pathFromTab = (pathname: string, decoded: DecodedChoices, hash: string): Maybe<Path> => {
   if (pathname !== tableParts.tabAddress) return nothing();
   const asked = retiredTableChoices.askedIn(decoded);
   return pageForFragment(hash).map(arrivingAt(''))
@@ -65,13 +65,13 @@ const toItsOwnAddress = (pathname: string, hash: string): Maybe<Path> => {
     .map(tutorial => arrivingAt(kept)(tableTutorials.addressOf(tutorial)));
 };
 
-const toTheTopOfItsPart = (pathname: string, hash: string): Maybe<Path> =>
+const partTopFor = (pathname: string, hash: string): Maybe<Path> =>
   pageForFragment(hash).mBind(page => page === pathname ? some(arrivingAt('')(page)) : nothing());
 
 export const tablesOldLinks: OldLinks = {
   movedFrom: (pathname, decoded, hash) =>
-    fromTheTab(pathname, decoded, hash)
-      .or(() => toTheTopOfItsPart(pathname, hash))
+    pathFromTab(pathname, decoded, hash)
+      .or(() => partTopFor(pathname, hash))
       .or(() => toItsOwnAddress(pathname, hash)),
   retired: retiredTableChoices
 };

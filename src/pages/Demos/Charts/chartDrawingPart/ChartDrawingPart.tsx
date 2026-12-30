@@ -255,7 +255,7 @@ const DrawnChartSection: FC<PropsWithChildren> = ({children}) => {
 
 export const ChartDrawingPart: FC = () => {
   const chosenChart = useChosenChart();
-  const part = chartsBookPlace.partOf(chartsBook.drawTheChart);
+  const part = chartsBookPlace.partOf(chartsBook.chartDrawingPart);
   return <CurrentPartContext value={part}><ChartPartSection>
     <header className="tab-introduction">
       <p className="paragraph">A chart is a drawing made from numbers. The browser has an element for

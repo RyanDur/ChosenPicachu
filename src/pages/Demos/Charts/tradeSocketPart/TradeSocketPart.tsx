@@ -20,7 +20,7 @@ import '../../PartPage.css';
 import './TradeSocketPart.css';
 
 const exhibitName = 'The messages, as they arrive';
-const chartDrawn = chartsBook.drawTheChart;
+const chartDrawn = chartsBook.chartDrawingPart;
 
 const FeedSection: FC = () =>
   <section className="trade-socket-part">
@@ -48,9 +48,9 @@ const FeedSection: FC = () =>
 
 export const TradeSocketPart: FC = () =>
   <OpeningMessageCountContext.Provider value={4}>
-    <CurrentPartContext value={chartsBookPlace.partOf(chartsBook.openASocket)}><PartSection>
+    <CurrentPartContext value={chartsBookPlace.partOf(chartsBook.tradeSocketPart)}><PartSection>
       <PartBody>
-        <PartOpening><p className="paragraph">{chartsBook.overviews[chartsBook.openASocket].says}</p></PartOpening>
+        <PartOpening><p className="paragraph">{chartsBook.overviews[chartsBook.tradeSocketPart].says}</p></PartOpening>
         <section className="part-demo"><FeedProvider>
           <Exhibit name={exhibitName}>
             <FeedSection/>

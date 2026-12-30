@@ -12,8 +12,8 @@ import {useChosenChart} from '../../chosenChart';
 import {tradeBuckets} from './tradeBuckets';
 import {BucketsListing} from './BucketsListing';
 
-const drawingPart = chartsBook.drawTheChart;
-const pastPart = chartsBook.joinThePast;
+const drawingPart = chartsBook.chartDrawingPart;
+const pastPart = chartsBook.tradeHistoryPart;
 
 const FeedDrawingsProvider: FC<PropsWithChildren> = ({children}) => {
   const [{arrived}] = useFeed();

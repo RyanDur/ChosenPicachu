@@ -34,7 +34,7 @@ const newGame = 'new';
 
 const tabNames = Object.keys(friendsParams);
 
-const leftBeforeTheFirstMove = [...Object.keys({...moveParam, ...newGameParams}), ...tabNames];
+const namesDroppedBeforeMoves = [...Object.keys({...moveParam, ...newGameParams}), ...tabNames];
 
 const friends = (page = 1, search = ''): string => `${Paths.games}${addressQuery.fromChoices({
   'games-tab': 'friends', ...page > 1 && {'games-friends-page': page},
@@ -58,8 +58,8 @@ export const chessPlaces = {
   friendsList,
   toFriendsList: (page: number, search = ''): string => `${friends(page, search)}#${friendsList}`,
   moveNames: Object.keys(moveParam),
-  leftAtTheBoard: [...leftBeforeTheFirstMove, ...addressClock.names],
-  leftBeforeTheFirstMove,
+  namesDroppedAtBoard: [...namesDroppedBeforeMoves, ...addressClock.names],
+  namesDroppedBeforeMoves,
   gameNames: Object.keys({...boardParam, ...moveParam}),
   newGame,
   playHeading,

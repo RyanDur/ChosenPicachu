@@ -13,10 +13,10 @@ const exhibitName = 'The chart, drawn by the feed';
 
 export const TradeBucketsPart: FC = () =>
   <OpeningMessageCountContext.Provider value={9}>
-    <CurrentPartContext value={chartsBookPlace.partOf(chartsBook.groupTradesIntoBuckets)}>
+    <CurrentPartContext value={chartsBookPlace.partOf(chartsBook.tradeBucketsPart)}>
       <ChartPartSection>
         <PartBody>
-          <PartOpening><p className="paragraph">{chartsBook.overviews[chartsBook.groupTradesIntoBuckets].says}</p></PartOpening>
+          <PartOpening><p className="paragraph">{chartsBook.overviews[chartsBook.tradeBucketsPart].says}</p></PartOpening>
           <section className="part-demo"><FeedProvider>
             <Exhibit name={exhibitName}>
               <LiveBuckets/>
