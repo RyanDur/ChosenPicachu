@@ -3,14 +3,6 @@
   --card-padding: var(--base-x-1_5);
   --card-border: var(--hairline);
 
-  display: flex;
-  flex-direction: column;
-  gap: var(--base-x-1_25);
-
-  /* WebKit lays a size container out short while its contents are replaced, which cuts the scroll, so a reader
-    partway down Friends who presses Games is sent to the top. The games-room container does the same */
-  container: dashboard-part / inline-size;
-
   .board-cards {
     --per-row: 1;
 
