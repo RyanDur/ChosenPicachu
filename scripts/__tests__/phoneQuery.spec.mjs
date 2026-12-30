@@ -2,9 +2,9 @@ import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {maybe} from '@ryandur/sand';
 import {describe, expect, it} from 'vitest';
-import {phoneQuery} from '../../src/page/pageWindow/phoneQuery.ts';
-import {windowQueries} from '../../src/page/pageWindow/windowQueries.ts';
-import {pictureSizes} from '../../src/pages/Gallery/Image/pictureSizes.ts';
+import {phoneQuery} from '@page/pageWindow/phoneQuery';
+import {windowQueries} from '@page/pageWindow/windowQueries';
+import {pictureSizes} from '@pages/Gallery/Image/pictureSizes';
 
 const spacing = readFileSync(join(import.meta.dirname, '..', '..', 'src', 'styles', 'spacing.css'), 'utf8')
   .replace(/\/\*[\s\S]*?\*\//g, '');
