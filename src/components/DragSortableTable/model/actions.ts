@@ -4,12 +4,11 @@ import {GripPointer} from './columnResizes';
 import {Carry, CellOffset} from './drags';
 import {Direction} from './sorting';
 import {ColumnWidths, Grip} from './shares';
-import {ColumnShove, RowShove} from './tableState';
 import {PointerPosition} from './travel';
 import {PixelSizes} from './survey';
 import {Grab} from './pointerLift';
-
 import {Landing} from './report';
+import {ColumnShove, RowShove} from './traces';
 
 export type TableAction =
   | {readonly type: 'measured'; readonly widths: ColumnWidths; readonly floors: ColumnWidths}
