@@ -110,8 +110,8 @@ const widths = reducers.fromSome<TableState, TableAction>({
   floorsMeasured: (state, {floors}): TableState => tableState.takeFloors(state, floors),
   widthsForgotten: (state): TableState => tableState.forget(state),
   tradedBy: (state, {column, neighbor, delta}): TableState => tableState.tradeBy(state, column, neighbor, delta),
-  arrowLifted: (state, {column}): TableState => tableState.endKeyedResizeOf(state, column),
-  handleLeft: (state, {column}): TableState => tableState.endKeyedResizeOf(state, column),
+  arrowLifted: (state, {column}): TableState => tableState.endKeyedColumnResizeOf(state, column),
+  handleLeft: (state, {column}): TableState => tableState.endKeyedColumnResizeOf(state, column),
   gripped: (state, {column, grip, pointerId}): TableState => tableState.grip(state, column, grip, pointerId),
   handleDragged: (state, {column, neighbor, pointer}): TableState =>
     tableState.dragHandle(state, column, neighbor, pointer),

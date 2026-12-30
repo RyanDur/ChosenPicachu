@@ -129,7 +129,7 @@ const tellThePage = ({order, store, table}: MountedTable): void => {
 const surveyOf = ({drag}: TableState) => maybe(drag).map(held => held.survey).orNull();
 
 const dress = (context: MountedTable, previous: TableState, next: TableState): void => {
-  if (previous.widths !== next.widths || previous.resize !== next.resize) {
+  if (previous.widths !== next.widths || previous.columnResize !== next.columnResize) {
     headerShares.dress(context);
   }
   if (previous.drag !== next.drag) {
