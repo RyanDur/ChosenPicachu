@@ -50,7 +50,7 @@ export const standInGithub = {
     }));
     return {notes, answers: () => reply(true), refuses: () => reply(false)};
   },
-  losesThePageThread: () =>
+  losesPageThread: () =>
     server.use(http.post('https://api.github.com/graphql', async ({request}) => {
       const asked = await request.text();
       if (asked.includes('search')) {
@@ -61,7 +61,7 @@ export const standInGithub = {
       }
       return HttpResponse.json({data: {createDiscussion: {discussion: {id: 'D_8', url: 'https://github.test/discussions/8'}}}});
     })),
-  hasAThread: (title: string) =>
+  hasThread: (title: string) =>
     server.use(http.post('https://api.github.com/graphql', () =>
       HttpResponse.json({data: {search: {nodes: [{id: 'D_9', url: 'https://github.test/discussions/9', title}]}}})))
 };

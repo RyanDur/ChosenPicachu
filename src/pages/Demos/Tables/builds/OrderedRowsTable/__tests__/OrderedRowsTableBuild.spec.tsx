@@ -29,7 +29,7 @@ describe('the table part 8 builds', () => {
 
     await filled();
 
-    expect(aggregations.columnsWithASortMenu()).toEqual(['trades', 'buys', 'sells', 'volume', 'vwap', 'change']);
+    expect(aggregations.columnsWithSortMenu()).toEqual(['trades', 'buys', 'sells', 'volume', 'vwap', 'change']);
   });
 
   test('should give no column a resize handle', async () => {
@@ -37,7 +37,7 @@ describe('the table part 8 builds', () => {
 
     await filled();
 
-    expect(aggregations.columnsWithAResizeHandle()).toEqual([]);
+    expect(aggregations.columnsWithResizeHandle()).toEqual([]);
   });
 
   test('should say which measure the reader ordered the rows by', async () => {
@@ -53,7 +53,7 @@ describe('the table part 8 builds', () => {
     render(<TestApp at={byVolume}/>);
     await filled();
 
-    await aggregations.resetTheSort('volume');
+    await aggregations.resetSort('volume');
 
     expect(aggregations.moveReport()).toHaveTextContent('volume sort reset');
   });
@@ -62,7 +62,7 @@ describe('the table part 8 builds', () => {
     const page = freshBrowser().tab();
     render(<TestApp at={byVolume} page={page}/>);
     await filled();
-    await aggregations.opensTheSortMenu('volume');
+    await aggregations.opensSortMenu('volume');
     expect(aggregations.sortMenuIsOpen('volume')).toBe(true);
 
     page.goesThroughHistoryTo(menuAddress);
@@ -126,7 +126,7 @@ describe('the ordering of the rows, as the address holds it on the part Order th
   test('should write nothing when the reader resets a table no measure orders', async () => {
     render(<TestApp at={menuAddress} cameFrom={tablesAddress}/>);
     await filled();
-    await aggregations.resetTheSort('volume');
+    await aggregations.resetSort('volume');
     await aggregations.sort('trades', 'descending');
     await waitFor(() => expect(appAddress.shown()).toBe(byTrades));
     await appAddress.back();
@@ -175,7 +175,7 @@ describe('the ordering of the rows, as the address holds it on the part Order th
   test('should keep its ordering, and write nothing, when a row is lifted and let go where it was', async () => {
     const feed = await standInFeed.listens();
     render(<TestApp at={byVolume} cameFrom={tablesAddress} feed={feed}/>);
-    await standInFeed.waitsForASubscriber(feed);
+    await standInFeed.waitsForSubscriber(feed);
     await filled();
     const mouseButton = aggregations.mouseButtonOnGrip(1);
 
@@ -187,16 +187,16 @@ describe('the ordering of the rows, as the address holds it on the part Order th
     expect(aggregations.header('volume')).toHaveAttribute('aria-sort', 'descending');
     expect(aggregations.lookbacks()).toEqual(mostVolumeFirst);
     await aggregations.sort('trades', 'descending');
-    const afterTheSort = await appAddress.movedOnFrom(byVolume);
+    const addressAfterSort = await appAddress.movedOnFrom(byVolume);
     await appAddress.back();
-    expect(await appAddress.movedOnFrom(afterTheSort)).toBe(byVolume);
+    expect(await appAddress.movedOnFrom(addressAfterSort)).toBe(byVolume);
   });
 
   test('should take the ordering out of the address on reset', async () => {
     render(<TestApp at={byVolume}/>);
     await filled();
 
-    await aggregations.resetTheSort('volume');
+    await aggregations.resetSort('volume');
 
     expect(await appAddress.movedOnFrom(byVolume)).toBe(menuAddress);
   });

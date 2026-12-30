@@ -34,10 +34,10 @@ const accepts = async () => {
   return challenged;
 };
 
-const isInTheGame = () => waitFor(() => expect(signIn.address()).toContain(marcosGame));
+const isInGame = () => waitFor(() => expect(signIn.address()).toContain(marcosGame));
 
 const goesBack = async () => {
-  await chessGame.followFromTheMenu('Back to the dashboard');
+  await chessGame.followFromMenu('Back to the dashboard');
   await waitFor(() => expect(signIn.address()).not.toContain(marcosGame));
 };
 
@@ -47,7 +47,7 @@ describe('accepting a challenge', () => {
 
     await accepting.takes();
 
-    await isInTheGame();
+    await isInGame();
     (await games.live()).sends(lichessGame.full('', {
       side: 'black', opponent: {id: 'marco_egret', name: 'marco_egret'}
     }));
@@ -82,7 +82,7 @@ describe('accepting a challenge', () => {
     const {stream, accepting, games} = await accepts();
 
     stream.sends(sentChallenges.gameStarts('Xe0KZgVJ'));
-    await isInTheGame();
+    await isInGame();
     (await games.live()).sends(lichessGame.full('', {side: 'black'}));
     await goesBack();
     await accepting.takes();
@@ -95,7 +95,7 @@ describe('accepting a challenge', () => {
     const {stream, accepting, games} = await accepts();
 
     await accepting.takes();
-    await isInTheGame();
+    await isInGame();
     (await games.live()).sends(lichessGame.full('', {side: 'black'}));
     await goesBack();
     stream.sends(sentChallenges.gameStarts('Xe0KZgVJ'));
@@ -108,7 +108,7 @@ describe('accepting a challenge', () => {
   test('should not open the game again when the player signs out and back in', async () => {
     const {streams, accepting, games, browser} = await accepts();
     await accepting.takes();
-    await isInTheGame();
+    await isInGame();
     (await games.live()).sends(lichessGame.full('', {side: 'black'}));
     await goesBack();
 
@@ -125,7 +125,7 @@ describe('accepting a challenge', () => {
   test('should stay on the dashboard when the player accepts it somewhere else', async () => {
     const {stream} = await isChallenged();
 
-    await waitingChallengeList.startsAndIsHeardByTheNextArrival(stream);
+    await waitingChallengeList.startsBeforeNextArrival(stream);
 
     expect(signIn.address()).not.toContain(marcosGame);
   });
@@ -155,7 +155,7 @@ describe('accepting a challenge', () => {
 
     stream.sends(sentChallenges.gameStarts('Xe0KZgVJ'));
 
-    await isInTheGame();
+    await isInGame();
   });
 
   test('should end the sign-in when Lichess refuses it', async () => {
@@ -221,7 +221,7 @@ describe('the focus when a challenge leaves', () => {
     stream.sends(sentChallenges.waiting({id: 'bbbbbbbb', from: 'iris_mori'}));
     await waitingChallengeList.card('iris_mori');
     await tabKey.to(await waitingChallengeList.button('Accept'));
-    page.losesTheReaderToAnotherWindow();
+    page.losesReaderToAnotherWindow();
 
     stream.sends(sentChallenges.canceled());
 
@@ -234,7 +234,7 @@ describe('the focus when a challenge leaves', () => {
     stream.sends(sentChallenges.waiting({id: 'cccccccc', from: 'tom_vale'}));
     await waitingChallengeList.card('tom_vale');
     await tabKey.to(await waitingChallengeList.button('Accept'));
-    page.losesTheReaderToAnotherWindow();
+    page.losesReaderToAnotherWindow();
     stream.sends(sentChallenges.canceled());
     await waitFor(async () => expect(await waitingChallengeList.button('Accept', 'iris_mori')).toHaveFocus());
 
@@ -250,7 +250,7 @@ describe('the focus when a challenge leaves', () => {
     await waitingChallengeList.card('tom_vale');
     await accepting.refuses(404);
     await waitFor(async () => expect(await waitingChallengeList.button('Accept', 'iris_mori')).toHaveFocus());
-    await signIn.opensTheAccount();
+    await signIn.opensAccount();
 
     stream.sends(sentChallenges.canceled({id: 'bbbbbbbb'}));
 
@@ -266,7 +266,7 @@ describe('the focus when a challenge leaves', () => {
 
   test('should stay where it is once it has left the challenge', async () => {
     const {stream} = await accepts();
-    await signIn.opensTheAccount();
+    await signIn.opensAccount();
 
     stream.sends(sentChallenges.canceled());
 

@@ -18,9 +18,9 @@ describe('the last of a period', () => {
   });
 
   test('leaves behind the buckets from before a gap', () => {
-    const beforeTheGap = minutesFrom(30, 0);
-    const afterTheGap = minutesFrom(30, 8 * millisecondsInHour);
+    const minutesBeforeGap = minutesFrom(30, 0);
+    const minutesAfterGap = minutesFrom(30, 8 * millisecondsInHour);
 
-    expect(periods.lastOf(Period.hour, [...beforeTheGap, ...afterTheGap])).toEqual(afterTheGap);
+    expect(periods.lastOf(Period.hour, [...minutesBeforeGap, ...minutesAfterGap])).toEqual(minutesAfterGap);
   });
 });

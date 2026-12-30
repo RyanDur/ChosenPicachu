@@ -5,7 +5,7 @@ import {is, maybe, not} from '@ryandur/sand';
 import {onTestFinished} from 'vitest';
 import {tabKey} from '@__test_support/tabKey';
 
-const squaresAlongAnEdge = 8;
+const squaresPerEdge = 8;
 
 const found = (): Promise<HTMLElement> => screen.findByRole('group', {name: 'The board'});
 
@@ -44,11 +44,11 @@ const clock = async (name: string): Promise<HTMLElement> => within(await gameFou
 
 const clocksIfAny = (): HTMLElement[] => screen.queryAllByRole('timer');
 
-const outsideTheChat = (status: HTMLElement): boolean =>
+const isOutsideChat = (status: HTMLElement): boolean =>
   not(maybe(screen.queryByRole('region', {name: 'Chat'})).map(chat => chat.contains(status)).orElse(false));
 
 const heard = async (): Promise<string | null> =>
-  maybe(within(await gameFound()).getAllByRole('status').find(outsideTheChat)).map(said => said.textContent).orElse(null);
+  maybe(within(await gameFound()).getAllByRole('status').find(isOutsideChat)).map(said => said.textContent).orElse(null);
 
 const square = async (name: string): Promise<HTMLElement> =>
   within(await found()).getByRole('button', {name: new RegExp(`^${name},`)});
@@ -71,8 +71,8 @@ const focusesHeard = (): string[] => {
   return heard;
 };
 
-const stepToTheEdge = async (key: 'ArrowLeft' | 'ArrowRight' | 'ArrowUp' | 'ArrowDown'): Promise<void> => {
-  await userEvent.keyboard(`{${key}}`.repeat(squaresAlongAnEdge));
+const stepToEdge = async (key: 'ArrowLeft' | 'ArrowRight' | 'ArrowUp' | 'ArrowDown'): Promise<void> => {
+  await userEvent.keyboard(`{${key}}`.repeat(squaresPerEdge));
 };
 
 const stepHolding = async (modifier: 'Alt' | 'Control' | 'Meta', key: 'ArrowLeft' | 'ArrowRight'): Promise<void> => {
@@ -122,13 +122,13 @@ const pressAndSlideOff = async (name: string): Promise<void> => {
   await userEvent.pointer({keys: '[/MouseLeft]', target: await found()});
 };
 
-const opensTheMenu = async (): Promise<void> =>
+const opensMenu = async (): Promise<void> =>
   userEvent.click(within(await gameFound()).getByRole('button', {name: 'Game'}));
 
 const gameMenuIfOpen = (): HTMLElement | null => screen.queryByRole('list', {name: 'Game'});
 
 const gameMenu = async (): Promise<HTMLElement> => {
-  if (not(gameMenuIfOpen())) await opensTheMenu();
+  if (not(gameMenuIfOpen())) await opensMenu();
   return screen.getByRole('list', {name: 'Game'});
 };
 
@@ -139,11 +139,11 @@ const menuChoiceOnShow = (choice: string): HTMLElement => screen.getByRole('butt
 
 const menuChoiceOnShowIfAny = (choice: string): HTMLElement | null => screen.queryByRole('button', {name: choice});
 
-const chooseFromTheMenu = async (choice: string): Promise<void> => {
+const chooseFromMenu = async (choice: string): Promise<void> => {
   await userEvent.click(within(await gameMenu()).getByRole('button', {name: choice}));
 };
 
-const followFromTheMenu = async (choice: string): Promise<void> => {
+const followFromMenu = async (choice: string): Promise<void> => {
   await userEvent.click(within(await gameMenu()).getByRole('link', {name: choice}));
 };
 
@@ -170,7 +170,7 @@ const playedMove = async (name: string): Promise<HTMLElement> =>
 const playedMoveOnceListed = async (name: string): Promise<HTMLElement> =>
   within(await movesCard()).findByRole('button', {name});
 
-const tabIntoTheMoves = async (): Promise<void> => {
+const tabIntoMoves = async (): Promise<void> => {
   within(await movesCard()).getByRole('button', {name: 'Game'}).focus();
   await userEvent.tab();
 };
@@ -181,9 +181,9 @@ const pointAwayFromMove = async (name: string): Promise<void> => userEvent.unhov
 
 const pressMove = async (name: string): Promise<void> => userEvent.click(await playedMove(name));
 
-const wordsOfTheMove = async (words: string): Promise<HTMLElement> => within(await movesCard()).getByText(words);
+const wordsOfMove = async (words: string): Promise<HTMLElement> => within(await movesCard()).getByText(words);
 
-const focusIsInTheMoves = async (): Promise<boolean> =>
+const isFocusInMoves = async (): Promise<boolean> =>
   within(await movesCard()).getByRole('region', {name: 'Moves so far'}).contains(document.activeElement);
 
 const moveKey = async (key: 'ArrowLeft' | 'ArrowRight' | 'ArrowUp' | 'ArrowDown' | 'Home' | 'End'): Promise<void> => {
@@ -201,27 +201,27 @@ const promotionOffers = (): (string | null)[] =>
 const become = async (kind: 'Queen' | 'Rook' | 'Bishop' | 'Knight'): Promise<void> =>
   userEvent.click(within(promotion()).getByRole('button', {name: kind}));
 
-const takeTheMoveBack = async (): Promise<void> =>
+const takeMoveBack = async (): Promise<void> =>
   userEvent.click(within(promotion()).getByRole('button', {name: 'Take the move back'}));
 
 const pressInTurn = (...names: readonly string[]): Promise<void> =>
   names.reduce((pressed, name) => pressed.then(() => press(name)), Promise.resolve());
 
-const bringAPawnToTheLastRow = (): Promise<void> => pressInTurn(
+const bringPawnToLastRow = (): Promise<void> => pressInTurn(
   'a2', 'a4', 'b7', 'b5', 'a4', 'b5', 'a7', 'a6', 'b5', 'a6', 'c8', 'b7', 'a6', 'b7', 'b8', 'c6', 'b7', 'b8'
 );
 
 const makeRoomToCastle = (): Promise<void> =>
   pressInTurn('e2', 'e4', 'e7', 'e5', 'g1', 'f3', 'b8', 'c6', 'f1', 'c4', 'f8', 'c5');
 
-const bringThePositionUpThreeTimes = (): Promise<void> => pressInTurn(
+const bringPositionUpThreeTimes = (): Promise<void> => pressInTurn(
   'g1', 'f3', 'g8', 'f6', 'f3', 'g1', 'f6', 'g8', 'g1', 'f3', 'g8', 'f6', 'f3', 'g1', 'f6', 'g8'
 );
 
 const claimIfAny = (): HTMLElement | null =>
   screen.queryByText(/^This position has come up three times/, {selector: 'p'});
 
-const saidUnderTheBoard = async (): Promise<(string | null)[]> => {
+const saidUnderBoard = async (): Promise<(string | null)[]> => {
   const board = await found();
   const card = await movesCard();
   return within(await gameFound()).getAllByRole('paragraph')
@@ -236,11 +236,11 @@ const tabBack = (): Promise<void> => userEvent.tab({shift: true});
 export const chessGame = {
   found, gameFound, clubFound, clubSays, clubHeading, squareNames, sidesNamed, turnSaid, sidesMarkedToMove, sidesRead,
   clock, clocksIfAny, whitePlays, givesMateAsBlack, heard, square, holdsFocus, nameOf, nameWhenFirstShown,
-  saidWhenFirstShown, menuOffers, opensTheMenu, menuChoiceOnShow, menuChoiceOnShowIfAny,
-  chooseFromTheMenu, followFromTheMenu,
-  resultSaid, saidIfAny, noMoreRoomSaidIfAny, reasonIfAny, promotionIfAny, promotionOffers, become, takeTheMoveBack,
-  bringAPawnToTheLastRow, makeRoomToCastle, movesHeard, bringThePositionUpThreeTimes, claimIfAny, saidUnderTheBoard,
-  movesCard, playedMove, playedMoveOnceListed, focusIsInTheMoves, tabIntoTheMoves, moveKey, pointAtMove,
-  pointAwayFromMove, pressMove, wordsOfTheMove, tabInto, focusesHeard, step, stepToTheEdge, stepHolding, enter,
+  saidWhenFirstShown, menuOffers, opensMenu, menuChoiceOnShow, menuChoiceOnShowIfAny,
+  chooseFromMenu, followFromMenu,
+  resultSaid, saidIfAny, noMoreRoomSaidIfAny, reasonIfAny, promotionIfAny, promotionOffers, become, takeMoveBack,
+  bringPawnToLastRow, makeRoomToCastle, movesHeard, bringPositionUpThreeTimes, claimIfAny, saidUnderBoard,
+  movesCard, playedMove, playedMoveOnceListed, isFocusInMoves, tabIntoMoves, moveKey, pointAtMove,
+  pointAwayFromMove, pressMove, wordsOfMove, tabInto, focusesHeard, step, stepToEdge, stepHolding, enter,
   escape, press, pressInTurn, pressAndSlideOff, tabOut, tabBack
 };

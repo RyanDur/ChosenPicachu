@@ -66,7 +66,7 @@ describe('a game for two players', () => {
     await signIn.signsIn(true);
     await newGame.forFriend('iris_mori');
 
-    await newGame.clearsTheFriend();
+    await newGame.clearsFriend();
 
     expect(await newGame.startHere()).toBeVisible();
     expect(await newGame.challengeIfAny()).not.toBeInTheDocument();
@@ -153,7 +153,7 @@ describe('choosing a game against a friend', () => {
   test('should let a signed-out player clear the friend a link names, and start a game here', async () => {
     signIn.gamesAt(`${Paths.games}?games-friend=iris_mori`);
 
-    await newGame.clearsTheFriend();
+    await newGame.clearsFriend();
 
     expect(await newGame.startHere()).toBeVisible();
   });
@@ -161,7 +161,7 @@ describe('choosing a game against a friend', () => {
   test('should keep a signed-out player in the friend’s field once they clear the name a link gave', async () => {
     signIn.gamesAt(`${Paths.games}?games-friend=iris_mori`);
 
-    await newGame.clearsTheFriend();
+    await newGame.clearsFriend();
 
     expect(await newGame.friendField()).toHaveFocus();
   });
@@ -184,7 +184,7 @@ describe('a friend’s name still being typed', () => {
     await signIn.signsIn(true);
     await newGame.forFriend('iris_mori');
 
-    await newGame.leavesTheFriendField();
+    await newGame.leavesFriendField();
 
     expect(signIn.address()).toBe(`${Paths.games}?games-friend=iris_mori`);
   });
@@ -417,7 +417,7 @@ describe('challenging a friend from the New game card', () => {
     lichessChallenge.refusedAt(lichess, 400);
     lichessChallenge.findsNoPlayerAt(lichess);
     await signIn.signsIn(true);
-    await newGame.goesToTheFriendField();
+    await newGame.goesToFriendField();
     await waitFor(async () => expect(await newGame.suggested()).toEqual(['iris_mori']));
     await newGame.forFriend('nobody_here');
 
@@ -555,7 +555,7 @@ describe('challenging a friend from the Friends tab', () => {
     await newGame.says('tom_vale is not accepting challenges.');
     await friends.opens('Friends');
 
-    await friends.challengesInANewTab('iris_mori');
+    await friends.challengesInNewTab('iris_mori');
     await friends.opens('Games');
 
     expect(await newGame.says('tom_vale is not accepting challenges.')).toBeVisible();
@@ -634,7 +634,7 @@ describe('a challenge that waits for a friend', () => {
   test('should let the challenge go when the friend’s name is cleared', async () => {
     const {body} = await isWaitingFor();
 
-    await newGame.clearsTheFriend();
+    await newGame.clearsFriend();
 
     expect(await newGame.startHere()).toBeVisible();
     expect(body.isLetGo()).toBe(true);
@@ -693,7 +693,7 @@ describe('a challenge that waits for a friend', () => {
     body.sends({done: 'accepted'});
     await newGame.says('Sent to iris_mori. They accepted.');
 
-    await newGame.clearsTheFriend();
+    await newGame.clearsFriend();
 
     expect(await newGame.startHere()).toBeVisible();
     expect(newGame.gameLinkIfAny()).not.toBeInTheDocument();
@@ -711,7 +711,7 @@ describe('a challenge that waits for a friend', () => {
   test('should leave nothing on the card when the player signs out', async () => {
     const {body} = await isWaitingFor();
     signIn.accessTaken();
-    await signIn.opensTheAccount();
+    await signIn.opensAccount();
 
     await signIn.signsOut();
 
@@ -731,7 +731,7 @@ describe('a challenge that waits for a friend', () => {
     body.sends(lichessChallenge.sent);
     await newGame.says('Sent to iris_mori. Waiting for them.');
 
-    await chessDashboard.continuesTheFirst();
+    await chessDashboard.continuesFirst();
 
     await chessGame.gameFound();
     await waitFor(() => expect(body.isLetGo()).toBe(true));

@@ -15,7 +15,7 @@ export const blockedStorage = {
       return refused();
     }
   }),
-  onTheComputer: (tab: Tab): Tab => ({
+  localOnly: (tab: Tab): Tab => ({
     ...tab,
     get localStorage() {
       return refused();

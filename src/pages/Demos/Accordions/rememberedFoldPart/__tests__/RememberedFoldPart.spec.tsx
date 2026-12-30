@@ -73,7 +73,7 @@ describe('a box remembers the fold, on its own page', () => {
   test('should keep Accordions as the current tab', async () => {
     render(<TestApp at={demosAt(remembers)}/>);
 
-    expect(await demoTabs.currentButNotThePage()).toEqual(['Accordions']);
+    expect(await demoTabs.currentButNotPage()).toEqual(['Accordions']);
   });
 
   test('should link the exhibit’s source on the tab, where style sheets and rules are defined, with the fold choices carried', async () => {
@@ -135,7 +135,7 @@ describe('the attribute part 2 leans on', () => {
 });
 
 describe('the rule that reads the box', () => {
-  const matchesOnTheInput = /Now a rule has to match on/;
+  const inputMatchPattern = /Now a rule has to match on/;
   const mdnLinks = [
     [':checked', 'https://developer.mozilla.org/en-US/docs/Web/CSS/:checked'],
     ['combinator', 'https://developer.mozilla.org/en-US/docs/Web/CSS/Subsequent-sibling_combinator']
@@ -146,7 +146,7 @@ describe('the rule that reads the box', () => {
 
     const part = await explanation.part(title);
 
-    expect(explanation.linksBeside(part, matchesOnTheInput)).toEqual(expect.arrayContaining(mdnLinks));
+    expect(explanation.linksBeside(part, inputMatchPattern)).toEqual(expect.arrayContaining(mdnLinks));
   });
 
   test('should link the pseudo-class and the combinator to MDN, with exclusive chosen', async () => {
@@ -154,7 +154,7 @@ describe('the rule that reads the box', () => {
 
     const part = await explanation.part(title);
 
-    expect(explanation.linksBeside(part, matchesOnTheInput)).toEqual(expect.arrayContaining(mdnLinks));
+    expect(explanation.linksBeside(part, inputMatchPattern)).toEqual(expect.arrayContaining(mdnLinks));
   });
 });
 

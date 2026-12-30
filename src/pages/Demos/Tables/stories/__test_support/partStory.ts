@@ -26,7 +26,7 @@ export const partStory = {
   firstHeadingsOf: async (part: string): Promise<string[]> =>
     within(await screen.findByRole('region', {name: part})).getAllByRole('heading').slice(0, 2).map(textOf),
   timesSaid: async (words: string): Promise<number> => (await screen.findAllByText(words)).length,
-  firstUnderTheHead: async (part: string): Promise<string> => {
+  firstUnderHead: async (part: string): Promise<string> => {
     const partRegion = await screen.findByRole('region', {name: part});
     const partHead = within(partRegion).getByRole('heading', {level: 2, name: part}).closest('header');
     const [first] = [
@@ -44,18 +44,18 @@ export const partStory = {
       .map(part => part === examples ? 'the examples' : textOf(part));
   },
   tabOn: (): Promise<void> => userEvent.tab(),
-  linkInTheExamples: async (link: string): Promise<HTMLElement> => within(
+  linkInExamples: async (link: string): Promise<HTMLElement> => within(
     await screen.findByRole('region', {name: 'How we will know it is done'})).getByRole('link', {name: link}),
-  followFromTheExamples: async (link: string): Promise<void> => userEvent.click(within(
+  followFromExamples: async (link: string): Promise<void> => userEvent.click(within(
     await screen.findByRole('region', {name: 'How we will know it is done'})).getByRole('link', {name: link})),
-  saidOutsideTheExamples: async (words: RegExp): Promise<HTMLElement[]> => {
+  saidOutsideExamples: async (words: RegExp): Promise<HTMLElement[]> => {
     const examples = await screen.findByRole('region', {name: 'How we will know it is done'});
     return screen.getAllByText(words).filter(said => not(examples.contains(said)));
   },
   examples: async (): Promise<string[][]> =>
     within(await screen.findByRole('region', {name: 'How we will know it is done'})).getAllByRole('listitem')
       .map(example => within(example).getAllByRole('paragraph').map(textOf)),
-  lastBeforeTheFoot: async (part: string): Promise<string> => {
+  lastBeforeFoot: async (part: string): Promise<string> => {
     const partFoot = within(await screen.findByRole('region', {name: part}))
       .getByRole('navigation', {name: 'Parts, in order'});
     return maybe(partFoot.previousElementSibling)

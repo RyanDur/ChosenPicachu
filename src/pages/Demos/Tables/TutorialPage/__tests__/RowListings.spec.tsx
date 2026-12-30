@@ -5,7 +5,7 @@ import {listingHeadings} from '@pages/Demos/tutorial/AnnotatedListing';
 import {listings} from '@pages/Demos/tutorial/__test_support';
 import {tablesTab} from '@pages/Demos/Tables/__test_support';
 
-const movingARow = 'Move a row';
+const rowMoveTitle = 'Move a row';
 const onGitHub = 'https://github.com/RyanDur/ChosenPicachu/blob/main/src';
 
 describe('the code of the part Move a row', () => {
@@ -14,7 +14,7 @@ describe('the code of the part Move a row', () => {
 
     await tablesTab.place();
 
-    expect(listings.steps(listings.headed(demosPage.part(movingARow), listingHeadings.script)))
+    expect(listings.steps(listings.headed(demosPage.part(rowMoveTitle), listingHeadings.script)))
       .toContainEqual(['The grip, RowGrip', 'Runs each time the row is drawn.']);
   });
 
@@ -23,7 +23,7 @@ describe('the code of the part Move a row', () => {
 
     await tablesTab.place();
 
-    expect(listings.steps(listings.headed(demosPage.part(movingARow), listingHeadings.script)))
+    expect(listings.steps(listings.headed(demosPage.part(rowMoveTitle), listingHeadings.script)))
       .toContainEqual(['Wires each grip', 'Runs once for each grip, when the page’s script starts.']);
   });
 
@@ -32,7 +32,7 @@ describe('the code of the part Move a row', () => {
 
     await tablesTab.place();
 
-    expect(listings.headings(demosPage.part(movingARow))).toContain(listingHeadings.markup);
+    expect(listings.headings(demosPage.part(rowMoveTitle))).toContain(listingHeadings.markup);
   });
 
   test('shows the reader of the React build no HTML listing', async () => {
@@ -40,7 +40,7 @@ describe('the code of the part Move a row', () => {
 
     await tablesTab.place();
 
-    expect(listings.headings(demosPage.part(movingARow))).not.toContain(listingHeadings.markup);
+    expect(listings.headings(demosPage.part(rowMoveTitle))).not.toContain(listingHeadings.markup);
   });
 
   test('links the React build’s working code to its files on GitHub', async () => {
@@ -48,7 +48,7 @@ describe('the code of the part Move a row', () => {
 
     await tablesTab.place();
 
-    expect(listings.workingCode(demosPage.part(movingARow))).toEqual([
+    expect(listings.workingCode(demosPage.part(rowMoveTitle))).toEqual([
       ['DragSortableTable/model/arrangements.ts', `${onGitHub}/components/DragSortableTable/model/arrangements.ts`],
       ['components/market/marketReads.ts', `${onGitHub}/components/market/marketReads.ts`],
       ['market/lookbacks/arrangedView.ts', `${onGitHub}/components/market/lookbacks/arrangedView.ts`],
@@ -83,7 +83,7 @@ describe('the code of the part Move a row', () => {
 
     await tablesTab.place();
 
-    expect(listings.workingCode(demosPage.part(movingARow))).toEqual([
+    expect(listings.workingCode(demosPage.part(rowMoveTitle))).toEqual([
       ['DragSortableTable/model/arrangements.ts', `${onGitHub}/components/DragSortableTable/model/arrangements.ts`],
       ['components/market/marketReads.ts', `${onGitHub}/components/market/marketReads.ts`],
       ['market/lookbacks/arrangedView.ts', `${onGitHub}/components/market/lookbacks/arrangedView.ts`],

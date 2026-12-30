@@ -15,7 +15,7 @@ describe('a release', () => {
 
 describe('a drag that ends with no drop', () => {
   const resting = dragSort.initial({items: ['A', 'B', 'C']});
-  const withBStillSlidingFromADrop = [
+  const stateWithBSliding = [
     dragSortChange.lifted({item: 'A'}), dragSortChange.crossed({at: 1}), dragSortChange.dropped(), dragSortChange.released()
   ].reduce(dragSort.reduce, resting);
 
@@ -40,7 +40,7 @@ describe('a drag that ends with no drop', () => {
 
   it('should leave a neighbor still sliding from the last drop, when it ends where it started', () => {
     const canceledInPlace = [dragSortChange.lifted({item: 'C'}), dragSortChange.released()]
-      .reduce(dragSort.reduce, withBStillSlidingFromADrop);
+      .reduce(dragSort.reduce, stateWithBSliding);
 
     expect(dragSort.reduce(canceledInPlace, dragSortChange.stepped({item: 'B', step: 1})).report.orNull())
       .toEqual({item: 'B', landedAt: 0, outcome: 'stayed'});
@@ -48,7 +48,7 @@ describe('a drag that ends with no drop', () => {
 
   it('should leave a neighbor still sliding from the last drop, when it goes back', () => {
     const canceledPastA = [dragSortChange.lifted({item: 'C'}), dragSortChange.crossed({at: 1}), dragSortChange.released()]
-      .reduce(dragSort.reduce, withBStillSlidingFromADrop);
+      .reduce(dragSort.reduce, stateWithBSliding);
 
     expect(dragSort.reduce(canceledPastA, dragSortChange.stepped({item: 'B', step: 1})).report.orNull())
       .toEqual({item: 'B', landedAt: 0, outcome: 'stayed'});

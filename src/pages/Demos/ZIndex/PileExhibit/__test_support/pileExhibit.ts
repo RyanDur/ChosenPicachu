@@ -32,13 +32,13 @@ export const pileExhibit = {
   arrow,
   step,
   stepsTo: async (named: Step): Promise<void> => userEvent.click(await step(named)),
-  movesTheLineOf: async (named: Card, way: Way): Promise<void> => userEvent.click(await arrow(named, way)),
+  movesLineOf: async (named: Card, way: Way): Promise<void> => userEvent.click(await arrow(named, way)),
   movesByKeyboard: async (named: Card, way: Way): Promise<void> => {
     (await arrow(named, way)).focus();
     await userEvent.keyboard('{Enter}');
   },
-  givesAZIndexTo: async (named: Card | 'None'): Promise<void> => userEvent.click(await zIndexFor(named)),
-  givesAZIndexByKeyboardTo: async (named: Card): Promise<void> => {
+  givesZIndexTo: async (named: Card | 'None'): Promise<void> => userEvent.click(await zIndexFor(named)),
+  givesZIndexByKeyboardTo: async (named: Card): Promise<void> => {
     const pills = within(await exhibit()).getByRole('group', {name: 'Give a z-index to'});
     within(pills).getByRole('radio', {name: 'None'}).focus();
     const pressesTo = within(pills).getAllByRole('radio').indexOf(await zIndexFor(named));

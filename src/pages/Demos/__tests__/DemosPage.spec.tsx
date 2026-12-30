@@ -48,7 +48,7 @@ describe('The Demos page', () => {
 
     await demosPage.findTitle('Why 9999 still loses');
 
-    expect(demosPage.openingAboveTheTabs()).toBeInTheDocument();
+    expect(demosPage.openingAboveTabs()).toBeInTheDocument();
   });
 
   test('a tab’s own page should open with the Demos opening above its tabs', async () => {
@@ -56,7 +56,7 @@ describe('The Demos page', () => {
 
     await demoTabs.current();
 
-    expect(demosPage.openingAboveTheTabs()).toBeInTheDocument();
+    expect(demosPage.openingAboveTabs()).toBeInTheDocument();
   });
 
   test('the opening should take a reader to the accordions it says to start with', async () => {
@@ -64,7 +64,7 @@ describe('The Demos page', () => {
 
     await demoTabs.current();
 
-    expect(demosPage.linksToTabsIn(demosPage.openingAboveTheTabs())).toEqual([['the accordions', demosAt('accordions')]]);
+    expect(demosPage.linksToTabsIn(demosPage.openingAboveTabs())).toEqual([['the accordions', demosAt('accordions')]]);
   });
 
   test('the opening on the Accordions tab should say the accordions in words, with no link to the page the reader is on', async () => {
@@ -72,7 +72,7 @@ describe('The Demos page', () => {
 
     await demoTabs.current();
 
-    expect(demosPage.linksNamedIn(demosPage.openingAboveTheTabs(), 'the accordions')).toEqual([]);
+    expect(demosPage.linksNamedIn(demosPage.openingAboveTabs(), 'the accordions')).toEqual([]);
   });
 
   test('the opening on the Accordions tab should still name the accordions', async () => {
@@ -80,7 +80,7 @@ describe('The Demos page', () => {
 
     await demoTabs.current();
 
-    expect(demosPage.openingAboveTheTabs()).toHaveTextContent(/the accordions/);
+    expect(demosPage.openingAboveTabs()).toHaveTextContent(/the accordions/);
   });
 
   test('a part’s page should keep the part’s own title as a heading under the page’s', async () => {
@@ -101,7 +101,7 @@ describe('The Demos page', () => {
   test('the tab row on a part page of the Z-index tab leads back to the Z-index tab', async () => {
     render(<TestApp at={demosAt('z-index/why-third-is-on-top')}/>);
 
-    expect(await tabPager.currentTabButNotThePage()).toHaveAttribute('href', demosAt('z-index'));
+    expect(await tabPager.currentTabButNotPage()).toHaveAttribute('href', demosAt('z-index'));
   });
 
   test('the tab row on the Z-index tab offers Accordions as the tab before it', async () => {

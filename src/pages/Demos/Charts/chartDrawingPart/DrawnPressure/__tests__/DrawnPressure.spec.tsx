@@ -52,14 +52,14 @@ describe('drawing the pressure', () => {
   test('should say over the drawing that bought is above the line, and the tallest side', async () => {
     render(<TestApp at={pressurePage}/>);
 
-    expect(await drawnPressure.aboveTheLine()).toHaveTextContent(
+    expect(await drawnPressure.textAboveLine()).toHaveTextContent(
       /^above the line: bought\. The tallest side is 8 bitcoin\.$/);
   });
 
   test('should say under the drawing that sold is below the line', async () => {
     render(<TestApp at={pressurePage}/>);
 
-    expect(await drawnPressure.belowTheLine()).toHaveTextContent(/^below the line: sold\.$/);
+    expect(await drawnPressure.textBelowLine()).toHaveTextContent(/^below the line: sold\.$/);
   });
 
   test('should say the tallest side reaches half the height', async () => {

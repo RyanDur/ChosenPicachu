@@ -20,7 +20,7 @@ const now = 1700000000000;
 const liveTableStreaming = async (environment: {tradeHistory?: string} = {}) => {
   const feed = await standInFeed.listens();
   render(<TestApp at="/" feed={feed} environment={environment}><LiveMarket><LiveTableBuild/></LiveMarket></TestApp>);
-  await standInFeed.waitsForASubscriber(feed);
+  await standInFeed.waitsForSubscriber(feed);
   return feed;
 };
 
@@ -29,7 +29,7 @@ describe('the live table', () => {
     standInTradeHistory.answers([]);
     await liveTableStreaming();
 
-    expect(stillTable.inTheLiveRegion())
+    expect(stillTable.liveRegionTable())
       .toBeInTheDocument();
   });
 

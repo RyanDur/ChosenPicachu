@@ -16,7 +16,7 @@ const lichess = environment.lichessDomain;
 
 const board = `${Paths.games}?games-board=Xe0KZgVJ#chess-game`;
 
-const opensTheGame = async (
+const opensGame = async (
   seated: GameFields = {}, moves = '', account: () => Response | Promise<Response> = () => HttpResponse.json({username: 'Ryan_D'})
 ) => {
   const browser = signIn.siteBrowser();
@@ -40,7 +40,7 @@ const heldAccount = () => {
 
 describe('reading what is said in a game', () => {
   test('should show what was said before, under who said it', async () => {
-    const {chat} = await opensTheGame();
+    const {chat} = await opensGame();
 
     await chat.answers(1, [line('iris_mori', 'hi'), line('ryan_d', 'good luck')]);
 
@@ -48,7 +48,7 @@ describe('reading what is said in a game', () => {
   });
 
   test('should show a line as it arrives', async () => {
-    const {chat, stream} = await opensTheGame();
+    const {chat, stream} = await opensGame();
     await chat.answers(1, [line('iris_mori', 'hi')]);
     await gameChat.says('hi');
 
@@ -59,7 +59,7 @@ describe('reading what is said in a game', () => {
   });
 
   test('should show a line as it arrives before Lichess answers for the earlier ones', async () => {
-    const {stream} = await opensTheGame();
+    const {stream} = await opensGame();
 
     stream.sends(lichessChat.said('iris_mori', 'your move'));
 
@@ -67,7 +67,7 @@ describe('reading what is said in a game', () => {
   });
 
   test('should keep a line it showed before Lichess answers for the earlier ones, so it is not read out again', async () => {
-    const {chat, stream} = await opensTheGame();
+    const {chat, stream} = await opensGame();
     stream.sends(lichessChat.said('iris_mori', 'your move'));
     const shown = await gameChat.says('your move');
     const earlier = [line('iris_mori', 'hi'), line('iris_mori', 'your move')];
@@ -80,7 +80,7 @@ describe('reading what is said in a game', () => {
   });
 
   test('should show a line as it arrives once Lichess did not answer for the earlier ones', async () => {
-    const {chat, stream} = await opensTheGame();
+    const {chat, stream} = await opensGame();
     await chat.goesSilent(1);
     await gameChat.says('Lichess did not answer, so earlier lines may be missing.');
 
@@ -91,7 +91,7 @@ describe('reading what is said in a game', () => {
   });
 
   test('should say to a screen reader whose chat it is', async () => {
-    const {chat} = await opensTheGame();
+    const {chat} = await opensGame();
 
     await chat.answers(1, []);
 
@@ -99,7 +99,7 @@ describe('reading what is said in a game', () => {
   });
 
   test('should say when nothing has been said', async () => {
-    const {chat} = await opensTheGame();
+    const {chat} = await opensGame();
 
     await chat.answers(1, []);
 
@@ -107,7 +107,7 @@ describe('reading what is said in a game', () => {
   });
 
   test('should no longer say so once something has', async () => {
-    const {chat, stream} = await opensTheGame();
+    const {chat, stream} = await opensGame();
     await chat.answers(1, []);
     await gameChat.says('Nothing said yet.');
 
@@ -118,7 +118,7 @@ describe('reading what is said in a game', () => {
   });
 
   test('should leave out what Lichess itself writes', async () => {
-    const {chat} = await opensTheGame();
+    const {chat} = await opensGame();
 
     await chat.answers(1, [line('lichess', 'White offers draw'), line('iris_mori', 'hi')]);
 
@@ -126,7 +126,7 @@ describe('reading what is said in a game', () => {
   });
 
   test('should hear an opponent whose name only contains Lichess’s', async () => {
-    const {chat} = await opensTheGame({opponent: {id: 'lichess_fan', name: 'lichess_fan'}});
+    const {chat} = await opensGame({opponent: {id: 'lichess_fan', name: 'lichess_fan'}});
 
     await chat.answers(1, [line('lichess_fan', 'hi')]);
 
@@ -134,7 +134,7 @@ describe('reading what is said in a game', () => {
   });
 
   test('should show the chat of a finished game', async () => {
-    const {chat} = await opensTheGame({status: 'resign', winner: 'black'}, 'e2e4');
+    const {chat} = await opensGame({status: 'resign', winner: 'black'}, 'e2e4');
 
     await chat.answers(1, [line('iris_mori', 'good game')]);
 
@@ -142,7 +142,7 @@ describe('reading what is said in a game', () => {
   });
 
   test('should say earlier lines may be missing when Lichess did not answer', async () => {
-    const {chat} = await opensTheGame();
+    const {chat} = await opensGame();
 
     await chat.goesSilent(1);
 
@@ -150,7 +150,7 @@ describe('reading what is said in a game', () => {
   });
 
   test('should say earlier lines may be missing when Lichess is busy', async () => {
-    const {chat} = await opensTheGame();
+    const {chat} = await opensGame();
 
     await chat.refuses(1, 429);
 
@@ -158,7 +158,7 @@ describe('reading what is said in a game', () => {
   });
 
   test('should say earlier lines may be missing when Lichess sent something unreadable', async () => {
-    const {chat} = await opensTheGame();
+    const {chat} = await opensGame();
 
     await chat.answersOddly(1);
 
@@ -166,14 +166,14 @@ describe('reading what is said in a game', () => {
   });
 
   test('should be there while Lichess has not yet answered, without saying that nothing was said', async () => {
-    await opensTheGame();
+    await opensGame();
 
     expect(await gameChat.card()).toBeVisible();
     expect(await gameChat.saysIfAny('Nothing said yet.')).toBeNull();
   });
 
   test('should tell a screen reader when earlier lines may be missing, in a place it already knew', async () => {
-    const {chat} = await opensTheGame();
+    const {chat} = await opensGame();
     const known = await gameChat.notices();
 
     await chat.refuses(1, 429);
@@ -182,7 +182,7 @@ describe('reading what is said in a game', () => {
   });
 
   test('should go when Lichess refuses the sign-in for the chat, and say the sign-in has ended', async () => {
-    const {chat} = await opensTheGame();
+    const {chat} = await opensGame();
 
     await chat.refuses(1, 401);
 
@@ -204,7 +204,7 @@ describe('reading what is said in a game', () => {
 
   test('should send a move while Lichess has not yet answered for the chat, then show what was said', async () => {
     const sending = lichessGame.movesAt(lichess);
-    const {chat} = await opensTheGame();
+    const {chat} = await opensGame();
     await waitFor(() => expect(chat.tokens).toHaveLength(1));
 
     await chessGame.whitePlays();
@@ -218,7 +218,7 @@ describe('reading what is said in a game', () => {
   test('should send a move while Lichess has not yet said whose account it is, then show what was said', async () => {
     const sending = lichessGame.movesAt(lichess);
     const {asked, answers} = heldAccount();
-    const {chat} = await opensTheGame({}, '', asked);
+    const {chat} = await opensGame({}, '', asked);
     await waitFor(() => expect(answers).toHaveLength(1));
 
     await chessGame.whitePlays();
@@ -232,7 +232,7 @@ describe('reading what is said in a game', () => {
   });
 
   test('should be what hiding the details hides, with the moves', async () => {
-    const {chat} = await opensTheGame();
+    const {chat} = await opensGame();
 
     await chat.answers(1, []);
 
@@ -240,7 +240,7 @@ describe('reading what is said in a game', () => {
   });
 
   test('should not say nothing was said when that is not known', async () => {
-    const {chat} = await opensTheGame();
+    const {chat} = await opensGame();
 
     await chat.goesSilent(1);
 
@@ -257,7 +257,7 @@ describe('reading the chat in a second tab', () => {
     lastPlayed: 1, owner: 'Ryan_D', moves: []
   };
 
-  const opensASecondTab = async (
+  const opensSecondTab = async (
     account: object = {username: 'Ryan_D'}, kept: readonly KeptGame[] = [keptGame], silences = 0
   ) => {
     const browser = signIn.siteBrowser();
@@ -277,7 +277,7 @@ describe('reading the chat in a second tab', () => {
   };
 
   test('should show what was said before it opened', async () => {
-    const {chat} = await opensASecondTab();
+    const {chat} = await opensSecondTab();
 
     await chat.answers(1, [line('iris_mori', 'hi')]);
 
@@ -285,7 +285,7 @@ describe('reading the chat in a second tab', () => {
   });
 
   test('should show what was said before it opened once the other tab keeps the game', async () => {
-    const {chat, browser} = await opensASecondTab({username: 'Ryan_D'}, []);
+    const {chat, browser} = await opensSecondTab({username: 'Ryan_D'}, []);
 
     keptGames.writeTo(browser.tab(), keptGame);
     await chessGame.gameFound();
@@ -295,7 +295,7 @@ describe('reading the chat in a second tab', () => {
   });
 
   test('should go when Lichess refuses the sign-in for the chat, and say the sign-in has ended', async () => {
-    const {chat} = await opensASecondTab();
+    const {chat} = await opensSecondTab();
 
     await chat.refuses(1, 401);
 
@@ -304,7 +304,7 @@ describe('reading the chat in a second tab', () => {
   });
 
   test('should say where new lines arrive', async () => {
-    const {chat} = await opensASecondTab();
+    const {chat} = await opensSecondTab();
 
     await chat.answers(1, []);
 
@@ -312,7 +312,7 @@ describe('reading the chat in a second tab', () => {
   });
 
   test('should tell a screen reader where new lines arrive', async () => {
-    const {chat} = await opensASecondTab();
+    const {chat} = await opensSecondTab();
 
     await chat.answers(1, []);
 
@@ -322,7 +322,7 @@ describe('reading the chat in a second tab', () => {
   });
 
   test('should say earlier lines may be missing when Lichess did not answer', async () => {
-    const {chat} = await opensASecondTab();
+    const {chat} = await opensSecondTab();
 
     await chat.goesSilent(1);
 
@@ -330,7 +330,7 @@ describe('reading the chat in a second tab', () => {
   });
 
   test('should keep the new lines when what was asked before the other tab closed answers late', async () => {
-    const {chat, streams, letGo} = await opensASecondTab();
+    const {chat, streams, letGo} = await opensSecondTab();
     await waitFor(() => expect(chat.tokens).toHaveLength(1));
     letGo();
     (await streams.live()).sends(lichessGame.full('', {opponent: lichessGame.person}));
@@ -344,7 +344,7 @@ describe('reading the chat in a second tab', () => {
   });
 
   test('should have no field, since a line would show only in the other tab', async () => {
-    const {chat} = await opensASecondTab();
+    const {chat} = await opensSecondTab();
 
     await chat.answers(1, [line('iris_mori', 'hi')]);
 
@@ -353,9 +353,9 @@ describe('reading the chat in a second tab', () => {
   });
 
   test('should have the field once the other tab is closed, and leave the player where they are', async () => {
-    const {chat, letGo} = await opensASecondTab();
+    const {chat, letGo} = await opensSecondTab();
     await chat.answers(1, [line('iris_mori', 'hi')]);
-    await gameChat.goesToTheLog();
+    await gameChat.goesToLog();
 
     letGo();
 
@@ -364,7 +364,7 @@ describe('reading the chat in a second tab', () => {
   });
 
   test('should show new lines once the other tab is closed', async () => {
-    const {chat, streams, letGo} = await opensASecondTab();
+    const {chat, streams, letGo} = await opensSecondTab();
     await chat.answers(1, [line('iris_mori', 'hi')]);
     await gameChat.says('hi');
     letGo();
@@ -376,14 +376,14 @@ describe('reading the chat in a second tab', () => {
     expect(await gameChat.saysIfAny(elsewhere)).toBeNull();
   });
 
-  const takesOver = async (opened: Awaited<ReturnType<typeof opensASecondTab>>): Promise<void> => {
+  const takesOver = async (opened: Awaited<ReturnType<typeof opensSecondTab>>): Promise<void> => {
     opened.letGo();
     (await opened.streams.live()).sends(lichessGame.full('', {opponent: lichessGame.person}));
     await waitFor(() => expect(opened.chat.tokens).toHaveLength(2));
   };
 
-  const takesOverAChat = async () => {
-    const opened = await opensASecondTab();
+  const takesOverChat = async () => {
+    const opened = await opensSecondTab();
     await opened.chat.answers(1, [line('iris_mori', 'hi')]);
     await gameChat.says('hi');
     await takesOver(opened);
@@ -391,7 +391,7 @@ describe('reading the chat in a second tab', () => {
   };
 
   test('should say the sign-in has ended when Lichess refuses it once the other tab is closed', async () => {
-    const opened = await takesOverAChat();
+    const opened = await takesOverChat();
 
     await opened.chat.refuses(2, 401);
 
@@ -401,7 +401,7 @@ describe('reading the chat in a second tab', () => {
 
   test('should keep the words typed when the player had said the same in the other tab', async () => {
     lichessGame.linesAt(lichess);
-    const opened = await takesOverAChat();
+    const opened = await takesOverChat();
     await gameChat.types('gg');
     await gameChat.pressesEnter();
 
@@ -413,7 +413,7 @@ describe('reading the chat in a second tab', () => {
   });
 
   test('should go on saying nothing was said while the chat is read again, so it is not read out again', async () => {
-    const opened = await opensASecondTab();
+    const opened = await opensSecondTab();
     await opened.chat.answers(1, []);
     const shown = await gameChat.says('Nothing said yet.');
 
@@ -423,7 +423,7 @@ describe('reading the chat in a second tab', () => {
   });
 
   test('should have no chat once Lichess says the account is a child’s, when it did not answer before', async () => {
-    const opened = await opensASecondTab({username: 'Ryan_D', kid: true}, [keptGame], 1);
+    const opened = await opensSecondTab({username: 'Ryan_D', kid: true}, [keptGame], 1);
     await gameChat.says('Lichess did not answer, so earlier lines may be missing.');
 
     opened.letGo();
@@ -434,7 +434,7 @@ describe('reading the chat in a second tab', () => {
   });
 
   test('should keep what it showed when Lichess does not answer once the other tab is closed', async () => {
-    const {chat, streams, letGo} = await opensASecondTab();
+    const {chat, streams, letGo} = await opensSecondTab();
     await chat.answers(1, [line('iris_mori', 'hi')]);
     await gameChat.says('hi');
     letGo();
@@ -448,32 +448,32 @@ describe('reading the chat in a second tab', () => {
 });
 
 describe('a game with no chat to read', () => {
-  const hearsALineAndAMove = async ({stream}: Pick<Awaited<ReturnType<typeof opensTheGame>>, 'stream'>) => {
+  const hearsLineAndMove = async ({stream}: Pick<Awaited<ReturnType<typeof opensGame>>, 'stream'>) => {
     stream.sends(lichessChat.said('iris_mori', 'hi'));
     stream.sends(lichessGame.state('e2e4'));
     await waitFor(async () => expect(await chessGame.nameOf('e4')).toBe('e4, white pawn'));
   };
 
   test('should have no chat against the computer', async () => {
-    const {chat, stream} = await opensTheGame({opponent: {aiLevel: 3}});
+    const {chat, stream} = await opensGame({opponent: {aiLevel: 3}});
 
-    await hearsALineAndAMove({stream});
+    await hearsLineAndMove({stream});
 
     expect(gameChat.cardIfAny()).toBeNull();
     expect(chat.tokens).toEqual([]);
   });
 
   test('should have no chat with someone without an account', async () => {
-    const {chat, stream} = await opensTheGame({opponent: lichessGame.someoneWithoutAnAccount});
+    const {chat, stream} = await opensGame({opponent: lichessGame.anonymousOpponent});
 
-    await hearsALineAndAMove({stream});
+    await hearsLineAndMove({stream});
 
     expect(gameChat.cardIfAny()).toBeNull();
     expect(chat.tokens).toEqual([]);
   });
 
   test('should show a line as it arrives, and not ask for earlier ones, when Lichess does not answer whose account it is', async () => {
-    const {chat, stream} = await opensTheGame({}, '', () => HttpResponse.error());
+    const {chat, stream} = await opensGame({}, '', () => HttpResponse.error());
 
     stream.sends(lichessChat.said('iris_mori', 'your move'));
 
@@ -487,7 +487,7 @@ describe('a game with no chat to read', () => {
     onTestFinished(() => void vi.useRealTimers());
     const sending = lichessGame.movesAt(lichess);
     const {asked, answers} = heldAccount();
-    const {chat, stream} = await opensTheGame({}, '', asked);
+    const {chat, stream} = await opensGame({}, '', asked);
     await waitFor(() => expect(answers).toHaveLength(1));
     await heldClock.moves(6000);
     await chessGame.whitePlays();
@@ -497,16 +497,16 @@ describe('a game with no chat to read', () => {
     await heldClock.moves(8000);
     answers.forEach(answer => answer(HttpResponse.json({username: 'Ryan_D', kid: true})));
 
-    await hearsALineAndAMove({stream});
+    await hearsLineAndMove({stream});
 
     expect(gameChat.cardIfAny()).toBeNull();
     expect(chat.tokens).toEqual([]);
   });
 
   test('should have no chat on a child’s account', async () => {
-    const {chat, stream} = await opensTheGame({}, '', () => HttpResponse.json({username: 'Ryan_D', kid: true}));
+    const {chat, stream} = await opensGame({}, '', () => HttpResponse.json({username: 'Ryan_D', kid: true}));
 
-    await hearsALineAndAMove({stream});
+    await hearsLineAndMove({stream});
 
     expect(gameChat.cardIfAny()).toBeNull();
     expect(chat.tokens).toEqual([]);

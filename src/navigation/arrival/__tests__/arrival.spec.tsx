@@ -80,9 +80,9 @@ const site = (late: LateTargets, later: LaterPage, opened: string): DataRouter =
 
 type FollowedSite = {
   readonly draws: (id: string) => void;
-  readonly loadsTheLaterPage: () => void;
-  readonly replacesTheAddress: () => void;
-  readonly goesBackByTheBrowser: () => void;
+  readonly loadsLaterPage: () => void;
+  readonly replacesAddress: () => void;
+  readonly goesBackByBrowser: () => void;
   readonly stopFollowing: () => void;
 };
 
@@ -96,11 +96,11 @@ const siteFollowed = (opened = '/'): FollowedSite => {
   onTestFinished(stopFollowing);
   return {
     draws: late.draw,
-    loadsTheLaterPage: later.loads,
-    replacesTheAddress: () => queueMicrotask(() => {
+    loadsLaterPage: later.loads,
+    replacesAddress: () => queueMicrotask(() => {
       void router.navigate({search: '?replaced', hash: router.state.location.hash}, {replace: true});
     }),
-    goesBackByTheBrowser: () => queueMicrotask(() => {
+    goesBackByBrowser: () => queueMicrotask(() => {
       void router.navigate(-1);
     }),
     stopFollowing
@@ -206,8 +206,8 @@ describe('arrival', () => {
     await reader.follows('/story#late');
     await reader.waits(100);
 
-    site.replacesTheAddress();
-    await reader.seesTheAddress('/story?replaced');
+    site.replacesAddress();
+    await reader.seesAddress('/story?replaced');
     site.draws('late');
     await reader.sees('late');
     await reader.waits(500);
@@ -218,13 +218,13 @@ describe('arrival', () => {
   test('a reader the browser takes back to an address the page replaced is not moved by the landing they left', async () => {
     const site = siteFollowed('/story');
     const reader = arrivingReader();
-    site.replacesTheAddress();
-    await reader.seesTheAddress('/story?replaced');
+    site.replacesAddress();
+    await reader.seesAddress('/story?replaced');
     await reader.follows('/story#late');
     await reader.waits(100);
 
-    site.goesBackByTheBrowser();
-    await reader.seesTheAddress('/story?replaced');
+    site.goesBackByBrowser();
+    await reader.seesAddress('/story?replaced');
     site.draws('late');
     await reader.sees('late');
     await reader.waits(500);
@@ -237,7 +237,7 @@ describe('arrival', () => {
     const reader = arrivingReader();
     await reader.waits(11000);
 
-    site.loadsTheLaterPage();
+    site.loadsLaterPage();
     await reader.sees('here');
     await reader.waits(500);
 

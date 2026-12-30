@@ -31,7 +31,7 @@ describe('choosing the chart part 1 draws', () => {
 
     await chartDial.offered();
 
-    expect(await chartDial.amongTheParts()).not.toBeInTheDocument();
+    expect(await chartDial.groupInParts()).not.toBeInTheDocument();
   });
 
   test('should draw a candle for each bucket once the reader chooses candles', async () => {
@@ -109,7 +109,7 @@ describe('choosing the chart part 1 draws', () => {
     render(<TestApp at={demosAt('charts', '?demos-parts=hidden')}/>);
     await tabKey.to(await chartDial.chosen());
 
-    await tabKey.toTheNextStop();
+    await tabKey.toNextStop();
 
     expect(await partsHead.offersShowParts()).toHaveFocus();
   });

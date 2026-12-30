@@ -48,17 +48,17 @@ const going = ({
   status: {id: 20, name: 'started'}, variant: {key: 'standard', name: 'Standard'}
 });
 
-const goingAgainstAPerson = (asked: OngoingGameFields = {}): LichessJson => ({
+const goingAgainstPerson = (asked: OngoingGameFields = {}): LichessJson => ({
   ...going({id: 'aPerson1', ...asked}),
   source: 'friend', opponent: {id: 'iris_mori', username: 'iris_mori', rating: 1498}
 });
 
-const goingAgainstATitledPerson = (): LichessJson =>
-  ({...goingAgainstAPerson(), opponent: {id: 'iris_mori', username: 'WGM iris_mori', rating: 2298}});
+const goingAgainstTitledPerson = (): LichessJson =>
+  ({...goingAgainstPerson(), opponent: {id: 'iris_mori', username: 'WGM iris_mori', rating: 2298}});
 
 // Lichess sends a name for a player without an account, and no id
-const goingAgainstSomeoneWithoutAnAccount = (): LichessJson =>
-  ({...goingAgainstAPerson(), opponent: {id: null, username: 'Anon.'}});
+const goingAgainstSomeoneWithoutAccount = (): LichessJson =>
+  ({...goingAgainstPerson(), opponent: {id: null, username: 'Anon.'}});
 
 const finished = ({
   id = 'iet0Heir', level = 3, side = 'white', status = 'mate', winner = side, lastMoveAt = 1,
@@ -70,7 +70,7 @@ const finished = ({
   players: side === 'white' ? {white: player, black: {aiLevel: level}} : {white: {aiLevel: level}, black: player}
 });
 
-const finishedAgainstAPerson = (source = 'friend'): LichessJson => ({
+const finishedAgainstPerson = (source = 'friend'): LichessJson => ({
   ...finished({id: 'aPerson2'}),
   source,
   players: {white: player, black: {user: {name: 'iris_mori', id: 'iris_mori'}, rating: 1498}}
@@ -120,6 +120,6 @@ const finishedAreRefusedAt = (lichess: string, status: number): void =>
 
 export const listedGames = {
   areAt, areHeldAt, areRefusedAt, finishedAreRefusedAt, hiddenBoard,
-  going, goingAgainstAPerson, goingAgainstATitledPerson, goingAgainstSomeoneWithoutAnAccount,
-  finished, finishedAgainstAPerson
+  going, goingAgainstPerson, goingAgainstTitledPerson, goingAgainstSomeoneWithoutAccount,
+  finished, finishedAgainstPerson
 };

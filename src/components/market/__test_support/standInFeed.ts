@@ -50,7 +50,7 @@ export const standInFeed = {
     });
   }),
   refuses: (): Promise<Feed> => opened(client => client.close(1006)),
-  waitsForASubscriber: async (feed: Feed): Promise<void> => {
+  waitsForSubscriber: async (feed: Feed): Promise<void> => {
     await waitFor(() => expect(feed.clients.size).toBeGreaterThan(0), subscriptionWait);
   },
   broadcast: (feed: Feed, frames: string[]): void =>

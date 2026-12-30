@@ -25,7 +25,7 @@ const kept: KeptGame = {
   id: 'Xe0KZgVJ', lastPlayed: 1, owner: 'Ryan_D', moves: []
 };
 
-const browserOfThePlayer = (): FreshBrowser => {
+const browserOfPlayer = (): FreshBrowser => {
   const browser = signIn.siteBrowser();
   keptGames.writeTo(browser.tab(), kept);
   signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_madeUp');
@@ -35,7 +35,7 @@ const browserOfThePlayer = (): FreshBrowser => {
 const keptMovesIn = (browser: FreshBrowser) =>
   keptGames.readFrom(browser.tab()).map(({games}) => games[0].moves).orNull();
 
-const opensTheBoard = async (moves = '', browser = browserOfThePlayer()) => {
+const opensBoard = async (moves = '', browser = browserOfPlayer()) => {
   const streams = lichessGame.streamsAt(lichess);
   const sending = lichessGame.movesAt(lichess);
   signIn.gamesAt(`${Paths.games}?games-board=Xe0KZgVJ#chess-game`, signIn.asItIs, browser);
@@ -50,7 +50,7 @@ const shows = (name: string): Promise<void> =>
 
 describe('playing a move against the computer', () => {
   test('should show the move at once, and send it to Lichess', async () => {
-    const {sending} = await opensTheBoard();
+    const {sending} = await opensBoard();
 
     await chessGame.whitePlays();
 
@@ -59,7 +59,7 @@ describe('playing a move against the computer', () => {
   });
 
   test('should send a move to Lichess once, with the next move right behind it', async () => {
-    const {sending, stream} = await opensTheBoard();
+    const {sending, stream} = await opensBoard();
     await chessGame.whitePlays();
     await sending.takes();
     stream.sends(lichessGame.state('e2e4 g8f6'));
@@ -71,7 +71,7 @@ describe('playing a move against the computer', () => {
   });
 
   test('should show the computer’s answer', async () => {
-    const {sending, stream} = await opensTheBoard();
+    const {sending, stream} = await opensBoard();
     await chessGame.whitePlays();
     await sending.takes();
 
@@ -82,7 +82,7 @@ describe('playing a move against the computer', () => {
   });
 
   test('should leave the player on the move they were reading when the computer answers', async () => {
-    const {stream} = await opensTheBoard();
+    const {stream} = await opensBoard();
     await chessGame.whitePlays();
     await chessGame.pressMove('pawn to e4, e4');
 
@@ -93,7 +93,7 @@ describe('playing a move against the computer', () => {
   });
 
   test('should show where a picked up piece can go', async () => {
-    await opensTheBoard();
+    await opensBoard();
 
     await chessGame.press('e2');
 
@@ -101,7 +101,7 @@ describe('playing a move against the computer', () => {
   });
 
   test('should say why a move the rules refuse is refused, and send nothing', async () => {
-    const {sending} = await opensTheBoard();
+    const {sending} = await opensBoard();
 
     await chessGame.press('e7');
 
@@ -113,7 +113,7 @@ describe('playing a move against the computer', () => {
   test('should wait until Lichess has shown where the game stands', async () => {
     const streams = lichessGame.streamsAt(lichess);
     const sending = lichessGame.movesAt(lichess);
-    signIn.gamesAt(`${Paths.games}?games-board=Xe0KZgVJ#chess-game`, signIn.asItIs, browserOfThePlayer());
+    signIn.gamesAt(`${Paths.games}?games-board=Xe0KZgVJ#chess-game`, signIn.asItIs, browserOfPlayer());
     const stream = await streams.live();
 
     await chessGame.pressInTurn('d2', 'd4');
@@ -126,7 +126,7 @@ describe('playing a move against the computer', () => {
   });
 
   test('should wait for the computer before the player moves again', async () => {
-    const {sending, stream} = await opensTheBoard();
+    const {sending, stream} = await opensBoard();
     await chessGame.whitePlays();
 
     await chessGame.pressInTurn('d2', 'd4');
@@ -141,14 +141,14 @@ describe('playing a move against the computer', () => {
 });
 
 describe('a pawn that reaches the last row against the computer', () => {
-  const bringsThePawn = async () => {
-    const opened = await opensTheBoard(pawnAboutToArrive);
+  const bringsPawn = async () => {
+    const opened = await opensBoard(pawnAboutToArrive);
     await chessGame.pressInTurn('b7', 'a8');
     return opened;
   };
 
   test('should ask the player what it becomes, and send only the piece they choose', async () => {
-    const {sending} = await bringsThePawn();
+    const {sending} = await bringsPawn();
 
     expect(chessGame.promotionOffers()).toEqual(['Queen', 'Rook', 'Bishop', 'Knight']);
     await chessGame.become('Knight');
@@ -156,7 +156,7 @@ describe('a pawn that reaches the last row against the computer', () => {
   });
 
   test('should stand as the piece the player chose', async () => {
-    await bringsThePawn();
+    await bringsPawn();
 
     await chessGame.become('Knight');
 
@@ -166,9 +166,9 @@ describe('a pawn that reaches the last row against the computer', () => {
   });
 
   test('should go back when the player takes the move back, and send nothing', async () => {
-    const {sending} = await bringsThePawn();
+    const {sending} = await bringsPawn();
 
-    await chessGame.takeTheMoveBack();
+    await chessGame.takeMoveBack();
 
     expect(await chessGame.nameOf('b7')).toBe('b7, white pawn');
     await chessGame.pressInTurn('d2', 'd4');
@@ -176,7 +176,7 @@ describe('a pawn that reaches the last row against the computer', () => {
   });
 
   test('should go back when Lichess does not allow the piece the player chose', async () => {
-    const {sending} = await bringsThePawn();
+    const {sending} = await bringsPawn();
     await chessGame.become('Queen');
 
     await sending.refuses();
@@ -186,7 +186,7 @@ describe('a pawn that reaches the last row against the computer', () => {
   });
 
   test('should stop being asked about when Lichess shows another move', async () => {
-    const {sending, stream} = await bringsThePawn();
+    const {sending, stream} = await bringsPawn();
 
     stream.sends(lichessGame.state(`${pawnAboutToArrive} d2d4 g8f6`));
 
@@ -199,7 +199,7 @@ describe('a pawn that reaches the last row against the computer', () => {
 
 describe('what a screen reader hears against the computer', () => {
   test('should be the player’s own move', async () => {
-    await opensTheBoard();
+    await opensBoard();
 
     await chessGame.whitePlays();
 
@@ -207,7 +207,7 @@ describe('what a screen reader hears against the computer', () => {
   });
 
   test('should be the computer’s move, and that it is the player’s turn', async () => {
-    const {stream} = await opensTheBoard();
+    const {stream} = await opensBoard();
     await chessGame.whitePlays();
 
     stream.sends(lichessGame.state('e2e4 g8f6'));
@@ -216,7 +216,7 @@ describe('what a screen reader hears against the computer', () => {
   });
 
   test('should be what the computer took', async () => {
-    const {stream} = await opensTheBoard('e2e4 g8f6');
+    const {stream} = await opensBoard('e2e4 g8f6');
     await chessGame.pressInTurn('d2', 'd3');
 
     stream.sends(lichessGame.state('e2e4 g8f6 d2d3 f6e4'));
@@ -225,7 +225,7 @@ describe('what a screen reader hears against the computer', () => {
   });
 
   test('should be that the computer gave check', async () => {
-    const {stream} = await opensTheBoard('f2f3 e7e5');
+    const {stream} = await opensBoard('f2f3 e7e5');
     await chessGame.pressInTurn('a2', 'a3');
 
     stream.sends(lichessGame.state('f2f3 e7e5 a2a3 d8h4'));
@@ -234,7 +234,7 @@ describe('what a screen reader hears against the computer', () => {
   });
 
   test('should be that the player castled', async () => {
-    await opensTheBoard(readyToCastle);
+    await opensBoard(readyToCastle);
 
     await chessGame.pressInTurn('e1', 'g1');
 
@@ -242,7 +242,7 @@ describe('what a screen reader hears against the computer', () => {
   });
 
   test('should be that the computer castled', async () => {
-    const {stream} = await opensTheBoard(`${readyToCastle} e1g1 g8f6`);
+    const {stream} = await opensBoard(`${readyToCastle} e1g1 g8f6`);
     await chessGame.pressInTurn('a2', 'a3');
 
     stream.sends(lichessGame.state(`${readyToCastle} e1g1 g8f6 a2a3 e8g8`));
@@ -253,7 +253,7 @@ describe('what a screen reader hears against the computer', () => {
 
 describe('a move Lichess does not take', () => {
   test('should go back to where it was, and say it was not allowed', async () => {
-    const {sending} = await opensTheBoard();
+    const {sending} = await opensBoard();
     await chessGame.whitePlays();
 
     await sending.refuses();
@@ -264,7 +264,7 @@ describe('a move Lichess does not take', () => {
   });
 
   test('should go back when Lichess does not answer, and say it may not have been played', async () => {
-    const {sending} = await opensTheBoard();
+    const {sending} = await opensBoard();
     await chessGame.whitePlays();
 
     await sending.goesSilent();
@@ -274,7 +274,7 @@ describe('a move Lichess does not take', () => {
   });
 
   test('should say Lichess is busy when it asks for a wait', async () => {
-    const {sending} = await opensTheBoard();
+    const {sending} = await opensBoard();
     await chessGame.whitePlays();
 
     await sending.refuses(429);
@@ -283,7 +283,7 @@ describe('a move Lichess does not take', () => {
   });
 
   test('should not say the sign-in has ended when it ends after the player left the page', async () => {
-    const {sending, browser} = await opensTheBoard();
+    const {sending, browser} = await opensBoard();
     await chessGame.whitePlays();
     await sending.sentInAll(1);
     await signIn.goesTo('Home');
@@ -297,7 +297,7 @@ describe('a move Lichess does not take', () => {
   });
 
   test('should say the sign-in has ended when Lichess no longer takes it', async () => {
-    const {sending} = await opensTheBoard();
+    const {sending} = await opensBoard();
     await chessGame.whitePlays();
 
     await sending.refuses(401);
@@ -306,7 +306,7 @@ describe('a move Lichess does not take', () => {
   });
 
   test('should not say the sign-in changed when it has ended', async () => {
-    const {sending} = await opensTheBoard();
+    const {sending} = await opensBoard();
     await chessGame.whitePlays();
 
     await sending.refuses(401);
@@ -317,7 +317,7 @@ describe('a move Lichess does not take', () => {
   });
 
   test('should say the sign-in changed when the player has signed in again since', async () => {
-    const {sending, browser} = await opensTheBoard();
+    const {sending, browser} = await opensBoard();
     await chessGame.whitePlays();
     await waitFor(() => expect(sending.sent).toEqual(['e2e4']));
     signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_newer');
@@ -328,7 +328,7 @@ describe('a move Lichess does not take', () => {
   });
 
   test('should let the player move again', async () => {
-    const {sending} = await opensTheBoard();
+    const {sending} = await opensBoard();
     await chessGame.whitePlays();
     await sending.refuses();
     await chessGame.resultSaid(notAllowed);
@@ -340,7 +340,7 @@ describe('a move Lichess does not take', () => {
   });
 
   test('should stay where it is, with nothing said, when the board has already shown it played', async () => {
-    const {sending, stream} = await opensTheBoard();
+    const {sending, stream} = await opensBoard();
     await chessGame.whitePlays();
     stream.sends(lichessGame.state('e2e4 g8f6'));
     await shows('f6, black knight');
@@ -356,7 +356,7 @@ describe('a move Lichess does not take', () => {
 
 describe('what this browser keeps of a move against the computer', () => {
   test('should not be the move until Lichess has it', async () => {
-    const {sending, browser} = await opensTheBoard();
+    const {sending, browser} = await opensBoard();
 
     await chessGame.whitePlays();
     await sending.takes();
@@ -365,7 +365,7 @@ describe('what this browser keeps of a move against the computer', () => {
   });
 
   test('should be the move once Lichess shows it', async () => {
-    const {stream, browser} = await opensTheBoard();
+    const {stream, browser} = await opensBoard();
     await chessGame.whitePlays();
 
     stream.sends(lichessGame.state('e2e4'));

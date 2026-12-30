@@ -296,7 +296,7 @@ describe('the links to other tabs', () => {
   test('should link each tab it names to that tab', async () => {
     const feed = await standInFeed.listens();
     render(<TestApp at={demosAt('charts')} feed={feed}/>);
-    await standInFeed.waitsForASubscriber(feed);
+    await standInFeed.waitsForSubscriber(feed);
 
     const tab = await demoTabs.arrivedOn('Charts');
 

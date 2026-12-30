@@ -18,7 +18,7 @@ describe('part 9’s table', () => {
   test('the fixed lookbacks hold their rows while the stream fills the cells', async () => {
     const feed = await standInFeed.listens();
     render(<TestApp at="/" feed={feed}><LiveMarket><WidenedColumnsTable/></LiveMarket></TestApp>);
-    await standInFeed.waitsForASubscriber(feed);
+    await standInFeed.waitsForSubscriber(feed);
     await aggregations.arrived();
     expect(aggregations.columns()).toEqual(['lookback', 'trades', 'buys', 'sells', 'volume', 'vwap', 'change']);
     expect(aggregations.rows()).toHaveLength(6);
@@ -58,8 +58,8 @@ describe('part 9’s table', () => {
   test('should offer a resize handle on every column', async () => {
     const feed = await standInFeed.listens();
     render(<TestApp at="/" feed={feed}><LiveMarket><WidenedColumnsTable/></LiveMarket></TestApp>);
-    await standInFeed.waitsForASubscriber(feed);
+    await standInFeed.waitsForSubscriber(feed);
 
-    expect(widenedColumnsTable.columnsWithoutAResizeHandle()).toEqual([]);
+    expect(widenedColumnsTable.columnsWithoutResizeHandle()).toEqual([]);
   });
 });

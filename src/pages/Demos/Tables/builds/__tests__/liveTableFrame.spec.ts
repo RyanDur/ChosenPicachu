@@ -15,7 +15,7 @@ const standStreaming = async (feedSettings = environment, html = liveHtml): Prom
   const feed = await standInFeed.listens();
   document.body.innerHTML = html;
   liveFill.into(document, {...feedSettings, tradeFeed: feed.url});
-  await standInFeed.waitsForASubscriber(feed);
+  await standInFeed.waitsForSubscriber(feed);
   return feed;
 };
 
@@ -34,7 +34,7 @@ describe('the live frame', () => {
     standInTradeHistory.keepsQuiet();
     await standStreaming();
 
-    expect(stillTable.inTheLiveRegion())
+    expect(stillTable.liveRegionTable())
       .toBeInTheDocument();
   });
 

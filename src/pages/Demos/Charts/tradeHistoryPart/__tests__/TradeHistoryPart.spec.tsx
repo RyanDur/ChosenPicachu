@@ -12,7 +12,7 @@ const pastPage = chartPageAt('join-the-past');
 const unfetchedPastPage = chartPageAt('join-the-past', '?demos-past=not-fetched');
 const closedConnectionPage = chartPageAt('join-the-past', '?demos-connection=closed');
 const typeScriptAlone = chartPageAt('join-the-past', '?demos-request=typescript-alone');
-const boxesOnceTheNewMinuteArrives = ['08:57 99 fetched', '08:58 97 fetched', '08:59 100 fetched',
+const newMinuteBoxes = ['08:57 99 fetched', '08:58 97 fetched', '08:59 100 fetched',
   '09:00 106 live', '09:01 107 live', '09:02 102 live', '09:03 97 live'];
 
 beforeEach(() => {
@@ -103,7 +103,7 @@ describe('the live trades', () => {
 
     await tradeHistoryPart.wait(feedPauseMilliseconds * 2);
 
-    expect((await tradeHistoryPart.minutes()).slice(0, 7)).toEqual(boxesOnceTheNewMinuteArrives);
+    expect((await tradeHistoryPart.minutes()).slice(0, 7)).toEqual(newMinuteBoxes);
   });
 
   test('while the connection is closed, no box is added as time passes', async () => {
@@ -121,9 +121,9 @@ describe('the live trades', () => {
   test('a trade the reader brings in a new minute adds its live box', async () => {
     render(<TestApp at={closedConnectionPage}/>);
 
-    await tradeHistoryPart.bringTheNextMessage(2);
+    await tradeHistoryPart.bringNextMessage(2);
 
-    expect((await tradeHistoryPart.minutes()).slice(0, 7)).toEqual(boxesOnceTheNewMinuteArrives);
+    expect((await tradeHistoryPart.minutes()).slice(0, 7)).toEqual(newMinuteBoxes);
   });
 
   test('keeps the reader’s choice of the connection in the address', async () => {
@@ -165,7 +165,7 @@ describe('the live trades', () => {
   test('leaves the drawing unsaid when the reader brings a message, which the feed says', async () => {
     render(<TestApp at={pastPage}/>);
 
-    await tradeHistoryPart.bringTheNextMessage(2);
+    await tradeHistoryPart.bringNextMessage(2);
 
     expect(await tradeHistoryPart.announced())
       .toHaveTextContent(/^The drawing joins the fetched candles to the live ones\.$/);
@@ -223,7 +223,7 @@ describe('what the part tells the reader', () => {
   test('says the count when the reader brings a message, as part 2 does', async () => {
     render(<TestApp at={pastPage}/>);
 
-    await tradeHistoryPart.bringTheNextMessage();
+    await tradeHistoryPart.bringNextMessage();
 
     expect(await tradeHistoryPart.feedAnnouncement())
       .toHaveTextContent(/^10 messages so far: 8 kept as trades, 2 dropped\.$/);

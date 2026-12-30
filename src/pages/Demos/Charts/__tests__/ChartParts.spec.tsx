@@ -12,7 +12,7 @@ describe('a chart part’s page', () => {
   test('should sit under the Demos tabs, with Charts current but not the page', async () => {
     render(<TestApp at={workspacePage}/>);
 
-    expect(await demoTabs.currentButNotThePage()).toEqual(['Charts']);
+    expect(await demoTabs.currentButNotPage()).toEqual(['Charts']);
   });
 
   test('should title the page with its tab', async () => {

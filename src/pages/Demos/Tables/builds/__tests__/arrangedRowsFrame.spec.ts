@@ -45,7 +45,7 @@ describe('the arranged rows frame', () => {
   test('should keep a moved row where the reader put it when a trade arrives', async () => {
     const feed = await standInFeed.listens();
     vanillaFrame.standAs(arrangedRowsHtml, arrangedRowsBoot.into, {feed});
-    await standInFeed.waitsForASubscriber(feed);
+    await standInFeed.waitsForSubscriber(feed);
     await vanillaFrame.moveRowByKey(5, '{ArrowUp}');
 
     standInFeed.broadcast(feed, [feedFrames.trade(100)]);

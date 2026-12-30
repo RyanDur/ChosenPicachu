@@ -122,7 +122,7 @@ export const chartDesk = {
   feedStatus,
   feedIsLive: async (feed: Feed): Promise<void> => {
     await waitFor(() => expect(feedStatus()).toHaveTextContent(/^live$/));
-    await standInFeed.waitsForASubscriber(feed);
+    await standInFeed.waitsForSubscriber(feed);
   },
   trouble: (told: string): HTMLElement => within(alert()).getByText(told),
   findTrouble: async (told: string): Promise<HTMLElement> => within(await screen.findByRole('alert')).findByText(told),

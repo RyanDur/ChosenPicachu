@@ -52,7 +52,7 @@ describe('hiding the details of a chess game', () => {
 
   test('should close an open Game menu when they are hidden from the keyboard', async () => {
     open('?games-board=new');
-    await chessGame.opensTheMenu();
+    await chessGame.opensMenu();
     expect(chessGame.menuChoiceOnShow('Agree a draw')).toBeVisible();
 
     await movesCardFold.hidesByKeyboard();
@@ -147,7 +147,7 @@ describe('the result of a game whose details are hidden', () => {
   test('should stand beside the side that did not resign', async () => {
     open('?games-board=new');
     await chessGame.whitePlays();
-    await chessGame.chooseFromTheMenu('Black resigns');
+    await chessGame.chooseFromMenu('Black resigns');
 
     await movesCardFold.hides();
 
@@ -156,7 +156,7 @@ describe('the result of a game whose details are hidden', () => {
 
   test('should stand beside both sides after a draw the players agreed', async () => {
     open('?games-board=new');
-    await chessGame.chooseFromTheMenu('Agree a draw');
+    await chessGame.chooseFromMenu('Agree a draw');
 
     await movesCardFold.hides();
 
@@ -165,8 +165,8 @@ describe('the result of a game whose details are hidden', () => {
 
   test('should stand beside both sides after a draw a player claimed', async () => {
     open('?games-board=new');
-    await chessGame.bringThePositionUpThreeTimes();
-    await chessGame.chooseFromTheMenu('Claim a draw');
+    await chessGame.bringPositionUpThreeTimes();
+    await chessGame.chooseFromMenu('Claim a draw');
 
     await movesCardFold.hides();
 
@@ -174,7 +174,7 @@ describe('the result of a game whose details are hidden', () => {
   });
 
   test('should stand beside both sides after a draw the board brought', async () => {
-    chessReplay.opensOneMoveBeforeTheFifthTime('&games-details=hidden');
+    chessReplay.opensBeforeFifthRepetition('&games-details=hidden');
 
     await chessGame.pressInTurn('f6', 'g8');
 
@@ -184,7 +184,7 @@ describe('the result of a game whose details are hidden', () => {
   test('should leave the names alone while the card says it', async () => {
     open('?games-board=new');
 
-    await chessGame.chooseFromTheMenu('Agree a draw');
+    await chessGame.chooseFromMenu('Agree a draw');
 
     expect(await chessGame.sidesRead()).toEqual(['White', 'Black']);
   });
@@ -228,9 +228,9 @@ describe('what the Moves card says, while the details are hidden', () => {
   test('should say how to reach the menu a draw is claimed from', async () => {
     open('?games-board=new&games-details=hidden');
 
-    await chessGame.bringThePositionUpThreeTimes();
+    await chessGame.bringPositionUpThreeTimes();
 
-    expect(await chessGame.saidUnderTheBoard()).toEqual([`${claim} Show the details to reach it.`]);
+    expect(await chessGame.saidUnderBoard()).toEqual([`${claim} Show the details to reach it.`]);
   });
 
   test('should tell a screen reader of the claim before the words about keeping, when one move brings both', async () => {
@@ -249,7 +249,7 @@ describe('what the Moves card says, while the details are hidden', () => {
 
   test('should leave what a screen reader heard as it was when the details are hidden after the claim', async () => {
     open('?games-board=new');
-    await chessGame.bringThePositionUpThreeTimes();
+    await chessGame.bringPositionUpThreeTimes();
 
     await movesCardFold.hides();
 
@@ -258,7 +258,7 @@ describe('what the Moves card says, while the details are hidden', () => {
 
   test('should leave what a screen reader heard as it was when the details are shown after the claim', async () => {
     open('?games-board=new&games-details=hidden');
-    await chessGame.bringThePositionUpThreeTimes();
+    await chessGame.bringPositionUpThreeTimes();
 
     await movesCardFold.shows();
 
@@ -267,28 +267,28 @@ describe('what the Moves card says, while the details are hidden', () => {
 
   test('should say how to reach the menu under the board once the details are hidden after the claim', async () => {
     open('?games-board=new');
-    await chessGame.bringThePositionUpThreeTimes();
+    await chessGame.bringPositionUpThreeTimes();
 
     await movesCardFold.hides();
 
-    expect(await chessGame.saidUnderTheBoard()).toEqual([`${claim} Show the details to reach it.`]);
+    expect(await chessGame.saidUnderBoard()).toEqual([`${claim} Show the details to reach it.`]);
   });
 
   test('should stop saying it under the board once the details are shown after the claim', async () => {
     open('?games-board=new&games-details=hidden');
-    await chessGame.bringThePositionUpThreeTimes();
+    await chessGame.bringPositionUpThreeTimes();
 
     await movesCardFold.shows();
 
-    expect(await chessGame.saidUnderTheBoard()).toEqual([claim]);
+    expect(await chessGame.saidUnderBoard()).toEqual([claim]);
   });
 
   test('should leave out how to reach the menu while the details are shown', async () => {
     open('?games-board=new');
 
-    await chessGame.bringThePositionUpThreeTimes();
+    await chessGame.bringPositionUpThreeTimes();
 
-    expect(await chessGame.saidUnderTheBoard()).toEqual([claim]);
+    expect(await chessGame.saidUnderBoard()).toEqual([claim]);
     expect(await chessGame.heard()).toBe(`Black knight, f6 to g8. White to move. ${claim}`);
   });
 
@@ -297,15 +297,15 @@ describe('what the Moves card says, while the details are hidden', () => {
 
     await chessGame.whitePlays();
 
-    expect(await chessGame.saidUnderTheBoard()).toEqual([gone, '']);
+    expect(await chessGame.saidUnderBoard()).toEqual([gone, '']);
   });
 
   test('should say both that the game is not kept and that a draw can be claimed', async () => {
     openWithStorageBlocked(`${Paths.games}?games-board=new&games-details=hidden`);
 
-    await chessGame.bringThePositionUpThreeTimes();
+    await chessGame.bringPositionUpThreeTimes();
 
-    expect(await chessGame.saidUnderTheBoard()).toEqual([gone, `${claim} Show the details to reach it.`]);
+    expect(await chessGame.saidUnderBoard()).toEqual([gone, `${claim} Show the details to reach it.`]);
   });
 
   test('should leave the words about keeping to the card while the details are shown', async () => {
@@ -313,6 +313,6 @@ describe('what the Moves card says, while the details are hidden', () => {
 
     await chessGame.whitePlays();
 
-    expect(await chessGame.saidUnderTheBoard()).toEqual(['']);
+    expect(await chessGame.saidUnderBoard()).toEqual(['']);
   });
 });

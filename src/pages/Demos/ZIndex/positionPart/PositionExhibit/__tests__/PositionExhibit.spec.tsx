@@ -248,7 +248,7 @@ describe('how position places a box, on its own page', () => {
     render(<TestApp at={demosAt(positionPath)}/>);
     await explanation.part(title);
 
-    await positionExhibit.tabsToTheLittlePage();
+    await positionExhibit.tabsToLittlePage();
 
     expect(positionExhibit.littlePage()).toHaveFocus();
   });

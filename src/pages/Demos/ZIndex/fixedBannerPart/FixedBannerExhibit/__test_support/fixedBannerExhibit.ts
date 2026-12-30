@@ -13,7 +13,7 @@ const stepIn = (exhibit: HTMLElement, step: Step): HTMLElement =>
 
 export const fixedBannerExhibit = {
   step: async (step: Step): Promise<HTMLElement> => stepIn(await find(), step),
-  tabsFromTheLittlePage: async (presses: number): Promise<string[]> => {
+  tabsFromLittlePage: async (presses: number): Promise<string[]> => {
     const shown = within(await find());
     shown.getByRole('region', {name: 'The little page'}).focus();
     const reached: string[] = [];
@@ -23,14 +23,14 @@ export const fixedBannerExhibit = {
     }
     return reached;
   },
-  buttonsOnTheLittlePage: async (): Promise<string[]> => within(within(await find()).getByRole('region', {name: 'The little page'}))
+  buttonsOnLittlePage: async (): Promise<string[]> => within(within(await find()).getByRole('region', {name: 'The little page'}))
     .getAllByRole('button').map(button => computeAccessibleName(button)),
   helpIfAny: async (): Promise<HTMLElement | null> => within(await find()).queryByRole('button', {name: /^Help/}),
   stepTo: async (step: Step): Promise<void> => userEvent.click(stepIn(await find(), step)),
   verdict: async (): Promise<HTMLElement> => within(await find()).getByRole('status', {name: 'what the browser drew'}),
   line: async (label: string): Promise<HTMLElement> => within(await find()).getByRole('status', {name: label}),
   commonUse: async (): Promise<HTMLElement> => within(await find()).getByRole('definition'),
-  marksInTheCss: async (): Promise<HTMLElement[]> => exhibitSamples.marksIn(exhibitSamples.css(await find())),
-  markedWordsInTheHtml: async (): Promise<string[]> =>
+  marksInCss: async (): Promise<HTMLElement[]> => exhibitSamples.marksIn(exhibitSamples.css(await find())),
+  markedWordsInHtml: async (): Promise<string[]> =>
     exhibitSamples.markedWords(exhibitSamples.marksIn(exhibitSamples.html(await find())))
 };

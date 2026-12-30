@@ -110,7 +110,7 @@ describe('the workspace part', () => {
     test('should leave the paragraphs after it to where the page keeps the layout', async () => {
       render(<TestApp at={workspacePage}/>);
 
-      expect(await workspacePart.afterTheMovesTelling())
+      expect(await workspacePart.paragraphAfterMovesTelling())
         .toHaveTextContent(/^What is new is where the page keeps the layout\./);
     });
   });
@@ -149,24 +149,24 @@ describe('the workspace part', () => {
   test('should hold the desk in a window whose bar says what to do in it', async () => {
     render(<TestApp at={workspacePage}/>);
 
-    expect(await workspacePart.chartsOnTheDesk()).toBeInTheDocument();
+    expect(await workspacePart.chartsOnDesk()).toBeInTheDocument();
   });
 
   test('should announce nothing until the reader changes the desk', async () => {
     render(<TestApp at={workspacePage}/>);
 
-    expect(await workspacePart.reportOnTheDesk()).toBeEmptyDOMElement();
+    expect(await workspacePart.reportOnDesk()).toBeEmptyDOMElement();
   });
 
   test('should announce only what answers a press, the copy outcome and the desk report, apart from the feed lamp', async () => {
     render(<TestApp at={chartPageAt('the-workspace', '?demos-charts=pie,bogus')}
       environment={{origin: 'https://reader.example', clipboard: standInClipboard.accepting()}}/>);
     await workspacePart.lineLabeled('What the page left out:');
-    await workspacePart.copiesTheLink();
+    await workspacePart.copiesLink();
 
-    const answers = [await workspacePart.copyOutcome('link copied'), await workspacePart.reportOnTheDesk()];
+    const answers = [await workspacePart.copyOutcome('link copied'), await workspacePart.reportOnDesk()];
 
-    expect(await workspacePart.statusesBesideTheFeedLamp()).toEqual(answers);
+    expect(await workspacePart.statusesBesideFeedLamp()).toEqual(answers);
   });
 
   test('should show nothing yet in the desk report before the reader changes the desk', async () => {
@@ -181,11 +181,11 @@ describe('the workspace part', () => {
     await chartDesk.findChart('Price line');
     await chartDesk.addChart('Candles');
     await waitFor(async () =>
-      expect(await workspacePart.reportOnTheDesk()).toHaveTextContent(/^Candles added$/));
+      expect(await workspacePart.reportOnDesk()).toHaveTextContent(/^Candles added$/));
 
     await appAddress.back();
 
-    await waitFor(async () => expect(await workspacePart.reportOnTheDesk()).toBeEmptyDOMElement());
+    await waitFor(async () => expect(await workspacePart.reportOnDesk()).toBeEmptyDOMElement());
   });
 
   describe('under the desk', () => {
@@ -298,7 +298,7 @@ describe('the workspace part', () => {
 
       expect(link).toHaveTextContent(`The link to this desk: https://reader.example${here}. Anyone who opens it sees these charts in this `
         + 'order. So does a bookmark of it.');
-      await workspacePart.followTheDeskLink();
+      await workspacePart.followDeskLink();
       await waitFor(() => expect(appAddress.shown()).toBe(here));
     });
 
@@ -306,7 +306,7 @@ describe('the workspace part', () => {
       const here = chartPageAt('the-workspace', '?demos-charts=candles,price');
       render(<TestApp at={`${here}&practice-place=behavior`} environment={{origin: 'https://reader.example'}}/>);
 
-      const shown = await workspacePart.followTheDeskLink();
+      const shown = await workspacePart.followDeskLink();
 
       expect(shown).toBe(`https://reader.example${here}`);
       await waitFor(() => expect(appAddress.shown()).toBe(here));
@@ -316,7 +316,7 @@ describe('the workspace part', () => {
       const here = chartPageAt('the-workspace', '?demos-charts=candles,price');
       render(<TestApp at={`${here}&practice-place=behavior`} environment={{origin: 'https://reader.example'}}/>);
 
-      const shown = await workspacePart.followTheDeskLink();
+      const shown = await workspacePart.followDeskLink();
 
       await waitFor(() => expect(`https://reader.example${appAddress.shown()}`).toBe(shown));
     });
@@ -325,7 +325,7 @@ describe('the workspace part', () => {
       const here = chartPageAt('the-workspace', '?demos-charts=candles,price');
       render(<TestApp at={`${here}&practice-place=behavior`} environment={{origin: undefined}}/>);
 
-      const shown = await workspacePart.followTheDeskLink();
+      const shown = await workspacePart.followDeskLink();
 
       await waitFor(() => expect(appAddress.shown()).toBe(shown));
     });
@@ -334,7 +334,7 @@ describe('the workspace part', () => {
       const here = chartPageAt('the-workspace', '?demos-charts=candles,price');
       render(<TestApp at={`${here}&demos-place=tables/menu`} environment={{origin: 'https://reader.example'}}/>);
 
-      const shown = await workspacePart.followTheDeskLink();
+      const shown = await workspacePart.followDeskLink();
 
       expect(shown).toBe(`https://reader.example${here}`);
       await waitFor(() => expect(appAddress.shown()).toBe(here));
@@ -343,7 +343,7 @@ describe('the workspace part', () => {
     test('should show the link to a desk saved with the old name for its charts by the new name', async () => {
       render(<TestApp at={chartPageAt('the-workspace', '?charts=candles,price')} environment={{origin: 'https://reader.example'}}/>);
 
-      const shown = await workspacePart.followTheDeskLink();
+      const shown = await workspacePart.followDeskLink();
 
       expect(shown).toBe(`https://reader.example${chartPageAt('the-workspace', '?demos-charts=candles,price')}`);
     });
@@ -360,7 +360,7 @@ describe('the workspace part', () => {
     const theirs = chartPageAt('the-workspace', '?demos-charts=candles,price');
     render(<TestApp at={theirs}/>);
 
-    await workspacePart.triesTheMessyDesk();
+    await workspacePart.triesMessyDesk();
 
     expect(await appAddress.movedOnFrom(theirs))
       .toBe(chartPageAt('the-workspace', '?demos-charts=pie,bogus,pie,candles:day'));
@@ -371,7 +371,7 @@ describe('the workspace part', () => {
   test('should bring the reader\'s own desk back when they press Back after trying the messy one', async () => {
     const theirs = chartPageAt('the-workspace', '?demos-charts=candles,price');
     render(<TestApp cameFrom="/" at={theirs}/>);
-    await workspacePart.triesTheMessyDesk();
+    await workspacePart.triesMessyDesk();
     await workspacePart.lineLabeled('What the page left out:');
 
     await appAddress.back();
@@ -413,7 +413,7 @@ describe('the workspace part', () => {
       const clipboard = standInClipboard.accepting();
       render(<TestApp at={here} environment={{origin: 'https://reader.example', clipboard}}/>);
 
-      await workspacePart.copiesTheLink();
+      await workspacePart.copiesLink();
 
       expect(clipboard.written).toEqual([`https://reader.example${here}`]);
       expect(await workspacePart.copyOutcome('link copied')).toBeVisible();
@@ -422,7 +422,7 @@ describe('the workspace part', () => {
     test('should say when the browser refuses the copy', async () => {
       render(<TestApp at={here} environment={{origin: 'https://reader.example', clipboard: standInClipboard.refusing}}/>);
 
-      await workspacePart.copiesTheLink();
+      await workspacePart.copiesLink();
 
       expect(await workspacePart.copyOutcome('the browser refused the copy')).toBeVisible();
     });
@@ -430,14 +430,14 @@ describe('the workspace part', () => {
     test('should say the browser refused the copy when it offers no clipboard', async () => {
       render(<TestApp at={here} environment={{origin: 'https://reader.example', clipboard: undefined}}/>);
 
-      await workspacePart.copiesTheLink();
+      await workspacePart.copiesLink();
 
       expect(await workspacePart.copyOutcome('the browser refused the copy')).toBeVisible();
     });
 
     test('should keep offering the copy by name once it has refused', async () => {
       render(<TestApp at={here} environment={{origin: 'https://reader.example', clipboard: standInClipboard.refusing}}/>);
-      await workspacePart.copiesTheLink();
+      await workspacePart.copiesLink();
       await workspacePart.copyOutcome('the browser refused the copy');
 
       expect(await workspacePart.copyButton()).toBeEnabled();
@@ -446,11 +446,11 @@ describe('the workspace part', () => {
     test('should empty the outcome while a second copy is asked, so its answer is said anew', async () => {
       const clipboard = standInClipboard.answeringWhenTold();
       render(<TestApp at={here} environment={{origin: 'https://reader.example', clipboard}}/>);
-      await workspacePart.copiesTheLink();
+      await workspacePart.copiesLink();
       clipboard.copies(0);
       await workspacePart.copyOutcome('link copied');
 
-      await workspacePart.copiesTheLink();
+      await workspacePart.copiesLink();
 
       expect(await workspacePart.shownCopyOutcome('link copied')).toBeUndefined();
       clipboard.copies(1);
@@ -460,8 +460,8 @@ describe('the workspace part', () => {
     test('should say the latest press\'s answer when an earlier one lands after it', async () => {
       const clipboard = standInClipboard.answeringWhenTold();
       render(<TestApp at={here} environment={{origin: 'https://reader.example', clipboard}}/>);
-      await workspacePart.copiesTheLink();
-      await workspacePart.copiesTheLink();
+      await workspacePart.copiesLink();
+      await workspacePart.copiesLink();
 
       clipboard.copies(1);
       await workspacePart.copyOutcome('link copied');
@@ -473,9 +473,9 @@ describe('the workspace part', () => {
 
     test('should not say an earlier copy again when the reader comes back to that desk', async () => {
       render(<TestApp cameFrom="/" at={here} environment={{origin: 'https://reader.example', clipboard: standInClipboard.accepting()}}/>);
-      await workspacePart.copiesTheLink();
+      await workspacePart.copiesLink();
       await workspacePart.copyOutcome('link copied');
-      await workspacePart.triesTheMessyDesk();
+      await workspacePart.triesMessyDesk();
       await workspacePart.lineLabeled('What the page left out:');
 
       await appAddress.back();
@@ -486,10 +486,10 @@ describe('the workspace part', () => {
 
     test('should clear a refusal once the desk has changed', async () => {
       render(<TestApp at={here} environment={{origin: 'https://reader.example', clipboard: standInClipboard.refusing}}/>);
-      await workspacePart.copiesTheLink();
+      await workspacePart.copiesLink();
       await workspacePart.copyOutcome('the browser refused the copy');
 
-      await workspacePart.triesTheMessyDesk();
+      await workspacePart.triesMessyDesk();
       await workspacePart.lineLabeled('What the page left out:');
 
       expect(await workspacePart.shownCopyOutcome('the browser refused the copy')).toBeUndefined();
@@ -497,10 +497,10 @@ describe('the workspace part', () => {
 
     test('should clear a copy once the desk has changed', async () => {
       render(<TestApp at={here} environment={{origin: 'https://reader.example', clipboard: standInClipboard.accepting()}}/>);
-      await workspacePart.copiesTheLink();
+      await workspacePart.copiesLink();
       await workspacePart.copyOutcome('link copied');
 
-      await workspacePart.triesTheMessyDesk();
+      await workspacePart.triesMessyDesk();
       await workspacePart.lineLabeled('What the page left out:');
 
       expect(await workspacePart.shownCopyOutcome('link copied')).toBeUndefined();
@@ -646,7 +646,7 @@ describe('the workspace’s doorways', () => {
     const feed = await standInFeed.listens();
     const desk = chartPageAt('the-workspace', '?demos-charts=price,candles,pressure,pie');
     render(<TestApp at={desk} feed={feed}/>);
-    await standInFeed.waitsForASubscriber(feed);
+    await standInFeed.waitsForSubscriber(feed);
     await chartDesk.findChart('Price line');
 
     await chartDesk.open('Price line');
@@ -659,7 +659,7 @@ describe('the workspace’s doorways', () => {
     const feed = await standInFeed.listens();
     const desk = chartPageAt('the-workspace', '?demos-charts=price,candles,pressure,pie');
     render(<TestApp at={desk} feed={feed}/>);
-    await standInFeed.waitsForASubscriber(feed);
+    await standInFeed.waitsForSubscriber(feed);
     await chartDesk.findChart('Price line');
 
     await chartDesk.open('Candles');
@@ -672,7 +672,7 @@ describe('the workspace’s doorways', () => {
     const feed = await standInFeed.listens();
     const desk = chartPageAt('the-workspace', '?demos-charts=price,candles,pressure,pie');
     render(<TestApp at={desk} feed={feed}/>);
-    await standInFeed.waitsForASubscriber(feed);
+    await standInFeed.waitsForSubscriber(feed);
     await chartDesk.findChart('Price line');
 
     await chartDesk.open('Pressure');
@@ -685,7 +685,7 @@ describe('the workspace’s doorways', () => {
     const feed = await standInFeed.listens();
     const desk = chartPageAt('the-workspace', '?demos-charts=price,candles,pressure,pie');
     render(<TestApp at={desk} feed={feed}/>);
-    await standInFeed.waitsForASubscriber(feed);
+    await standInFeed.waitsForSubscriber(feed);
     await chartDesk.findChart('Price line');
 
     await chartDesk.open('Pie');

@@ -54,7 +54,7 @@ describe('the arranged columns frame', () => {
   test('should fold each trade into the lookbacks', async () => {
     const feed = await standInFeed.listens();
     vanillaFrame.standAs(arrangedColumnsHtml, arrangedColumnsBoot.into, {feed});
-    await standInFeed.waitsForASubscriber(feed);
+    await standInFeed.waitsForSubscriber(feed);
 
     standInFeed.broadcast(feed, [feedFrames.trade(100), feedFrames.trade(101, 1700000000000 - 120000)]);
 
@@ -74,7 +74,7 @@ describe('a column the reader holds in the arranged columns frame', () => {
   test('should stay in its place when an arrow key is pressed', async () => {
     const feed = await standInFeed.listens();
     vanillaFrame.standAs(arrangedColumnsHtml, arrangedColumnsBoot.into, {feed});
-    await standInFeed.waitsForASubscriber(feed);
+    await standInFeed.waitsForSubscriber(feed);
     const mouseButton = vanillaFrame.mouseButtonOn('trades');
     await mouseButton.press();
 
@@ -89,7 +89,7 @@ describe('a column the reader holds in the arranged columns frame', () => {
   test('should keep an arrow key from moving any other column', async () => {
     const feed = await standInFeed.listens();
     vanillaFrame.standAs(arrangedColumnsHtml, arrangedColumnsBoot.into, {feed});
-    await standInFeed.waitsForASubscriber(feed);
+    await standInFeed.waitsForSubscriber(feed);
     const mouseButton = vanillaFrame.mouseButtonOn('trades');
     await mouseButton.press();
 

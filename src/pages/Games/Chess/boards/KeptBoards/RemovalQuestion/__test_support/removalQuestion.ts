@@ -12,7 +12,7 @@ const card = async (at: number, listed?: BoardsListed): Promise<HTMLElement> =>
 
 const shown = (): Promise<HTMLElement> => screen.findByRole('group', named);
 
-const shownForAComputerGame = (): Promise<HTMLElement> =>
+const computerGameQuestion = (): Promise<HTMLElement> =>
   screen.findByRole('group', {name: 'Remove this game from this browser? It stays open on Lichess.'});
 
 const asker = async (at: number, listed?: BoardsListed): Promise<HTMLElement> =>
@@ -28,19 +28,19 @@ const asksAbout = async (at: number, listed?: BoardsListed): Promise<void> =>
 const askedOn = async (listed?: BoardsListed): Promise<boolean[]> =>
   (await chessDashboard.cards(listed)).map(kept => is(within(kept).queryAllByRole('group', named).length));
 
-const leavesAWayInto = async (at: number): Promise<boolean> =>
+const leavesWayInto = async (at: number): Promise<boolean> =>
   is(within(await card(at)).queryAllByRole('link', {name: 'Continue'}).length);
 
 const keepsIt = async (): Promise<void> => userEvent.click(await keepButton());
 
 const removesIt = async (): Promise<void> => userEvent.click(await removeButton());
 
-const removesTheComputerGame = async (): Promise<void> => {
+const removesComputerGame = async (): Promise<void> => {
   await asksAbout(0, 'Your boards');
-  await userEvent.click(within(await shownForAComputerGame()).getByRole('button', {name: 'Remove'}));
+  await userEvent.click(within(await computerGameQuestion()).getByRole('button', {name: 'Remove'}));
 };
 
-const removesTheFirst = async (): Promise<void> => {
+const removesFirst = async (): Promise<void> => {
   await asksAbout(0);
   await removesIt();
 };
@@ -48,8 +48,8 @@ const removesTheFirst = async (): Promise<void> => {
 const refusalSaid = (): HTMLElement => screen.getByText(refusal);
 
 export const removalQuestion = {
-  shown, shownForAComputerGame,
-  asker, keepButton, removeButton, asksAbout, askedOn, leavesAWayInto, keepsIt,
-  removesIt, removesTheFirst, removesTheComputerGame,
+  shown, computerGameQuestion,
+  asker, keepButton, removeButton, asksAbout, askedOn, leavesWayInto, keepsIt,
+  removesIt, removesFirst, removesComputerGame,
   refusal, refusalSaid
 };

@@ -180,7 +180,7 @@ describe('the chart periods', () => {
     return release;
   };
 
-  const chartsWithTheHourInHand = async (): Promise<void> => {
+  const opensChartsWithHourInHand = async (): Promise<void> => {
     render(<TestApp at={chartPageAt('the-workspace', '?demos-charts=price,candles')}/>);
     await chartDesk.findChart('Candles');
     await waitFor(() => expect(chartDesk.drawnCandles()).toBe(3));
@@ -189,7 +189,7 @@ describe('the chart periods', () => {
 
   test('switching the period shows the loading view until history arrives', async () => {
     const releaseHistory = heldHistory(Period.day);
-    await chartsWithTheHourInHand();
+    await opensChartsWithHourInHand();
 
     await chartDesk.choosePeriod('candle', 'day');
 
@@ -201,7 +201,7 @@ describe('the chart periods', () => {
 
   test('while history loads the captions say so', async () => {
     const releaseHistory = heldHistory(Period.day);
-    await chartsWithTheHourInHand();
+    await opensChartsWithHourInHand();
 
     await chartDesk.choosePeriod('candle', 'day');
     await chartDesk.choosePeriod('price', 'day');
@@ -215,7 +215,7 @@ describe('the chart periods', () => {
 
   test('while history loads the price shows no number', async () => {
     const releaseHistory = heldHistory(Period.day);
-    await chartsWithTheHourInHand();
+    await opensChartsWithHourInHand();
 
     await chartDesk.choosePeriod('price', 'day');
 
@@ -243,11 +243,11 @@ describe('the chart periods', () => {
   });
 
   test('after a gap in the candles, the hour chart holds only the hour since', async () => {
-    const afterTheGap = HOUR_ALIGNED + 8 * 3600;
+    const gapEnd = HOUR_ALIGNED + 8 * 3600;
     const minutesFrom = (from: number): number[][] =>
       Array.from({length: 30}, (_, index) => [from + index * 60, 49990, 50010, 50000, 50005, 1]);
     server.use(http.get(`${standInAddresses.history}/products/BTC-USD/candles`, () =>
-      HttpResponse.json([...minutesFrom(HOUR_ALIGNED), ...minutesFrom(afterTheGap)].reverse())));
+      HttpResponse.json([...minutesFrom(HOUR_ALIGNED), ...minutesFrom(gapEnd)].reverse())));
     render(<TestApp at={chartPageAt('the-workspace', '?demos-charts=candles')}/>);
 
     expect(await chartDesk.findOnChart('Candles', '30 candles · 1m each')).toBeVisible();

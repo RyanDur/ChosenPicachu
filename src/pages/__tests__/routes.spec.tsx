@@ -287,7 +287,7 @@ describe('the skeleton', () => {
     render(<TestApp at="/"/>);
     await site.pageTitled();
 
-    expect(await site.railHoldsTheNav()).toBeInTheDocument();
+    expect(await site.railHoldsNav()).toBeInTheDocument();
     expect(await site.railHoldsFeedback()).toBeInTheDocument();
   });
 });
@@ -634,7 +634,7 @@ describe('leaving a page', () => {
 
     await site.followRail('Record');
 
-    await waitFor(() => expect(landings).toContainEqual(scrollLandings.atTheTop('page')));
+    await waitFor(() => expect(landings).toContainEqual(scrollLandings.topOf('page')));
   });
 
   test('switching Demos tabs keeps the reader where they were on the page', async () => {

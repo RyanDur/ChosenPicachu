@@ -29,7 +29,7 @@ export const dragExhibit = <Choice extends string, ResultLabel extends string>(
     resultLine: async (label: ResultLabel): Promise<HTMLElement | null> =>
       labeledLines.ifShown(await exhibitRegion(), label),
     eventsSent: (): Promise<HTMLElement> => paragraphStarting('Events the browser sent'),
-    marksInTheScript: async (): Promise<HTMLElement[]> =>
+    marksInScript: async (): Promise<HTMLElement[]> =>
       exhibitSamples.marksIn(exhibitSamples.script(await exhibitRegion())),
     workingCode: async (): Promise<(string | null)[][]> => listings.workingCode(await exhibitRegion()),
     listingsRead: async (): Promise<string[]> => listings.readingOrder(await exhibitRegion()),

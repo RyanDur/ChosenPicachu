@@ -35,7 +35,7 @@ export const gameChat = {
   field,
   fieldIfAny,
   log,
-  goesToTheLog: async (): Promise<void> => userEvent.click(await log()),
+  goesToLog: async (): Promise<void> => userEvent.click(await log()),
   heading: async (): Promise<HTMLElement> => within(await card()).findByRole('heading', {name: 'Chat'}),
   send,
   types,

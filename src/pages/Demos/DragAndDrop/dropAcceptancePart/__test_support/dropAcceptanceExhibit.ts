@@ -11,5 +11,5 @@ const {resultLine, ...exhibit} = dragExhibit<'refuse the drop' | 'accept the dro
 export const dropAcceptanceExhibit = {
   ...exhibit,
   dropHandler: () => resultLine('The drop handler:'),
-  onAnIPhone: () => resultLine('On an iPhone:')
+  iPhoneResult: () => resultLine('On an iPhone:')
 };

@@ -5,7 +5,7 @@ const hold = (): void => {
   vi.useFakeTimers({toFake: ['setTimeout', 'clearTimeout'], shouldAdvanceTime: true});
 };
 
-const holdWithTheDate = (): void => {
+const holdWithDate = (): void => {
   vi.useFakeTimers({toFake: ['setTimeout', 'clearTimeout', 'Date'], shouldAdvanceTime: true});
 };
 
@@ -25,4 +25,4 @@ const passesBeforeAnyTimer = (milliseconds: number): void => {
   vi.setSystemTime(Date.now() + milliseconds);
 };
 
-export const heldClock = {hold, holdWithTheDate, moves, passesBeforeAnyTimer};
+export const heldClock = {hold, holdWithDate, moves, passesBeforeAnyTimer};

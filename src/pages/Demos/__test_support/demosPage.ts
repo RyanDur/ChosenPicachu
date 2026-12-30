@@ -20,12 +20,12 @@ const openingIfAny = (): HTMLElement | undefined => {
     .find(paragraph => tabs.compareDocumentPosition(paragraph) === Node.DOCUMENT_POSITION_PRECEDING);
 };
 
-const linksInTheWordsOf = (holder: HTMLElement): HTMLElement[] => {
+const linksInWordsOf = (holder: HTMLElement): HTMLElement[] => {
   const wayfinding = within(holder).queryAllByRole('navigation').flatMap(nav => within(nav).queryAllByRole('link'));
   return within(holder).queryAllByRole('link').filter(link => not(wayfinding.includes(link)));
 };
 
-const linksToTabsIn = (holder: HTMLElement): string[][] => toTabs(linksInTheWordsOf(holder));
+const linksToTabsIn = (holder: HTMLElement): string[][] => toTabs(linksInWordsOf(holder));
 
 const pageAndPlaceOf = (link: HTMLElement): string => {
   const {pathname, hash} = addressOf(link);
@@ -39,7 +39,7 @@ const toPage = (links: HTMLElement[], address: string): string[][] => links
 const linksToPageIn = (holder: HTMLElement, address: string): string[][] =>
   toPage(within(holder).getAllByRole('link'), address);
 
-const linksOffTheRail = (): HTMLElement[] => {
+const linksOffRail = (): HTMLElement[] => {
   const rail = screen.getByRole('region', {name: 'pages and feedback'});
   return screen.getAllByRole('link').filter(link => not(rail.contains(link)));
 };
@@ -67,12 +67,12 @@ export const demosPage = {
   entriesLinking: (name: RegExp): HTMLElement[] => screen.getAllByRole('listitem')
     .filter(entry => is(within(entry).queryByRole('link', {name}))),
   wholePage: (): HTMLElement => screen.getByRole('main'),
-  openingAboveTheTabs: (): HTMLElement => maybe(openingIfAny()).either(opening => opening, () => {
+  openingAboveTabs: (): HTMLElement => maybe(openingIfAny()).either(opening => opening, () => {
     throw new Error('No paragraph stands above the demos tabs');
   }),
   linksToTabsIn,
   linksToPageIn,
-  linksToPage: (address: string): string[][] => toPage(linksOffTheRail(), address),
-  linksToTabs: (): string[][] => toTabs(linksOffTheRail()),
+  linksToPage: (address: string): string[][] => toPage(linksOffRail(), address),
+  linksToTabs: (): string[][] => toTabs(linksOffRail()),
   urlSearch: (): HTMLElement => screen.getByRole('status', {name: 'url search'})
 };

@@ -10,7 +10,7 @@ export const demoTabs = {
     .map(tab => [tab.textContent, computeAccessibleDescription(tab)]),
   current: async (): Promise<string[]> =>
     within(await demosNav.bar()).getAllByRole('link', {current: 'page'}).map(tab => tab.textContent),
-  currentButNotThePage: async (): Promise<string[]> =>
+  currentButNotPage: async (): Promise<string[]> =>
     within(await demosNav.bar()).getAllByRole('link', {current: true}).map(tab => tab.textContent),
   headingRepeatingItsName: async (name: string): Promise<HTMLElement | null> =>
     within(await screen.findByRole('region', {name})).queryByRole('heading', {name}),

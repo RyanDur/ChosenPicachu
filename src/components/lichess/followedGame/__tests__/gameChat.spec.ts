@@ -45,7 +45,7 @@ describe('what was said before the page opened', () => {
   test('should be missing because it cannot be read when Lichess answers with a page', async () => {
     const chat = lichessChat.askedAt(lichess);
     const read = reads();
-    await chat.answersWithAPage(1);
+    await chat.answersWithPage(1);
 
     expect((await read).either((): unknown => 'read', why => why)).toBe('unreadable');
   });

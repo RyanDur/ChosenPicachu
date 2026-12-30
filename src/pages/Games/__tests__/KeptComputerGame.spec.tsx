@@ -41,12 +41,12 @@ const opensWith = (game: KeptGame, at: string, ...others: readonly KeptGame[]): 
   signIn.gamesAt(at, signIn.asItIs, browser);
 };
 
-const opensTheDashboardWith = (game: KeptGame, ...others: readonly KeptGame[]): void =>
+const opensDashboardWith = (game: KeptGame, ...others: readonly KeptGame[]): void =>
   opensWith(game, Paths.games, ...others);
 
 const boardOf = (game: KeptGame): string => `${Paths.games}?games-board=${game.id}#chess-game`;
 
-const opensTheDashboardAfterTheBoardOf = (game: KeptGame) => {
+const opensDashboardAfterBoardOf = (game: KeptGame) => {
   const streams = lichessGame.streamsAt(environment.lichessDomain);
   const browser = signIn.siteBrowser();
   keptGames.writeTo(browser.tab(), game);
@@ -60,7 +60,7 @@ const opensTheDashboardAfterTheBoardOf = (game: KeptGame) => {
   };
 };
 
-const opensTheBoardWith = (game: KeptGame) => {
+const opensBoardWith = (game: KeptGame) => {
   const streams = lichessGame.streamsAt(environment.lichessDomain);
   opensWith(game, boardOf(game));
   return streams;
@@ -68,56 +68,56 @@ const opensTheBoardWith = (game: KeptGame) => {
 
 describe('a kept game against the computer', () => {
   test('should be named for the player and the computer', async () => {
-    opensTheDashboardWith(asWhite);
+    opensDashboardWith(asWhite);
 
     await chessDashboard.boardsHeading();
     expect(await chessDashboard.headings()).toContain('You against the computer');
   });
 
   test('should be tagged with the computer’s level and the color played', async () => {
-    opensTheDashboardWith({...asWhite, opponent: {type: 'computer', level: 6}, side: 'black'});
+    opensDashboardWith({...asWhite, opponent: {type: 'computer', level: 6}, side: 'black'});
 
-    expect(await chessDashboard.tagsOfTheFirst('Your boards')).toEqual(['computer, level 6', 'black', 'no clock']);
+    expect(await chessDashboard.tagsOfFirst('Your boards')).toEqual(['computer, level 6', 'black', 'no clock']);
   });
 
   test('should say it is the player’s move', async () => {
-    opensTheDashboardWith(asWhite);
+    opensDashboardWith(asWhite);
 
     expect(await chessDashboard.says('Your move')).toBeVisible();
   });
 
   test('should say it is the computer’s move', async () => {
-    opensTheDashboardWith({...asWhite, side: 'black'});
+    opensDashboardWith({...asWhite, side: 'black'});
 
     expect(await chessDashboard.says('Computer to move')).toBeVisible();
   });
 
   test('should say how it ended', async () => {
-    opensTheDashboardWith({...asWhite, ending: {type: 'resigned', side: 'white'}});
+    opensDashboardWith({...asWhite, ending: {type: 'resigned', side: 'white'}});
 
     expect(await chessDashboard.says('You resigned. The computer wins.')).toBeVisible();
   });
 
   test('should say who won when its last move gave checkmate and no ending was kept', async () => {
-    opensTheDashboardWith(matedWithNoEndingKept);
+    opensDashboardWith(matedWithNoEndingKept);
 
     expect(await chessDashboard.says('Checkmate. The computer wins.')).toBeVisible();
   });
 
   test('should be a draw when its last move left no move and no ending was kept', async () => {
-    opensTheDashboardWith(stalematedWithNoEndingKept);
+    opensDashboardWith(stalematedWithNoEndingKept);
 
     expect(await chessDashboard.says('Stalemate. The game is a draw.')).toBeVisible();
   });
 
   test('should say whose move it is when only this site’s rules would end it', async () => {
-    opensTheDashboardWith(samePositionFiveTimes);
+    opensDashboardWith(samePositionFiveTimes);
 
     expect(await chessDashboard.says('Your move')).toBeVisible();
   });
 
   test('should come after the games still going when it ended in checkmate and no ending was kept', async () => {
-    opensTheDashboardWith({...matedWithNoEndingKept, lastPlayed: 2}, {...asWhite, id: 'aStillOn', lastPlayed: 1});
+    opensDashboardWith({...matedWithNoEndingKept, lastPlayed: 2}, {...asWhite, id: 'aStillOn', lastPlayed: 1});
 
     const [first, second] = await chessDashboard.cards('Your boards');
 
@@ -126,16 +126,16 @@ describe('a kept game against the computer', () => {
   });
 
   test('should be removed from this browser only, and say so', async () => {
-    opensTheDashboardWith(asWhite);
+    opensDashboardWith(asWhite);
 
     await removalQuestion.asksAbout(0, 'Your boards');
 
-    expect(await removalQuestion.shownForAComputerGame()).toBeVisible();
+    expect(await removalQuestion.computerGameQuestion()).toBeVisible();
   });
 
   test('should be kept again when the player opens it after removing it', async () => {
-    const {streams, movesKept} = opensTheDashboardAfterTheBoardOf(asWhite);
-    await removalQuestion.removesTheComputerGame();
+    const {streams, movesKept} = opensDashboardAfterBoardOf(asWhite);
+    await removalQuestion.removesComputerGame();
     await waitFor(() => expect(movesKept()).toEqual([]));
 
     await appAddress.back();
@@ -145,7 +145,7 @@ describe('a kept game against the computer', () => {
   });
 
   test('should be kept again when the player opens it after another tab removed it', async () => {
-    const {streams, otherTab, movesKept} = opensTheDashboardAfterTheBoardOf(asWhite);
+    const {streams, otherTab, movesKept} = opensDashboardAfterBoardOf(asWhite);
     await chessDashboard.cards('Your boards');
     keptGames.removeFrom(otherTab, asWhite.id);
     await waitFor(() => expect(chessDashboard.hasNoBoards()).toBe(true));
@@ -159,25 +159,25 @@ describe('a kept game against the computer', () => {
 
 describe('the board of a game against the computer', () => {
   test('should name the computer, then the player, each with their color', async () => {
-    opensTheBoardWith(asWhite);
+    opensBoardWith(asWhite);
 
     expect(await chessGame.sidesRead()).toEqual(['Computer black', 'Ryan_D white to move']);
   });
 
   test('should say it is the player’s move, and the color they play', async () => {
-    opensTheBoardWith(asWhite);
+    opensBoardWith(asWhite);
 
     expect(await chessGame.resultSaid('Your move. You play white.')).toBeVisible();
   });
 
   test('should say it is the computer’s move', async () => {
-    opensTheBoardWith({...asWhite, side: 'black'});
+    opensBoardWith({...asWhite, side: 'black'});
 
     expect(await chessGame.resultSaid('Computer to move. You play black.')).toBeVisible();
   });
 
   test('should say the player is in check', async () => {
-    opensTheBoardWith({...asWhite, moves: [
+    opensBoardWith({...asWhite, moves: [
       {from: 'f2', to: 'f3'}, {from: 'e7', to: 'e5'}, {from: 'a2', to: 'a3'}, {from: 'd8', to: 'h4'}
     ]});
 
@@ -185,13 +185,13 @@ describe('the board of a game against the computer', () => {
   });
 
   test('should say who won before Lichess answers when it ended in checkmate and no ending was kept', async () => {
-    opensTheBoardWith(matedWithNoEndingKept);
+    opensBoardWith(matedWithNoEndingKept);
 
     expect(await chessGame.resultSaid('Checkmate. The computer wins.')).toBeVisible();
   });
 
   test('should go on until Lichess says it is a draw when only this site’s rules would end it', async () => {
-    const streams = opensTheBoardWith(samePositionFiveTimes);
+    const streams = opensBoardWith(samePositionFiveTimes);
     expect(await chessGame.resultSaid('Your move. You play white.')).toBeVisible();
 
     (await streams.live()).sends(lichessGame.full(samePositionFiveTimesOnLichess, {status: 'draw'}));
@@ -201,7 +201,7 @@ describe('the board of a game against the computer', () => {
 
   test('should let the player move when Lichess says it goes on and only this site’s rules would end it', async () => {
     const sending = lichessGame.movesAt(environment.lichessDomain);
-    const streams = opensTheBoardWith(samePositionFiveTimes);
+    const streams = opensBoardWith(samePositionFiveTimes);
 
     (await streams.live()).sends(lichessGame.full(samePositionFiveTimesOnLichess));
     await waitFor(async () => expect(await chessGame.found()).toHaveAccessibleDescription(/Enter picks up a piece/));
@@ -212,7 +212,7 @@ describe('the board of a game against the computer', () => {
 
   test('should go on when its board ended in checkmate and Lichess sends other moves and says it goes on', async () => {
     const sending = lichessGame.movesAt(environment.lichessDomain);
-    const streams = opensTheBoardWith(matedWithNoEndingKept);
+    const streams = opensBoardWith(matedWithNoEndingKept);
     expect(await chessGame.resultSaid('Checkmate. The computer wins.')).toBeVisible();
 
     (await streams.live()).sends(lichessGame.full(samePositionFiveTimesOnLichess));
@@ -223,13 +223,13 @@ describe('the board of a game against the computer', () => {
   });
 
   test('should tell a screen reader whose move it is', async () => {
-    opensTheBoardWith(asWhite);
+    opensBoardWith(asWhite);
 
     expect(await chessGame.heard()).toBe('Your move.');
   });
 
   test('should leave a piece where it is when the player presses it on the computer’s move', async () => {
-    const streams = opensTheBoardWith({...asWhite, side: 'black'});
+    const streams = opensBoardWith({...asWhite, side: 'black'});
     (await streams.live()).sends(lichessGame.full('e2e4 e7e5 g1f3 b8c6', {side: 'black'}));
     await waitFor(async () => expect(await chessGame.nameOf('c6')).toBe('c6, black knight'));
 
@@ -239,13 +239,13 @@ describe('the board of a game against the computer', () => {
   });
 
   test('should offer resigning and the way back to the dashboard from its menu', async () => {
-    opensTheBoardWith(asWhite);
+    opensBoardWith(asWhite);
 
     expect(await chessGame.menuOffers()).toEqual(['Resign', 'Back to the dashboard']);
   });
 
   test('should offer no claim of a draw when a position comes up a third time', async () => {
-    opensTheBoardWith({...asWhite, moves: [
+    opensBoardWith({...asWhite, moves: [
       {from: 'g1', to: 'f3'}, {from: 'g8', to: 'f6'}, {from: 'f3', to: 'g1'}, {from: 'f6', to: 'g8'},
       {from: 'g1', to: 'f3'}, {from: 'g8', to: 'f6'}, {from: 'f3', to: 'g1'}, {from: 'f6', to: 'g8'}
     ]});

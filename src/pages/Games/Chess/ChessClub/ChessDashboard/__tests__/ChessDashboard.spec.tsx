@@ -123,13 +123,13 @@ describe('the chess dashboard', () => {
   test('should describe the link back to a game by whose move it is and how many were played', async () => {
     open(tabHolding(oneMoveGame));
 
-    expect(await chessDashboard.linkOfTheFirst()).toHaveAccessibleDescription('Black to move 1 move played.');
+    expect(await chessDashboard.linkOfFirst()).toHaveAccessibleDescription('Black to move 1 move played.');
   });
 
   test('should describe the link to a finished game by how it ended and how many moves were played', async () => {
     open(tabHolding({...oneMoveGame, ending: {type: 'resigned', side: 'black'}}));
 
-    expect(await chessDashboard.linkOfTheFirst())
+    expect(await chessDashboard.linkOfFirst())
       .toHaveAccessibleDescription('Black resigned. White wins. 1 move played.');
   });
 
@@ -142,13 +142,13 @@ describe('the chess dashboard', () => {
   test('should tag a game played at this screen as local', async () => {
     open(tabHolding(oneMoveGame));
 
-    expect(await chessDashboard.tagsOfTheFirst()).toEqual(['local', 'no clock']);
+    expect(await chessDashboard.tagsOfFirst()).toEqual(['local', 'no clock']);
   });
 
   test('should open a finished game to look at, with no piece to pick up', async () => {
     open(tabHolding({...oneMoveGame, ending: {type: 'resigned', side: 'black'}}));
 
-    await chessDashboard.replaysTheFirst();
+    await chessDashboard.replaysFirst();
     await chessGame.press('e4');
 
     expect(await chessGame.nameOf('e4')).toBe('e4, white pawn');
@@ -157,7 +157,7 @@ describe('the chess dashboard', () => {
   test('should bring the players back to a game as it stood', async () => {
     open(tabHolding(oneMoveGame));
 
-    await chessDashboard.continuesTheFirst();
+    await chessDashboard.continuesFirst();
 
     expect(await chessGame.squareNames()).toContain('e4, white pawn');
     expect(await chessGame.turnSaid()).toBe('Black to move');

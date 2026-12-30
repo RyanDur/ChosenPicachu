@@ -11,7 +11,7 @@ type Line = Record<string, unknown>;
 const computer = {aiLevel: 3};
 const person = {id: 'iris_mori', name: 'iris_mori', title: null, rating: 1498};
 // Lichess sends no id and no name for a player without an account
-const someoneWithoutAnAccount = {rating: 1500};
+const anonymousOpponent = {rating: 1500};
 const player = {id: 'ryan_d', name: 'Ryan_D', title: null, rating: 1500};
 
 const state = (moves: string, status = 'started', winner?: 'white' | 'black'): Line => ({
@@ -27,7 +27,7 @@ const offersDraw = (moves: string, side: 'white' | 'black', status = 'started'):
 const sideNamed = {white: 'White', black: 'Black'};
 
 // Lichess says a draw was declined only in the game's chat, always in English
-const declinesTheDraw = (side: 'white' | 'black'): Line =>
+const declinesDraw = (side: 'white' | 'black'): Line =>
   ({type: 'chatLine', room: 'player', username: 'lichess', text: `${sideNamed[side]} declines draw`});
 
 export type GameFields = {
@@ -92,6 +92,6 @@ const drawAnswersAt = (lichess: string) => heldAnswers.at(`${lichess}/api/board/
 const linesAt = (lichess: string) => heldAnswers.toFormsAt(`${lichess}/api/board/game/:id/chat`, 'text');
 
 export const lichessGame = {
-  person, someoneWithoutAnAccount, movesAt, resignationsAt, drawAnswersAt, linesAt, state, offersDraw, declinesTheDraw,
+  person, anonymousOpponent, movesAt, resignationsAt, drawAnswersAt, linesAt, state, offersDraw, declinesDraw,
   timesSent, full, streamsAt, answersWith, refuses
 };

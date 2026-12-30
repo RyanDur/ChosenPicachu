@@ -5,7 +5,7 @@ import {chartPageAt, demosPage, demosAt} from '@pages/Demos/__test_support';
 import {listings} from '@pages/Demos/tutorial/__test_support';
 import {tablesTab} from '@pages/Demos/Tables/__test_support';
 
-const movingAColumn = 'Move a column';
+const columnMoveTitle = 'Move a column';
 const onGitHub = 'https://github.com/RyanDur/ChosenPicachu/blob/main/src';
 const htmlListing = 'HTML · under each piece, what it means and when it changes';
 
@@ -15,7 +15,7 @@ describe('the code of the part Move a column', () => {
 
     await tablesTab.place();
 
-    expect(listings.headings(demosPage.part(movingAColumn))).toContain(htmlListing);
+    expect(listings.headings(demosPage.part(columnMoveTitle))).toContain(htmlListing);
   });
 
   test('takes the React reader from Maybe to the charts’ open a socket part, where it is taught', async () => {
@@ -56,7 +56,7 @@ describe('the code of the part Move a column', () => {
 
     await tablesTab.place();
 
-    expect(listings.headings(demosPage.part(movingAColumn))).not.toContain(htmlListing);
+    expect(listings.headings(demosPage.part(columnMoveTitle))).not.toContain(htmlListing);
   });
 
   test('links the React build’s working code to its files on GitHub', async () => {
@@ -64,7 +64,7 @@ describe('the code of the part Move a column', () => {
 
     await tablesTab.place();
 
-    expect(listings.workingCode(demosPage.part(movingAColumn))).toEqual([
+    expect(listings.workingCode(demosPage.part(columnMoveTitle))).toEqual([
       ['DragSortableTable/model/arrangements.ts', `${onGitHub}/components/DragSortableTable/model/arrangements.ts`],
       ['components/market/marketReads.ts', `${onGitHub}/components/market/marketReads.ts`],
       ['DragSortableTable/model/pointerLift.ts', `${onGitHub}/components/DragSortableTable/model/pointerLift.ts`],
@@ -106,7 +106,7 @@ describe('the code of the part Move a column', () => {
 
     await tablesTab.place();
 
-    expect(listings.workingCode(demosPage.part(movingAColumn))).toEqual([
+    expect(listings.workingCode(demosPage.part(columnMoveTitle))).toEqual([
       ['DragSortableTable/model/arrangements.ts', `${onGitHub}/components/DragSortableTable/model/arrangements.ts`],
       ['components/market/marketReads.ts', `${onGitHub}/components/market/marketReads.ts`],
       ['DragSortableTable/model/pointerLift.ts', `${onGitHub}/components/DragSortableTable/model/pointerLift.ts`],

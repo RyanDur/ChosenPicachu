@@ -14,7 +14,7 @@ describe('the charts parts list', () => {
   test('should list the five parts in order', async () => {
     const feed = await standInFeed.listens();
     render(<TestApp at={demosAt('charts')} feed={feed}/>);
-    await standInFeed.waitsForASubscriber(feed);
+    await standInFeed.waitsForSubscriber(feed);
 
     const panel = await partsPanel.find();
 
@@ -26,7 +26,7 @@ describe('the charts parts list', () => {
   test('should take the reader to the open a socket part', async () => {
     const feed = await standInFeed.listens();
     render(<TestApp at={demosAt('charts')} feed={feed}/>);
-    await standInFeed.waitsForASubscriber(feed);
+    await standInFeed.waitsForSubscriber(feed);
 
     await partsPanel.follow('Open a socket');
 
@@ -37,7 +37,7 @@ describe('the charts parts list', () => {
   test('should come after the size line, and before the opening', async () => {
     const feed = await standInFeed.listens();
     render(<TestApp at={demosAt('charts')} feed={feed}/>);
-    await standInFeed.waitsForASubscriber(feed);
+    await standInFeed.waitsForSubscriber(feed);
 
     const panel = await partsPanel.list();
 
@@ -47,7 +47,7 @@ describe('the charts parts list', () => {
   test('should count its five parts alone on its tab, with no time', async () => {
     const feed = await standInFeed.listens();
     render(<TestApp at={demosAt('charts')} feed={feed}/>);
-    await standInFeed.waitsForASubscriber(feed);
+    await standInFeed.waitsForSubscriber(feed);
 
     expect(await demosPage.findSays('Five parts')).toBeInTheDocument();
   });
@@ -55,7 +55,7 @@ describe('the charts parts list', () => {
   test('should give the workspace its name, with no time beside it', async () => {
     const feed = await standInFeed.listens();
     render(<TestApp at={demosAt('charts')} feed={feed}/>);
-    await standInFeed.waitsForASubscriber(feed);
+    await standInFeed.waitsForSubscriber(feed);
 
     const entry = partsPanel.entryOf(await partsPanel.find(), 'The workspace');
 
@@ -66,7 +66,7 @@ describe('the charts parts list', () => {
   test('should say under the buckets part what it is about', async () => {
     const feed = await standInFeed.listens();
     render(<TestApp at={demosAt('charts')} feed={feed}/>);
-    await standInFeed.waitsForASubscriber(feed);
+    await standInFeed.waitsForSubscriber(feed);
 
     const entry = partsPanel.entryOf(await partsPanel.find(), 'Group trades into buckets, and let the script set the numbers');
 

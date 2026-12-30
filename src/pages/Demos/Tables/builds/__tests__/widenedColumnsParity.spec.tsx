@@ -33,7 +33,7 @@ describe('the two worlds of part 9 deal the same table', () => {
 
     const frameFeed = await standInFeed.listens();
     vanillaFrame.standAs(widenedColumnsHtml, orderingBoot.into, {feed: frameFeed});
-    await standInFeed.waitsForASubscriber(frameFeed);
+    await standInFeed.waitsForSubscriber(frameFeed);
     standInFeed.broadcast(frameFeed, [first]);
     await waitFor(() => expect(vanillaFrame.cell('this minute', 'trades')).toHaveTextContent('1'));
     standInFeed.broadcast(frameFeed, [second]);

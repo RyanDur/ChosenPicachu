@@ -41,7 +41,7 @@ export const tradeHistoryPart = {
     within(await exhibit()).getByRole('radio', {name: written}),
   wayRow: async (way: 'With AsyncResult' | 'With TypeScript alone'): Promise<HTMLElement> =>
     within(await exhibit()).getByRole('row', {name: new RegExp(`^${way} `)}),
-  bringTheNextMessage: async (times = 1): Promise<void> => connectionChoice.bringTheNextMessage(await exhibit(), times),
+  bringNextMessage: async (times = 1): Promise<void> => connectionChoice.bringNextMessage(await exhibit(), times),
   wait: (milliseconds: number): Promise<void> => heldClock.moves(milliseconds),
   workingCode: async (): Promise<(string | null)[][]> => listings.workingCode(await exhibit()),
   periodListing,

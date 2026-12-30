@@ -150,6 +150,6 @@ describe('the measured height, on its own page', () => {
   test('should keep Accordions as the current tab on the measured height’s page', async () => {
     render(<TestApp at={demosAt(measuredHeight)}/>);
 
-    expect(await demoTabs.currentButNotThePage()).toEqual(['Accordions']);
+    expect(await demoTabs.currentButNotPage()).toEqual(['Accordions']);
   });
 });

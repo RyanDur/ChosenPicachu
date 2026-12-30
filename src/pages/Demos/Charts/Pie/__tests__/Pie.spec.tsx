@@ -66,7 +66,7 @@ describe('the pie', () => {
   test('the card cuts the session into a bought and a sold wedge, and says each share', async () => {
     const feed = await standInFeed.listens();
     render(<TestApp at="/" feed={feed}><LiveMarket><Pie/></LiveMarket></TestApp>);
-    await standInFeed.waitsForASubscriber(feed);
+    await standInFeed.waitsForSubscriber(feed);
 
     standInFeed.broadcast(feed, [feedFrames.trade(65001, now, '3', 'bought'), feedFrames.trade(65002, now, '1', 'sold')]);
 
@@ -76,7 +76,7 @@ describe('the pie', () => {
   test('the card says it counts up to the last 1,500 trades', async () => {
     const feed = await standInFeed.listens();
     render(<TestApp at="/" feed={feed}><LiveMarket><Pie/></LiveMarket></TestApp>);
-    await standInFeed.waitsForASubscriber(feed);
+    await standInFeed.waitsForSubscriber(feed);
 
     standInFeed.broadcast(feed, [feedFrames.trade(65001, now, '3', 'bought')]);
 
@@ -90,7 +90,7 @@ describe('the pie', () => {
   test('the card reads a one-sided session as all bought', async () => {
     const feed = await standInFeed.listens();
     render(<TestApp at="/" feed={feed}><LiveMarket><Pie/></LiveMarket></TestApp>);
-    await standInFeed.waitsForASubscriber(feed);
+    await standInFeed.waitsForSubscriber(feed);
 
     standInFeed.broadcast(feed, [feedFrames.trade(65001, now, '2', 'bought')]);
 
@@ -102,7 +102,7 @@ describe('the pie', () => {
   test('an empty stream leaves the card waiting, not broken', async () => {
     const feed = await standInFeed.listens();
     render(<TestApp at="/" feed={feed}><LiveMarket><Pie/></LiveMarket></TestApp>);
-    await standInFeed.waitsForASubscriber(feed);
+    await standInFeed.waitsForSubscriber(feed);
 
     const card = chartDesk.chart('Pie');
     expect(card).not.toHaveTextContent('%');

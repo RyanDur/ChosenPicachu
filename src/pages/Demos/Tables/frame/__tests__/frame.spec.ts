@@ -26,7 +26,7 @@ describe('the frame table', () => {
   });
 
   it('should refuse to stand a table whose header names no column, rather than seat its cells a column off', () => {
-    expect(() => vanillaFrame.standWithAHeaderUnnamed('trades')).toThrow('a sortable table’s header names no column');
+    expect(() => vanillaFrame.standWithHeaderUnnamed('trades')).toThrow('a sortable table’s header names no column');
   });
 
   it('should move a row one seat per press after its own grip has been reseated', async () => {
@@ -59,7 +59,7 @@ describe('the frame table', () => {
   });
 
   it('should sort by a menu button’s value when its words say something else', async () => {
-    vanillaFrame.standWithASortChoiceWorded('buys', 'descending', 'most first');
+    vanillaFrame.standWithSortChoiceWorded('buys', 'descending', 'most first');
 
     await vanillaFrame.chooseWorded('buys', 'most first');
 
@@ -122,7 +122,7 @@ describe('the frame table', () => {
   it('trades fold into the lookbacks', async () => {
     const feed = await standInFeed.listens();
     vanillaFrame.stand({feed});
-    await standInFeed.waitsForASubscriber(feed);
+    await standInFeed.waitsForSubscriber(feed);
 
     standInFeed.broadcast(feed, [feedFrames.trade(100), feedFrames.trade(101, 1700000000000 - 120000)]);
 
@@ -133,7 +133,7 @@ describe('the frame table', () => {
   it('a number a trade moves is marked', async () => {
     const feed = await standInFeed.listens();
     vanillaFrame.stand({feed});
-    await standInFeed.waitsForASubscriber(feed);
+    await standInFeed.waitsForSubscriber(feed);
     standInFeed.broadcast(feed, [feedFrames.trade(100)]);
     await waitFor(() => expect(vanillaFrame.cell('this minute', 'trades')).toHaveTextContent('1'));
 
@@ -145,7 +145,7 @@ describe('the frame table', () => {
   it('a mark clears from a number the next trade leaves as it is', async () => {
     const feed = await standInFeed.listens();
     vanillaFrame.stand({feed});
-    await standInFeed.waitsForASubscriber(feed);
+    await standInFeed.waitsForSubscriber(feed);
     standInFeed.broadcast(feed, [feedFrames.trade(100, 1700000000000, '0.01', 'bought')]);
     await waitFor(() => expect(vanillaFrame.cell('this minute', 'trades')).toHaveTextContent('1'));
     standInFeed.broadcast(feed, [feedFrames.trade(101, 1700000001000, '0.01', 'sold')]);
@@ -203,7 +203,7 @@ describe('the frame table', () => {
   it('the fold finds its columns after they move', async () => {
     const feed = await standInFeed.listens();
     vanillaFrame.stand({feed});
-    await standInFeed.waitsForASubscriber(feed);
+    await standInFeed.waitsForSubscriber(feed);
     await vanillaFrame.moveColumnByKey('trades', '{ArrowRight}');
 
     standInFeed.broadcast(feed, [feedFrames.trade(100, 1700000000000, '0.01', 'sold')]);
@@ -284,7 +284,7 @@ describe('the frame table', () => {
   it('the sort stands while trades land', async () => {
     const feed = await standInFeed.listens();
     vanillaFrame.stand({feed});
-    await standInFeed.waitsForASubscriber(feed);
+    await standInFeed.waitsForSubscriber(feed);
     await vanillaFrame.choose('trades', 'descending');
 
     standInFeed.broadcast(feed, [feedFrames.trade(100), feedFrames.trade(101, 1700000000000 - 120000)]);
@@ -326,7 +326,7 @@ describe('a press of the mouse in the frame table', () => {
   it('on a column’s sort button picks up no column, so the last move’s report stands', async () => {
     const feed = await standInFeed.listens();
     vanillaFrame.stand({feed});
-    await standInFeed.waitsForASubscriber(feed);
+    await standInFeed.waitsForSubscriber(feed);
     await vanillaFrame.moveColumnByKey('trades', '{ArrowRight}');
 
     await vanillaFrame.pressSortToggle('buys');
@@ -339,7 +339,7 @@ describe('a press of the mouse in the frame table', () => {
   it('on a choice in the sort menu picks up no column, so the last move’s report stands', async () => {
     const feed = await standInFeed.listens();
     vanillaFrame.stand({feed});
-    await standInFeed.waitsForASubscriber(feed);
+    await standInFeed.waitsForSubscriber(feed);
     await vanillaFrame.moveColumnByKey('trades', '{ArrowRight}');
 
     await vanillaFrame.pressSortChoice('buys', 'descending');
@@ -366,7 +366,7 @@ describe('the rows the reader arranged in the frame table', () => {
   const standTraded = async (): Promise<Feed> => {
     const feed = await standInFeed.listens();
     vanillaFrame.stand({feed});
-    await standInFeed.waitsForASubscriber(feed);
+    await standInFeed.waitsForSubscriber(feed);
     standInFeed.broadcast(feed, [feedFrames.trade(100, now, '0.25'), feedFrames.trade(101, now - 1800000, '0.10')]);
     await waitFor(() => expect(vanillaFrame.numberIn('this hour', 'trades')).toBe('2'));
     return feed;

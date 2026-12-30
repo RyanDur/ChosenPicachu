@@ -11,7 +11,7 @@ const numbersIn = (holder: HTMLElement): string[] =>
 
 const sampleOriginNote = 'Written for this page, not taken from the site’s code.';
 
-const isAListing = (figure: HTMLElement): boolean =>
+const isListing = (figure: HTMLElement): boolean =>
   not(within(figure).queryAllByRole('figure').length) && is(within(figure).queryAllByRole('code').length);
 
 const inReadingOrder = (first: HTMLElement, second: HTMLElement): number =>
@@ -23,11 +23,11 @@ const readAs = (element: HTMLElement): string => {
 };
 
 const listingsAndSentences = (holder: HTMLElement): HTMLElement[] =>
-  [...within(holder).queryAllByRole('figure').filter(isAListing), ...within(holder).queryAllByText(sampleOriginNote)];
+  [...within(holder).queryAllByRole('figure').filter(isListing), ...within(holder).queryAllByText(sampleOriginNote)];
 
 const read = (items: HTMLElement[]): string[] => [...items].sort(inReadingOrder).map(readAs);
 
-const keepsTheRule = (exhibitRead: string[]): boolean => {
+const keepsRule = (exhibitRead: string[]): boolean => {
   const lastWritten = exhibitRead.lastIndexOf('a listing');
   const said = exhibitRead.filter(item => item === 'Written for this page').length;
   return lastWritten < 0
@@ -40,12 +40,12 @@ const innermost = (holders: HTMLElement[], item: HTMLElement): HTMLElement | und
   return around[around.length - 1];
 };
 
-const exhibitsBreakingTheRuleIn = (page: HTMLElement): string[][] => {
+const exhibitsBreakingRuleIn = (page: HTMLElement): string[][] => {
   const holders = [page, ...within(page).queryAllByRole('region')];
   const items = listingsAndSentences(page);
   return holders
     .map(holder => [computeAccessibleName(holder), ...read(items.filter(item => innermost(holders, item) === holder))])
-    .filter(([, ...exhibitRead]) => has(exhibitRead) && not(keepsTheRule(exhibitRead)));
+    .filter(([, ...exhibitRead]) => has(exhibitRead) && not(keepsRule(exhibitRead)));
 };
 
 export const listings = {
@@ -82,8 +82,8 @@ export const listings = {
     within(within(holder).getByText(/^The working code on the site:/)).getAllByRole('link')
       .map(link => [link.textContent, link.getAttribute('href')]),
   readingOrder: (holder: HTMLElement): string[] => read(listingsAndSentences(holder)),
-  exhibitsBreakingTheWrittenRule: async (): Promise<string[][]> => {
+  exhibitsBreakingWrittenRule: async (): Promise<string[][]> => {
     await screen.findAllByRole('code');
-    return exhibitsBreakingTheRuleIn(document.body);
+    return exhibitsBreakingRuleIn(document.body);
   }
 };

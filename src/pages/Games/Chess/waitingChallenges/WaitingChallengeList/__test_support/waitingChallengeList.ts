@@ -47,7 +47,7 @@ const declinesSaying = async (reason: string): Promise<void> => {
 
 type Stream = {readonly sends: (line: ReturnType<typeof sentChallenges.waiting>) => void};
 
-const startsAndIsHeardByTheNextArrival = async (stream: Stream): Promise<void> => {
+const startsBeforeNextArrival = async (stream: Stream): Promise<void> => {
   stream.sends(sentChallenges.gameStarts('Xe0KZgVJ'));
   await waitFor(() => expect(areNone()).toBe(true));
   stream.sends(sentChallenges.waiting({id: 'bbbbbbbb', from: 'iris_mori'}));
@@ -56,5 +56,5 @@ const startsAndIsHeardByTheNextArrival = async (stream: Stream): Promise<void> =
 
 export const waitingChallengeList = {
   card, names, tags, board, areNone, gamesTab, said, arrival, arrivalIfAny, button, buttonNames, presses,
-  declinesSaying, startsAndIsHeardByTheNextArrival
+  declinesSaying, startsBeforeNextArrival
 };

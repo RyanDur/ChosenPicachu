@@ -41,11 +41,11 @@ export const vanillaFrame = {
   },
   stand: (stage: Stage = {}): void => standAs(tableHtml, orderingBoot.into, stage),
   standAs,
-  standWithAHeaderUnnamed: (column: string): void => standAs(tableHtml, document => {
+  standWithHeaderUnnamed: (column: string): void => standAs(tableHtml, document => {
     header(column).removeAttribute('data-column');
     orderingBoot.into(document);
   }),
-  standWithASortChoiceWorded: (column: string, choice: MenuChoice, words: string): void =>
+  standWithSortChoiceWorded: (column: string, choice: MenuChoice, words: string): void =>
     standAs(tableHtml.replace(new RegExp(`(popovertarget="sort-${column}"[^>]*value="${choice}">)${choice}`), `$1${words}`), orderingBoot.into),
   table: (): HTMLElement => screen.getByRole('table', {name: 'Live totals by lookback'}),
   controls: (): HTMLElement[] =>

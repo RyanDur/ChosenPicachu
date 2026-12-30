@@ -43,7 +43,7 @@ const keepsTyping = async (letters: string): Promise<void> => userEvent.type(awa
 const typesAt = async (caret: number, letters: string): Promise<void> =>
   userEvent.type(await field(), letters, {initialSelectionStart: caret, initialSelectionEnd: caret});
 
-const typesWhereTheCaretIs = async (letters: string): Promise<void> => {
+const typesAtCaret = async (letters: string): Promise<void> => {
   await field();
   await userEvent.keyboard(letters);
 };
@@ -68,7 +68,7 @@ export const friends = {
     within(await list()).getAllByRole('link', {name: /^Challenge /}).map(link => computeAccessibleName(link)),
   challenges: async (name: string): Promise<void> =>
     userEvent.click(within(await row(name)).getByRole('link', {name: `Challenge ${name}`})),
-  challengesInANewTab: async (name: string): Promise<void> => {
+  challengesInNewTab: async (name: string): Promise<void> => {
     const user = userEvent.setup();
     await user.keyboard('{Control>}');
     await user.click(within(await row(name)).getByRole('link', {name: `Challenge ${name}`}));
@@ -78,7 +78,7 @@ export const friends = {
   searchesFor,
   keepsTyping,
   typesAt,
-  typesWhereTheCaretIs,
+  typesAtCaret,
   goesBackWhileTyping,
   leavesSearch,
   followButton,

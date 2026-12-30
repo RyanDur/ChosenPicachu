@@ -4,11 +4,11 @@ import {tradesHeldMessage} from '../tradesHeldMessage';
 
 const deliveredBuy: TradesFacts = {held: 3, cellsChanged: 24, delivered: {tradeCount: 1, newest: {takerSide: 'buy', size: 0.2}}};
 
-const heardByThePage = (trades: TradesFacts): TradesFacts =>
+const heardByPage = (trades: TradesFacts): TradesFacts =>
   tradesHeldMessage.heard(structuredClone(tradesHeldMessage.telling(trades))).orElse(tradesFacts.noneYet);
 
 const stepSays = (trades: TradesFacts, name: string): string | undefined =>
-  tradePathSteps.of(heardByThePage(trades)).find(step => step.name === name)?.says;
+  tradePathSteps.of(heardByPage(trades)).find(step => step.name === name)?.says;
 
 describe('what the live frame tells its page, in the page’s words', () => {
   test('the path of a trade should say which trade was delivered', () => {
@@ -20,6 +20,6 @@ describe('what the live frame tells its page, in the page’s words', () => {
   });
 
   test('the line under the table should say how many trades are held and what the last write changed', () => {
-    expect(tradesFacts.said(heardByThePage(deliveredBuy))).toBe('3 trades held. The last write changed 24 of 30 cells.');
+    expect(tradesFacts.said(heardByPage(deliveredBuy))).toBe('3 trades held. The last write changed 24 of 30 cells.');
   });
 });

@@ -56,9 +56,9 @@ describe('a pawn’s move to the last row', () => {
   });
 
   test('should name what it became before the check it gives', () => {
-    const withAKing: Placement = new Map([['b7', {side: 'white', kind: 'pawn'}], ['e8', {side: 'black', kind: 'king'}]]);
+    const placementWithKing: Placement = new Map([['b7', {side: 'white', kind: 'pawn'}], ['e8', {side: 'black', kind: 'king'}]]);
 
-    expect(scoreSheet.written(withAKing, {from: 'b7', to: 'b8', becomes: 'queen'}))
+    expect(scoreSheet.written(placementWithKing, {from: 'b7', to: 'b8', becomes: 'queen'}))
       .toEqual({
         notation: 'b8=Q+',
         words: 'pawn to b8, becoming a queen, check',
@@ -181,9 +181,9 @@ describe('a move that a like piece could also make', () => {
   });
 
   test('should name the file before the x when it takes', () => {
-    const withAPawnToTake: Placement = new Map([...onOneRank, ['d1', {side: 'black', kind: 'pawn'}]]);
+    const placementWithPawnToTake: Placement = new Map([...onOneRank, ['d1', {side: 'black', kind: 'pawn'}]]);
 
-    expect(scoreSheet.written(withAPawnToTake, {from: 'a1', to: 'd1'}).notation).toBe('Raxd1');
+    expect(scoreSheet.written(placementWithPawnToTake, {from: 'a1', to: 'd1'}).notation).toBe('Raxd1');
   });
 
   test('should say in words which square the piece came from', () => {

@@ -1,7 +1,7 @@
 import {Square, squares} from '../squares';
 
-const alongTheTopRow: readonly Square[] = ['a1', 'a2', 'a3'];
-const downTheLeftColumn: readonly Square[] = ['a1', 'b1', 'c1'];
+const topRow: readonly Square[] = ['a1', 'a2', 'a3'];
+const leftColumn: readonly Square[] = ['a1', 'b1', 'c1'];
 
 describe('the squares of the board', () => {
   test('should run a to h down the board and 1 to 8 across it, white’s side at the left', () => {
@@ -25,11 +25,11 @@ describe('the squares of the board', () => {
   });
 
   test('should turn light and dark in turn along a row', () => {
-    expect(alongTheTopRow.map(squares.shadeOf)).toEqual(['dark', 'light', 'dark']);
+    expect(topRow.map(squares.shadeOf)).toEqual(['dark', 'light', 'dark']);
   });
 
   test('should turn light and dark in turn down a column', () => {
-    expect(downTheLeftColumn.map(squares.shadeOf)).toEqual(['dark', 'light', 'dark']);
+    expect(leftColumn.map(squares.shadeOf)).toEqual(['dark', 'light', 'dark']);
   });
 
   test('should step right to the next rank', () => {

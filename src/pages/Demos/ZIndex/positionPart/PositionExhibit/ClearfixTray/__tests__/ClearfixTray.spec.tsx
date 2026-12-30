@@ -57,13 +57,13 @@ describe('the clearfix tray, in where Second goes', () => {
   test('should mark another part of the sample once the reader steps on to what we have now', async () => {
     render(<TestApp at={demosAt(positionPath, '?demos-second-position=absolute&demos-clearfix=the-clearfix')}/>);
     await explanation.part(title);
-    const atTheClearfix = clearfixTray.markedWords();
+    const clearfixWords = clearfixTray.markedWords();
 
     await clearfixTray.stepsTo('4 · What we have now');
 
     const after = clearfixTray.markedWords();
     expect(after).not.toHaveLength(0);
-    expect(after).not.toEqual(atTheClearfix);
+    expect(after).not.toEqual(clearfixWords);
   });
 
   test('a tray saved with the old name for its step opens at that step, and reads with the new name', async () => {

@@ -69,7 +69,7 @@ export const artGalleryPage = {
   pageInSettings,
   moveIntoPageInSettings: (): Promise<void> => userEvent.click(pageInSettings()),
   sendPageShownInSettings: (): Promise<void> => userEvent.type(pageInSettings(), '{Enter}'),
-  leavesTheField: (): Promise<void> => userEvent.tab(),
+  leavesField: (): Promise<void> => userEvent.tab(),
   typePageInSettings: async (page: string): Promise<void> => {
     await userEvent.clear(pageInSettings());
     await userEvent.type(pageInSettings(), page);

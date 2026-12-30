@@ -96,7 +96,7 @@ describe('part one’s pile, reached from the tab', () => {
   test('should hold the card the reader raised in the tab’s pile', async () => {
     render(<TestApp at={demosAt('z-index')}/>);
     await pileExhibit.stepsTo('4 · Z-index');
-    await pileExhibit.givesAZIndexTo('Second');
+    await pileExhibit.givesZIndexTo('Second');
 
     await partsPanel.follow('Why Third is on top');
 

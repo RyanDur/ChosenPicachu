@@ -79,8 +79,8 @@ describe('removing a kept game', () => {
 
     await removalQuestion.asksAbout(0);
 
-    expect(await removalQuestion.leavesAWayInto(0)).toBe(false);
-    expect(await removalQuestion.leavesAWayInto(1)).toBe(true);
+    expect(await removalQuestion.leavesWayInto(0)).toBe(false);
+    expect(await removalQuestion.leavesWayInto(1)).toBe(true);
   });
 
   test('should ask about one game at a time', async () => {
@@ -121,7 +121,7 @@ describe('removing a kept game', () => {
   test('should remove only the game it asked about', async () => {
     const page = openWithTwoGames();
 
-    await removalQuestion.removesTheFirst();
+    await removalQuestion.removesFirst();
 
     expect(await chessDashboard.diagrams()).toEqual(['The board after 1 move']);
     expect(keptGames.readFrom(page).map(({games}) => games).orElse([])).toEqual([oneMoveGame]);
@@ -145,7 +145,7 @@ describe('removing a kept game', () => {
     const browser = openAsRyan({...oneMoveGame, owner: 'Ryan_D'});
     signIn.accessTaken();
     await removalQuestion.asksAbout(0, 'Your boards');
-    await signIn.opensTheAccount();
+    await signIn.opensAccount();
     await signIn.signsOut();
     await signIn.opener();
 
@@ -167,16 +167,16 @@ describe('removing a kept game', () => {
   test('should put the focus on the Boards heading once a game is removed', async () => {
     openWithTwoGames();
 
-    await removalQuestion.removesTheFirst();
+    await removalQuestion.removesFirst();
 
     expect(await chessDashboard.boardsHeading()).toHaveFocus();
   });
 
   test('should put the focus on the Boards heading once the last game is removed', async () => {
     openWithTwoGames();
-    await removalQuestion.removesTheFirst();
+    await removalQuestion.removesFirst();
 
-    await removalQuestion.removesTheFirst();
+    await removalQuestion.removesFirst();
 
     expect(chessDashboard.hasNoBoards()).toBe(true);
     expect(await chessDashboard.boardsHeading()).toHaveFocus();
@@ -185,7 +185,7 @@ describe('removing a kept game', () => {
   test('should say there are no games yet once the last one is removed', async () => {
     openWithOneGame();
 
-    await removalQuestion.removesTheFirst();
+    await removalQuestion.removesFirst();
 
     expect(await chessDashboard.says('None yet.')).toBeVisible();
   });
@@ -193,14 +193,14 @@ describe('removing a kept game', () => {
   test('should tell a screen reader the game is removed', async () => {
     openWithTwoGames();
 
-    await removalQuestion.removesTheFirst();
+    await removalQuestion.removesFirst();
 
     expect(chessDashboard.heard()).toEqual(['Game removed.']);
   });
 
   test('should have nothing to tell while it asks about the next game', async () => {
     openWithTwoGames();
-    await removalQuestion.removesTheFirst();
+    await removalQuestion.removesFirst();
 
     await removalQuestion.asksAbout(0);
 
@@ -213,7 +213,7 @@ describe('removing a kept game', () => {
     render(<TestApp at={`${Paths.games}?games-board=removed&games-move=1`} page={page}/>);
     expect(await chessDashboard.says('That game is not kept in this browser.')).toBeVisible();
 
-    await chessDashboard.replaysTheFirst();
+    await chessDashboard.replaysFirst();
 
     expect(await chessReplay.heading()).toBe('Moves 2 of 2');
   });
@@ -221,7 +221,7 @@ describe('removing a kept game', () => {
   test('should say so when the browser does not let the game be removed', async () => {
     openWhereNothingCanBeRemoved();
 
-    await removalQuestion.removesTheFirst();
+    await removalQuestion.removesFirst();
 
     expect(chessDashboard.heard()).toEqual([removalQuestion.refusal]);
     expect(await removalQuestion.askedOn()).toEqual([true]);
@@ -230,14 +230,14 @@ describe('removing a kept game', () => {
   test('should leave the focus where it is when the browser does not let the game be removed', async () => {
     openWhereNothingCanBeRemoved();
 
-    await removalQuestion.removesTheFirst();
+    await removalQuestion.removesFirst();
 
     expect(await removalQuestion.removeButton()).toHaveFocus();
   });
 
   test('should say it again when the browser refuses a second time', async () => {
     openWhereNothingCanBeRemoved();
-    await removalQuestion.removesTheFirst();
+    await removalQuestion.removesFirst();
     const first = removalQuestion.refusalSaid();
 
     await removalQuestion.removesIt();

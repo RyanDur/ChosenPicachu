@@ -44,17 +44,17 @@ const save = async (): Promise<HTMLElement> => within(await exhibitRegion()).get
 const dismissalOf = async (news: string): Promise<HTMLElement> =>
   within(await exhibitRegion()).getByRole('button', {name: `dismiss ${news}`});
 
-const pressesInTheWindow = async (name: string): Promise<void> =>
+const pressesInWindow = async (name: string): Promise<void> =>
   userEvent.click(within(await exhibitRegion()).getByRole('button', {name}));
 
 export const bannerPlacementExhibit = {
   find: exhibitRegion,
   place,
-  saves: (): Promise<void> => pressesInTheWindow('Save'),
-  dismissesThe: (news: string): Promise<void> => pressesInTheWindow(`dismiss ${news}`),
+  saves: (): Promise<void> => pressesInWindow('Save'),
+  dismissesBanner: (news: string): Promise<void> => pressesInWindow(`dismiss ${news}`),
   save,
   dismissalOf,
-  dismissesByKeyboardThe: async (news: string): Promise<void> => {
+  dismissesBannerByKeyboard: async (news: string): Promise<void> => {
     (await dismissalOf(news)).focus();
     await userEvent.keyboard('{Enter}');
   },
@@ -75,7 +75,7 @@ export const bannerPlacementExhibit = {
   },
   landingName: async (): Promise<string> => within(await placeGroup()).getByRole('status').textContent ?? '',
   side,
-  comesFromThe: async (named: Side): Promise<void> => userEvent.click(await side(named)),
+  choosesSide: async (named: Side): Promise<void> => userEvent.click(await side(named)),
   pressedSides: async (): Promise<string[]> => within(await comesFrom()).queryAllByRole('button', {pressed: true})
     .map(({textContent}) => textContent ?? ''),
   directions: async (): Promise<string[]> => within(await directionGroup()).getAllByRole('button')
@@ -95,6 +95,6 @@ export const bannerPlacementExhibit = {
   resultLine: async (label: ResultLabel): Promise<HTMLElement> => labeledLines.onceShown(await exhibitRegion(), label),
   missingResultLine: async (label: ResultLabel): Promise<HTMLElement | null> =>
     labeledLines.ifShown(await exhibitRegion(), label),
-  marksInTheCss: async (): Promise<HTMLElement[]> =>
+  marksInCss: async (): Promise<HTMLElement[]> =>
     exhibitSamples.marksIn(exhibitSamples.css(await exhibitRegion()).slice(0, 1))
 };

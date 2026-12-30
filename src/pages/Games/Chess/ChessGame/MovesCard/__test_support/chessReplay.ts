@@ -48,7 +48,7 @@ const opensUnfinished = (address = ''): OpenedReplay => opens(address, {...fourM
 const knightsOutAndBack: KeptGame['moves'] =
   [{from: 'g1', to: 'f3'}, {from: 'g8', to: 'f6'}, {from: 'f3', to: 'g1'}, {from: 'f6', to: 'g8'}];
 
-const opensOneMoveBeforeTheFifthTime = (address = ''): void => {
+const opensBeforeFifthRepetition = (address = ''): void => {
   const fivefoldMoves = [...knightsOutAndBack, ...knightsOutAndBack, ...knightsOutAndBack, ...knightsOutAndBack];
   opens(address, {type: 'local', id: 'nearlyDrawn', lastPlayed: 1, moves: fivefoldMoves.slice(0, -1)});
 };
@@ -85,7 +85,7 @@ const slider = async (): Promise<HTMLElement> => within(await card()).findByRole
 const controlsIfAny = (): HTMLElement | null => screen.queryByRole('group', {name: 'Go back through the game'});
 
 // a press moves the router at once and React draws it later, so the steps become still in between
-const stepsAreStillDuringThePressOf = (words: string): void => {
+const holdsStepsStillDuringPressOf = (words: string): void => {
   const pressed = ({target}: MouseEvent): void => {
     if (target instanceof Element && target.textContent === words) {
       vi.advanceTimersByTime(stepPauseWaitMilliseconds);
@@ -95,18 +95,18 @@ const stepsAreStillDuringThePressOf = (words: string): void => {
   onTestFinished(() => window.removeEventListener('click', pressed));
 };
 
-const replacesTheAddressInPlace = async (): Promise<void> =>
+const replacesAddressInPlace = async (): Promise<void> =>
   userEvent.click(screen.getByRole('button', {name: 'replace the address'}));
 
-const followsTheLinkToTheFirstMove = async (): Promise<void> =>
+const followsLinkToFirstMove = async (): Promise<void> =>
   userEvent.click(screen.getByRole('link', {name: 'after the first move'}));
 
-const followsTheLinkToTheBoard = async (): Promise<void> =>
+const followsLinkToBoard = async (): Promise<void> =>
   userEvent.click(screen.getByRole('link', {name: 'to the board'}));
 
 export const chessReplay = {
-  opensFinished, opensFinishedAmong, opensUnfinished, opensEndedBeforeAnyMove, opensOneMoveBeforeTheFifthTime,
-  stepsAreStillDuringThePressOf, replacesTheAddressInPlace, followsTheLinkToTheFirstMove, followsTheLinkToTheBoard,
+  opensFinished, opensFinishedAmong, opensUnfinished, opensEndedBeforeAnyMove, opensBeforeFifthRepetition,
+  holdsStepsStillDuringPressOf, replacesAddressInPlace, followsLinkToFirstMove, followsLinkToBoard,
   heading, arrow, presses, pressesMove, playThrough, playThroughIfAny, pressesPlayThrough, marked, says, slider,
   controlsIfAny, address: addressNow
 };

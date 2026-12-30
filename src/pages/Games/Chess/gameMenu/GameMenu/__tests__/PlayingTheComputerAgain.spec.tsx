@@ -17,7 +17,7 @@ const finished: KeptGame = {
 
 const boardOf = (id: string): string => `${Paths.games}?games-board=${id}#chess-game`;
 
-const opensTheBoardOf = async (game: KeptGame) => {
+const opensBoardOf = async (game: KeptGame) => {
   const streams = lichessGame.streamsAt(environment.lichessDomain);
   const browser = signIn.siteBrowser();
   keptGames.writeTo(browser.tab(), game);
@@ -30,18 +30,18 @@ const opensTheBoardOf = async (game: KeptGame) => {
 describe('playing the computer again', () => {
   test('should ask Lichess for the same level and color', async () => {
     const asked = newGame.lichessStarts('aNewGame');
-    await opensTheBoardOf(finished);
+    await opensBoardOf(finished);
 
-    await chessGame.chooseFromTheMenu('Play again');
+    await chessGame.chooseFromMenu('Play again');
 
     await waitFor(() => expect(asked).toEqual([{level: '6', color: 'black'}]));
   });
 
   test('should open the new game', async () => {
     newGame.lichessStarts('aNewGame');
-    await opensTheBoardOf(finished);
+    await opensBoardOf(finished);
 
-    await chessGame.chooseFromTheMenu('Play again');
+    await chessGame.chooseFromMenu('Play again');
 
     await waitFor(() => expect(signIn.address()).toBe(boardOf('aNewGame')));
     expect(chessGame.saidIfAny('You resigned. The computer wins.')).toBeNull();
@@ -50,9 +50,9 @@ describe('playing the computer again', () => {
 
   test('should show the computer’s move in the new game as Lichess sends it', async () => {
     newGame.lichessStarts('aNewGame');
-    const {streams} = await opensTheBoardOf(finished);
+    const {streams} = await opensBoardOf(finished);
     const finishedOne = await streams.live();
-    await chessGame.chooseFromTheMenu('Play again');
+    await chessGame.chooseFromMenu('Play again');
     await signIn.reaches(boardOf('aNewGame'));
     await waitFor(async () => expect(await streams.live()).not.toBe(finishedOne));
 
@@ -63,9 +63,9 @@ describe('playing the computer again', () => {
 
   test('should keep the new game beside the finished one', async () => {
     newGame.lichessStarts('aNewGame');
-    const {browser} = await opensTheBoardOf(finished);
+    const {browser} = await opensBoardOf(finished);
 
-    await chessGame.chooseFromTheMenu('Play again');
+    await chessGame.chooseFromMenu('Play again');
 
     await waitFor(() => expect(keptGames.readFrom(browser.tab()).map(({games}) => games.map(({id}) => id)).orElse([]))
       .toEqual(expect.arrayContaining(['Xe0KZgVJ', 'aNewGame'])));
@@ -73,8 +73,8 @@ describe('playing the computer again', () => {
 
   test('should leave the finished game one step back', async () => {
     newGame.lichessStarts('aNewGame');
-    await opensTheBoardOf(finished);
-    await chessGame.chooseFromTheMenu('Play again');
+    await opensBoardOf(finished);
+    await chessGame.chooseFromMenu('Play again');
     await signIn.reaches(boardOf('aNewGame'));
 
     await appAddress.back();
@@ -84,16 +84,16 @@ describe('playing the computer again', () => {
   });
 
   test('should not be offered while the game is on', async () => {
-    await opensTheBoardOf({...finished, ending: undefined});
+    await opensBoardOf({...finished, ending: undefined});
 
     expect(await chessGame.menuOffers()).not.toContain('Play again');
   });
 
   test('should say why, and leave the result in place, when Lichess does not start one', async () => {
     newGame.lichessAnswers(429);
-    await opensTheBoardOf(finished);
+    await opensBoardOf(finished);
 
-    await chessGame.chooseFromTheMenu('Play again');
+    await chessGame.chooseFromMenu('Play again');
 
     expect(await chessGame.resultSaid('Lichess is busy. Try again in a minute.')).toBeVisible();
     expect(await chessGame.resultSaid('You resigned. The computer wins.')).toBeVisible();
@@ -101,9 +101,9 @@ describe('playing the computer again', () => {
 
   test('should be heard when Lichess does not start one', async () => {
     newGame.lichessIsOutOfReach();
-    await opensTheBoardOf(finished);
+    await opensBoardOf(finished);
 
-    await chessGame.chooseFromTheMenu('Play again');
+    await chessGame.chooseFromMenu('Play again');
 
     await waitFor(async () => expect(await chessGame.heard())
       .toBe('Lichess did not answer, so no game opened here. Try again in a minute.'));
@@ -112,8 +112,8 @@ describe('playing the computer again', () => {
   test('should be heard once when Lichess does not start one, though the details are hidden and shown since', async () => {
     const busy = 'Lichess is busy. Try again in a minute.';
     newGame.lichessAnswers(429);
-    await opensTheBoardOf(finished);
-    await chessGame.chooseFromTheMenu('Play again');
+    await opensBoardOf(finished);
+    await chessGame.chooseFromMenu('Play again');
     await waitFor(async () => expect(await chessGame.heard()).toBe(busy));
     await gameStepper.presses('Back one move');
     await waitFor(async () => expect(await chessGame.heard()).not.toBe(busy));
@@ -127,9 +127,9 @@ describe('playing the computer again', () => {
 
   test('should say Lichess is being asked until it answers', async () => {
     newGame.lichessHoldsItsAnswer();
-    await opensTheBoardOf(finished);
+    await opensBoardOf(finished);
 
-    await chessGame.chooseFromTheMenu('Play again');
+    await chessGame.chooseFromMenu('Play again');
 
     expect(await chessGame.resultSaid('Asking Lichess for a game.')).toBeVisible();
     await waitFor(async () => expect(await chessGame.heard()).toBe('Asking Lichess for a game.'));
@@ -146,10 +146,10 @@ describe('playing the computer again', () => {
 
   test('should ask Lichess once, however often the player chooses it', async () => {
     const {asked, starts} = newGame.lichessHoldsItsAnswer();
-    await opensTheBoardOf(finished);
-    await chessGame.chooseFromTheMenu('Play again');
+    await opensBoardOf(finished);
+    await chessGame.chooseFromMenu('Play again');
 
-    await chessGame.chooseFromTheMenu('Play again');
+    await chessGame.chooseFromMenu('Play again');
 
     starts('aNewGame');
     await waitFor(() => expect(signIn.address()).toBe(boardOf('aNewGame')));

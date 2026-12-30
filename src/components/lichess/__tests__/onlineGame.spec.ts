@@ -226,7 +226,7 @@ describe('playing a move in a game on Lichess', () => {
 });
 
 describe('what the player does in a game while its chat is read', () => {
-  const sentPastAChatRead = async (
+  const sentPastChatRead = async (
     does: (game: Parameters<typeof onlineGame.resign>[0]) => ReturnType<typeof onlineGame.resign>
   ): Promise<readonly string[]> => {
     const sent: string[] = [];
@@ -244,19 +244,19 @@ describe('what the player does in a game while its chat is read', () => {
   };
 
   test('should send a move without waiting for the chat', async () => {
-    expect(await sentPastAChatRead(game => onlineGame.play({...game, move: {from: 'e2', to: 'e4'}})))
+    expect(await sentPastChatRead(game => onlineGame.play({...game, move: {from: 'e2', to: 'e4'}})))
       .toEqual(['/api/board/game/Xe0KZgVJ/move/e2e4']);
   });
 
   test('should resign without waiting for the chat', async () => {
-    expect(await sentPastAChatRead(onlineGame.resign)).toEqual(['/api/board/game/Xe0KZgVJ/resign']);
+    expect(await sentPastChatRead(onlineGame.resign)).toEqual(['/api/board/game/Xe0KZgVJ/resign']);
   });
 
   test('should agree to a draw without waiting for the chat', async () => {
-    expect(await sentPastAChatRead(onlineGame.agreesToDraw)).toEqual(['/api/board/game/Xe0KZgVJ/draw/yes']);
+    expect(await sentPastChatRead(onlineGame.agreesToDraw)).toEqual(['/api/board/game/Xe0KZgVJ/draw/yes']);
   });
 
   test('should decline a draw without waiting for the chat', async () => {
-    expect(await sentPastAChatRead(onlineGame.declinesDraw)).toEqual(['/api/board/game/Xe0KZgVJ/draw/no']);
+    expect(await sentPastChatRead(onlineGame.declinesDraw)).toEqual(['/api/board/game/Xe0KZgVJ/draw/no']);
   });
 });

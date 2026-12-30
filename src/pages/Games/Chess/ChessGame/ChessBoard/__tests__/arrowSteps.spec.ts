@@ -1,8 +1,8 @@
 import {arrowSteps} from '../arrowSteps';
 
-const boardWith = (atTheBottom: string): HTMLElement => {
+const boardWith = (bottomSide: string): HTMLElement => {
   const board = document.createElement('fieldset');
-  board.style.setProperty('--at-the-bottom', atTheBottom);
+  board.style.setProperty('--at-the-bottom', bottomSide);
   document.body.append(board);
   return board;
 };

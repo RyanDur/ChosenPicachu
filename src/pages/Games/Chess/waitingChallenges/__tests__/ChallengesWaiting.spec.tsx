@@ -75,7 +75,7 @@ describe('a challenge waiting for the player', () => {
   test('should be from another player when they have no account', async () => {
     const {stream} = await opens();
 
-    stream.sends(sentChallenges.fromSomeoneWithoutAnAccount());
+    stream.sends(sentChallenges.anonymousChallenge());
 
     expect(await waitingChallengeList.names()).toEqual(['Another player challenges you']);
   });
@@ -97,7 +97,7 @@ describe('a challenge waiting for the player', () => {
     await waitingChallengeList.card();
     signIn.accessTaken();
 
-    await signIn.opensTheAccount();
+    await signIn.opensAccount();
     await signIn.signsOut();
 
     await waitFor(() => expect(waitingChallengeList.areNone()).toBe(true));
@@ -150,7 +150,7 @@ describe('hearing that a challenge arrives', () => {
 });
 
 describe('challenges when Lichess stops answering', () => {
-  const losesTheStreamTwice = async () => {
+  const losesStreamTwice = async () => {
     heldClock.hold();
     onTestFinished(() => void vi.useRealTimers());
     const opened = await opens();
@@ -165,13 +165,13 @@ describe('challenges when Lichess stops answering', () => {
   };
 
   test('should stay, and the page say some may be missing, once a second try fails', async () => {
-    await losesTheStreamTwice();
+    await losesStreamTwice();
 
     expect(await waitingChallengeList.card()).toBeVisible();
   });
 
   test('should no longer say so once Lichess answers', async () => {
-    const {streams} = await losesTheStreamTwice();
+    const {streams} = await losesStreamTwice();
 
     (await openedAgain(streams, 3, 2 * millisecondsInSecond)).staysOpen();
 

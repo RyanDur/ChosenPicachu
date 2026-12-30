@@ -36,7 +36,7 @@ const tradesInThisMinute = async (count: string): Promise<void> =>
 const seatTraded = async (): Promise<Feed> => {
   const feed = await standInFeed.listens();
   render(<TestApp at="/" feed={feed}><LiveMarket><WidenedColumnsTable/></LiveMarket></TestApp>);
-  await standInFeed.waitsForASubscriber(feed);
+  await standInFeed.waitsForSubscriber(feed);
   await aggregations.arrived();
   standInFeed.broadcast(feed, startingTrades);
   await tradesInThisMinute('1');
@@ -236,13 +236,13 @@ describe('sort criteria menus', () => {
     await seatTraded();
     widenedColumnsTable.focusRow('this minute');
     await widenedColumnsTable.press('{ArrowDown}');
-    const beforeTheSort = widenedColumnsTable.lookbackNames();
+    const namesBeforeSort = widenedColumnsTable.lookbackNames();
 
     await widenedColumnsTable.choose('vwap', 'descending');
     await widenedColumnsTable.choose('vwap', 'reset');
 
-    expect(beforeTheSort).not.toEqual(lookbacks);
-    expect(widenedColumnsTable.lookbackNames()).toEqual(beforeTheSort);
+    expect(namesBeforeSort).not.toEqual(lookbacks);
+    expect(widenedColumnsTable.lookbackNames()).toEqual(namesBeforeSort);
   });
 
   test('a hand on a row ends the sort and keeps the standing order', async () => {

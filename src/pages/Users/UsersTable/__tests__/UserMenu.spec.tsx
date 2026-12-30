@@ -12,7 +12,7 @@ describe('the row menu', () => {
     standInRoster.lists([aUser(), aUser()]);
     render(<TestApp at={Paths.users}/>);
 
-    const toggle = await userMenu.openTheFirst();
+    const toggle = await userMenu.openFirst();
 
     expect(userMenu.actions(toggle)).toEqual(['View', 'Edit', 'Clone']);
     expect(userMenu.removal(toggle)).toBeInTheDocument();

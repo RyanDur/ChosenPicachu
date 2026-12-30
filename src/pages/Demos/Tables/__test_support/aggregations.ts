@@ -26,7 +26,7 @@ const cellOf = (lookback: string, measure: string): HTMLElement => {
 const tradesIn = (lookback: string): string => tickedCell.numberIn(cellOf(lookback, 'trades').textContent ?? '');
 
 const afterItsFirstTrade = async (feed: Feed, trade: string): Promise<void> => {
-  await standInFeed.waitsForASubscriber(feed);
+  await standInFeed.waitsForSubscriber(feed);
   await arrived();
   standInFeed.broadcast(feed, [trade]);
   await waitFor(() => {
@@ -59,7 +59,7 @@ const holdArrowOnHandle = async (measure: string, {repeats}: {repeats: number}):
 
 const mouseButtonOnGrip = (row: number): MouseButton => mouseButton.on(within(card()).getByRole('button', {name: `move row ${row}`}));
 
-const columnsWithAButton = (named: RegExp): (string | null)[] => within(card()).getAllByRole('columnheader')
+const columnsWithButton = (named: RegExp): (string | null)[] => within(card()).getAllByRole('columnheader')
   .filter(header => is(within(header).queryByRole('button', {name: named})))
   .map(header => header.getAttribute('aria-label'));
 
@@ -112,14 +112,14 @@ export const aggregations = {
   mouseButtonOn,
   mouseButtonOnGrip,
   gripIn: (lookback: string): HTMLElement => within(rowOf(lookback)).getByRole('button', {name: /^move row/}),
-  columnsWithASortMenu: (): (string | null)[] => columnsWithAButton(/^sort /),
-  columnsWithAResizeHandle: (): (string | null)[] => columnsWithAButton(/^resize /),
+  columnsWithSortMenu: (): (string | null)[] => columnsWithButton(/^sort /),
+  columnsWithResizeHandle: (): (string | null)[] => columnsWithButton(/^resize /),
   told: (exhibit: string, label: string): string =>
     maybe(within(screen.getByRole('region', {name: exhibit})).getAllByRole('paragraph').find(({textContent}) => maybe(textContent).map(text => text.startsWith(`${label} `)).orElse(false)))
       .map(({textContent}) => String(textContent).slice(label.length + 1)).orElse(''),
   buttons: (): string[] => within(card()).queryAllByRole('button', {hidden: true}).map(button => computeAccessibleName(button)),
   sort: (measure: string, direction: 'ascending' | 'descending'): Promise<void> => sortMenu.choose(measure, direction),
-  opensTheSortMenu: sortMenu.opens,
+  opensSortMenu: sortMenu.opens,
   sortMenuIsOpen: sortMenu.isOpen,
-  resetTheSort: (measure: string): Promise<void> => sortMenu.choose(measure, 'reset')
+  resetSort: (measure: string): Promise<void> => sortMenu.choose(measure, 'reset')
 };

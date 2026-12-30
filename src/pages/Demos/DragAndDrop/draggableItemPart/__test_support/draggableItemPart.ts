@@ -28,7 +28,7 @@ export const draggableItemPart = {
   how: async (): Promise<HTMLElement> =>
     within(await exhibit()).getByRole('status', {name: 'how the browser treats the item'}),
   resultLine: async (label: ResultLabel): Promise<HTMLElement | null> => labeledLines.ifShown(await exhibit(), label),
-  marksInTheHtml: async (): Promise<HTMLElement[]> =>
+  marksInHtml: async (): Promise<HTMLElement[]> =>
     exhibitSamples.marksIn(exhibitSamples.html(await exhibit())),
   workingCode: async (): Promise<(string | null)[][]> => listings.workingCode(await exhibit()),
   foot: async (): Promise<HTMLElement> => within(await exhibit()).getAllByRole('paragraph')

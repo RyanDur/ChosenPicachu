@@ -130,7 +130,7 @@ describe('whose a kept chess game is', () => {
   test('should leave a player’s game for the plain dashboard when they press Sign out', async () => {
     opensAs('Ryan_D', browserHolding({...oneMoveGame, owner: 'Ryan_D'}), boardPage);
     signIn.accessTaken();
-    await signIn.opensTheAccount();
+    await signIn.opensAccount();
 
     await signIn.signsOut();
 
@@ -142,7 +142,7 @@ describe('whose a kept chess game is', () => {
   test('should put the focus on Sign in when a player signs out of their own game', async () => {
     opensAs('Ryan_D', browserHolding({...oneMoveGame, owner: 'Ryan_D'}), boardPage);
     signIn.accessTaken();
-    await signIn.opensTheAccount();
+    await signIn.opensAccount();
 
     await signIn.signsOut();
 
@@ -155,7 +155,7 @@ describe('whose a kept chess game is', () => {
     signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_madeUp');
     signIn.gamesAfter(boardPage, Paths.games, browser);
     signIn.accessTaken();
-    await signIn.opensTheAccount();
+    await signIn.opensAccount();
     await signIn.signsOut();
     await signIn.opener();
 
@@ -169,7 +169,7 @@ describe('whose a kept chess game is', () => {
     const browser = browserHolding({...oneMoveGame, owner: 'Ryan_D'});
     opensAs('Ryan_D', browser, boardPage);
     signIn.accessTaken();
-    await signIn.opensTheAccount();
+    await signIn.opensAccount();
 
     await signIn.signsOut();
 
@@ -180,7 +180,7 @@ describe('whose a kept chess game is', () => {
   test('should leave a player’s game for the plain dashboard before they go on to Lichess to sign out there', async () => {
     const {leftFor} = opensAs('Ryan_D', browserHolding({...oneMoveGame, owner: 'Ryan_D'}), boardPage);
     signIn.accessTaken();
-    await signIn.opensTheAccount();
+    await signIn.opensAccount();
 
     await signIn.signsOutOfBoth();
 
@@ -191,7 +191,7 @@ describe('whose a kept chess game is', () => {
   test('should stay at another player’s game, and go on saying whose it is, when someone else presses Sign out', async () => {
     opensAs('Grace', browserHolding({...oneMoveGame, owner: 'Ryan_D'}), boardPage);
     signIn.accessTaken();
-    await signIn.opensTheAccount('Grace');
+    await signIn.opensAccount('Grace');
 
     await signIn.signsOut();
 
@@ -203,7 +203,7 @@ describe('whose a kept chess game is', () => {
   test('should leave an anonymous game on the board when a player presses Sign out', async () => {
     opensAs('Ryan_D', browserHolding(oneMoveGame), boardPage);
     signIn.accessTaken();
-    await signIn.opensTheAccount();
+    await signIn.opensAccount();
 
     await signIn.signsOut();
 

@@ -168,13 +168,13 @@ describe('the drop that moves an item', () => {
   test('should mark something in its script when the drop moves the item', async () => {
     render(<TestApp at={demosAt(dropReorderAt)}/>);
 
-    expect(await dropReorderExhibit.marksInTheScript()).not.toEqual([]);
+    expect(await dropReorderExhibit.marksInScript()).not.toEqual([]);
   });
 
   test('should mark nothing in its script when the drop is ignored', async () => {
     render(<TestApp at={demosAt(dropReorderAt, '?demos-the-drop=ignored')}/>);
 
-    expect(await dropReorderExhibit.marksInTheScript()).toEqual([]);
+    expect(await dropReorderExhibit.marksInScript()).toEqual([]);
   });
 
   test('should link its working code to the reducer that moves the item, on GitHub', async () => {
