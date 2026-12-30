@@ -62,6 +62,31 @@ describe('saying a line in a game', () => {
   });
 });
 
+describe('signing out while a line is on its way', () => {
+  test('should not be told as a sign-in that ended, when Lichess refuses the line after another tab saved something', async () => {
+    const answers: ((answer: Response) => void)[] = [];
+    server.use(http.post(`${lichess}/api/board/game/:id/chat`, () =>
+      new Promise<Response>(resolve => answers.push(resolve))));
+    playersAccess.taken();
+    const browser = freshBrowser();
+    playersAccess.keptByAnotherTab({browser}, 'Ryan_D', 'lio_old');
+    const session = tabPlayerSession(browser.tab());
+    const told: string[] = [];
+    session.subscribe(() => undefined);
+    session.onSignInEnded(() => told.push('ended'));
+    const said = session.acts.saysInGame({id: 'Xe0KZgVJ', words: 'good luck'}).value;
+    await vi.waitFor(() => expect(answers).toHaveLength(1));
+    session.signsOut();
+    browser.tab().localStorage.setItem('kept-elsewhere', 'a game');
+    await vi.waitFor(() => expect(session.now()).toEqual({type: 'signedOut'}));
+
+    answers.forEach(hear => hear(new HttpResponse(null, {status: 401})));
+
+    expect((await said).either(() => 'said', why => why)).toBe('signInEnded');
+    expect(told).toEqual([]);
+  });
+});
+
 describe('listing games when Lichess refuses a sign-in and another tab has signed in since', () => {
   const listedAfterSigningInAs = async (name: string) => {
     const browser = freshBrowser();
