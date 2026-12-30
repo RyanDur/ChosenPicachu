@@ -2,7 +2,7 @@ import {ComponentProps, FC} from 'react';
 import {maybe} from '@ryandur/sand';
 import {classes, useHydration} from '@components';
 import {
-  useHeaderEvents, useTableDispatch, useTableMeasures, useTableNow, useTableRead, useSelfMeasured
+  useHeaderEvents, useTableDispatch, useTableMeasures, useTableNow, useTableRead, useMeasuringRef
 } from './sortableTable';
 import {selfMeasures} from './measurement';
 import {
@@ -49,7 +49,7 @@ export const DraggableColumn: FC<ComponentProps<'th'> & {column: string}> = ({
   const travels = useTableRead(tableReads.columnTravels(column));
   const movable = useHydration() && travels;
   const {measured} = useTableMeasures();
-  const measuredHeader = useSelfMeasured(selfMeasures.header, column);
+  const measuredHeader = useMeasuringRef(selfMeasures.header, column);
 
   const landed = (landing: readonly string[]): void => {
     maybe(onColumnLanded).map(tellLanded => tellLanded({column, order: landing}));

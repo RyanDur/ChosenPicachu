@@ -1,7 +1,7 @@
 import {ComponentProps, FC, useMemo} from 'react';
 import {maybe} from '@ryandur/sand';
 import {classes} from '@components';
-import {useBodyEvents, useTableDispatch, useTableMeasures, useTableRead, useSelfMeasured} from '../sortableTable';
+import {useBodyEvents, useTableDispatch, useTableMeasures, useTableRead, useMeasuringRef} from '../sortableTable';
 import {
   Grab, PointerPosition, PixelSizes, arrangements, arrows, RowDrag, Survey, tableActions, tableReads, tableState,
   survey, looks, travel, pointerLift, measures
@@ -27,8 +27,8 @@ export const RowHeader: FC<ComponentProps<'th'> & {column: string; row: string; 
   const settling = useTableRead(tableReads.settlingOfRowIn(row, standing));
   const {measured} = useTableMeasures();
   const cellKey = useMemo(() => ({column, row}), [column, row]);
-  const measuredCell = useSelfMeasured(selfMeasures.rowHeader, cellKey);
-  const measuredGrip = useSelfMeasured(selfMeasures.rowGrip, column);
+  const measuredCell = useMeasuringRef(selfMeasures.rowHeader, cellKey);
+  const measuredGrip = useMeasuringRef(selfMeasures.rowGrip, column);
   const seat = columnSeat.or(() => rowSeat);
   const drift = columnDrift.or(() => rowDrift);
 

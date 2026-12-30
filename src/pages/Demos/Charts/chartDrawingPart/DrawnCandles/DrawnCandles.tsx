@@ -8,7 +8,7 @@ import {barDepth} from '../../barDepth';
 import {sideLook} from '../../sideLook';
 import {handDrawnCandles, MadeUpBucket} from '../drawings';
 import {useBuckets, BucketButtons} from '../buckets';
-import {listingLines, listingNotes, ShapeCssListing, scriptInTenths} from '../listing';
+import {listingLines, listingNotes, ShapeCssListing, scriptNote} from '../listing';
 import {customPropertiesDefinitionAddress} from '@pages/Demos/Accordions/partPages';
 import {DemoLink} from '@pages/Demos/DemoLink';
 
@@ -112,7 +112,7 @@ export const DrawnCandles: FC = () => {
     <CandlesFigure/>
     <HtmlListing/>
     <ShapeCssListing/>
-    <ResultNote label="Script:">{scriptInTenths}</ResultNote>
+    <ResultNote label="Script:">{scriptNote}</ResultNote>
     <WorkingCode paths={['src/pages/Demos/Charts/Candles/candleShapes.ts', 'src/pages/Demos/Charts/Bar.tsx']}/>
     <output className="paragraph bold">{`${buckets.length} buckets, ${buckets.length} candles.`
       + (allDrawn ? '' : ' Add a bucket, and every candle slides to its new place and size.')}</output>

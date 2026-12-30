@@ -1,7 +1,7 @@
 import {unconfigured} from '@transport';
 import {arrangements} from '@components/DragSortableTable/model';
 import {exchange, marketActions, marketReads, marketStore} from '@components/market';
-import {dragSortable, framedColumns, framedRowOrder, framedRows, keyOfLookbackNamed} from '../../../frame/vanilla';
+import {dragSortable, framedColumns, framedRowOrder, framedRows, lookbackKey} from '../../../frame/vanilla';
 
 const fed = (table: HTMLTableElement): void => {
   const market = marketStore(exchange({...unconfigured, ...window.__environment}, window, () => undefined));
@@ -11,7 +11,7 @@ const fed = (table: HTMLTableElement): void => {
   });
   table.addEventListener('column-moved', ({detail: {column, to}}) => market.dispatch(arrangements.columnMoved({column, to})));
   table.addEventListener('row-moved', ({detail: {row, to, standing}}) => {
-    const keyOf = keyOfLookbackNamed(marketReads.rowsAsMoved(market.state));
+    const keyOf = lookbackKey(marketReads.rowsAsMoved(market.state));
     market.dispatch(arrangements.rowMoved({row: keyOf(row), to, standing: standing.map(keyOf)}));
   });
   market.subscribe(previous => reconcile(marketReads.columnsAsMoved(previous)));

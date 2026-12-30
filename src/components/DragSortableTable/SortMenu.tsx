@@ -1,7 +1,7 @@
 import {Menu} from '@components/Menu';
 import {FC} from 'react';
 import {tableActions, sorting} from './model';
-import {useHeaderEvents, useTableDispatch, useSelfMeasured} from './sortableTable';
+import {useHeaderEvents, useTableDispatch, useMeasuringRef} from './sortableTable';
 import {maybe, not} from '@ryandur/sand';
 import {useHydration} from '@components';
 import {selfMeasures} from './measurement';
@@ -10,7 +10,7 @@ export const SortMenu: FC<{column: string}> = ({column}) => {
   const {onSorted} = useHeaderEvents();
   const dispatch = useTableDispatch();
   const hydrated = useHydration();
-  const measuredToggle = useSelfMeasured(selfMeasures.sortControl, column);
+  const measuredToggle = useMeasuringRef(selfMeasures.sortControl, column);
 
   return <>
     <button ref={measuredToggle} type="button" tabIndex={0} disabled={not(hydrated)} className="menu-toggle rounded-corners borderless unfilled muted-ink attentive"
