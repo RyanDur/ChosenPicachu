@@ -60,8 +60,8 @@ const itemHeld = (sent: SentEvents): Maybe<string> => liftUnderWay(sent).map(({o
 const itemPictured = (sent: SentEvents): Maybe<string> =>
   liftUnderWay(sent).mBind(({on, pictureTaken: taken}) => taken ? some(on) : nothing());
 
-const anItemIsHeld = (sent: SentEvents): boolean => itemHeld(sent).map(() => true).orElse(false);
+const isItemHeld = (sent: SentEvents): boolean => itemHeld(sent).map(() => true).orElse(false);
 
 export const sentEvents = {
-  none, startedOn, overOn, droppedOn, ended, leftTheList, pictureTaken, itemHeld, itemPictured, anItemIsHeld, toldOf
+  none, startedOn, overOn, droppedOn, ended, leftTheList, pictureTaken, itemHeld, itemPictured, isItemHeld, toldOf
 };

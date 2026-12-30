@@ -63,7 +63,7 @@ const moved = (order: readonly string[], lifted: string, onto: string): readonly
 };
 
 const orderAfter = ({order, sent}: ThreeItems, onto: string, carried: Maybe<string>): readonly string[] =>
-  carried.map(name => sentEvents.anItemIsHeld(sent) && order.includes(name) ? moved(order, name, onto) : order)
+  carried.map(name => sentEvents.isItemHeld(sent) && order.includes(name) ? moved(order, name, onto) : order)
     .orElse(order);
 
 const orderAtTheEnd = ({order, orderAtStart, sent}: ThreeItems): readonly string[] =>

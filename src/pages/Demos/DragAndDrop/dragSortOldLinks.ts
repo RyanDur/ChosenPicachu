@@ -81,11 +81,11 @@ const partThatTookIt = (hash: string): Maybe<Path> => maybe(partsThatTookThem.ge
 
 const namesAPlaceStillHere = (hash: string): boolean => hash === `#${draggableItemHeadingId}`;
 
-const whereTheDialsLead = (decoded: DecodedChoices): Maybe<Path> =>
+const dialDestination = (decoded: DecodedChoices): Maybe<Path> =>
   reorderingOnTheDropIfLazy(decoded).or(() => jumpingThereIfStatic(decoded)).or(() => dragSourceAsSaved(decoded));
 
 const keptByTheDialsThere = (part: Path, decoded: DecodedChoices): Path =>
-  whereTheDialsLead(decoded).map(byTheDials => byTheDials.pathname === part.pathname ? byTheDials : part).orElse(part);
+  dialDestination(decoded).map(byTheDials => byTheDials.pathname === part.pathname ? byTheDials : part).orElse(part);
 
 const topOfTheTabFor = (hash: string): Maybe<Path> =>
   placesAtTheTop.includes(hash) ? some(atTheTop(dragSortBook.draggableItemPart.address)) : nothing();
@@ -96,7 +96,7 @@ export const dragSortOldLinks: OldLinks = {
     if (namesAPlaceStillHere(hash)) return nothing();
     return partThatTookIt(hash)
       .map(part => keptByTheDialsThere(part, decoded))
-      .or(() => whereTheDialsLead(decoded))
+      .or(() => dialDestination(decoded))
       .or(() => topOfTheTabFor(hash));
   },
   retired: retiredChoices.from({[key]: retiredPace, [motionKey]: retiredMotion, [originKey]: retiredOrigin})

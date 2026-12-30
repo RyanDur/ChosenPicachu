@@ -36,16 +36,16 @@ const explanations: Record<ReorderTiming, Pick<ChoiceExplanation, 'verdict' | 'h
   }
 };
 
-const theRow: Line[] = [lines.plain('.row { display: flex; gap: 8px; }')];
+const rowRule: Line[] = [lines.plain('.row { display: flex; gap: 8px; }')];
 
-const theOrder: Line[] = [
+const orderLines: Line[] = [
   lines.plain('const list = document.querySelector(\'ol\');'),
   lines.plain('let order = [\'A\', \'B\', \'C\'];')
 ];
 
-const theLifted: Line[] = [lines.plain('let lifted;')];
+const liftedLines: Line[] = [lines.plain('let lifted;')];
 
-const theMove: Line[] = [
+const moveLines: Line[] = [
   lines.blank,
   lines.plain('const move = (lifted, onto) => {'),
   lines.plain('  if (!order.includes(lifted)) return;'),
@@ -60,22 +60,22 @@ const theMove: Line[] = [
   lines.plain('  item.textContent = name;')
 ];
 
-const theLift: Line[] = [
+const liftLines: Line[] = [
   lines.plain('  item.ondragstart = (event) => {'),
   lines.plain('    event.dataTransfer.setData(\'text/plain\', item.textContent);'),
   lines.plain('    lifted = item.textContent;'),
   lines.plain('  };')
 ];
 
-const theLetGo: Line[] = [lines.plain('  item.ondragend = () => { lifted = undefined; };')];
+const releaseLines: Line[] = [lines.plain('  item.ondragend = () => { lifted = undefined; };')];
 
-const theLiftedAndWhereItStarted: Line[] = [
+const dragStateLines: Line[] = [
   lines.plain('let lifted;'),
   lines.plain('let orderAtStart;'),
   lines.plain('let dropped;')
 ];
 
-const theLiftRemembersTheOrder: Line[] = [
+const rememberingLiftLines: Line[] = [
   lines.plain('  item.ondragstart = (event) => {'),
   lines.plain('    event.dataTransfer.setData(\'text/plain\', item.textContent);'),
   lines.plain('    lifted = item.textContent;'),
@@ -84,7 +84,7 @@ const theLiftRemembersTheOrder: Line[] = [
   lines.plain('  };')
 ];
 
-const theLetGoPutsBackACancel: Line[] = [
+const restoringReleaseLines: Line[] = [
   lines.plain('  item.ondragend = () => {'),
   lines.plain('    if (!dropped) {'),
   lines.plain('      order = orderAtStart;'),
@@ -94,12 +94,12 @@ const theLetGoPutsBackACancel: Line[] = [
   lines.plain('  };')
 ];
 
-const theHover: Line[] = [
+const hoverOpeningLines: Line[] = [
   lines.plain('  item.ondragover = (event) => {'),
   lines.plain('    event.preventDefault();')
 ];
 
-const theTrade: Line[] = [
+const placeTradeLines: Line[] = [
   lines.plain('    if (item.textContent === lifted) return;'),
   lines.plain('    const box = item.getBoundingClientRect();'),
   lines.plain('    const quarter = box.width / 4;'),
@@ -110,18 +110,18 @@ const theTrade: Line[] = [
   lines.plain('    if (past) move(lifted, item.textContent);')
 ];
 
-const theHoverEnds: Line[] = [lines.plain('  };')];
+const hoverClosingLines: Line[] = [lines.plain('  };')];
 
-const theDropOpens: Line[] = [
+const dropOpeningLines: Line[] = [
   lines.plain('  item.ondrop = (event) => {'),
   lines.plain('    event.preventDefault();')
 ];
 
-const theDropMoves: Line[] = [lines.plain('    move(lifted, item.textContent);')];
+const dropMoveLines: Line[] = [lines.plain('    move(lifted, item.textContent);')];
 
-const theDropEnds: Line[] = [lines.plain('  };')];
+const dropClosingLines: Line[] = [lines.plain('  };')];
 
-const theListTakesTheDrop: Line[] = [
+const listDropLines: Line[] = [
   lines.blank,
   lines.plain('list.ondragenter = (event) => event.preventDefault();'),
   lines.plain('list.ondragover = (event) => event.preventDefault();'),
@@ -131,7 +131,7 @@ const theListTakesTheDrop: Line[] = [
   lines.plain('};')
 ];
 
-const theDrawing: Line[] = [
+const drawingLines: Line[] = [
   lines.plain('  return [name, item];'),
   lines.plain('}));'),
   lines.blank,
@@ -142,13 +142,14 @@ const theDrawing: Line[] = [
 
 const scripts: Record<ReorderTiming, Line[]> = {
   drop: [
-    ...theOrder, ...theLifted, ...theMove, ...theLift, ...theLetGo, ...theHover, ...theHoverEnds,
-    ...lines.marked([...theDropOpens, ...theDropMoves, ...theDropEnds]), ...theDrawing
+    ...orderLines, ...liftedLines, ...moveLines, ...liftLines, ...releaseLines, ...hoverOpeningLines,
+    ...hoverClosingLines, ...lines.marked([...dropOpeningLines, ...dropMoveLines, ...dropClosingLines]), ...drawingLines
   ],
   hover: [
-    ...theOrder, ...lines.marked(theLiftedAndWhereItStarted), ...theMove,
-    ...lines.marked([...theLiftRemembersTheOrder, ...theLetGoPutsBackACancel]), ...theHover, ...lines.marked(theTrade),
-    ...theHoverEnds, ...theDropOpens, ...theDropEnds, ...theDrawing, ...lines.marked(theListTakesTheDrop)
+    ...orderLines, ...lines.marked(dragStateLines), ...moveLines,
+    ...lines.marked([...rememberingLiftLines, ...restoringReleaseLines]), ...hoverOpeningLines,
+    ...lines.marked(placeTradeLines), ...hoverClosingLines, ...dropOpeningLines, ...dropClosingLines, ...drawingLines,
+    ...lines.marked(listDropLines)
   ]
 };
 
@@ -182,7 +183,7 @@ export const ReorderTimingExhibit: FC = () => {
       <ThreeItemsBehaviorContext.Provider value={behaviors[timing]}><ThreeItemsProvider>
         <ThreeItemsFigure/>
         <Snippet label="HTML" lines={threeItems.markupOpenedBy('<ol class="row">')}/>
-        <Snippet label="CSS" lines={theRow}/>
+        <Snippet label="CSS" lines={rowRule}/>
         <Snippet label="TS" lines={scripts[timing]} saysWritten/>
         <WorkingCode
           paths={['src/pages/Demos/DragAndDrop/dragSort/crossing.ts', 'src/pages/Demos/DragAndDrop/dragSort/dragSort.ts']}/>
