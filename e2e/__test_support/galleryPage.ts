@@ -114,7 +114,7 @@ export const galleryPage = (page: Page) => {
     },
     hangsASundayInTheArtInstitute: async (): Promise<void> => {
       await page.route(anyWallOfTheArtInstitute, route => route.fulfill({
-        json: {pagination: {total: 1, limit: 8, total_pages: 1}, data: [artInstitutePainting.answer]}
+        json: {pagination: {total: 1, limit: 8, total_pages: 1}, data: [artInstitutePainting.record]}
       }));
       await page.route(artInstitutePainting.pictures, route => route.fulfill({
         path: 'scripts/lighthouse/fixtures/assets/vam-0-800.jpg'
