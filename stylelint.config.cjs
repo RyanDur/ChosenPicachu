@@ -63,7 +63,7 @@ const ownBreakpoints = {
   'src/styles/placement.css': ['440px']
 };
 
-const motionWithAReason = ['src/pages/Demos/Accordions/HandBuiltFoldMotion.css'];
+const motionWithReason = ['src/pages/Demos/Accordions/HandBuiltFoldMotion.css'];
 
 const sharedTokens = ['colors', 'spacing', 'timing', 'typography', 'chess']
   .map(sheet => join(__dirname, 'src', 'styles', `${sheet}.css`));
@@ -120,7 +120,7 @@ module.exports = {
       files: boardCardWearers,
       rules: {'csstools/value-no-unknown-custom-properties': [true, {importFrom: [...sharedTokens, boardCards]}]}
     },
-    {files: motionWithAReason, rules: {'chosen/compositor-motion': null, 'chosen/duration-token': null}}
+    {files: motionWithReason, rules: {'chosen/compositor-motion': null, 'chosen/duration-token': null}}
   ],
   extends: ['stylelint-config-recommended'],
   plugins: [

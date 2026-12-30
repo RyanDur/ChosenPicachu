@@ -11,14 +11,14 @@ const lastWordOfLine = /^(.*\S)( +)([^\s<>{}]+)$/;
 const firstWordOfLine = /^([^\s<>{}]+) +(\S.*)$/;
 const breakThenWord = /^[ \t]*\n\s*[\p{L}\p{N}]/u;
 const wordThenBreak = /[\p{L}\p{N}][ \t]*\n\s*$/u;
-const breakAtTheEnd = /[^\S\r\n]*(?:\r?\n[^\S\r\n]*)+$/;
-const breakAtTheStart = /^[ \t]*\r?\n/;
-const proseOnTheLine = /^[ \t]*[^ \t\r\n]/;
+const trailingBreak = /[^\S\r\n]*(?:\r?\n[^\S\r\n]*)+$/;
+const leadingBreak = /^[ \t]*\r?\n/;
+const proseOnLine = /^[ \t]*[^ \t\r\n]/;
 const spacesOnly = /^[ \t]+$/;
 const whitespaceOnly = /^[ \t\r\n]*$/;
-const spacesAtTheEnd = /[ \t]+$/;
+const trailingSpaces = /[ \t]+$/;
 const spaceBetweenWords = /\S(?= \S)/g;
-const breakBeforeAWord = /^\r?\n([ \t]*)(?=[^\s<{])/;
+const breakBeforeWord = /^\r?\n([ \t]*)(?=[^\s<{])/;
 
 /** A space held in `{' '}` at a line's end, which JSX needs only because the break sits beside an element. */
 /** @type {import('eslint').Rule.RuleModule} */
@@ -110,7 +110,7 @@ const breaksBetweenWords = {
       }
       const [next, after] = following;
       return next.type === 'JSXText'
-        ? proseOnTheLine.test(next.value) || (spacesOnly.test(next.value)
+        ? proseOnLine.test(next.value) || (spacesOnly.test(next.value)
           && maybe(after).map(({loc}) => loc.start.line === placed.loc.end.line).orElse(false))
         : next.loc.start.line === placed.loc.end.line;
     };
@@ -119,7 +119,7 @@ const breaksBetweenWords = {
      * @returns {boolean}
      */
     const startsInline = element => maybe(element.children[0])
-      .map(first => first.type !== 'JSXText' || not(breakAtTheStart.test(source.text.slice(...first.range))))
+      .map(first => first.type !== 'JSXText' || not(leadingBreak.test(source.text.slice(...first.range))))
       .orElse(false);
     /**
      * @param {any} node
@@ -134,10 +134,10 @@ const breaksBetweenWords = {
         const siblings = text.parent.children;
         const at = siblings.indexOf(text);
         const written = source.text.slice(...text.range);
-        const closingBreak = written.match(breakAtTheEnd);
+        const closingBreak = written.match(trailingBreak);
         const closesBeforeProseCarriesOn = at === siblings.length - 1 && has(closingBreak)
           && text.parent.type === 'JSXElement' && startsInline(text.parent)
-          && not(heldSpace(siblings[at - 1]) && breakAtTheStart.test(written) && whitespaceOnly.test(written));
+          && not(heldSpace(siblings[at - 1]) && leadingBreak.test(written) && whitespaceOnly.test(written));
         if (closesBeforeProseCarriesOn && proseCarriesOnPast(text.parent)) context.report({node: text, messageId: 'beside'});
         const joinedAfter = (showsWords(siblings[at - 1]) || selfClosingComponent(siblings[at - 1]))
           && breakThenWord.test(text.value);
@@ -196,7 +196,7 @@ const breaksBetweenWords = {
 
 /** max-len skips any line that holds a string, so a line of prose that holds one needs a rule of its own. */
 /** @type {import('eslint').Rule.RuleModule} */
-const withinTheLimit = {
+const withinLimit = {
   meta: {
     type: 'layout',
     fixable: 'whitespace',
@@ -246,11 +246,11 @@ const withinTheLimit = {
           const runningOn = texts.find(({range}) => range[0] < endsAt && range[1] > endsAt
             && source.text.slice(Math.max(range[0], lineStart), endsAt).trim() !== '');
           const lineEnd = maybe(runningOn)
-            .mBind(({range}) => maybe(source.text.slice(endsAt, range[1]).match(breakBeforeAWord)));
+            .mBind(({range}) => maybe(source.text.slice(endsAt, range[1]).match(breakBeforeWord)));
           const nextIndent = lineEnd.map(([, indent]) => indent).orElse(indentBelow(lastBreakWithin.text, lineNumber));
           const movedText = lineText.slice(lastBreakWithin.at).trimStart();
           const columnsMovedBack = lineText.length - movedText.length - nextIndent.length;
-          const textShown = movedText.replace(spacesAtTheEnd, '');
+          const textShown = movedText.replace(trailingSpaces, '');
           const fitsOnceMoved = nextIndent.length + textShown.length <= limit;
           const breaksAgain = breaks.some(({at}) => at > lastBreakWithin.at && at - columnsMovedBack <= limit);
           if (not(fitsOnceMoved || breaksAgain)) return;
@@ -341,7 +341,7 @@ const americanSpelling = {
 };
 
 export const prose = {
-  rules: {'breaks-between-words': breaksBetweenWords, 'within-the-limit': withinTheLimit, 'american-spelling': americanSpelling},
+  rules: {'breaks-between-words': breaksBetweenWords, 'within-the-limit': withinLimit, 'american-spelling': americanSpelling},
   patterns: {
     spaceClosedAtLineEnd,
     endsInWord,

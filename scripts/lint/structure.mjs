@@ -167,7 +167,7 @@ const readDirectly = new Set([
   'src/pages/Demos/Tables/partPages/tablesPartsIndex.ts'
 ]);
 
-const readDirectlyByTheBackend = new Set([
+const backendReads = new Set([
   ...readDirectly,
   // the stand-in users server reads its types, and the roster's index would bring React and the sortable table into its
   // worker's type check, which then fails
@@ -176,7 +176,7 @@ const readDirectlyByTheBackend = new Set([
 
 const throughIndex = ruleWith('code outside a directory imports from the directory, never from a file inside it, and wears no sheet of it', (file, report) => {
   const at = join(root, file);
-  const direct = file.startsWith('backend/') ? readDirectlyByTheBackend : readDirectly;
+  const direct = file.startsWith('backend/') ? backendReads : readDirectly;
   /** @param {any} node */
   const reach = node => {
     if (typeof node.source?.value !== 'string') return;
@@ -206,28 +206,28 @@ const importsWhere = (file, refused, reached) => {
   return {'ImportDeclaration, ExportNamedDeclaration, ExportAllDeclaration, ImportExpression': reach};
 };
 
-const noPageInAComponent = ruleWith('no component imports from a page', (file, report) =>
+const noPageInComponent = ruleWith('no component imports from a page', (file, report) =>
   not(file.startsWith('src/components/')) ? {} : importsWhere(file, path => path !== '' && inside(join(src, 'pages'), path), (node, specifier) =>
     report(node, `${file} is in src/components, which imports nothing from a page, and ${specifier} is one (.claude/rules/architecture.md)`)));
 
-const inADomain = /^src\/components\/[a-z][^/]*\//;
+const domainPathPattern = /^src\/components\/[a-z][^/]*\//;
 
-const openToADomain = ['components', 'transport'].map(place => join(src, place));
+const domainImportRoots = ['components', 'transport'].map(place => join(src, place));
 const siteTestSupport = join(src, '__test_support');
-const theRouter = /^@?react-router(\/|$)/;
+const routerPackagePattern = /^@?react-router(\/|$)/;
 
 /**
  * @param {string} file
  * @return {(path: string, specifier: string) => boolean}
  */
-const pastADomain = file => (path, specifier) => path === ''
-  ? theRouter.test(specifier)
+const leavesDomain = file => (path, specifier) => path === ''
+  ? routerPackagePattern.test(specifier)
   : inside(src, path)
-    && not(openToADomain.some(place => inside(place, path)))
+    && not(domainImportRoots.some(place => inside(place, path)))
     && not(isTestPlace(file) && inside(siteTestSupport, path));
 
-const noShellInADomain = ruleWith('a domain imports nothing of the site but its components and its transport, and never the router', (file, report) =>
-  not(inADomain.test(file)) ? {} : importsWhere(file, pastADomain(file), (node, specifier) =>
+const noShellInDomain = ruleWith('a domain imports nothing of the site but its components and its transport, and never the router', (file, report) =>
+  not(domainPathPattern.test(file)) ? {} : importsWhere(file, leavesDomain(file), (node, specifier) =>
     report(node, `${file} is in a domain, which imports only from src/components and src/transport, and packages other than the router, and takes the rest, ${specifier} here, from the page that uses it (.claude/rules/architecture.md)`)));
 
 /** @param {any} statement */
@@ -266,14 +266,14 @@ const indexTopLevel = ruleWith('an index exports what code outside its directory
 
 const kindNames = new Set(['common', 'shared', 'util', 'utils', 'helper', 'helpers', 'misc']);
 
-const namedForAContext = /contexts?$/i;
+const contextNamePattern = /contexts?$/i;
 
 const byFeature = ruleWith('a directory names a feature, never a kind of file or a React context, and has no dash', (file, report) => ({
   Program: node => {
     const directories = file.split('/').slice(0, -1);
     directories.filter(part => kindNames.has(part.toLowerCase()))
       .forEach(part => report(node, `${part} names a kind of file; files group by feature or bounded context`));
-    directories.filter(part => namedForAContext.test(part))
+    directories.filter(part => contextNamePattern.test(part))
       .forEach(part => report(node, `${part} names a React mechanism; name the folder for what it holds`));
     directories.filter(part => part.includes('-'))
       .forEach(part => report(node, `${part} has a dash; a directory is camelCase, or PascalCase for a component or a page`));
@@ -330,7 +330,7 @@ const directoryEarned = {
 
 const codeFile = /\.(ts|tsx|mjs|cjs|js)$/;
 
-const namedByTheRouter = /^src\/(pages\/.+\/(route|tab)\.tsx|root\.tsx|entry\.[^/]+)$/;
+const routerFilePattern = /^src\/(pages\/.+\/(route|tab)\.tsx|root\.tsx|entry\.[^/]+)$/;
 
 /**
  * @param {any} declaration
@@ -345,25 +345,25 @@ const functions = ['FunctionDeclaration', 'FunctionExpression', 'ArrowFunctionEx
  * @param {any} declared
  * @return {boolean}
  */
-const isAFunction = ({type, init}) => functions.includes(maybe(init).orElse({type}).type);
+const isFunction = ({type, init}) => functions.includes(maybe(init).orElse({type}).type);
 
 /**
  * @param {any} declared
  * @return {boolean}
  */
-const isAComponent = declared => /^[A-Z]/.test(declared.id.name) &&
-  (isAFunction(declared) || declared.id.typeAnnotation?.typeAnnotation.typeName?.name === 'FC');
+const isComponent = declared => /^[A-Z]/.test(declared.id.name) &&
+  (isFunction(declared) || declared.id.typeAnnotation?.typeAnnotation.typeName?.name === 'FC');
 
 /**
  * @param {any} program
  * @return {boolean}
  */
-const exportsAComponent = program => {
+const exportsComponent = program => {
   const exports = program.body.filter(({type}) => type === 'ExportNamedDeclaration');
   const names = exports.flatMap(({specifiers}) => specifiers).map(({local}) => local.name);
   const exportedByName = program.body.flatMap(declarationsIn).filter(({id}) => names.includes(id?.name));
   const exportedWhereMade = exports.map(({declaration}) => declaration).filter(has).flatMap(declarationsIn);
-  return [...exportedByName, ...exportedWhereMade].some(isAComponent);
+  return [...exportedByName, ...exportedWhereMade].some(isComponent);
 };
 
 /**
@@ -374,7 +374,7 @@ const exportsAComponent = program => {
 const nameWanted = (file, program) => {
   if (isTestPlace(file) || file.startsWith('e2e/'))
     return {shape: /^[A-Za-z][A-Za-z0-9]*$/, why: 'is a test or its support, so its name has no dash'};
-  return file.endsWith('.tsx') && exportsAComponent(program)
+  return file.endsWith('.tsx') && exportsComponent(program)
     ? {shape: /^[A-Z][A-Za-z0-9]*$/, why: 'exports a component, so its file is PascalCase'}
     : {shape: /^[a-z][A-Za-z0-9]*$/, why: 'exports no component, a function or a value typed FC, so its file is camelCase'};
 };
@@ -394,20 +394,20 @@ const twinOf = file => {
 
 /** @param {string} name */
 const wordsIn = name => name.match(/[A-Z]?[a-z0-9]+|[A-Z]+(?![a-z])/g) ?? [];
-const refusedInAName = new Set([
+const refusedNameWords = new Set([
   'a', 'an', 'the',
   'what', 'why', 'how', 'where', 'when', 'which', 'whether', 'who', 'whom', 'whose',
   'that'
 ]);
-const refusedInAComponent = new Set([...refusedInAName, 'we', 'you', 'it', 'once', 'until', 'to', 'as']);
+const refusedComponentWords = new Set([...refusedNameWords, 'we', 'you', 'it', 'once', 'until', 'to', 'as']);
 
 /**
  * @param {string} name
  * @param {Set<string>} refused
  */
 const refusedWordIn = (name, refused) => wordsIn(name).find((word, at, words) => {
-  const isALetter = at === words.length - 1 && word === 'A';
-  return refused.has(word.toLowerCase()) && not(isALetter);
+  const isLetter = at === words.length - 1 && word === 'A';
+  return refused.has(word.toLowerCase()) && not(isLetter);
 });
 
 const componentName = {
@@ -420,8 +420,8 @@ const componentName = {
   create: context => {
     /** @param {any} declared */
     const read = declared => {
-      if (not(has(declared.id)) || declared.id.type !== 'Identifier' || not(isAComponent(declared))) return;
-      const word = refusedWordIn(declared.id.name, refusedInAComponent);
+      if (not(has(declared.id)) || declared.id.type !== 'Identifier' || not(isComponent(declared))) return;
+      const word = refusedWordIn(declared.id.name, refusedComponentWords);
       if (has(word)) context.report({node: declared.id, messageId: 'broken', data: {name: declared.id.name, word}});
     };
     return {VariableDeclarator: read, FunctionDeclaration: read};
@@ -450,8 +450,8 @@ const nounName = {
   create: context => {
     const file = fromRoot(context.filename);
     const program = context.sourceCode.ast;
-    const builders = file.includes('/__test_support/') ? namesDeclaredIn(program, isAFunction) : new Set();
-    const leftToComponentName = file.endsWith('.tsx') ? namesDeclaredIn(program, isAComponent) : new Set();
+    const builders = file.includes('/__test_support/') ? namesDeclaredIn(program, isFunction) : new Set();
+    const leftToComponentName = file.endsWith('.tsx') ? namesDeclaredIn(program, isComponent) : new Set();
     const read = new Set();
     /** @param {any} id */
     const readName = id => {
@@ -460,7 +460,7 @@ const nounName = {
       if (read.has(name)) return;
       read.add(name);
       const named = builders.has(name) ? name.replace(/^an?(?=[A-Z])/, '') : name;
-      const word = refusedWordIn(named, refusedInAName);
+      const word = refusedWordIn(named, refusedNameWords);
       if (has(word)) context.report({node: id, messageId: 'broken', data: {name, word}});
     };
     /** @param {any} id */
@@ -495,7 +495,7 @@ const fileNameCase = {
   },
   create: context => {
     const file = fromRoot(context.filename);
-    if (file.endsWith('.d.ts') || isIndex(file) || namedByTheRouter.test(file)) return {};
+    if (file.endsWith('.d.ts') || isIndex(file) || routerFilePattern.test(file)) return {};
     const [name] = file.split('/').at(-1).split('.');
     return {Program: program => {
       const {shape, why} = nameWanted(file, program);
@@ -510,8 +510,8 @@ export const structure = {
   rules: {
     'one-export': oneExport,
     'through-index': throughIndex,
-    'no-page-in-a-component': noPageInAComponent,
-    'no-shell-in-a-domain': noShellInADomain,
+    'no-page-in-a-component': noPageInComponent,
+    'no-shell-in-a-domain': noShellInDomain,
     'index-top-level': indexTopLevel,
     'by-feature': byFeature,
     'directory-earned': directoryEarned,

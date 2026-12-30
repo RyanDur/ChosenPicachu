@@ -6,11 +6,11 @@ import {dirname, join} from 'node:path';
 import {afterAll} from 'vitest';
 import {structure} from '../lint/structure.mjs';
 
-const inTheCheckout = path => join(process.cwd(), path);
-const withIndex = inTheCheckout('src/banners/Probe.ts');
-const inNoDirectory = inTheCheckout('src/components/NoSuchDirectory/Probe.ts');
-const home = inTheCheckout('src/pages/Home/Probe.tsx');
-const backend = inTheCheckout('backend/users/Probe.ts');
+const checkoutPath = path => join(process.cwd(), path);
+const withIndex = checkoutPath('src/banners/Probe.ts');
+const inNoDirectory = checkoutPath('src/components/NoSuchDirectory/Probe.ts');
+const home = checkoutPath('src/pages/Home/Probe.tsx');
+const backend = checkoutPath('backend/users/Probe.ts');
 
 const tester = new RuleTester({languageOptions: {
   parser,
@@ -21,7 +21,7 @@ tester.run('one-export', structure.rules['one-export'], {
   valid: [
     {name: 'should accept one module', code: 'export const banners = {};', filename: withIndex},
     {name: 'should accept a module built by a function, and its types', code: 'export const banners = () => ({}); export type Side = string;', filename: withIndex},
-    {name: 'should count no exports in a route module that a page address is mapped to', code: 'export const Room = 1; export const ErrorBoundary = 2;', filename: inTheCheckout('src/pages/Demos/DragAndDrop/dropAcceptancePart/route.tsx')}
+    {name: 'should count no exports in a route module that a page address is mapped to', code: 'export const Room = 1; export const ErrorBoundary = 2;', filename: checkoutPath('src/pages/Demos/DragAndDrop/dropAcceptancePart/route.tsx')}
   ],
   invalid: [
     {name: 'should refuse a second exported value', code: 'export const one = 1; export const two = 2;', filename: withIndex, errors: 1}
@@ -35,8 +35,8 @@ tester.run('through-index', structure.rules['through-index'], {
     {name: 'should accept an import of a directory inside another', code: "import {Banners} from '@banners/Banners';", filename: home},
     {name: 'should accept an import of a file from inside its own directory', code: "import {sideParam} from './params';", filename: withIndex},
     {name: 'should accept an import of a file named as read directly', code: "import {modifierKeys} from '@components/modifierKeys';", filename: home},
-    {name: 'should accept a style sheet in the component’s own directory', code: "import './Banners.css';", filename: inTheCheckout('src/banners/Banners/Banners.tsx')},
-    {name: 'should accept a style sheet in a directory above the component', code: "import '../Accordions.css';", filename: inTheCheckout('src/pages/Demos/Accordions/platformPart/Probe.tsx')},
+    {name: 'should accept a style sheet in the component’s own directory', code: "import './Banners.css';", filename: checkoutPath('src/banners/Banners/Banners.tsx')},
+    {name: 'should accept a style sheet in a directory above the component', code: "import '../Accordions.css';", filename: checkoutPath('src/pages/Demos/Accordions/platformPart/Probe.tsx')},
     {name: 'should accept a style sheet from elsewhere read as text for a listing', code: "import sheet from '@components/Menu/Menu.css?sample';", filename: home},
     {name: 'should accept a backend’s import of a file named as read directly', code: "import {fibs} from '@components/fibs';", filename: backend},
     {name: 'should accept a backend’s import of the file it alone reads directly', code: "import {Person} from '@components/roster/profile';", filename: backend},
@@ -44,7 +44,7 @@ tester.run('through-index', structure.rules['through-index'], {
   ],
   invalid: [
     {name: 'should refuse a style sheet from a directory that doesn’t hold the component', code: "import '@components/Menu/Menu.css';", filename: home, errors: [{message: /^@components\/Menu\/Menu\.css is in src\/components\/Menu, which doesn’t hold this file/}]},
-    {name: 'should refuse a style sheet from a directory below the component’s', code: "import './PileExhibit/PileExhibit.css';", filename: inTheCheckout('src/pages/Demos/ZIndex/Probe.tsx'), errors: 1},
+    {name: 'should refuse a style sheet from a directory below the component’s', code: "import './PileExhibit/PileExhibit.css';", filename: checkoutPath('src/pages/Demos/ZIndex/Probe.tsx'), errors: 1},
     {name: 'should refuse a backend’s import past a directory’s index', code: "import {ids} from '@components/ids';", filename: backend, errors: [{message: /^@components\/ids is inside src\/components;/}]},
     {name: 'should refuse a page’s import of the file only the backend reads directly', code: "import {Person} from '@components/roster/profile';", filename: home, errors: 1},
     {name: 'should refuse a re-export of a file inside another directory', code: "export {ids} from '@components/ids';", filename: home, errors: 1},
@@ -55,9 +55,9 @@ tester.run('through-index', structure.rules['through-index'], {
   ]
 });
 
-const componentPath = inTheCheckout('src/components/market/Probe.ts');
-const controlPath = inTheCheckout('src/components/Menu/Probe.ts');
-const componentSpecPath = inTheCheckout('src/components/market/__tests__/Probe.spec.ts');
+const componentPath = checkoutPath('src/components/market/Probe.ts');
+const controlPath = checkoutPath('src/components/Menu/Probe.ts');
+const componentSpecPath = checkoutPath('src/components/market/__tests__/Probe.spec.ts');
 const reachesUp = [{message: /^src\/components\/market\/.* is in src\/components, which imports nothing from a page/}];
 
 tester.run('no-page-in-a-component', structure.rules['no-page-in-a-component'], {
@@ -77,7 +77,7 @@ tester.run('no-page-in-a-component', structure.rules['no-page-in-a-component'], 
   ]
 });
 
-const reachesTheShell = [{message: /^src\/components\/market\/.* is in a domain, which imports only from src\/components and src\/transport/}];
+const shellRefusals = [{message: /^src\/components\/market\/.* is in a domain, which imports only from src\/components and src\/transport/}];
 
 tester.run('no-shell-in-a-domain', structure.rules['no-shell-in-a-domain'], {
   valid: [
@@ -85,58 +85,58 @@ tester.run('no-shell-in-a-domain', structure.rules['no-shell-in-a-domain'], {
     {name: 'should accept a domain that imports another component', code: "import {store} from '@components/store';", filename: componentPath},
     {name: 'should accept a domain’s spec that imports the site’s test support', code: "import {server} from '@__test_support/server';", filename: componentSpecPath},
     {name: 'should accept a control that imports the page', code: "import {usePopoverClosing} from '@page/popoverClosing';", filename: controlPath},
-    {name: 'should accept a loose component that imports the page', code: "import {usePopoverClosing} from '@page/popoverClosing';", filename: inTheCheckout('src/components/Probe.ts')},
+    {name: 'should accept a loose component that imports the page', code: "import {usePopoverClosing} from '@page/popoverClosing';", filename: checkoutPath('src/components/Probe.ts')},
     {name: 'should accept a domain that imports another package', code: "import {maybe} from '@ryandur/sand';", filename: componentPath},
     {name: 'should accept a control that imports the router', code: "import {useNavigate} from 'react-router';", filename: controlPath},
     {name: 'should accept a page that imports the page', code: "import {usePagePaints} from '@page/pagePaints';", filename: home}
   ],
   invalid: [
-    {name: 'should refuse a domain that imports the page', code: "import {usePagePaints} from '@page/pagePaints';", filename: componentPath, errors: reachesTheShell},
-    {name: 'should refuse a domain that imports only a type of the page', code: "import type {Listing} from '@page';", filename: componentPath, errors: reachesTheShell},
-    {name: 'should refuse a domain that imports the environment', code: "import {useEnvironment} from '@environment';", filename: componentPath, errors: reachesTheShell},
-    {name: 'should refuse a domain that imports the banners', code: "import {bannerChange} from '@banners';", filename: componentPath, errors: reachesTheShell},
-    {name: 'should refuse a domain that imports the feedback', code: "import {FeedbackDraftProvider} from '@feedback';", filename: componentPath, errors: reachesTheShell},
-    {name: 'should refuse a domain that imports the navigation', code: "import {Paths} from '@navigation';", filename: componentPath, errors: reachesTheShell},
-    {name: 'should refuse a domain that imports the frame', code: "import {SideNav} from '@frame';", filename: componentPath, errors: reachesTheShell},
-    {name: 'should refuse a domain that imports a file at the root of src', code: "import {SiteProviders} from '../../SiteProviders';", filename: componentPath, errors: reachesTheShell},
-    {name: 'should refuse a domain that reaches the page by a relative path', code: "import {usePagePaints} from '../../page/pagePaints';", filename: componentPath, errors: reachesTheShell},
-    {name: 'should refuse a domain’s own code that imports the site’s test support', code: "import {server} from '@__test_support/server';", filename: componentPath, errors: reachesTheShell},
-    {name: 'should refuse a domain’s spec that imports the page', code: "import {PagePaintsContext} from '@page/pagePaints';", filename: componentSpecPath, errors: reachesTheShell},
-    {name: 'should refuse a domain that imports the router', code: "import {useNavigate} from 'react-router';", filename: componentPath, errors: reachesTheShell},
-    {name: 'should refuse a domain that imports from a part of the router', code: "import {RouterProvider} from 'react-router/dom';", filename: componentPath, errors: reachesTheShell},
-    {name: 'should refuse a domain that imports the router’s own package for Node', code: "import {createReadableStreamFromReadable} from '@react-router/node';", filename: componentPath, errors: reachesTheShell},
-    {name: 'should refuse a domain’s spec that imports the router', code: "import {MemoryRouter} from 'react-router';", filename: componentSpecPath, errors: reachesTheShell}
+    {name: 'should refuse a domain that imports the page', code: "import {usePagePaints} from '@page/pagePaints';", filename: componentPath, errors: shellRefusals},
+    {name: 'should refuse a domain that imports only a type of the page', code: "import type {Listing} from '@page';", filename: componentPath, errors: shellRefusals},
+    {name: 'should refuse a domain that imports the environment', code: "import {useEnvironment} from '@environment';", filename: componentPath, errors: shellRefusals},
+    {name: 'should refuse a domain that imports the banners', code: "import {bannerChange} from '@banners';", filename: componentPath, errors: shellRefusals},
+    {name: 'should refuse a domain that imports the feedback', code: "import {FeedbackDraftProvider} from '@feedback';", filename: componentPath, errors: shellRefusals},
+    {name: 'should refuse a domain that imports the navigation', code: "import {Paths} from '@navigation';", filename: componentPath, errors: shellRefusals},
+    {name: 'should refuse a domain that imports the frame', code: "import {SideNav} from '@frame';", filename: componentPath, errors: shellRefusals},
+    {name: 'should refuse a domain that imports a file at the root of src', code: "import {SiteProviders} from '../../SiteProviders';", filename: componentPath, errors: shellRefusals},
+    {name: 'should refuse a domain that reaches the page by a relative path', code: "import {usePagePaints} from '../../page/pagePaints';", filename: componentPath, errors: shellRefusals},
+    {name: 'should refuse a domain’s own code that imports the site’s test support', code: "import {server} from '@__test_support/server';", filename: componentPath, errors: shellRefusals},
+    {name: 'should refuse a domain’s spec that imports the page', code: "import {PagePaintsContext} from '@page/pagePaints';", filename: componentSpecPath, errors: shellRefusals},
+    {name: 'should refuse a domain that imports the router', code: "import {useNavigate} from 'react-router';", filename: componentPath, errors: shellRefusals},
+    {name: 'should refuse a domain that imports from a part of the router', code: "import {RouterProvider} from 'react-router/dom';", filename: componentPath, errors: shellRefusals},
+    {name: 'should refuse a domain that imports the router’s own package for Node', code: "import {createReadableStreamFromReadable} from '@react-router/node';", filename: componentPath, errors: shellRefusals},
+    {name: 'should refuse a domain’s spec that imports the router', code: "import {MemoryRouter} from 'react-router';", filename: componentSpecPath, errors: shellRefusals}
   ]
 });
 
 tester.run('index-top-level', structure.rules['index-top-level'], {
   valid: [
     {name: 'should not judge a file that is not an index', code: "export * from './placement';", filename: withIndex},
-    {name: 'should count an import of a top-level directory by its bare alias, as src imports http from @transport', code: "export {http} from './http';", filename: inTheCheckout('src/transport/index.ts')},
-    {name: 'should accept an index that exports only a type', code: "export type {Workers} from './environment';", filename: inTheCheckout('src/transport/index.ts')},
-    {name: 'should accept an index that declares what it exports', code: 'export const banners = {};', filename: inTheCheckout('src/banners/index.ts')},
+    {name: 'should count an import of a top-level directory by its bare alias, as src imports http from @transport', code: "export {http} from './http';", filename: checkoutPath('src/transport/index.ts')},
+    {name: 'should accept an index that exports only a type', code: "export type {Workers} from './environment';", filename: checkoutPath('src/transport/index.ts')},
+    {name: 'should accept an index that declares what it exports', code: 'export const banners = {};', filename: checkoutPath('src/banners/index.ts')},
     {name: 'should accept a file that is not an index and exports nothing', code: 'export {};', filename: withIndex}
   ],
   invalid: [
-    {name: 'should refuse an index that exports nothing', code: 'export {};', filename: inTheCheckout('src/banners/index.ts'), errors: [{message: /^src\/banners\/index\.ts exports nothing/}]},
-    {name: 'should refuse an index with only an import', code: "import './Banners.css';", filename: inTheCheckout('src/banners/index.ts'), errors: [{message: /^src\/banners\/index\.ts exports nothing/}]},
-    {name: 'should refuse an index that exports everything unnamed', code: "export * from './placement';", filename: inTheCheckout('src/banners/index.ts'), errors: [{messageId: 'broken'}]},
-    {name: 'should refuse an index that exports from a nested directory', code: "export {x} from './__tests__/x';", filename: inTheCheckout('src/banners/index.ts'), errors: 1}
+    {name: 'should refuse an index that exports nothing', code: 'export {};', filename: checkoutPath('src/banners/index.ts'), errors: [{message: /^src\/banners\/index\.ts exports nothing/}]},
+    {name: 'should refuse an index with only an import', code: "import './Banners.css';", filename: checkoutPath('src/banners/index.ts'), errors: [{message: /^src\/banners\/index\.ts exports nothing/}]},
+    {name: 'should refuse an index that exports everything unnamed', code: "export * from './placement';", filename: checkoutPath('src/banners/index.ts'), errors: [{messageId: 'broken'}]},
+    {name: 'should refuse an index that exports from a nested directory', code: "export {x} from './__tests__/x';", filename: checkoutPath('src/banners/index.ts'), errors: 1}
   ]
 });
 
 tester.run('by-feature', structure.rules['by-feature'], {
   valid: [
     {name: 'should accept a directory named for a feature', code: 'export const x = 1;', filename: withIndex},
-    {name: 'should accept a file named for a context', code: 'export const x = 1;', filename: inTheCheckout('src/pages/Home/plates/platesContext.ts')},
-    {name: 'should accept a directory whose name only starts with context', code: 'export const x = 1;', filename: inTheCheckout('src/pages/Home/contextMenu/Probe.ts')}
+    {name: 'should accept a file named for a context', code: 'export const x = 1;', filename: checkoutPath('src/pages/Home/plates/platesContext.ts')},
+    {name: 'should accept a directory whose name only starts with context', code: 'export const x = 1;', filename: checkoutPath('src/pages/Home/contextMenu/Probe.ts')}
   ],
   invalid: [
-    {name: 'should refuse a directory named for a kind of file', code: 'export const x = 1;', filename: inTheCheckout('src/pages/Home/utils/Probe.ts'), errors: 1},
-    {name: 'should refuse a directory named Context', code: 'export const x = 1;', filename: inTheCheckout('src/pages/Home/Context/Probe.ts'), errors: [{message: 'Context names a React mechanism; name the folder for what it holds'}]},
-    {name: 'should refuse a directory named contexts', code: 'export const x = 1;', filename: inTheCheckout('src/pages/Home/contexts/Probe.ts'), errors: 1},
-    {name: 'should refuse a directory whose name ends in Context', code: 'export const x = 1;', filename: inTheCheckout('src/pages/Home/PlatesContext/Probe.ts'), errors: 1},
-    {name: 'should refuse a directory with a dash', code: 'export const x = 1;', filename: inTheCheckout('src/pages/Home/flat-plates/Probe.ts'), errors: [{message: 'flat-plates has a dash; a directory is camelCase, or PascalCase for a component or a page'}]}
+    {name: 'should refuse a directory named for a kind of file', code: 'export const x = 1;', filename: checkoutPath('src/pages/Home/utils/Probe.ts'), errors: 1},
+    {name: 'should refuse a directory named Context', code: 'export const x = 1;', filename: checkoutPath('src/pages/Home/Context/Probe.ts'), errors: [{message: 'Context names a React mechanism; name the folder for what it holds'}]},
+    {name: 'should refuse a directory named contexts', code: 'export const x = 1;', filename: checkoutPath('src/pages/Home/contexts/Probe.ts'), errors: 1},
+    {name: 'should refuse a directory whose name ends in Context', code: 'export const x = 1;', filename: checkoutPath('src/pages/Home/PlatesContext/Probe.ts'), errors: 1},
+    {name: 'should refuse a directory with a dash', code: 'export const x = 1;', filename: checkoutPath('src/pages/Home/flat-plates/Probe.ts'), errors: [{message: 'flat-plates has a dash; a directory is camelCase, or PascalCase for a component or a page'}]}
   ]
 });
 
@@ -160,7 +160,7 @@ tester.run('directory-earned', structure.rules['directory-earned'], {
   valid: [
     {name: 'should accept a component with its style sheet', code: 'export const x = 1;', filename: inDirectories('pages/Dressed/Dressed.tsx')},
     {name: 'should accept a file beside a directory that earns its own', code: 'export const x = 1;', filename: inDirectories('pages/Holder/Holder.tsx')},
-    {name: 'should accept a directory that holds only a route module', code: 'export const x = 1;', filename: inTheCheckout('src/pages/Practice/SavedTab/route.tsx')},
+    {name: 'should accept a directory that holds only a route module', code: 'export const x = 1;', filename: checkoutPath('src/pages/Practice/SavedTab/route.tsx')},
     {name: 'should accept a single file directly under src', code: 'export const x = 1;', filename: inDirectories('banners/Banners.tsx')},
     {name: 'should say nothing of a directory that isn\'t on the disk', code: 'export const x = 1;', filename: inNoDirectory}
   ],
@@ -204,8 +204,8 @@ const twins = mkdtempSync(join(tmpdir(), 'twins-'));
 afterAll(() => rmSync(twins, {recursive: true}));
 
 const nounWanted = [{messageId: 'broken'}];
-const homeModule = inTheCheckout('src/pages/Home/probe.ts');
-const testSupport = inTheCheckout('src/components/roster/__test_support/Probe.ts');
+const homeModule = checkoutPath('src/pages/Home/probe.ts');
+const testSupport = checkoutPath('src/components/roster/__test_support/Probe.ts');
 
 tester.run('noun-name', structure.rules['noun-name'], {
   valid: [
@@ -221,7 +221,7 @@ tester.run('noun-name', structure.rules['noun-name'], {
     {name: 'should leave a name to the file that declares it', code: "export {howItEnds} from './ending';", filename: home},
     {name: 'should leave a component to component-name', code: 'export const TheRoom = () => null;', filename: home},
     {name: 'should accept a builder in test support, named for the one thing it makes', code: 'export const aUser = () => ({}); export function anAddress() {}', filename: testSupport},
-    {name: 'should accept a builder in the journeys’ test support', code: 'export const aPiece = () => ({});', filename: inTheCheckout('e2e/__test_support/Probe.ts')}
+    {name: 'should accept a builder in the journeys’ test support', code: 'export const aPiece = () => ({});', filename: checkoutPath('e2e/__test_support/Probe.ts')}
   ],
   invalid: [
     {name: 'should refuse a name with why in it', code: 'export const whyItLeft = 1;', filename: home, errors: nounWanted},
@@ -258,44 +258,44 @@ tester.run('noun-name', structure.rules['noun-name'], {
 tester.run('file-name-case', structure.rules['file-name-case'], {
   valid: [
     {name: 'should accept a module beside its own spec', code: 'export const fold = {};', filename: join(twins, 'fold.ts')},
-    {name: 'should accept a module in a camelCase file', code: 'export const pageFocus = {};', filename: inTheCheckout('src/page/pageFocus.ts')},
-    {name: 'should accept a context in a camelCase file', code: 'export const PageFocusContext = createContext(true);', filename: inTheCheckout('src/page/pageFocusContext.ts')},
-    {name: 'should accept a context in a camelCase .tsx file', code: 'export const PageFocusContext = createContext(true);', filename: inTheCheckout('src/page/pageFocusContext.tsx')},
-    {name: 'should accept a context exported by name in a camelCase .tsx file', code: 'const PageFocusContext = createContext(true); export {PageFocusContext};', filename: inTheCheckout('src/page/pageFocusContext.tsx')},
-    {name: 'should accept a capitalized list in a camelCase .tsx file', code: 'export const Steps = [1, 2];', filename: inTheCheckout('src/page/steps.tsx')},
-    {name: 'should accept a type-only module in a camelCase file', code: 'export type Ellipse = {x: number};', filename: inTheCheckout('src/pages/Home/plates/motions/ellipse.ts')},
-    {name: 'should accept a hook in a camelCase .tsx file', code: 'export const useShown = () => null;', filename: inTheCheckout('src/page/useShown.tsx')},
-    {name: 'should accept a component in a PascalCase file', code: 'export const Header: FC = () => null;', filename: inTheCheckout('src/page/Header.tsx')},
-    {name: 'should accept a component exported by name in a PascalCase file', code: 'const Header: FC = () => null; export {Header};', filename: inTheCheckout('src/page/Header.tsx')},
-    {name: 'should accept a route module, whose name the router sets', code: 'export const Room: FC = () => null;', filename: inTheCheckout('src/pages/Home/route.tsx')},
-    {name: 'should accept a component declared as a function in a PascalCase file', code: 'export function Header() { return null; }', filename: inTheCheckout('src/page/Header.tsx')},
-    {name: 'should accept a component made with a function expression in a PascalCase file', code: 'export const Header = function () { return null; };', filename: inTheCheckout('src/page/Header.tsx')},
-    {name: 'should accept a hook beside a type exported on its own in a camelCase .tsx file', code: "export type {Shown} from './shown'; export const useShown = () => null;", filename: inTheCheckout('src/page/useShown.tsx')},
-    {name: 'should accept a hook exported with a type in a camelCase .tsx file', code: 'type Shown = boolean; const useShown = () => null; export {useShown, type Shown};', filename: inTheCheckout('src/page/useShown.tsx')},
-    {name: 'should accept the root, whose name the router sets', code: 'export const Root: FC = () => null;', filename: inTheCheckout('src/root.tsx')},
-    {name: 'should accept an entry file, whose name the router sets', code: 'export const Client: FC = () => null;', filename: inTheCheckout('src/entry.client.tsx')},
-    {name: 'should accept an index that exports a component', code: "export {Header} from './Header';", filename: inTheCheckout('src/page/index.tsx')},
-    {name: 'should accept a declaration file, named for what it declares', code: 'declare const x: string;', filename: inTheCheckout('src/vite-env.d.ts')},
-    {name: 'should accept a spec whose name starts with a capital', code: "test('x', () => {});", filename: inTheCheckout('src/page/__tests__/Header.spec.tsx')},
-    {name: 'should accept a journey whose name starts with a small letter', code: "test('x', () => {});", filename: inTheCheckout('e2e/dragSort.e2e.ts')},
-    {name: 'should accept a journey whose name starts with a capital', code: "test('x', () => {});", filename: inTheCheckout('e2e/Header.e2e.ts')},
-    {name: 'should accept a script in camelCase', code: 'export const customMedia = {};', filename: inTheCheckout('scripts/customMedia.mjs')}
+    {name: 'should accept a module in a camelCase file', code: 'export const pageFocus = {};', filename: checkoutPath('src/page/pageFocus.ts')},
+    {name: 'should accept a context in a camelCase file', code: 'export const PageFocusContext = createContext(true);', filename: checkoutPath('src/page/pageFocusContext.ts')},
+    {name: 'should accept a context in a camelCase .tsx file', code: 'export const PageFocusContext = createContext(true);', filename: checkoutPath('src/page/pageFocusContext.tsx')},
+    {name: 'should accept a context exported by name in a camelCase .tsx file', code: 'const PageFocusContext = createContext(true); export {PageFocusContext};', filename: checkoutPath('src/page/pageFocusContext.tsx')},
+    {name: 'should accept a capitalized list in a camelCase .tsx file', code: 'export const Steps = [1, 2];', filename: checkoutPath('src/page/steps.tsx')},
+    {name: 'should accept a type-only module in a camelCase file', code: 'export type Ellipse = {x: number};', filename: checkoutPath('src/pages/Home/plates/motions/ellipse.ts')},
+    {name: 'should accept a hook in a camelCase .tsx file', code: 'export const useShown = () => null;', filename: checkoutPath('src/page/useShown.tsx')},
+    {name: 'should accept a component in a PascalCase file', code: 'export const Header: FC = () => null;', filename: checkoutPath('src/page/Header.tsx')},
+    {name: 'should accept a component exported by name in a PascalCase file', code: 'const Header: FC = () => null; export {Header};', filename: checkoutPath('src/page/Header.tsx')},
+    {name: 'should accept a route module, whose name the router sets', code: 'export const Room: FC = () => null;', filename: checkoutPath('src/pages/Home/route.tsx')},
+    {name: 'should accept a component declared as a function in a PascalCase file', code: 'export function Header() { return null; }', filename: checkoutPath('src/page/Header.tsx')},
+    {name: 'should accept a component made with a function expression in a PascalCase file', code: 'export const Header = function () { return null; };', filename: checkoutPath('src/page/Header.tsx')},
+    {name: 'should accept a hook beside a type exported on its own in a camelCase .tsx file', code: "export type {Shown} from './shown'; export const useShown = () => null;", filename: checkoutPath('src/page/useShown.tsx')},
+    {name: 'should accept a hook exported with a type in a camelCase .tsx file', code: 'type Shown = boolean; const useShown = () => null; export {useShown, type Shown};', filename: checkoutPath('src/page/useShown.tsx')},
+    {name: 'should accept the root, whose name the router sets', code: 'export const Root: FC = () => null;', filename: checkoutPath('src/root.tsx')},
+    {name: 'should accept an entry file, whose name the router sets', code: 'export const Client: FC = () => null;', filename: checkoutPath('src/entry.client.tsx')},
+    {name: 'should accept an index that exports a component', code: "export {Header} from './Header';", filename: checkoutPath('src/page/index.tsx')},
+    {name: 'should accept a declaration file, named for what it declares', code: 'declare const x: string;', filename: checkoutPath('src/vite-env.d.ts')},
+    {name: 'should accept a spec whose name starts with a capital', code: "test('x', () => {});", filename: checkoutPath('src/page/__tests__/Header.spec.tsx')},
+    {name: 'should accept a journey whose name starts with a small letter', code: "test('x', () => {});", filename: checkoutPath('e2e/dragSort.e2e.ts')},
+    {name: 'should accept a journey whose name starts with a capital', code: "test('x', () => {});", filename: checkoutPath('e2e/Header.e2e.ts')},
+    {name: 'should accept a script in camelCase', code: 'export const customMedia = {};', filename: checkoutPath('scripts/customMedia.mjs')}
   ],
   invalid: [
     {name: 'should refuse a module whose name differs from a component’s only by case', code: 'export const measuredPanel = {};', filename: join(twins, 'measuredPanel.ts'), errors: 1},
-    {name: 'should refuse a module in a dashed file', code: 'export const homeListing = {};', filename: inTheCheckout('src/pages/Home/home-listing.ts'), errors: 1},
-    {name: 'should refuse a context in a PascalCase file', code: 'export const PageFocusContext = createContext(true);', filename: inTheCheckout('src/page/PageFocusContext.ts'), errors: 1},
-    {name: 'should refuse a context in a PascalCase .tsx file', code: 'export const PageFocusContext = createContext(true);', filename: inTheCheckout('src/page/PageFocusContext.tsx'), errors: 1},
-    {name: 'should refuse a component beside a context in a camelCase file', code: 'const Shown = createContext(true); export const Header: FC = () => null;', filename: inTheCheckout('src/page/header.tsx'), errors: 1},
-    {name: 'should refuse a component typed FC whatever makes it, in a camelCase file', code: 'export const Header: FC<Props> = memo(Plain);', filename: inTheCheckout('src/page/header.tsx'), errors: 1},
-    {name: 'should refuse a component with no type in a camelCase file', code: 'export const Header = () => null;', filename: inTheCheckout('src/page/header.tsx'), errors: 1},
-    {name: 'should refuse a component declared as a function in a camelCase file', code: 'export function Header() { return null; }', filename: inTheCheckout('src/page/header.tsx'), errors: 1},
-    {name: 'should refuse a hook in a PascalCase file', code: 'export function useShown() { return null; }', filename: inTheCheckout('src/page/UseShown.tsx'), errors: 1},
-    {name: 'should refuse a component in a camelCase file', code: 'export const Header: FC = () => null;', filename: inTheCheckout('src/page/header.tsx'), errors: 1},
-    {name: 'should refuse a component exported by name in a camelCase file', code: 'const Header: FC = () => null; export {Header};', filename: inTheCheckout('src/page/header.tsx'), errors: 1},
-    {name: 'should refuse a tab.tsx outside the pages', code: 'export const Tab: FC = () => null;', filename: inTheCheckout('src/components/Menu/tab.tsx'), errors: 1},
-    {name: 'should refuse a dashed spec', code: "test('x', () => {});", filename: inTheCheckout('src/pages/Users/__tests__/row-menu.spec.tsx'), errors: 1},
-    {name: 'should refuse a dashed journey', code: "test('x', () => {});", filename: inTheCheckout('e2e/drag-sort.e2e.ts'), errors: 1},
-    {name: 'should refuse a dashed script', code: 'module.exports = {frameCss: {}};', filename: inTheCheckout('scripts/frame-css.cjs'), errors: 1}
+    {name: 'should refuse a module in a dashed file', code: 'export const homeListing = {};', filename: checkoutPath('src/pages/Home/home-listing.ts'), errors: 1},
+    {name: 'should refuse a context in a PascalCase file', code: 'export const PageFocusContext = createContext(true);', filename: checkoutPath('src/page/PageFocusContext.ts'), errors: 1},
+    {name: 'should refuse a context in a PascalCase .tsx file', code: 'export const PageFocusContext = createContext(true);', filename: checkoutPath('src/page/PageFocusContext.tsx'), errors: 1},
+    {name: 'should refuse a component beside a context in a camelCase file', code: 'const Shown = createContext(true); export const Header: FC = () => null;', filename: checkoutPath('src/page/header.tsx'), errors: 1},
+    {name: 'should refuse a component typed FC whatever makes it, in a camelCase file', code: 'export const Header: FC<Props> = memo(Plain);', filename: checkoutPath('src/page/header.tsx'), errors: 1},
+    {name: 'should refuse a component with no type in a camelCase file', code: 'export const Header = () => null;', filename: checkoutPath('src/page/header.tsx'), errors: 1},
+    {name: 'should refuse a component declared as a function in a camelCase file', code: 'export function Header() { return null; }', filename: checkoutPath('src/page/header.tsx'), errors: 1},
+    {name: 'should refuse a hook in a PascalCase file', code: 'export function useShown() { return null; }', filename: checkoutPath('src/page/UseShown.tsx'), errors: 1},
+    {name: 'should refuse a component in a camelCase file', code: 'export const Header: FC = () => null;', filename: checkoutPath('src/page/header.tsx'), errors: 1},
+    {name: 'should refuse a component exported by name in a camelCase file', code: 'const Header: FC = () => null; export {Header};', filename: checkoutPath('src/page/header.tsx'), errors: 1},
+    {name: 'should refuse a tab.tsx outside the pages', code: 'export const Tab: FC = () => null;', filename: checkoutPath('src/components/Menu/tab.tsx'), errors: 1},
+    {name: 'should refuse a dashed spec', code: "test('x', () => {});", filename: checkoutPath('src/pages/Users/__tests__/row-menu.spec.tsx'), errors: 1},
+    {name: 'should refuse a dashed journey', code: "test('x', () => {});", filename: checkoutPath('e2e/drag-sort.e2e.ts'), errors: 1},
+    {name: 'should refuse a dashed script', code: 'module.exports = {frameCss: {}};', filename: checkoutPath('scripts/frame-css.cjs'), errors: 1}
   ]
 });

@@ -14,11 +14,11 @@ const {elements} = require('./scripts/lint/elements.mjs');
 const {tests} = require('./scripts/lint/tests.mjs');
 const {unions} = require('./scripts/lint/unions.mjs');
 
-const lookInAJourney = 'a journey tests what a reader does and meets (.claude/rules/journeys.md), and a computed style is a look, which the lead measures (.claude/rules/tests.md); e2e/looks reads looks';
+const lookRefusal = 'a journey tests what a reader does and meets (.claude/rules/journeys.md), and a computed style is a look, which the lead measures (.claude/rules/tests.md); e2e/looks reads looks';
 const readByLocators = 'a journey reads the page through locators and web-first assertions, as Playwright’s best practices ask; what only the browser draws is the lead’s hand check (.claude/rules/journeys.md)';
 const looksRefused = ['getComputedStyle', 'computedStyleMap', 'toHaveCSS']
-  .map(property => ({property, message: lookInAJourney}));
-const readsWithAReason = [
+  .map(property => ({property, message: lookRefusal}));
+const readsWithReason = [
   'e2e/__test_support/secondWindow.ts', 'e2e/__test_support/dragReadings.ts', 'e2e/__test_support/nudgeToDragover.ts',
   'e2e/__test_support/liftedItem.ts',
   'e2e/__test_support/focusRing.ts',
@@ -78,7 +78,7 @@ const childrenInProps = {
 };
 
 const presence = {'no-restricted-syntax': ['error', comparedToUndefined, inlineAction, childrenInProps]};
-const aClass = {
+const classRefusal = {
   selector: ':matches(ClassDeclaration, ClassExpression)',
   message: 'Write a module, an object of behaviors, never a class.'
 };
@@ -99,7 +99,7 @@ const manualAct = {
   message: 'No act (scripts/review/tests.md): Testing Library\'s own calls wrap the updates they cause. Act through ' +
     'userEvent, and wait for what comes later with findBy or waitFor.'
 };
-const pastThePageObject = {
+const screenRefusal = {
   regex: '^@testing-library/(react|dom)(/.*)?$',
   importNames: ['screen', 'within'],
   message: 'A spec asks through its owner\'s page object in __test_support (scripts/review/tests.md), and the page object ' +
@@ -115,17 +115,17 @@ const supportImports = {
 };
 const specImports = {
   'no-restricted-imports': ['error', {
-    paths: [typeTests, handsOfItsOwn], patterns: [handMadeEvents, manualAct, pastThePageObject]
+    paths: [typeTests, handsOfItsOwn], patterns: [handMadeEvents, manualAct, screenRefusal]
   }]
 };
 const markup = {'no-restricted-syntax': ['error', comparedToUndefined, bareInlineCode, inlineAction, childrenInProps]};
 const modulesOnly = {
-  presence: {'no-restricted-syntax': [...presence['no-restricted-syntax'], aClass]},
-  markup: {'no-restricted-syntax': [...markup['no-restricted-syntax'], aClass]}
+  presence: {'no-restricted-syntax': [...presence['no-restricted-syntax'], classRefusal]},
+  markup: {'no-restricted-syntax': [...markup['no-restricted-syntax'], classRefusal]}
 };
-const aStandInsMethod = 'ObjectExpression > Property > .key';
+const standInMethod = 'ObjectExpression > Property > .key';
 const handMade = name => ({
-  selector: `:matches(Identifier[name="${name}"], Literal[value="${name}"]):not(${aStandInsMethod})`,
+  selector: `:matches(Identifier[name="${name}"], Literal[value="${name}"]):not(${standInMethod})`,
   message: `No ${name} (scripts/review/tests.md): an event only the browser sends is a journey's.`
 });
 // No browser hands a page's control to its service worker late unless the worker's script is held, so this stand-in
@@ -136,17 +136,17 @@ const specSyntax = sends => ({
   markup: {'no-restricted-syntax': [...modulesOnly.markup['no-restricted-syntax'], ...sends.map(handMade)]}
 });
 
-const aBarePromise = {
+const promiseRefusal = {
   selector: ':matches(AwaitExpression, NewExpression[callee.name="Promise"], CallExpression[callee.property.name="then"], ' +
     ':function[async=true], :function > TSTypeAnnotation > TSTypeReference[typeName.name=/^Promise(Like)?$/], ' +
     ':function > TSTypeAnnotation > TSUnionType > TSTypeReference[typeName.name=/^Promise(Like)?$/])',
   message: 'No bare promise in src: wrap what the platform hands over in asyncResult, or drop it with void.'
 };
 const promiseFree = {
-  presence: {'no-restricted-syntax': [...modulesOnly.presence['no-restricted-syntax'], aBarePromise]},
-  markup: {'no-restricted-syntax': [...modulesOnly.markup['no-restricted-syntax'], aBarePromise]}
+  presence: {'no-restricted-syntax': [...modulesOnly.presence['no-restricted-syntax'], promiseRefusal]},
+  markup: {'no-restricted-syntax': [...modulesOnly.markup['no-restricted-syntax'], promiseRefusal]}
 };
-const shapedByTheFramework = ['src/routes.ts', 'src/entry.server.tsx'];
+const frameworkFiles = ['src/routes.ts', 'src/entry.server.tsx'];
 const noMutation = 'No mutation in src (.claude/rules/modules.md): build a new value, or keep state between events in a store from ' +
   '@components/store';
 const platformFields = 'textContent|value|defaultValue|checked|open|hidden|tabIndex|className|current|' +
@@ -158,7 +158,7 @@ const freshArray = 'map|filter|flatMap|flat|slice|concat|split|keys|values|entri
 const orderedCopy = ':not([callee.property.name=/^(sort|reverse)$/]:matches([callee.object.type="ArrayExpression"], ' +
   `[callee.object.type="CallExpression"][callee.object.callee.property.name=/^(${freshArray})$/]))`;
 // http's delete is HTTP's DELETE.
-const returnsANewValue = ':not([callee.object.name="http"][callee.property.name="delete"])' +
+const newValueCalls = ':not([callee.object.name="http"][callee.property.name="delete"])' +
   ':not([callee.object.name="usersApi"][callee.property.name=/^(add|delete)$/])' +
   ':not([callee.object.name="tally"][callee.property.name="add"])';
 const mutation = [
@@ -183,7 +183,7 @@ const mutation = [
   {
     selector: 'CallExpression' +
       `:matches([callee.property.name=/^(${mutators})$/], [callee.property.value=/^(${mutators})$/])` +
-      ':not([callee.object.property.name="classList"])' + orderedCopy + returnsANewValue,
+      ':not([callee.object.property.name="classList"])' + orderedCopy + newValueCalls,
     message: `${noMutation}: map, filter, concat, [...list].sort() for a sorted copy, or a Map or URLSearchParams ` +
       'built from entries.'
   },
@@ -232,7 +232,7 @@ const vanilla = ['src/pages/Demos/Tables/frame/vanilla/**',
   'src/pages/Demos/Tables/builds/OrderedRowsTable/vanilla/**',
   'src/pages/Demos/Tables/builds/WidenedColumnsTable/vanilla/**'];
 
-const refsWithAReason = [
+const refsWithReason = [
   // reason (2): reads the height its panel stands at, which no event gives
   'src/pages/Demos/Accordions/measuredHeightPart/MeasuredPanel/MeasuredPanel.tsx',
   // reasons (1) and (4): its sample calls show(), so its page does too, and it closes the dialog when the page
@@ -245,7 +245,7 @@ const refsWithAReason = [
 
 const specsAndTheirSupport = ['**/__tests__/**', '**/__test_support/**'];
 
-const stateWithAReason = [
+const stateWithReason = [
   // holds its button, handed over by a callback ref, to let go of a pointer the button has lost
   'src/components/DragSortableTable/ResizeHandle/ResizeHandle.tsx',
   // holds its popover, handed over by a callback ref
@@ -265,7 +265,7 @@ const stateWithAReason = [
   'src/pages/Games/Chess/keyboardFocus/useFocusPlace.ts'
 ];
 
-const dressedWithAReason = [
+const dressedWithReason = [
   // evens out a browser difference: Safari's plain Tab skips a button with no tabindex written
   'src/pages/Demos/DemoButton.tsx',
   // knows where MDN's pages are, so a caller names only the page's path
@@ -278,30 +278,30 @@ const dressedWithAReason = [
   'src/pages/Home/plates/motions/TurnHead.tsx'
 ];
 
-const theRunnersStorage = ['localStorage', 'sessionStorage'].map(name => ({
+const runnerStorage = ['localStorage', 'sessionStorage'].map(name => ({
   name,
   message: `No ${name} of the runner's window in a spec: every spec would share it. Build a page with freshBrowser from ` +
     '@__test_support/freshBrowser and pass it to TestApp.'
 }));
-const theRunnersAddress = ['location', 'history'].map(name => ({
+const runnerAddress = ['location', 'history'].map(name => ({
   name,
   message: `No ${name} of the runner's window in a spec: the app is never at that address. Read appAddress, or build a page ` +
     'with freshBrowser from @__test_support/freshBrowser.'
 }));
-const theRunners = [...theRunnersStorage, ...theRunnersAddress];
+const runnerGlobals = [...runnerStorage, ...runnerAddress];
 const typeTestsNeedingNoImport = typeTests.importNames.map(name => ({name, message: typeTests.message}));
-const aBrowserForEachSpec = {
-  'no-restricted-globals': ['error', ...theRunners, ...typeTestsNeedingNoImport],
+const specBrowserRules = {
+  'no-restricted-globals': ['error', ...runnerGlobals, ...typeTestsNeedingNoImport],
   'no-restricted-properties': ['error', ...['window', 'globalThis', 'self'].flatMap(object =>
-    theRunners.map(({name, message}) => ({object, property: name, message}))),
-  ...theRunnersAddress.filter(({name}) => name === 'location')
+    runnerGlobals.map(({name, message}) => ({object, property: name, message}))),
+  ...runnerAddress.filter(({name}) => name === 'location')
     .map(({name, message}) => ({object: 'document', property: name, message}))]
 };
 
 const refsRestricted = {
   name: 'react',
   importNames: ['useRef', 'createRef', 'forwardRef'],
-  message: 'a ref holds a dialog shown as a modal, reads an element\'s details nothing else gives, shows or hides a popover that no attribute opens in every browser, or shows a dialog that is not modal by show() where a tutorial\'s sample calls it; list the file in refsWithAReason. An element an event hands over, its currentTarget, needs no ref'
+  message: 'a ref holds a dialog shown as a modal, reads an element\'s details nothing else gives, shows or hides a popover that no attribute opens in every browser, or shows a dialog that is not modal by show() where a tutorial\'s sample calls it; list the file in refsWithReason. An element an event hands over, its currentTarget, needs no ref'
 };
 
 const carriedLinks = ['src/navigation/carriedLink/CarriedLink.tsx', 'src/navigation/carriedLink/CarriedNavLink.tsx'];
@@ -312,12 +312,12 @@ const linksRestricted = {
   message: 'a link keeps the reader\'s address: use CarriedLink or CarriedNavLink from @navigation/carriedLink'
 };
 
-const classLookupsWithAReason = [
+const classLookupsWithReason = [
   // the plain fold's script is the old way the Accordions tab lists, and the old way finds by class
   'src/pages/Demos/Accordions/measuredHeightPart/plainFoldScript.ts'
 ];
 
-const lookupsWithAReason = [
+const lookupsWithReason = [
   // a link's #fragment names an element of any page, which no handler, state or ref of ours holds
   'src/navigation/arrival/arrival.ts',
   // a popover opened before hydration fired its toggle before React could hear it, and the platform marks an open
@@ -388,37 +388,37 @@ module.exports = [
   },
   {
     files: ['src/**/*.ts'],
-    ignores: ['**/__tests__/**', '**/__test_support/**', '**/*.d.ts', ...shapedByTheFramework],
+    ignores: ['**/__tests__/**', '**/__test_support/**', '**/*.d.ts', ...frameworkFiles],
     rules: promiseFree.presence
   },
   {
     files: ['src/**/*.tsx'],
-    ignores: ['**/__tests__/**', '**/__test_support/**', ...shapedByTheFramework],
+    ignores: ['**/__tests__/**', '**/__test_support/**', ...frameworkFiles],
     rules: promiseFree.markup
   },
   {
     files: ['src/**/*.ts'],
-    ignores: ['**/__tests__/**', '**/__test_support/**', '**/*.d.ts', ...shapedByTheFramework],
+    ignores: ['**/__tests__/**', '**/__test_support/**', '**/*.d.ts', ...frameworkFiles],
     rules: mutationFree.presence
   },
   {
     files: ['src/**/*.tsx'],
-    ignores: ['**/__tests__/**', '**/__test_support/**', ...shapedByTheFramework],
+    ignores: ['**/__tests__/**', '**/__test_support/**', ...frameworkFiles],
     rules: mutationFree.markup
   },
   {
-    files: shapedByTheFramework.filter(file => file.endsWith('.ts')),
+    files: frameworkFiles.filter(file => file.endsWith('.ts')),
     rules: mutationFree.framework.presence
   },
   {
-    files: shapedByTheFramework.filter(file => file.endsWith('.tsx')),
+    files: frameworkFiles.filter(file => file.endsWith('.tsx')),
     rules: mutationFree.framework.markup
   },
   {
     files: ['src/components/market/plainTypeScript/plainHistory.ts'],
     rules: {
       'no-restricted-syntax': mutationFree.presence['no-restricted-syntax']
-        .filter(rule => rule !== comparedToUndefined && rule !== aBarePromise)
+        .filter(rule => rule !== comparedToUndefined && rule !== promiseRefusal)
     }
   },
   {
@@ -433,7 +433,7 @@ module.exports = [
   },
   {
     files: ['src/**/*.tsx'],
-    ignores: ['**/__tests__/**', '**/__test_support/**', ...dressedWithAReason],
+    ignores: ['**/__tests__/**', '**/__test_support/**', ...dressedWithReason],
     rules: {'components/no-dressed-element': 'error'}
   },
   {
@@ -473,7 +473,7 @@ module.exports = [
   },
   {
     files: ['src/**/__tests__/**/*.{ts,tsx}', 'src/**/__test_support/**/*.{ts,tsx}'],
-    rules: aBrowserForEachSpec
+    rules: specBrowserRules
   },
   {
     files: ['src/**/__test_support/**/*.{ts,tsx}'],
@@ -486,7 +486,7 @@ module.exports = [
     plugins: {playwright},
     rules: {
       ...journeys,
-      'no-restricted-globals': ['error', {name: 'getComputedStyle', message: lookInAJourney}],
+      'no-restricted-globals': ['error', {name: 'getComputedStyle', message: lookRefusal}],
       'no-restricted-properties': ['error', ...looksRefused]
     }
   },
@@ -496,7 +496,7 @@ module.exports = [
   },
   {
     files: ['e2e/**/*.ts'],
-    ignores: ['e2e/looks/**', 'e2e/media/**', ...readsWithAReason],
+    ignores: ['e2e/looks/**', 'e2e/media/**', ...readsWithReason],
     rules: {
       'no-restricted-properties': ['error', ...looksRefused,
         ...['evaluate', 'evaluateAll', 'evaluateHandle', 'waitForFunction', '$eval', '$$eval']
@@ -552,17 +552,17 @@ module.exports = [
   },
   {
     files: ['src/**/*.{ts,tsx}'],
-    ignores: [...specsAndTheirSupport, ...refsWithAReason, ...carriedLinks],
+    ignores: [...specsAndTheirSupport, ...refsWithReason, ...carriedLinks],
     rules: {'no-restricted-imports': ['error', {paths: [refsRestricted, linksRestricted]}]}
   },
   {
     files: ['src/**/*.{ts,tsx}'],
-    ignores: [...specsAndTheirSupport, ...stateWithAReason],
+    ignores: [...specsAndTheirSupport, ...stateWithReason],
     plugins: {components},
     rules: {'components/state-in-a-reducer': 'error'}
   },
   {
-    files: refsWithAReason,
+    files: refsWithReason,
     rules: {'no-restricted-imports': ['error', {paths: [linksRestricted]}]}
   },
   {
@@ -612,13 +612,13 @@ module.exports = [
   },
   {
     files: ['src/**/*.{ts,tsx}'],
-    ignores: [...specsAndTheirSupport, ...classLookupsWithAReason],
+    ignores: [...specsAndTheirSupport, ...classLookupsWithReason],
     plugins: {elements},
     rules: {'elements/no-class-lookups': 'error'}
   },
   {
     files: ['src/**/*.{ts,tsx}'],
-    ignores: [...specsAndTheirSupport, ...vanilla, ...lookupsWithAReason],
+    ignores: [...specsAndTheirSupport, ...vanilla, ...lookupsWithReason],
     plugins: {elements},
     rules: {'elements/no-lookups-in-react': 'error'}
   },

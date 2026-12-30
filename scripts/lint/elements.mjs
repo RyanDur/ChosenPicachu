@@ -51,7 +51,7 @@ const fieldsetOpensWithItsLegend = {
 };
 
 /** @type {import('eslint').Rule.RuleModule} */
-const noFooterInADialog = {
+const noFooterInDialog = {
   meta: {
     type: 'problem',
     messages: {landmark: 'a footer inside a dialog is a second landmark; the dialog\'s actions sit in its form'}
@@ -70,7 +70,7 @@ const bracketed = /\[[^\]]*]/g;
  * @param {string} selector
  * @returns {boolean}
  */
-const namesAClass = selector => {
+const namesClass = selector => {
   const unquoted = selector.replace(quoted, '""').replace(/\\\\/g, '_');
   return /\[\s*class\s*(?:[~|^$*]?=|])/i.test(unquoted)
     || /(?<!\\)\.(?:-?[A-Za-z_\u0080-\uFFFF]|--|\\)/.test(unquoted.replace(bracketed, ''));
@@ -126,7 +126,7 @@ const noClassLookups = {
     messages: {
       byClass: 'a class dresses an element: a plain script finds it by a data attribute that names the behavior, '
         + 'such as [data-drag-sortable], or by its element, such as thead, and React code takes it from its own handler, '
-        + 'its state or an allowed ref; an exhibit whose sample shows the old way lists its file in classLookupsWithAReason'
+        + 'its state or an allowed ref; an exhibit whose sample shows the old way lists its file in classLookupsWithReason'
     }
   },
   create: context => ({
@@ -134,11 +134,11 @@ const noClassLookups = {
       const callee = unwrapped(call.callee);
       if (callee.type !== 'MemberExpression') return;
       const named = nameOf(callee.property, callee.computed);
-      const readsAClass = named === 'getElementsByClassName'
+      const readsClass = named === 'getElementsByClassName'
         || (named === 'contains' && unwrapped(callee.object).type === 'MemberExpression'
           && nameOf(unwrapped(callee.object).property, unwrapped(callee.object).computed) === 'classList')
-        || (selectorCalls.has(named) && namesAClass(writtenSelector(call.arguments[0])));
-      if (readsAClass) context.report({node: call, messageId: 'byClass'});
+        || (selectorCalls.has(named) && namesClass(writtenSelector(call.arguments[0])));
+      if (readsClass) context.report({node: call, messageId: 'byClass'});
     }
   })
 };
@@ -240,7 +240,7 @@ const opensAuto = popover => not(['ObjectExpression', 'ArrayExpression'].include
  * @param {any} node
  * @param {(name: string) => any} holds
  */
-const reportsAnUnclosed = (context, node, holds) => {
+const reportsUnclosedPopover = (context, node, holds) => {
   if (not(holds('onBeforeToggle'))) context.report({node, messageId: 'unclosed'});
   else if (not(holds('ref'))) context.report({node, messageId: 'unfound'});
 };
@@ -257,11 +257,13 @@ const popoverClosesWithHistory = {
   create: context => ({
     'JSXOpeningElement[name.type="JSXIdentifier"][name.name!="Menu"]': node => {
       const popover = attributeOf(node, 'popover');
-      if (is(popover) && not(staysOpen(popover))) reportsAnUnclosed(context, node, name => attributeOf(node, name));
+      if (is(popover) && not(staysOpen(popover))) {
+        reportsUnclosedPopover(context, node, name => attributeOf(node, name));
+      }
     },
     ObjectExpression: node => {
       const popover = propertyOf(node, 'popover');
-      if (is(popover) && opensAuto(popover)) reportsAnUnclosed(context, node, name => propertyOf(node, name));
+      if (is(popover) && opensAuto(popover)) reportsUnclosedPopover(context, node, name => propertyOf(node, name));
     }
   })
 };
@@ -285,7 +287,7 @@ export const elements = {rules: {
   'no-div': noDiv,
   'step-opens-with-its-heading': stepOpensWithItsHeading,
   'fieldset-opens-with-its-legend': fieldsetOpensWithItsLegend,
-  'no-footer-in-a-dialog': noFooterInADialog,
+  'no-footer-in-a-dialog': noFooterInDialog,
   'opens-through-modal-opener': opensThroughModalOpener,
   'popover-closes-with-history': popoverClosesWithHistory
 }};

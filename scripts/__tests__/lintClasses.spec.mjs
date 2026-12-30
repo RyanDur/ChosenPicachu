@@ -9,7 +9,7 @@ const fancyField = join(process.cwd(), 'src/pages/Users/UserInformation/fancyFie
 const banners = join(process.cwd(), 'src/banners/Banners/Probe.tsx');
 const frameBuild = join(process.cwd(), 'src/pages/Demos/Tables/frame/Probe.ts');
 const candle = join(process.cwd(), 'src/pages/Demos/Charts/Candles/Probe.tsx');
-const besideTheDrawings = join(process.cwd(), 'src/pages/Practice/Probe.tsx');
+const probePath = join(process.cwd(), 'src/pages/Practice/Probe.tsx');
 
 const tester = new RuleTester({languageOptions: {parserOptions: {ecmaFeatures: {jsx: true}}}});
 const unread = name => ({messageId: 'undefined', data: {name}});
@@ -32,12 +32,12 @@ tester.run('class-defined', classes.rules['class-defined'], {
     {name: 'should leave a string constant alone when its name does not end in Look', code: "const heading = 'no-such-word';", filename: fancyField},
     {name: 'should not read a look record\'s keys as classes', code: "const cardLook = {'no-such-word': 'muted-ink'};", filename: fancyField},
     {name: 'should accept a class the frame world imports, in a file inside the frame', code: "cell.classList.add('grabbable');", filename: frameBuild},
-    {name: 'should accept a class a drawing\'s sheet reads, in the file that names the sheet', code: "const drawing = {sheet: 'src/pages/Practice/structure/LandmarkMap/LandmarkMap.css'};\nconst partLook = {landmark: 'landmark-box'};", filename: besideTheDrawings}
+    {name: 'should accept a class a drawing\'s sheet reads, in the file that names the sheet', code: "const drawing = {sheet: 'src/pages/Practice/structure/LandmarkMap/LandmarkMap.css'};\nconst partLook = {landmark: 'landmark-box'};", filename: probePath}
   ],
   invalid: [
     {name: 'should refuse a class no sheet reads', code: '<p className="no-such-word"/>', filename: fancyField, errors: [unread('no-such-word')]},
     {name: 'should refuse a class only another component\'s sheet reads', code: '<p className="fancy"/>', filename: banners, errors: [unread('fancy')]},
-    {name: 'should refuse a class only a drawing\'s sheet reads, in a file beside the one that names the sheet', code: '<p className="landmark-box"/>', filename: besideTheDrawings, errors: [unread('landmark-box')]},
+    {name: 'should refuse a class only a drawing\'s sheet reads, in a file beside the one that names the sheet', code: '<p className="landmark-box"/>', filename: probePath, errors: [unread('landmark-box')]},
     {name: 'should refuse a template prefix no class starts with', code: 'const p = <p className={`nowhere-${side}`}/>;', filename: fancyField, errors: [{messageId: 'unopened', data: {prefix: 'nowhere-'}}]},
     {name: 'should read both sides of a ternary', code: "const p = <p className={on ? 'no-such-word' : 'nor-this'}/>;", filename: fancyField, errors: [unread('no-such-word'), unread('nor-this')]},
     {name: 'should read the right side of &&', code: "const p = <p className={classes.of('muted-ink', on && 'no-such-word')}/>;", filename: fancyField, errors: [unread('no-such-word')]},

@@ -7,16 +7,16 @@ const port = maybe(process.env.STAGE_PORT).orElse('4520');
 
 // React throws away a page whose markup differs from what its script draws (#418)
 const {feedbackToken, tradeProduct} = stageEnvironment(Number(port));
-const asTheStageServesIt = {
+const stageEnv = {
   ...process.env,
   VITE_APP_FEEDBACK_TOKEN: feedbackToken,
   VITE_APP_TRADE_PRODUCT: tradeProduct
 };
 
 const vite = join('node_modules', '.bin', 'vite');
-execFileSync(vite, ['build', '--outDir', 'build-ssr/client'], {stdio: 'inherit', env: asTheStageServesIt});
+execFileSync(vite, ['build', '--outDir', 'build-ssr/client'], {stdio: 'inherit', env: stageEnv});
 execFileSync(vite, ['build', '--ssr', 'src/entry.server.tsx', '--outDir', 'build-ssr/server'],
-  {stdio: 'inherit', env: asTheStageServesIt});
+  {stdio: 'inherit', env: stageEnv});
 
 Object.assign(process.env, {STAGE_RENDER: 'on', STAGE_SITE: 'build-ssr/client', STAGE_PORT: port});
 await import('./lighthouse/server.mjs');

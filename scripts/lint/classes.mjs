@@ -144,7 +144,7 @@ const variableNamed = (name, scope) => {
  * @param {any} callee
  * @returns {boolean} whether it joins an array, as [card, 'lifted'].join(' ') does
  */
-const joinsAnArray = callee =>
+const joinsArray = callee =>
   callee.type === 'MemberExpression' && not(callee.computed) && callee.property.name === 'join';
 
 /**
@@ -183,7 +183,7 @@ const namesHeld = (node, scope, followed = []) => {
     case 'SpreadElement':
       return held(value.argument);
     case 'CallExpression':
-      if (joinsAnArray(value.callee)) {
+      if (joinsArray(value.callee)) {
         const pieces = value.callee.object;
         if (pieces.type === 'ArrayExpression') return pieces.elements.map(held).join(separatorIn(value.arguments));
         return keepsClassesApart(value.arguments) ? held(pieces) : '';
@@ -221,11 +221,11 @@ const wordsKept = record => {
  * @param {any} node
  * @returns {boolean} whether class-defined reads it in a constant named for a look, however deep
  */
-const isReadInALook = node => {
+const isReadInLook = node => {
   const {parent} = node;
   if (parent.type === 'VariableDeclarator') return looksName.test(parent.id.name ?? '');
   const holder = parent.type === 'Property' ? parent.parent : parent;
-  return partsRead(holder).includes(node) && isReadInALook(holder);
+  return partsRead(holder).includes(node) && isReadInLook(holder);
 };
 
 const holdsSeveral = (node, scope) => wordsOf(namesHeld(node, scope)).length > 1;
@@ -241,7 +241,7 @@ const heldLists = (node, found) => {
       node.expressions.forEach(expression => heldLists(expression, found));
       return;
     case 'CallExpression':
-      if (joinsAnArray(node.callee)) {
+      if (joinsArray(node.callee)) {
         const pieces = node.callee.object;
         if (pieces.type === 'ArrayExpression' || keepsClassesApart(node.arguments)) heldLists(pieces, found);
       } else if (joinsClasses(node.callee)) node.arguments.forEach(argument => heldLists(argument, found));
@@ -279,7 +279,7 @@ const isCalled = worn => worn.parent.type === 'CallExpression' && worn.parent.ca
  * @param {any} scope
  * @returns {(definition: any) => boolean} whether a definition of that name holds a list of classes
  */
-const holdsAList = (worn, scope) => ({type, node}) => {
+const holdsList = (worn, scope) => ({type, node}) => {
   if (type === 'ImportBinding' && isCalled(worn)) return false;
   if (type === 'ImportBinding') return worn.type === 'Identifier' || not(worn.computed);
   if (type === 'FunctionName') return worn.type === 'Identifier' && holdsSeveral(node, scope);
@@ -305,7 +305,7 @@ const noListHeld = {
         if (holder.type !== 'Identifier') return;
         const scope = context.sourceCode.getScope(worn);
         const variable = variableNamed(holder.name, scope);
-        if (has(variable) && is(variable.defs.some(holdsAList(worn, scope)))) {
+        if (has(variable) && is(variable.defs.some(holdsList(worn, scope)))) {
           const isImported = is(variable.defs.some(({type}) => type === 'ImportBinding'));
           context.report({node: worn, messageId: isImported ? 'unseen' : 'held', data: {name: context.sourceCode.getText(worn)}});
         }
@@ -444,12 +444,12 @@ export const classesOver = src => {
        * @param {string} word one with no dash can be a class and an everyday word at once, as closed is
        * @returns {boolean}
        */
-      const isPlainlyAClass = word => word.includes('-') && (own.has(word) || shared.has(word));
+      const isPlainlyClass = word => word.includes('-') && (own.has(word) || shared.has(word));
       return {
         ObjectExpression: node => {
           const words = wordsKept(node);
-          const holdsClasses = words.length > 0 && words.every(isPlainlyAClass);
-          if (holdsClasses && not(isReadInALook(node))) context.report({node, messageId: 'unnamed'});
+          const holdsClasses = words.length > 0 && words.every(isPlainlyClass);
+          if (holdsClasses && not(isReadInLook(node))) context.report({node, messageId: 'unnamed'});
         }
       };
     }

@@ -5,7 +5,7 @@ const name = 'chosen/compositor-motion';
 const composited = new Set(['transform', 'translate', 'rotate', 'scale', 'opacity', 'filter']);
 const discrete = new Set(['visibility', 'content-visibility', 'display', 'overlay']);
 const tracks = new Set(['grid-template-rows', 'grid-template-columns']);
-const notAProperty = /^(\d|\.|-?\d|cubic-bezier|steps|linear|ease|step-|allow-discrete|normal|none|initial|inherit|unset)/;
+const nonPropertyPattern = /^(\d|\.|-?\d|cubic-bezier|steps|linear|ease|step-|allow-discrete|normal|none|initial|inherit|unset)/;
 
 const messages = stylelint.utils.ruleMessages(name, {
   /** @param {string} property */
@@ -29,7 +29,7 @@ const flattened = value => value.split('').reduce(keepOutermost, {text: '', dept
 const items = value => flattened(value).split(',').map(item => item.trim()).filter(item => item !== '');
 
 /** @param {string} item */
-const propertyIn = item => maybe(item.split(/\s+/).find(word => not(notAProperty.test(word)))).orElse('all');
+const propertyIn = item => maybe(item.split(/\s+/).find(word => not(nonPropertyPattern.test(word)))).orElse('all');
 
 const time = /^[\d.]+m?s$/i;
 const easing = /^(cubic-bezier|steps|linear)\(\)$/;
@@ -44,7 +44,7 @@ const flips = item => maybe(item.split(/\s+/).find(measures))
 /** @param {string} property */
 const allowed = property => property === 'none' || composited.has(property) || discrete.has(property) || tracks.has(property);
 
-const layoutMotionWithAReason = [
+const layoutMotionWithReason = [
   {property: 'block-size', file: 'src/styles/reset.css', selector: 'details::details-content'},
   {property: 'inset', file: 'src/components/PillGlider/PillGlider.css', selector: '.pills::before'}
 ];
@@ -76,7 +76,7 @@ const resolvedSelectors = node => {
 const excused = (declaration, property) => {
   const selectors = resolvedSelectors(declaration.parent);
   const file = maybe(declaration.source).mBind(({input}) => maybe(input.file)).orElse('');
-  return layoutMotionWithAReason.some(reason => reason.property === property && file.endsWith(reason.file)
+  return layoutMotionWithReason.some(reason => reason.property === property && file.endsWith(reason.file)
     && selectors.every(selector => selector === reason.selector));
 };
 

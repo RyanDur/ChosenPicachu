@@ -3,8 +3,8 @@ const {empty, has, maybe, not} = require('@ryandur/sand');
 
 const {assertionPatience} = require('./e2e/__test_support/patience.json');
 const devices = require('./e2e/__test_support/devices.json');
-const rendersOnTheServer = process.env.STAGE_RENDER === 'on';
-const stagePort = maybe(process.env.STAGE_PORT).orElse(rendersOnTheServer ? '4520' : '4517');
+const rendersOnServer = process.env.STAGE_RENDER === 'on';
+const stagePort = maybe(process.env.STAGE_PORT).orElse(rendersOnServer ? '4520' : '4517');
 const stage = `http://localhost:${stagePort}/ChosenPicachu/`;
 const smoke = '**/smoke.e2e.ts';
 /** @typedef {import('@playwright/test').PlaywrightWorkerOptions['browserName']} BrowserName */
@@ -16,13 +16,13 @@ const tagged = tags => `(?=.*@(${tags.join('|')})(?![\\w-]))`;
 /** @param {string[]} tags */
 const untagged = tags => `(?!.*@(${tags.join('|')})(?![\\w-]))`;
 /** @param {BrowserName} engine */
-const inThe = engine => engine === 'chromium' ? '' : tagged([engine]);
-const onThisSite = rendersOnTheServer ? tagged(['serverRendered']) : '';
+const tagsFor = engine => engine === 'chromium' ? '' : tagged([engine]);
+const onThisSite = rendersOnServer ? tagged(['serverRendered']) : '';
 /**
  * @param {BrowserName} engine
  * @param {string} where
  */
-const journeysFor = (engine, where) => new RegExp(`^${onThisSite}${inThe(engine)}${where}`);
+const journeysFor = (engine, where) => new RegExp(`^${onThisSite}${tagsFor(engine)}${where}`);
 
 module.exports = defineConfig({
   testDir: './e2e',
@@ -40,11 +40,11 @@ module.exports = defineConfig({
     trace: 'retain-on-failure'
   },
   webServer: {
-    command: rendersOnTheServer ? 'node scripts/ssr.mjs' : 'node scripts/lighthouse/server.mjs',
+    command: rendersOnServer ? 'node scripts/ssr.mjs' : 'node scripts/lighthouse/server.mjs',
     env: {STAGE_PORT: stagePort},
     url: stage,
     timeout: 120_000,
-    reuseExistingServer: not(rendersOnTheServer) && empty(process.env.CI)
+    reuseExistingServer: not(rendersOnServer) && empty(process.env.CI)
   },
   projects: engines.flatMap(browserName => [
     {name: browserName, use: {browserName}, grep: journeysFor(browserName, untagged(Object.keys(devices)))},
