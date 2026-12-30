@@ -225,9 +225,9 @@ describe('the stories of let’s build this feature', () => {
 
     expect(story).toHaveAttribute('open');
     await partFoot.follow('Previous: 7. A modal with the dialog element');
-    const thePartBefore = await appAddress.movedOnFrom(demosAt(popoverFeaturesPath));
+    const previousPart = await appAddress.movedOnFrom(demosAt(popoverFeaturesPath));
     await appAddress.back();
-    expect(await appAddress.movedOnFrom(thePartBefore)).toBe(demosAt(popoverFeaturesPath));
+    expect(await appAddress.movedOnFrom(previousPart)).toBe(demosAt(popoverFeaturesPath));
   });
 
   test('should open the one a saved link names by the story’s record', async () => {

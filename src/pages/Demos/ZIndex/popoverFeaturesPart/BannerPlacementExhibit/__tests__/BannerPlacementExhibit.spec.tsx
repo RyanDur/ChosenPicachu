@@ -86,14 +86,14 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
   test('should say the banner opens at the place the reader chose', async () => {
     render(<TestApp at={demosAt(popoverFeaturesPath, '?demos-banner-lands=bottom-right')}/>);
 
-    expect(await bannerPlacementExhibit.whatTheBannerDid())
+    expect(await bannerPlacementExhibit.verdict())
       .toHaveTextContent('The banner opens at the bottom right corner of the window, and stays until we press ×.');
   });
 
   test('should say where the banner lands and where it comes from together', async () => {
     render(<TestApp at={demosAt(popoverFeaturesPath, '?demos-banner-lands=top-left&demos-banner-from=left')}/>);
 
-    expect(await bannerPlacementExhibit.whatTheBannerDid()).toHaveTextContent(
+    expect(await bannerPlacementExhibit.verdict()).toHaveTextContent(
       'The banner opens at the top left corner of the window, sliding in from the left, and stays until we press ×.');
   });
 
@@ -118,7 +118,7 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
   test('should not tell where the banner lands while it lands in the middle', async () => {
     render(<TestApp at={demosAt(popoverFeaturesPath)}/>);
 
-    await bannerPlacementExhibit.whatTheBannerDid();
+    await bannerPlacementExhibit.verdict();
 
     expect(await bannerPlacementExhibit.missingResultLine('Where it lands:')).not.toBeInTheDocument();
   });
@@ -138,7 +138,7 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
   test('should choose the direction the reader presses, and keep it in the address', async () => {
     render(<TestApp at={demosAt(popoverFeaturesPath)}/>);
 
-    await bannerPlacementExhibit.aNewBannerGoes('below');
+    await bannerPlacementExhibit.newBannerGoes('below');
 
     expect(await bannerPlacementExhibit.pressedDirections()).toEqual(['below']);
     await waitFor(() => expect(appAddress.search()).toHaveTextContent(/^\?demos-banner-goes=down$/));
@@ -153,7 +153,7 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
   test('should empty the direction when the reader presses the chosen one again', async () => {
     render(<TestApp at={demosAt(popoverFeaturesPath, '?demos-banner-goes=up')}/>);
 
-    await bannerPlacementExhibit.aNewBannerGoes('above');
+    await bannerPlacementExhibit.newBannerGoes('above');
 
     expect(await bannerPlacementExhibit.pressedDirections()).toEqual([]);
     await waitFor(() => expect(appAddress.search()).toBeEmptyDOMElement());
@@ -236,7 +236,7 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
   test('should mark the CSS once the reader chooses a direction', async () => {
     render(<TestApp at={demosAt(popoverFeaturesPath)}/>);
 
-    await bannerPlacementExhibit.aNewBannerGoes('below');
+    await bannerPlacementExhibit.newBannerGoes('below');
 
     await waitFor(async () => expect(await bannerPlacementExhibit.marksInTheCss()).not.toHaveLength(0));
   });
@@ -267,7 +267,7 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
   test('should empty the time when the reader empties where a new banner goes', async () => {
     render(<TestApp at={demosAt(popoverFeaturesPath, '?demos-banner-from=top&demos-banner-goes=down&demos-banner-room=before')}/>);
 
-    await bannerPlacementExhibit.aNewBannerGoes('below');
+    await bannerPlacementExhibit.newBannerGoes('below');
 
     expect(await bannerPlacementExhibit.pressedTimings()).toEqual([]);
     await waitFor(() => expect(appAddress.search()).toHaveTextContent(/^\?demos-banner-from=top$/));
@@ -282,14 +282,14 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
   test('should say the banner opens in the middle of the window while nothing is set', async () => {
     render(<TestApp at={demosAt(popoverFeaturesPath)}/>);
 
-    expect(await bannerPlacementExhibit.whatTheBannerDid())
+    expect(await bannerPlacementExhibit.verdict())
       .toHaveTextContent('The banner opens in the middle of the window, and stays until we press ×.');
   });
 
   test('should say where each Save adds a banner once a direction is chosen', async () => {
     render(<TestApp at={demosAt(popoverFeaturesPath, '?demos-banner-goes=left')}/>);
 
-    expect(await bannerPlacementExhibit.whatTheBannerDid()).toHaveTextContent('The banner opens in the middle of the ' +
+    expect(await bannerPlacementExhibit.verdict()).toHaveTextContent('The banner opens in the middle of the ' +
       'window, and stays until we press ×. Each Save adds a banner to the left of the ones already up, until all four are.');
   });
 
@@ -310,7 +310,7 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
 
     await bannerPlacementExhibit.comesFromThe('left');
 
-    expect(await bannerPlacementExhibit.whatTheBannerDid())
+    expect(await bannerPlacementExhibit.verdict())
       .toHaveTextContent('The banner opens in the middle of the window, sliding in from the left, and stays until we press ×.');
   });
 
@@ -354,13 +354,13 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
   test('should say a banner’s room opens first, then it slides in, once “before the slide” is chosen', async () => {
     render(<TestApp at={demosAt(popoverFeaturesPath, '?demos-banner-from=top&demos-banner-goes=down&demos-banner-room=before')}/>);
 
-    expect(await bannerPlacementExhibit.whatTheBannerDid()).toHaveTextContent(/ Its room opens first, then the banner slides in\.$/);
+    expect(await bannerPlacementExhibit.verdict()).toHaveTextContent(/ Its room opens first, then the banner slides in\.$/);
   });
 
   test('should say a banner’s room opens while it slides in, once “with the slide” is chosen', async () => {
     render(<TestApp at={demosAt(popoverFeaturesPath, '?demos-banner-from=top&demos-banner-goes=down&demos-banner-room=with')}/>);
 
-    expect(await bannerPlacementExhibit.whatTheBannerDid()).toHaveTextContent(/ Its room opens while the banner slides in\.$/);
+    expect(await bannerPlacementExhibit.verdict()).toHaveTextContent(/ Its room opens while the banner slides in\.$/);
   });
 
   test('should say how a banner’s room waits once “before the slide” is chosen', async () => {
@@ -493,7 +493,7 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
     await bannerPlacementExhibit.saves();
     await bannerPlacementExhibit.saves();
 
-    await bannerPlacementExhibit.aNewBannerGoes('below');
+    await bannerPlacementExhibit.newBannerGoes('below');
 
     expect(await bannerPlacementExhibit.bannersUp()).toEqual([]);
   });
@@ -502,7 +502,7 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
     render(<TestApp at={demosAt(popoverFeaturesPath, '?demos-banner-goes=down')}/>);
     await bannerPlacementExhibit.saves();
     await bannerPlacementExhibit.saves();
-    await bannerPlacementExhibit.aNewBannerGoes('below');
+    await bannerPlacementExhibit.newBannerGoes('below');
 
     await bannerPlacementExhibit.saves();
 
@@ -513,8 +513,8 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
     render(<TestApp at={demosAt(popoverFeaturesPath, '?demos-banner-goes=down')}/>);
     await bannerPlacementExhibit.saves();
     await bannerPlacementExhibit.saves();
-    await bannerPlacementExhibit.aNewBannerGoes('below');
-    await bannerPlacementExhibit.aNewBannerGoes('below');
+    await bannerPlacementExhibit.newBannerGoes('below');
+    await bannerPlacementExhibit.newBannerGoes('below');
 
     await bannerPlacementExhibit.saves();
     await bannerPlacementExhibit.saves();

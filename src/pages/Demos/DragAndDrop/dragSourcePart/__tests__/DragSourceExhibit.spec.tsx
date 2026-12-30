@@ -56,7 +56,7 @@ describe('the item we lifted', () => {
   test('should keep the item staying in the address, so a copied link opens the same way', async () => {
     render(<TestApp at={demosAt(dragSourceAt)}/>);
 
-    await dragSourceExhibit.theItem('stays');
+    await dragSourceExhibit.choose('stays');
 
     expect(appAddress.search()).toHaveTextContent('?demos-left-behind=stays');
   });
@@ -83,7 +83,7 @@ describe('the item we lifted', () => {
     render(<TestApp at={demosAt(dragSourceAt)}/>);
     const fading = (await dragSourceExhibit.how()).textContent;
 
-    await dragSourceExhibit.theItem('stays');
+    await dragSourceExhibit.choose('stays');
 
     expect((await dragSourceExhibit.how()).textContent).not.toBe(fading);
   });

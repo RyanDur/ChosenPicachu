@@ -88,11 +88,11 @@ describe('the drop that moves an item', () => {
 
   test('should tell how the list treats the drop in other words once the drop is ignored', async () => {
     render(<TestApp at={demosAt(dropReorderAt)}/>);
-    const whenMoved = (await dropReorderExhibit.how()).textContent;
+    const movedWords = (await dropReorderExhibit.how()).textContent;
 
     await dropReorderExhibit.choose('is ignored');
 
-    expect((await dropReorderExhibit.how()).textContent).not.toBe(whenMoved);
+    expect((await dropReorderExhibit.how()).textContent).not.toBe(movedWords);
   });
 
   test('should keep when the payload can be read and the keyboard line out of what a screen reader announces',

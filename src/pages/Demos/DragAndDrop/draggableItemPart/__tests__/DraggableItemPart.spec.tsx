@@ -144,11 +144,11 @@ describe('the item that lifts', () => {
 
   test('should tell how the browser treats the item in other words once each is a plain item', async () => {
     render(<TestApp at={demosAt('drag-and-drop')}/>);
-    const whenDraggable = (await draggableItemPart.how()).textContent;
+    const draggableWords = (await draggableItemPart.how()).textContent;
 
     await draggableItemPart.eachIs('a plain item');
 
-    expect((await draggableItemPart.how()).textContent).not.toBe(whenDraggable);
+    expect((await draggableItemPart.how()).textContent).not.toBe(draggableWords);
   });
 
   test('should keep what draggable costs and what stays the browser’s out of what a screen reader announces',

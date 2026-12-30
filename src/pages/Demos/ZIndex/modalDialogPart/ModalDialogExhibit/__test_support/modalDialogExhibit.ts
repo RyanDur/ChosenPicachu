@@ -23,9 +23,9 @@ export const modalDialogExhibit = {
     within(await exhibitRegion()).getByRole('dialog', {name: 'Delete this card?'}),
   listingsRead: async (): Promise<string[]> => listings.readingOrder(await exhibitRegion()),
   opensWith: async (way: Way): Promise<void> => userEvent.click(await wayPill(way)),
-  whatTheDialogDid: async (): Promise<HTMLElement> =>
+  verdict: async (): Promise<HTMLElement> =>
     within(await exhibitRegion()).getByRole('status', {name: 'what the dialog did'}),
-  howTheWayWorks: async (): Promise<HTMLElement> =>
+  mechanism: async (): Promise<HTMLElement> =>
     within(await exhibitRegion()).getByRole('status', {name: 'how the way works'}),
   resultLine: async (label: ResultLabel): Promise<HTMLElement> =>
     within(await exhibitRegion()).getByRole('status', {name: label}),

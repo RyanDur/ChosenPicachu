@@ -10,7 +10,7 @@ test('the tab’s pile opens on its cards running down the page, none over anoth
   await page.goto('demos/z-index/');
 
   await expect(pile.step('1 · Block')).toBeChecked();
-  await expect.poll(pile.howTheCardsSit).toBe('down the page');
+  await expect.poll(pile.arrangement).toBe('down the page');
   await expect(pile.verdict).toHaveText('First is at the top and Third is at the bottom.');
 });
 
@@ -20,7 +20,7 @@ test('stepping the tab’s pile to inline sets its cards along one line', async 
 
   await pile.stepsTo('2 · Inline');
 
-  await expect.poll(pile.howTheCardsSit).toBe('along a line');
+  await expect.poll(pile.arrangement).toBe('along a line');
   await expect(pile.verdict).toHaveText('First is first on the line and Third is last.');
 });
 

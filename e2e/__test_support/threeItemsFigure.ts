@@ -25,18 +25,18 @@ type ExhibitName =
 
 export const threeItemsFigure = (page: Page, name: ExhibitName) => {
   const exhibit = page.getByRole('region', {name});
-  const theFigure = exhibit.getByRole('figure', {name: /^The window/});
-  const theList = theFigure.getByRole('list');
-  const items = theList.getByRole('listitem');
+  const figure = exhibit.getByRole('figure', {name: /^The window/});
+  const itemList = figure.getByRole('list');
+  const items = itemList.getByRole('listitem');
   const lastItem = items.last();
   const itemNamed = (name: string): Locator => items.filter({hasText: new RegExp(`^${name}$`)});
-  const eventsSent = theFigure.getByRole('paragraph').filter({hasText: /^Events the browser sent/});
+  const eventsSent = figure.getByRole('paragraph').filter({hasText: /^Events the browser sent/});
   const middleOfItem = async (item: Locator): Promise<Point> => middleOf(await boxOf(item, 'the item never stood'));
 
   const holdAcross = async (item: string, onto: string): Promise<HoveringItem> => {
     // the pre-render draws the figure for the default choice, and hydration redraws it for the address's choice
     await siteFrame(page).hydrated();
-    await theFigure.scrollIntoViewIfNeeded();
+    await figure.scrollIntoViewIfNeeded();
     const from = await middleOfItem(itemNamed(item));
     const to = await middleOfItem(itemNamed(onto));
     await carryByPointer(page, from, to);
@@ -49,11 +49,11 @@ export const threeItemsFigure = (page: Page, name: ExhibitName) => {
         if (not(orderChanged)) throw new Error(`the carry back never traded: still ${orderBefore}`);
       },
       letGoBesideTheItems: async (): Promise<void> => {
-        const list = await boxOf(theList, 'the list never stood');
+        const list = await boxOf(itemList, 'the list never stood');
         const last = await boxOf(lastItem, 'the last item never stood');
         const inThePadding = {x: (last.x + last.width + list.x + list.width) / 2, y: last.y + last.height / 2};
         await page.mouse.move(inThePadding.x, inThePadding.y, {steps: 12});
-        await nudgeToDragover(page, theList, 'at itself',
+        await nudgeToDragover(page, itemList, 'at itself',
           [1, 0, 1, 0, 1, 0, 1, 0].map(nudge => ({x: inThePadding.x, y: inThePadding.y + nudge})));
         await page.mouse.up();
       },
@@ -64,7 +64,7 @@ export const threeItemsFigure = (page: Page, name: ExhibitName) => {
   return {
     letGoTheMomentItCrosses: async (item: string, onto: string): Promise<void> => {
       await siteFrame(page).hydrated();
-      await theFigure.scrollIntoViewIfNeeded();
+      await figure.scrollIntoViewIfNeeded();
       const from = await middleOfItem(itemNamed(item));
       await carryToNewOrder(page, from, await middleOfItem(itemNamed(onto)), () => items.allInnerTexts());
       await page.mouse.up();
@@ -75,7 +75,7 @@ export const threeItemsFigure = (page: Page, name: ExhibitName) => {
     first: items.first(),
     last: lastItem,
     named: itemNamed,
-    atRest: (): Promise<boolean> => dragReadings.itemsAtRest(theList),
+    atRest: (): Promise<boolean> => dragReadings.itemsAtRest(itemList),
     holdAcross,
     holdOver: async (item: string, onto: string): Promise<HoveringItem> => {
       const held = await holdAcross(item, onto);

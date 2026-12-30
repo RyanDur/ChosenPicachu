@@ -1,7 +1,7 @@
 import {describe, expect, it} from 'vitest';
 import {sentEvents} from '../sentEvents';
 
-const anItemDraggedOntoB = sentEvents.ended(sentEvents.droppedOn(sentEvents.overOn(sentEvents.startedOn('A'), 'B'), 'B'));
+const dragOntoB = sentEvents.ended(sentEvents.droppedOn(sentEvents.overOn(sentEvents.startedOn('A'), 'B'), 'B'));
 
 describe('the events the browser sent', () => {
   it('a drag of the list’s own keeps adding to its record while it is under way', () => {
@@ -11,7 +11,7 @@ describe('the events the browser sent', () => {
   });
 
   it('a dragover after the list’s own drag ended starts a record of a drag from outside the list', () => {
-    expect(sentEvents.toldOf(sentEvents.overOn(anItemDraggedOntoB, 'C'))).toBe('from outside the list: dragover on C ×1');
+    expect(sentEvents.toldOf(sentEvents.overOn(dragOntoB, 'C'))).toBe('from outside the list: dragover on C ×1');
   });
 
   it('a dragover before any drag of the list’s own starts a record of a drag from outside the list', () => {
@@ -19,7 +19,7 @@ describe('the events the browser sent', () => {
   });
 
   it('a drag from outside the list keeps its drop in its own record', () => {
-    const dropped = sentEvents.droppedOn(sentEvents.overOn(anItemDraggedOntoB, 'C'), 'C');
+    const dropped = sentEvents.droppedOn(sentEvents.overOn(dragOntoB, 'C'), 'C');
 
     expect(sentEvents.toldOf(dropped)).toBe('from outside the list: dragover on C ×1 → drop on C');
   });

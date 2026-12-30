@@ -108,7 +108,7 @@ const closeBarsBeforeTheFolds = (build: BuildName): number => build === 'the rad
 
 const tab = (page: Page) => {
   const htmlAlone = page.getByRole('region', {name: 'An accordion in HTML alone', exact: true});
-  const howItIsBuilt = page.getByText('How this page builds it', {exact: true});
+  const buildNote = page.getByText('How this page builds it', {exact: true});
   const built = (build: BuildName): Locator =>
     page.getByRole('region', {name: headings[build], exact: true});
   const folds = (build: BuildName): Locator =>
@@ -131,9 +131,9 @@ const tab = (page: Page) => {
     goToMeasured: async (build: 'the measured checkbox build' | 'the measured radio build'): Promise<void> => {
       await page.goto(showing(build));
       await siteFrame(page).hydrated();
-      await howItIsBuilt.click();
+      await buildNote.click();
     },
-    opensHowItIsBuilt: (): Promise<void> => howItIsBuilt.click(),
+    opensHowItIsBuilt: (): Promise<void> => buildNote.click(),
     foldOf,
     htmlAloneFold,
     exhibitsSource: page.getByRole('heading', {name: 'The exhibit’s source'}),

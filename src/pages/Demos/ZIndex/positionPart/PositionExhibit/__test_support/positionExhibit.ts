@@ -26,7 +26,7 @@ export const positionExhibit = {
   parentPill: (parentPillWords: ParentPillWords): HTMLElement =>
     within(pillsOf('And its parent is')).getByRole('radio', {name: parentPillWords}),
   measuredFrom: (): HTMLElement => screen.getByRole('status', {name: 'Measured from:'}),
-  whereSecondWent: (): HTMLElement => screen.getByRole('status', {name: 'where Second went'}),
+  verdict: (): HTMLElement => screen.getByRole('status', {name: 'where Second went'}),
   parentPills: (): HTMLElement => pillsOf('And its parent is'),
   queryParentPills: (): HTMLElement | null => screen.queryByRole('group', {name: 'And its parent is'}),
   htmlSamples: (): HTMLElement[] => exhibitSamples.html(exhibit()),
