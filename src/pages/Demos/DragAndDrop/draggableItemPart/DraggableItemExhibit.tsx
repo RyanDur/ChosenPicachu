@@ -8,15 +8,14 @@ import '../../LittleWindow.css';
 import '../DragExhibit.css';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {dragSortBook} from '../partPages';
+import {ChoiceExplanation} from '../choiceExplanation';
 import sortableItemPath from '../SortableList/items/SortableItem/SortableItem.tsx?path';
 
-const kindsOfItem = ['plain', 'draggable'] as const;
+const itemKinds = ['plain', 'draggable'] as const;
 
-type KindOfItem = typeof kindsOfItem[number];
+type ItemKind = typeof itemKinds[number];
 
-type Told = {words: string; verdict: string; how: string};
-
-const told: Record<KindOfItem, Told> = {
+const explanations: Record<ItemKind, ChoiceExplanation> = {
   plain: {
     words: 'a plain item',
     verdict: 'Press an item and pull: nothing lifts. The pointer selects the letters instead.',
@@ -32,23 +31,23 @@ const told: Record<KindOfItem, Told> = {
   }
 };
 
-const choices: Choice<KindOfItem>[] = kindsOfItem.map(value => ({words: told[value].words, value}));
+const choices: Choice<ItemKind>[] = itemKinds.map(value => ({words: explanations[value].words, value}));
 
 const letters = ['A', 'B', 'C'];
 
-const itemLines: Record<KindOfItem, Line[]> = {
+const itemLines: Record<ItemKind, Line[]> = {
   plain: letters.map(letter => lines.plain(`  <li>${letter}</li>`)),
   draggable: lines.marked(letters.map(letter => lines.plain(`  <li draggable="true">${letter}</li>`)))
 };
 
-const markup = (kindOfItem: KindOfItem): Line[] => [lines.plain('<ol>'), ...itemLines[kindOfItem], lines.plain('</ol>')];
+const markup = (itemKind: ItemKind): Line[] => [lines.plain('<ol>'), ...itemLines[itemKind], lines.plain('</ol>')];
 
 const script: Line[] = [lines.plain('// none')];
 
 export const DraggableItemExhibit: FC = () => {
-  const {step: kindOfItem, choose} = useExhibitStep('demos-each-item', choices, 'draggable');
-  const lifts = kindOfItem === 'draggable';
-  const {verdict, how} = told[kindOfItem];
+  const {step: itemKind, choose} = useExhibitStep('demos-each-item', choices, 'draggable');
+  const lifts = itemKind === 'draggable';
+  const {verdict, how} = explanations[itemKind];
 
   return <Exhibit name="The item that lifts">
     <figure className="drag-exhibit code-beside-window field">
@@ -60,7 +59,7 @@ export const DraggableItemExhibit: FC = () => {
           dragSortBook.ordinalOf(dragSortBook.keyboardReorderPart)}</DemoLink>.</p>
       <fieldset>
         <legend className="drawn-legend">Each item is</legend>
-        <PillGlider name="each-item" choices={choices} chosen={kindOfItem} onChosen={choose}/>
+        <PillGlider name="each-item" choices={choices} chosen={itemKind} onChosen={choose}/>
       </fieldset>
       <figure className="little-window outlined-card">
         <figcaption className="little-bar captioned-bar">
@@ -73,7 +72,7 @@ export const DraggableItemExhibit: FC = () => {
           </ol>
         </section>
       </figure>
-      <Snippet label="HTML" lines={markup(kindOfItem)}/>
+      <Snippet label="HTML" lines={markup(itemKind)}/>
       <Snippet label="TS" lines={script} saysWritten/>
       <WorkingCode paths={[sortableItemPath]}/>
       <output className="paragraph bold" aria-label="what pressing and pulling does">{verdict}</output>

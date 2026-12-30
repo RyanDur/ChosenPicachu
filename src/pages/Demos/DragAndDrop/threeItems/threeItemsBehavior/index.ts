@@ -1,5 +1,5 @@
 export type {ThreeItemsBehavior} from './threeItemsBehavior';
 export {ThreeItemsBehaviorContext} from './threeItemsBehaviorContext';
 export {useThreeItemsBehavior} from './useThreeItemsBehavior';
-export {whatTheListDoes} from './whatTheListDoes';
-export type {MovesBy} from './whatTheListDoes';
+export {behaviorTraits} from './behaviorTraits';
+export type {MoveSource} from './behaviorTraits';

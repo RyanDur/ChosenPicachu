@@ -5,10 +5,10 @@ import {WorkingCode} from '@pages/Demos/tutorial';
 import {Exhibit, ResultNote} from '@pages/Demos/Exhibit';
 import {useExhibitStep} from '@pages/Demos/exhibitSteps';
 import {ThreeItemsFigure} from '../threeItems/ThreeItemsFigure';
-import {ThreeItemsProvider} from '../threeItems/threeItemsKept';
+import {ThreeItemsProvider} from '../threeItems/threeItemsStore';
 import {ThreeItemsBehavior, ThreeItemsBehaviorContext} from '../threeItems/threeItemsBehavior';
 import {ReorderTiming, reorderTimingChoices, useReorderTiming} from '../reorderTimingPart';
-import {Told} from '../told';
+import {ChoiceExplanation} from '../choiceExplanation';
 import {ReorderAnimation, reorderAnimationSetting} from './reorderAnimationSetting';
 import {KeyboardNote} from '../KeyboardNote';
 
@@ -28,7 +28,7 @@ const sameAsBefore = 'The order changes and the list is redrawn. Nothing compete
 
 const reorderAnimationWords: Record<ReorderAnimation, string> = {jumps: 'jumps there', slides: 'slides there'};
 
-const told: Record<ReorderTiming, Record<ReorderAnimation, Pick<Told, 'verdict' | 'how'>>> = {
+const explanations: Record<ReorderTiming, Record<ReorderAnimation, Pick<ChoiceExplanation, 'verdict' | 'how'>>> = {
   drop: {
     jumps: {verdict: 'Drop an item on another: the new order is there on the next frame.', how: sameAsBefore},
     slides: {
@@ -146,7 +146,7 @@ const theCodeBehind: string[] =
 export const ReorderAnimationExhibit: FC = () => {
   const {step: animation, choose} = useReorderAnimation();
   const {step: timing, choose: chooseTiming} = useReorderTiming();
-  const {verdict, how} = told[timing][animation];
+  const {verdict, how} = explanations[timing][animation];
 
   return <Exhibit name="The neighbor that slides">
     <figure className="drag-exhibit code-beside-window field two-choices">

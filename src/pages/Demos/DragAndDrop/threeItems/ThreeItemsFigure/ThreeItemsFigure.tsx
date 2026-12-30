@@ -2,18 +2,18 @@ import {DragEvent, FC} from 'react';
 import {classes} from '@components';
 import {usePagePaints} from '@page/pagePaints';
 import {not, nothing} from '@ryandur/sand';
-import {eventsSent} from '../eventsSent';
+import {sentEvents} from '../sentEvents';
 import {threeItems} from '../threeItems';
-import {useThreeItems} from '../threeItemsKept';
-import {useThreeItemsBehavior, whatTheListDoes} from '../threeItemsBehavior';
+import {useThreeItems} from '../threeItemsStore';
+import {useThreeItemsBehavior, behaviorTraits} from '../threeItemsBehavior';
 import {itemSlide} from '../../itemSlide';
-import {atTheDrop} from './atTheDrop';
+import {dropReading} from './dropReading';
 import '@pages/Demos/LittleWindow.css';
 import '../../DragExhibit.css';
 import '../../LeftBehind.css';
 import '../../SortableList.css';
 
-const pointerOverNeighbor = ({clientX, currentTarget}: DragEvent<HTMLElement>, drawnAt: number) => {
+const hoveredNeighbor = ({clientX, currentTarget}: DragEvent<HTMLElement>, drawnAt: number) => {
   const {left, width} = currentTarget.getBoundingClientRect();
   return {pointerX: clientX, left, width, drawnAt};
 };
@@ -23,14 +23,14 @@ export const ThreeItemsFigure: FC = () => {
   const behavior = useThreeItemsBehavior();
   const paints = usePagePaints();
   const letInWhileMakingRoom = (event: DragEvent<HTMLElement>): void => {
-    if (whatTheListDoes[behavior].makesRoom) event.preventDefault();
+    if (behaviorTraits[behavior].makesRoom) event.preventDefault();
   };
   const isLeftBehind = (letter: string): boolean =>
-    eventsSent.itemPictured(sent).map(pictured => pictured === letter).orElse(false);
+    sentEvents.itemPictured(sent).map(pictured => pictured === letter).orElse(false);
 
   return <figure className="little-window outlined-card">
     <figcaption className="little-bar captioned-bar">
-      The window · {whatTheListDoes[behavior].instruction}</figcaption>
+      The window · {behaviorTraits[behavior].instruction}</figcaption>
     <section className="little-view filled-by-its-items">
       <ol className="three-items" onDragLeave={event => {
         const {currentTarget, relatedTarget} = event;
@@ -38,7 +38,7 @@ export const ThreeItemsFigure: FC = () => {
           dispatch(threeItems.leftTheList);
         }
       }} onDragEnter={letInWhileMakingRoom} onDragOver={letInWhileMakingRoom} onDrop={event => {
-        if (whatTheListDoes[behavior].makesRoom && event.target === event.currentTarget) {
+        if (behaviorTraits[behavior].makesRoom && event.target === event.currentTarget) {
           event.preventDefault();
           dispatch(threeItems.dropped({on: 'the list', carried: nothing()}));
         }
@@ -46,8 +46,8 @@ export const ThreeItemsFigure: FC = () => {
         {order.map((letter, drawnAt) => {
           const slide = itemSlide(slideStarts, letter);
           return <li className={classes.of('item-tile claim plan-blue hairline-outline rounded-corners',
-            whatTheListDoes[behavior].marksTheQuarters && 'quarter-marked',
-            whatTheListDoes[behavior].fadesTheLifted && isLeftBehind(letter) && 'left-behind',
+            behaviorTraits[behavior].marksTheQuarters && 'quarter-marked',
+            behaviorTraits[behavior].fadesTheLifted && isLeftBehind(letter) && 'left-behind',
             slide.className())}
           style={slide.startingPlace()}
           onAnimationEnd={() => dispatch(threeItems.slid({on: letter}))}
@@ -59,15 +59,15 @@ export const ThreeItemsFigure: FC = () => {
             paints.requestAnimationFrame(() => dispatch(threeItems.pictureTaken));
           }}
           onDragOver={event => {
-            if (whatTheListDoes[behavior].accepts) {
+            if (behaviorTraits[behavior].accepts) {
               event.preventDefault();
               event.dataTransfer.dropEffect = 'move';
             }
             dispatch(threeItems.draggedOver(letter, {
-              pointerOverNeighbor: whatTheListDoes[behavior].makesRoom
-                ? pointerOverNeighbor(event, drawnAt)
+              hoveredNeighbor: behaviorTraits[behavior].makesRoom
+                ? hoveredNeighbor(event, drawnAt)
                 : undefined,
-              readDuringTheDrag: whatTheListDoes[behavior].readsOnDragOver
+              readDuringTheDrag: behaviorTraits[behavior].readsOnDragOver
                 ? event.dataTransfer.getData('text/plain')
                 : undefined
             }));
@@ -75,13 +75,13 @@ export const ThreeItemsFigure: FC = () => {
           onDrop={event => {
             event.preventDefault();
             dispatch(threeItems.dropped({on: letter,
-              carried: atTheDrop.carried(behavior, {readPayload: () => event.dataTransfer.getData('text/plain'), sent})}));
+              carried: dropReading.carried(behavior, {readPayload: () => event.dataTransfer.getData('text/plain'), sent})}));
           }}
           onDragEnd={() => dispatch(threeItems.ended)}>{letter}</li>;
         })}
       </ol>
       <p className="events-sent paragraph"><span className="caption uppercase">Events the browser sent</span> <span
-        className="monospaced">{eventsSent.toldOf(sent)}</span></p>
+        className="monospaced">{sentEvents.toldOf(sent)}</span></p>
     </section>
   </figure>;
 };

@@ -11,10 +11,10 @@ import {dragSortBook} from '../partPages';
 import {CarriedLetterNote} from '../CarriedLetterNote';
 import {KeyboardNote} from '../KeyboardNote';
 import {ThreeItemsFigure} from '../threeItems/ThreeItemsFigure';
-import {ThreeItemsProvider} from '../threeItems/threeItemsKept';
+import {ThreeItemsProvider} from '../threeItems/threeItemsStore';
 import {ThreeItemsBehavior, ThreeItemsBehaviorContext} from '../threeItems/threeItemsBehavior';
 import {threeItems} from '../threeItems';
-import {Told} from '../told';
+import {ChoiceExplanation} from '../choiceExplanation';
 import dropTargetPath from '../SortableList/items/dropTarget.ts?path';
 import sortableListPath from '../SortableList/SortableList.tsx?path';
 
@@ -24,7 +24,7 @@ type DropAcceptance = typeof dropAcceptances[number];
 
 const behaviors: Record<DropAcceptance, ThreeItemsBehavior> = {refuse: 'refuses the drop', accept: 'takes the drop'};
 
-const told: Record<DropAcceptance, Told> = {
+const explanations: Record<DropAcceptance, ChoiceExplanation> = {
   refuse: {
     words: 'refuse the drop',
     verdict: 'Let go, and the drag is called off: the item stays where it was, and no drop event arrives.',
@@ -40,7 +40,7 @@ const told: Record<DropAcceptance, Told> = {
 };
 
 const choices: Choice<DropAcceptance>[] =
-  dropAcceptances.map(acceptance => ({words: told[acceptance].words, value: acceptance}));
+  dropAcceptances.map(acceptance => ({words: explanations[acceptance].words, value: acceptance}));
 
 const scripts: Record<DropAcceptance, Line[]> = {
   refuse: [lines.plain('// none')],
@@ -58,7 +58,7 @@ const useDropAcceptance = () => useExhibitStep('demos-the-items', choices, 'acce
 
 export const DropAcceptanceExhibit: FC = () => {
   const {step: acceptance, choose} = useDropAcceptance();
-  const {verdict, how} = told[acceptance];
+  const {verdict, how} = explanations[acceptance];
 
   return <Exhibit name="The list that takes a drop">
     <figure className="drag-exhibit code-beside-window field">

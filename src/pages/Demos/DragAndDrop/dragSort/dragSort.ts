@@ -8,11 +8,11 @@ export type Outcome = 'moved' | 'stayed' | 'went back';
 
 export type Report = {readonly item: string; readonly landedAt: number; readonly outcome: Outcome};
 
-export type Held = {readonly item: string; readonly pictureTaken: boolean};
+export type HeldItem = {readonly item: string; readonly pictureTaken: boolean};
 
 export type DragSort = {
   readonly order: readonly string[];
-  readonly held: Maybe<Held>;
+  readonly held: Maybe<HeldItem>;
   readonly orderToPutBack: Maybe<readonly string[]>;
   readonly report: Maybe<Report>;
   readonly slideStarts: SlideStarts;
@@ -115,6 +115,6 @@ const reduce = reducers.from<DragSort, DragSortChange>({
   letGo: (sort): DragSort => ({...sort, gripped: nothing()})
 });
 
-const accepts = (held: Maybe<Held>): boolean => not(held.isNothing);
+const accepts = (held: Maybe<HeldItem>): boolean => not(held.isNothing);
 
 export const dragSort = {initial, reduce, accepts};

@@ -1,3 +1,3 @@
 export {threeItems} from './threeItems';
-export type {Happened, ThreeItems} from './threeItems';
-export type {EventsSent} from './eventsSent';
+export type {ThreeItemsChange, ThreeItems} from './threeItems';
+export type {SentEvents} from './sentEvents';

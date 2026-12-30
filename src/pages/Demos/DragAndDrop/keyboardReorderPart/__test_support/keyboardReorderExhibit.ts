@@ -2,11 +2,11 @@ import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {dragExhibit} from '../../__test_support/dragExhibit';
 
-type Result = 'What a screen reader hears:' | 'The grip and the pointer:';
+type ResultLabel = 'What a screen reader hears:' | 'The grip and the pointer:';
 
 const exhibitName = 'The grip that takes the keys';
 
-const {choose: _noChoices, chosen: _noChoice, ...exhibit} = dragExhibit<never, Result>({
+const {choose: _noChoices, chosen: _noChoice, ...exhibit} = dragExhibit<never, ResultLabel>({
   part: 'The same moves from the keyboard',
   exhibit: exhibitName,
   verdict: 'what the keys do',

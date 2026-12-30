@@ -4,13 +4,13 @@ import {Line, lines, Snippet} from '@components/samples';
 import {WorkingCode} from '@pages/Demos/tutorial';
 import {Exhibit, ResultLine} from '@pages/Demos/Exhibit';
 import {ThreeItemsFigure} from '../threeItems/ThreeItemsFigure';
-import {ThreeItemsProvider, useThreeItems} from '../threeItems/threeItemsKept';
+import {ThreeItemsProvider, useThreeItems} from '../threeItems/threeItemsStore';
 import {ThreeItemsBehavior, ThreeItemsBehaviorContext} from '../threeItems/threeItemsBehavior';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {dragSortBook} from '../partPages';
 import {threeItems} from '../threeItems';
-import {Told} from '../told';
-import {payloadDuringTheDrag} from './payloadDuringTheDrag';
+import {ChoiceExplanation} from '../choiceExplanation';
+import {payloadReadout} from './payloadReadout';
 import {ReorderTiming} from './reorderTimingSetting';
 import {reorderTimingChoices} from './reorderTimingChoices';
 import {useReorderTiming} from './useReorderTiming';
@@ -21,7 +21,7 @@ const behaviors: Record<ReorderTiming, ThreeItemsBehavior> = {
   hover: 'makes room as we hover'
 };
 
-const told: Record<ReorderTiming, Pick<Told, 'verdict' | 'how'>> = {
+const explanations: Record<ReorderTiming, Pick<ChoiceExplanation, 'verdict' | 'how'>> = {
   drop: {
     verdict: 'Drag an item across its neighbors: the list holds its shape, and takes the new order on the drop.',
     how: 'The order waits for the drop. The drop names the item it landed on, and the order changes once.'
@@ -154,12 +154,12 @@ const scripts: Record<ReorderTiming, Line[]> = {
 
 const DragPayloadLine: FC = () => {
   const {items} = useThreeItems();
-  return <ResultLine label="The payload during the drag:">{payloadDuringTheDrag.told(items)}</ResultLine>;
+  return <ResultLine label="The payload during the drag:">{payloadReadout.told(items)}</ResultLine>;
 };
 
 export const ReorderTimingExhibit: FC = () => {
   const {step: timing, choose} = useReorderTiming();
-  const {verdict, how} = told[timing];
+  const {verdict, how} = explanations[timing];
 
   return <Exhibit name="The list that makes room">
     <figure className="drag-exhibit code-beside-window field">
