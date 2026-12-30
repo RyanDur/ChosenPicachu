@@ -4,4 +4,4 @@ export {challengeAnswers} from './challengeAnswers';
 export type {DeclineReason, AnswerFailure} from './challengeAnswers';
 export type {IncomingChallenge, UnplayableReason} from './challengeLines';
 export {incomingChallenges} from './incomingChallenges';
-export type {ChallengesNews} from './incomingChallenges';
+export type {ChallengeListNews} from './incomingChallenges';

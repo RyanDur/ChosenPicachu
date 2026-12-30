@@ -8,7 +8,7 @@ const reads = () => gameChat.read({
   lichessRequests: requests(minuteOfRest()), lichess, token: 'lio_madeUp', id: 'Xe0KZgVJ', leaving: new AbortController().signal
 }).value;
 
-const whyNot = async (status: number): Promise<unknown> => {
+const failure = async (status: number): Promise<unknown> => {
   const chat = lichessChat.askedAt(lichess);
   const read = reads();
   await chat.refuses(1, status);
@@ -27,11 +27,11 @@ describe('what was said before the page opened', () => {
   });
 
   test('should be missing because the sign-in has ended when Lichess no longer takes the token', async () => {
-    expect(await whyNot(401)).toBe('signInEnded');
+    expect(await failure(401)).toBe('signInEnded');
   });
 
   test('should be missing because Lichess is busy when it asks for a wait', async () => {
-    expect(await whyNot(429)).toBe('busy');
+    expect(await failure(429)).toBe('busy');
   });
 
   test('should be missing because it cannot be read when Lichess answers something else', async () => {
@@ -51,7 +51,7 @@ describe('what was said before the page opened', () => {
   });
 
   test('should be missing because Lichess did not answer when it fails', async () => {
-    expect(await whyNot(502)).toBe('silent');
+    expect(await failure(502)).toBe('silent');
   });
 });
 

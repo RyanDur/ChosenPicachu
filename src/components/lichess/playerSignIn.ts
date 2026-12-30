@@ -10,7 +10,7 @@ import {
   DepartureFailure
 } from './signIn';
 import {
-  challenge, ChallengeNews, challengeAnswers, DeclineReason, AnswerFailure, ChallengesNews, incomingChallenges
+  challenge, ChallengeNews, challengeAnswers, DeclineReason, AnswerFailure, ChallengeListNews, incomingChallenges
 } from './challenges';
 import {onlineGame, StartedGame, StartFailure, GameActionFailure} from './onlineGame';
 import {followedChat, ChatReadFailure, gameStream, GameNews, ChatLine, gameChat, Names, NamedLine} from './followedGame';
@@ -107,7 +107,7 @@ type SignInLapse = 'signedOut' | 'signInEnded';
 
 type HeardIn = {readonly type: 'heardIn'; readonly tab: 'this' | 'another'};
 
-export type ChallengeStreamNews = ChallengesNews | HeardIn;
+export type ChallengeStreamNews = ChallengeListNews | HeardIn;
 
 type Subscription<News> = {
   readonly listens: (who: KeptSignIn, hears: (news: News) => void) => () => void;
@@ -482,7 +482,7 @@ export const playerSignIn = (browser: Browser, hearsOfStorage: (tell: () => void
         return () => leaving.abort();
       }
     }).orElse(() => undefined),
-    hearsChallenges: (asked, tell) => followsInTurn<ChallengesNews>({
+    hearsChallenges: (asked, tell) => followsInTurn<ChallengeListNews>({
       turnOf: ({name}) => `chess-challenges:${name.toLowerCase()}`,
       inTab: tab => tell({type: 'heardIn', tab}),
       listens: ({token, name}, hears) => incomingChallenges.listen({...asked, token, player: name, rest}, hears),

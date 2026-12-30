@@ -13,7 +13,7 @@ const asked = (leaving = new AbortController()) =>
 
 const listed = async (): Promise<GameList | null> => gamesOnLichess.list(asked()).orNull();
 
-const whyNot = async (): Promise<string> =>
+const failure = async (): Promise<string> =>
   (await gamesOnLichess.list(asked()).value).either(() => 'listed', why => why);
 
 describe('the games a player has on Lichess', () => {
@@ -193,19 +193,19 @@ describe('the games a player has on Lichess', () => {
   test('should say the sign-in has ended when Lichess no longer takes the token', async () => {
     server.use(http.get(playing, () => HttpResponse.json({error: 'No such token'}, {status: 401})));
 
-    expect(await whyNot()).toBe('signInEnded');
+    expect(await failure()).toBe('signInEnded');
   });
 
   test('should say Lichess is busy when it asks for a wait', async () => {
     server.use(http.get(playing, () => new HttpResponse(null, {status: 429})));
 
-    expect(await whyNot()).toBe('busy');
+    expect(await failure()).toBe('busy');
   });
 
   test('should say Lichess is silent when it cannot be reached', async () => {
     server.use(http.get(playing, () => HttpResponse.error()));
 
-    expect(await whyNot()).toBe('silent');
+    expect(await failure()).toBe('silent');
   });
 
   test('should tell which games Lichess keeps hidden from a blindfold player', async () => {
@@ -249,7 +249,7 @@ describe('the games a player has on Lichess', () => {
     listedGames.areAt(lichess, {going: [listedGames.going()]});
     listedGames.finishedAreRefusedAt(lichess, 401);
 
-    expect(await whyNot()).toBe('signInEnded');
+    expect(await failure()).toBe('signInEnded');
   });
 
   test('should say Lichess is silent when it has not answered in ten seconds', async () => {
@@ -261,7 +261,7 @@ describe('the games a player has on Lichess', () => {
     }));
     heldClock.hold();
 
-    const why = whyNot();
+    const why = failure();
     await vi.waitFor(() => expect(heard).toEqual(['asked']));
     await heldClock.moves(10_000);
 

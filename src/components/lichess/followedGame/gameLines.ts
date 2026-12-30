@@ -5,7 +5,7 @@ import {TimeLeft} from '@components/chess/clock';
 import {game, Move, Side} from '@components/chess';
 import {ToldEnding} from '@components/chess/endings';
 import {lichessClock} from '../clocks';
-import {opponents, Opponents} from '../opponents';
+import {pairing, Pairing} from '../pairing';
 import {reportedEnding} from '../reportedEnding';
 import {uciMoves} from '../uciMoves';
 
@@ -42,7 +42,7 @@ const full = schema.object({
   required: {
     type: schema.literal('gameFull'),
     variant: schema.object({required: {key: schema.literal(standardChess)}}),
-    ...opponents.seats,
+    ...pairing.seats,
     state
   }
 });
@@ -81,8 +81,8 @@ const standing = (
 
 const isFirst = (line: string): boolean => jsonText.readBy(first)(line).map(() => true).orElse(false);
 
-const firstIn = (line: string, player: string): Maybe<Opponents & Standing> => jsonText.readBy(full)(line)
-  .mBind(game => opponents.sittingIn(game, player).and(standing(game.state)))
+const firstIn = (line: string, player: string): Maybe<Pairing & Standing> => jsonText.readBy(full)(line)
+  .mBind(game => pairing.sittingIn(game, player).and(standing(game.state)))
   .map(([playing, stands]) => ({...playing, ...stands, clock: lichessClock.firstIn(line).orElse(undefined)}));
 
 const isNotStandard = (line: string): boolean => jsonText.readBy(setUp)(line)
@@ -90,7 +90,7 @@ const isNotStandard = (line: string): boolean => jsonText.readBy(setUp)(line)
   .orElse(false);
 
 const isBetweenOthers = (line: string, player: string): boolean => jsonText.readBy(full)(line)
-  .map(game => opponents.sittingIn(game, player).map(() => false).orElse(true))
+  .map(game => pairing.sittingIn(game, player).map(() => false).orElse(true))
   .orElse(false);
 
 type UnopenedReason = 'notStandard' | 'notFound' | 'unreadable';

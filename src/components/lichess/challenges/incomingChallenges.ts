@@ -17,7 +17,7 @@ type FellBehind = {readonly type: 'fellBehind'; readonly why: LagReason};
 
 type SignInEnded = {readonly type: 'signInEnded'};
 
-export type ChallengesNews = ChallengesListed | FellBehind | SignInEnded;
+export type ChallengeListNews = ChallengesListed | FellBehind | SignInEnded;
 
 type ChallengeStreamRequest = {
   readonly lichess: string;
@@ -58,7 +58,7 @@ const reduce = reducers.from<ChallengeList, IncomingChallengeChange>({
 const refusals: Partial<Record<HTTPError, SignInEnded>> = {[HTTPError.UNAUTHORIZED]: {type: 'signInEnded'}};
 
 const listen = (
-  {lichess, token, player, rest}: ChallengeStreamRequest, tell: (news: ChallengesNews) => void
+  {lichess, token, player, rest}: ChallengeStreamRequest, tell: (news: ChallengeListNews) => void
 ): () => void => {
   const waiting = store<ChallengeList, IncomingChallengeChange>({slice: {initial, reduce}});
 

@@ -5,7 +5,7 @@ export type {
 } from './playerSignIn';
 export {lichessGameId} from './lichessGameId';
 export {lichessIds} from './lichessIds';
-export type {Opponent, Opponents} from './opponents';
+export type {Opponent, Pairing} from './pairing';
 export type {ColorChoice} from './sideToPlay';
 export {usePlayer} from './usePlayer';
 export type {ReadFailure} from './readFailure';

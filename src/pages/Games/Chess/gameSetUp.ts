@@ -2,7 +2,7 @@ import {has, maybe, Maybe, not, nothing} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {pieces, Reading, Side, Voice} from '@components/chess';
 import {Ending, endings, Players} from '@components/chess/endings';
-import {Opponent, Opponents} from '@components/lichess';
+import {Opponent, Pairing} from '@components/lichess';
 import {GameKind} from './gameKind';
 import {turnedBoard} from './boardLook';
 
@@ -15,7 +15,7 @@ type OpponentNames = {
   readonly against: string;
 };
 
-type Seat = Pick<Opponents, 'opponent' | 'side'>;
+type Seat = Pick<Pairing, 'opponent' | 'side'>;
 
 const namesOf = (opponent: Opponent): OpponentNames => unions.caseOf(opponent, {
   computer: (): OpponentNames => ({
@@ -35,7 +35,7 @@ const opponentTag = (opponent: Opponent): string => unions.caseOf(opponent, {
   person: (): string => 'online'
 });
 
-const online = ({opponent, side, clock}: Opponents): GameKind => ({type: 'online', opponent, side, clock});
+const online = ({opponent, side, clock}: Pairing): GameKind => ({type: 'online', opponent, side, clock});
 
 const personAcross = (kind: GameKind): Maybe<string> => unions.caseOf(kind, {
   local: (): Maybe<string> => nothing(),

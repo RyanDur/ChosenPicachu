@@ -7,7 +7,7 @@ import {LineSent, Saying, saying} from './saying';
 
 type Asked = {readonly id: string; readonly player?: string};
 
-type Position = Extract<GameNews, {type: 'position'}>;
+type PositionNews = Extract<GameNews, {type: 'position'}>;
 
 export type WhyBehind = Extract<GameNews, {type: 'fellBehind'}>['why'];
 
@@ -17,7 +17,7 @@ export type Refused = 'notFound' | 'tooFast' | 'notStandard' | 'unreadable';
 
 type Following = {
   readonly asked: Asked;
-  readonly position?: Position;
+  readonly position?: PositionNews;
   readonly chat?: Chat;
   readonly saying: Saying;
   readonly unanswered: Unanswered;
