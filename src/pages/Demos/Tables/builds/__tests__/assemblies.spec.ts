@@ -2,7 +2,7 @@ import {arrangedColumnsAssembly} from '../ArrangedColumnsTable/vanilla/arrangedC
 import {arrangedRowsAssembly} from '../ArrangedRowsTable/vanilla/arrangedRowsAssembly';
 import {liveTableAssembly} from '../LiveTable/vanilla/liveTableAssembly';
 import {orderedRowsAssembly} from '../OrderedRowsTable/vanilla/orderedRowsAssembly';
-import {stillFrame} from '../StillTable/vanilla/stillFrame';
+import {stillTableAssembly} from '../StillTable/vanilla/stillTableAssembly';
 import {widenedColumnsAssembly} from '../WidenedColumnsTable/vanilla/widenedColumnsAssembly';
 import indexCss from '../../../../../index.css?raw';
 
@@ -20,7 +20,7 @@ describe('the cascade in index.css', () => {
 
 // eslint-disable-next-line tests/parameterized-for-drift -- six parts' frames each keep a list of sheets, which drift
 describe.each([
-  {part: 'part 4', assembly: stillFrame},
+  {part: 'part 4', assembly: stillTableAssembly},
   {part: 'part 5', assembly: liveTableAssembly},
   {part: 'part 6', assembly: arrangedColumnsAssembly},
   {part: 'part 7', assembly: arrangedRowsAssembly},

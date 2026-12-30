@@ -42,7 +42,7 @@ export const DeskListing: FC = () =>
         ...carve.unit(deskSource, 'const toldOnce'), lines.blank,
         ...carve.unit(deskSource, 'const sameOmission'), lines.blank,
         ...carve.unit(deskSource, 'const dealt'), lines.blank,
-        ...carve.unit(deskSource, 'const leftOut')
+        ...carve.unit(deskSource, 'const omissions')
       ]}/></code></pre>
       <PieceNote when={runsOnEveryDraw}>Reads the address. The address is text anyone can type, so we check it before we
         use it. <code className="monospaced">seatingOf</code> hands back a Maybe, which the <DemoLink

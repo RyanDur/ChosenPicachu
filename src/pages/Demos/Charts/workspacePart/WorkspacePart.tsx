@@ -9,7 +9,7 @@ import {chartsBook, chartsBookPlace} from '../partPages';
 import {ChartDesk} from '../ChartDesk';
 import {DeskReportProvider} from '../deskReport';
 import {DeskVerdict} from './DeskVerdict';
-import {LeftOutEntry} from './LeftOutEntry';
+import {OmissionNote} from './OmissionNote';
 import {LinkLine} from './LinkLine';
 import {BackLine} from './BackLine';
 import {MessyDeskLink} from './MessyDeskLink';
@@ -85,7 +85,7 @@ export const WorkspacePart: FC = () => {
             </section>
           </figure>
           <DeskVerdict/>
-          <LeftOutEntry/>
+          <OmissionNote/>
           <BackLine/>
           <LinkLine/>
           <p className="paragraph"><strong className="bold">{`${deskExhibit.name}.`}</strong> {deskExhibit.says}</p>

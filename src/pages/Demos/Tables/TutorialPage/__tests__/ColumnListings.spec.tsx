@@ -94,10 +94,10 @@ describe('the code of the part Move a column', () => {
       ['DragSortableTable/Headers.tsx', `${onGitHub}/components/DragSortableTable/Headers.tsx`],
       ['DragSortableTable/namedCells.ts', `${onGitHub}/components/DragSortableTable/namedCells.ts`],
       ['DragSortableTable/model/report.ts', `${onGitHub}/components/DragSortableTable/model/report.ts`],
-      ['DragSortableTable/Sortable.css', `${onGitHub}/components/DragSortableTable/Sortable.css`],
+      ['DragSortableTable/SortableTable.css', `${onGitHub}/components/DragSortableTable/SortableTable.css`],
       ['Tables/builds/TableBuild.css', `${onGitHub}/pages/Demos/Tables/builds/TableBuild.css`],
       ['Tables/TableRoom.css', `${onGitHub}/pages/Demos/Tables/TableRoom.css`],
-      ['Tables/builds/Ticking.css', `${onGitHub}/pages/Demos/Tables/builds/Ticking.css`]
+      ['Tables/builds/TickedCell.css', `${onGitHub}/pages/Demos/Tables/builds/TickedCell.css`]
     ]);
   });
 
@@ -114,7 +114,7 @@ describe('the code of the part Move a column', () => {
       ['DragSortableTable/model/travel.ts', `${onGitHub}/components/DragSortableTable/model/travel.ts`],
       ['DragSortableTable/model/arrows.ts', `${onGitHub}/components/DragSortableTable/model/arrows.ts`],
       ['DragSortableTable/measurement/ownSizes.ts', `${onGitHub}/components/DragSortableTable/measurement/ownSizes.ts`],
-      ['vanilla/tableBehavior/byName.ts', `${onGitHub}/pages/Demos/Tables/frame/vanilla/tableBehavior/byName.ts`],
+      ['vanilla/tableBehavior/namedSizes.ts', `${onGitHub}/pages/Demos/Tables/frame/vanilla/tableBehavior/namedSizes.ts`],
       ['vanilla/tableBehavior/surveyedTable.ts', `${onGitHub}/pages/Demos/Tables/frame/vanilla/tableBehavior/surveyedTable.ts`],
       ['frame/vanilla/dragSortable.ts', `${onGitHub}/pages/Demos/Tables/frame/vanilla/dragSortable.ts`],
       ['vanilla/tableBehavior/carry.ts', `${onGitHub}/pages/Demos/Tables/frame/vanilla/tableBehavior/carry.ts`],
@@ -133,10 +133,10 @@ describe('the code of the part Move a column', () => {
       ['Tables/columnOrder/columnOrder.ts', `${onGitHub}/pages/Demos/Tables/columnOrder/columnOrder.ts`],
       ['vanilla/tableBehavior/columns.ts', `${onGitHub}/pages/Demos/Tables/frame/vanilla/tableBehavior/columns.ts`],
       ['DragSortableTable/model/report.ts', `${onGitHub}/components/DragSortableTable/model/report.ts`],
-      ['DragSortableTable/Sortable.css', `${onGitHub}/components/DragSortableTable/Sortable.css`],
+      ['DragSortableTable/SortableTable.css', `${onGitHub}/components/DragSortableTable/SortableTable.css`],
       ['Tables/builds/TableBuild.css', `${onGitHub}/pages/Demos/Tables/builds/TableBuild.css`],
       ['Tables/TableRoom.css', `${onGitHub}/pages/Demos/Tables/TableRoom.css`],
-      ['Tables/builds/Ticking.css', `${onGitHub}/pages/Demos/Tables/builds/Ticking.css`],
+      ['Tables/builds/TickedCell.css', `${onGitHub}/pages/Demos/Tables/builds/TickedCell.css`],
       ['ArrangedColumnsTable/vanilla/arranged-columns-table.html', `${onGitHub}/pages/Demos/Tables/builds/ArrangedColumnsTable/vanilla/arranged-columns-table.html`],
       ['styles/surface.css', `${onGitHub}/styles/surface.css`]
     ]);

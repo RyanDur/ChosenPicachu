@@ -1,7 +1,7 @@
 import {Maybe, maybe, not, some} from '@ryandur/sand';
 import {Measures} from '@components/DragSortableTable/model';
 import {ownSizes} from '@components/DragSortableTable/measurement';
-import {byName} from './byName';
+import {namedSizes} from './namedSizes';
 import {mountedTable} from './mountedTable';
 
 const widthOf = (controls: readonly Element[]): number =>
@@ -26,11 +26,12 @@ const grippedCellUnder = (table: HTMLTableElement, header: HTMLTableCellElement)
 const of = (table: HTMLTableElement, order: readonly string[]): Measures => {
   const headers = mountedTable.columnHeaders(table);
   return {
-    headers: byName(order, headers, header => some(ownSizes.header(header))),
-    controls: byName(order, headers, header => some(controls(header))),
-    rowHeaders: byName(order, headers, header =>
+    headers: namedSizes(order, headers, header => some(ownSizes.header(header))),
+    controls: namedSizes(order, headers, header => some(controls(header))),
+    rowHeaders: namedSizes(order, headers, header =>
       grippedCellUnder(table, header).map(({cell}) => ownSizes.paddingBefore(cell))),
-    rowGrips: byName(order, headers, header => grippedCellUnder(table, header).map(({grip}) => ownSizes.width(grip)))
+    rowGrips: namedSizes(order, headers, header =>
+      grippedCellUnder(table, header).map(({grip}) => ownSizes.width(grip)))
   };
 };
 

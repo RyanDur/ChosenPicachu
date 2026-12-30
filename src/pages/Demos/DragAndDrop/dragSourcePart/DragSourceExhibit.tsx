@@ -11,7 +11,7 @@ import {ThreeItemsBehavior, ThreeItemsBehaviorContext} from '../threeItems/three
 import {ChoiceExplanation} from '../choiceExplanation';
 import {KeyboardNote} from '../KeyboardNote';
 import sortableItemPath from '../SortableList/items/SortableItem/SortableItem.tsx?path';
-import leftBehindPath from '../LeftBehind.css?path';
+import leftBehindItemPath from '../LeftBehindItem.css?path';
 import {DragSourceFading, dragSourceSetting} from './dragSourceSetting';
 
 const behaviors: Record<DragSourceFading, ThreeItemsBehavior> = {
@@ -73,7 +73,7 @@ const optionalAnswerFrom = <Answer,>(answers: Record<DragSourceFading, Maybe<Ans
 
 const codeBehind = optionalAnswerFrom<readonly string[]>({
   stays: nothing(),
-  fades: some([sortableItemPath, leftBehindPath])
+  fades: some([sortableItemPath, leftBehindItemPath])
 });
 
 const whyItFades = optionalAnswerFrom<string>({

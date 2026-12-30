@@ -11,7 +11,7 @@ import arrangementSource from '@components/DragSortableTable/model/arrangement.t
 import pointerLiftSource from '@components/DragSortableTable/model/pointerLift.ts?sample';
 import surveySource from '@components/DragSortableTable/model/survey.ts?sample';
 import measuresSource from '@components/DragSortableTable/model/measures.ts?sample';
-import byNamePath from '../frame/vanilla/tableBehavior/byName.ts?path';
+import namedSizesPath from '../frame/vanilla/tableBehavior/namedSizes.ts?path';
 import surveyedTableSource from '../frame/vanilla/tableBehavior/surveyedTable.ts?sample';
 import gripNameSource from '@components/DragSortableTable/model/grip.ts?sample';
 import reportSource from '@components/DragSortableTable/model/report.ts?sample';
@@ -26,7 +26,7 @@ import measuringRefPath from '@components/DragSortableTable/sortableTable/useMea
 import rowHeaderSource from '@components/DragSortableTable/RowHeader/RowHeader.tsx?sample';
 import tablePath from '@components/DragSortableTable/Table.tsx?path';
 import bodyPath from '@components/DragSortableTable/Body.tsx?path';
-import sortableCssPath from '@components/DragSortableTable/Sortable.css?path';
+import sortableTableCssPath from '@components/DragSortableTable/SortableTable.css?path';
 import marketReadsSource from '@components/market/marketReads.ts?sample';
 import arrangedViewSource from '@components/market/lookbacks/arrangedView.ts?sample';
 import arrangedRowsTableSource from '../builds/ArrangedRowsTable/ArrangedRowsTable.tsx?sample';
@@ -317,12 +317,12 @@ const workingCode: Record<World, readonly string[]> = {
     selfMeasuresSource.path,
     ownSizesPath, measuresSource.path, tablePath, bodyPath, arrangedRowsTableSource.path,
     tableBuildPath, keptRowsSource.path, rowOrderHookPath, rowOrderPath, rowTraversalPath, reportSource.path,
-    rowGripCss.path, sortableCssPath],
-  vanilla: [...sharedCode, ownSizesPath, byNamePath, surveyedTableSource.path,
+    rowGripCss.path, sortableTableCssPath],
+  vanilla: [...sharedCode, ownSizesPath, namedSizesPath, surveyedTableSource.path,
     frameRowGripSource.path, carryPath, dragSortableSource.path,
     bootSource.path, lookbackKeyPath,
     frameRowsSource.path, keepingFocusPath, framedRowOrderSource.path, chosenRowsPath, rowsMovedPath, tableBuildPath,
-    rowOrderHookPath, rowOrderPath, reportSource.path, rowGripCss.path, sortableCssPath, frameHtml.path]
+    rowOrderHookPath, rowOrderPath, reportSource.path, rowGripCss.path, sortableTableCssPath, frameHtml.path]
 };
 
 export const RowListings: FC = () => {

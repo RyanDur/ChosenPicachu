@@ -18,7 +18,7 @@ import measuringRefPath from '@components/DragSortableTable/sortableTable/useMea
 import tableMeasuresPath from '@components/DragSortableTable/sortableTable/useTableMeasures.ts?path';
 import selfMeasuresPath from '@components/DragSortableTable/measurement/selfMeasures.ts?path';
 import tableSource from '@components/DragSortableTable/Table.tsx?sample';
-import byNameSource from '../frame/vanilla/tableBehavior/byName.ts?sample';
+import namedSizesSource from '../frame/vanilla/tableBehavior/namedSizes.ts?sample';
 import surveyedTableSource from '../frame/vanilla/tableBehavior/surveyedTable.ts?sample';
 import travelSource from '@components/DragSortableTable/model/travel.ts?sample';
 import arrowsSource from '@components/DragSortableTable/model/arrows.ts?sample';
@@ -31,7 +31,7 @@ import draggableColumnSource from '@components/DragSortableTable/DraggableColumn
 import rowSource from '@components/DragSortableTable/Row.tsx?sample';
 import headersSource from '@components/DragSortableTable/Headers.tsx?sample';
 import namedCellsSource from '@components/DragSortableTable/namedCells.ts?sample';
-import sortableCss from '@components/DragSortableTable/Sortable.css?sample';
+import sortableTableCss from '@components/DragSortableTable/SortableTable.css?sample';
 import marketReadsSource from '@components/market/marketReads.ts?sample';
 import arrangedColumnsTableSource from '../builds/ArrangedColumnsTable/ArrangedColumnsTable.tsx?sample';
 import keptColumnsSource from '../keptArrangement/useKeptColumns.ts?sample';
@@ -54,7 +54,7 @@ import dragSortableSource from '../frame/vanilla/dragSortable.ts?sample';
 import carryPath from '../frame/vanilla/tableBehavior/carry.ts?path';
 import tableBuildCssPath from '../builds/TableBuild.css?path';
 import tableRoomCssPath from '../TableRoom.css?path';
-import tickingCssPath from '../builds/Ticking.css?path';
+import tickedCellCssPath from '../builds/TickedCell.css?path';
 import surfaceCssPath from '../../../../styles/surface.css?path';
 import bootSource from '../builds/ArrangedColumnsTable/vanilla/boot.ts?sample';
 import {Term} from '../Term';
@@ -135,7 +135,7 @@ const surveyTaken: Record<World, ReactNode> = {
   vanilla: <li className="piece muted-rule-above">
     <pre className="snippet listing"><code><InkedLines label="TS" lines={[
       ...carve.unit(ownSizesSource, 'const box = '), lines.blank,
-      ...carve.unit(byNameSource, 'export const byName = <'), lines.blank,
+      ...carve.unit(namedSizesSource, 'export const namedSizes = <'), lines.blank,
       ...carve.unit(surveyedTableSource, 'const columnWidths = '), lines.blank,
       ...carve.unit(surveyedTableSource, 'const of = ')
     ]}/></code></pre>
@@ -144,7 +144,7 @@ const surveyTaken: Record<World, ReactNode> = {
         className="monospaced">getBoundingClientRect</code> asks the browser where a box is and how big it is, which
       makes the browser finish its layout first. We ask for the table, for each header and for each row’s height, once
       for each drag. <code
-        className="monospaced">byName</code> files each size under the name of the column or row it belongs
+        className="monospaced">namedSizes</code> files each size under the name of the column or row it belongs
       to. <code className="monospaced">maybe</code> wraps each part in a <DemoLink
         to={maybeDefinitionAddress}>Maybe</DemoLink>, a value that holds one thing or nothing, and <code
         className="monospaced">some</code> makes one that holds the size. A name with no part or no size is left out.
@@ -363,8 +363,8 @@ const scriptPieces: Record<World, ReactNode> = {
 const stylePieces = <AnnotatedListing heading={listingHeadings.styleSheet}>
   <li className="piece muted-rule-above">
     <pre className="snippet listing"><code><InkedLines label="CSS" lines={[
-      ...carve.between(sortableCss, '.sortable {', '}'), lines.blank,
-      ...carve.between(sortableCss, '.grabbable {', 'cursor: grabbing;'), lines.plain('}')
+      ...carve.between(sortableTableCss, '.sortable {', '}'), lines.blank,
+      ...carve.between(sortableTableCss, '.grabbable {', 'cursor: grabbing;'), lines.plain('}')
     ]}/></code></pre>
     <PieceNote when="Never changes.">How a header that can be carried looks and behaves. The table’s <code
       className="monospaced">user-select: none</code> stops the drag from selecting text, before any script runs. The
@@ -417,14 +417,14 @@ const workingCode: Record<World, readonly string[]> = {
     selfMeasuresPath, measuringRefPath, tableMeasuresPath, tableNowPath, arrangedTableSource.path,
     tableStatePath, reducerPath, arrangedColumnsTableSource.path, tableBuildPath, keptColumnsSource.path,
     columnOrderHookPath, columnOrderPath, landedEntryPath, readerArrivalPath, columnTraversalSource.path,
-    ...[rowSource, headersSource, namedCellsSource, reportSource, sortableCss].map(({path}) => path),
-    tableBuildCssPath, tableRoomCssPath, tickingCssPath],
-  vanilla: [...[...sharedCode, ownSizesSource, byNameSource, surveyedTableSource].map(({path}) => path),
+    ...[rowSource, headersSource, namedCellsSource, reportSource, sortableTableCss].map(({path}) => path),
+    tableBuildCssPath, tableRoomCssPath, tickedCellCssPath],
+  vanilla: [...[...sharedCode, ownSizesSource, namedSizesSource, surveyedTableSource].map(({path}) => path),
     dragSortableSource.path, carryPath, bootSource.path, framedColumnsSource.path,
     chosenColumnsPath, choicesMessagePath, choicesAppliedPath, columnsMovedPath, tableBuildPath, tableFramePath,
     columnOrderHookPath, landedEntryPath, columnTraversalSource.path, addressedChoicesPath,
     columnOrderPath, frameColumnsSource.path,
-    reportSource.path, sortableCss.path, tableBuildCssPath, tableRoomCssPath, tickingCssPath, frameHtml.path,
+    reportSource.path, sortableTableCss.path, tableBuildCssPath, tableRoomCssPath, tickedCellCssPath, frameHtml.path,
     surfaceCssPath]
 };
 

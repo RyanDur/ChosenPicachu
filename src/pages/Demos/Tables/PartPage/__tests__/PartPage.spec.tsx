@@ -515,7 +515,7 @@ describe('the tables tab’s parts, each on its own page', () => {
       expect(listings.workingCode(await tablesTab.region(standingStill))).toEqual([
         ['StillTable/vanilla/still-table.html', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/builds/StillTable/vanilla/still-table.html'],
         ['StillTable/vanilla/still.main.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/builds/StillTable/vanilla/still.main.ts'],
-        ['StillTable/vanilla/stillFrame.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/builds/StillTable/vanilla/stillFrame.ts'],
+        ['StillTable/vanilla/stillTableAssembly.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/builds/StillTable/vanilla/stillTableAssembly.ts'],
         ['StillTable/vanilla/fill.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/builds/StillTable/vanilla/fill.ts'],
         ['StillTable/vanilla/framedFill.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/builds/StillTable/vanilla/framedFill.ts'],
         ['StillTable/vanilla/pressedCells.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/builds/StillTable/vanilla/pressedCells.ts'],
@@ -743,7 +743,7 @@ describe('the tables tab’s parts, each on its own page', () => {
         ['components/market/counts.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/components/market/counts.ts'],
         ['Tables/builds/TableBuild.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/builds/TableBuild.css'],
         ['Tables/TableRoom.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/TableRoom.css'],
-        ['Tables/builds/Ticking.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/builds/Ticking.css'],
+        ['Tables/builds/TickedCell.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/builds/TickedCell.css'],
         ['TableFigure/TableFigure.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/TableFigure/TableFigure.css'],
         ['TradePath/TradePath.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/builds/LiveTable/LiveTableBuild/TradePath/TradePath.css'],
         ['styles/surface.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/styles/surface.css']
@@ -790,7 +790,7 @@ describe('the tables tab’s parts, each on its own page', () => {
         ['LiveTable/vanilla/marketTrouble.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/builds/LiveTable/vanilla/marketTrouble.ts'],
         ['Tables/builds/TableBuild.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/builds/TableBuild.css'],
         ['Tables/TableRoom.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/TableRoom.css'],
-        ['Tables/builds/Ticking.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/builds/Ticking.css'],
+        ['Tables/builds/TickedCell.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/builds/TickedCell.css'],
         ['TableFigure/TableFigure.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/TableFigure/TableFigure.css'],
         ['TradePath/TradePath.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/builds/LiveTable/LiveTableBuild/TradePath/TradePath.css'],
         ['styles/surface.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/styles/surface.css']

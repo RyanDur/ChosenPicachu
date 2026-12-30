@@ -1,7 +1,7 @@
 import {TableContext} from './context';
 import {rowGrip} from './rowGrip';
 import {resizeHandle} from './resizeHandle';
-import {sortMenus} from './menus';
+import {sortMenus} from './sortMenus';
 
 const flagged = <Tag extends 'button' | 'menu'>(table: HTMLTableElement, tag: Tag, flag: string): HTMLElementTagNameMap[Tag][] =>
   [...table.querySelectorAll(tag)].filter(part => part.hasAttribute(flag));

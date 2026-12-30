@@ -33,7 +33,7 @@ import sortTraversalPath from '../keptArrangement/useSortTraversal.ts?path';
 import columnSortMessagePath from '../ordering/columnSortMessage.ts?path';
 import framedMenusPath from '../frame/vanilla/framedMenus.ts?path';
 import historyTraversedMessagePath from '../frame/historyTraversedMessage.ts?path';
-import frameMenusSource from '../frame/vanilla/tableBehavior/menus.ts?sample';
+import frameMenusSource from '../frame/vanilla/tableBehavior/sortMenus.ts?sample';
 import frameRowsPath from '../frame/vanilla/tableBehavior/rows.ts?path';
 import dragSortablePath from '../frame/vanilla/dragSortable.ts?path';
 import orderingBootSource from '../frame/vanilla/ordering/orderingBoot.ts?sample';

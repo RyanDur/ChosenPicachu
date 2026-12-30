@@ -9,7 +9,7 @@ import {useMarketRead} from '@components/market/Trading';
 import {DirectionWord} from '../DirectionWord';
 import {useKeptColumns, useKeptRows} from '../../keptArrangement';
 import '../TableBuild.css';
-import '../Ticking.css';
+import '../TickedCell.css';
 
 export const ArrangedRowsTable: FC<PropsWithChildren> = ({children}) => {
   const keptColumns = useKeptColumns();

@@ -1,6 +1,6 @@
 import {FeedSettings} from '@components/market';
 import tableBuildCss from '../../TableBuild.css?frame';
-import tickingCss from '../../Ticking.css?frame';
+import tickedCellCss from '../../TickedCell.css?frame';
 import arrangedColumnsJs from './arrangedColumns.main.ts?frame';
 import arrangedColumnsHtml from './arranged-columns-table.html?raw';
 import {FrameStyleSheet, siteStyleSheets} from '../../../frame/siteStyleSheets';
@@ -12,7 +12,7 @@ const sheets: readonly FrameStyleSheet[] = [
   ...siteStyleSheets,
   ...movableTableStyleSheets,
   {name: 'TableBuild.css', css: tableBuildCss},
-  {name: 'Ticking.css', css: tickingCss}
+  {name: 'TickedCell.css', css: tickedCellCss}
 ];
 
 export const arrangedColumnsAssembly = {

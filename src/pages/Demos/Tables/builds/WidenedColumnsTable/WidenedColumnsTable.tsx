@@ -12,7 +12,7 @@ import {useKeptColumns, useKeptSort, useKeptRows} from '../../keptArrangement';
 import {useKeptShares} from './useKeptShares';
 import '../TableBuild.css';
 import './WidenedColumnsTable.css';
-import '../Ticking.css';
+import '../TickedCell.css';
 
 export const WidenedColumnsTable: FC<PropsWithChildren> = ({children}) => {
   const keptSort = useKeptSort();

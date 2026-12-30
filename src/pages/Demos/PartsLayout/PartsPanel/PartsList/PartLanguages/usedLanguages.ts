@@ -6,7 +6,7 @@ const badges: Record<Language, string> = {HTML: 'HTML', CSS: 'CSS', JavaScript: 
 
 const joined = new Intl.ListFormat('en-GB', {type: 'conjunction'});
 
-export const languagesUsed = {
+export const usedLanguages = {
   drawn,
   badgeOf: (language: Language): string => badges[language],
   spoken: (languages: readonly Language[]): string => `Uses ${joined.format(languages)}.`
