@@ -13,7 +13,7 @@ export type ChatNews = {
   readonly isAwaited?: boolean;
 };
 
-type ChatHandlers = {
+type ChatSubscription = {
   readonly reads: (leaving: AbortSignal) => Result.Async<readonly NamedLine[], ChatReadFailure | 'withheld'>;
   readonly tell: (news: ChatNews) => void;
   readonly withheld: () => void;
@@ -90,7 +90,7 @@ const reduce = reducers.from<ChatProgress, ChatChange>({
     : {...progress, lines, nextOrder: afterTheLast(lines, progress.nextOrder)}
 });
 
-export const followedChat = ({reads, tell, withheld, leaving}: ChatHandlers): FollowedChat => {
+export const followedChat = ({reads, tell, withheld, leaving}: ChatSubscription): FollowedChat => {
   const progress = store<ChatProgress, ChatChange>({slice: {initial, reduce}});
 
   const unlessLeft = <T>(goesOn: (heard: T) => void) => (heard: T): void => {

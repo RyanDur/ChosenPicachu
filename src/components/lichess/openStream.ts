@@ -17,7 +17,7 @@ type StreamRequest<Refusal> = {
   readonly refusals: Partial<Record<HTTPError, Refusal>>;
 };
 
-type StreamHandlers<Refusal> = {
+type StreamListener<Refusal> = {
   readonly hears: (line: string) => LineVerdict;
   readonly behind: (why: LagReason) => void;
   readonly refused: (refusal: Refusal) => void;
@@ -67,7 +67,7 @@ const millisecondsToWait = (drops: number): number =>
   Math.min(longestWaitInMilliseconds, firstWaitInMilliseconds * 2 ** (drops - 1));
 
 const listen = <Refusal>(
-  {address, token, rest, refusals}: StreamRequest<Refusal>, {hears, behind, refused}: StreamHandlers<Refusal>
+  {address, token, rest, refusals}: StreamRequest<Refusal>, {hears, behind, refused}: StreamListener<Refusal>
 ): OpenStream => {
   const connection = store<Connection, OpenStreamChange>({slice: {initial, reduce}});
   const lettingGo = new AbortController();
