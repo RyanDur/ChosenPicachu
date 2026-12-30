@@ -1,6 +1,6 @@
 import {FC, TransitionEvent} from 'react';
 import {classes} from '@components';
-import {useBannerNews} from '../useBannerNews';
+import {useBannerNews} from './useBannerNews';
 import {useBannerDispatch} from '../useBannerDispatch';
 import {Banner, bannerChange} from '../bannerChange';
 import {has, maybe} from '@ryandur/sand';
