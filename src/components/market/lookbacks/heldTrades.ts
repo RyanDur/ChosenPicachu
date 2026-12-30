@@ -4,31 +4,31 @@ import {Measures, cells} from './cells';
 import {Tally, tradeTotals} from './tradeTotals';
 import {recentTrades} from '../recentTrades';
 
-type Held = {
+type HeldTrades = {
   readonly history: readonly Trade[];
   readonly streamed: readonly Trade[];
   readonly agedOut: Tally;
 };
 
-type Shown = Held & {
+type LiveTableTrades = HeldTrades & {
   readonly markedRowsLastShown: readonly Measures[];
   readonly historySettledSinceLastDelivery: boolean;
 };
 
-const rows = ({history, streamed, agedOut}: Held): readonly Measures[] =>
+const rows = ({history, streamed, agedOut}: HeldTrades): readonly Measures[] =>
   tradeTotals.perLookback(recentTrades.hydrated(history, streamed), agedOut).map(cells.from);
 
-const markedAgainstLastShown = (shown: Shown): readonly Measures[] => rows(shown).map((now, at) =>
+const markedAgainstLastShown = (shown: LiveTableTrades): readonly Measures[] => rows(shown).map((now, at) =>
   maybe(shown.markedRowsLastShown[at]).map(was => cells.markedAgainst(was, now)).orElse(now));
 
-const rowsComparedAgainst = (shown: Shown): readonly Measures[] =>
+const rowsComparedAgainst = (shown: LiveTableTrades): readonly Measures[] =>
   shown.historySettledSinceLastDelivery ? cells.waiting : shown.markedRowsLastShown;
 
-const markedAgainstWhatTheLiveTableShowed = (shown: Shown): readonly Measures[] =>
+const markedAgainstWhatTheLiveTableShowed = (shown: LiveTableTrades): readonly Measures[] =>
   markedAgainstLastShown({...shown, markedRowsLastShown: rowsComparedAgainst(shown)});
 
 export const heldTrades = {
-  none: {history: [], streamed: [], agedOut: tradeTotals.noTally} satisfies Held,
+  none: {history: [], streamed: [], agedOut: tradeTotals.noTally} satisfies HeldTrades,
   rows,
   markedAgainstLastShown,
   rowsComparedAgainst,

@@ -3,7 +3,7 @@ import {TableColumn, arrangements} from '@components/DragSortableTable/model';
 import {Trade} from './coinbase';
 import {LiveTradesState} from './liveTrades';
 import {Period, PeriodHistory} from './candles';
-import {Measure, Measured, Measures, arrangedView, cells, heldTrades} from './lookbacks';
+import {Measure, MeasureLabel, Measures, arrangedView, cells, heldTrades} from './lookbacks';
 import {Delivery, HistoryStatus, MarketState} from './marketSlice';
 import {recentTrades} from './recentTrades';
 
@@ -13,9 +13,9 @@ const writtenIn = (was: Measures, now: Measures): number =>
   cells.numberNames.filter(name => changed(was[name], now[name])).length;
 
 type MarketReads = {
-  columns: (state: MarketState) => readonly TableColumn<Measured>[];
+  columns: (state: MarketState) => readonly TableColumn<MeasureLabel>[];
   rows: (state: MarketState) => readonly Measures[];
-  columnsAsMoved: (state: MarketState) => readonly TableColumn<Measured>[];
+  columnsAsMoved: (state: MarketState) => readonly TableColumn<MeasureLabel>[];
   rowsInLookbackOrder: (state: MarketState) => readonly Measures[];
   rowsAsMoved: (state: MarketState) => readonly Measures[];
   lookbackRows: (state: MarketState) => readonly Measures[];

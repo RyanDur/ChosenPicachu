@@ -7,7 +7,7 @@ import plainHistorySource from '@components/market/plainTypeScript/plainHistory.
 
 export const TypeScriptAlonePastListing: FC = () => <AnnotatedListing heading="Script · the steps, in order">
   <li className="piece muted-rule-above">
-    <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.between(plainHistorySource, 'export type Fetched<T>', 'const failed = ')}/>
+    <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.between(plainHistorySource, 'export type FetchResult<T>', 'const failed = ')}/>
     </code></pre>
     <p className="note paragraph">The two tracks.</p>
   </li>

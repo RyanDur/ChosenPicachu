@@ -1,8 +1,8 @@
 import {createContext} from 'react';
 import {emptyPage} from './emptyPage';
 
-type Listening = {
-  <Named extends keyof WindowEventMap>(type: Named, listener: (event: WindowEventMap[Named]) => void): void;
+type ListenerMethod = {
+  <EventName extends keyof WindowEventMap>(type: EventName, listener: (event: WindowEventMap[EventName]) => void): void;
   (type: string, listener: EventListenerOrEventListenerObject): void;
 };
 
@@ -13,8 +13,8 @@ type LayoutQuery = {
 };
 
 export type Page = Pick<Window, 'dispatchEvent' | 'origin'> & {
-  readonly addEventListener: Listening;
-  readonly removeEventListener: Listening;
+  readonly addEventListener: ListenerMethod;
+  readonly removeEventListener: ListenerMethod;
   readonly matchMedia: (query: string) => LayoutQuery;
   readonly document: Pick<Document, 'activeElement' | 'readyState' | 'visibilityState'>;
   readonly getComputedStyle: (element: Element) => Pick<CSSStyleDeclaration, 'getPropertyValue'>;

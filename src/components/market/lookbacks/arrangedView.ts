@@ -1,9 +1,9 @@
 import {maybe} from '@ryandur/sand';
 import {Arrangement, TableColumn, arrangements} from '@components/DragSortableTable/model';
-import {Measured, Measures, cells} from './cells';
+import {MeasureLabel, Measures, cells} from './cells';
 
 type ArrangedView = {
-  columnsOf: (arrangement: Arrangement) => readonly TableColumn<Measured>[];
+  columnsOf: (arrangement: Arrangement) => readonly TableColumn<MeasureLabel>[];
   rowsOf: (arrangement: Arrangement, aggregates: readonly Measures[]) => readonly Measures[];
 };
 

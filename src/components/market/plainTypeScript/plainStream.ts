@@ -28,9 +28,9 @@ const socketAt = (address: string): Track<WebSocket> => {
   }
 };
 
-type Opened = {socket: WebSocket; product: string};
+type ProductSocket = {socket: WebSocket; product: string};
 
-const streamOn = ({socket, product}: Opened, paints: Paints, dispatch: Dispatch, onTrouble: Trouble) => {
+const streamOn = ({socket, product}: ProductSocket, paints: Paints, dispatch: Dispatch, onTrouble: Trouble) => {
   const arriving = batchedPerFrame(paints, dispatch);
   const connection = store<SocketState, ConnectionChange>({slice: {initial: 'opening', reduce: connectionAfter}});
   socket.addEventListener('open', () => {

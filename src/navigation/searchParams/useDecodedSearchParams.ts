@@ -36,9 +36,9 @@ type KeepOptions = MoveOptions & {
   without?: readonly string[];
 };
 
-type Given<T, D> = Partial<T> & Required<Pick<T, keyof D & keyof T>>;
+type DefaultedChoices<T, D> = Partial<T> & Required<Pick<T, keyof D & keyof T>>;
 
-export type DecodedSearchParams<T, D> = Given<T, D> & {
+export type DecodedSearchParams<T, D> = DefaultedChoices<T, D> & {
   keep: (chosen: Partial<T>, options?: KeepOptions) => void;
   without: (names: readonly string[], options?: MoveOptions) => void;
   correctedWithout: (names: readonly string[]) => void;

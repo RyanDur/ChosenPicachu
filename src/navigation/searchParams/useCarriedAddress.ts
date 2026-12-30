@@ -10,13 +10,13 @@ const carriedWith = (shown: URLSearchParams, own: URLSearchParams): URLSearchPar
 
 export type CarriedAddress = {readonly address: string};
 
-type Toward = {toward: (to: string) => CarriedAddress};
+type AddressBuilder = {toward: (to: string) => CarriedAddress};
 
-type Carried = Toward & {
-  without: (names: readonly string[]) => Toward;
+type CarriedAddressBuilder = AddressBuilder & {
+  without: (names: readonly string[]) => AddressBuilder;
 };
 
-export const useCarriedAddress = (): Carried => {
+export const useCarriedAddress = (): CarriedAddressBuilder => {
   const shown = useSearchParamsOnceHydrated();
   const {pathname} = useLocation();
   const hydrated = useHydration();

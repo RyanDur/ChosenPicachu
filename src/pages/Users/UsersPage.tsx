@@ -3,13 +3,13 @@ import {Paths} from '@navigation';
 import {addingLeaves} from './addingLeaves';
 import {UsersTable} from './UsersTable';
 import {LiveRoster} from './LiveRoster';
-import {useOpened} from './useOpened';
+import {useOpening} from './useOpening';
 import {UserInformation} from './UserInformation';
 import './UsersPage.css';
 import {CarriedLink} from '@navigation/carriedLink';
 
 const FormAndRoster: FC = () => {
-  const open = useOpened();
+  const open = useOpening();
   return <>
     <UserInformation className="users raised-card padded"/>
 

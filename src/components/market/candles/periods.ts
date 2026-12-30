@@ -32,9 +32,9 @@ const lengthMilliseconds = perPeriod(lengths => lengths.lengthMilliseconds);
 
 const bucketMilliseconds = perPeriod(lengths => lengths.bucketSeconds * millisecondsInSecond);
 
-type Opened = {readonly openedAt: number};
+type TimeBucket = {readonly openedAt: number};
 
-const lastOf = <Bucket extends Opened>(period: Period, buckets: readonly Bucket[]): readonly Bucket[] =>
+const lastOf = <Bucket extends TimeBucket>(period: Period, buckets: readonly Bucket[]): readonly Bucket[] =>
   maybe(buckets[buckets.length - 1]).map(({openedAt}) => openedAt - lengthMilliseconds[period]).either(
     since => buckets.filter(({openedAt}) => openedAt > since),
     () => []
@@ -44,7 +44,7 @@ type Periods = {
   bucketSeconds: Record<Period, number>;
   lengthMilliseconds: Record<Period, number>;
   bucketMilliseconds: Record<Period, number>;
-  lastOf: <Bucket extends Opened>(period: Period, buckets: readonly Bucket[]) => readonly Bucket[];
+  lastOf: <Bucket extends TimeBucket>(period: Period, buckets: readonly Bucket[]) => readonly Bucket[];
 };
 
 export const periods: Periods = {bucketSeconds, lengthMilliseconds, bucketMilliseconds, lastOf};
