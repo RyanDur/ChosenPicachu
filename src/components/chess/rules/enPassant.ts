@@ -1,8 +1,8 @@
 import {maybe, Maybe} from '@ryandur/sand';
 import {Square, squares} from '../squares';
+import {pieces, Placement} from '../pieces';
 import {Move} from '../move';
-import {Placement, placement} from './placement';
-import {reach} from './reach';
+import {placement} from './placement';
 
 const squarePassedOver = (placed: Placement, {from, to}: Move): Maybe<Square> => {
   const {column} = squares.distanceBack(from, to);
@@ -16,7 +16,7 @@ const openTo = (placed: Placement, moves: readonly Move[], from: Square): Maybe<
     .mBind(last => squarePassedOver(placed, last)
       .mBind(passedOver => {
         const oneStepPlacement = placement.moved(placed, {from: last.to, to: passedOver});
-        const takes = placement.isPawn(placed, from) && reach.of(oneStepPlacement, from).includes(passedOver);
+        const takes = placement.isPawn(placed, from) && pieces.reach(oneStepPlacement, from).includes(passedOver);
         return maybe(takes ? passedOver : undefined);
       }));
 

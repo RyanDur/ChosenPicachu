@@ -1,5 +1,5 @@
 import {check} from '../check';
-import {Placement} from '../placement';
+import {Placement} from '../../pieces';
 
 describe('check', () => {
   test('should be on a side whose king a piece of the other side reaches', () => {

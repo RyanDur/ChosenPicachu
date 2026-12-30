@@ -3,7 +3,7 @@ import {reducers, store} from '@components/store';
 import {unions} from '@components/unions';
 import {HTTPError} from '@transport';
 import {TimeLeft} from '@components/chess/clock';
-import {pieces, Side} from '@components/chess';
+import {pieces, Side} from '@components/chess/pieces';
 import {followedChat, ChatReadFailure} from './followedChat';
 import {FollowedGameChange, followedGameChange} from './followedGameChange';
 import {ChatLine, gameChat, NamedLine} from './gameChat';

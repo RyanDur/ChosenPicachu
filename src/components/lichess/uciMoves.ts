@@ -1,5 +1,6 @@
 import {failure, has, maybe, Maybe, Result, success} from '@ryandur/sand';
-import {Move, Promoted, Square, squares} from '@components/chess';
+import {Move, Square, squares} from '@components/chess';
+import {Promoted} from '@components/chess/pieces';
 
 type MoveReadFailure = 'unreadable';
 

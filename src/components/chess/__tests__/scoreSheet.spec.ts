@@ -1,4 +1,5 @@
-import {arbiter, Placement} from '../rules';
+import {arbiter} from '../rules';
+import {pieces, Placement} from '../pieces';
 import {Move} from '../move';
 import {scoreSheet} from '../scoreSheet';
 import {squares} from '../squares';
@@ -423,7 +424,7 @@ describe('a move in the formal wording', () => {
       .flatMap(from => squares.inOrder.map((to): Move => ({from, to})))
       .filter(({from}) => crowded.has(from))
       .filter(move => arbiter.offers({placed: crowded, moves: [justPassed], turn: 'white', over: false}, move))
-      .flatMap((move): readonly Move[] => arbiter.promotes(crowded, move)
+      .flatMap((move): readonly Move[] => pieces.promotes(crowded, move.from, move.to)
         ? (['queen', 'rook', 'bishop', 'knight'] as const).map(becomes => ({...move, becomes}))
         : [move]);
 

@@ -1,7 +1,8 @@
 import {AriaAttributes, FC} from 'react';
 import {maybe} from '@ryandur/sand';
 import {classes} from '@components';
-import {pieces, Side, squares} from '@components/chess';
+import {squares} from '@components/chess';
+import {pieces, Side} from '@components/chess/pieces';
 import {useStillGame} from '../game/stillGame';
 import {moveCount} from '../moveCount';
 import {pieceLook, squareLook} from '../boardLook';

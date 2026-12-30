@@ -1,7 +1,8 @@
 import {maybe, Maybe, not, nothing, some} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {Clock} from '@components/chess/clock';
-import {Reading, Side} from '@components/chess';
+import {Reading} from '@components/chess';
+import {Side} from '@components/chess/pieces';
 import type {Opponent, Pairing} from '@components/lichess';
 
 export type GameKind = {readonly type: 'local'; readonly clock?: Clock} | {

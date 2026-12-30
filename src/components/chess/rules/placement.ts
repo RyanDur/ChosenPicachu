@@ -1,10 +1,8 @@
 import {maybe, Maybe, not} from '@ryandur/sand';
 import {Rank, Square, squares} from '../squares';
-import {Kind, Piece, pieces, Side} from '../pieces';
+import {Kind, pawn, Piece, pieces, Placement, Side} from '../pieces';
 import {Castle, castles} from './castles';
 import {Move} from '../move';
-
-export type Placement = ReadonlyMap<Square, Piece>;
 
 export type BoardSquare = {
   named: () => string;
@@ -18,15 +16,12 @@ const lineUp = (side: Side, rank: Rank, kindAt: (at: number) => Kind): readonly 
 
 const starting: Placement = new Map([
   ...lineUp('white', 1, at => backRow[at]),
-  ...lineUp('white', 2, () => 'pawn'),
-  ...lineUp('black', 7, () => 'pawn'),
+  ...lineUp('white', pawn.startingRank('white'), () => 'pawn'),
+  ...lineUp('black', pawn.startingRank('black'), () => 'pawn'),
   ...lineUp('black', 8, at => backRow[at])
 ]);
 
 const pieceOn = (placed: Placement, square: Square): Maybe<Piece> => maybe(placed.get(square));
-
-const startsOn = ({side, kind}: Piece, square: Square): boolean =>
-  pieceOn(starting, square).map(first => first.side === side && first.kind === kind).orElse(false);
 
 const on = (placed: Placement, square: Square): BoardSquare => {
   const piece = pieceOn(placed, square);
@@ -73,5 +68,5 @@ const moved = (placed: Placement, move: Move): Placement =>
   everyPieceMoved(placed, move).reduce(carried, without(placed, takenEnPassant(placed, move)));
 
 export const placement = {
-  starting, pieceOn, startsOn, isPawn, on, takenEnPassant, takesEnPassant, takes, castleMadeBy, everyPieceMoved, moved
+  starting, pieceOn, isPawn, on, takenEnPassant, takesEnPassant, takes, castleMadeBy, everyPieceMoved, moved
 };

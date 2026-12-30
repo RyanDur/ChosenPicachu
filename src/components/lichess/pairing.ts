@@ -1,7 +1,7 @@
 import {has, maybe, Maybe} from '@ryandur/sand';
 import * as schema from 'schemawax';
 import {Clock} from '@components/chess/clock';
-import {pieces, Side} from '@components/chess';
+import {pieces, Side} from '@components/chess/pieces';
 import {lichessIds} from './lichessIds';
 
 export type Opponent =

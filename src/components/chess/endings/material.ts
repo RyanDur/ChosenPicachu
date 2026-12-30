@@ -1,6 +1,5 @@
 import {empty, not} from '@ryandur/sand';
-import {Kind, pieces, Side} from '../pieces';
-import {Placement} from '../rules';
+import {Kind, pieces, Placement, Side} from '../pieces';
 import {squares} from '../squares';
 
 const tooWeakAlone: readonly Kind[] = ['king', 'knight', 'bishop'];
