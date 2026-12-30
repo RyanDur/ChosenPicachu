@@ -6,7 +6,7 @@ import {placement, castlingRights, enPassant, arbiter, Standing} from '../rules'
 
 type PositionHistory = {readonly standing: Standing; readonly positions: readonly string[]};
 
-const squareTakenInPassing = (standing: Standing): Maybe<Square> => {
+const squareTakenEnPassant = (standing: Standing): Maybe<Square> => {
   const {placed, moves} = standing;
   return maybe([...placed.keys()].flatMap((from): readonly Square[] => enPassant.openTo(placed, moves, from)
     .map((to): readonly Square[] => arbiter.offers({...standing, over: false}, {from, to}) ? [to] : [])
@@ -19,7 +19,7 @@ const described = (standing: Standing): string => {
     turn,
     ...[...placed].map(([square, piece]) => `${square} ${pieces.named(piece)}`).sort(),
     ...castlingRights.heldBy(placed, moves).map(({side, wing}) => `${side} may castle on the ${wing}’s side`),
-    squareTakenInPassing(standing).orElse('')
+    squareTakenEnPassant(standing).orElse('')
   ].join();
 };
 

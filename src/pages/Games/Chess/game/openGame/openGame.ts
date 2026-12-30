@@ -111,7 +111,7 @@ const playedOnLichess = (open: OpenGame, action: GameAction): OpenGame =>
 
 const endedWhereItStands = (open: OpenGame, {ending}: GameRecord): OpenGame => has(open.played.ending)
   ? open
-  : maybe(ending).map(reached => playedOn(open, game.ended({ending: reached}))).orElse(open);
+  : maybe(ending).map(recorded => playedOn(open, game.ended({ending: recorded}))).orElse(open);
 
 const broughtUpTo = (open: OpenGame, record: GameRecord): OpenGame => {
   const stillOut = not(has(record.ending))

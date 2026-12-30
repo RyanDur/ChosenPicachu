@@ -282,7 +282,7 @@ const piecesMovedHere = (played: Game): readonly Move[] => maybe(played.movedHer
 
 const takingSaid = (before: Placement, move: Move): string =>
   placement.pieceOn(before, move.to).map(({kind}) => `, taking a ${kind}`)
-    .or(() => placement.takenInPassing(before, move).map(() => ', taking a pawn in passing'))
+    .or(() => placement.takenEnPassant(before, move).map(() => ', taking a pawn in passing'))
     .orElse('');
 
 const becomingSaid = ({becomes}: Move): string => maybe(becomes).map(kind => `, becoming a ${kind}`).orElse('');
