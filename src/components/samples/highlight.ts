@@ -9,7 +9,7 @@ export type Token = {
   kind: Kind;
 };
 
-type Found = {
+type TokenMatch = {
   start: number;
   length: number;
   kind: Kind;
@@ -17,10 +17,10 @@ type Found = {
 
 type TokenPattern = {pattern: RegExp; kind: Kind};
 
-const matchesOf = (text: string, tokenPatterns: ReadonlyArray<TokenPattern>, taken: readonly Found[],
-  allowed: (start: number, end: number) => boolean): readonly Found[] =>
-  tokenPatterns.reduce<readonly Found[]>((found, {pattern, kind}) => [...text.matchAll(pattern)]
-    .reduce<readonly Found[]>((kept, match) => {
+const matchesOf = (text: string, tokenPatterns: ReadonlyArray<TokenPattern>, taken: readonly TokenMatch[],
+  allowed: (start: number, end: number) => boolean): readonly TokenMatch[] =>
+  tokenPatterns.reduce<readonly TokenMatch[]>((found, {pattern, kind}) => [...text.matchAll(pattern)]
+    .reduce<readonly TokenMatch[]>((kept, match) => {
       const start = match.index;
       const {length} = match[0];
       const overlaps = kept.some(other => start < other.start + other.length && other.start < start + length);
@@ -29,7 +29,7 @@ const matchesOf = (text: string, tokenPatterns: ReadonlyArray<TokenPattern>, tak
 
 const plain = (text: string): readonly Token[] => has(text) ? [{text, kind: 'plain'}] : [];
 
-const tokensFrom = (text: string, found: readonly Found[]): readonly Token[] => {
+const tokensFrom = (text: string, found: readonly TokenMatch[]): readonly Token[] => {
   const ordered = [...found].sort((left, right) => left.start - right.start);
   const endBefore = (at: number): number => at === 0 ? 0 : ordered[at - 1].start + ordered[at - 1].length;
   return [

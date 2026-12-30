@@ -7,7 +7,7 @@ export type Run = {
   kind: 'string' | 'comment' | 'tag' | 'attribute';
 };
 
-export type Scanned = {
+export type ScanResult = {
   runs: Run[];
   isCode: boolean[];
 };
@@ -58,7 +58,7 @@ const endOfTypeArguments = (text: string, from: number): number => text.slice(fr
   .reduce<Nesting>(nestedTo(text, from), {depth: 0, end: nothing()})
   .end.orElse(text.length);
 
-const regularExpressionBody = /^(?:\\[^\n]?|\[(?:\\[^\n]?|[^\]\\\n])*\]?|[^\\\n/[])*/;
+const regularExpressionBody = /^(?:\\[^\n]?|\[(?:\\[^\n]?|[^\]\\\n])*]?|[^\\\n/[])*/;
 
 const endOfRegularExpression = (text: string, from: number): number => {
   const at = from + 1 + lengthMatching(regularExpressionBody, text.slice(from + 1));
@@ -75,7 +75,7 @@ const nameAt = (line: string, from: number): number =>
 
 type Stretch = {readonly start: number; readonly end: number};
 
-type Scanning = {
+type ScanProgress = {
   readonly at: number;
   readonly stack: readonly ScanState[];
   readonly runs: readonly Run[];
@@ -88,18 +88,19 @@ type Scanning = {
 const positionsIn = ({start, end}: Stretch): number[] =>
   Array.from({length: end - start}, (_, offset) => start + offset);
 
-const scanFrom = (text: string, first: ScanState): Scanned => {
-  const innermost = ({stack}: Scanning): ScanState => stack[stack.length - 1];
-  const pushed = (scanning: Scanning, frame: ScanState): Scanning => ({...scanning, stack: [...scanning.stack, frame]});
-  const popped = (scanning: Scanning): Scanning => ({...scanning, stack: scanning.stack.slice(0, -1)});
-  const withInnermost = (scanning: Scanning, frame: ScanState): Scanning =>
+const scanFrom = (text: string, first: ScanState): ScanResult => {
+  const innermost = ({stack}: ScanProgress): ScanState => stack[stack.length - 1];
+  const pushed = (scanning: ScanProgress, frame: ScanState): ScanProgress =>
+    ({...scanning, stack: [...scanning.stack, frame]});
+  const popped = (scanning: ScanProgress): ScanProgress => ({...scanning, stack: scanning.stack.slice(0, -1)});
+  const withInnermost = (scanning: ScanProgress, frame: ScanState): ScanProgress =>
     ({...scanning, stack: [...scanning.stack.slice(0, -1), frame]});
-  const movedTo = (scanning: Scanning, at: number): Scanning => ({...scanning, at});
-  const withRun = (scanning: Scanning, start: number, end: number, kind: Run['kind']): Scanning =>
+  const movedTo = (scanning: ScanProgress, at: number): ScanProgress => ({...scanning, at});
+  const withRun = (scanning: ScanProgress, start: number, end: number, kind: Run['kind']): ScanProgress =>
     ({...scanning, runs: [...scanning.runs, {start, length: end - start, kind}]});
-  const recorded = (scanning: Scanning, start: number, end: number, kind: Run['kind']): Scanning =>
+  const recorded = (scanning: ScanProgress, start: number, end: number, kind: Run['kind']): ScanProgress =>
     movedTo(withRun(scanning, start, end, kind), end);
-  const codeAt = (scanning: Scanning, at: number): Scanning => scanning.stretch.end === at
+  const codeAt = (scanning: ScanProgress, at: number): ScanProgress => scanning.stretch.end === at
     ? {...scanning, stretch: {...scanning.stretch, end: at + 1}}
     : {...scanning, code: [...scanning.code, scanning.stretch], stretch: {start: at, end: at + 1}};
 
@@ -114,14 +115,14 @@ const scanFrom = (text: string, first: ScanState): Scanned => {
     return text.slice(startOfLine(text, from), from);
   };
 
-  const openTag = (scanning: Scanning, at: number): Scanning => {
+  const openTag = (scanning: ScanProgress, at: number): ScanProgress => {
     const closing = text[at + 1] === '/';
     const inTheTag = pushed(scanning, {type: 'tag', closing});
     const nameStart = at + (closing ? 2 : 1);
     const length = nameAt(text, nameStart);
     return length === 0 ? movedTo(inTheTag, nameStart) : recorded(inTheTag, nameStart, nameStart + length, 'tag');
   };
-  const closeTag = (scanning: Scanning, closing: boolean, selfClosing: boolean): Scanning => {
+  const closeTag = (scanning: ScanProgress, closing: boolean, selfClosing: boolean): ScanProgress => {
     const outOfTheTag = popped(scanning);
     const around = innermost(outOfTheTag);
     if (around.type !== 'text') return outOfTheTag;
@@ -129,9 +130,9 @@ const scanFrom = (text: string, first: ScanState): Scanned => {
     const counted = withInnermost(outOfTheTag, {...around, openElements});
     return openElements <= 0 ? popped(counted) : counted;
   };
-  const enterBraces = (scanning: Scanning, at: number): Scanning =>
+  const enterBraces = (scanning: ScanProgress, at: number): ScanProgress =>
     movedTo(pushed(scanning, {type: 'code', closesOnBrace: true, braces: 0}), at + 1);
-  const leaveBraces = (scanning: Scanning, at: number): Scanning => {
+  const leaveBraces = (scanning: ScanProgress, at: number): ScanProgress => {
     const outOfTheBraces = popped(scanning);
     const around = innermost(outOfTheBraces);
     const resumed = around.type === 'template'
@@ -143,7 +144,7 @@ const scanFrom = (text: string, first: ScanState): Scanned => {
     && (text[at + 1] === '/' || plainlyAnElement.test(text.slice(at))
       || (elementCanStart.test(before) && not(typeParameters.test(text.slice(at)))));
 
-  const inCode = (scanning: Scanning, frame: CodeState): Scanning => {
+  const inCode = (scanning: ScanProgress, frame: CodeState): ScanProgress => {
     const {at} = scanning;
     const here = text[at];
     const before = text.slice(startOfLine(text, at), at);
@@ -168,7 +169,7 @@ const scanFrom = (text: string, first: ScanState): Scanned => {
     return movedTo(codeAt(withInnermost(scanning, {...frame, braces}), at), at + 1);
   };
 
-  const inTemplate = (scanning: Scanning, frame: TemplateLiteralState): Scanning => {
+  const inTemplate = (scanning: ScanProgress, frame: TemplateLiteralState): ScanProgress => {
     const {at} = scanning;
     if (text[at] === '\\') return movedTo(scanning, at + 2);
     if (text[at] === '`') return recorded(popped(scanning), frame.from, at + 1, 'string');
@@ -176,7 +177,7 @@ const scanFrom = (text: string, first: ScanState): Scanned => {
     return movedTo(scanning, at + 1);
   };
 
-  const inTag = (scanning: Scanning, frame: TagState): Scanning => {
+  const inTag = (scanning: ScanProgress, frame: TagState): ScanProgress => {
     const {at} = scanning;
     const here = text[at];
     const length = nameAt(text, at);
@@ -192,7 +193,7 @@ const scanFrom = (text: string, first: ScanState): Scanned => {
     return movedTo(scanning, at + Math.max(length, 1));
   };
 
-  const inText = (scanning: Scanning): Scanning => {
+  const inText = (scanning: ScanProgress): ScanProgress => {
     const {at} = scanning;
     const here = text[at];
     if (isJsxComment(text, at)) return recorded(scanning, at, endOf(text, at + 3, '*/}'), 'comment');
@@ -202,7 +203,7 @@ const scanFrom = (text: string, first: ScanState): Scanned => {
     return movedTo(scanning, at + 1);
   };
 
-  const step = (scanning: Scanning): Scanning => {
+  const step = (scanning: ScanProgress): ScanProgress => {
     const frame = innermost(scanning);
     if (frame.type === 'code') return inCode(scanning, frame);
     if (frame.type === 'tag') return inTag(scanning, frame);
@@ -210,9 +211,9 @@ const scanFrom = (text: string, first: ScanState): Scanned => {
     return inText(scanning);
   };
 
-  const stepAt = (scanning: Scanning, _glyph: string, at: number): Scanning =>
+  const stepAt = (scanning: ScanProgress, _glyph: string, at: number): ScanProgress =>
     at === scanning.at ? step(scanning) : scanning;
-  const scanned = text.split('').reduce<Scanning>(stepAt, {
+  const scanned = text.split('').reduce<ScanProgress>(stepAt, {
     at: 0, stack: [first], runs: [], code: [], stretch: {start: 0, end: 0}, lineComments: new Map(), elementEndedAt: -1
   });
   const last = innermost(scanned);
@@ -224,8 +225,8 @@ const scanFrom = (text: string, first: ScanState): Scanned => {
 };
 
 type Scan = {
-  typeScript: (text: string) => Scanned;
-  markup: (text: string) => Scanned;
+  typeScript: (text: string) => ScanResult;
+  markup: (text: string) => ScanResult;
 };
 
 export const scan: Scan = {

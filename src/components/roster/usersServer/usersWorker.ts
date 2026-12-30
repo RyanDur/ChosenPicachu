@@ -2,13 +2,13 @@ import {asyncResult, Maybe, maybe} from '@ryandur/sand';
 import {Workers} from '@transport';
 import {usersServer} from './usersServer';
 
-export type Reaching = {
+export type ReachHandlers = {
   readonly reached: () => void;
   readonly unreachable: () => void;
 };
 
 type UsersWorker = {
-  reach: (workers: Maybe<Workers>, reaching: Reaching) => () => void;
+  reach: (workers: Maybe<Workers>, handlers: ReachHandlers) => () => void;
 };
 
 const patience = 10_000;
@@ -20,7 +20,7 @@ const askedToClaim = (workers: Workers): void => {
     .onSuccess(({active}) => maybe(active).map(worker => worker.postMessage(usersServer.loadedUncontrolled)));
 };
 
-const watchedForControl = (workers: Workers, {reached, unreachable}: Reaching): () => void => {
+const watchedForControl = (workers: Workers, {reached, unreachable}: ReachHandlers): () => void => {
   const watch = new AbortController();
   const reported = new AbortController();
   const unreachableOnce = (): void => {
@@ -45,19 +45,19 @@ const watchedForControl = (workers: Workers, {reached, unreachable}: Reaching): 
   return stopWatching;
 };
 
-const reachedAtOnce = ({reached}: Reaching): () => void => {
+const reachedAtOnce = ({reached}: ReachHandlers): () => void => {
   reached();
   return unwatched;
 };
 
-const unreachableAtOnce = ({unreachable}: Reaching): () => void => {
+const unreachableAtOnce = ({unreachable}: ReachHandlers): () => void => {
   unreachable();
   return unwatched;
 };
 
 export const usersWorker: UsersWorker = {
-  reach: (workers, reaching) => workers.either(
+  reach: (workers, handlers) => workers.either(
     container => maybe(container.controller)
-      .either(() => reachedAtOnce(reaching), () => watchedForControl(container, reaching)),
-    () => unreachableAtOnce(reaching))
+      .either(() => reachedAtOnce(handlers), () => watchedForControl(container, handlers)),
+    () => unreachableAtOnce(handlers))
 };
