@@ -6,14 +6,14 @@ import {hydrateTheSite} from './hydrateTheSite';
 const basename = import.meta.env.BASE_URL;
 const site = siteOpenedBy(lazily());
 
-type RoomNotLoaded = {readonly address: string; readonly thrown: unknown};
+type RoomLoadFailure = {readonly address: string; readonly thrown: unknown};
 
-const loaded = (): Result.Async<void, RoomNotLoaded> => asyncSuccess(undefined);
+const loaded = (): Result.Async<void, RoomLoadFailure> => asyncSuccess(undefined);
 
-const opened = ({route}: RouteMatch): Result.Async<void, RoomNotLoaded> => {
+const opened = ({route}: RouteMatch): Result.Async<void, RoomLoadFailure> => {
   const {lazy} = route;
   return typeof lazy === 'function'
-    ? asyncTryCatch(lazy, (thrown): RoomNotLoaded => ({address: window.location.pathname, thrown})).map(room => {
+    ? asyncTryCatch(lazy, (thrown): RoomLoadFailure => ({address: window.location.pathname, thrown})).map(room => {
       // eslint-disable-next-line no-restricted-syntax -- React Router hands over the route module to finish in place
       Object.assign(route, {...room, lazy: undefined});
     })
@@ -21,7 +21,7 @@ const opened = ({route}: RouteMatch): Result.Async<void, RoomNotLoaded> => {
 };
 
 // the page was drawn with its rooms in place, and a room still loading would hydrate as the fallback instead
-foldAll<void, void, Result.Async<void, RoomNotLoaded>>(
+foldAll<void, void, Result.Async<void, RoomLoadFailure>>(
   maybe(matchRoutes([site], window.location, basename)).orElse([]).map(opened),
   loaded,
   loaded()

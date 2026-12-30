@@ -17,11 +17,11 @@ export const PeriodListing: FC = () => <section aria-labelledby={periodListingHe
     <li className="piece muted-rule-above">
       <pre className="snippet listing"><code><InkedLines label="TS" lines={[
         ...carve.unit(periodSource, 'type Lengths'), lines.blank,
-        ...carve.unit(periodSource, 'type Opened')
+        ...carve.unit(periodSource, 'type TimeBucket')
       ]}/></code></pre>
       <PieceNote when={pieceRuns.never}>The types. <code className="monospaced">Lengths</code> is what the page keeps
         for each period: how long one bucket is, and how long the whole period is. <code
-        className="monospaced">Opened</code> is anything with an opening time, such as a candle.</PieceNote>
+        className="monospaced">TimeBucket</code> is anything with an opening time, such as a candle.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
       <pre className="snippet listing"><code><InkedLines label="TS" lines={[

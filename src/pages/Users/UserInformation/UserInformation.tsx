@@ -8,13 +8,13 @@ import {avatars} from './avatars';
 import {CarriedLink} from '@navigation/carriedLink';
 import {isValid, parse} from 'date-fns';
 import {Maybe, maybe, not, some} from '@ryandur/sand';
-import {Opened, openings} from '../openings';
+import {Opening, openings} from '../openings';
 import {User, useUsersDispatch, usersActions, useUsersSelector, usersSelectors} from '@components/roster';
-import {useOpened} from '../useOpened';
+import {useOpening} from '../useOpening';
 import './UserInformation.css';
 
 const FormButtons: FC = () => {
-  const open = useOpened();
+  const open = useOpening();
   const hydrated = useHydration();
   const addWaits = useUsersSelector(usersSelectors.addWaits);
   const resetButton = <button type="reset" className="reset button secondary" disabled={not(hydrated)}>Reset</button>;
@@ -34,15 +34,15 @@ const FormButtons: FC = () => {
   });
 };
 
-const shown = (open: Opened): Maybe<User> => open.type === 'adding' ? maybe(open.copying) : some(open.user);
+const shown = (open: Opening): Maybe<User> => open.type === 'adding' ? maybe(open.copying) : some(open.user);
 
-const draftKey = (open: Opened): string => `${open.type}:${shown(open).map(({id}) => id).orElse('')}`;
+const draftKey = (open: Opening): string => `${open.type}:${shown(open).map(({id}) => id).orElse('')}`;
 
 export const UserInformation: FC<PropsWithClassName> = ({className}) =>
-  <Draft key={draftKey(useOpened())} className={className}/>;
+  <Draft key={draftKey(useOpening())} className={className}/>;
 
 const Draft: FC<PropsWithClassName> = ({className}) => {
-  const open = useOpened();
+  const open = useOpening();
   const usersDispatch = useUsersDispatch();
   const hydrated = useHydration();
   const confirmedAdds = useUsersSelector(usersSelectors.confirmedAdds);

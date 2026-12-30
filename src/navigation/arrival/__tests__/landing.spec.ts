@@ -1,8 +1,8 @@
-import {landing, Measured, Watch} from '../landing';
+import {landing, TargetSighting, Watch} from '../landing';
 
-const at = (top: number, pageHeight: number, visible = true): Measured => ({top, pageHeight, visible});
+const at = (top: number, pageHeight: number, visible = true): TargetSighting => ({top, pageHeight, visible});
 
-const after = (frames: readonly Measured[], from: Watch = landing.watching(0)): Watch | 'land' =>
+const after = (frames: readonly TargetSighting[], from: Watch = landing.watching(0)): Watch | 'land' =>
   frames.reduce<Watch | 'land'>((watch, frame) => watch === 'land' ? watch : landing.watched(watch, frame), from);
 
 describe('the landing on a fragment', () => {

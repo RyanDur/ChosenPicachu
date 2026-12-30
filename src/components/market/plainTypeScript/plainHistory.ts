@@ -4,31 +4,31 @@ import {coinbaseHistory, HistoryRow} from '../coinbaseHistory';
 import type {FeedTrouble} from '../exchange';
 import {MarketAction, marketActions} from '../marketActions';
 
-export type Fetched<T> =
+export type FetchResult<T> =
   | {readonly type: 'succeeded'; readonly value: T}
   | {readonly type: 'failed'; readonly error: HTTPError};
 
-const succeeded = <T>(value: T): Fetched<T> => ({type: 'succeeded', value});
-const failed = (error: HTTPError): Fetched<never> => ({type: 'failed', error});
+const succeeded = <T>(value: T): FetchResult<T> => ({type: 'succeeded', value});
+const failed = (error: HTTPError): FetchResult<never> => ({type: 'failed', error});
 
 const bind = async <A, B>(
-  fetched: Promise<Fetched<A>>,
-  check: (value: A) => Fetched<B> | Promise<Fetched<B>>
-): Promise<Fetched<B>> => {
+  fetched: Promise<FetchResult<A>>,
+  check: (value: A) => FetchResult<B> | Promise<FetchResult<B>>
+): Promise<FetchResult<B>> => {
   const result = await fetched;
   return result.type === 'succeeded' ? check(result.value) : result;
 };
 
-const requested = (uri: string, signal: AbortSignal): Promise<Fetched<Response>> =>
+const requested = (uri: string, signal: AbortSignal): Promise<FetchResult<Response>> =>
   fetch(uri, {mode: 'cors', signal}).then(succeeded, () => failed(HTTPError.NETWORK_ERROR));
 
-const answered = (response: Response): Fetched<Response> =>
+const answered = (response: Response): FetchResult<Response> =>
   response.status === 200 ? succeeded(response) : failed(refusals[response.status] ?? HTTPError.UNKNOWN);
 
-const body = (response: Response): Promise<Fetched<unknown>> =>
+const body = (response: Response): Promise<FetchResult<unknown>> =>
   response.json().then(succeeded, () => failed(HTTPError.JSON_BODY_ERROR));
 
-const rows = (json: unknown): Fetched<readonly HistoryRow[]> => {
+const rows = (json: unknown): FetchResult<readonly HistoryRow[]> => {
   const found = coinbaseHistory.rowsDecoder.decode(json);
   return found === null ? failed(HTTPError.CANNOT_DECODE) : succeeded(found);
 };
@@ -38,7 +38,7 @@ const periodCandles = (
   product: string,
   query: string,
   signal: AbortSignal
-): Promise<Fetched<readonly Candle[]>> =>
+): Promise<FetchResult<readonly Candle[]>> =>
   bind(bind(bind(bind(
     requested(`${base}/products/${product}/candles?${query}`, signal),
     answered), body), rows),

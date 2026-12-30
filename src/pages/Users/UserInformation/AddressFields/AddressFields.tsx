@@ -3,7 +3,7 @@ import {FancyInput, FancySelect} from '../../fancyFields';
 import {classes, PropsWithClassName} from '@components';
 import {stateAbbreviations} from './states';
 import {AddressName, useAddressDraft} from '../draft';
-import {useOpened} from '../../useOpened';
+import {useOpening} from '../../useOpening';
 import {not} from '@ryandur/sand';
 import './AddressFields.css';
 
@@ -21,7 +21,7 @@ export const AddressFields: FC<PropsWithChildren<AddressFieldsAttributes>> = (
   }) => {
   const legendId = useId();
   const {address, followsHome, edit} = useAddressDraft(name);
-  const readOnly = useOpened().type === 'viewing';
+  const readOnly = useOpening().type === 'viewing';
   const required = name === 'home' && not(readOnly);
   return <fieldset name={name} className={classes.of('address', 'shrinkable', className)} disabled={followsHome}
     aria-labelledby={legendId}>

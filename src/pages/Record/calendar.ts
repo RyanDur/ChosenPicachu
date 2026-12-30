@@ -34,15 +34,15 @@ export type Month = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12;
 
 type YearDate<Year extends string = string> = {readonly type: 'year'; readonly year: Year};
 
-type DateWithMonth<Year extends string = string> =
+type MonthDate<Year extends string = string> =
   | {readonly type: 'month'; readonly year: Year; readonly month: Month}
   | {readonly type: 'day'; readonly year: Year; readonly month: Month; readonly day: number};
 
 export type YearHeading<Year extends string = string> = {date: YearDate<Year>; title: string; id: string};
 
-export type MonthHeading<Year extends string = string> = {date: DateWithMonth<Year>; title: string; id: string};
+export type MonthHeading<Year extends string = string> = {date: MonthDate<Year>; title: string; id: string};
 
-type DatedInMonth<Year extends string> = {readonly year: Year; readonly month: Month; readonly day?: number};
+type MonthDateParts<Year extends string> = {readonly year: Year; readonly month: Month; readonly day?: number};
 
 const idOf = (title: string): string => title.toLowerCase().replace(/[^a-z0-9 ]/g, '').split(' ').join('-');
 
@@ -50,26 +50,26 @@ const inYear = <const Year extends string>(year: Year, title: string): YearHeadi
   ({date: {type: 'year', year}, title, id: idOf(title)});
 
 const inMonth = <const Year extends string>(
-  {year, month, day}: DatedInMonth<Year>,
+  {year, month, day}: MonthDateParts<Year>,
   title: string
 ): MonthHeading<Year> => ({
   date: maybe(day).either(
-    (onDay): DateWithMonth<Year> => ({type: 'day', year, month, day: onDay}),
-    (): DateWithMonth<Year> => ({type: 'month', year, month})),
+    (onDay): MonthDate<Year> => ({type: 'day', year, month, day: onDay}),
+    (): MonthDate<Year> => ({type: 'month', year, month})),
   title,
   id: idOf(title)
 });
 
 const twoDigits = (part: number): string => String(part).padStart(2, '0');
 
-const isoDateOf = (date: DateWithMonth): string => unions.caseOf(date, {
+const isoDateOf = (date: MonthDate): string => unions.caseOf(date, {
   month: ({year, month}): string => `${year}-${twoDigits(month)}`,
   day: ({year, month, day}): string => `${year}-${twoDigits(month)}-${twoDigits(day)}`
 });
 
 const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
-const monthOf = (date: DateWithMonth): string => months[date.month - 1];
+const monthOf = (date: MonthDate): string => months[date.month - 1];
 
 const headings = {
   need: inYear('1989', 'CERN needs to share what it knows'),
@@ -104,31 +104,31 @@ export type SharedYear = {
 
 type Headings = typeof headings;
 
-type YearOf<Key extends MomentKey> = Headings[Key]['date']['year'];
+type MomentYear<Key extends MomentKey> = Headings[Key]['date']['year'];
 
 type MonthMomentKeys = {[Key in MomentKey]: Headings[Key] extends MonthHeading ? Key : never}[MomentKey];
 
 type YearMomentKeys = Exclude<MomentKey, MonthMomentKeys>;
 
-type YearsOfMonthMoments = YearOf<MonthMomentKeys>;
+type MonthMomentYears = MomentYear<MonthMomentKeys>;
 
-type YearsOfYearMoments = YearOf<YearMomentKeys>;
+type YearMomentYears = MomentYear<YearMomentKeys>;
 
 type LoneMonthYears = {
-  [Key in MonthMomentKeys]: YearOf<Key> extends YearOf<Exclude<MonthMomentKeys, Key>> ? never : YearOf<Key>
+  [Key in MonthMomentKeys]: MomentYear<Key> extends MomentYear<Exclude<MonthMomentKeys, Key>> ? never : MomentYear<Key>
 }[MonthMomentKeys];
 
-type AMonthMomentNeverStandsAlone = Record<LoneMonthYears, never>;
+type LoneMonthBan = Record<LoneMonthYears, never>;
 
-type AYearMomentNeverJoinsASharedYear = Record<Extract<YearsOfMonthMoments, YearsOfYearMoments>, never>;
+type MixedYearBan = Record<Extract<MonthMomentYears, YearMomentYears>, never>;
 
-type SharedYears = Exclude<Exclude<YearsOfMonthMoments, YearsOfYearMoments>, LoneMonthYears>;
+type SharedYears = Exclude<Exclude<MonthMomentYears, YearMomentYears>, LoneMonthYears>;
 
-type BriefsOfSharedYears = Record<SharedYears, SharedYear>
-  & AMonthMomentNeverStandsAlone
-  & AYearMomentNeverJoinsASharedYear;
+type SharedYearBriefs = Record<SharedYears, SharedYear>
+  & LoneMonthBan
+  & MixedYearBan;
 
-const sharedYears: BriefsOfSharedYears = {
+const sharedYears: SharedYearBriefs = {
   '1995': {
     inBrief: 'Two concerns moved in 1995. At Netscape, Brendan Eich wrote the interpreter for a scripting language in about ten days, a glue language for web designers beside Java for the components, and the page could respond. At the IETF, the first HTML standard was written after the fact: HTML 2.0, published in November, is the set of tags the browsers already used, collected and defined, because each browser had added its own and the language was becoming ill-defined.'
   },

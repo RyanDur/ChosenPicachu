@@ -2,7 +2,7 @@ import {DataRouter, Location, NavigationType, RouterState} from 'react-router';
 import {empty, Maybe, maybe, not, notEmpty} from '@ryandur/sand';
 import {store, Store} from '@components/store';
 import {settledIn} from '@navigation/settled';
-import {landing, Measured, Watch} from './landing';
+import {landing, TargetSighting, Watch} from './landing';
 
 export type Page =
   Pick<Window, 'document' | 'scrollY' | 'requestAnimationFrame' | 'cancelAnimationFrame' | 'addEventListener'>;
@@ -14,7 +14,7 @@ export type Arrival = {
 
 const targetNamedBy = (page: Page, id: string): Maybe<Element> => maybe(page.document.getElementById(id));
 
-const measured = (page: Page, target: Element): Measured => ({
+const measured = (page: Page, target: Element): TargetSighting => ({
   top: target.getBoundingClientRect().top + page.scrollY,
   pageHeight: page.document.documentElement.scrollHeight,
   visible: target.checkVisibility()
@@ -71,18 +71,20 @@ const nothingToStop = (): void => undefined;
 const landWhereAsked = (page: Page, hash: string): (() => void) =>
   maybe(hash.slice(1), notEmpty).map(id => landOnceItHoldsStill(page, id)).orElse(nothingToStop);
 
-type Followed = {readonly key: string; readonly stopLanding: () => void};
+type FollowedLocation = {readonly key: string; readonly stopLanding: () => void};
 
-const followedTo = (key: string, stopLanding: () => void): Followed => ({key, stopLanding});
+const followedTo = (key: string, stopLanding: () => void): FollowedLocation => ({key, stopLanding});
 
-const notFollowedYet: Followed = followedTo('', nothingToStop);
+const notFollowedYet: FollowedLocation = followedTo('', nothingToStop);
 
 type Drawings = Store<void, Location>;
 
 // the browser resolves a fragment before the page has drawn it and restores Back and Forward by itself, and the
 // router moves on before React draws the page it leads to
 const following = (page: Page, drawings: Drawings) => (router: DataRouter): (() => void) => {
-  const followed = store<Followed, Followed>({slice: {initial: notFollowedYet, reduce: (_, next) => next}});
+  const followed = store<FollowedLocation, FollowedLocation>({
+    slice: {initial: notFollowedYet, reduce: (_, next) => next}
+  });
   const settledAt = settledIn(router);
   const arrivedAt = (location: Location): void => {
     if (not(settledAt(location)) || location.key === followed.state.key) return;

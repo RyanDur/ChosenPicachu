@@ -4,9 +4,9 @@ import {phoneLayout, usePage} from '../pageWindow';
 import {popoverStanding} from './popoverStanding';
 import {popovers} from './popovers';
 
-type Closing = {readonly pastAPhone?: boolean; readonly leavesBehind?: () => void};
+type ClosingOptions = {readonly pastAPhone?: boolean; readonly leavesBehind?: () => void};
 
-type ClosesWithHistory = {
+type PopoverClosing = {
   readonly onBeforeToggle: (event: ToggleEvent<HTMLElement>) => void;
   readonly ref: RefCallback<HTMLElement>;
   readonly isLeaving: boolean;
@@ -17,7 +17,7 @@ const noLayoutHeard = (): void => undefined;
 // Back and Forward through history leave a popover open, and CSS can't close one when its query stops matching;
 // a close request, Escape or Android's back gesture, closes a popover without moving history.
 // Hiding gives the focus back to the popover's invoker only from inside it, so what it leaves behind is drawn after
-export const usePopoverClosing = ({pastAPhone = false, leavesBehind}: Closing = {}): ClosesWithHistory => {
+export const usePopoverClosing = ({pastAPhone = false, leavesBehind}: ClosingOptions = {}): PopoverClosing => {
   const page = usePage();
   const [popover, dispatch] = useReducer(popoverStanding.reduce, popoverStanding.initial);
   const leftBehind = useEffectEvent((): void => {

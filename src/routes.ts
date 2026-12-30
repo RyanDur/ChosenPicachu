@@ -10,9 +10,9 @@ import {WaitingRoom} from './WaitingRoom';
 
 export type RoomModule = {readonly Room: FC; readonly ErrorBoundary?: FC};
 
-type Opened = Pick<NonIndexRouteObject, 'lazy' | 'Component' | 'ErrorBoundary'>;
+type RoomRoute = Pick<NonIndexRouteObject, 'lazy' | 'Component' | 'ErrorBoundary'>;
 
-export type Opener = (file: string) => Opened;
+export type Opener = (file: string) => RoomRoute;
 
 const modules = import.meta.glob<RoomModule>('./pages/**/{route,tab}.tsx');
 

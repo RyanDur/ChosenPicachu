@@ -2,7 +2,7 @@ import {attempt, maybe} from '@ryandur/sand';
 import {actions, store} from '@components/store';
 import type {Page} from './pageContext';
 
-type Written = Pick<StorageEvent, 'key'>;
+type StorageWrite = Pick<StorageEvent, 'key'>;
 
 type Texts = ReadonlyMap<string, string>;
 
@@ -22,7 +22,7 @@ const keysChanged = (before: Texts, after: Texts): readonly string[] =>
   [...new Set([...before.keys(), ...after.keys()])].filter(key => before.get(key) !== after.get(key));
 
 // Safari and Firefox bring a page back as its reader left it, and never tell it what other tabs wrote meanwhile
-const heardOn = (page: Page, tell: (written: Written) => void): () => void => {
+const heardOn = (page: Page, tell: (write: StorageWrite) => void): () => void => {
   const storedWhenLeft = store<Texts, PageLeft>({slice: {initial: nothingStored, reduce: (_, {stored}) => stored}});
   const leaves = (): void => storedWhenLeft.dispatch(pageLeft({stored: storedOn(page)}));
   const comesBack = ({persisted}: PageTransitionEvent): void => {

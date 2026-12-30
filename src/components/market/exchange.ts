@@ -19,13 +19,13 @@ export type FeedSettings = {
 
 type Closer = () => void;
 
-type Configured = {
+type MarketSource = {
   feed: Maybe<string>;
   history: Maybe<string>;
   product: string;
 };
 
-const configured = ({tradeFeed, tradeHistory, tradeProduct}: FeedSettings): Configured =>
+const sourceFrom = ({tradeFeed, tradeHistory, tradeProduct}: FeedSettings): MarketSource =>
   ({feed: maybe(tradeFeed, has), history: maybe(tradeHistory, has), product: tradeProduct});
 
 export type FeedTrouble =
@@ -48,7 +48,7 @@ const historyOf = (base: string, product: string, dispatch: Dispatch, onTrouble:
 };
 
 const candlesFor = (
-  {history, product}: Configured,
+  {history, product}: MarketSource,
   period: Period,
   dispatch: Dispatch,
   onTrouble: Trouble
@@ -97,7 +97,7 @@ const streamOf = ({address, product}: Subscription, paints: Paints, dispatch: Di
 };
 
 const opened = (
-  {feed, history, product}: Configured,
+  {feed, history, product}: MarketSource,
   paints: Paints,
   dispatch: Dispatch,
   onTrouble: Trouble
@@ -111,12 +111,12 @@ const opened = (
 
 type OpenFeeds = {readonly closers: readonly Closer[]; readonly asked: ReadonlyMap<Period, Closer>};
 
-type Opening =
+type FeedChange =
   | {readonly type: 'feedsOpened'; readonly closers: readonly Closer[]}
   | {readonly type: 'candlesAskedFor'; readonly period: Period; readonly close: Closer}
   | {readonly type: 'released'};
 
-const change = actions.creatorsOf<Opening>();
+const change = actions.creatorsOf<FeedChange>();
 
 const feedsOpened = change('feedsOpened');
 const candlesAskedFor = change('candlesAskedFor');
@@ -124,7 +124,7 @@ const released = change('released');
 
 const noFeeds: OpenFeeds = {closers: [], asked: new Map()};
 
-const opening = reducers.from<OpenFeeds, Opening>({
+const feedsAfter = reducers.from<OpenFeeds, FeedChange>({
   feedsOpened: (state, {closers}): OpenFeeds => ({...state, closers}),
   candlesAskedFor: (state, {period, close}): OpenFeeds =>
     ({...state, asked: new Map([...state.asked, [period, close]])}),
@@ -132,8 +132,8 @@ const opening = reducers.from<OpenFeeds, Opening>({
 });
 
 export const exchange = (feedSettings: FeedSettings, paints: Paints, onTrouble: Trouble): MarketMiddleware => api => {
-  const market = configured(feedSettings);
-  const feeds = store<OpenFeeds, Opening>({slice: {initial: noFeeds, reduce: opening}});
+  const market = sourceFrom(feedSettings);
+  const feeds = store<OpenFeeds, FeedChange>({slice: {initial: noFeeds, reduce: feedsAfter}});
   return next => action => {
     next(action);
     unions.someCaseOf(action, {

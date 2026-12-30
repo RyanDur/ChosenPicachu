@@ -1,7 +1,7 @@
 import {Trade} from '../coinbase';
 import {maybe, empty} from '@ryandur/sand';
 
-export type Traded = {
+export type PriceSummary = {
   vwap: number;
   opened: number;
   closed: number;
@@ -20,7 +20,7 @@ export type LookbackTotals = NamedLookback & {
   buys: number;
   sells: number;
   volume: number;
-  traded?: Traded;
+  prices?: PriceSummary;
 };
 
 const MINUTE = 60000;
@@ -86,7 +86,7 @@ const totalsOf = (
 ): LookbackTotals => {
   const counted = {...lookback, trades, buys, sells, volume};
   return maybe(openAndClose).either(
-    ({opened, closed}) => ({...counted, traded: {vwap: notional / volume, opened, closed}}),
+    ({opened, closed}) => ({...counted, prices: {vwap: notional / volume, opened, closed}}),
     () => counted);
 };
 

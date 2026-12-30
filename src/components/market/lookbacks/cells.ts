@@ -2,7 +2,7 @@ import {has, Maybe, maybe, nothing, some} from '@ryandur/sand';
 import {Labeled, Seated} from '@components/DragSortableTable/model';
 import {counts} from '../counts';
 import {money} from '../money';
-import {Lookback, LookbackTotals, Traded, tradeTotals} from './tradeTotals';
+import {Lookback, LookbackTotals, PriceSummary, tradeTotals} from './tradeTotals';
 
 export type Measure = {
   display: string;
@@ -24,19 +24,19 @@ const dash: Measure = {display: '—'};
 
 const hasArrived = ({display}: Measure): boolean => display !== dash.display;
 
-const priceChange = (traded?: Traded): Measure =>
-  has(traded) ? {display: money.deltaLabel(traded.opened, traded.closed), value: traded.closed - traded.opened} : dash;
+const priceChange = (prices?: PriceSummary): Measure =>
+  has(prices) ? {display: money.deltaLabel(prices.opened, prices.closed), value: prices.closed - prices.opened} : dash;
 
-const averaged = (traded?: Traded): Measure =>
-  has(traded) ? {display: money.dollarsAndCents(traded.vwap), value: traded.vwap} : dash;
+const averaged = (prices?: PriceSummary): Measure =>
+  has(prices) ? {display: money.dollarsAndCents(prices.vwap), value: prices.vwap} : dash;
 
 export type LookbackMeasure = Measure & {key: Lookback};
 
 export type Measures = Readonly<{lookback: LookbackMeasure} & Record<NumberName, Measure>>;
 
-export type Measured = Labeled;
+export type MeasureLabel = Labeled;
 
-const measures: readonly {name: MeasureName; data: Measured}[] =
+const measures: readonly {name: MeasureName; data: MeasureLabel}[] =
   measureNames.map(name => ({name, data: {label: name}}));
 
 const seated = (rows: readonly Measures[]): readonly Seated[] =>
@@ -51,8 +51,8 @@ const from = (aggregate: LookbackTotals): Measures => ({
   buys: {display: counts.grouped(aggregate.buys), value: aggregate.buys},
   sells: {display: counts.grouped(aggregate.sells), value: aggregate.sells},
   volume: {display: aggregate.volume.toFixed(2), value: aggregate.volume},
-  vwap: averaged(aggregate.traded),
-  change: priceChange(aggregate.traded)
+  vwap: averaged(aggregate.prices),
+  change: priceChange(aggregate.prices)
 });
 
 const directionOf = (was: Measure, now: Measure): Maybe<Tick> =>
@@ -85,7 +85,7 @@ const waiting: readonly Measures[] = tradeTotals.lookbacks.map(({lookback, name}
 }));
 
 type Cells = {
-  measures: readonly {name: MeasureName; data: Measured}[];
+  measures: readonly {name: MeasureName; data: MeasureLabel}[];
   numberNames: readonly NumberName[];
   inTheTable: number;
   hasArrived: (measure: Measure) => boolean;
