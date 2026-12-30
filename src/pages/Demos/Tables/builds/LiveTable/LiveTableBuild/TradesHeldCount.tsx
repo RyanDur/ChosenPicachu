@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {tradesReport} from '../../../tradesReport';
-import {useTradesReport} from './tradesSource';
+import {tradesFacts} from '../../../tradesFacts';
+import {useTradesFacts} from './tradesSource';
 
-export const TradesHeldCount: FC = () => <p className="paragraph bold">{tradesReport.said(useTradesReport())}</p>;
+export const TradesHeldCount: FC = () => <p className="paragraph bold">{tradesFacts.said(useTradesFacts())}</p>;

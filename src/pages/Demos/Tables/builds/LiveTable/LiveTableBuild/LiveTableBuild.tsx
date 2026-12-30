@@ -3,7 +3,7 @@ import {useControls} from '../../../../readerSettings/useControls';
 import {LiveTable} from '../LiveTable';
 import {TableSnapshotContext} from '../../StillTable';
 import {liveTableFrame} from '../vanilla';
-import {FrameReportProvider, FrameSourceContext, PendingFrameGate} from '../../../frame';
+import {FrameStateProvider, FrameSourceContext, PendingFrameGate} from '../../../frame';
 import {TableFrame} from '../../../frame/TableFrame';
 import {TradePath} from './TradePath';
 import {worldBuild} from '../../../world';
@@ -28,7 +28,7 @@ export const LiveTableBuild: FC = () => worldBuild.of(useControls().world, {
     <TradesHeldCount/>
   </StoreTradesProvider>,
   vanilla: () => <FrameSourceContext value={liveTableFrame}>
-    <FrameReportProvider>
+    <FrameStateProvider>
       <FrameTradesProvider>
         <TradePath/>
         <TableFigure instruction={theTableIsMarked}>
@@ -36,6 +36,6 @@ export const LiveTableBuild: FC = () => worldBuild.of(useControls().world, {
         </TableFigure>
         <TradesHeldCount/>
       </FrameTradesProvider>
-    </FrameReportProvider>
+    </FrameStateProvider>
   </FrameSourceContext>
 });

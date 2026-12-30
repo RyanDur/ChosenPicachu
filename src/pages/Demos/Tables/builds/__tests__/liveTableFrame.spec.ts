@@ -8,7 +8,7 @@ import liveHtml from '../LiveTable/vanilla/live-table.html?raw';
 import {liveFill} from '../LiveTable/vanilla';
 import {stillTable} from '../StillTable/__test_support/stillTable';
 import {ticked} from '../../__test_support/ticked';
-import {TradesReport, tradesHeldMessage} from '../../tradesReport';
+import {TradesFacts, tradesHeldMessage} from '../../tradesFacts';
 
 const now = 1700000000000;
 const refusal = 'The market didn’t answer. Reload to try again.';
@@ -151,12 +151,12 @@ describe('the live frame', () => {
   });
 
   describe('what it tells its page', () => {
-    const reports: TradesReport[] = [];
+    const postedFacts: TradesFacts[] = [];
     const hearing = ({data}: MessageEvent): void => {
-      tradesHeldMessage.heard(data).map(held => reports.push(held));
+      tradesHeldMessage.heard(data).map(held => postedFacts.push(held));
     };
     beforeEach(() => {
-      reports.length = 0;
+      postedFacts.length = 0;
       window.addEventListener('message', hearing);
     });
     afterEach(() => window.removeEventListener('message', hearing));
@@ -167,7 +167,7 @@ describe('the live frame', () => {
 
       await aTradeIsCounted(feed);
 
-      await waitFor(() => expect(reports).toContainEqual(
+      await waitFor(() => expect(postedFacts).toContainEqual(
         {held: 1, cellsChanged: 25, delivered: {tradeCount: 1, newest: {takerSide: 'buy', size: 0.1}}}));
     });
 
@@ -175,8 +175,8 @@ describe('the live frame', () => {
       tradeHistoryAnswers([]);
       await standStreaming();
 
-      await waitFor(() => expect(reports).not.toHaveLength(0));
-      expect(reports).not.toContainEqual(expect.objectContaining({delivered: expect.anything()}));
+      await waitFor(() => expect(postedFacts).not.toHaveLength(0));
+      expect(postedFacts).not.toContainEqual(expect.objectContaining({delivered: expect.anything()}));
     });
 
     test('how many trades came together, and the newest of them', async () => {
@@ -185,7 +185,7 @@ describe('the live frame', () => {
 
       broadcast(feed, [tradeFrame(50001, now - 1, '0.1', 'sold'), tradeFrame(50002, now, '0.2', 'bought')]);
 
-      await waitFor(() => expect(reports).toContainEqual(
+      await waitFor(() => expect(postedFacts).toContainEqual(
         expect.objectContaining({delivered: {tradeCount: 2, newest: {takerSide: 'buy', size: 0.2}}})));
     });
 
@@ -195,14 +195,14 @@ describe('the live frame', () => {
 
       broadcast(feed, [tradeFrame(50001, now - 1, '0.1', 'sold'), tradeFrame(50002, now, '0.2', 'bought')]);
 
-      await waitFor(() => expect(reports).toContainEqual(expect.objectContaining({held: 2})));
+      await waitFor(() => expect(postedFacts).toContainEqual(expect.objectContaining({held: 2})));
     });
 
     test('only the cells that leave their dash once an empty recent past arrives', async () => {
       tradeHistoryAnswers([]);
       await standStreaming();
 
-      await waitFor(() => expect(reports).toContainEqual(expect.objectContaining({cellsChanged: 20})));
+      await waitFor(() => expect(postedFacts).toContainEqual(expect.objectContaining({cellsChanged: 20})));
     });
   });
 });

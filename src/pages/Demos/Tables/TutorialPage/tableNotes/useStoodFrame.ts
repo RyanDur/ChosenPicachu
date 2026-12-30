@@ -1,9 +1,9 @@
 import {Maybe, nothing, some} from '@ryandur/sand';
 import {useControls} from '../../../readerSettings/useControls';
-import {FrameReport, frameReport, useFrameReport} from '../../frame';
+import {FrameState, frameState, useFrameState} from '../../frame';
 
-export const useStoodFrame = (): Maybe<FrameReport> => {
+export const useStoodFrame = (): Maybe<FrameState> => {
   const {world} = useControls();
-  const {report} = useFrameReport();
-  return world === 'vanilla' && frameReport.hasStood(report) ? some(report) : nothing();
+  const {state} = useFrameState();
+  return world === 'vanilla' && frameState.hasStood(state) ? some(state) : nothing();
 };

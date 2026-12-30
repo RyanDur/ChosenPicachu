@@ -5,7 +5,7 @@ import {worldBuild} from '../../world';
 import {OrderedRowsTable} from './OrderedRowsTable';
 import {orderedRowsFrame} from './vanilla';
 import {
-  ReadyFrameGate, FrameReportProvider, FrameSourceContext, PendingFrameGate, ReaderChoicesContext, useAddressedChoices
+  ReadyFrameGate, FrameStateProvider, FrameSourceContext, PendingFrameGate, ReaderChoicesContext, useAddressedChoices
 } from '../../frame';
 import {TableFrame} from '../../frame/TableFrame';
 import {columnSort} from '../../ordering';
@@ -23,12 +23,12 @@ export const OrderedRowsTableBuild: FC<PropsWithChildren> = ({children}) => {
     {worldBuild.of(useControls().world, {
       react: () => <OrderedRowsTable>{children}</OrderedRowsTable>,
       vanilla: () => <ReaderChoicesContext value={choices}><FrameSourceContext value={orderedRowsFrame}>
-        <FrameReportProvider>
+        <FrameStateProvider>
           <TableFrame>
             <PendingFrameGate><OrderedRowsTable>{children}</OrderedRowsTable></PendingFrameGate>
             <ReadyFrameGate>{children}</ReadyFrameGate>
           </TableFrame>
-        </FrameReportProvider>
+        </FrameStateProvider>
       </FrameSourceContext></ReaderChoicesContext>
     })}
     <Explainer>

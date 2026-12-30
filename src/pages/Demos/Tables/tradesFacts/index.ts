@@ -1,4 +1,4 @@
 export {tradesAskedMessage} from './tradesAskedMessage';
-export {tradesReport} from './tradesReport';
-export type {DeliveryReport, TradesReport} from './tradesReport';
+export {tradesFacts} from './tradesFacts';
+export type {DeliveryFacts, TradesFacts} from './tradesFacts';
 export {tradesHeldMessage} from './tradesHeldMessage';

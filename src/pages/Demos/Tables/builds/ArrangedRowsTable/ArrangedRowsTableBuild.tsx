@@ -4,7 +4,7 @@ import {worldBuild} from '../../world';
 import {ArrangedRowsTable} from './ArrangedRowsTable';
 import {arrangedRowsFrame} from './vanilla';
 import {
-  ReadyFrameGate, FrameReportProvider, FrameSourceContext, PendingFrameGate, ReaderChoicesContext, useAddressedChoices
+  ReadyFrameGate, FrameStateProvider, FrameSourceContext, PendingFrameGate, ReaderChoicesContext, useAddressedChoices
 } from '../../frame';
 import {TableFrame} from '../../frame/TableFrame';
 import {rowOrder} from '../../rowOrder';
@@ -17,12 +17,12 @@ export const ArrangedRowsTableBuild: FC<PropsWithChildren> = ({children}) => {
   return worldBuild.of(useControls().world, {
     react: () => <ArrangedRowsTable>{children}</ArrangedRowsTable>,
     vanilla: () => <ReaderChoicesContext value={choices}><FrameSourceContext value={arrangedRowsFrame}>
-      <FrameReportProvider>
+      <FrameStateProvider>
         <TableFrame>
           <PendingFrameGate><ArrangedRowsTable>{children}</ArrangedRowsTable></PendingFrameGate>
           <ReadyFrameGate>{children}</ReadyFrameGate>
         </TableFrame>
-      </FrameReportProvider>
+      </FrameStateProvider>
     </FrameSourceContext></ReaderChoicesContext>
   });
 };
