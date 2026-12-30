@@ -34,15 +34,15 @@ import tableBuildPath from '../builds/LiveTable/LiveTableBuild/LiveTableBuild.ts
 import liveMarketPath from '../../LiveMarket.tsx?path';
 import storeTradesProviderPath from '../builds/LiveTable/LiveTableBuild/tradesSource/StoreTradesProvider.tsx?path';
 import frameTradesProviderPath from '../builds/LiveTable/LiveTableBuild/tradesSource/FrameTradesProvider.tsx?path';
-import tradesReportContextPath from '../builds/LiveTable/LiveTableBuild/tradesSource/tradesReportContext.ts?path';
-import useTradesReportPath from '../builds/LiveTable/LiveTableBuild/tradesSource/useTradesReport.ts?path';
-import tradesReportPath from '../tradesReport/tradesReport.ts?path';
-import tradesHeldMessagePath from '../tradesReport/tradesHeldMessage.ts?path';
-import tradesAskedMessagePath from '../tradesReport/tradesAskedMessage.ts?path';
+import tradesFactsContextPath from '../builds/LiveTable/LiveTableBuild/tradesSource/tradesFactsContext.ts?path';
+import useTradesFactsPath from '../builds/LiveTable/LiveTableBuild/tradesSource/useTradesFacts.ts?path';
+import tradesFactsPath from '../tradesFacts/tradesFacts.ts?path';
+import tradesHeldMessagePath from '../tradesFacts/tradesHeldMessage.ts?path';
+import tradesAskedMessagePath from '../tradesFacts/tradesAskedMessage.ts?path';
 import tableFramePath from '../frame/TableFrame/TableFrame.tsx?path';
-import frameReportProviderPath from '../frame/FrameReportProvider.tsx?path';
-import frameReportChangePath from '../frame/frameReportChange.ts?path';
-import frameReportPath from '../frame/frameReport.ts?path';
+import frameStateProviderPath from '../frame/FrameStateProvider.tsx?path';
+import frameStateChangePath from '../frame/frameStateChange.ts?path';
+import frameStatePath from '../frame/frameState.ts?path';
 import tableFigurePath from '../TableFigure/TableFigure.tsx?path';
 import tableFigureCssPath from '../TableFigure/TableFigure.css?path';
 import tradesHeldCountPath from '../builds/LiveTable/LiveTableBuild/TradesHeldCount.tsx?path';
@@ -270,19 +270,19 @@ const marketCode = [marketActionsSource.path, exchangePath, frameBatchSource.pat
   recentTradesPath, marketSliceSource.path, marketStoreSource.path, heldTradesSource.path, marketReadsSource.path,
   tradeTotalsSource.path, cellsPath, countsPath];
 
-const tradesReportCode = [tradesReportContextPath, useTradesReportPath, tradesReportPath];
+const tradesFactsCode = [tradesFactsContextPath, useTradesFactsPath, tradesFactsPath];
 
 const tradePathCode = [tradePathComponentPath, tradePathStepsPath];
 
 const workingCode: Record<World, readonly string[]> = {
-  react: [tableBuildPath, storeTradesProviderPath, ...tradesReportCode, tableFigurePath, liveTableSource.path,
+  react: [tableBuildPath, storeTradesProviderPath, ...tradesFactsCode, tableFigurePath, liveTableSource.path,
     ...tradePathCode, tradesHeldCountPath,
     directionWordPath, useTableSnapshotPath, tableSnapshotContextPath, liveMarketPath, tradingSource.path,
     useExchangeSource.path, marketContextPath, liveSnapshotSource.path, marketReadPath,
     stillSnapshotPath, ...marketCode, tableBuildCssPath, tableRoomCssPath, tickingCssPath, tableFigureCssPath,
     tradePathCssPath, surfaceCss.path],
-  vanilla: [tableBuildPath, frameTradesProviderPath, ...tradesReportCode, tradesHeldMessagePath, tradesAskedMessagePath,
-    tableFramePath, frameReportProviderPath, frameReportChangePath, frameReportPath, tableFigurePath, ...tradePathCode,
+  vanilla: [tableBuildPath, frameTradesProviderPath, ...tradesFactsCode, tradesHeldMessagePath, tradesAskedMessagePath,
+    tableFramePath, frameStateProviderPath, frameStateChangePath, frameStatePath, tableFigurePath, ...tradePathCode,
     tradesHeldCountPath, liveHtmlPath, liveScriptPath, fillSource.path, numberCellSource.path, ...marketCode,
     marketRefusalPath, marketTroublePath, tableBuildCssPath, tableRoomCssPath, tickingCssPath, tableFigureCssPath,
     tradePathCssPath, surfaceCss.path]

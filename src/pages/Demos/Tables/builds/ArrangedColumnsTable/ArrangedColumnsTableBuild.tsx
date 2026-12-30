@@ -4,7 +4,7 @@ import {worldBuild} from '../../world';
 import {ArrangedColumnsTable} from './ArrangedColumnsTable';
 import {arrangedColumnsFrame} from './vanilla';
 import {
-  ReadyFrameGate, FrameReportProvider, FrameSourceContext, PendingFrameGate, ReaderChoicesContext, useAddressedChoices
+  ReadyFrameGate, FrameStateProvider, FrameSourceContext, PendingFrameGate, ReaderChoicesContext, useAddressedChoices
 } from '../../frame';
 import {TableFrame} from '../../frame/TableFrame';
 
@@ -13,12 +13,12 @@ export const ArrangedColumnsTableBuild: FC<PropsWithChildren> = ({children}) => 
   return worldBuild.of(useControls().world, {
     react: () => <ArrangedColumnsTable>{children}</ArrangedColumnsTable>,
     vanilla: () => <ReaderChoicesContext value={choices}><FrameSourceContext value={arrangedColumnsFrame}>
-      <FrameReportProvider>
+      <FrameStateProvider>
         <TableFrame>
           <PendingFrameGate><ArrangedColumnsTable>{children}</ArrangedColumnsTable></PendingFrameGate>
           <ReadyFrameGate>{children}</ReadyFrameGate>
         </TableFrame>
-      </FrameReportProvider>
+      </FrameStateProvider>
     </FrameSourceContext></ReaderChoicesContext>
   });
 };

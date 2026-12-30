@@ -1,7 +1,7 @@
 import {maybe, Maybe} from '@ryandur/sand';
 import {counts, money} from '@components/market';
 import {cells, tradeTotals} from '@components/market/lookbacks';
-import type {DeliveryReport, TradesReport} from '../../../../tradesReport';
+import type {DeliveryFacts, TradesFacts} from '../../../../tradesFacts';
 
 const steps = {
   socket: '1 · the socket',
@@ -11,11 +11,11 @@ const steps = {
   table: '5 · the table'
 } as const;
 
-const tradeSaid = ({takerSide, size}: DeliveryReport['newest']): string => `a ${takerSide} of ${money.bitcoin(size)}`;
+const tradeSaid = ({takerSide, size}: DeliveryFacts['newest']): string => `a ${takerSide} of ${money.bitcoin(size)}`;
 
 const socket = 'a message passes its checks';
 
-const action = (lastDelivery: Maybe<DeliveryReport>): string => lastDelivery
+const action = (lastDelivery: Maybe<DeliveryFacts>): string => lastDelivery
   .map(({tradeCount, newest}) => tradeCount === 1
     ? `tradesArrived: ${tradeSaid(newest)}`
     : `tradesArrived: ${counts.grouped(tradeCount)} trades, the newest ${tradeSaid(newest)}`)
@@ -31,7 +31,7 @@ const table = (cellsWritten: number): string =>
 
 type TradePathStep = {readonly name: string; readonly says: string};
 
-const of = ({delivered, held, cellsChanged}: TradesReport): readonly TradePathStep[] => [
+const of = ({delivered, held, cellsChanged}: TradesFacts): readonly TradePathStep[] => [
   {name: steps.socket, says: socket},
   {name: steps.action, says: action(maybe(delivered))},
   {name: steps.store, says: store(held)},
