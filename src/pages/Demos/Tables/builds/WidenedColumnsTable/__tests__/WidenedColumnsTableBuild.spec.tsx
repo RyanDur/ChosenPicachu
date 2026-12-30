@@ -3,7 +3,7 @@ import {TestApp} from '@__test_support/TestApp';
 import {standInTradeHistory} from '@__test_support/standInTradeHistory';
 import {appAddress} from '@__test_support/appAddress';
 import {demosAt} from '@pages/Demos/__test_support';
-import {broadcast, listeningFeed, tradeFrame} from '@components/market/__test_support';
+import {standInFeed, feedFrames} from '@components/market/__test_support';
 import {aggregations} from '../../../__test_support';
 
 const widenAColumn = demosAt('tables/resize', '?demos-world=react');
@@ -114,14 +114,14 @@ describe('a column resized by the arrows on its handle', () => {
 
   test('should say nothing while the arrow is held', async () => {
     const now = 1700000000000;
-    const feed = await listeningFeed();
+    const feed = await standInFeed.listens();
     standInTradeHistory.keepsQuiet();
     render(<TestApp at={linked} feed={feed}/>);
     await aggregations.sharesArrived();
-    await aggregations.afterItsFirstTrade(feed, tradeFrame(50001, now));
+    await aggregations.afterItsFirstTrade(feed, feedFrames.trade(50001, now));
 
     await aggregations.holdArrowOnHandle('vwap', {repeats: 3});
-    broadcast(feed, [tradeFrame(50002, now + 1000)]);
+    standInFeed.broadcast(feed, [feedFrames.trade(50002, now + 1000)]);
     await waitFor(() => expect(aggregations.tradesIn('this minute')).toBe('2'));
 
     expect(aggregations.moveReport()).toBeEmptyDOMElement();

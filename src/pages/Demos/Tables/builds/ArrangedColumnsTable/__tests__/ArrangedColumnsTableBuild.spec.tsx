@@ -3,7 +3,7 @@ import {TestApp} from '@__test_support/TestApp';
 import {standInTradeHistory} from '@__test_support/standInTradeHistory';
 import {appAddress} from '@__test_support/appAddress';
 import {demosPage, demosAt} from '@pages/Demos/__test_support';
-import {listeningFeed, broadcast, tradeFrame} from '@components/market/__test_support';
+import {standInFeed, feedFrames} from '@components/market/__test_support';
 import {aggregations} from '../../../__test_support';
 import {partStory} from '@pages/Demos/Tables/stories/__test_support';
 
@@ -124,11 +124,11 @@ describe('the table part 6 builds', () => {
   test('should show its rows in lookback order with no column sorted, after the reader sorts the finished table',
     async () => {
       const now = 1700000000000;
-      const feed = await listeningFeed();
+      const feed = await standInFeed.listens();
       standInTradeHistory.keepsQuiet();
       render(<TestApp at={demosAt('tables/resize', '?demos-world=react')} feed={feed}/>);
-      await aggregations.afterItsFirstTrade(feed, tradeFrame(50001, now - 120000));
-      broadcast(feed, [tradeFrame(50002, now)]);
+      await aggregations.afterItsFirstTrade(feed, feedFrames.trade(50001, now - 120000));
+      standInFeed.broadcast(feed, [feedFrames.trade(50002, now)]);
       await waitFor(() => expect(aggregations.spokenIn('this minute', 'trades')).toMatch(/^1/));
       await aggregations.sort('trades', 'descending');
 
@@ -246,12 +246,12 @@ describe('the table part 6 builds', () => {
 
   test('should say which way a trade moved a number', async () => {
     const now = 1700000000000;
-    const feed = await listeningFeed();
+    const feed = await standInFeed.listens();
     standInTradeHistory.keepsQuiet();
     render(<TestApp at={moveAColumn} feed={feed}/>);
-    await aggregations.afterItsFirstTrade(feed, tradeFrame(50001, now));
+    await aggregations.afterItsFirstTrade(feed, feedFrames.trade(50001, now));
 
-    broadcast(feed, [tradeFrame(50002, now + 1000)]);
+    standInFeed.broadcast(feed, [feedFrames.trade(50002, now + 1000)]);
 
     await waitFor(() => expect(aggregations.spokenIn('this minute', 'trades')).toBe('2 up'));
   });

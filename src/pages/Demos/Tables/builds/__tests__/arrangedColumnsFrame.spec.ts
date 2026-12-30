@@ -1,7 +1,5 @@
 import {waitFor} from '@testing-library/react';
-import {
-  feedIsSubscribed, broadcast, hangUpEveryFeed, listeningFeed, tradeFrame
-} from '@components/market/__test_support';
+import {standInFeed, feedFrames} from '@components/market/__test_support';
 import {vanillaFrame} from '../../frame/__test_support';
 import arrangedColumnsHtml from '../ArrangedColumnsTable/vanilla/arranged-columns-table.html?raw';
 import {arrangedColumnsBoot} from '../ArrangedColumnsTable/vanilla/boot';
@@ -11,7 +9,7 @@ import {tableFacts} from '../../tableFacts';
 describe('the arranged columns frame', () => {
   afterEach(() => {
     document.body.innerHTML = '';
-    hangUpEveryFeed();
+    standInFeed.hangUpAll();
   });
 
   test('should give no row a grip and no column a menu or a handle', () => {
@@ -54,11 +52,11 @@ describe('the arranged columns frame', () => {
   });
 
   test('should fold each trade into the lookbacks', async () => {
-    const feed = await listeningFeed();
+    const feed = await standInFeed.listens();
     vanillaFrame.standAs(arrangedColumnsHtml, arrangedColumnsBoot.into, {feed});
-    await feedIsSubscribed(feed);
+    await standInFeed.waitsForASubscriber(feed);
 
-    broadcast(feed, [tradeFrame(100), tradeFrame(101, 1700000000000 - 120000)]);
+    standInFeed.broadcast(feed, [feedFrames.trade(100), feedFrames.trade(101, 1700000000000 - 120000)]);
 
     await waitFor(() => expect(vanillaFrame.cell('session', 'trades')).toHaveTextContent('2'));
     expect(vanillaFrame.cell('this minute', 'trades')).toHaveTextContent('1');
@@ -70,35 +68,35 @@ describe('a column the reader holds in the arranged columns frame', () => {
 
   afterEach(() => {
     document.body.innerHTML = '';
-    hangUpEveryFeed();
+    standInFeed.hangUpAll();
   });
 
   test('should stay in its place when an arrow key is pressed', async () => {
-    const feed = await listeningFeed();
+    const feed = await standInFeed.listens();
     vanillaFrame.standAs(arrangedColumnsHtml, arrangedColumnsBoot.into, {feed});
-    await feedIsSubscribed(feed);
+    await standInFeed.waitsForASubscriber(feed);
     const hand = vanillaFrame.handOn('trades');
     await hand.press();
 
     await vanillaFrame.moveColumnByKey('trades', '{ArrowRight}');
     await hand.letGo();
 
-    broadcast(feed, [tradeFrame(100)]);
+    standInFeed.broadcast(feed, [feedFrames.trade(100)]);
     await waitFor(() => expect(vanillaFrame.numberIn('session', 'trades')).toBe('1'));
     expect(vanillaFrame.columnOrder()).toEqual(firstOrder);
   });
 
   test('should keep an arrow key from moving any other column', async () => {
-    const feed = await listeningFeed();
+    const feed = await standInFeed.listens();
     vanillaFrame.standAs(arrangedColumnsHtml, arrangedColumnsBoot.into, {feed});
-    await feedIsSubscribed(feed);
+    await standInFeed.waitsForASubscriber(feed);
     const hand = vanillaFrame.handOn('trades');
     await hand.press();
 
     await vanillaFrame.moveColumnByKey('buys', '{ArrowRight}');
     await hand.letGo();
 
-    broadcast(feed, [tradeFrame(100)]);
+    standInFeed.broadcast(feed, [feedFrames.trade(100)]);
     await waitFor(() => expect(vanillaFrame.numberIn('session', 'trades')).toBe('1'));
     expect(vanillaFrame.columnOrder()).toEqual(firstOrder);
   });

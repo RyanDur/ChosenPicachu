@@ -1,7 +1,5 @@
 import {waitFor} from '@testing-library/react';
-import {
-  broadcast, Feed, hangUpEveryFeed, listeningFeed, tradeFrame, feedIsSubscribed
-} from '@components/market/__test_support';
+import {standInFeed, Feed, feedFrames} from '@components/market/__test_support';
 import {vanillaFrame} from '../__test_support';
 import {blurFocusOnMoves} from '@__test_support/blurFocusOnMoves';
 import {columnSortMessage} from '../../ordering';
@@ -71,7 +69,7 @@ describe('the frame table', () => {
 
   afterEach(() => {
     document.body.innerHTML = '';
-    hangUpEveryFeed();
+    standInFeed.hangUpAll();
   });
 
   it('without a feed the starting zeros stand', () => {
@@ -122,38 +120,38 @@ describe('the frame table', () => {
   });
 
   it('trades fold into the lookbacks', async () => {
-    const feed = await listeningFeed();
+    const feed = await standInFeed.listens();
     vanillaFrame.stand({feed});
-    await feedIsSubscribed(feed);
+    await standInFeed.waitsForASubscriber(feed);
 
-    broadcast(feed, [tradeFrame(100), tradeFrame(101, 1700000000000 - 120000)]);
+    standInFeed.broadcast(feed, [feedFrames.trade(100), feedFrames.trade(101, 1700000000000 - 120000)]);
 
     await waitFor(() => expect(vanillaFrame.cell('session', 'trades')).toHaveTextContent('2'));
     expect(vanillaFrame.cell('this minute', 'trades')).toHaveTextContent('1');
   });
 
   it('a number a trade moves is marked', async () => {
-    const feed = await listeningFeed();
+    const feed = await standInFeed.listens();
     vanillaFrame.stand({feed});
-    await feedIsSubscribed(feed);
-    broadcast(feed, [tradeFrame(100)]);
+    await standInFeed.waitsForASubscriber(feed);
+    standInFeed.broadcast(feed, [feedFrames.trade(100)]);
     await waitFor(() => expect(vanillaFrame.cell('this minute', 'trades')).toHaveTextContent('1'));
 
-    broadcast(feed, [tradeFrame(101, 1700000001000)]);
+    standInFeed.broadcast(feed, [feedFrames.trade(101, 1700000001000)]);
 
     await waitFor(() => expect(vanillaFrame.markOn('this minute', 'vwap')).toBe('up'));
   });
 
   it('a mark clears from a number the next trade leaves as it is', async () => {
-    const feed = await listeningFeed();
+    const feed = await standInFeed.listens();
     vanillaFrame.stand({feed});
-    await feedIsSubscribed(feed);
-    broadcast(feed, [tradeFrame(100, 1700000000000, '0.01', 'bought')]);
+    await standInFeed.waitsForASubscriber(feed);
+    standInFeed.broadcast(feed, [feedFrames.trade(100, 1700000000000, '0.01', 'bought')]);
     await waitFor(() => expect(vanillaFrame.cell('this minute', 'trades')).toHaveTextContent('1'));
-    broadcast(feed, [tradeFrame(101, 1700000001000, '0.01', 'sold')]);
+    standInFeed.broadcast(feed, [feedFrames.trade(101, 1700000001000, '0.01', 'sold')]);
     await waitFor(() => expect(vanillaFrame.markOn('this minute', 'sells')).toBe('up'));
 
-    broadcast(feed, [tradeFrame(102, 1700000002000, '0.01', 'bought')]);
+    standInFeed.broadcast(feed, [feedFrames.trade(102, 1700000002000, '0.01', 'bought')]);
 
     await waitFor(() => expect(vanillaFrame.markOn('this minute', 'sells')).toBe('none'));
   });
@@ -203,12 +201,12 @@ describe('the frame table', () => {
   });
 
   it('the fold finds its columns after they move', async () => {
-    const feed = await listeningFeed();
+    const feed = await standInFeed.listens();
     vanillaFrame.stand({feed});
-    await feedIsSubscribed(feed);
+    await standInFeed.waitsForASubscriber(feed);
     await vanillaFrame.moveColumnByKey('trades', '{ArrowRight}');
 
-    broadcast(feed, [tradeFrame(100, 1700000000000, '0.01', 'sold')]);
+    standInFeed.broadcast(feed, [feedFrames.trade(100, 1700000000000, '0.01', 'sold')]);
 
     await waitFor(() => expect(['buys', 'trades', 'sells'].map(column => vanillaFrame.numberIn('session', column))).toEqual(['0', '1', '1']));
   });
@@ -284,12 +282,12 @@ describe('the frame table', () => {
   });
 
   it('the sort stands while trades land', async () => {
-    const feed = await listeningFeed();
+    const feed = await standInFeed.listens();
     vanillaFrame.stand({feed});
-    await feedIsSubscribed(feed);
+    await standInFeed.waitsForASubscriber(feed);
     await vanillaFrame.choose('trades', 'descending');
 
-    broadcast(feed, [tradeFrame(100), tradeFrame(101, 1700000000000 - 120000)]);
+    standInFeed.broadcast(feed, [feedFrames.trade(100), feedFrames.trade(101, 1700000000000 - 120000)]);
 
     await waitFor(() =>
       expect(vanillaFrame.lookbackNames()).toEqual(['last 5 minutes', 'last 15 minutes', 'this hour', 'session', 'this minute']));
@@ -300,7 +298,7 @@ describe('the frame table', () => {
 describe('a press of the mouse in the frame table', () => {
   afterEach(() => {
     document.body.innerHTML = '';
-    hangUpEveryFeed();
+    standInFeed.hangUpAll();
   });
 
   it('on a column keeps the focus there once it is let go, and an arrow moves the column next', async () => {
@@ -326,26 +324,26 @@ describe('a press of the mouse in the frame table', () => {
   });
 
   it('on a column’s sort button picks up no column, so the last move’s report stands', async () => {
-    const feed = await listeningFeed();
+    const feed = await standInFeed.listens();
     vanillaFrame.stand({feed});
-    await feedIsSubscribed(feed);
+    await standInFeed.waitsForASubscriber(feed);
     await vanillaFrame.moveColumnByKey('trades', '{ArrowRight}');
 
     await vanillaFrame.pressSortToggle('buys');
-    broadcast(feed, [tradeFrame(100)]);
+    standInFeed.broadcast(feed, [feedFrames.trade(100)]);
     await waitFor(() => expect(vanillaFrame.numberIn('this minute', 'trades')).toBe('1'));
 
     expect(vanillaFrame.moveReport()).toHaveTextContent('trades moved to column 3 of 7');
   });
 
   it('on a choice in the sort menu picks up no column, so the last move’s report stands', async () => {
-    const feed = await listeningFeed();
+    const feed = await standInFeed.listens();
     vanillaFrame.stand({feed});
-    await feedIsSubscribed(feed);
+    await standInFeed.waitsForASubscriber(feed);
     await vanillaFrame.moveColumnByKey('trades', '{ArrowRight}');
 
     await vanillaFrame.pressSortChoice('buys', 'descending');
-    broadcast(feed, [tradeFrame(100)]);
+    standInFeed.broadcast(feed, [feedFrames.trade(100)]);
     await waitFor(() => expect(vanillaFrame.numberIn('this minute', 'trades')).toBe('1'));
 
     expect(vanillaFrame.moveReport()).toHaveTextContent('trades moved to column 3 of 7');
@@ -366,10 +364,10 @@ describe('the rows the reader arranged in the frame table', () => {
   };
 
   const standTraded = async (): Promise<Feed> => {
-    const feed = await listeningFeed();
+    const feed = await standInFeed.listens();
     vanillaFrame.stand({feed});
-    await feedIsSubscribed(feed);
-    broadcast(feed, [tradeFrame(100, now, '0.25'), tradeFrame(101, now - 1800000, '0.10')]);
+    await standInFeed.waitsForASubscriber(feed);
+    standInFeed.broadcast(feed, [feedFrames.trade(100, now, '0.25'), feedFrames.trade(101, now - 1800000, '0.10')]);
     await waitFor(() => expect(vanillaFrame.numberIn('this hour', 'trades')).toBe('2'));
     return feed;
   };
@@ -384,7 +382,7 @@ describe('the rows the reader arranged in the frame table', () => {
   afterEach(() => {
     window.removeEventListener('message', hearing);
     document.body.innerHTML = '';
-    hangUpEveryFeed();
+    standInFeed.hangUpAll();
   });
 
   it('should come back as the reader left them when the reader resets a sort', async () => {
@@ -437,7 +435,7 @@ describe('the rows the reader arranged in the frame table', () => {
 
     await vanillaFrame.liftAndLetGo(1);
 
-    broadcast(feed, [tradeFrame(102, now, '0.01')]);
+    standInFeed.broadcast(feed, [feedFrames.trade(102, now, '0.01')]);
     await waitFor(() => expect(vanillaFrame.numberIn('this hour', 'trades')).toBe('3'));
     expect(lastRowsFacts()).toEqual({
       held: ['this minute', 'last 5 minutes', 'last 15 minutes', 'this hour', 'session'],

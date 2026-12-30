@@ -1,4 +1,4 @@
-import {nonTradeFrame, tradeFrame, tradeFrameWith} from '../../__test_support';
+import {feedFrames} from '../../__test_support';
 import {Track} from '../tracks';
 import {coinbase, Trade} from '../../coinbase';
 import {plainCoinbase} from '../plainCoinbase';
@@ -13,7 +13,7 @@ const keptByBoth = (raw: string): {withMaybe: Trade | null; withTypeScriptAlone:
 
 describe('the three checks, written with TypeScript alone, beside the checks written with Maybe', () => {
   test('should keep the same trade from a match', () => {
-    const {withMaybe, withTypeScriptAlone} = keptByBoth(tradeFrame(100));
+    const {withMaybe, withTypeScriptAlone} = keptByBoth(feedFrames.trade(100));
 
     expect(withTypeScriptAlone).toEqual(withMaybe);
     expect(withTypeScriptAlone).not.toBeNull();
@@ -24,17 +24,17 @@ describe('the three checks, written with TypeScript alone, beside the checks wri
   });
 
   test('should drop a message that is not a match, as the checks with Maybe do', () => {
-    expect(keptByBoth(nonTradeFrame(100))).toEqual({withMaybe: null, withTypeScriptAlone: null});
+    expect(keptByBoth(feedFrames.ticker(100))).toEqual({withMaybe: null, withTypeScriptAlone: null});
   });
 
   test('should drop the last match Coinbase sends on subscribing, which has every field of a match', () => {
-    const lastMatch = JSON.stringify({...JSON.parse(tradeFrame(100)), type: 'last_match'});
+    const lastMatch = JSON.stringify({...JSON.parse(feedFrames.trade(100)), type: 'last_match'});
 
     expect(keptByBoth(lastMatch)).toEqual({withMaybe: null, withTypeScriptAlone: null});
   });
 
   test('should drop a match whose price is blank, as the checks with Maybe do', () => {
-    expect(keptByBoth(tradeFrameWith({price: '', id: 1}))).toEqual({withMaybe: null, withTypeScriptAlone: null});
+    expect(keptByBoth(feedFrames.tradeWith({price: '', id: 1}))).toEqual({withMaybe: null, withTypeScriptAlone: null});
   });
 
   test('should drop a match whose time is not a time, as the checks with Maybe do', () => {

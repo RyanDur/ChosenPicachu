@@ -5,7 +5,7 @@ import {blurFocusOnMoves} from '@__test_support/blurFocusOnMoves';
 import {standInTradeHistory} from '@__test_support/standInTradeHistory';
 import {Column} from '@components/DragSortableTable';
 import {SortableTableProvider, useArrangedTable} from '@components/DragSortableTable/sortableTable';
-import {feedIsSubscribed, broadcast, Feed, listeningFeed, tradeFrameWith} from '@components/market/__test_support';
+import {standInFeed, Feed, feedFrames} from '@components/market/__test_support';
 import {tabbing} from '@__test_support/tabbing';
 import {LiveMarket} from '@pages/Demos/LiveMarket';
 import {aggregations} from '@pages/Demos/Tables/__test_support';
@@ -18,10 +18,10 @@ const now = 1700000000000;
 const minutes = 60000;
 
 const startingTrades = [
-  tradeFrameWith({id: 1, price: '100', at: now - 30 * minutes}),
-  tradeFrameWith({id: 2, price: '500', at: now - 10 * minutes}),
-  tradeFrameWith({id: 3, price: '200', at: now - 3 * minutes}),
-  tradeFrameWith({id: 4, price: '300', at: now})
+  feedFrames.tradeWith({id: 1, price: '100', at: now - 30 * minutes}),
+  feedFrames.tradeWith({id: 2, price: '500', at: now - 10 * minutes}),
+  feedFrames.tradeWith({id: 3, price: '200', at: now - 3 * minutes}),
+  feedFrames.tradeWith({id: 4, price: '300', at: now})
 ];
 
 const seat = async (): Promise<void> => {
@@ -34,17 +34,17 @@ const tradesInThisMinute = async (count: string): Promise<void> =>
   waitFor(() => expect(aggregations.tradesIn('this minute')).toBe(count));
 
 const seatTraded = async (): Promise<Feed> => {
-  const feed = await listeningFeed();
+  const feed = await standInFeed.listens();
   render(<TestApp at="/" feed={feed}><LiveMarket><WidenedColumnsTable/></LiveMarket></TestApp>);
-  await feedIsSubscribed(feed);
+  await standInFeed.waitsForASubscriber(feed);
   await aggregations.arrived();
-  broadcast(feed, startingTrades);
+  standInFeed.broadcast(feed, startingTrades);
   await tradesInThisMinute('1');
   return feed;
 };
 
 const aCheapTradeArrives = async (feed: Feed): Promise<void> => {
-  broadcast(feed, [tradeFrameWith({id: 5, price: '10', at: now + 1000})]);
+  standInFeed.broadcast(feed, [feedFrames.tradeWith({id: 5, price: '10', at: now + 1000})]);
   await tradesInThisMinute('2');
 };
 

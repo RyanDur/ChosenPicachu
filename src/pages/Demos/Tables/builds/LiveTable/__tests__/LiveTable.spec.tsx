@@ -5,9 +5,7 @@ import {arrangements} from '@components/DragSortableTable/model';
 import {TestApp} from '@__test_support/TestApp';
 import {standInTradeHistory} from '@__test_support/standInTradeHistory';
 import {demosPage} from '@pages/Demos/__test_support';
-import {
-  feedIsSubscribed, broadcast, hangUp, listeningFeed, tradeFrame, recentTradesNewestFirst
-} from '@components/market/__test_support';
+import {standInFeed, feedFrames, tradeHistoryRows} from '@components/market/__test_support';
 import {useMarketDispatch} from '@components/market/Trading';
 import {LiveMarket} from '@pages/Demos/LiveMarket';
 import {tickedCell} from '../../../__test_support/tickedCell';
@@ -20,9 +18,9 @@ import {tableShape} from '../../../frame/__test_support';
 const now = 1700000000000;
 
 const theLiveTableStreaming = async (environment: {tradeHistory?: string} = {}) => {
-  const feed = await listeningFeed();
+  const feed = await standInFeed.listens();
   render(<TestApp at="/" feed={feed} environment={environment}><LiveMarket><LiveTableBuild/></LiveMarket></TestApp>);
-  await feedIsSubscribed(feed);
+  await standInFeed.waitsForASubscriber(feed);
   return feed;
 };
 
@@ -48,7 +46,7 @@ describe('the live table', () => {
     const feed = await theLiveTableStreaming();
     await waitFor(() => expect(stillTable.drawn()).toHaveAttribute('aria-busy', 'false'));
 
-    broadcast(feed, [tradeFrame(50001, now, '0.10', 'bought')]);
+    standInFeed.broadcast(feed, [feedFrames.trade(50001, now, '0.10', 'bought')]);
 
     await waitFor(() => expect(stillTable.numbersOf('this minute').map(tickedCell.numberIn))
       .toEqual(['1', '1', '0', '0.10', '$50,001.00', '+$0.00']));
@@ -57,10 +55,10 @@ describe('the live table', () => {
   test('tells a screen reader which way the newest trade moved a number', async () => {
     standInTradeHistory.answers([]);
     const feed = await theLiveTableStreaming();
-    broadcast(feed, [tradeFrame(50001, now - 1000, '0.10', 'bought')]);
+    standInFeed.broadcast(feed, [feedFrames.trade(50001, now - 1000, '0.10', 'bought')]);
     await waitFor(() => expect(tickedCell.numberIn(stillTable.numberAt('this minute', 'trades'))).toBe('1'));
 
-    broadcast(feed, [tradeFrame(50002, now, '0.10', 'bought')]);
+    standInFeed.broadcast(feed, [feedFrames.trade(50002, now, '0.10', 'bought')]);
 
     await waitFor(() => expect(tickedCell.heardIn(stillTable.cellAt('this minute', 'trades'))).toBe('up'));
   });
@@ -70,7 +68,7 @@ describe('the live table', () => {
     const feed = await theLiveTableStreaming();
     await waitFor(() => expect(stillTable.drawn()).toHaveAttribute('aria-busy', 'false'));
 
-    broadcast(feed, [tradeFrame(50001, now, '0.10', 'bought')]);
+    standInFeed.broadcast(feed, [feedFrames.trade(50001, now, '0.10', 'bought')]);
 
     await waitFor(() => expect(stillTable.numbersOf('this hour').map(tickedCell.numberIn))
       .toEqual(['1', '1', '0', '0.10', '$50,001.00', '+$0.00']));
@@ -79,7 +77,7 @@ describe('the live table', () => {
   test('with no recent past to ask, counts the trades that stream in without waiting', async () => {
     const feed = await theLiveTableStreaming({tradeHistory: ''});
 
-    broadcast(feed, [tradeFrame(50001, now, '0.10', 'bought')]);
+    standInFeed.broadcast(feed, [feedFrames.trade(50001, now, '0.10', 'bought')]);
 
     await waitFor(() => expect(stillTable.numbersOf('this hour').map(tickedCell.numberIn))
       .toEqual(['1', '1', '0', '0.10', '$50,001.00', '+$0.00']));
@@ -103,14 +101,14 @@ describe('the live table', () => {
     standInTradeHistory.answers([]);
     const feed = await theLiveTableStreaming();
 
-    hangUp(feed);
+    standInFeed.hangUp(feed);
 
     expect(await demosPage.findAlert()).toHaveTextContent('the live feed hung up mid-stream');
     expect(demosPage.saysIfAny('The feed stopped. Reload to try again.')).not.toBeInTheDocument();
   });
 
   test('as the Vanilla frame’s stand-in, keeps part 4’s dashes though the page’s store has the recent past', async () => {
-    standInTradeHistory.answers(recentTradesNewestFirst);
+    standInTradeHistory.answers(tradeHistoryRows);
     render(<TestApp at="/"><LiveMarket><LiveTableBuild/><LiveTable/></LiveMarket></TestApp>);
     const [fed, standIn] = stillTable.everyOne();
     await waitFor(() => expect(fed).toHaveAttribute('aria-busy', 'false'));

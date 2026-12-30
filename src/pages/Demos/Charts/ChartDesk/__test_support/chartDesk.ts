@@ -1,7 +1,7 @@
 import {is, not} from '@ryandur/sand';
 import {screen, waitFor, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import {Feed, feedIsSubscribed} from '@components/market/__test_support';
+import {Feed, standInFeed} from '@components/market/__test_support';
 
 const addMenu = (): HTMLElement | null => screen.queryByLabelText('charts to add');
 
@@ -122,7 +122,7 @@ export const chartDesk = {
   feedStatus,
   feedIsLive: async (feed: Feed): Promise<void> => {
     await waitFor(() => expect(feedStatus()).toHaveTextContent(/^live$/));
-    await feedIsSubscribed(feed);
+    await standInFeed.waitsForASubscriber(feed);
   },
   trouble: (told: string): HTMLElement => within(alert()).getByText(told),
   findTrouble: async (told: string): Promise<HTMLElement> => within(await screen.findByRole('alert')).findByText(told),

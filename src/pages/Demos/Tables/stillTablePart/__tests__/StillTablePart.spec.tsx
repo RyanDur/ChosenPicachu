@@ -4,7 +4,7 @@ import {heldClock} from '@__test_support/heldClock';
 import {appAddress} from '@__test_support/appAddress';
 import {standInTradeHistory} from '@__test_support/standInTradeHistory';
 import {demosAt} from '@pages/Demos/__test_support';
-import {recentTradesNewestFirst} from '@components/market/__test_support';
+import {tradeHistoryRows} from '@components/market/__test_support';
 import {stillTable} from '../../builds/StillTable/__test_support/stillTable';
 import {listings} from '@pages/Demos/tutorial/__test_support';
 import {tablesTab} from '../../__test_support';
@@ -30,7 +30,7 @@ describe('the still table on its part', () => {
   });
 
   test('should fill its numbers from the market’s recent trades', async () => {
-    standInTradeHistory.answers(recentTradesNewestFirst);
+    standInTradeHistory.answers(tradeHistoryRows);
     render(<TestApp at={theStillTablesPage}/>);
 
     await waitFor(() => expect(stillTable.numberAt('this hour', 'trades')).toBe('4'));
@@ -136,7 +136,7 @@ describe('the numbers', () => {
   });
 
   test('should fill the table from the first set at the first press', async () => {
-    standInTradeHistory.answers(recentTradesNewestFirst);
+    standInTradeHistory.answers(tradeHistoryRows);
     render(<TestApp at={theStillTablesPage}/>);
     await waitFor(() => expect(stillTable.numberAt('this hour', 'trades')).toBe('4'));
 

@@ -4,7 +4,7 @@ import {appAddress} from '@__test_support/appAddress';
 import {blurFocusOnMoves} from '@__test_support/blurFocusOnMoves';
 import {standInTradeHistory} from '@__test_support/standInTradeHistory';
 import {demosAt} from '@pages/Demos/__test_support';
-import {broadcast, listeningFeed, tradeFrame} from '@components/market/__test_support';
+import {standInFeed, feedFrames} from '@components/market/__test_support';
 import {aggregations} from '../../../__test_support';
 
 const moveARow = demosAt('tables/row', '?demos-world=react');
@@ -39,12 +39,12 @@ describe('the table part 7 builds', () => {
 
   test('should keep a moved row where the reader put it when a trade arrives', async () => {
     const now = 1700000000000;
-    const feed = await listeningFeed();
+    const feed = await standInFeed.listens();
     render(<TestApp at={moveARow} feed={feed}/>);
-    await aggregations.afterItsFirstTrade(feed, tradeFrame(50001, now));
+    await aggregations.afterItsFirstTrade(feed, feedFrames.trade(50001, now));
     await aggregations.moveRowByKey(5, '{ArrowUp}');
 
-    broadcast(feed, [tradeFrame(50002, now + 1000)]);
+    standInFeed.broadcast(feed, [feedFrames.trade(50002, now + 1000)]);
 
     await waitFor(() => expect(aggregations.tradesIn('session')).toBe('2'));
     expect(aggregations.lookbacks()).toEqual(sessionOverTheHour);

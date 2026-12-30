@@ -1,6 +1,6 @@
 import {render, waitFor} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
-import {feedIsSubscribed, broadcast, listeningFeed, tradeFrame} from '@components/market/__test_support';
+import {standInFeed, feedFrames} from '@components/market/__test_support';
 import {LiveMarket} from '@pages/Demos/LiveMarket';
 import {pieShapes} from '@pages/Demos/Charts/Pie/pieShapes';
 import {Pie} from '@pages/Demos/Charts/Pie';
@@ -64,21 +64,21 @@ describe('the pie', () => {
   });
 
   test('the card cuts the session into a bought and a sold wedge, and says each share', async () => {
-    const feed = await listeningFeed();
+    const feed = await standInFeed.listens();
     render(<TestApp at="/" feed={feed}><LiveMarket><Pie/></LiveMarket></TestApp>);
-    await feedIsSubscribed(feed);
+    await standInFeed.waitsForASubscriber(feed);
 
-    broadcast(feed, [tradeFrame(65001, now, '3', 'bought'), tradeFrame(65002, now, '1', 'sold')]);
+    standInFeed.broadcast(feed, [feedFrames.trade(65001, now, '3', 'bought'), feedFrames.trade(65002, now, '1', 'sold')]);
 
     await waitFor(() => expect(chartDesk.pieShares()).toEqual(['75% bought', '25% sold']));
   });
 
   test('the card says it counts up to the last 1,500 trades', async () => {
-    const feed = await listeningFeed();
+    const feed = await standInFeed.listens();
     render(<TestApp at="/" feed={feed}><LiveMarket><Pie/></LiveMarket></TestApp>);
-    await feedIsSubscribed(feed);
+    await standInFeed.waitsForASubscriber(feed);
 
-    broadcast(feed, [tradeFrame(65001, now, '3', 'bought')]);
+    standInFeed.broadcast(feed, [feedFrames.trade(65001, now, '3', 'bought')]);
 
     await waitFor(() => expect(chartDesk.chart('Pie')).toHaveTextContent('volume by side · up to the last 1,500 trades'));
   });
@@ -88,11 +88,11 @@ describe('the pie', () => {
   });
 
   test('the card reads a one-sided session as all bought', async () => {
-    const feed = await listeningFeed();
+    const feed = await standInFeed.listens();
     render(<TestApp at="/" feed={feed}><LiveMarket><Pie/></LiveMarket></TestApp>);
-    await feedIsSubscribed(feed);
+    await standInFeed.waitsForASubscriber(feed);
 
-    broadcast(feed, [tradeFrame(65001, now, '2', 'bought')]);
+    standInFeed.broadcast(feed, [feedFrames.trade(65001, now, '2', 'bought')]);
 
     const card = chartDesk.chart('Pie');
     await waitFor(() => expect(card).toHaveTextContent('100% bought'));
@@ -100,9 +100,9 @@ describe('the pie', () => {
   });
 
   test('an empty stream leaves the card waiting, not broken', async () => {
-    const feed = await listeningFeed();
+    const feed = await standInFeed.listens();
     render(<TestApp at="/" feed={feed}><LiveMarket><Pie/></LiveMarket></TestApp>);
-    await feedIsSubscribed(feed);
+    await standInFeed.waitsForASubscriber(feed);
 
     const card = chartDesk.chart('Pie');
     expect(card).not.toHaveTextContent('%');
