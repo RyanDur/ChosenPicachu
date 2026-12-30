@@ -1,7 +1,10 @@
 import {ComponentProps, FC, useState} from 'react';
 import {has, maybe, nothing} from '@ryandur/sand';
 import {modifierKeys} from '@components/modifierKeys';
-import {useChessGame} from '../../../game';
+import {useScoreSheet} from '../../../game/scoreSheet';
+import {useGameReading} from '../../../game/gameReading';
+import {useOpenGame} from '../../../game/openGame';
+import {useShownMove} from '../../../game/shownMove';
 import {useGameFocus} from '../../../game/gameFocus';
 import {PlayedMove} from './PlayedMove';
 import {useGameChat} from '../../../chat';
@@ -26,7 +29,10 @@ const destinations: Readonly<Partial<Record<string, Destination>>> = {
 const nameOf = ({words, notation}: MoveText): string => `${words}, ${notation}`;
 
 export const MoveList: FC = () => {
-  const {played: {moves}, reading, sheet, moveShown, goTo} = useChessGame();
+  const {played: {moves}} = useOpenGame();
+  const {at: moveShown, goTo} = useShownMove();
+  const reading = useGameReading();
+  const sheet = useScoreSheet();
   const {focusInMoves} = useGameFocus();
   const ended = reading.hasEnded();
   const newest = moves.length - 1;

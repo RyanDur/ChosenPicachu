@@ -1,7 +1,8 @@
 import type {ReactNode} from 'react';
 import {maybe, not} from '@ryandur/sand';
 import {Chat} from '@components/lichess/followedGame';
-import {useChessGame} from '../game';
+import {useGameReading} from '../game/gameReading';
+import {useOpenGame} from '../game/openGame';
 import {useFollowedGame} from '../game/followedGame';
 import {gameKind} from '../gameKind';
 
@@ -15,7 +16,8 @@ type GameChatRead = {
 };
 
 export const useGameChat = (): GameChatRead => {
-  const {kind, reading} = useChessGame();
+  const {kind} = useOpenGame();
+  const reading = useGameReading();
   const {chat, isFollowedInAnotherTab} = useFollowedGame();
   const read = maybe(chat).and(gameKind.personAcross(kind));
   return {

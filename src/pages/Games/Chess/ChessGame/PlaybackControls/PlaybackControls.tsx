@@ -1,6 +1,7 @@
 import {FC} from 'react';
 import {has, not} from '@ryandur/sand';
-import {useChessGame} from '../../game';
+import {useOpenGame} from '../../game/openGame';
+import {useShownMove} from '../../game/shownMove';
 import './PlaybackControls.css';
 
 type Arrow = {
@@ -21,7 +22,8 @@ const playDrawn = 'M8 5l11 7-11 7z';
 const stopDrawn = 'M7 7h10v10H7z';
 
 export const PlaybackControls: FC = () => {
-  const {played: {moves}, moveShown, goTo, playing, playOrStop} = useChessGame();
+  const {played: {moves}} = useOpenGame();
+  const {at: moveShown, goTo, playing, playOrStop} = useShownMove();
   const last = moves.length;
   const playThrough = moveShown === last ? 'Play it through from the start' : 'Play it through from here';
   return <>

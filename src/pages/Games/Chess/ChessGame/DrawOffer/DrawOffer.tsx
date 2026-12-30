@@ -1,11 +1,13 @@
 import {FC} from 'react';
-import {useChessGame} from '../../game';
+import {useDraw} from '../../game';
+import {useOpenGame} from '../../game/openGame';
 import {useGameFocus} from '../../game/gameFocus';
 import {gameWords} from '../../gameWords';
 import './DrawOffer.css';
 
 export const DrawOffer: FC = () => {
-  const {kind, draw} = useChessGame();
+  const {kind} = useOpenGame();
+  const draw = useDraw();
   const {region} = useGameFocus();
   const answers = (answer: () => void) => (): void => {
     answer();

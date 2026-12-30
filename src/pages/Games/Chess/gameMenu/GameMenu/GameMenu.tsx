@@ -6,7 +6,9 @@ import {CarriedLink} from '@navigation/carriedLink';
 import {game, gameChange} from '@components/chess/game';
 import {pieces} from '@components/chess/pieces';
 import {usePlayer} from '@components/lichess';
-import {useChessGame} from '../../game';
+import {useDraw} from '../../game';
+import {useGameReading} from '../../game/gameReading';
+import {openGameChange, useOpenGame} from '../../game/openGame';
 import {chessPlaces, useMovesCard} from '../../chessAddress';
 import {gameMenuCloseProps} from './gameMenuCloseProps';
 import {gameMenuId} from './gameMenuId';
@@ -18,7 +20,9 @@ import './GameMenu.css';
 const toggledTo = matchOn(['open', 'closed']);
 
 export const GameMenu: FC = () => {
-  const {kind, played, reading, isResigning, resigns, draw, dispatch} = useChessGame();
+  const {kind, played, isResigning, dispatch} = useOpenGame();
+  const reading = useGameReading();
+  const draw = useDraw();
   const {whenSignedIn} = usePlayer();
   const {shown} = useMovesCard();
   const playedHere = gameKind.isPlayedHere(kind);
@@ -36,7 +40,7 @@ export const GameMenu: FC = () => {
     agreesDraw: (): void => dispatch(gameChange.drawAgreed()),
     resigns: (): void => dispatch(gameChange.resigned(played)),
     offersDraw: (): void => draw.offers(),
-    resignsOnline: (): void => resigns(),
+    resignsOnline: (): void => dispatch(openGameChange.resignationChosen()),
     playsAgain
   });
   const runsChoice = ({newState}: ToggleEvent<HTMLMenuElement>): void => {

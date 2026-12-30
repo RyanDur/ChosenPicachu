@@ -4,7 +4,8 @@ import {classes} from '@components';
 import {unions} from '@components/unions';
 import {Side} from '@components/chess/pieces';
 import {usePlayer} from '@components/lichess';
-import {useChessGame} from '../../game';
+import {useGameReading} from '../../game/gameReading';
+import {useOpenGame} from '../../game/openGame';
 import {SideClock} from './SideClock';
 import {gameWords} from '../../gameWords';
 import {useMovesCard} from '../../chessAddress';
@@ -14,7 +15,8 @@ import './ChessSides.css';
 const toMove = 'to move';
 
 export const ChessSides: FC = () => {
-  const {kind, reading} = useChessGame();
+  const {kind} = useOpenGame();
+  const reading = useGameReading();
   const {signedInAs} = usePlayer();
   const {shown} = useMovesCard();
   const nameNote = (side: Side): string => {

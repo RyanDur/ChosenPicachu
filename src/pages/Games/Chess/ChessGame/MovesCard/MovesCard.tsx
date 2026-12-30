@@ -1,7 +1,11 @@
 import {FC} from 'react';
 import {has} from '@ryandur/sand';
 import {MoveSlider} from './MoveSlider';
-import {useChessGame} from '../../game';
+import {useDraw} from '../../game';
+import {useGameReading} from '../../game/gameReading';
+import {useWarning} from '../../game/notices';
+import {useOpenGame} from '../../game/openGame';
+import {useShownMove} from '../../game/shownMove';
 import {DrawOffer} from '../DrawOffer';
 import {GameMenu} from '../../gameMenu/GameMenu';
 import {gameWords} from '../../gameWords';
@@ -10,7 +14,11 @@ import {MoveList} from './MoveList';
 import './MovesCard.css';
 
 export const MovesCard: FC = () => {
-  const {kind, played, movesMadeHere, reading, moveShown, warned, draw} = useChessGame();
+  const {kind, played, movesMadeHere} = useOpenGame();
+  const {at: moveShown} = useShownMove();
+  const reading = useGameReading();
+  const {said: warned} = useWarning();
+  const draw = useDraw();
   return <section className="moves-card card club-outlined rounded-corners"
     aria-labelledby="chess-moves-name">
     <header className="moves-card-head">

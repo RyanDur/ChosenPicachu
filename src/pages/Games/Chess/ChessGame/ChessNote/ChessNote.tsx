@@ -1,12 +1,14 @@
 import {FC} from 'react';
 import {has, not} from '@ryandur/sand';
-import {useChessGame} from '../../game';
+import {useGameReading} from '../../game/gameReading';
+import {useOpenGame} from '../../game/openGame';
 import {gameKind} from '../../gameKind';
 import {useMovesCard} from '../../chessAddress';
 import './ChessNote.css';
 
 export const ChessNote: FC = () => {
-  const {kind, reading} = useChessGame();
+  const {kind} = useOpenGame();
+  const reading = useGameReading();
   const {shown} = useMovesCard();
   const refusalSaid = reading.refusalSaid();
   const claimSaid = gameKind.isPlayedHere(kind) ? reading.claimSaid() : '';

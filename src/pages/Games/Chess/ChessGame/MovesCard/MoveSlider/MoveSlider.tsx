@@ -1,11 +1,15 @@
 import {FC} from 'react';
-import {useChessGame} from '../../../game';
+import {useScoreSheet} from '../../../game/scoreSheet';
+import {useOpenGame} from '../../../game/openGame';
+import {useShownMove} from '../../../game/shownMove';
 import {PlaybackControls} from '../../PlaybackControls';
 import {tickScale} from './tickScale';
 import './MoveSlider.css';
 
 export const MoveSlider: FC = () => {
-  const {played: {moves}, sheet, moveShown, slideTo} = useChessGame();
+  const {played: {moves}} = useOpenGame();
+  const {at: moveShown, slideTo} = useShownMove();
+  const sheet = useScoreSheet();
   const last = moves.length;
   const {who, written, said} = sheet.after(moveShown);
   return <fieldset className="move-slider club-ruled-above">
