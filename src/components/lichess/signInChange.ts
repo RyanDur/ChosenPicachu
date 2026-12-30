@@ -5,16 +5,16 @@ import {KeptSignIn} from './signIn';
 type Answered = {readonly type: 'answered'; readonly search: string};
 type SignInStarted = {readonly type: 'signInStarted'};
 type ApprovalStarted = {readonly type: 'approvalStarted'};
-type Settled = {readonly type: 'settled'; readonly signedIn: Maybe<KeptSignIn>};
+type Settled = {readonly type: 'settled'; readonly signIn: Maybe<KeptSignIn>};
 type SignedOut = {readonly type: 'signedOut'};
-type Reread = {readonly type: 'reread'; readonly signedIn: Maybe<KeptSignIn>};
-type SignInEnded = {readonly type: 'signInEnded'; readonly signedIn: Maybe<KeptSignIn>; readonly refusedToken: string};
+type Reread = {readonly type: 'reread'; readonly signIn: Maybe<KeptSignIn>};
+type SignInEnded = {readonly type: 'signInEnded'; readonly signIn: Maybe<KeptSignIn>; readonly refusedToken: string};
 
-export type SeatChange = Answered | SignInStarted | ApprovalStarted | Settled | SignedOut | Reread | SignInEnded;
+export type SignInChange = Answered | SignInStarted | ApprovalStarted | Settled | SignedOut | Reread | SignInEnded;
 
-const change = actions.creatorsOf<SeatChange>();
+const change = actions.creatorsOf<SignInChange>();
 
-export const seatChange = {
+export const signInChange = {
   answered: change('answered'),
   signInStarted: change('signInStarted'),
   approvalStarted: change('approvalStarted'),

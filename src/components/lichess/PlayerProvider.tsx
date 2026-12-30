@@ -3,7 +3,7 @@ import {Maybe, not} from '@ryandur/sand';
 import {useHydration} from '@components';
 import {unions} from '@components/unions';
 import type {Browser} from './browser';
-import {playerSignIn, type Seat, type TripFailure} from './playerSignIn';
+import {playerSignIn, type SignInState, type TripFailure} from './playerSignIn';
 import {LichessPlayer, PlayerContext} from './playerContext';
 
 type LichessNeeds = {
@@ -20,7 +20,7 @@ type LichessNeeds = {
 
 type PlayerProviderProps = PropsWithChildren<{readonly needs: LichessNeeds}>;
 
-const signedInOnceSettled = (seat: Seat): Maybe<boolean> => unions.someCaseOf(seat, {
+const signedInOnceSettled = (phase: SignInState): Maybe<boolean> => unions.someCaseOf(phase, {
   signedIn: (): boolean => true, signedOut: (): boolean => false, justSignedOut: (): boolean => false
 });
 
@@ -28,7 +28,7 @@ export const PlayerProvider: FC<PlayerProviderProps> = ({needs, children}) => {
   const {browser, lichess, returnTo, from, search} = needs;
   const hydrated = useHydration();
   const [signIn] = useState(() => playerSignIn(browser, needs.hearsOfStorage));
-  const seat = useSyncExternalStore(signIn.subscribe, signIn.now, signIn.now);
+  const phase = useSyncExternalStore(signIn.subscribe, signIn.now, signIn.now);
   const signInEnded = useEffectEvent(() => needs.onSignInEnded());
 
   useEffect(() => signIn.onSignInEnded(() => signInEnded()), [signIn]);
@@ -40,7 +40,7 @@ export const PlayerProvider: FC<PlayerProviderProps> = ({needs, children}) => {
   const comeBack = useEffectEvent(() => {
     signIn.comesBack(search, {lichess, returnTo}).map(back => {
       needs.goesBackTo(back.from);
-      back.signedIn.onFailure(tripFailed);
+      back.signIn.onFailure(tripFailed);
     });
   });
 
@@ -49,13 +49,13 @@ export const PlayerProvider: FC<PlayerProviderProps> = ({needs, children}) => {
   const lichessPlayer = useMemo((): LichessPlayer => ({
     signedInAs: () => unions.someCaseOf(signIn.now(), {signedIn: ({who}): string => who.name}),
     onSignedOut: signIn.onSignedOut,
-    whenSignedIn: show => unions.someCaseOf(seat, {
+    whenSignedIn: show => unions.someCaseOf(phase, {
       signedIn: ({who}): ReactNode => hydrated && show(who)
     }).orElse(null),
-    whenSigningIn: show => unions.someCaseOf(seat, {
+    whenSigningIn: show => unions.someCaseOf(phase, {
       signingIn: (): ReactNode => show()
     }).orElse(null),
-    whenSignedOut: show => unions.caseOf(seat, {
+    whenSignedOut: show => unions.caseOf(phase, {
       signedOut: (): ReactNode => show({justNow: false}),
       justSignedOut: (): ReactNode => show({justNow: true}),
       signingIn: (): ReactNode => null,
@@ -87,6 +87,6 @@ export const PlayerProvider: FC<PlayerProviderProps> = ({needs, children}) => {
     signsOutOfBoth: () => {
       signIn.signsOutToLeave(lichess).onComplete(() => browser.location.assign(`${lichess}/logout`));
     }
-  }), [browser, from, hydrated, lichess, returnTo, seat, signIn]);
+  }), [browser, from, hydrated, lichess, returnTo, phase, signIn]);
   return <PlayerContext.Provider value={lichessPlayer}>{children}</PlayerContext.Provider>;
 };

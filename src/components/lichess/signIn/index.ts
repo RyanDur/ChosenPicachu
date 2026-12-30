@@ -1,5 +1,5 @@
 export {account} from './account';
-export type {AccountFailure, SignedIn} from './account';
+export type {AccountFailure, SignIn} from './account';
 export {keptSignIn} from './keptSignIn';
 export type {KeptSignIn} from './keptSignIn';
 export {permissions} from './permissions';
