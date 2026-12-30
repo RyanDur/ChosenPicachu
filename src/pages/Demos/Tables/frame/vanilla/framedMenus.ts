@@ -1,4 +1,4 @@
-import {historyTraversedMessage} from '../../historyTraversedMessage';
+import {historyTraversedMessage} from '../historyTraversedMessage';
 import {framesPage} from './framesPage';
 
 const sharedWithThePage = (framed: Window, table: HTMLTableElement): void => {

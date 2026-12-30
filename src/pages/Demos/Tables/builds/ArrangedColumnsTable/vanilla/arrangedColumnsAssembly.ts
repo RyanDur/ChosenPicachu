@@ -3,14 +3,14 @@ import stillCss from '../../still-table.css?frame';
 import tickingCss from '../../../ticking.css?frame';
 import arrangedColumnsJs from './arrangedColumns.main.ts?frame';
 import arrangedColumnsHtml from './arranged-columns-table.html?raw';
-import {Sheet, siteSheets} from '../../../cascade';
+import {FrameStyleSheet, siteStyleSheets} from '../../../frame/siteStyleSheets';
 import {frameScaffold} from '../../../frame';
-import {movableTableSheets} from '../../../movableTableSheets';
+import {movableTableStyleSheets} from '../../../movableTableStyleSheets';
 import {arrangedColumnsFrame} from './arrangedColumnsFrame';
 
-const sheets: readonly Sheet[] = [
-  ...siteSheets,
-  ...movableTableSheets,
+const sheets: readonly FrameStyleSheet[] = [
+  ...siteStyleSheets,
+  ...movableTableStyleSheets,
   {name: 'still-table.css', css: stillCss},
   {name: 'ticking.css', css: tickingCss}
 ];

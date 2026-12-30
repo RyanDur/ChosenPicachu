@@ -1,5 +1,5 @@
 import {choicesMessage} from '../../../readerChoices';
-import {historyTraversedMessage} from '../../../historyTraversedMessage';
+import {historyTraversedMessage} from '../../historyTraversedMessage';
 import {titledFrame} from '../../__test_support/titledFrame';
 
 type Heard = {readonly choices: () => number; readonly traversals: () => number};

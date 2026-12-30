@@ -173,6 +173,8 @@ const readDirectly = new Set([
   'src/pages/Demos/part/neighbors.ts',
   // the plain-script tables read the settings' index, and this hook would bring React into their frames
   'src/pages/Demos/readerSettings/useControls.ts',
+  // it holds the site's style sheets as text for the frames, and the pages read the frame's index
+  'src/pages/Demos/Tables/frame/siteStyleSheets.ts',
   // the Demos' route reads these, and the index beside each one loads on every page
   'src/pages/Demos/Charts/chartsListed.ts',
   'src/pages/Demos/DragAndDrop/dragSortListed.ts',
