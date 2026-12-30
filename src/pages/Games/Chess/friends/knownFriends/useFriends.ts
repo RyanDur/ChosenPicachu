@@ -1,13 +1,13 @@
 import {ReactNode, useContext} from 'react';
-import {empty, has, maybe, not, nothing} from '@ryandur/sand';
+import {empty, has, maybe, Maybe, not, nothing} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {usePlayer} from '@components/lichess';
-import {Friend} from '@components/lichess/otherPlayers';
+import type {Friend, FriendList, PresenceFailure, SearchFailure} from '@components/lichess/otherPlayers';
 import type {FriendsPermission} from '@components/lichess/signIn';
 import {useIsPhone} from '@page/pageWindow';
 import {FriendPage, friendPages} from './friendPages';
 import {
-  FriendBook, friendBook, LastGame, FriendsQuestion, FriendStatus, MissingFriendsReason, UnansweredReason
+  FriendBook, friendBook, friendList, FriendsQuestion, FriendStatus, LastGame, MissingFriendsReason, StopReason
 } from './friendBook';
 import {FriendsContext} from './friendsContext';
 
@@ -37,7 +37,7 @@ const missingSaid: Record<MissingFriendsReason, string> = {
   notPermitted: ''
 };
 
-const reasons: Record<UnansweredReason, string> = {
+const reasons: Record<StopReason | PresenceFailure, string> = {
   busy: 'Lichess is busy',
   silent: 'Lichess did not answer',
   unreadable: 'Lichess sent something unreadable'
@@ -45,10 +45,19 @@ const reasons: Record<UnansweredReason, string> = {
 
 const listFormat = new Intl.ListFormat('en-US', {type: 'conjunction'});
 
-type MissingAnswers = Pick<FriendBook, 'presenceFailure' | 'ratingFailure' | 'stopReason' | 'unanswered'>;
+type MissingAnswers = {
+  readonly presenceFailure: Maybe<PresenceFailure>;
+  readonly ratingFailure: Maybe<SearchFailure>;
+  readonly stopReason: Maybe<StopReason>;
+  readonly unanswered: readonly FriendsQuestion[];
+};
 
-const missingAnswersOnPhone = ({presenceFailure, unanswered}: FriendBook): MissingAnswers =>
-  ({presenceFailure, unanswered, ratingFailure: nothing(), stopReason: nothing()});
+const missingAnswers = ({presences, ratings, lastGames, unanswered}: FriendBook): MissingAnswers => ({
+  presenceFailure: presences.failure, ratingFailure: ratings.failure, stopReason: lastGames.stopReason, unanswered
+});
+
+const missingAnswersOnPhone = (known: FriendBook): MissingAnswers =>
+  ({...missingAnswers(known), ratingFailure: nothing(), stopReason: nothing()});
 
 const unansweredSaid = (
   {presenceFailure, ratingFailure, stopReason, unanswered}: MissingAnswers, found: readonly Friend[]
@@ -69,7 +78,7 @@ const unansweredSaid = (
     : '';
 };
 
-const listedSaid = ({friends, isWhole}: ReturnType<typeof friendBook.listedIn>): string => {
+const listedSaid = ({friends, isWhole}: FriendList): string => {
   if (not(isWhole)) return 'Lichess stopped before the end of your list, so some players may be missing here. ' +
     'Reload the page in a minute to ask again.';
   return empty(friends) ? 'You follow nobody on Lichess yet. Follow a player there, and they are listed here.' : '';
@@ -79,7 +88,7 @@ export const useFriends = (): FriendsView => {
   const {known, page, search} = useContext(FriendsContext);
   const {friendsPermission} = usePlayer();
   const isPhone = useIsPhone();
-  const {listing, lastPlayed, stopReason, seen, presenceFailure} = known;
+  const {listing, lastGames, presences} = known;
   const wasRefused = unions.someCaseOf(listing, {
     notListed: ({why}): boolean => why === 'notPermitted'
   }).orElse(false);
@@ -92,18 +101,18 @@ export const useFriends = (): FriendsView => {
   const needsApproval: Record<FriendsPermission, boolean> = {given: wasRefused, notGiven: true, beingGiven: false};
   return {
     needsApproval: needsApproval[friendsPermission('follow:read')],
-    said: listingSaid || unansweredSaid(isPhone ? missingAnswersOnPhone(known) : known, found),
+    said: listingSaid || unansweredSaid(isPhone ? missingAnswersOnPhone(known) : missingAnswers(known), found),
     isListed: listing.type === 'listed',
     search,
     opened: friendPages.opened(
-      friendBook.matching(known, search), page, has(search) ? ' in your list that match' : ''
+      friendList.matching(listing, search), page, has(search) ? ' in your list that match' : ''
     ),
     found,
-    stoppedAsking: stopReason.either(() => true, () => false),
+    stoppedAsking: lastGames.stopReason.either(() => true, () => false),
     whenRated: (name, {rated, notKnown, unrated}) => maybe(friendBook.ratingOf(known, name).rapid)
       .map(rating => rating === 'notKnown' ? notKnown() : rated(rating)).orElse(unrated()),
-    whenSeen: (name, show) => maybe(seen.get(name))
-      .or(() => presenceFailure.map((): FriendStatus => 'notKnown')).map(show).orElse(null),
-    whenHeard: (name, show, unheard) => maybe(lastPlayed.get(name)).map(show).orElse(unheard())
+    whenSeen: (name, show) => maybe(presences.seen.get(name))
+      .or(() => presences.failure.map((): FriendStatus => 'notKnown')).map(show).orElse(null),
+    whenHeard: (name, show, unheard) => maybe(lastGames.heard.get(name)).map(show).orElse(unheard())
   };
 };
