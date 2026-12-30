@@ -9,7 +9,7 @@ import {stillTableFrame} from '../vanilla';
 import {FrameFactsProvider, FrameSourceContext, PendingFrameGate, useReaderChoices} from '../../../frame';
 import {TableFrame} from '../../../frame/TableFrame';
 import {useMarketSnapshot} from './useMarketSnapshot';
-import {worldBuild} from '../../../world';
+import {worldBuild} from '../../worldBuild';
 import {NumberNote, SpokenWordsContext, spokenWords} from './NumberNote';
 import {FrameNumberNote} from './FrameNumberNote';
 import {pressedNumber} from '../../../pressedNumber';

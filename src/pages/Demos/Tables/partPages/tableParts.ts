@@ -1,8 +1,9 @@
 import {Maybe, maybe} from '@ryandur/sand';
 import {tablePartListings} from './tablePartListings';
 import {Tabs, demoTab} from '@pages/Demos/tab';
-import {designHeading, needHeading, storiesHeading} from '@pages/Demos/headings';
+import {designHeading, storiesHeading} from '@pages/Demos/headings';
 import type {Place} from '@navigation/searchParams';
+import {needHeading} from './needHeading';
 
 export type TablePart = keyof typeof tablePartListings;
 

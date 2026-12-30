@@ -14,7 +14,7 @@ import {LinkLine} from './LinkLine';
 import {BackLine} from './BackLine';
 import {MessyDeskLink} from './MessyDeskLink';
 import {DeskLinkCopyButton} from './DeskLinkCopyButton';
-import {DeskCopyProvider} from '../deskCopy';
+import {DeskCopyProvider} from './deskCopy';
 import {useDeskLink} from './useDeskLink';
 import {deskExhibit} from './deskExhibit';
 import {DeskListing} from './DeskListing';

@@ -6,7 +6,7 @@ import {liveTableFrame} from '../vanilla';
 import {FrameFactsProvider, FrameSourceContext, PendingFrameGate} from '../../../frame';
 import {TableFrame} from '../../../frame/TableFrame';
 import {TradePath} from './TradePath';
-import {worldBuild} from '../../../world';
+import {worldBuild} from '../../worldBuild';
 import {FrameTradesProvider, StoreTradesProvider} from './tradesSource';
 import {TradesHeldCount} from './TradesHeldCount';
 import {TableFigure} from '../../../TableFigure';
