@@ -158,6 +158,8 @@ const readDirectly = new Set([
   'src/components/fibs.ts',
   // a component, and every page reads the components' index
   'src/components/MdnLink.tsx',
+  // a component only the routes draw, and the root reads the closedRoom index on every page
+  'src/page/closedRoom/ClosedRoom.tsx',
   // a component, and the rail reads the navigation index on every page
   'src/navigation/RenamedAddressRedirect.tsx',
   // two pages read it, and every page reads the searchParams index
