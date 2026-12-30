@@ -1,7 +1,7 @@
 import {nanoid} from 'nanoid';
-import {startOfDay} from 'date-fns';
 import {AvatarGenerator} from 'random-avatar-generator';
 import {Address, NewUser, Person, User} from '@components/roster/profile';
+import {calendarDay} from '@components/dates';
 import {fibs} from '@components/fibs';
 import {fakePeople} from './fakePeople';
 
@@ -40,10 +40,10 @@ const named = (firstName: string, lastName: string): Person => ({
   firstName,
   lastName,
   email: fakePeople.emailOf(firstName, lastName),
-  dateOfBirth: startOfDay(draws.dateBetween({
-    from: new Date(1946, 0, 1),
-    to: new Date(2006, 0, 1)
-  }))
+  dateOfBirth: calendarDay.of(draws.dateBetween({
+    from: new Date(Date.UTC(1946, 0, 1)),
+    to: new Date(Date.UTC(2006, 0, 1))
+  }).getTime(), 'UTC')
 });
 
 export const createPerson = (): Person => named(fakePeople.firstName(), fakePeople.lastName());

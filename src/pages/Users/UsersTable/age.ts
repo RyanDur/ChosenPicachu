@@ -1,4 +1,4 @@
-import {differenceInDays, differenceInMonths, differenceInYears} from 'date-fns';
+import {CalendarDay, dayCounts} from '@components/dates';
 
 type Age = {
   count: number;
@@ -6,17 +6,16 @@ type Age = {
 };
 
 type Ages = {
-  of: (dateOfBirth: Date) => Age;
+  of: (birthday: CalendarDay, today: CalendarDay) => Age;
   worded: (age: Age) => string;
 };
 
-const of = (dateOfBirth: Date): Age => {
-  const today = Date.now();
-  const years = differenceInYears(today, dateOfBirth);
+const of = (birthday: CalendarDay, today: CalendarDay): Age => {
+  const years = dayCounts.years(birthday, today);
   if (years > 0) return {count: years, unit: 'year'};
-  const months = differenceInMonths(today, dateOfBirth);
+  const months = dayCounts.months(birthday, today);
   if (months > 0) return {count: months, unit: 'month'};
-  return {count: differenceInDays(today, dateOfBirth), unit: 'day'};
+  return {count: dayCounts.days(birthday, today), unit: 'day'};
 };
 
 export const age: Ages = {

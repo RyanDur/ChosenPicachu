@@ -1,17 +1,9 @@
+import {dayWritten} from '@components/dates/__test_support';
 import {age} from '../age';
 
-const agedSince = (dateOfBirth: string): string => age.worded(age.of(new Date(dateOfBirth)));
+const agedSince = (birthday: string): string => age.worded(age.of(dayWritten(birthday), dayWritten('2021-07-11')));
 
 describe('age', () => {
-  beforeEach(() => {
-    vi.useFakeTimers();
-    vi.setSystemTime(new Date('2021-07-11'));
-  });
-
-  afterEach(() => {
-    vi.useRealTimers();
-  });
-
   test('a birthday a year or more ago reads in years', () => {
     expect(agedSince('1978-11-28')).toBe('42 years old');
   });

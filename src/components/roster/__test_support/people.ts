@@ -1,11 +1,11 @@
 import {faker} from '@faker-js/faker';
-import {startOfDay} from 'date-fns';
+import {CalendarDay, calendarDay} from '@components/dates';
 import {Address, User} from '../profile';
 
 type Traits = {
   readonly id?: string;
   readonly firstName?: string;
-  readonly dateOfBirth?: Date;
+  readonly dateOfBirth?: CalendarDay;
   readonly work?: 'home' | Address;
   readonly friends?: readonly string[];
 };
@@ -21,7 +21,7 @@ export const anAddress = (): Address => ({
 export const aUser = ({
   id = faker.string.nanoid(),
   firstName = faker.person.firstName(),
-  dateOfBirth = startOfDay(faker.date.birthdate()),
+  dateOfBirth = calendarDay.of(faker.date.birthdate().getTime(), 'UTC'),
   work = anAddress(),
   friends = []
 }: Traits = {}): User => ({

@@ -1,7 +1,6 @@
 import {screen, waitFor, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {Address, NewUser, User} from '@components/roster';
-import {format} from 'date-fns';
 import {has, not} from '@ryandur/sand';
 
 const swiftKeys = userEvent.setup({delay: null});
@@ -28,7 +27,7 @@ const fillOutPerson = ({person}: Pick<NewUser, 'person'>): Promise<void> =>
   paste(screen.getByLabelText('First Name'), person.firstName)
     .then(() => paste(screen.getByLabelText('Last Name'), person.lastName))
     .then(() => paste(screen.getByLabelText('Email'), person.email))
-    .then(() => swiftKeys.type(screen.getByLabelText('Date Of Birth'), format(person.dateOfBirth!, 'yyyy-MM-dd')));
+    .then(() => swiftKeys.type(screen.getByLabelText('Date Of Birth'), person.dateOfBirth!));
 
 const field = (label: string): HTMLElement => within(form()).getByLabelText(label);
 

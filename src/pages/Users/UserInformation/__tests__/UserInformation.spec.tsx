@@ -8,6 +8,7 @@ import {LiveRoster} from '../../LiveRoster';
 import {userInformation} from '../__test_support';
 import {standInRoster} from '@components/roster/__test_support';
 import {Address, NewUser} from '@components/roster';
+import {dayWritten} from '@components/dates/__test_support';
 
 const added = (): {form: ReactNode; adds: () => readonly unknown[]} => {
   standInRoster.lists([]);
@@ -25,7 +26,7 @@ describe('a user form', () => {
       firstName: 'Teruko',
       lastName: 'Okada',
       email: 'teruko@example.com',
-      dateOfBirth: new Date(1984, 5, 2)
+      dateOfBirth: dayWritten('1984-06-02')
     },
     homeAddress: {
       streetAddress: '12 Elm St',
