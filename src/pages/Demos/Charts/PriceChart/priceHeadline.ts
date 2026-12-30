@@ -1,7 +1,7 @@
 import {maybe} from '@ryandur/sand';
 import {Trade} from '@components/market';
 import {Candle} from '@components/market/candles';
-import {sideOf} from '../sides';
+import {sideLook} from '../sideLook';
 
 type Prices = {first: number; last: number};
 
@@ -17,7 +17,7 @@ export const priceHeadline = {of: (candles: readonly Candle[], lastTrade?: Pick<
     last: maybe(lastTrade).map(({price}) => price).orElse(candles[candles.length - 1].close)
   }));
   return {
-    sideClass: prices.map(({first, last}) => sideOf[last >= first ? 'rising' : 'falling']).orElse(''),
+    sideClass: prices.map(({first, last}) => sideLook[last >= first ? 'rising' : 'falling']).orElse(''),
     quoted: quote => prices.map(quote).orNull()
   };
 }};

@@ -1,5 +1,5 @@
 import {highlight, Kind} from '../highlight';
-import {scan} from '../typeScriptScan';
+import {scan} from '../scan';
 
 // language=TypeScript
 const columnAlias = 'export type Column<C> = {readonly name: string; readonly width?: number; readonly data: C};';

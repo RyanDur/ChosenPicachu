@@ -2,7 +2,7 @@ import {maybe, not} from '@ryandur/sand';
 import {grip} from '@components/DragSortableTable/model';
 import {cells, Measures} from '@components/market/lookbacks';
 import {numberCell} from './numberCell';
-import {MountedTable} from './tableState';
+import {MountedTable} from './mountedTable';
 import {orders} from './orders';
 import {keepingFocus} from './keepingFocus';
 import {frameColumns} from './columns';

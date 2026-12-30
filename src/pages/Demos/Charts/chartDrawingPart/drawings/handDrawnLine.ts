@@ -1,5 +1,5 @@
 import {sparkline} from '../../sparkline';
-import {sideOf} from '../../sides';
+import {sideLook} from '../../sideLook';
 import {printedNumber} from './printedNumber';
 import {madeUpBuckets} from './madeUpBuckets';
 
@@ -24,7 +24,7 @@ export type LineDrawing = {
   newestPrice: number;
   highest: number;
   lowest: number;
-  side: typeof sideOf.rising | typeof sideOf.falling;
+  side: typeof sideLook.rising | typeof sideLook.falling;
 };
 
 const ofCloses = (prices: readonly number[]): LineDrawing => {
@@ -39,7 +39,7 @@ const ofCloses = (prices: readonly number[]): LineDrawing => {
     newestPrice,
     highest: Math.max(...prices),
     lowest: Math.min(...prices),
-    side: newestPrice >= prices[0] ? sideOf.rising : sideOf.falling
+    side: newestPrice >= prices[0] ? sideLook.rising : sideLook.falling
   };
 };
 

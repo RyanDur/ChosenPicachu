@@ -1,6 +1,6 @@
 import {has, maybe, Maybe} from '@ryandur/sand';
 import {Direction, ColumnLabel, TableColumn, sorting, tableActions} from '@components/DragSortableTable/model';
-import {MountedTable, mountedTable} from './tableState';
+import {MountedTable, mountedTable} from './mountedTable';
 import {tableEvents} from './events';
 
 const announce = (table: HTMLTableElement, column: string, sorted?: Direction): void => {

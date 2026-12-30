@@ -1,9 +1,9 @@
 import {maybe} from '@ryandur/sand';
 import {survey} from '@components/DragSortableTable/model';
-import {MountedTable, mountedTable} from './tableState';
+import {MountedTable, mountedTable} from './mountedTable';
 import {orders} from './orders';
 import {keepingFocus} from './keepingFocus';
-import {columnWidths} from './resize';
+import {columnWidths} from './columnWidths';
 
 const shown = (table: HTMLTableElement): string[] => mountedTable.columnHeaders(table).map(mountedTable.columnOfHeader);
 

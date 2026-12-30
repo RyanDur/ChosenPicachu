@@ -54,7 +54,7 @@ const row = (
   }
 };
 
-export const lifting = {
+export const pointerLift = {
   column,
   row
 };

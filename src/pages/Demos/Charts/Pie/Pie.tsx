@@ -9,7 +9,7 @@ import {PieWedges} from './PieWedges';
 import {ShapedPieContext} from './shapedPieContext';
 import '../ChartCard.css';
 import './Pie.css';
-import {sideOf} from '../sides';
+import {sideLook} from '../sideLook';
 import {chartKinds} from '../chartKinds';
 import {ChartHeading} from '../ChartHeading';
 
@@ -28,7 +28,7 @@ export const Pie: FC<PropsWithChildren> = ({children}) => {
       <ShapedPieContext.Provider value={{cut}}><PieWedges/></ShapedPieContext.Provider>
       <ul className="legend caption">
         {cut.map((wedge, seat) =>
-          <li key={wedge.side} className={classes.of(sideOf[wedge.side], 'side-ink')}>
+          <li key={wedge.side} className={classes.of(sideLook[wedge.side], 'side-ink')}>
             <data value={wedge.share}>{`${percents[seat]}% ${wedge.side}`}</data>
           </li>)}
       </ul>

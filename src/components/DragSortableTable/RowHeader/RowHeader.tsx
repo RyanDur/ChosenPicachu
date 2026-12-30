@@ -4,7 +4,7 @@ import {classes} from '@components';
 import {useBodyEvents, useTableDispatch, useTableMeasures, useTableRead, useSelfMeasured} from '../arranging';
 import {
   Grab, PointerPosition, PixelSizes, arrangements, arrows, RowDrag, Survey, tableActions, tableReads, tableState,
-  survey, looks, travel, lifting, measures
+  survey, looks, travel, pointerLift, measures
 } from '../model';
 import {RowGrip} from './RowGrip';
 import {selfMeasures} from '../measuring';
@@ -67,7 +67,7 @@ export const RowHeader: FC<ComponentProps<'th'> & {column: string; row: string; 
       ...looks.motionStates(columnCarried || carried, settlingFrom, shoved))}
     style={looks.placement({seat, drift, settlingFrom, shove: shoved})}>
     <RowGrip position={position} ref={measuredGrip}
-      onPointerDown={event => maybe(measured().table).map(box => lifting.row(row, () => standing,
+      onPointerDown={event => maybe(measured().table).map(box => pointerLift.row(row, () => standing,
         () => measures.surveyed(box, measured(), order, standing), lift)(event))}
       {...travel.whileHeld(drag, moved, release)}
       onKeyDown={arrows.row(row, () => standing, () => measures.rowHeights(measured(), standing), {

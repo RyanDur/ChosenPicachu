@@ -2,7 +2,7 @@ import {maybe, some} from '@ryandur/sand';
 import {PixelSizes, Survey} from '@components/DragSortableTable/model';
 import {ownSizes} from '@components/DragSortableTable/measuring';
 import {byName} from './byName';
-import {mountedTable} from './tableState';
+import {mountedTable} from './mountedTable';
 
 const columnWidths = (table: HTMLTableElement, order: readonly string[]): PixelSizes =>
   byName(order, mountedTable.columnHeaders(table), header => some(ownSizes.width(header)));

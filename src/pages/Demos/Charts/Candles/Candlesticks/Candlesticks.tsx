@@ -2,7 +2,7 @@ import {FC} from 'react';
 import {classes} from '@components';
 import {Bar} from '../../Bar';
 import {shapes} from '../../shapes';
-import {sideOf} from '../../sides';
+import {sideLook} from '../../sideLook';
 import {useShapedCandles} from './useShapedCandles';
 import '../../Shape.css';
 import './Candlesticks.css';
@@ -12,7 +12,7 @@ export const Candlesticks: FC = () => {
   return <>
     <svg className="candlesticks" aria-hidden="true" viewBox={`0 0 ${drawingWidth} ${candlesHeight}`}
       preserveAspectRatio="none">
-      {candles.map((candle, at) => <g key={candle.openedAt} className={classes.of('candle', sideOf[bodies[at].direction])}>
+      {candles.map((candle, at) => <g key={candle.openedAt} className={classes.of('candle', sideLook[bodies[at].direction])}>
         <Bar x={bodies[at].x} foot={bodies[at].bodyTop + bodies[at].bodyHeight} width={bodies[at].width}
           height={bodies[at].bodyHeight}>
           <line className="wick shape drawn" y1={-1} y2={0} style={shapes.placed({

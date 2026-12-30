@@ -1,6 +1,6 @@
 import {maybe, not} from '@ryandur/sand';
 import {measures, shares, tableActions, tableState} from '@components/DragSortableTable/model';
-import {MountedTable, mountedTable} from './tableState';
+import {MountedTable, mountedTable} from './mountedTable';
 import {measuredTable} from './measuredTable';
 
 type ResizableTable = Pick<MountedTable, 'table' | 'store' | 'order'>;

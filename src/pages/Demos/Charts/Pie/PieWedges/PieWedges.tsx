@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {classes} from '@components';
-import {sideOf} from '../../sides';
+import {sideLook} from '../../sideLook';
 import {pieShapes} from '../pieShapes';
 import {pieMeasures} from '../pieMeasures';
 import {useShapedPie} from './useShapedPie';
@@ -14,7 +14,7 @@ export const PieWedges: FC = () => {
     {dressings.map(dressed => cut.map(wedge => {
       const {dx, dy} = pieShapes.explodedBy(wedge, partingGap);
       const {opening, closing} = pieShapes.sweepGates(wedge);
-      return <g key={`${wedge.side}-${dressed}`} className={classes.of('wedge', sideOf[wedge.side])}
+      return <g key={`${wedge.side}-${dressed}`} className={classes.of('wedge', sideLook[wedge.side])}
         style={{'--explode-x': `${dx}px`, '--explode-y': `${dy}px`}}>
         <g className={dressed === 'wall' ? 'side-wall' : 'side-face'}
           transform={`translate(${size / 2} ${size / 2 + lowering[dressed]})`}>

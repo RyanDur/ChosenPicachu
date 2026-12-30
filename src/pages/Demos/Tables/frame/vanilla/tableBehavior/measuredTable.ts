@@ -2,7 +2,7 @@ import {Maybe, maybe, not, some} from '@ryandur/sand';
 import {Measures} from '@components/DragSortableTable/model';
 import {ownSizes} from '@components/DragSortableTable/measuring';
 import {byName} from './byName';
-import {mountedTable} from './tableState';
+import {mountedTable} from './mountedTable';
 
 const widthOf = (controls: readonly Element[]): number =>
   controls.reduce((sum, control) => sum + ownSizes.width(control), 0);

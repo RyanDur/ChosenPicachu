@@ -5,7 +5,7 @@ import {AnnotatedListing, listingHeadings, PieceNote} from '../../../tutorial/An
 import {InkedLines} from '@components/samples/InkedLines';
 import {ResultNote} from '../../../Exhibit';
 import {barDepth} from '../../barDepth';
-import {sideOf} from '../../sides';
+import {sideLook} from '../../sideLook';
 import {handDrawnCandles, MadeUpBucket} from '../drawings';
 import {useBuckets, BucketButtons} from '../buckets';
 import {listingLines, listingNotes, ShapeCssListing, scriptInTenths} from '../listing';
@@ -34,7 +34,7 @@ const HtmlListing: FC = () => {
     </li>
     <li className="piece muted-rule-above">
       <pre className="snippet listing"><code><InkedLines label="HTML" lines={listingLines.plain([
-        `  <g class="candle ${sideOf[first.direction]}">`
+        `  <g class="candle ${sideLook[first.direction]}">`
       ])}/></code></pre>
       <PieceNote when="The side class changes when the candle changes direction.">A group for one bucket. It draws
         nothing itself. Its side class colors the body and its wall: buy-side, green, when the bucket closed at or
