@@ -99,6 +99,8 @@ export type PlayersLine = {readonly id: string; readonly words: string};
 
 type GameReference = {readonly id: string; readonly lichess: string};
 
+type ChallengeReference = {readonly id: string; readonly lichess: string};
+
 export type PlayersGame = StartedGame & {readonly player: string};
 
 export type ShownGame = {readonly id: string; readonly shown: () => readonly ChatLine[]};
@@ -179,9 +181,9 @@ export type PlayerSession = {
   readonly hearsChallenges: (
     asked: {readonly lichess: string}, tell: (news: ChallengeStreamNews) => void
   ) => () => void;
-  readonly acceptsChallenge: (reference: GameReference) => Result.Async<void, AnswerFailure>;
+  readonly acceptsChallenge: (reference: ChallengeReference) => Result.Async<void, AnswerFailure>;
   readonly declinesChallenge: (
-    reference: GameReference & {readonly reason?: DeclineReason}
+    reference: ChallengeReference & {readonly reason?: DeclineReason}
   ) => Result.Async<void, AnswerFailure>;
   readonly challengesAFriend: (
     terms: ChallengeTerms & {readonly lichess: string}, tell: (news: ChallengeNews) => void

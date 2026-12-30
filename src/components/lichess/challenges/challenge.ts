@@ -23,7 +23,7 @@ type NotSent = {readonly type: 'notSent'; readonly why: ChallengeFailure};
 
 export type ChallengeNews = Waiting | Accepted | Ended | NotSent;
 
-type ChallengeRequest = PlayerRequest & {
+type ChallengeAttemptRequest = PlayerRequest & {
   readonly friend: string;
   readonly isListed: boolean;
   readonly side: Side;
@@ -64,7 +64,7 @@ const notLookedUp: Partial<Record<HTTPError, ChallengeFailure>> = {
 const silenceInMilliseconds = 75_000;
 
 const send = (
-  {lichessRequests, lichess, token, friend, isListed, side, clock}: ChallengeRequest,
+  {lichessRequests, lichess, token, friend, isListed, side, clock}: ChallengeAttemptRequest,
   tell: (news: ChallengeNews) => void
 ): () => void => {
   const attempt = store<ChallengeAttempt, ChallengeAttemptChange>({slice: {initial, reduce}});

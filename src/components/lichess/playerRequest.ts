@@ -7,3 +7,5 @@ export type PlayerRequest = {
 };
 
 export type GameRequest = PlayerRequest & {readonly id: string};
+
+export type ChallengeRequest = PlayerRequest & {readonly id: string};
