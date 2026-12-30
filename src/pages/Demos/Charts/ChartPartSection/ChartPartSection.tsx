@@ -1,12 +1,12 @@
 import {FC, PropsWithChildren} from 'react';
 import {not} from '@ryandur/sand';
-import {useControls} from '../readerSettings/useControls';
+import {useControls} from '../../readerSettings/useControls';
 import {ChartDial} from './ChartDial';
-import {ExhibitRankContext} from '../Exhibit';
-import {PartsHead} from '../PartsLayout/PartsHead';
-import {PartsPanel} from '../PartsLayout/PartsPanel';
-import '../PartsLayout.css';
-import '../PartPage.css';
+import {ExhibitRankContext} from '../../Exhibit';
+import {PartsHead} from '../../PartsLayout/PartsHead';
+import {PartsPanel} from '../../PartsLayout/PartsPanel';
+import '../../PartsLayout.css';
+import '../../PartPage.css';
 
 const chartQuestion = 'The chart this tutorial builds';
 

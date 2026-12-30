@@ -1,4 +1,4 @@
-import {ChartKind, chartKinds} from '../chartKinds';
+import {ChartKind, chartKinds} from '../../chartKinds';
 
 const chartWords: Record<ChartKind, string> = {
   price: 'the price line',
