@@ -5,13 +5,13 @@ import {useChessGame} from '../game';
 import {useFollowedGame} from '../game/followedGame';
 import {gameSetUp} from '../gameSetUp';
 
-type ChatWithOpponent = Chat & {readonly opponent: string};
+type OpponentChat = Chat & {readonly opponent: string};
 
 type GameChatRead = {
   readonly canBeRead: boolean;
   readonly hasAField: boolean;
   readonly isFollowedInAnotherTab: boolean;
-  readonly whenItCanBeRead: (show: (chat: ChatWithOpponent) => ReactNode) => ReactNode;
+  readonly whenItCanBeRead: (show: (chat: OpponentChat) => ReactNode) => ReactNode;
 };
 
 export const useGameChat = (): GameChatRead => {

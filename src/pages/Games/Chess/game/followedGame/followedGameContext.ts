@@ -1,14 +1,15 @@
 import {createContext} from 'react';
+import {LagReason} from '@components/lichess';
 import {Chat, PositionNews} from '@components/lichess/followedGame';
-import {Refused, Unanswered, WhyBehind} from './following';
+import {AnswerStanding, GameRefusal} from './followedGameState';
 
 export type FollowedGame = {
   readonly isOnLichess: boolean;
   readonly position?: PositionNews;
   readonly chat?: Chat;
-  readonly unanswered: Unanswered;
-  readonly refused?: Refused;
-  readonly behind?: WhyBehind;
+  readonly unanswered: AnswerStanding;
+  readonly refused?: GameRefusal;
+  readonly behind?: LagReason;
   readonly isFollowedInAnotherTab: boolean;
 };
 

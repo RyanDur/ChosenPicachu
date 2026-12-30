@@ -5,9 +5,9 @@ import {GameNews} from '@components/lichess/followedGame';
 import {gameSetUp} from '../../gameSetUp';
 import {useKeptGames} from '../../keptGames';
 import {useBoardAsked} from '../../chessAddress';
-import {following} from './following';
-import {notSaid} from './notSaid';
-import {saying} from './saying';
+import {followedGameState} from './followedGameState';
+import {unsaidReasons} from './unsaidReasons';
+import {chatComposer} from './chatComposer';
 import {FollowedGame, FollowedGameContext} from './followedGameContext';
 import {ChatDraftContext} from './chatDraftContext';
 import {useWaitForLichess} from '../useWaitForLichess';
@@ -21,12 +21,12 @@ export const FollowedGameProvider: FC<PropsWithChildren> = ({children}) => {
     && typeOf(id).map(type => type === 'online').orElse(lichessGameId.isWrittenLikeOne(id));
   const follows = isOnLichess && has(player);
   const opponent = gameOn(id).mBind(gameSetUp.personAcross);
-  const [held, dispatch] = useReducer(following.reduce, following.initial);
-  const hears = (news: GameNews): void => dispatch(following.told({asked: {id, player}, news}));
+  const [held, dispatch] = useReducer(followedGameState.reduce, followedGameState.initial);
+  const hears = (news: GameNews): void => dispatch(followedGameState.told({asked: {id, player}, news}));
 
   const {
-    position, chat, saying: line, unanswered, refused, behind, isFollowedInAnotherTab
-  } = following.heardAbout(held, {id, player});
+    position, chat, composer, unanswered, refused, behind, isFollowedInAnotherTab
+  } = followedGameState.heardAbout(held, {id, player});
 
   const shown = useEffectEvent(() => maybe(chat).map(({lines}) => lines).orElse([]));
 
@@ -45,30 +45,30 @@ export const FollowedGameProvider: FC<PropsWithChildren> = ({children}) => {
     ({isOnLichess, position, chat, unanswered, refused, behind, isFollowedInAnotherTab}),
   [isOnLichess, position, chat, unanswered, refused, behind, isFollowedInAnotherTab]);
 
-  useWaitForLichess(saying.isWaitedFor(line) && not(has(behind)), () =>
-    dispatch(following.lineUnheard({asked: {id, player}})));
+  useWaitForLichess(chatComposer.isWaitedFor(composer) && not(has(behind)), () =>
+    dispatch(followedGameState.lineUnheard({asked: {id, player}})));
 
-  const sendWaits = saying.isOut(line);
+  const sendWaits = chatComposer.isOut(composer);
 
-  const words = line.typed.trim();
+  const words = composer.typed.trim();
 
   const canBeSent = not(sendWaits || words === '');
 
   const says = (): void => {
     if (not(canBeSent)) return;
-    const sent = saying.lineAfter(maybe(chat).orElse({lines: []}), words);
-    dispatch(following.lineSent({asked: {id, player}, line: sent}));
+    const sent = chatComposer.lineAfter(maybe(chat).orElse({lines: []}), words);
+    dispatch(followedGameState.lineSent({asked: {id, player}, line: sent}));
     saysInTheGame({id, words})
-      .onSuccess(() => dispatch(following.lineTaken({asked: {id, player}, line: sent})))
-      .onFailure(why => dispatch(following.lineNotTaken({asked: {id, player}, line: sent, why})));
+      .onSuccess(() => dispatch(followedGameState.lineTaken({asked: {id, player}, line: sent})))
+      .onFailure(why => dispatch(followedGameState.lineNotTaken({asked: {id, player}, line: sent, why})));
   };
 
   const chatDraft = {
-    typed: line.typed,
+    typed: composer.typed,
     sendWaits,
     canBeSent,
-    notSaid: saying.whyNot(line).map(notSaid.said).orElse(''),
-    types: (words: string) => dispatch(following.lineTyped({asked: {id, player}, typed: words})),
+    notSaid: chatComposer.whyNot(composer).map(unsaidReasons.said).orElse(''),
+    types: (words: string) => dispatch(followedGameState.lineTyped({asked: {id, player}, typed: words})),
     says
   };
   return <FollowedGameContext.Provider value={followedGame}>

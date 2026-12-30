@@ -1,8 +1,8 @@
-import {WhyNotSaid} from './saying';
+import {UnsaidReason} from './chatComposer';
 
 const signInChanged = 'Your sign-in changed before Lichess took your message. Send it again.';
 
-const reasons: Readonly<Record<WhyNotSaid, string>> = {
+const reasons: Readonly<Record<UnsaidReason, string>> = {
   unheard: 'Lichess may not have passed on your message. It leaves out one much like your last two.',
   silent: 'Lichess did not answer, so your message may not have been sent.',
   busy: 'Lichess is busy. Try again in a minute.',
@@ -11,6 +11,6 @@ const reasons: Readonly<Record<WhyNotSaid, string>> = {
   signInEnded: signInChanged
 };
 
-export const notSaid = {
-  said: (why: WhyNotSaid): string => reasons[why]
+export const unsaidReasons = {
+  said: (why: UnsaidReason): string => reasons[why]
 };

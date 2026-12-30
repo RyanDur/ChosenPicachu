@@ -1,6 +1,6 @@
 import {GameNews} from '@components/lichess/followedGame';
-import {following} from '../following';
-import {saying} from '../saying';
+import {followedGameState} from '../followedGameState';
+import {chatComposer} from '../chatComposer';
 
 const here = {id: 'Xe0KZgVJ', player: 'Ryan_D'};
 
@@ -13,7 +13,10 @@ const chat: GameNews = {type: 'chat', lines: [hi]};
 const position: GameNews = {type: 'position', side: 'white', opponent: {type: 'person', name: 'iris_mori'}, moves: []};
 
 const heard = (...news: readonly GameNews[]) =>
-  news.reduce((held, told) => following.reduce(held, following.told({asked: here, news: told})), following.initial);
+  news.reduce(
+    (held, told) => followedGameState.reduce(held, followedGameState.told({asked: here, news: told})),
+    followedGameState.initial
+  );
 
 describe('what is said in a followed game', () => {
   test('should be held with the game', () => {
@@ -49,7 +52,7 @@ describe('what is said in a followed game', () => {
   });
 
   test('should not be shown with another game', () => {
-    expect(following.heardAbout(heard(chat), elsewhere).chat).toBeUndefined();
+    expect(followedGameState.heardAbout(heard(chat), elsewhere).chat).toBeUndefined();
   });
 
   test('should go with the sign-in', () => {
@@ -58,44 +61,44 @@ describe('what is said in a followed game', () => {
 });
 
 describe('a line the player says in a followed game', () => {
-  const line = saying.lineAfter({lines: []}, 'good luck');
+  const line = chatComposer.lineAfter({lines: []}, 'good luck');
 
-  const sent = following.reduce(heard(chat), following.lineSent({asked: here, line}));
+  const sent = followedGameState.reduce(heard(chat), followedGameState.lineSent({asked: here, line}));
 
-  const answered = following.reduce(sent, following.lineTaken({asked: here, line}));
+  const answered = followedGameState.reduce(sent, followedGameState.lineTaken({asked: here, line}));
 
-  const isOut = (held: typeof sent): boolean => saying.isOut(held.saying);
+  const isOut = (held: typeof sent): boolean => chatComposer.isOut(held.composer);
 
   test('should be out until it is in the chat', () => {
-    const back = following.reduce(answered, following.told({asked: here, news: {type: 'chat', lines: [{by: 'player', text: 'good luck', orderLearned: 1}]}}));
+    const back = followedGameState.reduce(answered, followedGameState.told({asked: here, news: {type: 'chat', lines: [{by: 'player', text: 'good luck', orderLearned: 1}]}}));
 
     expect(isOut(answered)).toBe(true);
     expect(isOut(back)).toBe(false);
   });
 
   test('should say why Lichess did not take it', () => {
-    const refused = following.reduce(sent, following.lineNotTaken({asked: here, line, why: 'busy'}));
+    const refused = followedGameState.reduce(sent, followedGameState.lineNotTaken({asked: here, line, why: 'busy'}));
 
-    expect(saying.whyNot(refused.saying).orNull()).toBe('busy');
+    expect(chatComposer.whyNot(refused.composer).orNull()).toBe('busy');
   });
 
   test('should be unheard when the wait for it runs out', () => {
-    const unheard = following.reduce(answered, following.lineUnheard({asked: here}));
+    const unheard = followedGameState.reduce(answered, followedGameState.lineUnheard({asked: here}));
 
-    expect(saying.whyNot(unheard.saying).orNull()).toBe('unheard');
+    expect(chatComposer.whyNot(unheard.composer).orNull()).toBe('unheard');
   });
 
   test('should stay out when a move is played', () => {
-    expect(isOut(following.reduce(answered, following.told({asked: here, news: position})))).toBe(true);
+    expect(isOut(followedGameState.reduce(answered, followedGameState.told({asked: here, news: position})))).toBe(true);
   });
 
   test('should not be out in another game', () => {
-    expect(isOut(following.heardAbout(answered, elsewhere))).toBe(false);
+    expect(isOut(followedGameState.heardAbout(answered, elsewhere))).toBe(false);
   });
 
   test('should change nothing in the game opened since, when its answer comes late', () => {
-    const opened = following.reduce(sent, following.told({asked: elsewhere, news: position}));
+    const opened = followedGameState.reduce(sent, followedGameState.told({asked: elsewhere, news: position}));
 
-    expect(following.reduce(opened, following.lineNotTaken({asked: here, line, why: 'silent'}))).toBe(opened);
+    expect(followedGameState.reduce(opened, followedGameState.lineNotTaken({asked: here, line, why: 'silent'}))).toBe(opened);
   });
 });

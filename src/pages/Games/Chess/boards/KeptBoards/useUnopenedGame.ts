@@ -1,20 +1,20 @@
 import {ReactNode} from 'react';
 import {Maybe, maybe, nothing, some} from '@ryandur/sand';
 import {usePlayer} from '@components/lichess';
-import {Refused, Unanswered, useFollowedGame} from '../../game/followedGame';
+import {GameRefusal, AnswerStanding, useFollowedGame} from '../../game/followedGame';
 import {useKeptGames} from '../../keptGames';
 import {notKeptSaid} from './notKeptSaid';
 import {useBoardAsked} from '../../chessAddress';
 
 const unreadableSaid = 'That game could not be read.';
 
-const unansweredSaid: Readonly<Record<Unanswered, string>> = {
+const unansweredSaid: Readonly<Record<AnswerStanding, string>> = {
   asking: 'Asking Lichess for this game.',
   busy: 'Lichess is busy. Try again in a minute.',
   silent: 'Lichess did not answer, so this game is not open. Try again in a minute.'
 };
 
-const refusedSaid: Readonly<Record<Refused, string>> = {
+const refusedSaid: Readonly<Record<GameRefusal, string>> = {
   notFound: 'That game is not one of yours.',
   tooFast: 'That game is too fast to open here. You can open it on Lichess.',
   notStandard: 'That game is not standard chess from the usual start, so this page can’t open it.',
