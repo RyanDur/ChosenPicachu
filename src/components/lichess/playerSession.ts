@@ -1,14 +1,12 @@
-import {asyncFailure, asyncSuccess, has, maybe, Maybe, not, Result} from '@ryandur/sand';
+import {Maybe, Result} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {Clock} from '@components/chess/clock';
 import type {LichessBrowser} from './lichessBrowser';
-import {account, heldSignIn, SignInState, Permission, permissions, signInReturn, SignInReturn} from './signIn';
+import {heldSignIn, SignInState, Permission, permissions, signInReturn, SignInReturn} from './signIn';
 import {
   challenge, ChallengeNews, challengeAnswers, DeclineReason, AnswerFailure, ChallengeListNews, incomingChallenges
 } from './challenges';
-import {
-  followedChat, ChatReadFailure, gameStream, GameNews, ChatLine, gameChat, Names, NamedLine
-} from './followedGame';
+import {followedGameActs, FollowedGameActs} from './followedGame';
 import {
   FriendList, lichessFriends, FriendPresences, FriendListFailure, FollowFailure, PresenceFailure, lichessPlayers,
   RatedPlayers, SearchFailure
@@ -39,37 +37,11 @@ export type ChallengeTerms = {
   readonly clock?: Clock;
 };
 
-export type ShownGame = {readonly id: string; readonly shown: () => readonly ChatLine[]};
-
-export type WaitingChat = {readonly id: string; readonly opponent: string};
-
 type HeardIn = {readonly type: 'heardIn'; readonly tab: 'this' | 'another'};
 
 export type ChallengeStreamNews = ChallengeListNews | HeardIn;
 
-type ChatFollower = {
-  readonly tell: (news: GameNews) => void;
-  readonly id: string;
-  readonly leaving: AbortSignal;
-};
-
-const isLast = (news: GameNews): boolean => unions.caseOf(news, {
-  position: ({ending}): boolean => has(ending),
-  chat: (): boolean => false,
-  chatAskedFor: (): boolean => false,
-  chatWithheld: (): boolean => false,
-  fellBehind: (): boolean => false,
-  followedBy: (): boolean => false,
-  notFound: (): boolean => true,
-  tooFast: (): boolean => true,
-  notStandard: (): boolean => true,
-  unreadable: (): boolean => true,
-  signInEnded: (): boolean => true
-});
-
-export type PlayerActs = GameActs & {
-  readonly followsGame: (game: ShownGame, tell: (news: GameNews) => void) => () => void;
-  readonly readsWaitingChat: (chat: WaitingChat, tell: (news: GameNews) => void) => () => void;
+export type PlayerActs = GameActs & FollowedGameActs & {
   readonly hearsChallenges: (tell: (news: ChallengeStreamNews) => void) => () => void;
   readonly acceptsChallenge: (id: string) => Result.Async<void, AnswerFailure>;
   readonly declinesChallenge: (id: string, reason?: DeclineReason) => Result.Async<void, AnswerFailure>;
@@ -103,35 +75,7 @@ export const playerSession = (
   const rest = minuteOfRest();
   const lichessRequests = requests(rest);
   const held = heldSignIn(browser, hearsOfStorage, lichess);
-
   const access = playerAccess({held, locks: browser.navigator.locks});
-
-  const isChildAccount = (): Result.Async<boolean, ReadFailure | 'signedOut'> =>
-    access.reads<boolean, ReadFailure>(({token, isChildAccount: known}) => maybe(known).either(
-      answer => asyncSuccess<boolean, ReadFailure>(answer),
-      () => account.isChild({lichessRequests, lichess, token}).onSuccess(answer => {
-        held.learned({token, isChildAccount: answer});
-      })
-    ));
-
-  // Lichess leaves chat out of a child's game stream; its /chat answer does not check
-  const readsChat = (
-    {id, tell, leaving}: ChatFollower
-  ): Result.Async<readonly NamedLine[], ChatReadFailure | 'withheld'> => isChildAccount()
-    .onSuccess(isChild => {
-      if (not(isChild || leaving.aborted)) tell({type: 'chatAskedFor'});
-    })
-    .mBind(isChild => isChild
-      ? asyncFailure<ChatReadFailure | 'withheld', readonly NamedLine[]>('withheld')
-      : access.reads<readonly NamedLine[], ReadFailure>(({token}) =>
-        gameChat.read({lichessRequests, lichess, token, id, leaving})));
-
-  const readsChatOnce = ({id, tell, leaving}: ChatFollower, names: Names): void => followedChat({
-    reads: () => readsChat({id, tell, leaving}),
-    tell: ({lines, ...news}) => tell({type: 'chat', lines: gameChat.between(names, lines), ...news}),
-    withheld: () => tell({type: 'chatWithheld'}),
-    leaving
-  }).opened([]);
 
   return {
     subscribe: held.subscribe,
@@ -143,21 +87,7 @@ export const playerSession = (
     signsOutToLeave: held.signsOutToLeave,
     acts: {
       ...gameActs({access, crypto: browser.crypto, lichess, lichessRequests}),
-      followsGame: (shownGame, tell) => access.follows<GameNews>({
-        turnOf: () => `chess-game:${shownGame.id}`,
-        inTab: tab => tell({type: 'followedBy', tab}),
-        listens: ({token, name}, hears) => gameStream.listen({
-          ...shownGame, lichess, token, player: name, rest,
-          readsChat: leaving => readsChat({id: shownGame.id, tell: hears, leaving})
-        }, hears),
-        isLast,
-        tell
-      }),
-      readsWaitingChat: ({id, opponent}, tell) => access.who().map(({name}) => {
-        const leaving = new AbortController();
-        readsChatOnce({id, tell, leaving: leaving.signal}, {player: name, opponent});
-        return () => leaving.abort();
-      }).orElse(() => undefined),
+      ...followedGameActs({access, learned: held.learned, rest, lichess, lichessRequests}),
       hearsChallenges: tell => access.follows<ChallengeListNews>({
         turnOf: ({name}) => `chess-challenges:${name.toLowerCase()}`,
         inTab: tab => tell({type: 'heardIn', tab}),
