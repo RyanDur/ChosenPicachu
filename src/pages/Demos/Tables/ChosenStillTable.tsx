@@ -1,7 +1,7 @@
 import {FC, useMemo} from 'react';
 import {some} from '@ryandur/sand';
 import {useControls} from '../readerSettings/useControls';
-import {StillTableBuild} from './StillTableBuild';
+import {StillTableBuild} from './builds/StillTable/StillTableBuild';
 import {ReaderChoicesContext} from './frame';
 
 export const ChosenStillTable: FC = () => {

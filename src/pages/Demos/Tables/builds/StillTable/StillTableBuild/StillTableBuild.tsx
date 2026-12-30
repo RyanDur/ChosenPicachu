@@ -1,19 +1,20 @@
 import {FC} from 'react';
-import {useControls} from '../../readerSettings/useControls';
-import {numberSets, TableSnapshotContext, StillTable, useTableSnapshot} from '../builds/StillTable';
-import {marketRefusal} from '../builds';
-import {stillTableFrame} from '../builds/StillTable/vanilla';
-import {FrameHeardProvider, FrameSourceContext, PendingFrameGate, useReaderChoices} from '../frame';
-import {TableFrame} from '../frame/TableFrame';
+import {useControls} from '../../../../readerSettings/useControls';
+import {numberSets} from '../numberSets';
+import {StillTable} from '../StillTable';
+import {TableSnapshotContext} from '../tableSnapshotContext';
+import {useTableSnapshot} from '../useTableSnapshot';
+import {marketRefusal} from '../../marketRefusal';
+import {stillTableFrame} from '../vanilla';
+import {FrameHeardProvider, FrameSourceContext, PendingFrameGate, useReaderChoices} from '../../../frame';
+import {TableFrame} from '../../../frame/TableFrame';
 import {useMarketSnapshot} from './useMarketSnapshot';
-import {worldBuild} from '../world';
-import {NumberNote} from '../NumberNote';
-import {FrameNumberNote} from '../FrameNumberNote';
-import {pressedNumber} from '../pressedNumber';
-import {TableFigure} from '../TableFigure';
-import {WordsSaidContext} from '../wordsSaidContext';
+import {worldBuild} from '../../../world';
+import {NumberNote, WordsSaidContext, wordsSaid} from './NumberNote';
+import {FrameNumberNote} from './FrameNumberNote';
+import {pressedNumber} from '../../../pressedNumber';
+import {TableFigure} from '../../../TableFigure';
 import {usePressedNumber} from '../usePressedNumber';
-import {wordsSaid} from '../wordsSaid';
 
 const pressANumber = 'press a number to hear it as a screen reader says it';
 

@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {ResultNote} from '../../Exhibit';
+import {ResultNote} from '../../../../../Exhibit';
 import {useWordsSaid} from './useWordsSaid';
 
 export const NumberNote: FC = () =>

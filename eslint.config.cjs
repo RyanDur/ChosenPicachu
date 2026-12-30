@@ -250,7 +250,7 @@ const stateWithAReason = [
   // holds its popover, handed over by a callback ref
   'src/components/useShownOnApproach.ts',
   // the Tables tab shows this hook as the reader would first write it, before it teaches a reducer
-  'src/pages/Demos/Tables/StillTableBuild/useMarketSnapshot.ts',
+  'src/pages/Demos/Tables/builds/StillTable/StillTableBuild/useMarketSnapshot.ts',
   // the element reports whether its image loaded or failed
   'src/pages/Gallery/Image/Image.tsx',
   // unfinished typing: while the field is empty the player is between one amount and the next, and the clock already

@@ -2,7 +2,7 @@ import {KeyboardEvent, MouseEvent} from 'react';
 import {classes} from '@components';
 import {Measures, NumberName} from '@components/market';
 import {numberCells, Pressing, pressedNumber} from '../../pressedNumber';
-import {usePressedNumber} from '../../usePressedNumber';
+import {usePressedNumber} from './usePressedNumber';
 
 export const useNumberCells = () => {
   const {pressed, inTheAddress, press} = usePressedNumber();
