@@ -3,7 +3,6 @@ import {flushSync} from 'react-dom';
 import {useLocation} from 'react-router';
 import {not} from '@ryandur/sand';
 import {classes} from '@components';
-import {crossing} from '../../DragAndDrop';
 import {chartTravel} from './chartTravel';
 import {chartTravelChange} from './chartTravelChange';
 
@@ -82,7 +81,7 @@ export const useChartTravel = ({seats, charts, onMovedByKey, onCarried, onPlaced
     event.dataTransfer.dropEffect = 'move';
     chartTravel.heldAt(carry, charts).map(held => {
       const pointer = event.pageY;
-      const to = crossing.strayedTo(pointer, pointerYAtLastSeat, heldHeight / 3, held);
+      const to = chartTravel.strayedTo(pointer, pointerYAtLastSeat, heldHeight / 3, held);
       if (to === held || to < 0 || to >= seats) {
         return;
       }

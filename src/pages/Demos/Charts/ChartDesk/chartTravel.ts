@@ -60,6 +60,16 @@ const arranged = <Item>(items: readonly Item[], travel: ChartTravelState, charts
     return [...others.slice(0, to), items[from], ...others.slice(to)];
   }).orElse(items);
 
+const strayed = (pageY: number, startY: number, strayDistance: number, upward: boolean): boolean =>
+  upward
+    ? pageY < startY - strayDistance
+    : pageY > startY + strayDistance;
+
+const strayedTo = (pageY: number, startY: number, strayDistance: number, at: number): number =>
+  strayed(pageY, startY, strayDistance, false) ? at + 1
+    : strayed(pageY, startY, strayDistance, true) ? at - 1
+      : at;
+
 const reduce = reducers.from<ChartTravelState, ChartTravelChange>({
   armed: (travel, {at}): ChartTravelState => ({...travel, armed: some(at)}),
   disarmed: (travel): ChartTravelState => ({...travel, armed: nothing()}),
@@ -97,6 +107,9 @@ type ChartTravelModule = {
   heldAt: (travel: ChartTravelState, charts: string) => Maybe<number>;
   isLanding: (travel: ChartTravelState, charts: string) => boolean;
   inMotion: (travel: ChartTravelState, charts: string) => boolean;
+  strayedTo: (pageY: number, startY: number, strayDistance: number, at: number) => number;
 };
 
-export const chartTravel: ChartTravelModule = {initial, reduce, arranged, liftedFrom, heldAt, isLanding, inMotion};
+export const chartTravel: ChartTravelModule = {
+  initial, reduce, arranged, liftedFrom, heldAt, isLanding, inMotion, strayedTo
+};
