@@ -1,7 +1,7 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
-import {PageBuiltAheadOfTime} from '@__test_support/PageBuiltAheadOfTime';
+import {PrerenderedPage} from '@__test_support/PrerenderedPage';
 import {repository} from '@navigation';
 import {demosAt} from '@pages/Demos/__test_support';
 import {partsPanel} from '@pages/Demos/PartsLayout/PartsPanel/__test_support/partsPanel';
@@ -156,7 +156,7 @@ describe('the grip that takes the keys', () => {
 
   test('should not take the keys or the pointer before the page’s script runs', async () => {
     render(<TestApp at={demosAt(keyboardReorderAt)}>
-      <PageBuiltAheadOfTime><KeyboardReorderExhibit/></PageBuiltAheadOfTime>
+      <PrerenderedPage><KeyboardReorderExhibit/></PrerenderedPage>
     </TestApp>);
 
     expect(await keyboardReorderExhibit.grip('A')).toBeDisabled();

@@ -3,8 +3,8 @@ import {Paths} from '@navigation';
 import {environment} from '@transport';
 import {appAddress} from '@__test_support/address';
 import {FreshBrowser} from '@__test_support/freshBrowser';
-import {pageAheadOfTime} from '@__test_support/pageAheadOfTime';
-import {PageBuiltAheadOfTime} from '@__test_support/PageBuiltAheadOfTime';
+import {pageTakeover} from '@__test_support/pageTakeover';
+import {PrerenderedPage} from '@__test_support/PrerenderedPage';
 import {TestApp} from '@__test_support/TestApp';
 import {banners} from '@banners/Banners/__test_support/banners';
 import {followedPlayers, lichessGame, listedGames} from '@components/lichess/__test_support';
@@ -77,10 +77,10 @@ describe('the players someone follows on Lichess', () => {
   test('should be asked for once when their tab is opened by its link', async () => {
     const list = followedPlayers.areHeld();
     render(<TestApp at={friends.address} page={browserOf(both).tab()}>
-      <PageBuiltAheadOfTime><Room/></PageBuiltAheadOfTime>
+      <PrerenderedPage><Room/></PrerenderedPage>
     </TestApp>);
 
-    await pageAheadOfTime.isTakenOver();
+    await pageTakeover.happens();
 
     const first = await list.next();
     expect(first.isDropped()).toBe(false);
@@ -103,10 +103,10 @@ describe('the players someone follows on Lichess', () => {
     const asked = listedGames.areAt(lichess, {});
     followedPlayers.areAt([followedPlayers.someone('marco_egret')]);
     render(<TestApp at={friends.address} page={browserOf(both).tab()}>
-      <PageBuiltAheadOfTime><Room/></PageBuiltAheadOfTime>
+      <PrerenderedPage><Room/></PrerenderedPage>
     </TestApp>);
 
-    await pageAheadOfTime.isTakenOver();
+    await pageTakeover.happens();
 
     await waitFor(async () => expect(await friends.lastPlayed('marco_egret')).toBe('never with you'));
     expect(asked.map(({path}) => path)).not.toContain('/api/account/playing');

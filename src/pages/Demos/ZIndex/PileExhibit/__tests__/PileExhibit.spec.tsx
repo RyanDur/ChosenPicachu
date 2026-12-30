@@ -1,7 +1,7 @@
 import {render, waitFor} from '@testing-library/react';
 import {appAddress} from '@__test_support/address';
-import {pageAheadOfTime} from '@__test_support/pageAheadOfTime';
-import {PageBuiltAheadOfTime} from '@__test_support/PageBuiltAheadOfTime';
+import {pageTakeover} from '@__test_support/pageTakeover';
+import {PrerenderedPage} from '@__test_support/PrerenderedPage';
 import {TestApp} from '@__test_support/TestApp';
 import {demosPage, demosAt} from '@pages/Demos/__test_support';
 import {demoTabs} from '@pages/Demos/DemoTabs/__test_support/demoTabs';
@@ -124,14 +124,14 @@ describe('the lines of the tab’s pile', () => {
   });
 
   test('should not move before the page’s script runs', async () => {
-    render(<TestApp at="/?demos-pile=overlap"><PageBuiltAheadOfTime><PileExhibit/></PageBuiltAheadOfTime></TestApp>);
+    render(<TestApp at="/?demos-pile=overlap"><PrerenderedPage><PileExhibit/></PrerenderedPage></TestApp>);
 
     expect(await pileExhibit.arrow('Third', 'up')).toBeDisabled();
   });
 
   test('should move once the page’s script runs', async () => {
-    render(<TestApp at="/?demos-pile=overlap"><PageBuiltAheadOfTime><PileExhibit/></PageBuiltAheadOfTime></TestApp>);
-    await pageAheadOfTime.isTakenOver();
+    render(<TestApp at="/?demos-pile=overlap"><PrerenderedPage><PileExhibit/></PrerenderedPage></TestApp>);
+    await pageTakeover.happens();
 
     await pileExhibit.movesTheLineOf('Third', 'up');
 
