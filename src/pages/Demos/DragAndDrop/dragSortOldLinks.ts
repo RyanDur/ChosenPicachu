@@ -27,7 +27,7 @@ const dragSourceFadingFor: Record<schema.Output<typeof retiredOrigin>, DragSourc
 
 const pageTop = (pathname: string): Path => ({pathname, search: '', hash: ''});
 
-const partsThatTookThem = new Map<string, string>([
+const successorParts = new Map<string, string>([
   ['#native-keyboard-story', dragSortBook.keyboardReorderPart.address],
   ['#step-held-in-state', dragSortBook.reorderTimingPart.address]
 ]);
@@ -65,7 +65,7 @@ const dropReorderPath = (decoded: DecodedChoices): Path => ({
 const lazyDropReorderPath = (decoded: DecodedChoices): Maybe<Path> =>
   decoded[key] === lazy ? some(dropReorderPath(decoded)) : nothing();
 
-const jumpingThereIfStatic = (decoded: DecodedChoices): Maybe<Path> =>
+const staticMotionPath = (decoded: DecodedChoices): Maybe<Path> =>
   staticWasChosen(decoded) ? some(jumpingThere) : nothing();
 
 const dragSourceWith = (fading: DragSourceFading): Path => ({
@@ -77,12 +77,12 @@ const dragSourceWith = (fading: DragSourceFading): Path => ({
 const dragSourceAsSaved = (decoded: DecodedChoices): Maybe<Path> =>
   maybe(retiredOrigin.decode(decoded[originKey])).map(origin => dragSourceWith(dragSourceFadingFor[origin]));
 
-const partThatTookIt = (hash: string): Maybe<Path> => maybe(partsThatTookThem.get(hash)).map(pageTop);
+const successorPath = (hash: string): Maybe<Path> => maybe(successorParts.get(hash)).map(pageTop);
 
 const namesPlaceStillHere = (hash: string): boolean => hash === `#${draggableItemHeadingId}`;
 
 const dialDestination = (decoded: DecodedChoices): Maybe<Path> =>
-  lazyDropReorderPath(decoded).or(() => jumpingThereIfStatic(decoded)).or(() => dragSourceAsSaved(decoded));
+  lazyDropReorderPath(decoded).or(() => staticMotionPath(decoded)).or(() => dragSourceAsSaved(decoded));
 
 const partPathWithDials = (part: Path, decoded: DecodedChoices): Path =>
   dialDestination(decoded).map(dialPath => dialPath.pathname === part.pathname ? dialPath : part).orElse(part);
@@ -94,7 +94,7 @@ export const dragSortOldLinks: OldLinks = {
   movedFrom: (pathname, decoded, hash) => {
     if (pathname !== dragSortBook.draggableItemPart.address) return nothing();
     if (namesPlaceStillHere(hash)) return nothing();
-    return partThatTookIt(hash)
+    return successorPath(hash)
       .map(part => partPathWithDials(part, decoded))
       .or(() => dialDestination(decoded))
       .or(() => tabTopFor(hash));

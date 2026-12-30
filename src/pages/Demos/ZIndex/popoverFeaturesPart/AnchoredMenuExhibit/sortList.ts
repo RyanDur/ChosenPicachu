@@ -31,7 +31,7 @@ const watches = (page: PageParts, Watcher: typeof IntersectionObserver, list: HT
   list.addEventListener('toggle', stops, {signal: watching.signal});
 };
 
-const closesOnceItsButtonLeaves = (page: PageParts, {currentTarget: button}: MouseEvent<HTMLButtonElement>): void => {
+const closesOnButtonExit = (page: PageParts, {currentTarget: button}: MouseEvent<HTMLButtonElement>): void => {
   maybe(page.IntersectionObserver).map(Watcher => maybe(button.popoverTargetElement)
     .mBind(list => list instanceof HTMLElement ? some(list) : nothing())
     .map(list => list.addEventListener('toggle', ({newState}) => {
@@ -40,5 +40,5 @@ const closesOnceItsButtonLeaves = (page: PageParts, {currentTarget: button}: Mou
 };
 
 export const sortList = (page: PageParts) => ({
-  closesOnceItsButtonLeaves: (event: MouseEvent<HTMLButtonElement>): void => closesOnceItsButtonLeaves(page, event)
+  closesOnButtonExit: (event: MouseEvent<HTMLButtonElement>): void => closesOnButtonExit(page, event)
 });

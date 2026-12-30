@@ -12,11 +12,11 @@ import {scrollPlace} from './scrollPlace';
 export const PlaceRestoration: FC = () => {
   const {key} = useLocation();
   const [arrivedAt] = useState(key);
-  const isWhereTheyArrived = key === arrivedAt;
+  const isArrivalPlace = key === arrivedAt;
   const page = usePage();
   const paints = usePagePaints();
   useEffect(() => {
-    if (not(isWhereTheyArrived)) return;
+    if (not(isArrivalPlace)) return;
     const over = new AbortController();
     const routerTakesOver = (): void => {
       page.history.scrollRestoration = 'manual';
@@ -36,6 +36,6 @@ export const PlaceRestoration: FC = () => {
       page.removeEventListener('load', inTwoFrames);
       routerTakesOver();
     };
-  }, [isWhereTheyArrived, page, paints]);
+  }, [isArrivalPlace, page, paints]);
   return <ScrollRestoration getKey={scrollPlace.named}/>;
 };

@@ -46,7 +46,7 @@ export const ChessBoard: FC = () => {
     </p>
     {squares.inOrder.map(square => {
       const squareReading = reading.on(square);
-      const asksWhatItBecomes = takesPress && squareReading.promotes();
+      const asksForPromotion = takesPress && squareReading.promotes();
       const slide = pieceSlide(squareReading.cameFrom(), square);
       const focus = focusOnBoard.on(square);
       return <button type="button" key={focus.focusKey()} autoFocus={focus.takesFocus()}
@@ -54,8 +54,8 @@ export const ChessBoard: FC = () => {
           square === played.picked ? 'picked-ringed' : '', offerLook[squareReading.offer()],
           squareReading.isInCheck() ? 'king-in-check check-ringed' : '')}
         tabIndex={square === place ? 0 : -1} aria-label={squareReading.named()} aria-disabled={not(mayMove)}
-        commandfor={asksWhatItBecomes ? promotionId : undefined}
-        command={asksWhatItBecomes ? 'show-modal' : undefined}
+        commandfor={asksForPromotion ? promotionId : undefined}
+        command={asksForPromotion ? 'show-modal' : undefined}
         onFocus={() => placeMoved(square)} onClick={event => {
           dispatch(takesPress ? game.pressed({square}) : game.placeMoved({to: square}));
           event.currentTarget.focus();

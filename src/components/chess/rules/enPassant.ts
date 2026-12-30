@@ -15,8 +15,8 @@ const openTo = (placed: Placement, moves: readonly Move[], from: Square): Maybe<
   maybe(moves[moves.length - 1])
     .mBind(last => squarePassedOver(placed, last)
       .mBind(passedOver => {
-        const asIfItMovedOne = placement.moved(placed, {from: last.to, to: passedOver});
-        const takes = placement.isPawn(placed, from) && reach.of(asIfItMovedOne, from).includes(passedOver);
+        const oneStepPlacement = placement.moved(placed, {from: last.to, to: passedOver});
+        const takes = placement.isPawn(placed, from) && reach.of(oneStepPlacement, from).includes(passedOver);
         return maybe(takes ? passedOver : undefined);
       }));
 

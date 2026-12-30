@@ -84,14 +84,14 @@ export const FriendsProvider: FC<PropsWithChildren> = ({children}) => {
       .onFailure(why => hears(friendBook.notListed({why: missingFriendsReasons[why]})));
   });
 
-  const asksWhoIsAround = useEffectEvent((leaving: AbortSignal): void => {
+  const asksForPresence = useEffectEvent((leaving: AbortSignal): void => {
     const hears = heardBefore(leaving);
     seesFriends(yetToSee, leaving)
       .onSuccess(now => hears(friendBook.seen({names: yetToSee, now})))
       .onFailure(why => hears(friendBook.notSeen({why})));
   });
 
-  const asksWhenTheyPlayed = useEffectEvent((leaving: AbortSignal): void => {
+  const asksForLastGame = useEffectEvent((leaving: AbortSignal): void => {
     const hears = heardBefore(leaving);
     lastPlayedWith(next, leaving)
       .onSuccess(played => hears(friendBook.heard({friend: next, lastPlayed: played
@@ -147,9 +147,9 @@ export const FriendsProvider: FC<PropsWithChildren> = ({children}) => {
     ? () => dispatch(friendBook.told(friendBook.tabLeft(), player))
     : undefined, [player, mayAsk]);
   useEffect(() => has(term) ? stoppableRequest.untilLeaving(asksLichessFor) : undefined, [player, term]);
-  useEffect(() => has(namesToSee) ? stoppableRequest.untilLeaving(asksWhoIsAround) : undefined, [player, namesToSee]);
+  useEffect(() => has(namesToSee) ? stoppableRequest.untilLeaving(asksForPresence) : undefined, [player, namesToSee]);
   useEffect(() => has(namesToRate) ? stoppableRequest.untilLeaving(asksForRatings) : undefined, [player, namesToRate]);
-  useEffect(() => has(next) ? stoppableRequest.untilLeaving(asksWhenTheyPlayed) : undefined, [player, next]);
+  useEffect(() => has(next) ? stoppableRequest.untilLeaving(asksForLastGame) : undefined, [player, next]);
   useEffect(() => {
     if (known.timesFollowed > 0) clearsSearch();
   }, [known.timesFollowed]);

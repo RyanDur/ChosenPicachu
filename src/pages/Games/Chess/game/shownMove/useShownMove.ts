@@ -20,7 +20,7 @@ type ShownMove = {
 
 export type MoveJump = (move: number) => void;
 
-const millisecondsUntilStill = 200;
+const stillnessMilliseconds = 200;
 
 const replacing = {replace: true};
 
@@ -71,7 +71,7 @@ export const useShownMove = ({moves, lastHappening}: Game, ended: boolean): Show
   });
 
   useEffect(() => {
-    const still = unwritten && idle ? setTimeout(() => writeMove(), millisecondsUntilStill) : undefined;
+    const still = unwritten && idle ? setTimeout(() => writeMove(), stillnessMilliseconds) : undefined;
     return () => clearTimeout(still);
   }, [at, unwritten, idle, key]);
 

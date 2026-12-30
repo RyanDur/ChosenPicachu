@@ -7,9 +7,9 @@ type Outdated = {readonly type: 'outdated'};
 type Heard = {readonly type: 'heard'; readonly line: NamedLine};
 type Answered = {readonly type: 'answered'; readonly lines: readonly NamedLine[]};
 type Refused = {readonly type: 'refused'; readonly missing?: MissingLinesReason};
-type KeptWhileWaiting = {readonly type: 'keptWhileWaiting'; readonly lines: readonly LearnedLine[]};
+type ShownLinesKept = {readonly type: 'shownLinesKept'; readonly lines: readonly LearnedLine[]};
 
-export type ChatChange = Asked | Outdated | Heard | Answered | Refused | KeptWhileWaiting;
+export type ChatChange = Asked | Outdated | Heard | Answered | Refused | ShownLinesKept;
 
 const change = actions.creatorsOf<ChatChange>();
 
@@ -19,5 +19,5 @@ export const chatChange = {
   heard: change('heard'),
   answered: change('answered'),
   refused: change('refused'),
-  keptWhileWaiting: change('keptWhileWaiting')
+  shownLinesKept: change('shownLinesKept')
 };

@@ -20,7 +20,7 @@ type LichessNeeds = {
 
 type PlayerProviderProps = PropsWithChildren<{readonly needs: LichessNeeds}>;
 
-const signedInOnceSettled = (signInState: SignInState): Maybe<boolean> => unions.someCaseOf(signInState, {
+const settledSignedIn = (signInState: SignInState): Maybe<boolean> => unions.someCaseOf(signInState, {
   signedIn: (): boolean => true, signedOut: (): boolean => false, justSignedOut: (): boolean => false
 });
 
@@ -34,7 +34,7 @@ export const PlayerProvider: FC<PlayerProviderProps> = ({needs, children}) => {
   useEffect(() => session.onSignInEnded(() => signInEnded()), [session]);
 
   const tripFailed = (failure: TripFailure): void => {
-    signedInOnceSettled(session.now()).map(isSignedIn => needs.onTripFailed({...failure, isSignedIn}));
+    settledSignedIn(session.now()).map(isSignedIn => needs.onTripFailed({...failure, isSignedIn}));
   };
 
   const comeBack = useEffectEvent(() => {
@@ -70,7 +70,7 @@ export const PlayerProvider: FC<PlayerProviderProps> = ({needs, children}) => {
     declinesDraw: id => session.declinesDraw({id, lichess}),
     saysInGame: line => session.saysInGame({...line, lichess}),
     followsGame: (game, tell) => session.followsGame({...game, lichess}, tell),
-    readsChatWhileWaiting: (chat, tell) => session.readsChatWhileWaiting({...chat, lichess}, tell),
+    readsWaitingChat: (chat, tell) => session.readsWaitingChat({...chat, lichess}, tell),
     hearsChallenges: tell => session.hearsChallenges({lichess}, tell),
     acceptsChallenge: id => session.acceptsChallenge({id, lichess}),
     declinesChallenge: (id, reason) => session.declinesChallenge({id, lichess, reason}),

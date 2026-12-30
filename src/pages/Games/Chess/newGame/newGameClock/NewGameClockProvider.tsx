@@ -38,7 +38,7 @@ export const NewGameClockProvider: FC<PropsWithChildren> = ({children}) => {
       unit: chosen['games-unit'], typed, timeShown: chosen['games-time']
     })),
     emptiesTime: () => dispatch(amountsDraft.timeEmptied()),
-    typesWhatIsAdded: typed => dispatch(amountsDraft.addedTyped({typed})),
+    typesAddedTime: typed => dispatch(amountsDraft.addedTyped({typed})),
     leavesField: () => {
       dispatch(amountsDraft.fieldLeft());
       writes();

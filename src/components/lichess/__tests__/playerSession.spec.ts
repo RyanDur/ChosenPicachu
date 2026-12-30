@@ -332,7 +332,7 @@ describe('the chat of a game another tab follows', () => {
     const session = tabPlayerSession({...browser.tab(), navigator: {locks: heldLocks().locks}});
     const tell = (heard: GameNews): void => void news.push(heard);
     const stopsFollowing = session.followsGame({lichess, id: 'Xe0KZgVJ', shown: () => []}, tell);
-    const stopsReading = session.readsChatWhileWaiting({lichess, id: 'Xe0KZgVJ', opponent: 'iris_mori'}, tell);
+    const stopsReading = session.readsWaitingChat({lichess, id: 'Xe0KZgVJ', opponent: 'iris_mori'}, tell);
     const stops = (): void => {
       stopsReading();
       stopsFollowing();

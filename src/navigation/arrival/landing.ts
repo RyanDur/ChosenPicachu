@@ -1,5 +1,5 @@
 const framesHeldStill = 2;
-const framesBeforeLandingAnyway = 120;
+const landingFrameLimit = 120;
 const targetSearchMilliseconds = 3000;
 
 // a fold's ::details-content opens a few frames after its open attribute and grows the page under a target that
@@ -19,7 +19,7 @@ const unmoved = (now: TargetSighting, last?: TargetSighting): boolean =>
 
 const watched = (watch: Watch, now: TargetSighting): Watch | 'land' => {
   const held = now.visible && unmoved(now, watch.last) ? watch.held + 1 : 0;
-  return held >= framesHeldStill || watch.waited >= framesBeforeLandingAnyway
+  return held >= framesHeldStill || watch.waited >= landingFrameLimit
     ? 'land'
     : {...watch, last: now, held, waited: watch.waited + 1};
 };

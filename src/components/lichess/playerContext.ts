@@ -30,7 +30,7 @@ export type LichessPlayer = {
   readonly declinesDraw: (id: string) => Result.Async<void, GameActionFailure>;
   readonly saysInGame: (line: PlayersLine) => Result.Async<void, GameActionFailure>;
   readonly followsGame: (game: ShownGame, tell: (news: GameNews) => void) => () => void;
-  readonly readsChatWhileWaiting: (chat: WaitingChat, tell: (news: GameNews) => void) => () => void;
+  readonly readsWaitingChat: (chat: WaitingChat, tell: (news: GameNews) => void) => () => void;
   readonly hearsChallenges: (tell: (news: ChallengeStreamNews) => void) => () => void;
   readonly acceptsChallenge: (id: string) => Result.Async<void, AnswerFailure>;
   readonly declinesChallenge: (id: string, reason?: DeclineReason) => Result.Async<void, AnswerFailure>;
@@ -65,7 +65,7 @@ export const PlayerContext = createContext<LichessPlayer>({
   declinesDraw: () => asyncFailure('signedOut'),
   saysInGame: () => asyncFailure('signedOut'),
   followsGame: () => () => undefined,
-  readsChatWhileWaiting: () => () => undefined,
+  readsWaitingChat: () => () => undefined,
   hearsChallenges: () => () => undefined,
   acceptsChallenge: () => asyncFailure('signedOut'),
   declinesChallenge: () => asyncFailure('signedOut'),

@@ -15,7 +15,7 @@ import {useWaitForLichess} from '../useWaitForLichess';
 export const FollowedGameProvider: FC<PropsWithChildren> = ({children}) => {
   const id = useBoardId();
   const {gameOn, typeOf, isAnothers} = useKeptGames();
-  const {signedInAs, followsGame, readsChatWhileWaiting, saysInGame} = usePlayer();
+  const {signedInAs, followsGame, readsWaitingChat, saysInGame} = usePlayer();
   const player = signedInAs().orElse(undefined);
   const isOnLichess = not(isAnothers(id))
     && typeOf(id).map(type => type === 'online').orElse(lichessGameId.isWrittenLikeOne(id));
@@ -34,12 +34,11 @@ export const FollowedGameProvider: FC<PropsWithChildren> = ({children}) => {
 
   useEffect(() => follows ? startsFollowing() : undefined, [id, player, follows]);
 
-  const opponentWhileWaiting = isFollowedInAnotherTab ? opponent.orElse('') : '';
+  const chatOpponent = isFollowedInAnotherTab ? opponent.orElse('') : '';
 
-  const readsChat = useEffectEvent((name: string) => readsChatWhileWaiting({id, opponent: name}, hears));
+  const readsChat = useEffectEvent((name: string) => readsWaitingChat({id, opponent: name}, hears));
 
-  useEffect(() => has(opponentWhileWaiting) ? readsChat(opponentWhileWaiting) : undefined,
-    [id, player, opponentWhileWaiting]);
+  useEffect(() => has(chatOpponent) ? readsChat(chatOpponent) : undefined, [id, player, chatOpponent]);
 
   const followedGame = useMemo((): FollowedGame =>
     ({isOnLichess, position, chat, unanswered, refused, behind, isFollowedInAnotherTab}),

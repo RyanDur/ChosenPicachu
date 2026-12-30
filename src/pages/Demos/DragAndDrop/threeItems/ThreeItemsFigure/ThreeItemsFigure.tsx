@@ -21,7 +21,7 @@ export const ThreeItemsFigure: FC = () => {
   const {items: {order, sent, slideStarts}, dispatch} = useThreeItems();
   const behavior = useThreeItemsBehavior();
   const paints = usePagePaints();
-  const letInWhileMakingRoom = (event: DragEvent<HTMLElement>): void => {
+  const allowsDrop = (event: DragEvent<HTMLElement>): void => {
     if (behaviorTraits[behavior].makesRoom) event.preventDefault();
   };
   const isLeftBehind = (letter: string): boolean =>
@@ -36,7 +36,7 @@ export const ThreeItemsFigure: FC = () => {
         if (not(relatedTarget instanceof Node && currentTarget.contains(relatedTarget))) {
           dispatch(threeItems.leftList);
         }
-      }} onDragEnter={letInWhileMakingRoom} onDragOver={letInWhileMakingRoom} onDrop={event => {
+      }} onDragEnter={allowsDrop} onDragOver={allowsDrop} onDrop={event => {
         if (behaviorTraits[behavior].makesRoom && event.target === event.currentTarget) {
           event.preventDefault();
           dispatch(threeItems.dropped({on: 'the list', carried: nothing()}));

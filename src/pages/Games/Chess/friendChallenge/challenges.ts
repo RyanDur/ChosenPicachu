@@ -62,12 +62,12 @@ const heardOf = (sent: ChallengeState, news: ChallengeNews): ChallengeState => u
   heard: ({friend}): ChallengeState => ({type: 'heard', friend, news, isAskedAgain: false})
 });
 
-const unlessAccepted = (sent: ChallengeState): ChallengeState => unions.someCaseOf(sent, {
+const acceptedOrReady = (sent: ChallengeState): ChallengeState => unions.someCaseOf(sent, {
   heard: (heard): ChallengeState =>
     unions.someCaseOf(heard.news, {accepted: (): ChallengeState => heard}).orElse({type: 'ready'})
 }).orElse({type: 'ready'});
 
-const unlessOver = (sent: ChallengeState): ChallengeState => unions.someCaseOf(sent, {
+const liveOrReady = (sent: ChallengeState): ChallengeState => unions.someCaseOf(sent, {
   asking: (asking): ChallengeState => asking,
   heard: (heard): ChallengeState => unions.someCaseOf(heard.news, {
     waiting: (): ChallengeState => heard,
@@ -86,8 +86,8 @@ const reduce = reducers.from<Challenge, ChallengeChange>({
   unlistedFriendChosen: (challenge, {friend}): Challenge =>
     ({...challenge, turnedBack: some<NameRejection>({type: 'notInList', friend})}),
   otherGameChosen: (challenge): Challenge =>
-    ({...challenge, turnedBack: nothing(), sent: unlessAccepted(challenge.sent), letsGo: unconnected}),
-  friendChosen: (challenge): Challenge => ({...challenge, turnedBack: nothing(), sent: unlessOver(challenge.sent)}),
+    ({...challenge, turnedBack: nothing(), sent: acceptedOrReady(challenge.sent), letsGo: unconnected}),
+  friendChosen: (challenge): Challenge => ({...challenge, turnedBack: nothing(), sent: liveOrReady(challenge.sent)}),
   playerChanged: (_, {player}): Challenge => initial(player)
 });
 

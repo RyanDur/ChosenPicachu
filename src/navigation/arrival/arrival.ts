@@ -38,7 +38,7 @@ const landedOn = (target: Element): void => {
 
 const readerMoves = ['pointerdown', 'wheel', 'touchmove', 'keydown'] as const;
 
-const landOnceItHoldsStill = (page: Page, id: string): (() => void) => {
+const landAfterSettling = (page: Page, id: string): (() => void) => {
   const frameRequest = store<number, number>({slice: {initial: 0, reduce: (_, request) => request}});
   const readerMoved = new AbortController();
   const stop = (): void => {
@@ -68,8 +68,8 @@ const landOnceItHoldsStill = (page: Page, id: string): (() => void) => {
 
 const nothingToStop = (): void => undefined;
 
-const landWhereAsked = (page: Page, hash: string): (() => void) =>
-  maybe(hash.slice(1), notEmpty).map(id => landOnceItHoldsStill(page, id)).orElse(nothingToStop);
+const landOnFragment = (page: Page, hash: string): (() => void) =>
+  maybe(hash.slice(1), notEmpty).map(id => landAfterSettling(page, id)).orElse(nothingToStop);
 
 type FollowedLocation = {readonly key: string; readonly stopLanding: () => void};
 
@@ -90,9 +90,9 @@ const following = (page: Page, drawings: Drawings) => (router: DataRouter): (() 
     if (not(settledAt(location)) || location.key === followed.state.key) return;
     const opening = empty(followed.state.key);
     followed.state.stopLanding();
-    const landsWhereAsked = opening || router.state.historyAction !== NavigationType.Pop;
+    const followsFragment = opening || router.state.historyAction !== NavigationType.Pop;
     followed.dispatch(followedTo(location.key,
-      landsWhereAsked ? landWhereAsked(page, location.hash) : nothingToStop));
+      followsFragment ? landOnFragment(page, location.hash) : nothingToStop));
   };
   const routerMoved = ({initialized, location, navigation}: RouterState): void => {
     if (navigation.state !== 'idle') followed.state.stopLanding();
