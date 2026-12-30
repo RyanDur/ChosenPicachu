@@ -39,7 +39,7 @@ export type FollowAttempt =
   | {readonly type: 'followed'; readonly name: string}
   | {readonly type: 'notAdded'; readonly name: string; readonly why: UnaddedReason};
 
-export type FriendsQuestion = 'whoIsOnline' | 'ratings' | 'lastPlayed';
+export type FriendsQuestion = 'presence' | 'ratings' | 'lastPlayed';
 
 type SearchField = {readonly visit: string; readonly unwritten?: string; readonly writing?: string};
 
@@ -47,13 +47,13 @@ export type FriendBook = {
   readonly player?: string;
   readonly listing: Listing;
   readonly lastPlayed: ReadonlyMap<string, LastGame>;
-  readonly whyStopped: Maybe<StopReason>;
+  readonly stopReason: Maybe<StopReason>;
   readonly seen: ReadonlyMap<string, FriendStatus>;
-  readonly whyNotSeen: Maybe<PresenceFailure>;
+  readonly presenceFailure: Maybe<PresenceFailure>;
   readonly unanswered: readonly FriendsQuestion[];
   readonly finding: Maybe<Finding>;
   readonly rated: RatedPlayers;
-  readonly whyNotRated: Maybe<SearchFailure>;
+  readonly ratingFailure: Maybe<SearchFailure>;
   readonly following: FollowAttempt;
   readonly timesFollowed: number;
   readonly searchField: SearchField;
@@ -87,16 +87,16 @@ const nobody: FriendList = {friends: [], isWhole: false};
 const newest = ({unanswered}: FriendBook, question: FriendsQuestion): readonly FriendsQuestion[] =>
   [...unanswered.filter(asked => asked !== question), question];
 
-const nobodySeen = (): Pick<FriendBook, 'seen' | 'whyNotSeen'> => ({seen: new Map(), whyNotSeen: nothing()});
+const nobodySeen = (): Pick<FriendBook, 'seen' | 'presenceFailure'> => ({seen: new Map(), presenceFailure: nothing()});
 
 const nobodyFollowed: FollowAttempt = {type: 'nobody'};
 
 const nothingSearched = (): Pick<
-  FriendBook, 'finding' | 'rated' | 'whyNotRated' | 'following' | 'timesFollowed'
-> => ({finding: nothing(), rated: new Map(), whyNotRated: nothing(), following: nobodyFollowed, timesFollowed: 0});
+  FriendBook, 'finding' | 'rated' | 'ratingFailure' | 'following' | 'timesFollowed'
+> => ({finding: nothing(), rated: new Map(), ratingFailure: nothing(), following: nobodyFollowed, timesFollowed: 0});
 
 const atFirst = (player?: string): FriendBook => ({
-  player, listing: {type: 'asking'}, lastPlayed: new Map(), whyStopped: nothing(), unanswered: [],
+  player, listing: {type: 'asking'}, lastPlayed: new Map(), stopReason: nothing(), unanswered: [],
   searchField: {visit: ''},
   ...nobodySeen(), ...nothingSearched()
 });
@@ -124,7 +124,7 @@ const followed = (known: FriendBook, name: string): FriendBook => ({
   ...withTheNewFriend(known, name),
   ...unions.someCaseOf(known.following, {
     asking: ({isTypedOver}): Partial<FriendBook> => ({
-      following: {type: 'followed', name}, whyNotRated: nothing(),
+      following: {type: 'followed', name}, ratingFailure: nothing(),
       ...not(isTypedOver) && {
         timesFollowed: known.timesFollowed + 1, searchField: {...known.searchField, unwritten: ''}
       }
@@ -151,23 +151,23 @@ const answersAFollow: ReadonlySet<Change['type']> = new Set<Change['type']>([
 ]);
 
 const changed = reducers.from<FriendBook, Change>({
-  asked: (known): FriendBook => ({...known, listing: {type: 'asking'}, whyStopped: nothing()}),
+  asked: (known): FriendBook => ({...known, listing: {type: 'asking'}, stopReason: nothing()}),
   listed: (known, {listed}): FriendBook => ({...known, listing: {type: 'listed', listed}}),
   notListed: (known, {why}): FriendBook => ({...known, listing: {type: 'notListed', why}}),
   heard: (known, {friend, lastPlayed}): FriendBook =>
     ({...known, lastPlayed: new Map([...known.lastPlayed, [friend, lastPlayed]])}),
   stoppedAsking: (known, {why}): FriendBook =>
-    ({...known, whyStopped: some(why), unanswered: newest(known, 'lastPlayed')}),
+    ({...known, stopReason: some(why), unanswered: newest(known, 'lastPlayed')}),
   seen: (known, {names, now}): FriendBook => ({...known, seen: new Map([
     ...known.seen, ...names.map((name): [string, FriendStatus] =>
       [name, maybe<FriendStatus>(now.get(name)).orElse('notKnown')])
   ])}),
   notSeen: (known, {why}): FriendBook =>
-    ({...known, whyNotSeen: some(why), unanswered: newest(known, 'whoIsOnline')}),
+    ({...known, presenceFailure: some(why), unanswered: newest(known, 'presence')}),
   searchStarted: (known): FriendBook => ({...known, finding: nothing()}),
   searched: (known, {finding}): FriendBook => ({...known, finding: some(finding)}),
   rated: (known, {rated}): FriendBook => ({...known, rated: new Map([...known.rated, ...rated])}),
-  notRated: (known, {why}): FriendBook => ({...known, whyNotRated: some(why), unanswered: newest(known, 'ratings')}),
+  notRated: (known, {why}): FriendBook => ({...known, ratingFailure: some(why), unanswered: newest(known, 'ratings')}),
   followApprovalNeeded: (known): FriendBook => ({...known, following: {type: 'needsApproval'}}),
   followAsked: (known, {name}): FriendBook => ({...known, following: {type: 'asking', name, isTypedOver: false}}),
   followRefused: (known, {name, why}): FriendBook => ({...known, following: afterARefusal[why](name)}),
@@ -222,20 +222,21 @@ const ratingOf = (known: FriendBook, name: string): Friend => maybe(known.rated.
 
 const yetToRate = (known: FriendBook, found: readonly Friend[]): readonly string[] => {
   const followedUnrated = listedIn(known).friends.filter(({rapid}) => rapid === 'notKnown');
-  return known.whyNotRated.either(() => [], () => [...found, ...followedUnrated]
+  return known.ratingFailure.either(() => [], () => [...found, ...followedUnrated]
     .map(({name}) => name).filter(name => not(known.rated.has(name))));
 };
 
-const nextToAskAbout = ({lastPlayed, whyStopped}: FriendBook, shown: readonly Friend[]): Maybe<string> =>
-  whyStopped.either(
+const nextToAskAbout = ({lastPlayed, stopReason}: FriendBook, shown: readonly Friend[]): Maybe<string> =>
+  stopReason.either(
     () => nothing(),
     () => maybe(shown.find(({name}) => not(lastPlayed.has(name)))).map(({name}) => name)
   );
 
-const yetToSee = ({seen, whyNotSeen}: FriendBook, shown: readonly Friend[]): readonly string[] => whyNotSeen.either(
-  () => [],
-  () => shown.map(({name}) => name).filter(name => not(seen.has(name)))
-);
+const yetToSee = ({seen, presenceFailure}: FriendBook, shown: readonly Friend[]): readonly string[] =>
+  presenceFailure.either(
+    () => [],
+    () => shown.map(({name}) => name).filter(name => not(seen.has(name)))
+  );
 
 const change = actions.creatorsOf<Change>();
 

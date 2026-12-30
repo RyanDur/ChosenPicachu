@@ -25,7 +25,7 @@ const missingFriendsReasons: Record<FriendListFailure | 'signedOut', MissingFrie
   signedOut: 'silent'
 };
 
-const whenNotKnown: Record<ReadFailure | 'signedOut', (friend: string) => Maybe<Change>> = {
+const readFailureChanges: Record<ReadFailure | 'signedOut', (friend: string) => Maybe<Change>> = {
   unreadable: friend => some(friendBook.heard({friend, lastPlayed: {type: 'unreadable'}})),
   busy: () => some(friendBook.stoppedAsking({why: 'busy'})),
   silent: () => some(friendBook.stoppedAsking({why: 'silent'})),
@@ -96,7 +96,7 @@ export const FriendsProvider: FC<PropsWithChildren> = ({children}) => {
     lastPlayedWith(next, leaving)
       .onSuccess(played => hears(friendBook.heard({friend: next, lastPlayed: played
         .map((at): LastGame => ({type: 'played', at})).orElse({type: 'never'})})))
-      .onFailure(why => whenNotKnown[why](next).map(hears));
+      .onFailure(why => readFailureChanges[why](next).map(hears));
   });
 
   const asksLichessFor = useEffectEvent((leaving: AbortSignal): void => {

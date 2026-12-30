@@ -14,7 +14,7 @@ type SentLine = {
   readonly line: OutgoingLine;
   readonly counted: LineCount;
   readonly stands: 'out' | 'taken' | 'notSaid';
-  readonly whyNot?: UnsaidReason;
+  readonly unsaidReason?: UnsaidReason;
 };
 
 export type ChatComposer = {readonly typed: string; readonly sent?: SentLine};
@@ -44,13 +44,13 @@ const answered = (held: ChatComposer, {line, ...told}: Omit<SentLine, 'counted'>
 
 const taken = (held: ChatComposer, line: OutgoingLine): ChatComposer => answered(held, {line, stands: 'taken'});
 
-const notTaken = (held: ChatComposer, line: OutgoingLine, whyNot: GameActionFailure): ChatComposer =>
-  answered(held, {line, stands: 'notSaid', whyNot});
+const notTaken = (held: ChatComposer, line: OutgoingLine, unsaidReason: GameActionFailure): ChatComposer =>
+  answered(held, {line, stands: 'notSaid', unsaidReason});
 
 const isWaitedFor = ({sent}: ChatComposer): boolean => maybe(sent).map(({stands}) => stands === 'taken').orElse(false);
 
 const unheard = (held: ChatComposer): ChatComposer => maybe(isWaitedFor(held) ? held.sent : undefined)
-  .map((sent): ChatComposer => ({...held, sent: {...sent, stands: 'notSaid', whyNot: 'unheard'}})).orElse(held);
+  .map((sent): ChatComposer => ({...held, sent: {...sent, stands: 'notSaid', unsaidReason: 'unheard'}})).orElse(held);
 
 // Lichess says ok to a line it drops too (ChatApi.scala, lichess-org/lila)
 const isArrivedIn = ({lines}: Chat, {line, counted}: SentLine): boolean =>
@@ -63,7 +63,8 @@ const mayStillArrive: Readonly<Record<UnsaidReason, boolean>> = {
   silent: true, unheard: true, busy: false, refused: false, signedOut: false, signInEnded: false
 };
 
-const isLookedFor = ({whyNot}: SentLine): boolean => maybe(whyNot).map(why => mayStillArrive[why]).orElse(true);
+const isLookedFor = ({unsaidReason}: SentLine): boolean =>
+  maybe(unsaidReason).map(why => mayStillArrive[why]).orElse(true);
 
 const lookedFor = ({sent}: ChatComposer): Maybe<SentLine> => maybe(sent)
   .mBind(line => maybe(isLookedFor(line) ? line : undefined));
@@ -75,8 +76,8 @@ const heard = (held: ChatComposer, chat: Chat): ChatComposer => lookedFor(held).
 
 const isOut = ({sent}: ChatComposer): boolean => maybe(sent).map(({stands}) => stands !== 'notSaid').orElse(false);
 
-const whyNot = ({sent}: ChatComposer): Maybe<UnsaidReason> => maybe(sent).mBind(line => maybe(line.whyNot));
+const unsaidReason = ({sent}: ChatComposer): Maybe<UnsaidReason> => maybe(sent).mBind(line => maybe(line.unsaidReason));
 
 export const chatComposer = {
-  nothingSaid, typing, lineAfter, sending, taken, notTaken, unheard, heard, isOut, isWaitedFor, whyNot
+  nothingSaid, typing, lineAfter, sending, taken, notTaken, unheard, heard, isOut, isWaitedFor, unsaidReason
 };

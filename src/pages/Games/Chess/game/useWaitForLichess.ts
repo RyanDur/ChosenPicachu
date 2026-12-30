@@ -3,8 +3,8 @@ import {not} from '@ryandur/sand';
 
 const longestInMilliseconds = 5000;
 
-export const useWaitForLichess = (isWaiting: boolean, whenItRunsOut: () => void): void => {
-  const runsOut = useEffectEvent(whenItRunsOut);
+export const useWaitForLichess = (isWaiting: boolean, onRunOut: () => void): void => {
+  const runsOut = useEffectEvent(onRunOut);
 
   useEffect(() => {
     if (not(isWaiting)) return undefined;

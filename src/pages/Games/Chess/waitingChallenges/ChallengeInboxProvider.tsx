@@ -33,12 +33,12 @@ export const ChallengeInboxProvider: FC<PropsWithChildren> = ({children}) => {
   }, [held.opened]);
 
   const asks = (
-    challenge: IncomingChallenge, answer: Answer, sends: AnswerSender, whenTaken: ChallengeInboxChange
+    challenge: IncomingChallenge, answer: Answer, sends: AnswerSender, takenChange: ChallengeInboxChange
   ): void => {
     if (challengeInbox.isAsking(held, challenge.id)) return;
     dispatch(challengeInbox.asked({player, challenge, answer}));
     sends()
-      .onSuccess(() => dispatch(whenTaken))
+      .onSuccess(() => dispatch(takenChange))
       .onFailure(why => dispatch(challengeInbox.notAnswered({player, challenge, why})));
   };
 
