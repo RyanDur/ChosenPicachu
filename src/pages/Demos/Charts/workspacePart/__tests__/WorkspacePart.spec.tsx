@@ -615,7 +615,7 @@ describe('the workspace before its script runs', () => {
   test('should already show the link to this desk', async () => {
     render(<TestApp at={theWorkspacePage}><PrerenderedWorkspace/></TestApp>);
 
-    expect(await workspacePart.theDeskLink()).toHaveAccessibleName(theWorkspacePage);
+    expect(await workspacePart.deskLink()).toHaveAccessibleName(theWorkspacePage);
   });
 });
 

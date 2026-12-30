@@ -4,7 +4,7 @@ import {computeAccessibleName} from 'dom-accessibility-api';
 import {readingOrder} from '@__test_support/readingOrder';
 import {storiesHeading} from '@pages/Demos/headings';
 
-const theStories = (): HTMLElement => screen.getByRole('list', {name: 'the stories'});
+const stories = (): HTMLElement => screen.getByRole('list', {name: 'the stories'});
 
 const linesOf = (card: HTMLElement): string[] => [
   ...within(card).getAllByRole('paragraph'),
@@ -13,9 +13,9 @@ const linesOf = (card: HTMLElement): string[] => [
 ].sort(readingOrder.compare).map(line => line.textContent ?? '');
 
 export const tablesStories = {
-  cards: (): string[][] => within(theStories()).getAllByRole('listitem').map(linesOf),
-  headings: (): string[] => within(theStories()).getAllByRole('heading', {level: 3}).map(heading => heading.textContent ?? ''),
-  paragraphsOf: (story: number): string[] => within(within(theStories()).getAllByRole('listitem')[story - 1])
+  cards: (): string[][] => within(stories()).getAllByRole('listitem').map(linesOf),
+  headings: (): string[] => within(stories()).getAllByRole('heading', {level: 3}).map(heading => heading.textContent ?? ''),
+  paragraphsOf: (story: number): string[] => within(within(stories()).getAllByRole('listitem')[story - 1])
     .getAllByRole('paragraph').map(paragraph => paragraph.textContent ?? ''),
   paragraphs: (): string[] => {
     const part = within(screen.getByRole('region', {name: storiesHeading.title}));
@@ -25,8 +25,8 @@ export const tablesStories = {
       .map(paragraph => paragraph.textContent ?? '');
   },
   followToItsPart: (story: number): Promise<void> =>
-    userEvent.click(within(within(theStories()).getAllByRole('listitem')[story - 1]).getByRole('link')),
+    userEvent.click(within(within(stories()).getAllByRole('listitem')[story - 1]).getByRole('link')),
   wholeStory: (): HTMLElement => screen.getByRole('region', {name: 'The story'}),
   wholeStoryAndCardsInOrder: (): string[] =>
-    [theStories(), tablesStories.wholeStory()].sort(readingOrder.compare).map(element => computeAccessibleName(element))
+    [stories(), tablesStories.wholeStory()].sort(readingOrder.compare).map(element => computeAccessibleName(element))
 };

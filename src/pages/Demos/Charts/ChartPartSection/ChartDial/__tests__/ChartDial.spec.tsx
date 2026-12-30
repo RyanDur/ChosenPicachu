@@ -39,7 +39,7 @@ describe('choosing the chart part 1 draws', () => {
 
     await chartDial.choose('candles');
 
-    expect(await drawnCandles.theExhibit()).toBeInTheDocument();
+    expect(await drawnCandles.exhibit()).toBeInTheDocument();
   });
 
   test('should show the pressure exhibit once the reader chooses pressure', async () => {
@@ -47,7 +47,7 @@ describe('choosing the chart part 1 draws', () => {
 
     await chartDial.choose('pressure');
 
-    expect(await drawnPressure.theExhibit()).toBeInTheDocument();
+    expect(await drawnPressure.exhibit()).toBeInTheDocument();
   });
 
   test('should show the pie exhibit once the reader chooses the pie', async () => {
@@ -55,7 +55,7 @@ describe('choosing the chart part 1 draws', () => {
 
     await chartDial.choose('the pie');
 
-    expect(await drawnPie.theExhibit()).toBeInTheDocument();
+    expect(await drawnPie.exhibit()).toBeInTheDocument();
   });
 
   test('should mark the chart the reader chose', async () => {
@@ -77,7 +77,7 @@ describe('choosing the chart part 1 draws', () => {
   test('should draw the chart a copied address chose', async () => {
     render(<TestApp at={demosAt('charts', '?demos-builds=candles')}/>);
 
-    expect(await drawnCandles.theExhibit()).toBeInTheDocument();
+    expect(await drawnCandles.exhibit()).toBeInTheDocument();
   });
 
   test('should choose the price line when an address names a chart the tutorial doesn’t build', async () => {
@@ -102,7 +102,7 @@ describe('choosing the chart part 1 draws', () => {
 
     await partFoot.follow('Previous: 1. Draw the chart');
 
-    expect(await drawnCandles.theExhibit()).toBeInTheDocument();
+    expect(await drawnCandles.exhibit()).toBeInTheDocument();
   });
 
   test('should come just before Show parts for a keyboard reader who has hidden the parts', async () => {

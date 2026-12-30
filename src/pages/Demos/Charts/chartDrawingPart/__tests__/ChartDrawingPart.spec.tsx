@@ -106,7 +106,7 @@ describe('drawing the chart', () => {
       <PrerenderedPart tab={Tabs.charts}><ChartDrawingPart/></PrerenderedPart>
     </TestApp>);
 
-    expect(await chartDrawingPart.theNextBucket()).toBeDisabled();
+    expect(await chartDrawingPart.nextBucket()).toBeDisabled();
     expect(await chartDrawingPart.startAgainButton()).toBeDisabled();
   });
 
@@ -115,8 +115,8 @@ describe('drawing the chart', () => {
 
     await chartDrawingPart.addTheNextBucket();
 
-    expect(await chartDrawingPart.theNextBucket()).toHaveAttribute('aria-disabled', 'true');
-    expect(await chartDrawingPart.theNextBucket()).toHaveFocus();
+    expect(await chartDrawingPart.nextBucket()).toHaveAttribute('aria-disabled', 'true');
+    expect(await chartDrawingPart.nextBucket()).toHaveFocus();
   });
 
   test('should keep the seven buckets when the reader presses for another', async () => {

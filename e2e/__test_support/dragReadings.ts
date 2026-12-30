@@ -17,7 +17,7 @@ const listenTo = (report: Locator): Promise<void> => report.evaluate(element => 
   Reflect.set(globalThis, 'moveReportSaid', said);
 });
 
-const whatWasSaid = (report: Locator): Promise<unknown[]> => report.evaluate(() => {
+const saidReports = (report: Locator): Promise<unknown[]> => report.evaluate(() => {
   const said: unknown = Reflect.get(globalThis, 'moveReportSaid');
   return Array.isArray(said) ? said.filter(text => text !== '') : [];
 });
@@ -41,6 +41,6 @@ const wordsDropped = (onThePage: Locator): Promise<unknown> =>
 
 export const dragReadings = {
   centeredInView, selectedText, stillSliding, itemsAtRest,
-  moveReport: {listenTo, whatWasSaid},
+  moveReport: {listenTo, saidReports},
   drop: {listenFor: listenForTheDrop, words: wordsDropped}
 };

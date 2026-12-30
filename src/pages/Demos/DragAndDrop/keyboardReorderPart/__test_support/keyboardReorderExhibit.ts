@@ -13,19 +13,19 @@ const {choose: _noChoices, chosen: _noChoice, ...exhibit} = dragExhibit<never, R
   how: 'how a key moves an item'
 });
 
-const theExhibit = async (): Promise<HTMLElement> => screen.findByRole('region', {name: exhibitName});
+const exhibitRegion = async (): Promise<HTMLElement> => screen.findByRole('region', {name: exhibitName});
 
 const grip = async (item: string): Promise<HTMLElement> =>
-  within(await theExhibit()).findByRole('button', {name: `grip for ${item}`});
+  within(await exhibitRegion()).findByRole('button', {name: `grip for ${item}`});
 
 export const keyboardReorderExhibit = {
   ...exhibit,
   grip,
   figureCaptioned: async (caption: string): Promise<HTMLElement> =>
-    within(await theExhibit()).getByRole('figure', {name: caption}),
+    within(await exhibitRegion()).getByRole('figure', {name: caption}),
   seats: async (): Promise<string[]> =>
-    within(await theExhibit()).getAllByRole('listitem').map(({textContent}) => textContent ?? ''),
-  heard: async (): Promise<HTMLElement> => within(await theExhibit()).getByRole('status', {name: 'What a screen reader hears'}),
+    within(await exhibitRegion()).getAllByRole('listitem').map(({textContent}) => textContent ?? ''),
+  heard: async (): Promise<HTMLElement> => within(await exhibitRegion()).getByRole('status', {name: 'What a screen reader hears'}),
   press: async (item: string, key: '{ArrowLeft}' | '{ArrowRight}'): Promise<void> => {
     (await grip(item)).focus();
     await userEvent.keyboard(key);
