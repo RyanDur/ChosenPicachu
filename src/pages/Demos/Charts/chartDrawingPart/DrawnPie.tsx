@@ -5,9 +5,7 @@ import {AnnotatedListing, listingHeadings, PieceNote} from '../../tutorial/Annot
 import {InkedLines} from '@components/samples/InkedLines';
 import {ResultNote} from '../../Exhibit';
 import {pieMeasures, pieShapes, SideWedge} from '../Pie';
-import {useBuckets} from './useBuckets';
-import {BucketButtons} from './BucketButtons';
-import {BucketCountsCaption} from './BucketCountsCaption';
+import {useBuckets, BucketButtons, BucketCountsCaption} from './buckets';
 import {scriptInTenths} from './scriptInTenths';
 import {listingLines} from './listingLines';
 import {listingNotes} from './listingNotes';
