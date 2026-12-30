@@ -62,7 +62,7 @@ import tickingCssPath from '../builds/Ticking.css?path';
 import surfaceCss from '../../../../styles/surface.css?sample';
 import {AcceptanceExamples, PartStory, TraderPreview} from '../stories';
 import {Term} from '../Term';
-import {PartLink} from '@pages/Demos/ZIndex';
+import {PartLink} from '@pages/Demos/ZIndex/partLinks';
 import {LiveExhibit} from './LiveExhibit';
 import {LiveTableBuild} from '../builds/LiveTable/LiveTableBuild';
 import {WorldDial} from '../WorldDial';

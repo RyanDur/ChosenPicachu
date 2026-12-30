@@ -5,7 +5,7 @@ import {MdnLink} from '@components/MdnLink';
 import {WorkingCode} from '../../tutorial';
 import {AnnotatedListing, PieceNote, listingHeadings} from '../../tutorial/AnnotatedListing';
 import {ClassGloss} from '@pages/Demos/Accordions';
-import {PartLink as ZIndexPartLink} from '@pages/Demos/ZIndex';
+import {PartLink as ZIndexPartLink} from '@pages/Demos/ZIndex/partLinks';
 import {useControls} from '../../readerSettings/useControls';
 import type {World} from '../../readerSettings';
 import stillTableSource from '../builds/StillTable/StillTable.tsx?sample';

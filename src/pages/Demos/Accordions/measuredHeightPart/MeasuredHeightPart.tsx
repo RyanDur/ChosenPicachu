@@ -1,5 +1,5 @@
 import {FC, ReactElement} from 'react';
-import {PartLink as ZIndexPartLink} from '@pages/Demos/ZIndex';
+import {PartLink as ZIndexPartLink} from '@pages/Demos/ZIndex/partLinks';
 import {useControls} from '../../readerSettings/useControls';
 import {Exhibit} from '../../Exhibit';
 import {FoldType} from '../../readerSettings';

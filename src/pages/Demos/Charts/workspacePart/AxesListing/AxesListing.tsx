@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {RememberedFoldCitation} from '@pages/Demos/Accordions/partLinks';
 import {TabLink} from '@pages/Demos/TabLink';
-import {PartLink, PartTermLink} from '@pages/Demos/ZIndex';
+import {PartLink, PartTermLink} from '@pages/Demos/ZIndex/partLinks';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {Tabs} from '@pages/Demos/tab';
 import {carve, lines} from '@components/samples';
