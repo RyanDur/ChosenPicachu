@@ -5,7 +5,7 @@ import {Tabs, demoTab} from '@pages/Demos/tab';
 import {PartTermLink} from '@pages/Demos/ZIndexDemo';
 import {TablePart, tableParts, tablesBook, tablesBookNeighbors} from '../partPages';
 import {StillTablePart} from '../stillTablePart';
-import {LiveTablePart} from '../LiveTablePart';
+import {LiveTablePart} from '../liveTablePart';
 import {TablesStories} from '../recipe';
 import {DesignAsk} from '../recipe/DesignAsk';
 import {TraderNeed} from '../recipe/TraderNeed';

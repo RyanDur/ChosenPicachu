@@ -1,5 +1,5 @@
 import {FC, PropsWithChildren} from 'react';
-import {Exhibit} from '../Exhibit';
+import {Exhibit} from '../../Exhibit';
 
 const name = 'The table, kept current by a store';
 
