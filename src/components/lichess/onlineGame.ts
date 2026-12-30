@@ -45,7 +45,7 @@ const startAgainstTheComputer = (
   lichessRequests.ask(() => http.postForm<unknown>(
     `${lichess}/api/challenge/ai`,
     {level: String(level), color: side, ...lichessClock.fields(clock)},
-    {...tokenHeader.with(token), signal: requestTimeouts.after(requestTimeouts.whenStaying)}
+    {headers: tokenHeader.with(token), signal: requestTimeouts.after(requestTimeouts.whenStaying)}
   ))
     .mBind(decoded.by(given))
     .map(({id}): StartedGame => ({id, side}))
@@ -66,7 +66,7 @@ const tellsTheGame = (
   ask(() => http.postForm<unknown>(
     `${lichess}/api/board/game/${id}/${what}`,
     fields,
-    {...tokenHeader.with(token), signal: requestTimeouts.after(waits)}
+    {headers: tokenHeader.with(token), signal: requestTimeouts.after(waits)}
   ))
     .map((): void => undefined)
     .or(error => asyncFailure(maybe(actionFailures[error]).orElse('silent')));

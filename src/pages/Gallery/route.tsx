@@ -8,7 +8,7 @@ import {GalleryError} from './GalleryError';
 import {GalleryHeader} from './GalleryHeader';
 import {MuseumsAvailabilityProvider} from '@components/museums/availability';
 import {openingChoices} from './openingChoices';
-import './SettingsBar.css';
+import './StandingSettings.css';
 
 export const ErrorBoundary = GalleryError;
 

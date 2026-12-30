@@ -47,7 +47,7 @@ const find = (
     ? `${lichess}/api/user/${term}?profile=false`
     : `${lichess}/api/player/autocomplete?${new URLSearchParams({object: 'true', term}).toString()}`;
   return lichessRequests.ask(() => http.get<unknown>(
-    address, {signal: requestTimeouts.onLeaving(requestTimeouts.whenStaying, leaving)}
+    address, {signal: requestTimeouts.after(requestTimeouts.whenStaying, leaving)}
   ))
     .mBind(isWhole ? namedWholly : startingWith)
     .or(error => isWhole && error === HTTPError.NOT_FOUND
@@ -60,7 +60,7 @@ const rate = (
 ): Result.Async<RatedPlayers, SearchFailure> =>
   lichessRequests.ask(() => http.postText<unknown>(
     `${lichess}/api/users`, names.join(),
-    {signal: requestTimeouts.onLeaving(requestTimeouts.whenStaying, leaving)}
+    {signal: requestTimeouts.after(requestTimeouts.whenStaying, leaving)}
   ))
     .mBind(decoded.by(schema.array(writtenPlayer.shape)))
     .map((players): RatedPlayers => new Map(players.map(writtenPlayer.read).map(player => [player.name, player])))

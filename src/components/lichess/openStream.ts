@@ -105,8 +105,8 @@ const listen = <Refusal>(
   const opens = (): void => {
     if (isFinished()) return;
     if (rest.isOn()) return rests();
-    const {signal, whileListening} = requestTimeouts.inSilence(silenceInMilliseconds, lettingGo.signal);
-    http.body(address, {...tokenHeader.with(token), signal})
+    const {signal, whileListening} = requestTimeouts.afterSilence(silenceInMilliseconds, lettingGo.signal);
+    http.body(address, {headers: tokenHeader.with(token), signal})
       .mBind(bodyLines.each(whileListening(line => connection.dispatch(changeAfter[hears(line)]))))
       .onSuccess(() => dropped(HTTPError.NETWORK_ERROR))
       .onFailure(dropped);

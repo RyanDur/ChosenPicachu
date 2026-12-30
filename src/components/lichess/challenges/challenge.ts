@@ -104,7 +104,7 @@ const send = (
   // Lichess refuses a name nobody has and a friend who takes no challenges with the same 400
   const looksThePlayerUp = (): void => {
     lichessRequests.ask(() => http.get<unknown>(
-      `${lichess}/api/user/${encodeURIComponent(friend)}`, {signal: requestTimeouts.onLeaving(requestTimeouts.whenStaying, connection.signal)}
+      `${lichess}/api/user/${encodeURIComponent(friend)}`, {signal: requestTimeouts.after(requestTimeouts.whenStaying, connection.signal)}
     ))
       .onSuccess(() => isNotSent('refused'))
       .onFailure(error => isNotSent(maybe(notLookedUp[error]).orElse('silent')));
@@ -118,11 +118,11 @@ const send = (
 
   lichessRequests.ask(() => {
     waitsForTheAnswer();
-    const {signal, whileListening} = requestTimeouts.inSilence(silenceInMilliseconds, connection.signal);
+    const {signal, whileListening} = requestTimeouts.afterSilence(silenceInMilliseconds, connection.signal);
     return http.postFormForBody(
       `${lichess}/api/challenge/${encodeURIComponent(friend)}`,
       {rated: 'false', color: side, keepAliveStream: 'true', ...lichessClock.fields(clock)},
-      {...tokenHeader.with(token), signal}
+      {headers: tokenHeader.with(token), signal}
     ).map(body => ({body, whileListening}));
   })
     .onSuccess(({body, whileListening}) => {
