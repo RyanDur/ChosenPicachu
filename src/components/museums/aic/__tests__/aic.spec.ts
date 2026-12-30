@@ -5,7 +5,7 @@ import {Museum} from '@components/museums/museum';
 import {faker} from '@faker-js/faker';
 
 describe('art from AIC', () => {
-  const pieceResponse = museumResponses.aic.aPiece();
+  const pieceResponse = museumResponses.aic.pieceAnswer();
 
   describe('a page of works', () => {
     test('turns an AIC page of works into art', async () => {
@@ -35,7 +35,7 @@ describe('art from AIC', () => {
     });
 
     test('an AIC piece without an image has no picture and no srcset', async () => {
-      const withoutImage = museumResponses.aic.aPiece({...pieceResponse.data, image_id: null});
+      const withoutImage = museumResponses.aic.pieceAnswer({...pieceResponse.data, image_id: null});
       allRequests.answerWith(JSON.stringify(withoutImage));
 
       const actual = await collections.work({id: String(withoutImage.data.id), museum: Museum.AIC}).orNull();

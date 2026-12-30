@@ -151,7 +151,7 @@ const aicSuggestionsFor = (words: readonly string[]): AICSearchResponse => ({
 export const museumResponses = {
   aic: {
     allArt: aicAllArt,
-    aPiece: (piece: AICArt = anAICPiece()): AICArtResponse => ({data: piece}),
+    pieceAnswer: (piece: AICArt = anAICPiece()): AICArtResponse => ({data: piece}),
     suggestionsFor: aicSuggestionsFor,
     suggestions: aicSuggestionsFor(suggestedTitles)
   },
