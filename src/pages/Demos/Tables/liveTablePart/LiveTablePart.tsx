@@ -32,10 +32,10 @@ import tableSnapshotContextPath from '../builds/StillTable/tableSnapshotContext.
 import useTableSnapshotPath from '../builds/StillTable/useTableSnapshot.ts?path';
 import tableBuildPath from '../builds/LiveTable/LiveTableBuild/LiveTableBuild.tsx?path';
 import liveMarketPath from '../../LiveMarket.tsx?path';
-import storeTradesProviderPath from '../builds/LiveTable/LiveTableBuild/StoreTradesProvider.tsx?path';
-import frameTradesProviderPath from '../builds/LiveTable/LiveTableBuild/FrameTradesProvider.tsx?path';
-import tradesHeldContextPath from '../builds/LiveTable/LiveTableBuild/tradesHeldContext.ts?path';
-import useTradesHeldPath from '../builds/LiveTable/LiveTableBuild/useTradesHeld.ts?path';
+import storeTradesProviderPath from '../builds/LiveTable/LiveTableBuild/tradesSource/StoreTradesProvider.tsx?path';
+import frameTradesProviderPath from '../builds/LiveTable/LiveTableBuild/tradesSource/FrameTradesProvider.tsx?path';
+import tradesHeldContextPath from '../builds/LiveTable/LiveTableBuild/tradesSource/tradesHeldContext.ts?path';
+import useTradesHeldPath from '../builds/LiveTable/LiveTableBuild/tradesSource/useTradesHeld.ts?path';
 import tradesHeldPath from '../tradesHeld/tradesHeld.ts?path';
 import tradesHeldMessagePath from '../tradesHeld/tradesHeldMessage.ts?path';
 import tradesAskedMessagePath from '../tradesHeld/tradesAskedMessage.ts?path';

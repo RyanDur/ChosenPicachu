@@ -710,9 +710,9 @@ describe('the tables tab’s parts, each on its own page', () => {
 
       expect(listings.workingCode(await tablesTab.region(theLiveTable))).toEqual([
         ['LiveTableBuild/LiveTableBuild.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/builds/LiveTable/LiveTableBuild/LiveTableBuild.tsx'],
-        ['LiveTableBuild/StoreTradesProvider.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/builds/LiveTable/LiveTableBuild/StoreTradesProvider.tsx'],
-        ['LiveTableBuild/tradesHeldContext.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/builds/LiveTable/LiveTableBuild/tradesHeldContext.ts'],
-        ['LiveTableBuild/useTradesHeld.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/builds/LiveTable/LiveTableBuild/useTradesHeld.ts'],
+        ['LiveTableBuild/tradesSource/StoreTradesProvider.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/builds/LiveTable/LiveTableBuild/tradesSource/StoreTradesProvider.tsx'],
+        ['LiveTableBuild/tradesSource/tradesHeldContext.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/builds/LiveTable/LiveTableBuild/tradesSource/tradesHeldContext.ts'],
+        ['LiveTableBuild/tradesSource/useTradesHeld.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/builds/LiveTable/LiveTableBuild/tradesSource/useTradesHeld.ts'],
         ['Tables/tradesHeld/tradesHeld.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/tradesHeld/tradesHeld.ts'],
         ['TableFigure/TableFigure.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/TableFigure/TableFigure.tsx'],
         ['LiveTable/LiveTable.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/builds/LiveTable/LiveTable.tsx'],
@@ -756,9 +756,9 @@ describe('the tables tab’s parts, each on its own page', () => {
 
       expect(listings.workingCode(await tablesTab.region(theLiveTable))).toEqual([
         ['LiveTableBuild/LiveTableBuild.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/builds/LiveTable/LiveTableBuild/LiveTableBuild.tsx'],
-        ['LiveTableBuild/FrameTradesProvider.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/builds/LiveTable/LiveTableBuild/FrameTradesProvider.tsx'],
-        ['LiveTableBuild/tradesHeldContext.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/builds/LiveTable/LiveTableBuild/tradesHeldContext.ts'],
-        ['LiveTableBuild/useTradesHeld.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/builds/LiveTable/LiveTableBuild/useTradesHeld.ts'],
+        ['LiveTableBuild/tradesSource/FrameTradesProvider.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/builds/LiveTable/LiveTableBuild/tradesSource/FrameTradesProvider.tsx'],
+        ['LiveTableBuild/tradesSource/tradesHeldContext.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/builds/LiveTable/LiveTableBuild/tradesSource/tradesHeldContext.ts'],
+        ['LiveTableBuild/tradesSource/useTradesHeld.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/builds/LiveTable/LiveTableBuild/tradesSource/useTradesHeld.ts'],
         ['Tables/tradesHeld/tradesHeld.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/tradesHeld/tradesHeld.ts'],
         ['Tables/tradesHeld/tradesHeldMessage.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/tradesHeld/tradesHeldMessage.ts'],
         ['Tables/tradesHeld/tradesAskedMessage.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/tradesHeld/tradesAskedMessage.ts'],

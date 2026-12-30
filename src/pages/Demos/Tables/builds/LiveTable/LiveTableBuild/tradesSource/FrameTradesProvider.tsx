@@ -1,8 +1,8 @@
 import {FC, PropsWithChildren, useEffect} from 'react';
 import {maybe} from '@ryandur/sand';
 import {usePage} from '@page/pageWindow';
-import {frameHeard, frameHeardChange, useFrameHeard} from '../../../frame';
-import {tradesHeldMessage, tradesAskedMessage} from '../../../tradesHeld';
+import {frameHeard, frameHeardChange, useFrameHeard} from '../../../../frame';
+import {tradesHeldMessage, tradesAskedMessage} from '../../../../tradesHeld';
 import {TradesHeldContext} from './tradesHeldContext';
 
 export const FrameTradesProvider: FC<PropsWithChildren> = ({children}) => {
