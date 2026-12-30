@@ -26,7 +26,7 @@ const steps: Choice<Step>[] = [
 ];
 
 type StepExplanation = {
-  windowCaption: string; anchored: boolean; flips: boolean; rules: Line[]; verdict: string; whyItLandsThere: string;
+  windowCaption: string; anchored: boolean; flips: boolean; rules: Line[]; verdict: string; placementReason: string;
 };
 
 const markup: Line[] = [
@@ -36,9 +36,9 @@ const markup: Line[] = [
   lines.plain('<ul id="sort" class="sort-list" popover>…</ul>')
 ];
 
-const theListsMargin: Line[] = lines.fromTheExhibit(carve.unit(sheet, '.sort-list {\n        margin'));
+const listMarginRule: Line[] = lines.fromTheExhibit(carve.unit(sheet, '.sort-list {\n        margin'));
 
-const theAnchor: Line[] = lines.fromTheExhibit([
+const anchorRules: Line[] = lines.fromTheExhibit([
   ...carve.unit(sheet, '.sort-by {'),
   ...carve.unit(sheet, '.sort-list {\n            position-anchor')
 ]);
@@ -48,32 +48,32 @@ const explanations: Record<Step, StepExplanation> = {
     windowCaption: 'The window',
     anchored: false,
     flips: false,
-    rules: [...popoverDefaultRule, lines.blank, ...theListsMargin],
+    rules: [...popoverDefaultRule, lines.blank, ...listMarginRule],
     verdict: 'The list opens in the middle of the window and stays there when the page scrolls.',
-    whyItLandsThere: 'The list is a popover. We have not placed it against its button yet, so the browser’s own rule centers it in the window. This site’s reset zeroes a list’s margin and takes that centering away, so the list gets margin: auto back.'
+    placementReason: 'The list is a popover. We have not placed it against its button yet, so the browser’s own rule centers it in the window. This site’s reset zeroes a list’s margin and takes that centering away, so the list gets margin: auto back.'
   },
   anchor: {
     windowCaption: 'The window · scroll the page inside it',
     anchored: true,
     flips: false,
     rules: [
-      ...theListsMargin, lines.blank,
-      ...lines.marked(theAnchor)
+      ...listMarginRule, lines.blank,
+      ...lines.marked(anchorRules)
     ],
     verdict: 'The list opens below its button and follows it. Near the bottom of the window, the list runs past the edge.',
-    whyItLandsThere: 'anchor-name gives the button a name. position-anchor tells the list which name to place itself against, and position-area: block-end puts the list on the side below that anchor. Scroll the little page up and down: while the button is in view, the list goes wherever the button goes, past the bottom edge of the window too. position-visibility starts as anchors-visible, so Chromium and Safari stop drawing the list once its button scrolls wholly out of the little page, and draw it again when the button comes back. No browser hides it while the button is under the site’s bars, so the site closes the list itself once its button scrolls out of view. These rules work because the list is a popover, which the browser’s own rule already positions; a list that isn’t one needs position: absolute or fixed of its own.'
+    placementReason: 'anchor-name gives the button a name. position-anchor tells the list which name to place itself against, and position-area: block-end puts the list on the side below that anchor. Scroll the little page up and down: while the button is in view, the list goes wherever the button goes, past the bottom edge of the window too. position-visibility starts as anchors-visible, so Chromium and Safari stop drawing the list once its button scrolls wholly out of the little page, and draw it again when the button comes back. No browser hides it while the button is under the site’s bars, so the site closes the list itself once its button scrolls out of view. These rules work because the list is a popover, which the browser’s own rule already positions; a list that isn’t one needs position: absolute or fixed of its own.'
   },
   'second-placement': {
     windowCaption: 'The window · scroll your own page to flip the list',
     anchored: true,
     flips: true,
     rules: [
-      ...theListsMargin, lines.blank,
-      ...theAnchor, lines.blank,
+      ...listMarginRule, lines.blank,
+      ...anchorRules, lines.blank,
       ...lines.marked(lines.fromTheExhibit(carve.unit(sheet, '.sort-list {\n            position-try')))
     ],
     verdict: 'The list opens below its button. Where the button nears the bottom edge of your window, the list moves above it.',
-    whyItLandsThere: 'position-try-fallbacks gives the browser a second placement to try when the first one runs past the edge of your window. flip-block is the first placement turned over from top to bottom, so the second try is above the button. Both placements are measured from the anchor, which is why the anchor came first. Scroll the page until the Sort by button nears the bottom of your window: the list runs out of room below and moves above its button. If your window is too tall for the button to get that low, make it shorter or zoom in. On a phone, when the list has no room between Sort by and the site’s bars at the bottom of the screen, it opens above Sort by.'
+    placementReason: 'position-try-fallbacks gives the browser a second placement to try when the first one runs past the edge of your window. flip-block is the first placement turned over from top to bottom, so the second try is above the button. Both placements are measured from the anchor, which is why the anchor came first. Scroll the page until the Sort by button nears the bottom of your window: the list runs out of room below and moves above its button. If your window is too tall for the button to get that low, make it shorter or zoom in. On a phone, when the list has no room between Sort by and the site’s bars at the bottom of the screen, it opens above Sort by.'
   }
 };
 
@@ -82,7 +82,7 @@ const textsBelow = ['fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth'];
 
 export const AnchoredMenuExhibit: FC = () => {
   const {step, numberedSteps, choose} = useExhibitStep('demos-menu', steps, 'popover');
-  const {windowCaption, anchored, flips, rules, verdict, whyItLandsThere} = explanations[step];
+  const {windowCaption, anchored, flips, rules, verdict, placementReason} = explanations[step];
   const page = usePage();
   const closing = usePopoverClosing();
   const {parts} = useControls();
@@ -132,7 +132,7 @@ export const AnchoredMenuExhibit: FC = () => {
         <Snippet label="CSS" lines={rules}/>
       </section>
       <output className="paragraph bold" aria-label="what the list did">{verdict}</output>
-      <p className="paragraph">{whyItLandsThere}</p>
+      <p className="paragraph">{placementReason}</p>
       <ResultNote label="Tab order:">the little page, Sort by, then Newest and Oldest while the list is open. The list
         sits after its button in the code. The red numbers count the stops after the little page.</ResultNote>
     </figure>

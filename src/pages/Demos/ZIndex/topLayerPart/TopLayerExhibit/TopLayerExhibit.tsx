@@ -26,7 +26,7 @@ const places: Choice<Place>[] = [
   {words: 'bottom corner', value: 'bottom-corner'}
 ];
 
-type PlacementExplanation = {verdict: string; howItGotThere: ReactNode; whereWeMeetIt: string; rules: Line[]};
+type PlacementExplanation = {verdict: string; placementReason: ReactNode; commonUse: string; rules: Line[]};
 
 const markup = (place: Place): Line[] => [
   lines.plain('<section class="card one">'),
@@ -45,43 +45,44 @@ const ourRule = (selector: string): Line[] => [
   ...lines.marked(lines.fromTheExhibit(carve.unit(sheet, selector)))
 ];
 
-const theAnchorComesLater =
+const anchorNote =
   'To place the list against its button we need an anchor, and the steps further down this page use one.';
 
 const explanations: Record<Place, PlacementExplanation> = {
   'left-alone': {
     verdict: 'The list opens over both cards, with no z-index of its own. It sits in the middle of the window.',
-    howItGotThere: <>We leave the placement alone, so the browser’s own rule centers the list in the window. This
+    placementReason: <>We leave the placement alone, so the browser’s own rule centers the list in the window. This
       site’s reset zeroes a list’s margin and takes that centering away, so the list gets <code
       className="monospaced">margin: auto</code> back.</>,
-    whereWeMeetIt: 'A notice that belongs to the whole page.',
+    commonUse: 'A notice that belongs to the whole page.',
     rules: lines.marked(lines.fromTheExhibit(carve.unit(sheet, '.sort-list {')))
   },
   'top-corner': {
     verdict: 'The list opens in the window’s top right corner, over the page.',
-    howItGotThere: <><code className="monospaced">inset</code> moves the box’s edges: <code
+    placementReason: <><code className="monospaced">inset</code> moves the box’s edges: <code
       className="monospaced">--base-x-2</code>, 16px at the default text size, from the top and from the right, and
       auto for the other two. Once an edge is auto, the browser treats the auto margins as zero, so the list is no
-      longer centered. {theAnchorComesLater}</>,
-    whereWeMeetIt: 'A banner or a notice in the corner of the window.',
+      longer centered. {anchorNote}</>,
+    commonUse: 'A banner or a notice in the corner of the window.',
     rules: ourRule('.sort-list.top-corner {')
   },
   'bottom-middle': {
     verdict: 'The list opens at the bottom of the window, centered from side to side.',
-    howItGotThere: <>We leave <code className="monospaced">inset</code> alone and change only the margin. The top margin
-      stays auto and takes all the spare room, so the list rests <code className="monospaced">--base-x-2</code>, 16px
+    placementReason: <>We leave <code className="monospaced">inset</code> alone and change only the margin. The top
+      margin stays auto and takes all the spare room, so the list rests <code
+      className="monospaced">--base-x-2</code>, 16px
       at the default text size, above the bottom of the window, still centered from side to
-      side. {theAnchorComesLater}</>,
-    whereWeMeetIt: 'A toast, the short message that rises from the bottom of the window.',
+      side. {anchorNote}</>,
+    commonUse: 'A toast, the short message that rises from the bottom of the window.',
     rules: ourRule('.sort-list.bottom-middle {')
   },
   'bottom-corner': {
     verdict: 'The list opens in the window’s bottom left corner.',
-    howItGotThere: <>We name two edges by themselves. <code className="monospaced">top: auto</code> and <code
+    placementReason: <>We name two edges by themselves. <code className="monospaced">top: auto</code> and <code
       className="monospaced">right: auto</code> let go of the top and the right, and a margin of <code
       className="monospaced">--base-x-2</code>, 16px at the default text size, holds the list off the bottom and the
-      left. {theAnchorComesLater}</>,
-    whereWeMeetIt: 'A help button’s panel, or a cookie notice.',
+      left. {anchorNote}</>,
+    commonUse: 'A help button’s panel, or a cookie notice.',
     rules: ourRule('.sort-list.bottom-corner {')
   }
 };
@@ -102,7 +103,7 @@ export const TopLayerExhibit: FC = () => {
   });
   const raised = is(cardOneZ);
   const {step: place, choose} = useExhibitStep('demos-list-at', places, 'left-alone');
-  const {verdict, howItGotThere, whereWeMeetIt, rules} = explanations[place];
+  const {verdict, placementReason, commonUse, rules} = explanations[place];
   const hydrated = useHydration();
   const sortById = useId();
   const listId = useId();
@@ -166,8 +167,8 @@ export const TopLayerExhibit: FC = () => {
           lines.blank, ...rules]}/>
       </section>
       <output className="paragraph bold" aria-label="what the list did">{raised ? `${verdict} ${cardOneRises}` : verdict}</output>
-      <p className="paragraph">{howItGotThere}</p>
-      <ResultLine label="Where we meet it:">{whereWeMeetIt}</ResultLine>
+      <p className="paragraph">{placementReason}</p>
+      <ResultLine label="Where we meet it:">{commonUse}</ResultLine>
       <ResultLine label="Compared with:">{raised ? comparedWith.cardOneRaised : comparedWith.cardOneAsItIs}</ResultLine>
       <p className="paragraph"><strong className="bold">Tab order:</strong> the little page, Sort by, then Newest and
         Oldest while the list is open, then Open. The list never leaves its place in the code, so the order stays

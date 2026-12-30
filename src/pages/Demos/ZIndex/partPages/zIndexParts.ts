@@ -55,9 +55,9 @@ const tabAddress = demoTab.address(Tabs.zIndex);
 
 const addressOf = (part: ZIndexPart): string => `${tabAddress}${part}/`;
 
-const placeOf = (part: ZIndexPart): number => bookOrder.indexOf(part);
+const indexOf = (part: ZIndexPart): number => bookOrder.indexOf(part);
 
-const neighborOf = (part: ZIndexPart, step: number): Maybe<ZIndexPart> => maybe(bookOrder[placeOf(part) + step]);
+const neighborOf = (part: ZIndexPart, step: number): Maybe<ZIndexPart> => maybe(bookOrder[indexOf(part) + step]);
 
 const partAt = (pathname: string): Maybe<ZIndexPart> => {
   const named = pathname.slice(tabAddress.length, -1);
@@ -67,11 +67,11 @@ const partAt = (pathname: string): Maybe<ZIndexPart> => {
 export const zIndexParts: ZIndexParts = {
   overviewOf: part => {
     const {title} = book[part];
-    return {name: title, ordinal: placeOf(part) + 1, says: zIndexPartListings[part].description};
+    return {name: title, ordinal: indexOf(part) + 1, says: zIndexPartListings[part].description};
   },
   addressOf,
   shownAt: partAt,
-  numbered: part => `${placeOf(part) + 1}. ${book[part].title}`,
+  numbered: part => `${indexOf(part) + 1}. ${book[part].title}`,
   previousOf: part => neighborOf(part, -1),
   nextOf: part => neighborOf(part, 1),
   inTheBook: bookOrder.length,

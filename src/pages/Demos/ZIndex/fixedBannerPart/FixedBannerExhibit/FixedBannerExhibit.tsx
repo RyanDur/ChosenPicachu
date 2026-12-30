@@ -23,7 +23,7 @@ const steps: Choice<Step>[] = [
 
 type StepExplanation = {
   story: ReactNode;
-  whereWeMeetIt: string;
+  commonUse: string;
   verdict: string;
   comparedWith: string;
   tabOrder: string;
@@ -31,10 +31,10 @@ type StepExplanation = {
   rules: Line[];
 };
 
-const theBanner = (indent: string): Line[] =>
+const bannerLines = (indent: string): Line[] =>
   lines.marked([lines.plain(`${indent}<p class="banner">… <button>×</button></p>`)]);
 
-const theCards = (inCardOne: Line[]): Line[] => [
+const cardLines = (inCardOne: Line[]): Line[] => [
   lines.plain('<section class="little-card one">'),
   lines.plain('  <button>Raise a banner</button>'),
   ...inCardOne,
@@ -45,13 +45,13 @@ const theCards = (inCardOne: Line[]): Line[] => [
   lines.plain('</section>')
 ];
 
-const theRules: Line[] = lines.fromTheExhibit([
+const baseRules: Line[] = lines.fromTheExhibit([
   ...carve.unit(sheet, '.little-card {'), lines.blank, ...carve.unit(sheet, '.banner {\n        position: fixed')
 ]);
 
-const theHelpButton: Line[] = lines.marked([lines.plain('<button class="help">Help</button>')]);
+const helpButtonLines: Line[] = lines.marked([lines.plain('<button class="help">Help</button>')]);
 
-const theHelpRule: Line[] = lines.marked(lines.fromTheExhibit(carve.unit(sheet, '.help {\n        position: fixed')));
+const helpRule: Line[] = lines.marked(lines.fromTheExhibit(carve.unit(sheet, '.help {\n        position: fixed')));
 
 const explanations: Record<Step, StepExplanation> = {
   'written-in-a-card': {
@@ -59,12 +59,12 @@ const explanations: Record<Step, StepExplanation> = {
       gave it a big z-index. Here it is written inside card one, the card that raised it. Card one forms a <TabLink
       to={Tabs.zIndex}>stacking context</TabLink>, so the banner’s 9999 counts only inside that card. Plain text
       passes under the banner, and card two passes over it.</>,
-    whereWeMeetIt: 'A notice or a toast written inside the component that raised it.',
+    commonUse: 'A notice or a toast written inside the component that raised it.',
     verdict: 'Card two is drawn over the banner.',
     comparedWith: 'what else is inside card one. Card one, as one box, is then compared with card two.',
     tabOrder: 'Raise a banner, then the banner’s dismiss button, then Open.',
-    markup: theCards(theBanner('  ')),
-    rules: theRules
+    markup: cardLines(bannerLines('  ')),
+    rules: baseRules
   },
   'moved-to-the-page': {
     story: <>Our fix was to write the banner somewhere else: last on the page, outside every card. Now the browser
@@ -72,23 +72,23 @@ const explanations: Record<Step, StepExplanation> = {
       screen reader follow the order of the code, so the banner now comes after everything else on the page, far from
       the button that raised it. We patched that with script that moves focus, or with a <code
       className="monospaced">tabindex</code>, and kept each patch right by hand.</>,
-    whereWeMeetIt: 'Banners, toasts and dialogs moved to the end of the page, often by a library.',
+    commonUse: 'Banners, toasts and dialogs moved to the end of the page, often by a library.',
     verdict: 'The banner is drawn over card two, and its dismiss button is now the last stop for the Tab key.',
     comparedWith: 'everything written at the page’s level, card two included.',
     tabOrder: 'Raise a banner, then Open, then the banner’s dismiss button, last on the page.',
-    markup: [...theCards([]), ...theBanner('')],
-    rules: theRules
+    markup: [...cardLines([]), ...bannerLines('')],
+    rules: baseRules
   },
   'a-bigger-number-arrives': {
     story: <>The page’s level has a second cost. The banner is compared with every other number written there. A
       help button arrives with 10000 and covers the banner’s end. We answer with 10001, and the numbers keep climbing.
       The next part shows what the browser gives us now.</>,
-    whereWeMeetIt: 'Style sheets with z-index values of 9999, 99999 and higher.',
+    commonUse: 'Style sheets with z-index values of 9999, 99999 and higher.',
     verdict: 'The help button is drawn over the banner’s end.',
     comparedWith: 'everything written at the page’s level, the help button included.',
     tabOrder: 'Raise a banner, then Open, then the banner’s dismiss button, then Help.',
-    markup: [...theCards([]), ...theBanner(''), ...theHelpButton],
-    rules: [...theRules, lines.blank, ...theHelpRule]
+    markup: [...cardLines([]), ...bannerLines(''), ...helpButtonLines],
+    rules: [...baseRules, lines.blank, ...helpRule]
   }
 };
 
@@ -96,7 +96,7 @@ const fourTexts = ['first', 'second', 'third', 'fourth'];
 
 export const FixedBannerExhibit: FC = () => {
   const {step, numberedSteps, choose: chooseStep} = useExhibitStep('demos-banner', steps, 'written-in-a-card');
-  const {story, whereWeMeetIt, verdict, comparedWith, tabOrder, markup, rules} = explanations[step];
+  const {story, commonUse, verdict, comparedWith, tabOrder, markup, rules} = explanations[step];
   const pinnedBanner = <p className="banner words-and-button wrapping-row plan-mint hairline-outline rounded-corners caption">
     <span>Banner · 9999</span>
     <DemoButton type="button" aria-label="Dismiss the banner" className="little-button button badged-pressable attentive">×</DemoButton>
@@ -111,7 +111,7 @@ export const FixedBannerExhibit: FC = () => {
       <p className="paragraph">{story}</p>
       <dl className="where-we-meet-it">
         <dt className="caption uppercase">Where we meet it</dt>
-        <dd className="paragraph">{whereWeMeetIt}</dd>
+        <dd className="paragraph">{commonUse}</dd>
       </dl>
       <p className="paragraph">The buttons in the drawing do nothing when pressed. They are there to show the Tab
         stops.</p>

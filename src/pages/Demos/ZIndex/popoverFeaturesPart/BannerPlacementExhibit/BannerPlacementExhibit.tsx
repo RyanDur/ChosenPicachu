@@ -81,14 +81,14 @@ const roomWaits: Record<Timing, string> = {
   with: 'Here neither waits, so the banners already up move while the new one is still on its way.'
 };
 
-const theSettings = {
+const bannerSettings = {
   'demos-banner-from': schema.literalUnion(...sides),
   'demos-banner-goes': schema.literalUnion(...edgeBanners.travels),
   'demos-banner-lands': schema.literalUnion(...landings),
   'demos-banner-room': schema.literalUnion(...timings)
 };
 
-type SettingName = keyof typeof theSettings;
+type SettingName = keyof typeof bannerSettings;
 
 const filledWith: Readonly<Partial<Record<SettingName, readonly (readonly [SettingName, string])[]>>> = {
   'demos-banner-room': [['demos-banner-from', 'top'], ['demos-banner-goes', 'down']]
@@ -101,7 +101,7 @@ const emptiedWith: Readonly<Partial<Record<SettingName, readonly SettingName[]>>
 type SettingButtonProps = {name: SettingName; value: string};
 
 const SettingButton: FC<PropsWithChildren<SettingButtonProps>> = ({name, value, children}) => {
-  const {keep, without, ...chosen} = useDecodedSearchParams(theSettings);
+  const {keep, without, ...chosen} = useDecodedSearchParams(bannerSettings);
   const emptyFills = Object.fromEntries(maybe(filledWith[name]).orElse([])
     .filter(([setting]) => not(has(chosen[setting]))));
   const hydrated = useHydration();
@@ -127,7 +127,7 @@ const itemClasses = (from?: Side): string => classes.of('banner-item', has(from)
 
 const foldClasses = (room?: Timing): string => classes.of('banner-fold', has(room) && 'clipped-at-its-shadow');
 
-const theBanner = (settings: Settings): Line[] => {
+const bannerTagLines = (settings: Settings): Line[] => {
   const opening = lines.plain(`<p id="saved" class="${bannerClasses(settings)}" popover="manual">`);
   return has(settings.lands) || has(settings.from) ? lines.marked([opening]) : [opening];
 };
@@ -135,7 +135,7 @@ const theBanner = (settings: Settings): Line[] => {
 const asWritten = (travel: Travel, first: Line[], later: Line[]): Line[] =>
   edgeBanners.newestFirst(travel) ? [...later, ...first] : [...first, ...later];
 
-const theList = (settings: Settings, travel: Travel): Line[] => lines.marked([
+const bannerListLines = (settings: Settings, travel: Travel): Line[] => lines.marked([
   lines.plain('<button popovertarget="banners" popovertargetaction="show">'),
   lines.plain('  Save'),
   lines.plain('</button>'),
@@ -151,11 +151,11 @@ const theList = (settings: Settings, travel: Travel): Line[] => lines.marked([
   lines.plain('</ul>')
 ]);
 
-const theSingleBanner = (settings: Settings): Line[] => [
+const singleBannerLines = (settings: Settings): Line[] => [
   lines.plain('<button popovertarget="saved" popovertargetaction="show">'),
   lines.plain('  Save'),
   lines.plain('</button>'),
-  ...theBanner(settings),
+  ...bannerTagLines(settings),
   lines.plain('  Saved.'),
   lines.plain('  <button popovertarget="saved" popovertargetaction="hide" aria-label="dismiss Saved.">'),
   lines.plain('    ×'),
@@ -164,17 +164,17 @@ const theSingleBanner = (settings: Settings): Line[] => [
 ];
 
 const markup = (settings: Settings): Line[] =>
-  maybe(settings.goes).either(travel => theList(settings, travel), () => theSingleBanner(settings));
+  maybe(settings.goes).either(travel => bannerListLines(settings, travel), () => singleBannerLines(settings));
 
-const theBannersMargin: Line[] = lines.fromTheExhibit(carve.unit(sheet, '.saved {'));
+const bannerMarginRule: Line[] = lines.fromTheExhibit(carve.unit(sheet, '.saved {'));
 
-const theCentering: Line[] = [...popoverDefaultRule, lines.blank, ...theBannersMargin];
+const centeringRules: Line[] = [...popoverDefaultRule, lines.blank, ...bannerMarginRule];
 
-const theLanding = (lands: Landing): Line[] => [
+const landingRule = (lands: Landing): Line[] => [
   lines.blank, ...lines.marked(lines.fromTheExhibit(carve.unit(sheet, `.lands-${lands} {`)))
 ];
 
-const theSlide = (sliding: string) => (from: Side): Line[] => [
+const slideRules = (sliding: string) => (from: Side): Line[] => [
   lines.blank,
   ...lines.marked(lines.fromTheExhibit([
     ...carve.unit(sheet, `${sliding} {`),
@@ -187,7 +187,7 @@ const rightLandings: ReadonlySet<Landing> = new Set(['right', 'top-right', 'bott
 const wrapsInward = (travel: Travel, lands?: Landing): boolean =>
   not(sideways.has(travel)) && maybe(lands).either(landing => rightLandings.has(landing), () => false);
 
-const theListsRules = (lands?: Landing) => (travel: Travel): Line[] => [
+const bannerListRules = (lands?: Landing) => (travel: Travel): Line[] => [
   lines.blank,
   ...lines.marked(lines.fromTheExhibit([
     ...carve.unit(sheet, '.saved:popover-open {'),
@@ -200,7 +200,7 @@ const theListsRules = (lands?: Landing) => (travel: Travel): Line[] => [
   ]))
 ];
 
-const theRoom = (travel: Travel, from?: Side) => (room: Timing): Line[] => [
+const roomRules = (travel: Travel, from?: Side) => (room: Timing): Line[] => [
   lines.blank,
   ...lines.marked(lines.fromTheExhibit([
     ...carve.unit(sheet, ':where(.room-before, .room-with) {'),
@@ -215,7 +215,7 @@ const theRoom = (travel: Travel, from?: Side) => (room: Timing): Line[] => [
   ...lines.marked(carve.unit(surfaceSheet, '.clipped-at-its-shadow {'))
 ];
 
-const theTimes = ({from, goes}: Settings): Line[] => has(from) || has(goes) ? [
+const durationLines = ({from, goes}: Settings): Line[] => has(from) || has(goes) ? [
   ...lines.marked([
     ...carve.between(timingCss, '--slide-duration:', '--slide-duration:'),
     ...has(goes) ? carve.between(timingCss, '--fold-duration:', '--fold-duration:') : []
@@ -223,19 +223,19 @@ const theTimes = ({from, goes}: Settings): Line[] => has(from) || has(goes) ? [
   lines.blank
 ] : [];
 
-const theRules = (settings: Settings): Line[] => {
+const bannerRules = (settings: Settings): Line[] => {
   const {lands, from, goes, room} = settings;
   return [
-    ...theTimes(settings),
-    ...theCentering,
-    ...maybe(lands).map(theLanding).orElse([]),
-    ...maybe(goes).map(theListsRules(lands)).orElse([]),
-    ...maybe(from).map(theSlide(has(goes) ? '.sliding-item' : '.slides')).orElse([]),
-    ...maybe(goes).mBind(travel => maybe(room).map(theRoom(travel, from))).orElse([])
+    ...durationLines(settings),
+    ...centeringRules,
+    ...maybe(lands).map(landingRule).orElse([]),
+    ...maybe(goes).map(bannerListRules(lands)).orElse([]),
+    ...maybe(from).map(slideRules(has(goes) ? '.sliding-item' : '.slides')).orElse([]),
+    ...maybe(goes).mBind(travel => maybe(room).map(roomRules(travel, from))).orElse([])
   ];
 };
 
-const theBannerChosen = ({lands, from, goes, room}: Settings, banners: readonly EdgeBanner[]) => ({
+const chosenBanner = ({lands, from, goes, room}: Settings, banners: readonly EdgeBanner[]) => ({
   landingOr: (unchosen: string): string => maybe(lands).map(landing => landingNames[landing]).orElse(unchosen),
   whenListed: (asAList: (travel: Travel) => ReactElement, alone: () => ReactElement): ReactElement =>
     maybe(goes).and(maybe(banners[0])).map(([travel]) => travel).either(asAList, alone),
@@ -251,11 +251,11 @@ export const BannerPlacementExhibit: FC = () => {
     'demos-banner-from': from, 'demos-banner-lands': lands, 'demos-banner-goes': goes, 'demos-banner-room': room,
     keep,
     without
-  } = useDecodedSearchParams(theSettings);
+  } = useDecodedSearchParams(bannerSettings);
   const [raised, dispatch] = useReducer(edgeBanners.reduce, edgeBanners.initial);
   const {banners} = raised;
   if (not(has(goes)) && has(banners)) dispatch(edgeBannerChange.emptied());
-  const chosen = theBannerChosen({lands, from, goes, room}, banners);
+  const chosen = chosenBanner({lands, from, goes, room}, banners);
   const bannerId = useId();
   const hydrated = useHydration();
   const takesTheFocus = (control: HTMLButtonElement | null): void => {
@@ -347,7 +347,7 @@ export const BannerPlacementExhibit: FC = () => {
       </section>
       <section className="side-by-side">
         <Snippet label="HTML" lines={markup({lands, from, goes, room})} saysWritten/>
-        <Snippet label="CSS" lines={theRules({lands, from, goes, room})}/>
+        <Snippet label="CSS" lines={bannerRules({lands, from, goes, room})}/>
       </section>
       <output className="paragraph bold" aria-label="what the banner did">The banner
         opens {chosen.landingOr('in the middle')} of the window{has(from) &&

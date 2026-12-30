@@ -7,41 +7,41 @@ import {useControls} from '../../readerSettings/useControls';
 import {settingValues, ContextTrigger} from '../../readerSettings';
 import '../ZIndex.css';
 
-type TriggerExplanation = {words: string; story: string; whereWeMeetIt: string; rule: string; wornAs: string};
+type TriggerExplanation = {words: string; story: string; commonUse: string; rule: string; wornAs: string};
 
 const explanations: Record<ContextTrigger, TriggerExplanation> = {
   nothing: {
     words: 'nothing',
     story: 'Card A wears nothing. It forms no stacking context, so the browser compares the list’s 9999 with card B’s 1 in the page’s context.',
-    whereWeMeetIt: 'A plain card in a list or a grid.',
+    commonUse: 'A plain card in a list or a grid.',
     rule: '.a { }',
     wornAs: ''
   },
   'z-index': {
     words: 'z-index: 1',
     story: 'z-index: 1 forms a stacking context on a positioned box, and on a grid or flex item, which card A is here. position: relative alone forms none. It takes the z-index. The list’s 9999 now counts only inside card A. Card B, also at 1 and later in the code, is drawn over card A.',
-    whereWeMeetIt: 'A card raised over its neighbors on hover, or a sticky header given a number.',
+    commonUse: 'A card raised over its neighbors on hover, or a sticky header given a number.',
     rule: '.a { z-index: 1; }',
     wornAs: 'forms-context'
   },
   opacity: {
     words: 'opacity: 0.9',
     story: 'opacity: 0.9, like any opacity below 1, forms a context, because the browser draws the card as one layer and then fades it. A card that fades in traps its list, and nothing in the style sheet says z-index.',
-    whereWeMeetIt: 'A card that fades in, a dimmed or disabled card, or a hover that lightens it.',
+    commonUse: 'A card that fades in, a dimmed or disabled card, or a hover that lightens it.',
     rule: '.a { opacity: 0.9; }',
     wornAs: 'faded'
   },
   transform: {
     words: 'transform: rotate(-1deg)',
     story: 'Any transform forms a context, even translate(0), for the same reason: the card becomes one layer. A card that slides in traps what it holds.',
-    whereWeMeetIt: 'A card that slides or scales in, lifts on hover, or is centered with translate.',
+    commonUse: 'A card that slides or scales in, lifts on hover, or is centered with translate.',
     rule: '.a { transform: rotate(-1deg); }',
     wornAs: 'turned'
   },
   isolation: {
     words: 'isolation: isolate',
     story: 'isolation: isolate forms a context and does nothing more. We use it to keep the z-indexes of one part of the page inside it on purpose, instead of as a side effect of opacity or a transform.',
-    whereWeMeetIt: 'A component whose z-indexes we want kept to itself.',
+    commonUse: 'A component whose z-indexes we want kept to itself.',
     rule: '.a { isolation: isolate; }',
     wornAs: 'isolated'
   }
@@ -70,7 +70,7 @@ const rulesFor = (trigger: ContextTrigger): Line[] => [
 export const ContextTriggersExhibit: FC = () => {
   const {wears: trigger, change} = useControls();
   const drawingName = useId();
-  const {story, whereWeMeetIt, wornAs} = explanations[trigger];
+  const {story, commonUse, wornAs} = explanations[trigger];
   const formsAContext = trigger !== 'nothing';
 
   return <Exhibit name="What card A wears">
@@ -83,7 +83,7 @@ export const ContextTriggersExhibit: FC = () => {
       <p className="paragraph">{story}</p>
       <dl className="where-we-meet-it">
         <dt className="caption uppercase">Where we meet it</dt>
-        <dd className="paragraph">{whereWeMeetIt}</dd>
+        <dd className="paragraph">{commonUse}</dd>
       </dl>
       <section className="beside">
         <Snippet label="HTML" lines={markup}/>
