@@ -1,4 +1,4 @@
-import {anyRequestRespondsWith} from '@__test_support/server';
+import {allRequests} from '@__test_support/allRequests';
 import {
   aicArtOptions,
   aicArtResponse,
@@ -35,7 +35,7 @@ describe('art from AIC', () => {
 
   describe('one piece', () => {
     test('turns a full AIC piece into art, picture, srcset and alt text', async () => {
-      anyRequestRespondsWith(JSON.stringify(pieceResponse));
+      allRequests.answerWith(JSON.stringify(pieceResponse));
 
       const actual = await collections.work({id: String(pieceResponse.data.id), museum: Museum.AIC}).orNull();
 
@@ -44,7 +44,7 @@ describe('art from AIC', () => {
 
     test('an AIC piece without an image has no picture and no srcset', async () => {
       const withoutImage = anAICPieceResponse({...pieceResponse.data, image_id: null});
-      anyRequestRespondsWith(JSON.stringify(withoutImage));
+      allRequests.answerWith(JSON.stringify(withoutImage));
 
       const actual = await collections.work({id: String(withoutImage.data.id), museum: Museum.AIC}).orNull();
 
@@ -56,7 +56,7 @@ describe('art from AIC', () => {
     const search = faker.lorem.word();
 
     test("reads the suggestions out of AIC's autocomplete", async () => {
-      anyRequestRespondsWith(JSON.stringify(aicArtOptions));
+      allRequests.answerWith(JSON.stringify(aicArtOptions));
 
       const actual = await collections.suggestions({search, count: options.length, museum: Museum.AIC}).orNull();
 

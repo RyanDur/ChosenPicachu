@@ -1,22 +1,23 @@
 import {http, HttpResponse} from 'msw';
-import {HISTORY, server} from '@__test_support/server';
+import {server} from '@__test_support/server';
+import {standInAddresses} from '@__test_support/standInAddresses';
 import {HTTPError} from '@transport';
 import {Candle, Period} from '../../candles';
 import {FeedTrouble} from '../../exchange';
 import {MarketAction, marketActions} from '../../marketActions';
 import {plainHistory} from '../plainHistory';
 
-const candlesAt = `${HISTORY}/products/BTC-USD/candles`;
+const candlesAt = `${standInAddresses.history}/products/BTC-USD/candles`;
 const historyAnswers = (answer: () => Response): void => {
   server.use(http.get(candlesAt, answer));
 };
 const fetchedFor = (signal = new AbortController().signal) =>
-  plainHistory.periodCandles(HISTORY, 'BTC-USD', 'granularity=60', signal);
+  plainHistory.periodCandles(standInAddresses.history, 'BTC-USD', 'granularity=60', signal);
 const aRequestForTheHour = () => {
   const dispatched: MarketAction[] = [];
   const told: FeedTrouble[] = [];
   const stop = plainHistory.candlesFor(
-    {base: HISTORY, product: 'BTC-USD'}, Period.hour, action => dispatched.push(action), trouble => told.push(trouble));
+    {base: standInAddresses.history, product: 'BTC-USD'}, Period.hour, action => dispatched.push(action), trouble => told.push(trouble));
   return {dispatched, told, stop};
 };
 const aCandle = (openedAt: number): Candle => ({openedAt, low: 1, high: 3, open: 2, close: 2.5, volume: 1});

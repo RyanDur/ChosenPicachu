@@ -1,5 +1,6 @@
 import {TestApp} from '@__test_support/TestApp';
-import {anyRequestRespondsWith, requestsAsked} from '@__test_support/server';
+import {allRequests} from '@__test_support/allRequests';
+import {requestLog} from '@__test_support/requestLog';
 import {render, waitFor} from '@testing-library/react';
 import {environment, HTTPError} from '@transport';
 import {Paths} from '@navigation';
@@ -78,8 +79,8 @@ describe('viewing a piece', () => {
   });
 
   test('a piece opened from another museum is never asked of the Art Institute', async () => {
-    const asked = requestsAsked(({href}) => href.startsWith(environment.aicDomain) ? href : null);
-    anyRequestRespondsWith(JSON.stringify(vamPieceResponse));
+    const asked = requestLog.asked(({href}) => href.startsWith(environment.aicDomain) ? href : null);
+    allRequests.answerWith(JSON.stringify(vamPieceResponse));
 
     render(<TestApp at={`${Paths.artGallery}${fromVAMToPiece.id}?gallery-tab=${Museum.VAM}`}/>);
 
@@ -88,7 +89,7 @@ describe('viewing a piece', () => {
   });
 
   test('a piece saved with the old name for its museum opens from that museum, and reads with the new name', async () => {
-    anyRequestRespondsWith(JSON.stringify(vamPieceResponse));
+    allRequests.answerWith(JSON.stringify(vamPieceResponse));
     render(<TestApp at={`${Paths.artGallery}${fromVAMToPiece.id}?tab=${Museum.VAM}&search=cats`}/>);
 
     await waitFor(() => expect(appAddress.search()).toHaveTextContent(new RegExp(`^\\?gallery-tab=${Museum.VAM}&gallery-search=cats$`)));
@@ -104,7 +105,7 @@ describe('viewing a piece', () => {
   });
 
   test('says the artist is unknown when the museum names none', async () => {
-    anyRequestRespondsWith(JSON.stringify({...harvardPieceResponse, people: []}));
+    allRequests.answerWith(JSON.stringify({...harvardPieceResponse, people: []}));
 
     render(<TestApp at={`${Paths.artGallery}${harvardPiece.id}?gallery-tab=${Museum.HARVARD}`}/>);
 
@@ -112,7 +113,7 @@ describe('viewing a piece', () => {
   });
 
   test('the picture on a piece’s own page is no link', async () => {
-    anyRequestRespondsWith(JSON.stringify(harvardPieceResponse));
+    allRequests.answerWith(JSON.stringify(harvardPieceResponse));
 
     render(<TestApp at={`${Paths.artGallery}${harvardPiece.id}?gallery-tab=${Museum.HARVARD}`}/>);
 
@@ -121,7 +122,7 @@ describe('viewing a piece', () => {
   });
 
   test('shows nothing but an error and says the museum is having trouble', async () => {
-    anyRequestRespondsWith(HTTPError.SERVER_ERROR, 500);
+    allRequests.answerWith(HTTPError.SERVER_ERROR, 500);
     render(<TestApp at={`${Paths.artGallery}1234?gallery-tab=${Museum.AIC}`}/>);
 
     expect(await artPiece.refusalAppears()).toBeInTheDocument();

@@ -1,7 +1,9 @@
 import {maybe} from '@ryandur/sand';
 import * as schema from 'schemawax';
 import {WebSocketClientConnectionProtocol as Client} from '@mswjs/interceptors/WebSocket';
-import {FEED, feedLink, server} from '@__test_support/server';
+import {feedLink} from '@__test_support/feedLink';
+import {server} from '@__test_support/server';
+import {standInAddresses} from '@__test_support/standInAddresses';
 
 export type Taken = 'bought' | 'sold';
 
@@ -57,7 +59,7 @@ let feeds = 0;
 
 export const listeningFeed = (refusing = false): Promise<Feed> => {
   feeds += 1;
-  const url = `${FEED}/${feeds}`;
+  const url = `${standInAddresses.feed}/${feeds}`;
   const clients = new Set<Client>();
   let connections = 0;
   server.use(feedLink.addEventListener('connection', ({client}) => {

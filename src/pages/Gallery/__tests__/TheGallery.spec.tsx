@@ -1,7 +1,7 @@
 import {appAddress} from '@__test_support/address';
 import {freshBrowser} from '@__test_support/freshBrowser';
 import {heldClock} from '@__test_support/heldClock';
-import {requestsAsked} from '@__test_support/server';
+import {requestLog} from '@__test_support/requestLog';
 import {siteLinks} from '@__test_support/siteLinks';
 import {TestApp} from '@__test_support/TestApp';
 import {
@@ -764,7 +764,7 @@ describe('The gallery.', () => {
   });
 
   test('Harvard is asked whether it is open at the address its first wall is asked at when the wall is its opening size, so the browser can answer the second from the first', async () => {
-    const asked = requestsAsked(({href}) => href.startsWith(environment.harvardDomain) ? href : null);
+    const asked = requestLog.asked(({href}) => href.startsWith(environment.harvardDomain) ? href : null);
     setupAICAllArtResponse(aicArtResponse);
     setupHarvardAllArtResponse(harvardArtResponse);
     render(<TestApp at={Paths.artGallery}/>);
@@ -779,7 +779,7 @@ describe('The gallery.', () => {
   });
 
   test('Cleveland is asked whether it is open at the address its first wall is asked at when the wall is its opening size, so the browser can answer the second from the first', async () => {
-    const asked = requestsAsked(({href}) => href.startsWith(environment.clevelandDomain) ? href : null);
+    const asked = requestLog.asked(({href}) => href.startsWith(environment.clevelandDomain) ? href : null);
     setupAICAllArtResponse(aicArtResponse);
     setupClevelandAllArtResponse(clevelandArtResponse);
     render(<TestApp at={Paths.artGallery}/>);

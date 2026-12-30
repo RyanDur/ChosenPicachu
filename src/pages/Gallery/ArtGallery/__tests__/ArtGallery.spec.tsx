@@ -1,6 +1,7 @@
 import {TestApp} from '@__test_support/TestApp';
 import {GalleryProviders} from '@pages/Gallery/GalleryProviders';
-import {anyRequestFailsToConnect, requestsAnswered} from '@__test_support/server';
+import {allRequests} from '@__test_support/allRequests';
+import {requestLog} from '@__test_support/requestLog';
 import {environment} from '@transport';
 import {render, waitFor} from '@testing-library/react';
 import {ArtGallery} from '@pages/Gallery/ArtGallery';
@@ -17,7 +18,7 @@ import {artGallery} from '@pages/Gallery/ArtGallery/__test_support';
 
 describe('The gallery.', () => {
   test('loads the wall exactly once on mount', async () => {
-    const wallsAsked = requestsAnswered(answered => answered.href.startsWith(`${environment.aicDomain}/search`) ? answered.href : null);
+    const wallsAsked = requestLog.answered(answered => answered.href.startsWith(`${environment.aicDomain}/search`) ? answered.href : null);
     setupAICAllArtResponse(aicArtResponse);
     render(<TestApp at={Paths.artGallery}/>);
 
@@ -67,7 +68,7 @@ describe('The gallery.', () => {
   });
 
   test('a museum that cannot be reached leaves the wall empty, and says so', async () => {
-    anyRequestFailsToConnect();
+    allRequests.failToConnect();
 
     render(<TestApp at={`${Paths.artGallery}?gallery-page=23&gallery-search=g&gallery-size=8&gallery-tab=${Museum.HARVARD}`}><GalleryProviders gallery={Paths.artGallery}><ArtGallery/></GalleryProviders></TestApp>);
 

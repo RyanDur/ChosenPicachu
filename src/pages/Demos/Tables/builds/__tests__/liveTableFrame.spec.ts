@@ -1,6 +1,6 @@
 import {waitFor} from '@testing-library/react';
 import {environment} from '@transport';
-import {tradeHistoryAnswers, tradeHistoryKeepsQuiet, tradeHistoryRefuses} from '@__test_support/server';
+import {standInTradeHistory} from '@__test_support/standInTradeHistory';
 import {
   feedIsSubscribed, recentTradesNewestFirst, broadcast, Feed, hangUp, hangUpEveryFeed, listeningFeed, tradeFrame
 } from '@components/market/__test_support';
@@ -33,7 +33,7 @@ describe('the live frame', () => {
   });
 
   test('stands in a region named for it', async () => {
-    tradeHistoryKeepsQuiet();
+    standInTradeHistory.keepsQuiet();
     await standStreaming();
 
     expect(stillTable.inTheLiveRegion())
@@ -41,7 +41,7 @@ describe('the live frame', () => {
   });
 
   test('keeps its dashes, and says it is busy, until the recent past arrives', async () => {
-    tradeHistoryKeepsQuiet();
+    standInTradeHistory.keepsQuiet();
     await standStreaming();
 
     expect(await stillTable.found()).toHaveAttribute('aria-busy', 'true');
@@ -49,7 +49,7 @@ describe('the live frame', () => {
   });
 
   test('fills its numbers from the market’s recent trades, and stops saying it is busy', async () => {
-    tradeHistoryAnswers(recentTradesNewestFirst);
+    standInTradeHistory.answers(recentTradesNewestFirst);
     await standStreaming();
 
     await waitFor(() => expect(stillTable.numbersOf('this hour').map(ticked.numberIn))
@@ -58,7 +58,7 @@ describe('the live frame', () => {
   });
 
   test('its numbers change as trades arrive', async () => {
-    tradeHistoryAnswers([]);
+    standInTradeHistory.answers([]);
     const feed = await standStreaming();
     const table = await stillTable.found();
     await waitFor(() => expect(table).toHaveAttribute('aria-busy', 'false'));
@@ -70,7 +70,7 @@ describe('the live frame', () => {
   });
 
   test('tells a screen reader which way the newest trade moved a number', async () => {
-    tradeHistoryAnswers([]);
+    standInTradeHistory.answers([]);
     const feed = await standStreaming();
     await aTradeIsCounted(feed);
 
@@ -80,14 +80,14 @@ describe('the live frame', () => {
   });
 
   test('says the market didn’t answer when it refuses the recent past', async () => {
-    tradeHistoryRefuses();
+    standInTradeHistory.refuses();
     await standStreaming();
 
     expect(await stillTable.findLineUnder()).toHaveTextContent(refusal);
   });
 
   test('says the feed stopped when it hangs up', async () => {
-    tradeHistoryAnswers([]);
+    standInTradeHistory.answers([]);
     const feed = await standStreaming();
 
     hangUp(feed);
@@ -96,7 +96,7 @@ describe('the live frame', () => {
   });
 
   test('after the market refuses the recent past, counts only the trades that stream in', async () => {
-    tradeHistoryRefuses();
+    standInTradeHistory.refuses();
     const feed = await standStreaming();
     const table = await stillTable.found();
     await waitFor(() => expect(table).toHaveAttribute('aria-busy', 'false'));
@@ -108,7 +108,7 @@ describe('the live frame', () => {
   });
 
   test('says the market didn’t answer once, however many trades arrive after', async () => {
-    tradeHistoryRefuses();
+    standInTradeHistory.refuses();
     const feed = await standStreaming();
     const status = await stillTable.findLineUnder();
     await waitFor(() => expect(status).toHaveTextContent(refusal));
@@ -122,7 +122,7 @@ describe('the live frame', () => {
   });
 
   test('says nothing of the market when it answers', async () => {
-    tradeHistoryAnswers(recentTradesNewestFirst);
+    standInTradeHistory.answers(recentTradesNewestFirst);
     await standStreaming();
     const table = await stillTable.found();
     await waitFor(() => expect(table).toHaveAttribute('aria-busy', 'false'));
@@ -142,7 +142,7 @@ describe('the live frame', () => {
   });
 
   test('holds no grip, no menu and no handle', async () => {
-    tradeHistoryAnswers([]);
+    standInTradeHistory.answers([]);
     await standStreaming();
     const table = await stillTable.found();
     await waitFor(() => expect(table).toHaveAttribute('aria-busy', 'false'));
@@ -162,7 +162,7 @@ describe('the live frame', () => {
     afterEach(() => window.removeEventListener('message', hearing));
 
     test('how many trades it holds, how many cells its last write changed, and what it brought', async () => {
-      tradeHistoryAnswers([]);
+      standInTradeHistory.answers([]);
       const feed = await standStreaming();
 
       await aTradeIsCounted(feed);
@@ -172,7 +172,7 @@ describe('the live frame', () => {
     });
 
     test('no delivery before the first trade', async () => {
-      tradeHistoryAnswers([]);
+      standInTradeHistory.answers([]);
       await standStreaming();
 
       await waitFor(() => expect(postedFacts).not.toHaveLength(0));
@@ -180,7 +180,7 @@ describe('the live frame', () => {
     });
 
     test('how many trades came together, and the newest of them', async () => {
-      tradeHistoryAnswers([]);
+      standInTradeHistory.answers([]);
       const feed = await standStreaming();
 
       broadcast(feed, [tradeFrame(50001, now - 1, '0.1', 'sold'), tradeFrame(50002, now, '0.2', 'bought')]);
@@ -190,7 +190,7 @@ describe('the live frame', () => {
     });
 
     test('the trades its own store holds for the last hour', async () => {
-      tradeHistoryAnswers([]);
+      standInTradeHistory.answers([]);
       const feed = await standStreaming();
 
       broadcast(feed, [tradeFrame(50001, now - 1, '0.1', 'sold'), tradeFrame(50002, now, '0.2', 'bought')]);
@@ -199,7 +199,7 @@ describe('the live frame', () => {
     });
 
     test('only the cells that leave their dash once an empty recent past arrives', async () => {
-      tradeHistoryAnswers([]);
+      standInTradeHistory.answers([]);
       await standStreaming();
 
       await waitFor(() => expect(postedFacts).toContainEqual(expect.objectContaining({cellsChanged: 20})));
