@@ -4,7 +4,7 @@ import {Search} from '@pages/Gallery/settings/Search';
 import {useGallery} from '@pages/Gallery/wall';
 import {museums} from '@components/museums';
 import {GallerySettingsPopover} from './GallerySettingsPopover';
-import '../standingSettings.css';
+import '../../standingSettings.css';
 import './GallerySettings.css';
 
 const SettingsButton: FC<{readonly popoverTarget: string}> = ({popoverTarget}) => {

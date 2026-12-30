@@ -1,4 +1,4 @@
-import {SubmitEvent, useId} from 'react';
+import {FC, SubmitEvent, useId} from 'react';
 import {Maybe, maybe, not, nothing, some} from '@ryandur/sand';
 import {useGallery} from '@pages/Gallery/wall';
 import {pages} from '@pages/Gallery/pages';
@@ -13,7 +13,7 @@ const numberSent = (sent: FormData, name: string): Maybe<number> => maybe(sent.g
   .mBind(typed => typeof typed === 'string' && typed.trim() !== '' ? some(Number(typed)) : nothing())
   .mBind(number => maybe(number, read => not(Number.isNaN(read))));
 
-export const PageControl = () => {
+export const PageControl: FC = () => {
   const {pagination, 'gallery-page': page, 'gallery-size': size, keep} = useGallery();
   const goTo = useId();
   const perPage = useId();
