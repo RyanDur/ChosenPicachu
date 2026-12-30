@@ -10,7 +10,7 @@ import {stillTable} from '../../builds/StillTable/__test_support/stillTable';
 import {tradePath} from '../../builds/LiveTable/LiveTableBuild/TradePath/__test_support/tradePath';
 import {ticked} from '../../__test_support/ticked';
 import {tablesTab} from '@pages/Demos/Tables/__test_support';
-import {partStory} from '@pages/Demos/Tables/recipe/__test_support';
+import {partStory} from '@pages/Demos/Tables/stories/__test_support';
 
 const theLivePart = demosAt('tables/the-live-table-and-the-store', '?demos-world=react');
 const theVanillaPart = demosAt('tables/the-live-table-and-the-store', '?demos-world=vanilla');

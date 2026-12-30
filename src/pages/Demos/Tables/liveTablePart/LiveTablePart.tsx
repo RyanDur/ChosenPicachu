@@ -60,7 +60,7 @@ import stillCssPath from '../builds/still-table.css?path';
 import tableRoomCssPath from '../table-room.css?path';
 import tickingCssPath from '../builds/Ticking.css?path';
 import surfaceCss from '../../../../styles/surface.css?sample';
-import {AcceptanceExamples, PartStory, TraderPreview} from '../recipe';
+import {AcceptanceExamples, PartStory, TraderPreview} from '../stories';
 import {Term} from '../Term';
 import {PartLink} from '@pages/Demos/ZIndexDemo';
 import {LiveExhibit} from './LiveExhibit';
