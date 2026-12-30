@@ -1,5 +1,5 @@
 import {has, maybe} from '@ryandur/sand';
-import {Trade} from './coinbase';
+import {Trade} from '../coinbase';
 import {Period} from './period';
 import {periods} from './periods';
 

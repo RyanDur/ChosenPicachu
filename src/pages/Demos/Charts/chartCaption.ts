@@ -1,5 +1,5 @@
 import {unions} from '@components/unions';
-import {Period, PeriodHistory} from '@components/market';
+import {Period, PeriodHistory} from '@components/market/candles';
 import {periodDisplay} from './periodDisplay';
 
 const of = (history: PeriodHistory, candles: number, period: Period): string => {

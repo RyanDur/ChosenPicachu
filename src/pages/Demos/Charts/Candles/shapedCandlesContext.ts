@@ -1,5 +1,5 @@
 import {createContext} from 'react';
-import {Candle} from '@components/market';
+import {Candle} from '@components/market/candles';
 import {CandleShape, VolumeShape} from './candleShapes';
 
 export type ShapedCandles = {

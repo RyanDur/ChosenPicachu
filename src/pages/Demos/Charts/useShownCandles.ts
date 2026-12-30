@@ -1,4 +1,5 @@
-import {Candle, candles, marketReads, Period, PeriodHistory, periodHistory, periods} from '@components/market';
+import {marketReads} from '@components/market';
+import {Candle, candles, Period, PeriodHistory, periodHistory, periods} from '@components/market/candles';
 import {useMarketRead} from '@components/market/Trading';
 import {usePeriodCandles} from './usePeriodCandles';
 import {useDesk} from './useDesk';

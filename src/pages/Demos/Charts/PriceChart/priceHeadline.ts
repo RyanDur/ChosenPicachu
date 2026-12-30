@@ -1,5 +1,6 @@
 import {maybe} from '@ryandur/sand';
-import {Candle, Trade} from '@components/market';
+import {Trade} from '@components/market';
+import {Candle} from '@components/market/candles';
 import {sideOf} from '../sides';
 
 type Prices = {first: number; last: number};

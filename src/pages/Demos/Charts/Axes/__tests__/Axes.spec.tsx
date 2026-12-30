@@ -1,6 +1,7 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
-import {Candle, money} from '@components/market';
+import {money} from '@components/market';
+import {Candle} from '@components/market/candles';
 import {Axes, axisExtent, ChartAxesContext} from '@pages/Demos/Charts/Axes';
 import {axes} from '../__test_support/axes';
 
