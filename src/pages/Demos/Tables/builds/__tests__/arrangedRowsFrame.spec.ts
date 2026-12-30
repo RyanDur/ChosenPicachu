@@ -9,13 +9,13 @@ import arrangedRowsHtml from '../ArrangedRowsTable/vanilla/arranged-rows-table.h
 import {arrangedRowsBoot} from '../ArrangedRowsTable/vanilla/boot';
 
 describe('the arranged rows frame', () => {
-  const rowsTold: string[] = [];
+  const rowsMoved: string[] = [];
   const hearing = ({data}: MessageEvent): void => {
-    rowsMovedMessage.heard(data).map(rows => rowsTold.push(rows));
+    rowsMovedMessage.heard(data).map(rows => rowsMoved.push(rows));
   };
 
   beforeEach(() => {
-    rowsTold.length = 0;
+    rowsMoved.length = 0;
     window.addEventListener('message', hearing);
   });
 
@@ -70,6 +70,6 @@ describe('the arranged rows frame', () => {
     await vanillaFrame.liftAndLetGo(3);
 
     await vanillaFrame.moveRowByKey(3, '{ArrowUp}');
-    await waitFor(() => expect(rowsTold).toEqual(['minute,fifteen-minutes,five-minutes,hour,session']));
+    await waitFor(() => expect(rowsMoved).toEqual(['minute,fifteen-minutes,five-minutes,hour,session']));
   });
 });
