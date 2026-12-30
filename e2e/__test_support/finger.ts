@@ -1,9 +1,9 @@
 import {maybe, not} from '@ryandur/sand';
 import type {Locator, Page} from '@playwright/test';
 import {boxOf} from './box';
-import {dragReads} from './dragReads';
+import {dragReadings} from './dragReadings';
 import {assertionPatience} from './patience';
-import {painted} from './painted';
+import {paintWait} from './paintWait';
 
 const fingerReach = 44;
 
@@ -11,9 +11,9 @@ const miss = fingerReach / 2 - 2;
 
 const tap = async (page: Page, aimedAt: Locator): Promise<void> => {
   await aimedAt.click({trial: true});
-  await dragReads.centeredInView(aimedAt);
+  await dragReadings.centeredInView(aimedAt);
   // Chromium moves an anchored box to its scrolled place only when it next renders a frame.
-  await painted.twoFrames(page);
+  await paintWait.twoFrames(page);
   const box = await boxOf(aimedAt, 'nothing on screen to tap');
   await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2 + miss);
 };

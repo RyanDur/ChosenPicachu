@@ -19,13 +19,13 @@ const readByLocators = 'a journey reads the page through locators and web-first 
 const looksRefused = ['getComputedStyle', 'computedStyleMap', 'toHaveCSS']
   .map(property => ({property, message: lookInAJourney}));
 const readsWithAReason = [
-  'e2e/__test_support/anotherWindow.ts', 'e2e/__test_support/dragReads.ts', 'e2e/__test_support/nudgeToDragover.ts',
-  'e2e/__test_support/fade.ts',
+  'e2e/__test_support/secondWindow.ts', 'e2e/__test_support/dragReadings.ts', 'e2e/__test_support/nudgeToDragover.ts',
+  'e2e/__test_support/liftedItem.ts',
   'e2e/__test_support/focusRing.ts',
-  'e2e/__test_support/frameOf.ts',
+  'e2e/__test_support/frameDocument.ts',
   'e2e/__test_support/hydration.ts',
   'e2e/__test_support/keyboard.ts',
-  'e2e/__test_support/painted.ts',
+  'e2e/__test_support/paintWait.ts',
   'e2e/__test_support/scrolling.ts',
   'e2e/__test_support/sortableList.ts',
   'e2e/__test_support/wholeOnTop.ts'
@@ -488,7 +488,7 @@ module.exports = [
     }
   },
   {
-    files: ['e2e/__test_support/fade.ts'],
+    files: ['e2e/__test_support/liftedItem.ts'],
     rules: {'no-restricted-globals': 'off'}
   },
   {

@@ -1,6 +1,6 @@
 import type {Locator, Page} from '@playwright/test';
 import {not} from '@ryandur/sand';
-import {drawingReads} from './drawingReads';
+import {drawingOverlap} from './drawingOverlap';
 import {pileCards, type Card} from './pileCards';
 import {siteFrame} from './siteFrame';
 
@@ -11,13 +11,13 @@ export const paintOrderExhibit = (page: Page) => {
   const drawn = (card: Card): Locator => pile.getByRole('listitem').filter({hasText: card});
   return {
     isOnTop: (card: Card) => (): Promise<boolean> =>
-      drawingReads.takesAPressWhereAllMeet(drawn(card), pileCards.map(drawn)),
+      drawingOverlap.takesAPressWhereAllMeet(drawn(card), pileCards.map(drawn)),
     takesAPress: (card: Card) => (): Promise<boolean> =>
-      drawingReads.takesAPressWhereAllMeet(drawn(card), [drawn(card)]),
+      drawingOverlap.takesAPressWhereAllMeet(drawn(card), [drawn(card)]),
     noTwoCardsMeet: async (): Promise<boolean> => {
-      const boxes = await drawingReads.boxesOnceAllDrawn(pileCards.map(drawn));
+      const boxes = await drawingOverlap.boxesOnceAllDrawn(pileCards.map(drawn));
       return boxes.length > 0
-        && boxes.every((box, at) => boxes.slice(at + 1).every(other => not(drawingReads.meet([box, other]))));
+        && boxes.every((box, at) => boxes.slice(at + 1).every(other => not(drawingOverlap.meet([box, other]))));
     },
     raise: async (card: Card): Promise<void> => {
       await siteFrame(page).hydrated();

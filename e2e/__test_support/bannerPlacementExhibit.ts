@@ -1,6 +1,6 @@
 import type {Locator, Page} from '@playwright/test';
 import {boxOf, type Box} from './box';
-import {drawingReads} from './drawingReads';
+import {drawingOverlap} from './drawingOverlap';
 import {browserWindow} from './browserWindow';
 import {wheel} from './wheel';
 
@@ -67,7 +67,7 @@ export const bannerPlacementExhibit = (page: Page) => {
           return y + height / 2 - middleOfTheGap;
         }
       });
-      const {x, y} = drawingReads.middleOfTheOverlap([gap, await boxOf(toTheRight)]);
+      const {x, y} = drawingOverlap.middleOf([gap, await boxOf(toTheRight)]);
       await page.mouse.click(x, y);
     },
     dismisses: (): Promise<void> => dismissOf('Saved.').click(),

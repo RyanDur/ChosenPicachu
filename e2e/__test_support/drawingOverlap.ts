@@ -1,12 +1,12 @@
 import type {Locator} from '@playwright/test';
 import {maybe, not} from '@ryandur/sand';
 import type {Box} from './box';
-import {dragReads} from './dragReads';
+import {dragReadings} from './dragReadings';
 import {inTime} from './inTime';
 import {middleOf} from './middleOf';
 import {assertionPatience} from './patience';
 import type {Point} from './point';
-import {painted} from './painted';
+import {paintWait} from './paintWait';
 import {siteFrame} from './siteFrame';
 
 export type Pressed = 'the list' | 'card B';
@@ -47,7 +47,7 @@ const whereTheyMeetOn = async (
   const [on, ...boxes] = await boxesOnceAllDrawn([pressed, ...meeting]);
   if (boxes.length === 0) return 'not drawn yet';
   if (Date.now() < giveUpAt && not(meet(boxes))) {
-    await painted.twoFrames(pressed.page());
+    await paintWait.twoFrames(pressed.page());
     return whereTheyMeetOn(pressed, meeting, giveUpAt);
   }
   const middle = middleOfTheOverlap(boxes);
@@ -63,7 +63,7 @@ const takesAPressWhereAllMeet = async (
   pressed: Locator, meeting: Locator[], centered = pressed
 ): Promise<boolean> => {
   await siteFrame(pressed.page()).hydrated();
-  await dragReads.centeredInView(centered);
+  await dragReadings.centeredInView(centered);
   const position = await whereTheyMeetOn(pressed, meeting);
   if (position === 'not drawn yet' || not(await landsOn(pressed, position))) return false;
   const after = await whereTheyMeetOn(pressed, meeting);
@@ -78,6 +78,6 @@ const takesAPressWhereTheyMeet = (drawing: Locator, pressed: Pressed): Promise<b
   return takesAPressWhereAllMeet(drawn[pressed], Object.values(drawn));
 };
 
-export const drawingReads = {
-  boxesOnceAllDrawn, meet, middleOfTheOverlap, takesAPressWhereAllMeet, takesAPressWhereTheyMeet
+export const drawingOverlap = {
+  boxesOnceAllDrawn, meet, middleOf: middleOfTheOverlap, takesAPressWhereAllMeet, takesAPressWhereTheyMeet
 };

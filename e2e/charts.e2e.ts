@@ -1,7 +1,7 @@
 import {expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {
-  boxOf, chartsPage, focusRing, hydration, painted, scrolling, siteBars, siteFrame, wheel
+  boxOf, chartsPage, focusRing, hydration, paintWait, scrolling, siteBars, siteFrame, wheel
 } from './__test_support';
 
 test('a link saved with an old name keeps the reader’s place on the page while the address takes the new name', {tag: '@serverRendered'}, async ({page}) => {
@@ -16,7 +16,7 @@ test('a link saved with an old name keeps the reader’s place on the page while
   await expect(page).toHaveURL(/\/demos\/charts\/the-workspace\/\?demos-charts=price$/);
   await expect(charts.doorway('Price line')).toBeFocused();
   await siteFrame(page).hydrated();
-  await painted.twoFrames(page);
+  await paintWait.twoFrames(page);
   expect(await scrolling.documentY(page)).toBeGreaterThanOrEqual(scrolledTo);
 });
 
@@ -42,7 +42,7 @@ test('a reader who removes a chart with the mouse sees no focus ring on the next
   await charts.removes('Price line');
 
   await expect(charts.doorway('Candles')).toBeFocused();
-  await painted.twoFrames(page);
+  await paintWait.twoFrames(page);
   expect(await focusRing.shownOn(charts.doorway('Candles'))).toBe(false);
 });
 

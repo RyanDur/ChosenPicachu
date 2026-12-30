@@ -1,3 +1,3 @@
 export {aggregations} from './aggregations';
-export {untilTheTablesTabRenders} from './patience';
+export {tablesTabPatience} from './tablesTabPatience';
 export {tablesTab} from './tablesTab';

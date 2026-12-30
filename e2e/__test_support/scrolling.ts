@@ -1,6 +1,6 @@
 import {expect, type Locator, type Page} from '@playwright/test';
 import {boxOf} from './box';
-import {painted} from './painted';
+import {paintWait} from './paintWait';
 import {arrivalPatience} from './patience';
 import {reading} from './reading';
 
@@ -46,7 +46,7 @@ const whereTheReaderStaysAMoment = async (page: Page): Promise<number> => {
     const resting = await documentY(page);
     const since = Date.now();
     while (Date.now() - since < aMoment) {
-      await painted.twoFrames(page);
+      await paintWait.twoFrames(page);
       expect(await documentY(page), 'the page is still moving').toBe(resting);
     }
   }).toPass({timeout: arrivalPatience, intervals: [50]});

@@ -11,4 +11,4 @@ const removesTheGames = (browser: FreshBrowser): void => {
   keptGames.readFrom(page).map(({games}) => games.forEach(({id}) => keptGames.removeFrom(page, id)));
 };
 
-export const anotherTab = {changesTheGame, removesTheGames};
+export const secondTab = {changesTheGame, removesTheGames};

@@ -11,9 +11,9 @@ const mouseCrosses = async (): Promise<void> => {
   await userEvent.unhover(move());
 };
 
-export const moveToHear = {
+export const movePopover = {
   inWords: 'Knight to King’s Bishop three',
-  words: (): HTMLElement | null => screen.queryByText(moveToHear.inWords),
+  words: (): HTMLElement | null => screen.queryByText(movePopover.inWords),
   mouseRests: async (): Promise<void> => userEvent.hover(move()),
   mouseLeaves: async (): Promise<void> => userEvent.unhover(move()),
   mouseCrosses,

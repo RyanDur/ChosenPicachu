@@ -7,7 +7,7 @@ import {
 import liveHtml from '../LiveTable/vanilla/live-table.html?raw';
 import {liveFill} from '../LiveTable/vanilla';
 import {stillTable} from '../StillTable/__test_support/stillTable';
-import {ticked} from '../../__test_support/ticked';
+import {tickedCell} from '../../__test_support/tickedCell';
 import {TradesFacts, tradesHeldMessage} from '../../tradesFacts';
 
 const now = 1700000000000;
@@ -23,7 +23,7 @@ const standStreaming = async (feedSettings = environment, html = liveHtml): Prom
 
 const aTradeIsCounted = async (feed: Feed): Promise<void> => {
   broadcast(feed, [tradeFrame(50001, now - 1000, '0.10', 'bought')]);
-  await waitFor(() => expect(ticked.numberIn(stillTable.numberAt('this minute', 'trades'))).toBe('1'));
+  await waitFor(() => expect(tickedCell.numberIn(stillTable.numberAt('this minute', 'trades'))).toBe('1'));
 };
 
 describe('the live frame', () => {
@@ -52,7 +52,7 @@ describe('the live frame', () => {
     standInTradeHistory.answers(recentTradesNewestFirst);
     await standStreaming();
 
-    await waitFor(() => expect(stillTable.numbersOf('this hour').map(ticked.numberIn))
+    await waitFor(() => expect(stillTable.numbersOf('this hour').map(tickedCell.numberIn))
       .toEqual(['4', '3', '1', '0.41', '$50,001.93', '+$3.00']));
     expect(await stillTable.found()).toHaveAttribute('aria-busy', 'false');
   });
@@ -65,7 +65,7 @@ describe('the live frame', () => {
 
     broadcast(feed, [tradeFrame(50001, now, '0.10', 'bought')]);
 
-    await waitFor(() => expect(stillTable.numbersOf('this minute').map(ticked.numberIn))
+    await waitFor(() => expect(stillTable.numbersOf('this minute').map(tickedCell.numberIn))
       .toEqual(['1', '1', '0', '0.10', '$50,001.00', '+$0.00']));
   });
 
@@ -76,7 +76,7 @@ describe('the live frame', () => {
 
     broadcast(feed, [tradeFrame(50002, now, '0.10', 'bought')]);
 
-    await waitFor(() => expect(ticked.heardIn(stillTable.cellAt('this minute', 'trades'))).toBe('up'));
+    await waitFor(() => expect(tickedCell.heardIn(stillTable.cellAt('this minute', 'trades'))).toBe('up'));
   });
 
   test('says the market didn’t answer when it refuses the recent past', async () => {
@@ -103,7 +103,7 @@ describe('the live frame', () => {
 
     broadcast(feed, [tradeFrame(50001, now, '0.10', 'bought')]);
 
-    await waitFor(() => expect(stillTable.numbersOf('this hour').map(ticked.numberIn))
+    await waitFor(() => expect(stillTable.numbersOf('this hour').map(tickedCell.numberIn))
       .toEqual(['1', '1', '0', '0.10', '$50,001.00', '+$0.00']));
   });
 
@@ -116,7 +116,7 @@ describe('the live frame', () => {
 
     await aTradeIsCounted(feed);
     broadcast(feed, [tradeFrame(50002, now, '0.10', 'bought')]);
-    await waitFor(() => expect(ticked.numberIn(stillTable.numberAt('this minute', 'trades'))).toBe('2'));
+    await waitFor(() => expect(tickedCell.numberIn(stillTable.numberAt('this minute', 'trades'))).toBe('2'));
 
     expect(status.firstChild).toBe(said);
   });
@@ -135,7 +135,7 @@ describe('the live frame', () => {
 
     broadcast(feed, [tradeFrame(50001, now, '0.10', 'bought')]);
 
-    await waitFor(() => expect(stillTable.numbersOf('this hour').map(ticked.numberIn))
+    await waitFor(() => expect(stillTable.numbersOf('this hour').map(tickedCell.numberIn))
       .toEqual(['1', '1', '0', '0.10', '$50,001.00', '+$0.00']));
     expect(await stillTable.found()).toHaveAttribute('aria-busy', 'false');
     expect(stillTable.lineUnder()).toHaveTextContent('');

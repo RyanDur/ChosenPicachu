@@ -2,7 +2,6 @@ import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {paragraphOpening} from '@__test_support/paragraph';
 import {exhibitSamples, labeledLines} from '@pages/Demos/__test_support';
-import {exhibitReads} from '../../../__test_support/exhibitReads';
 
 type Step = '1 · A popover' | '2 · Anchor it' | '3 · A second placement';
 
@@ -24,7 +23,8 @@ export const anchoredMenuExhibit = {
     await userEvent.keyboard(`{${key}}`);
   },
   windowBar: async (): Promise<HTMLElement> => within(await exhibitRegion()).getByText(/^The window/),
-  whatTheListDid: async (): Promise<HTMLElement> => exhibitReads.whatTheListDid(await exhibitRegion()),
+  whatTheListDid: async (): Promise<HTMLElement> =>
+    within(await exhibitRegion()).getByRole('status', {name: 'what the list did'}),
   howItGotThere: (opening: RegExp): HTMLElement => paragraphOpening(opening),
   marks: async (): Promise<HTMLElement[]> => exhibitSamples.marksIn(exhibitSamples.css(await exhibitRegion())),
   markedWords: async (): Promise<string[]> =>

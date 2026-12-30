@@ -1,6 +1,6 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {painted, tableWorlds} from './__test_support';
+import {paintWait, tableWorlds} from './__test_support';
 
 const asDealt = ['lookback', 'trades', 'buys', 'sells', 'volume', 'vwap', 'change'];
 
@@ -25,7 +25,7 @@ for (const stage of tableWorlds.stages) {
       const hold = await table.holdHandle('lookback');
       await hold.carryTo(40);
       await expect.poll(() => table.drawnWidth('lookback')).toBeGreaterThan(width);
-      await painted.twoFrames(page);
+      await paintWait.twoFrames(page);
       expect(await table.whatTheMoveReportSaid()).toEqual([]);
       expect(await table.announcedShare('lookback')).toBe(before);
       await hold.letGo();
@@ -78,7 +78,7 @@ for (const stage of tableWorlds.stages) {
       const atCancel = await table.announcedShare('sells');
 
       await table.hoverAcrossHandle('sells', 60);
-      await painted.twoFrames(page);
+      await paintWait.twoFrames(page);
 
       expect.soft(await table.announcedShare('sells')).toBe(atCancel);
     });

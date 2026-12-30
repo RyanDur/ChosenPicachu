@@ -1,5 +1,5 @@
 import type {Page} from '@playwright/test';
-import {drawingReads, type Pressed} from './drawingReads';
+import {drawingOverlap, type Pressed} from './drawingOverlap';
 import {pillSwitch} from './pillSwitch';
 
 export type NestingStep = '1 · The page' | '2 · A context inside' | '3 · The list inside' | '4 · The list outside';
@@ -11,7 +11,7 @@ export const nestedContextExhibit = (page: Page) => {
   return {
     stepsTo: (step: NestingStep): Promise<void> => steps.choose(step),
     takesAPressWhereTheyMeet: (pressed: Pressed) => (): Promise<boolean> =>
-      drawingReads.takesAPressWhereTheyMeet(drawing, pressed),
+      drawingOverlap.takesAPressWhereTheyMeet(drawing, pressed),
     verdict: exhibit.getByRole('status', {name: 'what the browser drew'})
   };
 };

@@ -1,5 +1,5 @@
 import {expect, type Page} from '@playwright/test';
-import {painted} from './painted';
+import {paintWait} from './paintWait';
 import {arrivalPatience} from './patience';
 
 type Reading = number | string | null;
@@ -12,7 +12,7 @@ const readingsOfAStop = 5;
 const stopsChanging = (page: Page, readsIt: () => Promise<Reading>): Promise<void> => expect(async () => {
   const stopped = await readsIt();
   for (let alike = 1; alike < readingsOfAStop; alike++) {
-    await painted.twoFrames(page);
+    await paintWait.twoFrames(page);
     expect(await readsIt(), 'it is still changing').toBe(stopped);
   }
 }).toPass({timeout: arrivalPatience, intervals: [50]});

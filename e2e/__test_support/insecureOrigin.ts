@@ -8,4 +8,4 @@ const addressOf = async (page: Page, {origin: served, pathname, search}: URL): P
   return `${origin}${pathname}${search}`;
 };
 
-export const withoutHttps = {addressOf};
+export const insecureOrigin = {addressOf};

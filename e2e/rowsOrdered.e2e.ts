@@ -1,7 +1,7 @@
 import {expect, Page} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {partsPanel} from './__test_support/partsPanel';
-import {dragSortTable, frameOf, market, partFoot, type Stage, tableWorlds} from './__test_support';
+import {dragSortTable, frameDocument, market, partFoot, type Stage, tableWorlds} from './__test_support';
 
 const held = 'The arrangement the store holds:';
 const handed = 'The order the read hands the table:';
@@ -108,7 +108,7 @@ test('a reader of Order the rows by a measure in the vanilla world who reloads i
   await expect(page).toHaveURL(/[?&]demos-ordered=volume,descending(&|$)/);
 
   await test.step('the reloaded frame holds the rows ordered as the address says', async () => {
-    await frameOf(tableWorlds.menuFrame(page).vanillaFrameShown).reload();
+    await frameDocument(tableWorlds.menuFrame(page).vanillaFrameShown).reload();
 
     await expect(told).toHaveText(/Ordered by: volume, descending\.$/);
     await expect.soft(tableWorlds.rowsToldLine(page, handed)).toHaveText(`${handed} ${byVolumeDescending}.`);

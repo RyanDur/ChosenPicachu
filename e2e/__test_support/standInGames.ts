@@ -1,6 +1,6 @@
 import type {BrowserContext, Page} from '@playwright/test';
 import {maybe, not} from '@ryandur/sand';
-import {openLines} from './openLines';
+import {lineStreams} from './lineStreams';
 
 type Side = 'white' | 'black';
 
@@ -45,7 +45,7 @@ const streamed = async (context: BrowserContext, id: string, opponent: Opponent,
   const sides: Side[] = [];
   const seats = () => sides.includes('black')
     ? {white: seatOf[opponent], black: player} : {white: player, black: seatOf[opponent]};
-  const lines = await openLines.servedAt(context, `**/lichess/api/board/game/stream/${id}`, () => ({
+  const lines = await lineStreams.servedAt(context, `**/lichess/api/board/game/stream/${id}`, () => ({
     type: 'gameFull', id, variant: {key: 'standard', name: 'Standard'}, initialFen: 'startpos',
     ...clock, ...seats(), state: state()
   }));
@@ -109,7 +109,7 @@ const listsOneResigned = async (context: BrowserContext): Promise<void> => {
   await listsNoneGoing(context);
   await context.route(`**${finishedGames}*`, route => isAboutOneFriend(route.request().url())
     ? route.fallback()
-    : route.fulfill({contentType: 'application/x-ndjson', body: openLines.lineFor({
+    : route.fulfill({contentType: 'application/x-ndjson', body: lineStreams.textOf({
       id: firstGame, variant: 'standard', status: 'resign', winner: 'black', source: 'friend', lastMoveAt: Date.now(),
       lastFen: 'r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 1', moves: 'e4 e5 Nf3 Nc6',
       players: {white: {user: player}, black: {user: person}}
@@ -120,8 +120,8 @@ const listsOneResigned = async (context: BrowserContext): Promise<void> => {
 const acceptsAChallenge = async (context: BrowserContext): Promise<void> => {
   await context.route(`**/lichess/api/challenge/${person.name}`, route => route.fulfill({
     contentType: 'application/x-ndjson',
-    body: openLines.lineFor({id: firstGame, status: 'created', rated: false, color: 'white', finalColor: 'white'}) +
-      openLines.lineFor({done: 'accepted'})
+    body: lineStreams.textOf({id: firstGame, status: 'created', rated: false, color: 'white', finalColor: 'white'}) +
+      lineStreams.textOf({done: 'accepted'})
   }));
 };
 

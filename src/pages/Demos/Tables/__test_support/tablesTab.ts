@@ -2,7 +2,7 @@ import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {computeAccessibleName} from 'dom-accessibility-api';
 import {maybe, not} from '@ryandur/sand';
-import {untilTheTablesTabRenders} from './patience';
+import {tablesTabPatience} from './tablesTabPatience';
 import {inDocumentOrder} from '@__test_support/readingOrder';
 import {listingHeadings} from '@pages/Demos/tutorial/AnnotatedListing';
 
@@ -27,15 +27,15 @@ const sizeLine = /^Nine parts$/;
 const traderToldUs = {name: 'What the trader told us'};
 const whatTheTraderTold = (): HTMLElement => screen.getByRole('region', traderToldUs);
 
-const region = (name: string): Promise<HTMLElement> => screen.findByRole('region', {name}, untilTheTablesTabRenders);
+const region = (name: string): Promise<HTMLElement> => screen.findByRole('region', {name}, tablesTabPatience);
 const sketch = async (exhibit: string): Promise<HTMLElement> => within(await region(exhibit)).getByRole('table');
 const designTable = (): HTMLElement => screen.getByRole('table', {name: 'what we choose for each need'});
 const choicesIn = (table: HTMLElement): HTMLElement[] =>
   within(table).getAllByRole('row').slice(1).map(row => within(row).getAllByRole('cell')[0]);
 const link = async (name: string | RegExp): Promise<HTMLElement> => {
-  const panel = await screen.findByRole('navigation', {name: 'Parts'}, untilTheTablesTabRenders);
-  const links = await within(await screen.findByRole('region', {name: 'Tables'}, untilTheTablesTabRenders))
-    .findAllByRole('link', {name}, untilTheTablesTabRenders);
+  const panel = await screen.findByRole('navigation', {name: 'Parts'}, tablesTabPatience);
+  const links = await within(await screen.findByRole('region', {name: 'Tables'}, tablesTabPatience))
+    .findAllByRole('link', {name}, tablesTabPatience);
   const inTheText = links.filter(found => not(panel.contains(found)));
   if (not(inTheText.length)) {
     throw new Error(`no link named ${String(name)} outside the parts panel`);
@@ -43,7 +43,7 @@ const link = async (name: string | RegExp): Promise<HTMLElement> => {
   return inTheText[0];
 };
 const partLink = async (name: string): Promise<HTMLElement> =>
-  within(await screen.findByRole('navigation', {name: 'Parts'}, untilTheTablesTabRenders)).findByRole('link', {name}, untilTheTablesTabRenders);
+  within(await screen.findByRole('navigation', {name: 'Parts'}, tablesTabPatience)).findByRole('link', {name}, tablesTabPatience);
 const headersOf = (holder: HTMLElement): Headers =>
   ({columns: within(holder).getAllByRole('columnheader'), rows: within(holder).getAllByRole('rowheader')});
 
@@ -54,14 +54,14 @@ export const tablesTab = {
   follow: async (name: string): Promise<void> => userEvent.click(await link(name)),
   followPart: async (name: string): Promise<void> => userEvent.click(await partLink(name)),
   storyListed: async (name: string): Promise<HTMLElement | null> =>
-    within(await screen.findByRole('list', {name: 'Build it, one story to a part'}, untilTheTablesTabRenders))
+    within(await screen.findByRole('list', {name: 'Build it, one story to a part'}, tablesTabPatience))
       .queryByRole('link', {name}),
   place: (): Promise<HTMLElement> => screen.findByText(/part \d+ of \d+/),
   tabsOpening: (): HTMLElement | null => screen.queryByText(tabsOpening),
-  findTabsOpening: (): Promise<HTMLElement> => screen.findByText(tabsOpening, {}, untilTheTablesTabRenders),
+  findTabsOpening: (): Promise<HTMLElement> => screen.findByText(tabsOpening, {}, tablesTabPatience),
   featuresNamedAboveTheQuote: async (): Promise<string[]> => {
-    const tab = await screen.findByRole('region', {name: 'Tables'}, untilTheTablesTabRenders);
-    const quote = await within(tab).findByRole('blockquote', {}, untilTheTablesTabRenders);
+    const tab = await screen.findByRole('region', {name: 'Tables'}, tablesTabPatience);
+    const quote = await within(tab).findByRole('blockquote', {}, tablesTabPatience);
     const panels = within(tab).queryAllByRole('navigation');
     return textsIn(tab)
       .filter(text => comesBefore(text, quote))
@@ -70,18 +70,18 @@ export const tablesTab = {
       .filter(words => featureWords.test(words));
   },
   everyBuildsOn: async (): Promise<HTMLElement[]> =>
-    screen.findAllByRole('region', buildsOnName, untilTheTablesTabRenders),
+    screen.findAllByRole('region', buildsOnName, tablesTabPatience),
   followFromBuildsOn: async (name: string): Promise<void> =>
-    userEvent.click(within(await screen.findByRole('region', buildsOnName, untilTheTablesTabRenders))
+    userEvent.click(within(await screen.findByRole('region', buildsOnName, tablesTabPatience))
       .getByRole('link', {name})),
   tabsOpeningInPart: (title: string): boolean =>
     screen.getByRole('region', {name: title}).contains(screen.getByText(tabsOpening)),
   tabsOpeningLeads: (title: string): boolean =>
     (screen.getByText(tabsOpening).compareDocumentPosition(screen.getByRole('heading', {name: title}))
       & Node.DOCUMENT_POSITION_FOLLOWING) === Node.DOCUMENT_POSITION_FOLLOWING,
-  size: (): Promise<HTMLElement> => screen.findByText(sizeLine, {}, untilTheTablesTabRenders),
+  size: (): Promise<HTMLElement> => screen.findByText(sizeLine, {}, tablesTabPatience),
   partsIn: async (group: string): Promise<(string | null)[][]> =>
-    within(await screen.findByRole('list', {name: group}, untilTheTablesTabRenders)).getAllByRole('link')
+    within(await screen.findByRole('list', {name: group}, tablesTabPatience)).getAllByRole('link')
       .map(anchor => [computeAccessibleName(anchor), anchor.getAttribute('href')]),
   titles: (name: string, level?: number): HTMLElement[] => screen.queryAllByRole('heading', {name, level}),
   titlesIn: (page: HTMLElement): (string | null)[] =>
@@ -102,10 +102,10 @@ export const tablesTab = {
   findRadios: (name: string): Promise<HTMLElement[]> => screen.findAllByRole('radio', {name, hidden: true}),
   pick: async (...radios: string[]): Promise<void> => {
     for (const name of radios) {
-      await userEvent.click(await screen.findByRole('radio', {name}, untilTheTablesTabRenders));
+      await userEvent.click(await screen.findByRole('radio', {name}, tablesTabPatience));
     }
   },
-  sketchNamed: (name: string): Promise<HTMLElement> => screen.findByRole('table', {name}, untilTheTablesTabRenders),
+  sketchNamed: (name: string): Promise<HTMLElement> => screen.findByRole('table', {name}, tablesTabPatience),
   sketchHeaders: async (exhibit: string): Promise<Headers> => headersOf(await sketch(exhibit)),
   sketchCells: async (exhibit: string): Promise<(string | null)[]> =>
     within(await sketch(exhibit)).getAllByRole('cell').map(cell => cell.textContent),
@@ -113,14 +113,14 @@ export const tablesTab = {
     within(designTable()).getAllByRole('columnheader').map(column => computeAccessibleName(column)),
   choices: (): HTMLElement[] => choicesIn(designTable()),
   lastTitleIn: async (part: string): Promise<string | null> =>
-    maybe(within(await screen.findByRole('region', {name: part}, untilTheTablesTabRenders)).getAllByRole('heading').pop())
+    maybe(within(await screen.findByRole('region', {name: part}, tablesTabPatience)).getAllByRole('heading').pop())
       .mBind(heading => maybe(heading.textContent)).orNull(),
   closingWordsIn: async (part: string): Promise<string | null> => {
-    const region = within(await screen.findByRole('region', {name: part}, untilTheTablesTabRenders));
+    const region = within(await screen.findByRole('region', {name: part}, tablesTabPatience));
     const blocks = [...region.getAllByRole('paragraph'), ...region.queryAllByRole('listitem')].sort(inDocumentOrder);
     return maybe(blocks.pop()).mBind(block => maybe(block.textContent)).orNull();
   },
-  drawnSketch: (name: string): Promise<HTMLElement> => screen.findByRole('region', {name}, untilTheTablesTabRenders),
+  drawnSketch: (name: string): Promise<HTMLElement> => screen.findByRole('region', {name}, tablesTabPatience),
   sketchColumns: async (exhibit: string): Promise<string[]> =>
     within(await sketch(exhibit)).getAllByRole('columnheader').map(column => computeAccessibleName(column)),
   sayingInTheFigure: async (exhibit: string, words: string): Promise<HTMLElement> =>

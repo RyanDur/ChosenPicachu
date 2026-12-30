@@ -1,10 +1,10 @@
 import {expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {boxOf, chessDashboard, chessGame, feedbackOn, galleryPage, gameChat, github, openChessGame, playerSeat, readersText, recordPage as theRecord, scrolling, siteFrame, standInGames, standInLichess, tablesDemo, threeItemsFigure, usersPage, stackingQuestion, zIndexTab} from './__test_support';
+import {boxOf, chessDashboard, chessGame, siteFeedback, galleryPage, gameChat, github, openChessGame, playerSeat, browserTextSize, recordPage as theRecord, scrolling, siteFrame, standInGames, standInLichess, tablesDemo, threeItemsFigure, usersPage, stackingQuestion, zIndexTab} from './__test_support';
 
 test.use({
   launchOptions: [({browserName}, use, {project}) =>
-    use(readersText.setTo(24, {browserName, headless: project.use.headless ?? true})), {scope: 'worker'}]
+    use(browserTextSize.setTo(24, {browserName, headless: project.use.headless ?? true})), {scope: 'worker'}]
 });
 
 const smallPhone = {width: 240, height: 500};
@@ -26,7 +26,7 @@ test('a reader whose browser text is half again as large opens the menu on Home 
 
 test('a reader whose browser text is half again as large has Send in view as Feedback opens, in a window with room for two lines of the note but not five', async ({page}) => {
   await github.answers(page);
-  const feedback = feedbackOn(page);
+  const feedback = siteFeedback(page);
   await page.setViewportSize({width: 375, height: 720});
   await page.goto('');
   await siteFrame(page).hydrated();
@@ -39,7 +39,7 @@ test('a reader whose browser text is half again as large has Send in view as Fee
 
 test('a reader whose browser text is half again as large writes a note in Feedback on a small phone, scrolls down to Send, and sends it', {tag: ['@iPhone', '@firefox']}, async ({page}) => {
   await github.answers(page);
-  const feedback = feedbackOn(page);
+  const feedback = siteFeedback(page);
   await page.setViewportSize({width: 240, height: 568});
   await page.goto('');
   await siteFrame(page).hydrated();
@@ -66,7 +66,7 @@ test('a reader whose browser text is half again as large writes a note in Feedba
 
 test('a reader whose browser text is half again as large scrolls down to Send in Feedback on a small phone held sideways, and sends a note', async ({page}) => {
   await github.answers(page);
-  const feedback = feedbackOn(page);
+  const feedback = siteFeedback(page);
   await page.setViewportSize(smallPhoneSideways);
   await page.goto('');
   await siteFrame(page).hydrated();

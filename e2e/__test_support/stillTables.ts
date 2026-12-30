@@ -1,7 +1,7 @@
 import {type FrameLocator, type Locator, type Page} from '@playwright/test';
 import {maybe} from '@ryandur/sand';
 import {market} from './market';
-import {frameOf} from './frameOf';
+import {frameDocument} from './frameDocument';
 import {siteFrame} from './siteFrame';
 import {pillSwitch} from './pillSwitch';
 
@@ -75,7 +75,7 @@ export const stillTables = {
     return {
       ...still,
       reloadsTheFrame: (): Promise<void> =>
-        shownAfter(still.shown, frameOf(still.shown).reloadUntilItHasThePagesChoices()),
+        shownAfter(still.shown, frameDocument(still.shown).reloadUntilItHasThePagesChoices()),
       drawnInThePage: tableIn(page),
       assemblyHeld: async (): Promise<{letGo: () => void}> => {
         const held = Promise.withResolvers<void>();

@@ -1,9 +1,9 @@
 import {expect, Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {chessGame, boxOf, openChessGame, pressTab, withoutHttps} from './__test_support';
+import {chessGame, boxOf, openChessGame, pressTab, insecureOrigin} from './__test_support';
 
 test('two players open a game on a page without https', async ({page, baseURL}) => {
-  await page.goto(await withoutHttps.addressOf(page, new URL('games/?games-board=new', baseURL)));
+  await page.goto(await insecureOrigin.addressOf(page, new URL('games/?games-board=new', baseURL)));
 
   await expect(chessGame.squareSaying(page, 'e2, white pawn')).toBeVisible();
 });

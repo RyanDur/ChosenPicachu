@@ -1,6 +1,6 @@
 import type {Locator, Page} from '@playwright/test';
 import type {Box} from './box';
-import {drawingReads} from './drawingReads';
+import {drawingOverlap} from './drawingOverlap';
 import {pileCards, type Card} from './pileCards';
 import {pillSwitch} from './pillSwitch';
 import {siteFrame} from './siteFrame';
@@ -9,7 +9,7 @@ export type Step = '1 · Block' | '2 · Inline' | '3 · Overlap' | '4 · Z-index
 type CardArrangement = 'down the page' | 'along a line' | 'overlapping' | 'neither';
 
 const howTheySit = (boxes: Box[]): CardArrangement => {
-  if (boxes.some((box, at) => boxes.slice(at + 1).some(other => drawingReads.meet([box, other])))) return 'overlapping';
+  if (boxes.some((box, at) => boxes.slice(at + 1).some(other => drawingOverlap.meet([box, other])))) return 'overlapping';
   if (boxes.every(({y}) => Math.round(y) === Math.round(boxes[0].y))) return 'along a line';
   if (boxes.slice(1).every(({y}, at) => y >= boxes[at].y + boxes[at].height)) return 'down the page';
   return 'neither';
@@ -21,9 +21,9 @@ export const pileExhibit = (page: Page) => {
     exhibit.getByRole('region', {name: /^What the browser draws/}).getByText(card, {exact: true});
   return {
     isOnTop: (card: Card) => (): Promise<boolean> =>
-      drawingReads.takesAPressWhereAllMeet(drawn(card), pileCards.map(drawn)),
+      drawingOverlap.takesAPressWhereAllMeet(drawn(card), pileCards.map(drawn)),
     howTheCardsSit: async (): Promise<CardArrangement> => {
-      const boxes = await drawingReads.boxesOnceAllDrawn(pileCards.map(drawn));
+      const boxes = await drawingOverlap.boxesOnceAllDrawn(pileCards.map(drawn));
       return boxes.length === 0 ? 'neither' : howTheySit(boxes);
     },
     stepsTo: (step: Step): Promise<void> => pillSwitch(page, 'Step').choose(step),

@@ -20,7 +20,7 @@ const launchedWithTextAt: Record<Engine, (textSize: number, headless: boolean) =
   }
 };
 
-export const readersText = {
+export const browserTextSize = {
   setTo: (textSize: number, {browserName, headless}: Launch): LaunchOptions =>
     launchedWithTextAt[browserName](textSize, headless)
 };

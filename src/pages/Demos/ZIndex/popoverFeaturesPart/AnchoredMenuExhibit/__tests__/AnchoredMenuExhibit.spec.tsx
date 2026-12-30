@@ -3,7 +3,7 @@ import {appAddress} from '@__test_support/address';
 import {TestApp} from '@__test_support/TestApp';
 import {demosAt} from '@pages/Demos/__test_support';
 import {partsHead} from '@pages/Demos/PartsLayout/PartsHead/__test_support/partsHead';
-import {observingPage} from '@pages/Demos/ZIndex/popoverFeaturesPart/AnchoredMenuExhibit/__test_support/observingPage';
+import {observerTab} from '@pages/Demos/ZIndex/popoverFeaturesPart/AnchoredMenuExhibit/__test_support/observerTab';
 import {anchoredMenuExhibit} from '@pages/Demos/ZIndex/popoverFeaturesPart/AnchoredMenuExhibit/__test_support/anchoredMenuExhibit';
 
 const letsBuild = 'z-index/lets-build-this-feature';
@@ -128,7 +128,7 @@ describe('the menu beside its button, in let’s build this feature', () => {
   });
 
   test('should stop following the window’s size when it changes before the browser says the button is gone', async () => {
-    const page = observingPage();
+    const page = observerTab();
     render(<TestApp at={demosAt(letsBuild, '?demos-menu=anchor')} page={page}/>);
     await anchoredMenuExhibit.opens();
     await waitFor(() => expect(page.listenersFor('resize')).toBe(1));
