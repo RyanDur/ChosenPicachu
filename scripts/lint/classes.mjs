@@ -279,7 +279,7 @@ const isCalled = worn => worn.parent.type === 'CallExpression' && worn.parent.ca
  * @param {any} scope
  * @returns {(definition: any) => boolean} whether a definition of that name holds a list of classes
  */
-const holdsList = (worn, scope) => ({type, node}) => {
+const mayHoldList = (worn, scope) => ({type, node}) => {
   if (type === 'ImportBinding' && isCalled(worn)) return false;
   if (type === 'ImportBinding') return worn.type === 'Identifier' || not(worn.computed);
   if (type === 'FunctionName') return worn.type === 'Identifier' && holdsSeveral(node, scope);
@@ -305,7 +305,7 @@ const noListHeld = {
         if (holder.type !== 'Identifier') return;
         const scope = context.sourceCode.getScope(worn);
         const variable = variableNamed(holder.name, scope);
-        if (has(variable) && is(variable.defs.some(holdsList(worn, scope)))) {
+        if (has(variable) && is(variable.defs.some(mayHoldList(worn, scope)))) {
           const isImported = is(variable.defs.some(({type}) => type === 'ImportBinding'));
           context.report({node: worn, messageId: isImported ? 'unseen' : 'held', data: {name: context.sourceCode.getText(worn)}});
         }

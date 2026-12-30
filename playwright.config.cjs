@@ -16,13 +16,13 @@ const tagged = tags => `(?=.*@(${tags.join('|')})(?![\\w-]))`;
 /** @param {string[]} tags */
 const untagged = tags => `(?!.*@(${tags.join('|')})(?![\\w-]))`;
 /** @param {BrowserName} engine */
-const tagsFor = engine => engine === 'chromium' ? '' : tagged([engine]);
+const engineTagPattern = engine => engine === 'chromium' ? '' : tagged([engine]);
 const onThisSite = rendersOnServer ? tagged(['serverRendered']) : '';
 /**
  * @param {BrowserName} engine
  * @param {string} where
  */
-const journeysFor = (engine, where) => new RegExp(`^${onThisSite}${tagsFor(engine)}${where}`);
+const journeysFor = (engine, where) => new RegExp(`^${onThisSite}${engineTagPattern(engine)}${where}`);
 
 module.exports = defineConfig({
   testDir: './e2e',

@@ -5,7 +5,7 @@ import {join, relative} from 'node:path';
 import stylelint from 'stylelint';
 
 const siteRoot = join(import.meta.dirname, '..', '..', 'src');
-const repoRoot = join(siteRoot, '..');
+const repositoryRoot = join(siteRoot, '..');
 
 /**
  * @param {import('postcss').Container} sheetPart
@@ -82,10 +82,13 @@ const holdsAll = (queries, others) => others.every(query => queries.includes(que
  */
 const namesWrittenOut = (list, customMedia) => {
   const written = spelledOut(list).split(', ')
-    .map(query => ({isName: customMedia.some(isReadBy(query)), stoodFor: queriesStoodFor(query, customMedia)}));
+    .map(query => ({
+      isCustomMediaName: customMedia.some(isReadBy(query)), stoodFor: queriesStoodFor(query, customMedia)
+    }));
   const isWrittenOut = ({stoodFor}) => {
     const replaced = written.filter(query => holdsAll(stoodFor, query.stoodFor));
-    return replaced.some(query => not(query.isName)) && holdsAll(replaced.flatMap(query => query.stoodFor), stoodFor);
+    return replaced.some(query => not(query.isCustomMediaName))
+      && holdsAll(replaced.flatMap(query => query.stoodFor), stoodFor);
   };
   const writtenOut = customMedia
     .map(({name, query}) => ({name, stoodFor: queriesStoodFor(query, customMedia)}))
@@ -107,7 +110,7 @@ const parenthesizedGroupsIn = query => query.split('').reduce(({open, groups}, c
 
 const sizeWord = String.raw`(?:width|height|inline-size|block-size)\b`;
 const sizeNamePattern = new RegExp(String.raw`^(?:min-|max-)?(?:device-)?${sizeWord}`);
-const sizeComparePattern = new RegExp(String.raw`[<>=]=? ?${sizeWord}`);
+const sizeComparisonPattern = new RegExp(String.raw`[<>=]=? ?${sizeWord}`);
 
 /**
  * @param {string} text
@@ -121,7 +124,7 @@ const withoutInnerGroups = text => /\([^()]*\)/.test(text) ? withoutInnerGroups(
  */
 const isSizeFeature = group => {
   const ownWords = withoutInnerGroups(group.slice(1, -1));
-  return sizeNamePattern.test(ownWords) || sizeComparePattern.test(ownWords);
+  return sizeNamePattern.test(ownWords) || sizeComparisonPattern.test(ownWords);
 };
 
 const namedBreakpointsName = 'chosen/named-breakpoints';
@@ -368,7 +371,7 @@ const namedBreakpointsRule = (primary, {
     .map(([, name, query]) => ({name, query: query.trim()}));
   const namedFor = (query, feature) => (asksHeight(feature) ? heights : widths)
     .map(({measure}) => asksContainer(query) ? emAsPx(measure) : measure);
-  const sheet = relative(repoRoot, root.source?.input.file ?? '');
+  const sheet = relative(repositoryRoot, root.source?.input.file ?? '');
   /** @type {string[]} */
   const ownBreakpoints = own[sheet] ?? [];
   const queries = queriesIn(root);
@@ -408,7 +411,7 @@ const namedBreakpointsRule = (primary, {
         : namedBreakpointsMessages.stray(found)))
     .forEach(message => stylelint.utils.report({ruleName: namedBreakpointsName, result, node: query, message})));
   const mediaQueries = queries.filter(({name}) => /^(media|import)$/i.test(name));
-  if (sheet !== relative(repoRoot, breakpointsFrom)) {
+  if (sheet !== relative(repositoryRoot, breakpointsFrom)) {
     queries.filter(({name}) => /^custom-media$/i.test(name)).forEach(definition => stylelint.utils.report({
       ruleName: namedBreakpointsName, result, node: definition,
       message: namedBreakpointsMessages.definedElsewhere(definition.params.trim().split(/\s/)[0])
@@ -427,8 +430,8 @@ const namedBreakpointsRule = (primary, {
     stylelint.utils.report({
       ruleName: namedBreakpointsName, result, node: root, message: namedBreakpointsMessages.unused(listed)
     }));
-  if (sheet === relative(repoRoot, breakpointsFrom)) {
-    Object.keys(own).filter(listed => not(existsSync(join(repoRoot, listed)))).forEach(listed =>
+  if (sheet === relative(repositoryRoot, breakpointsFrom)) {
+    Object.keys(own).filter(listed => not(existsSync(join(repositoryRoot, listed)))).forEach(listed =>
       stylelint.utils.report({
         ruleName: namedBreakpointsName, result, node: root, message: namedBreakpointsMessages.gone(listed)
       }));

@@ -449,7 +449,7 @@ const contextTags = new Set(['Provider', 'Consumer']);
  * @param {any} definition
  * @returns {boolean} whether it is a module imported whole: by its namespace, or React by its default
  */
-const importsNamespace = ({node, parent}) => node.type === 'ImportNamespaceSpecifier'
+const importsWholeModule = ({node, parent}) => node.type === 'ImportNamespaceSpecifier'
   || node.type === 'ImportDefaultSpecifier' && parent.source.value === 'react';
 
 /**
@@ -520,10 +520,10 @@ const namedWhereWritten = {
      * @param {any} definition where the name it starts from was defined
      * @returns {boolean} whether it is a member of a record, not of a context or of a module imported whole
      */
-    const isMember = (name, definition) => {
+    const isRecordMember = (name, definition) => {
       if (name.type !== 'JSXMemberExpression') return false;
       const isContextTag = name.object.type === 'JSXIdentifier' && contextTags.has(name.property.name);
-      return not(isContextTag) && not(importsNamespace(definition));
+      return not(isContextTag) && not(importsWholeModule(definition));
     };
     /**
      * @param {any} node a JSX name, `Row` or `build.Row`
@@ -534,7 +534,7 @@ const namedWhereWritten = {
       JSXOpeningElement: ({name}) => {
         if (name.type === 'JSXIdentifier' && not(pascalCase.test(name.name))) return;
         const definition = definitionNamedBy(startOf(name));
-        const isPicked = has(definition) && (lookedUp(definition) || isMember(name, definition));
+        const isPicked = has(definition) && (lookedUp(definition) || isRecordMember(name, definition));
         if (isPicked) context.report({node: name, messageId: 'picked', data: {name: source.getText(name)}});
       }
     };

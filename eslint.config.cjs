@@ -14,10 +14,10 @@ const {elements} = require('./scripts/lint/elements.mjs');
 const {tests} = require('./scripts/lint/tests.mjs');
 const {unions} = require('./scripts/lint/unions.mjs');
 
-const lookRefusal = 'a journey tests what a reader does and meets (.claude/rules/journeys.md), and a computed style is a look, which the lead measures (.claude/rules/tests.md); e2e/looks reads looks';
+const lookMessage = 'a journey tests what a reader does and meets (.claude/rules/journeys.md), and a computed style is a look, which the lead measures (.claude/rules/tests.md); e2e/looks reads looks';
 const readByLocators = 'a journey reads the page through locators and web-first assertions, as Playwright’s best practices ask; what only the browser draws is the lead’s hand check (.claude/rules/journeys.md)';
 const looksRefused = ['getComputedStyle', 'computedStyleMap', 'toHaveCSS']
-  .map(property => ({property, message: lookRefusal}));
+  .map(property => ({property, message: lookMessage}));
 const readsWithReason = [
   'e2e/__test_support/secondWindow.ts', 'e2e/__test_support/dragReadings.ts', 'e2e/__test_support/nudgeToDragover.ts',
   'e2e/__test_support/liftedItem.ts',
@@ -123,9 +123,9 @@ const modulesOnly = {
   presence: {'no-restricted-syntax': [...presence['no-restricted-syntax'], classRefusal]},
   markup: {'no-restricted-syntax': [...markup['no-restricted-syntax'], classRefusal]}
 };
-const standInMethod = 'ObjectExpression > Property > .key';
+const objectKey = 'ObjectExpression > Property > .key';
 const handMade = name => ({
-  selector: `:matches(Identifier[name="${name}"], Literal[value="${name}"]):not(${standInMethod})`,
+  selector: `:matches(Identifier[name="${name}"], Literal[value="${name}"]):not(${objectKey})`,
   message: `No ${name} (scripts/review/tests.md): an event only the browser sends is a journey's.`
 });
 // No browser hands a page's control to its service worker late unless the worker's script is held, so this stand-in
@@ -146,7 +146,7 @@ const promiseFree = {
   presence: {'no-restricted-syntax': [...modulesOnly.presence['no-restricted-syntax'], promiseRefusal]},
   markup: {'no-restricted-syntax': [...modulesOnly.markup['no-restricted-syntax'], promiseRefusal]}
 };
-const frameworkFiles = ['src/routes.ts', 'src/entry.server.tsx'];
+const frameworkShapedFiles = ['src/routes.ts', 'src/entry.server.tsx'];
 const noMutation = 'No mutation in src (.claude/rules/modules.md): build a new value, or keep state between events in a store from ' +
   '@components/store';
 const platformFields = 'textContent|value|defaultValue|checked|open|hidden|tabIndex|className|current|' +
@@ -155,10 +155,10 @@ const dateSetters = ['FullYear', 'Month', 'Date', 'Hours', 'Minutes', 'Seconds',
   .flatMap(part => [`set${part}`, `setUTC${part}`]).concat('setTime').join('|');
 const mutators = `push|pop|shift|unshift|splice|sort|reverse|fill|copyWithin|set|delete|add|clear|append|${dateSetters}`;
 const freshArray = 'map|filter|flatMap|flat|slice|concat|split|keys|values|entries|from';
-const orderedCopy = ':not([callee.property.name=/^(sort|reverse)$/]:matches([callee.object.type="ArrayExpression"], ' +
+const orderedCopyExemption = ':not([callee.property.name=/^(sort|reverse)$/]:matches([callee.object.type="ArrayExpression"], ' +
   `[callee.object.type="CallExpression"][callee.object.callee.property.name=/^(${freshArray})$/]))`;
 // http's delete is HTTP's DELETE.
-const newValueCalls = ':not([callee.object.name="http"][callee.property.name="delete"])' +
+const newValueCallExemptions = ':not([callee.object.name="http"][callee.property.name="delete"])' +
   ':not([callee.object.name="usersApi"][callee.property.name=/^(add|delete)$/])' +
   ':not([callee.object.name="tally"][callee.property.name="add"])';
 const mutation = [
@@ -183,7 +183,7 @@ const mutation = [
   {
     selector: 'CallExpression' +
       `:matches([callee.property.name=/^(${mutators})$/], [callee.property.value=/^(${mutators})$/])` +
-      ':not([callee.object.property.name="classList"])' + orderedCopy + newValueCalls,
+      ':not([callee.object.property.name="classList"])' + orderedCopyExemption + newValueCallExemptions,
     message: `${noMutation}: map, filter, concat, [...list].sort() for a sorted copy, or a Map or URLSearchParams ` +
       'built from entries.'
   },
@@ -290,7 +290,7 @@ const runnerAddress = ['location', 'history'].map(name => ({
 }));
 const runnerGlobals = [...runnerStorage, ...runnerAddress];
 const typeTestsNeedingNoImport = typeTests.importNames.map(name => ({name, message: typeTests.message}));
-const specBrowserRules = {
+const specGlobalRules = {
   'no-restricted-globals': ['error', ...runnerGlobals, ...typeTestsNeedingNoImport],
   'no-restricted-properties': ['error', ...['window', 'globalThis', 'self'].flatMap(object =>
     runnerGlobals.map(({name, message}) => ({object, property: name, message}))),
@@ -388,30 +388,30 @@ module.exports = [
   },
   {
     files: ['src/**/*.ts'],
-    ignores: ['**/__tests__/**', '**/__test_support/**', '**/*.d.ts', ...frameworkFiles],
+    ignores: ['**/__tests__/**', '**/__test_support/**', '**/*.d.ts', ...frameworkShapedFiles],
     rules: promiseFree.presence
   },
   {
     files: ['src/**/*.tsx'],
-    ignores: ['**/__tests__/**', '**/__test_support/**', ...frameworkFiles],
+    ignores: ['**/__tests__/**', '**/__test_support/**', ...frameworkShapedFiles],
     rules: promiseFree.markup
   },
   {
     files: ['src/**/*.ts'],
-    ignores: ['**/__tests__/**', '**/__test_support/**', '**/*.d.ts', ...frameworkFiles],
+    ignores: ['**/__tests__/**', '**/__test_support/**', '**/*.d.ts', ...frameworkShapedFiles],
     rules: mutationFree.presence
   },
   {
     files: ['src/**/*.tsx'],
-    ignores: ['**/__tests__/**', '**/__test_support/**', ...frameworkFiles],
+    ignores: ['**/__tests__/**', '**/__test_support/**', ...frameworkShapedFiles],
     rules: mutationFree.markup
   },
   {
-    files: frameworkFiles.filter(file => file.endsWith('.ts')),
+    files: frameworkShapedFiles.filter(file => file.endsWith('.ts')),
     rules: mutationFree.framework.presence
   },
   {
-    files: frameworkFiles.filter(file => file.endsWith('.tsx')),
+    files: frameworkShapedFiles.filter(file => file.endsWith('.tsx')),
     rules: mutationFree.framework.markup
   },
   {
@@ -473,7 +473,7 @@ module.exports = [
   },
   {
     files: ['src/**/__tests__/**/*.{ts,tsx}', 'src/**/__test_support/**/*.{ts,tsx}'],
-    rules: specBrowserRules
+    rules: specGlobalRules
   },
   {
     files: ['src/**/__test_support/**/*.{ts,tsx}'],
@@ -486,7 +486,7 @@ module.exports = [
     plugins: {playwright},
     rules: {
       ...journeys,
-      'no-restricted-globals': ['error', {name: 'getComputedStyle', message: lookRefusal}],
+      'no-restricted-globals': ['error', {name: 'getComputedStyle', message: lookMessage}],
       'no-restricted-properties': ['error', ...looksRefused]
     }
   },
