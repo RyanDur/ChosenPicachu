@@ -1,7 +1,8 @@
 import {FC, PropsWithChildren, useEffect, useEffectEvent, useMemo, useReducer, useState, useSyncExternalStore} from 'react';
 import {has, maybe, not} from '@ryandur/sand';
 import {useDecodedSearchParams} from '@navigation/searchParams';
-import {game, scoreSheet, GameRecord, Square} from '@components/chess';
+import {scoreSheet, Square} from '@components/chess';
+import {game, gameChange, GameRecord} from '@components/chess/game';
 import {LagReason, usePlayer} from '@components/lichess';
 import {addressClock, useClockSetting, chessPlaces} from '../chessAddress';
 import {recordedGame} from '../recordedGame';
@@ -55,7 +56,7 @@ export const ChessGameProvider: FC<PropsWithChildren<{id: string}>> = ({id, chil
 
   useEffect(() => onPlayedElsewhere(id, kept => {
     maybe(kept.timeLeft).map(left => store.dispatch(openGameChange.timeTold({left, at: Date.now()})));
-    store.dispatch(game.playedElsewhere({record: kept}));
+    store.dispatch(gameChange.playedElsewhere({record: kept}));
   }),
   [id, onPlayedElsewhere, store]);
 
@@ -101,7 +102,7 @@ export const ChessGameProvider: FC<PropsWithChildren<{id: string}>> = ({id, chil
     playOrStop,
     pieceSlid: () => {
       slid();
-      store.dispatch(game.slid());
+      store.dispatch(gameChange.slid());
     },
     focusInMoves: {
       on: (at: number) => movesFocus.on(movesFocused, at),

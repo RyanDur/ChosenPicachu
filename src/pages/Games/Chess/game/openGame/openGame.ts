@@ -1,7 +1,8 @@
 import {has, maybe, not, Result} from '@ryandur/sand';
 import {reducers, Middleware, store, Store} from '@components/store';
 import {unions} from '@components/unions';
-import {game, Game, GameAction, Move, GameRecord} from '@components/chess';
+import {Move} from '@components/chess';
+import {game, gameChange, Game, GameAction, GameRecord} from '@components/chess/game';
 import {TimeLeft} from '@components/chess/clock';
 import {GameActionFailure} from '@components/lichess';
 import {KeepFailure} from '../../keptGames';
@@ -74,7 +75,7 @@ const settledMoves = ({out, played}: OpenGame): readonly Move[] =>
   maybe(out).map(({after}) => after).orElse(played.moves);
 
 const playedOn = (open: OpenGame, action: GameAction): OpenGame => {
-  const played = game.reduce(open.played, action);
+  const played = gameChange.reduce(open.played, action);
   const sameHappening = played.lastHappening === open.played.lastHappening;
   const playedHere = madeHere(action) && played.moves.length > open.played.moves.length;
   return {
@@ -96,7 +97,7 @@ const readAt = (open: OpenGame, at: number): OpenGame => maybe(open.clock).map((
   const clock = gameClock.readAgain(held, open.played, at);
   const timed = {...open, clock};
   const endsHere = open.played.judge !== 'server' && gameClock.hasRunOut(clock, open.played);
-  return endsHere ? playedOn(timed, game.ranOutOfTime(open.played)) : timed;
+  return endsHere ? playedOn(timed, gameChange.ranOutOfTime(open.played)) : timed;
 }).orElse(open);
 
 const withClock = (open: OpenGame, told: Partial<GameClock>): OpenGame =>
@@ -111,7 +112,7 @@ const playedOnLichess = (open: OpenGame, action: GameAction): OpenGame => gameWi
 
 const endedInPlace = (open: OpenGame, {ending}: GameRecord): OpenGame => has(open.played.ending)
   ? open
-  : maybe(ending).map(recorded => playedOn(open, game.ended({ending: recorded}))).orElse(open);
+  : maybe(ending).map(recorded => playedOn(open, gameChange.ended({ending: recorded}))).orElse(open);
 
 const broughtUpTo = (open: OpenGame, record: GameRecord): OpenGame => {
   const stillOut = not(has(record.ending))
@@ -120,7 +121,7 @@ const broughtUpTo = (open: OpenGame, record: GameRecord): OpenGame => {
   const settled = {...open, out: undefined};
   return game.areSameMoves(open.played.moves, record.moves)
     ? endedInPlace(settled, record)
-    : playedOn(settled, game.playedOn({record}));
+    : playedOn(settled, gameChange.playedOn({record}));
 };
 
 const playedInAnotherTab = (open: OpenGame, elsewhere: PlayedElsewhere): OpenGame => {
@@ -142,7 +143,7 @@ const withDraws = (before: OpenGame, open: OpenGame, told: Draws): OpenGame => {
   const heard = draws.news(told, open.played.moves).orElse(undefined);
   const isNews = has(heard) && heard !== draws.news(before.draws, before.played.moves).orElse(undefined)
     && open.played.lastHappening === before.played.lastHappening;
-  return {...(isNews ? playedOn(open, game.standingTold()) : open), draws: told};
+  return {...(isNews ? playedOn(open, gameChange.standingTold()) : open), draws: told};
 };
 
 // Lichess ends every draw the same way, and an offer that stood with no move after it says which were agreed
@@ -169,7 +170,7 @@ const followed = (found: OpenGame, heard: Followed): OpenGame => {
 
 const drawExplained = (open: OpenGame, because: string): OpenGame => has(open.played.ending)
   ? open
-  : {...playedOn(open, game.explained({because})), draws: draws.notTaken(open.draws)};
+  : {...playedOn(open, gameChange.explained({because})), draws: draws.notTaken(open.draws)};
 
 const drawNotTaken = (open: OpenGame, {asked, why}: DrawNotTaken): OpenGame => open.draws.asked === asked
   ? drawExplained(open, drawFailures.said(asked, why))
@@ -207,7 +208,7 @@ const reducedWith = (
   playedElsewhere: (open, elsewhere): OpenGame => caughtUp(open, elsewhere),
   followed: (open, following): OpenGame => followed(open, following),
   notPlayed: (open, {out, why}): OpenGame => open.out === out
-    ? {...playedOn(open, game.sentBack({moves: out.after, because: moveFailures.said(why)})), out: undefined}
+    ? {...playedOn(open, gameChange.sentBack({moves: out.after, because: moveFailures.said(why)})), out: undefined}
     : open,
   drawAsked: (open, {asked}): OpenGame => ({...open, draws: draws.asking(open.draws, asked)}),
   drawTaken: (open, {asked}): OpenGame => withDraws(open, open, draws.taken(open.draws, asked, open.played.moves)),
@@ -222,7 +223,7 @@ const reducedWith = (
   resignationChosen: (open): OpenGame => ({...open, isResigning: true}),
   notResigned: (open, {why}): OpenGame => has(open.played.ending)
     ? open
-    : {...playedOn(open, game.explained({because: resignationFailures.said(why)})), isResigning: false}
+    : {...playedOn(open, gameChange.explained({because: resignationFailures.said(why)})), isResigning: false}
 });
 
 const reducedHere = reducedWith(playedWithClock, playedInAnotherTab);

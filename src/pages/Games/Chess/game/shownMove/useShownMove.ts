@@ -3,7 +3,7 @@ import {NavigationType, useLocation, useNavigation, useNavigationType} from 'rea
 import {maybe, Maybe, not} from '@ryandur/sand';
 import {useSettledCheck} from '@navigation/settledCheck';
 import {useDecodedSearchParams} from '@navigation/searchParams';
-import {Game, ReplayPoint} from '@components/chess';
+import {Game, ReplayPoint} from '@components/chess/game';
 import {chessPlaces} from '../../chessAddress';
 import {stillnessMilliseconds} from '../../stillnessMilliseconds';
 import {Visit, visits} from './visits';

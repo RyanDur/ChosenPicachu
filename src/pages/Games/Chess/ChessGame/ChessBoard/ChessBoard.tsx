@@ -2,7 +2,8 @@ import {FC, KeyboardEvent} from 'react';
 import {not, nothing} from '@ryandur/sand';
 import {classes} from '@components';
 import {modifierKeys} from '@components/modifierKeys';
-import {game, Offer, Square, squares} from '@components/chess';
+import {Square, squares} from '@components/chess';
+import {gameChange, Offer} from '@components/chess/game';
 import {pieces, Side} from '@components/chess/pieces';
 import {useChessGame} from '../../game';
 import {arrowSteps} from './arrowSteps';
@@ -26,9 +27,9 @@ export const ChessBoard: FC = () => {
   const playedHere = gameKind.isPlayedHere(kind);
   const mayMove = gameKind.mayMove(kind, reading, hasCaughtUp);
   const takesPress = playedHere || mayMove;
-  const placeMoved = (to: Square): void => dispatch(game.placeMoved({to}));
+  const placeMoved = (to: Square): void => dispatch(gameChange.placeMoved({to}));
   const keyPressed = (event: KeyboardEvent<HTMLFieldSetElement>): void => {
-    if (event.key === 'Escape') dispatch(game.letGo());
+    if (event.key === 'Escape') dispatch(gameChange.letGo());
     (modifierKeys.isBrowserShortcut(event) ? nothing() : arrowSteps.on(event.currentTarget, event.key)).map(step => {
       event.preventDefault();
       const to = squares.stepped(place, step);
@@ -58,7 +59,7 @@ export const ChessBoard: FC = () => {
         commandfor={asksForPromotion ? promotionId : undefined}
         command={asksForPromotion ? 'show-modal' : undefined}
         onFocus={() => placeMoved(square)} onClick={event => {
-          dispatch(takesPress ? game.pressed({square}) : game.placeMoved({to: square}));
+          dispatch(takesPress ? gameChange.pressed({square}) : gameChange.placeMoved({to: square}));
           event.currentTarget.focus();
         }}>
         {squareReading.whenOccupied(piece =>

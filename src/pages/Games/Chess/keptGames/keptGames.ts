@@ -3,7 +3,8 @@ import * as schema from 'schemawax';
 import {unions} from '@components/unions';
 import {jsonText, StorageRefusal, storageRefusal} from '@transport';
 import {TimeLeft} from '@components/chess/clock';
-import {Game, Square, squares} from '@components/chess';
+import {Square, squares} from '@components/chess';
+import {Game} from '@components/chess/game';
 import type {Opponent} from '@components/lichess';
 import {GameKind} from '../gameKind';
 

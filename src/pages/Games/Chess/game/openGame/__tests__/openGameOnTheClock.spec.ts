@@ -1,7 +1,8 @@
 import {has, success} from '@ryandur/sand';
 import {store} from '@components/store';
 import {TimeLeft} from '@components/chess/clock';
-import {game, Square} from '@components/chess';
+import {Square} from '@components/chess';
+import {game, gameChange} from '@components/chess/game';
 import {openGame} from '../openGame';
 import {openGameChange} from '../openGameChange';
 
@@ -25,8 +26,8 @@ const opened = ({secondsAdded = 0, left = {white: oneMinute, black: oneMinute}} 
     }
   });
   const plays = (from: Square, to: Square): void => {
-    open.dispatch(game.pressed({square: from}));
-    open.dispatch(game.pressed({square: to}));
+    open.dispatch(gameChange.pressed({square: from}));
+    open.dispatch(gameChange.pressed({square: to}));
   };
   open.dispatch(openGameChange.clockResumed({at: time.state}));
   return {
@@ -104,7 +105,7 @@ describe('an open game on the clock', () => {
   test('should hold the clocks still once the game has ended', () => {
     const {open, bothMoveOnce, left} = opened();
     bothMoveOnce();
-    open.dispatch(game.drawAgreed());
+    open.dispatch(gameChange.drawAgreed());
 
     open.dispatch(openGameChange.timePassed({at: 9000}));
 
@@ -203,7 +204,7 @@ describe('an open game on the clock', () => {
     bothMoveOnce();
     const {lastHappening, moves} = open.state.played;
 
-    open.dispatch(game.playedElsewhere({record: {moves: [...moves]}}));
+    open.dispatch(gameChange.playedElsewhere({record: {moves: [...moves]}}));
 
     expect(open.state.played.lastHappening).toBe(lastHappening);
   });

@@ -1,4 +1,4 @@
-import {Game} from '@components/chess';
+import {Game} from '@components/chess/game';
 import {Visit, visits} from '../visits';
 
 const played: Game = {
