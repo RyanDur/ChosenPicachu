@@ -95,7 +95,7 @@ export type PlayersMove = {readonly id: string; readonly move: Move};
 
 export type PlayersLine = {readonly id: string; readonly words: string};
 
-type GameAddress = {readonly id: string; readonly lichess: string};
+type GameReference = {readonly id: string; readonly lichess: string};
 
 export type PlayersGame = StartedGame & {readonly player: string};
 
@@ -117,7 +117,10 @@ type Subscription<News> = {
   readonly noMoreComes: () => void;
 };
 
-type ChatFollower = Pick<Subscription<GameNews>, 'tell'> & {readonly game: GameAddress; readonly leaving: AbortSignal};
+type ChatFollower = Pick<Subscription<GameNews>, 'tell'> & {
+  readonly game: GameReference;
+  readonly leaving: AbortSignal;
+};
 
 type QueuedSubscription<News> = Pick<Subscription<News>, 'listens' | 'isTheLast' | 'tell'> & {
   readonly turnOf: (who: KeptSignIn) => string;
@@ -143,7 +146,7 @@ export type TripFailure =
   | {readonly type: 'approval'; readonly why: ApprovalFailure}
   | {readonly type: 'notFromThisTab'; readonly why: ApprovalFailure};
 
-type ReturnedPlayer = {
+type TripOutcome = {
   readonly from?: string;
   readonly signIn: Result.Async<SignIn, TripFailure>;
 };
@@ -156,14 +159,14 @@ export type PlayerSignIn = {
   readonly leaves: (
     trip: Lichess & {readonly from: string; readonly keep: boolean}
   ) => Result.Async<string, DepartureFailure>;
-  readonly comesBack: (search: string, lichess: Lichess) => Maybe<ReturnedPlayer>;
+  readonly comesBack: (search: string, lichess: Lichess) => Maybe<TripOutcome>;
   readonly startsComputerGame: (
     terms: ComputerGameTerms & {readonly lichess: string}
   ) => Result.Async<PlayersGame, StartFailure>;
   readonly playsMove: (move: PlayersMove & {readonly lichess: string}) => Result.Async<void, GameActionFailure>;
-  readonly resignsGame: (address: GameAddress) => Result.Async<void, GameActionFailure>;
-  readonly agreesToADraw: (address: GameAddress) => Result.Async<void, GameActionFailure>;
-  readonly declinesADraw: (address: GameAddress) => Result.Async<void, GameActionFailure>;
+  readonly resignsGame: (reference: GameReference) => Result.Async<void, GameActionFailure>;
+  readonly agreesToADraw: (reference: GameReference) => Result.Async<void, GameActionFailure>;
+  readonly declinesADraw: (reference: GameReference) => Result.Async<void, GameActionFailure>;
   readonly saysInTheGame: (line: PlayersLine & {readonly lichess: string}) => Result.Async<void, GameActionFailure>;
   readonly followsGame: (
     game: ShownGame & {readonly lichess: string}, tell: (news: GameNews) => void
@@ -174,9 +177,9 @@ export type PlayerSignIn = {
   readonly hearsChallenges: (
     asked: {readonly lichess: string}, tell: (news: ChallengeStreamNews) => void
   ) => () => void;
-  readonly acceptsChallenge: (address: GameAddress) => Result.Async<void, AnswerFailure>;
+  readonly acceptsChallenge: (reference: GameReference) => Result.Async<void, AnswerFailure>;
   readonly declinesChallenge: (
-    address: GameAddress & {readonly reason?: DeclineReason}
+    reference: GameReference & {readonly reason?: DeclineReason}
   ) => Result.Async<void, AnswerFailure>;
   readonly challengesAFriend: (
     terms: ChallengeTerms & {readonly lichess: string}, tell: (news: ChallengeNews) => void
@@ -457,12 +460,12 @@ export const playerSignIn = (browser: Browser, hearsOfStorage: (tell: () => void
       }).map((started): PlayersGame => ({...started, player: name}))),
     playsMove: move => asThePlayer<void, GameActionFailure>(({token}) =>
       onlineGame.play({...move, lichessRequests, token})),
-    resignsGame: address => asThePlayer<void, GameActionFailure>(({token}) =>
-      onlineGame.resign({...address, lichessRequests, token})),
-    agreesToADraw: address => asThePlayer<void, GameActionFailure>(({token}) =>
-      onlineGame.agreesToADraw({...address, lichessRequests, token})),
-    declinesADraw: address => asThePlayer<void, GameActionFailure>(({token}) =>
-      onlineGame.declinesADraw({...address, lichessRequests, token})),
+    resignsGame: reference => asThePlayer<void, GameActionFailure>(({token}) =>
+      onlineGame.resign({...reference, lichessRequests, token})),
+    agreesToADraw: reference => asThePlayer<void, GameActionFailure>(({token}) =>
+      onlineGame.agreesToADraw({...reference, lichessRequests, token})),
+    declinesADraw: reference => asThePlayer<void, GameActionFailure>(({token}) =>
+      onlineGame.declinesADraw({...reference, lichessRequests, token})),
     saysInTheGame: line => asThePlayer<void, GameActionFailure>(({token}) =>
       onlineGame.say({...line, lichessRequests, token})),
     followsGame: (game, tell) => followsInTurn<GameNews>({
@@ -489,10 +492,10 @@ export const playerSignIn = (browser: Browser, hearsOfStorage: (tell: () => void
       isTheLast: ({type}) => type === 'signInEnded',
       tell
     }),
-    acceptsChallenge: address => asThePlayer<void, AnswerFailure>(({token}) =>
-      challengeAnswers.accept({...address, lichessRequests, token})),
-    declinesChallenge: address => asThePlayer<void, AnswerFailure>(({token}) =>
-      challengeAnswers.decline({...address, lichessRequests, token})),
+    acceptsChallenge: reference => asThePlayer<void, AnswerFailure>(({token}) =>
+      challengeAnswers.accept({...reference, lichessRequests, token})),
+    declinesChallenge: reference => asThePlayer<void, AnswerFailure>(({token}) =>
+      challengeAnswers.decline({...reference, lichessRequests, token})),
     challengesAFriend: (terms, tell) => unions.someCaseOf(player.state.phase, {
       signedIn: ({who}): () => void => challengesAs(who, terms, tell)
     }).either(letsGo => letsGo, () => {

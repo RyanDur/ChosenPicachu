@@ -7,10 +7,10 @@ import {ReadFailure, readFailure} from '../readFailure';
 
 export type NamedLine = {readonly name: string; readonly text: string};
 
-// Lichess sends the earlier lines after a live one, so a line is numbered in the order this page learned of it
-export type NumberedLine = NamedLine & {readonly number: number};
+// Lichess sends the earlier lines after a live one, so a line learned later can stand above one learned before it
+export type LearnedLine = NamedLine & {readonly orderLearned: number};
 
-export type ChatLine = {readonly by: 'player' | 'opponent'; readonly text: string; readonly number: number};
+export type ChatLine = {readonly by: 'player' | 'opponent'; readonly text: string; readonly orderLearned: number};
 
 type ChatRequest = {
   readonly lichessRequests: Requests;
@@ -50,16 +50,16 @@ const isSame = (one: NamedLine, other: NamedLine): boolean =>
   isSameName(one.name, other.name) && one.text === other.text;
 
 // Lichess writes lines of its own in the same chat, under a name that is neither player's
-const between = ({player, opponent}: Names, lines: readonly NumberedLine[]): readonly ChatLine[] =>
-  lines.flatMap(({name, text, number}): readonly ChatLine[] => {
-    if (isSameName(name, player)) return [{by: 'player', text, number}];
-    return isSameName(name, opponent) ? [{by: 'opponent', text, number}] : [];
+const between = ({player, opponent}: Names, lines: readonly LearnedLine[]): readonly ChatLine[] =>
+  lines.flatMap(({name, text, orderLearned}): readonly ChatLine[] => {
+    if (isSameName(name, player)) return [{by: 'player', text, orderLearned}];
+    return isSameName(name, opponent) ? [{by: 'opponent', text, orderLearned}] : [];
   });
 
 const isSaidBy = ({player, opponent}: Names, {name}: NamedLine): boolean =>
   [player, opponent].some(either => isSameName(either, name));
 
-const saidBy = (names: Names, lines: readonly ChatLine[]): readonly NumberedLine[] =>
-  lines.map(({by, text, number}): NumberedLine => ({name: names[by], text, number}));
+const saidBy = (names: Names, lines: readonly ChatLine[]): readonly LearnedLine[] =>
+  lines.map(({by, text, orderLearned}): LearnedLine => ({name: names[by], text, orderLearned}));
 
 export const gameChat = {read, saidIn, isSame, between, isSaidBy, saidBy};

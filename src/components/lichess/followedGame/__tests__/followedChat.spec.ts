@@ -163,7 +163,7 @@ describe('following what is said in a game', () => {
     followed.opened([]);
     await vi.waitFor(() => expect(chat.tokens).toHaveLength(1));
     followed.hears(goodLuck);
-    followed.opened([{...goodLuck, number: 0}]);
+    followed.opened([{...goodLuck, orderLearned: 0}]);
 
     followed.hears(hi);
 
