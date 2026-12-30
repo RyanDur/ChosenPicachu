@@ -4,6 +4,7 @@
   --largest-drawn-words: 14.2px;
 
   .arrow,
+  .bracket,
   .chevron {
     stroke-width: var(--hairline-x-2);
     vector-effect: non-scaling-stroke;
