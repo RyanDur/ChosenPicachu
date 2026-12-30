@@ -7,7 +7,7 @@ import {PlayersTimeLeft} from '@components/chess/clock';
 import {fen, Position} from '@components/chess';
 import {ToldEnding} from '@components/chess/endings';
 import {bearing} from '../bearing';
-import {gamesMissingFor, MissingGamesReason, GameListFailure} from './gamesMissingFor';
+import {missingGamesReasons, MissingGamesReason, GameListFailure} from './missingGamesReasons';
 import {lichessClock} from '../clocks';
 import {Opponent, pairing, Pairing} from '../pairing';
 import {PlayerRequest} from '../playerRequest';
@@ -163,7 +163,7 @@ const notIn = (ended: readonly FinishedGame[], {going, hidden}: OngoingGames): O
 const gameListFailure = (error: HTTPError): GameListFailure => maybe(reasons[error]).orElse('silent');
 
 const onlyGoing = (going: readonly OngoingGame[], reason: GameListFailure): Result.Async<GameList, GameListFailure> =>
-  gamesMissingFor[reason]
+  missingGamesReasons[reason]
     .map(why => asyncSuccess<GameList, GameListFailure>({type: 'onlyGoing', going, finished: [], why}))
     .orElse(asyncFailure(reason));
 

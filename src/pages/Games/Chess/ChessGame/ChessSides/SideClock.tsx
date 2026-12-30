@@ -2,7 +2,7 @@ import {FC} from 'react';
 import {has, maybe, not} from '@ryandur/sand';
 import {classes} from '@components';
 import {unions} from '@components/unions';
-import {Clock, TimeLeft, timeLeftWritten} from '@components/chess/clock';
+import {Clock, TimeLeft, timeLeftText} from '@components/chess/clock';
 import {Side} from '@components/chess';
 import {useChessGame} from '../../game';
 import {gameClock} from '../../game/openGame';
@@ -33,5 +33,5 @@ export const SideClock: FC<{side: Side}> = ({side}) => {
   return has(clock) && <span role="timer" aria-label={gameSetUp.clockNamed(kind, side)}
     className={classes.of('side-clock rounded-corners steady-figures',
       clockLook[standing(millisecondsOn(clock, side, timeLeft))])}>{
-      timeLeftWritten.onTheClock(clock, side, timeLeft)}</span>;
+      timeLeftText.onTheClock(clock, side, timeLeft)}</span>;
 };

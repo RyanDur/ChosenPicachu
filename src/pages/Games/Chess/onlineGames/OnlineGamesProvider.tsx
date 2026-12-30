@@ -2,7 +2,7 @@ import {FC, PropsWithChildren, useEffect, useEffectEvent, useReducer} from 'reac
 import {maybe, not} from '@ryandur/sand';
 import {useHydration} from '@components';
 import {usePlayer} from '@components/lichess';
-import {gamesMissingFor} from '@components/lichess/listedGames';
+import {missingGamesReasons} from '@components/lichess/listedGames';
 import {stoppableRequest} from '../stoppableRequest';
 import {onlineGames, OnlineGamesChange} from './onlineGames';
 import {OnlineGamesContext} from './onlineGamesContext';
@@ -22,7 +22,7 @@ export const OnlineGamesProvider: FC<PropsWithChildren> = ({children}) => {
     listsGames(leaving)
       .onSuccess(games => hears(onlineGames.listed({player: signedIn, games, askedAt})))
       .onFailure(reason => {
-        gamesMissingFor[reason].map(why => hears(onlineGames.notListed({player: signedIn, why})));
+        missingGamesReasons[reason].map(why => hears(onlineGames.notListed({player: signedIn, why})));
       });
   };
   const asks = useEffectEvent((leaving: AbortSignal): void =>

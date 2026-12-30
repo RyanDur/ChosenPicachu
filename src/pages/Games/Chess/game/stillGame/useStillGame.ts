@@ -1,6 +1,6 @@
 import {useContext} from 'react';
 import {has, is, maybe, not} from '@ryandur/sand';
-import {clocks, timeLeftWritten} from '@components/chess/clock';
+import {clocks, timeLeftText} from '@components/chess/clock';
 import {Square} from '@components/chess';
 import {BoardSquare, placement} from '@components/chess/rules';
 import {gameSetUp} from '../../gameSetUp';
@@ -34,8 +34,8 @@ export const useStillGame = (): StillGameReading => {
     hasEnded,
     said: hasEnded ? endingSaid : gameSetUp.toMove(kind, turn),
     timeLeftSaid: maybe(playersTimeLeft)
-      .map(left => gameSetUp.isOpponentsMove(kind, turn) ? '' : timeLeftWritten.ofThePlayer(left))
-      .or(() => maybe(kind.clock).map(clock => timeLeftWritten.onACard(clock, turn, timeLeft))).orElse(''),
+      .map(left => gameSetUp.isOpponentsMove(kind, turn) ? '' : timeLeftText.ofThePlayer(left))
+      .or(() => maybe(kind.clock).map(clock => timeLeftText.onACard(clock, turn, timeLeft))).orElse(''),
     on: square => placement.on(placed, square)
   };
 };

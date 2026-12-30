@@ -1,5 +1,5 @@
 import {timeLeft} from '../timeLeft';
-import {timeLeftWritten} from '../timeLeftWritten';
+import {timeLeftText} from '../timeLeftText';
 
 const tenMinutes = {white: 600_000, black: 600_000};
 
@@ -23,30 +23,30 @@ describe('the time a side has left', () => {
 
 describe('a time left, written down', () => {
   test('should say minutes and seconds under an hour', () => {
-    expect(timeLeftWritten.ofTheGame(605_000)).toBe('10:05');
+    expect(timeLeftText.ofTheGame(605_000)).toBe('10:05');
   });
 
   test('should keep two figures for the minutes', () => {
-    expect(timeLeftWritten.ofTheGame(65_000)).toBe('01:05');
+    expect(timeLeftText.ofTheGame(65_000)).toBe('01:05');
   });
 
   test('should say the hours from an hour up', () => {
-    expect(timeLeftWritten.ofTheGame(3_725_000)).toBe('1:02:05');
+    expect(timeLeftText.ofTheGame(3_725_000)).toBe('1:02:05');
   });
 
   test('should say a second until all of it has gone', () => {
-    expect(timeLeftWritten.ofTheGame(1)).toBe('00:01');
+    expect(timeLeftText.ofTheGame(1)).toBe('00:01');
   });
 
   test('should say nothing is left when nothing is', () => {
-    expect(timeLeftWritten.ofTheGame(0)).toBe('00:00');
+    expect(timeLeftText.ofTheGame(0)).toBe('00:00');
   });
 
   test('should say the days for a move', () => {
-    expect(timeLeftWritten.forAMove(2)).toBe('2 days');
+    expect(timeLeftText.forAMove(2)).toBe('2 days');
   });
 
   test('should say one day for a move', () => {
-    expect(timeLeftWritten.forAMove(1)).toBe('1 day');
+    expect(timeLeftText.forAMove(1)).toBe('1 day');
   });
 });

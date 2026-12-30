@@ -5,7 +5,7 @@ import {WorkingCode} from '../../tutorial';
 import {AnnotatedListing, PieceNote, listingHeadings} from '../../tutorial/AnnotatedListing';
 import {accordionParts} from '@pages/Demos/Accordions/partPages';
 import {DemoLink} from '@pages/Demos/DemoLink';
-import {capWritten} from '@components/market';
+import {capText} from '@components/market';
 import {chartsBook} from '@pages/Demos/Charts/partPages';
 import {useControls} from '../../readerSettings/useControls';
 import type {World} from '../../readerSettings';
@@ -97,7 +97,7 @@ const storePieces = <>
       lines.blank,
       ...carve.between(marketActionsSource, '  tradesArrived: action(', '  tradesArrived: action(')
     ]}/></code></pre>
-    <PieceNote when={`The function these lines make runs once for each delivery: before a paint, when ${capWritten} trades are held between paints, or when the feed closes with trades still held.`}>An action says
+    <PieceNote when={`The function these lines make runs once for each delivery: before a paint, when ${capText} trades are held between paints, or when the feed closes with trades still held.`}>An action says
       what happened: these trades arrived. <DemoLink
       to={accordionParts.addressOf('the-measured-height')}><code
         className="monospaced">actions.creatorsOf</code></DemoLink> gives a function that takes the action’s name and
@@ -106,7 +106,7 @@ const storePieces = <>
   </li>
   <li className="piece muted-rule-above">
     <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(frameBatchSource, 'const deliver =')}/></code></pre>
-    <PieceNote when={`Runs before each paint that follows a trade, when ${capWritten} trades are held between paints, as in a hidden tab, and when the feed closes with trades still held.`}>The exchange is <Term
+    <PieceNote when={`Runs before each paint that follows a trade, when ${capText} trades are held between paints, as in a hidden tab, and when the feed closes with trades still held.`}>The exchange is <Term
       word="middleware">middleware</Term>. It holds each trade that passes its checks in a small store
       of its own, <code className="monospaced">batch</code>. Before the next paint it reads what the batch holds,
       empties it with <code className="monospaced">cleared()</code>, and hands the trades to the market’s store as

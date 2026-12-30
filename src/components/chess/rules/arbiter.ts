@@ -7,7 +7,7 @@ import {castlingRights} from './castlingRights';
 import {Move} from '../move';
 import {Placement, placement} from './placement';
 import {reach} from './reach';
-import {passing} from './passing';
+import {enPassant} from './enPassant';
 import {check} from './check';
 
 type GameOver = {readonly type: 'gameOver'};
@@ -36,7 +36,7 @@ const pickUp = (standing: GameStanding, square: Square): Result<Square, Refusal>
   stillOn(standing, square).mBind(allowed => notTheOtherSides(standing, allowed));
 
 const reachedFrom = ({placed, moves}: Standing, from: Square): readonly Square[] =>
-  [...reach.of(placed, from), ...passing.openTo(placed, moves, from).map(square => [square]).orElse([])];
+  [...reach.of(placed, from), ...enPassant.openTo(placed, moves, from).map(square => [square]).orElse([])];
 
 const withinReach = (standing: Standing, move: Move): Result<Move, Refusal> =>
   placement.pieceOn(standing.placed, move.from)
