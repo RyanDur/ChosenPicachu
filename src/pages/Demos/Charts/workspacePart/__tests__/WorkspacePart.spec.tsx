@@ -1,7 +1,7 @@
 import {render, waitFor} from '@testing-library/react';
 import {appAddress} from '@__test_support/address';
 import {outOfReadingOrder} from '@__test_support/readingOrder';
-import {pageAheadOfTime} from '@__test_support/pageAheadOfTime';
+import {pageTakeover} from '@__test_support/pageTakeover';
 import {TestApp} from '@__test_support/TestApp';
 import {repository} from '@navigation';
 import {feedIsSubscribed, listeningFeed} from '@components/market/__test_support';
@@ -583,7 +583,7 @@ describe('the workspace before its script runs', () => {
 
   test('should add a chart the reader chooses once the script runs', async () => {
     render(<TestApp at={theWorkspacePage}><PrerenderedWorkspace/></TestApp>);
-    await pageAheadOfTime.isTakenOver();
+    await pageTakeover.happens();
 
     await chartDesk.addChart('Candles');
 
@@ -598,7 +598,7 @@ describe('the workspace before its script runs', () => {
 
   test('should show the period the reader chooses once the script runs', async () => {
     render(<TestApp at={theWorkspacePage}><PrerenderedWorkspace/></TestApp>);
-    await pageAheadOfTime.isTakenOver();
+    await pageTakeover.happens();
 
     await chartDesk.choosePeriod('price', 'week');
 

@@ -1,7 +1,7 @@
 import {render, waitFor} from '@testing-library/react';
 import {appAddress} from '@__test_support/address';
-import {pageAheadOfTime} from '@__test_support/pageAheadOfTime';
-import {PageBuiltAheadOfTime} from '@__test_support/PageBuiltAheadOfTime';
+import {pageTakeover} from '@__test_support/pageTakeover';
+import {PrerenderedPage} from '@__test_support/PrerenderedPage';
 import {TestApp} from '@__test_support/TestApp';
 import {demosAt} from '@pages/Demos/__test_support';
 import {BannerPlacementExhibit} from '@pages/Demos/ZIndex/popoverFeaturesPart/BannerPlacementExhibit';
@@ -460,7 +460,7 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
 
   test('should leave the sides to choose from waiting for the page’s script', async () => {
     render(<TestApp at={demosAt(letsBuild)}>
-      <PageBuiltAheadOfTime><BannerPlacementExhibit/></PageBuiltAheadOfTime>
+      <PrerenderedPage><BannerPlacementExhibit/></PrerenderedPage>
     </TestApp>);
 
     expect(await bannerPlacementExhibit.side('top')).toBeDisabled();
@@ -471,9 +471,9 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
 
   test('should take the side the reader presses once the page’s script runs', async () => {
     render(<TestApp at={demosAt(letsBuild)}>
-      <PageBuiltAheadOfTime><BannerPlacementExhibit/></PageBuiltAheadOfTime>
+      <PrerenderedPage><BannerPlacementExhibit/></PrerenderedPage>
     </TestApp>);
-    await pageAheadOfTime.isTakenOver();
+    await pageTakeover.happens();
 
     await bannerPlacementExhibit.comesFromThe('left');
 

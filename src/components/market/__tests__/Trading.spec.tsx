@@ -1,6 +1,6 @@
 import {render} from '@testing-library/react';
-import {pageAheadOfTime} from '@__test_support/pageAheadOfTime';
-import {PageBuiltAheadOfTime} from '@__test_support/PageBuiltAheadOfTime';
+import {pageTakeover} from '@__test_support/pageTakeover';
+import {PrerenderedPage} from '@__test_support/PrerenderedPage';
 import {Feed, feedIsSubscribed, listeningFeed, instantPaints} from '../__test_support';
 import {Trading} from '../Trading';
 
@@ -15,13 +15,13 @@ describe('the market a page reads', () => {
     const waiting = await listeningFeed();
     const open = await listeningFeed();
     render(<>
-      <PageBuiltAheadOfTime><Trading needs={needsOf(waiting)}/></PageBuiltAheadOfTime>
+      <PrerenderedPage><Trading needs={needsOf(waiting)}/></PrerenderedPage>
       <Trading needs={needsOf(open)}/>
     </>);
     await feedIsSubscribed(open);
     expect(waiting.connections()).toBe(0);
 
-    await pageAheadOfTime.isTakenOver();
+    await pageTakeover.happens();
 
     await feedIsSubscribed(waiting);
   });

@@ -1,7 +1,7 @@
 import {render, waitFor} from '@testing-library/react';
 import {appAddress} from '@__test_support/address';
-import {pageAheadOfTime} from '@__test_support/pageAheadOfTime';
-import {PageBuiltAheadOfTime} from '@__test_support/PageBuiltAheadOfTime';
+import {pageTakeover} from '@__test_support/pageTakeover';
+import {PrerenderedPage} from '@__test_support/PrerenderedPage';
 import {TestApp} from '@__test_support/TestApp';
 import {demosPage, demosAt} from '@pages/Demos/__test_support';
 import {partsPanel} from '@pages/Demos/PartsLayout/PartsPanel/__test_support/partsPanel';
@@ -115,14 +115,14 @@ describe('part one’s pile, reached from the tab', () => {
   });
 
   test('should not spread before the page’s script runs', async () => {
-    render(<TestApp at={demosAt(partOne)}><PageBuiltAheadOfTime><PaintOrderExhibit/></PageBuiltAheadOfTime></TestApp>);
+    render(<TestApp at={demosAt(partOne)}><PrerenderedPage><PaintOrderExhibit/></PrerenderedPage></TestApp>);
 
     expect(await paintOrderExhibit.findExpand()).toBeDisabled();
   });
 
   test('should spread on the first press once the page’s script runs', async () => {
-    render(<TestApp at={demosAt(partOne)}><PageBuiltAheadOfTime><PaintOrderExhibit/></PageBuiltAheadOfTime></TestApp>);
-    await pageAheadOfTime.isTakenOver();
+    render(<TestApp at={demosAt(partOne)}><PrerenderedPage><PaintOrderExhibit/></PrerenderedPage></TestApp>);
+    await pageTakeover.happens();
 
     await paintOrderExhibit.expandCards();
 

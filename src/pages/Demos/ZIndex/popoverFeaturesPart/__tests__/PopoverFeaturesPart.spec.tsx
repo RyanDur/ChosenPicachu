@@ -4,8 +4,8 @@ import {freshBrowser} from '@__test_support/freshBrowser';
 import {Paths} from '@navigation';
 import {outOfReadingOrder} from '@__test_support/readingOrder';
 import {paragraphOpening} from '@__test_support/paragraph';
-import {pageAheadOfTime} from '@__test_support/pageAheadOfTime';
-import {PageBuiltAheadOfTime} from '@__test_support/PageBuiltAheadOfTime';
+import {pageTakeover} from '@__test_support/pageTakeover';
+import {PrerenderedPage} from '@__test_support/PrerenderedPage';
 import {TestApp} from '@__test_support/TestApp';
 import {demosPage, demosAt} from '@pages/Demos/__test_support';
 import {partsPanel} from '@pages/Demos/PartsLayout/PartsPanel/__test_support/partsPanel';
@@ -107,7 +107,7 @@ describe('the site’s banners, raised from let’s build this feature', () => {
 
   test('should wait for the page’s script', async () => {
     render(<TestApp at={demosAt(buildThisFeature)}>
-      <PageBuiltAheadOfTime><BannerButton/></PageBuiltAheadOfTime>
+      <PrerenderedPage><BannerButton/></PrerenderedPage>
     </TestApp>);
 
     expect(await siteBanners.raiser()).toBeDisabled();
@@ -115,9 +115,9 @@ describe('the site’s banners, raised from let’s build this feature', () => {
 
   test('should show on the first press once the page’s script runs', async () => {
     render(<TestApp at={demosAt(buildThisFeature)}>
-      <PageBuiltAheadOfTime><BannerButton/></PageBuiltAheadOfTime>
+      <PrerenderedPage><BannerButton/></PrerenderedPage>
     </TestApp>);
-    await pageAheadOfTime.isTakenOver();
+    await pageTakeover.happens();
 
     await siteBanners.raisesHere();
 

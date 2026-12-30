@@ -6,7 +6,7 @@ import {partFoot} from '@pages/Demos/part/PartFoot/__test_support/partFoot';
 import {listings} from '@pages/Demos/tutorial/__test_support';
 import {TradeSocketPart} from '@pages/Demos/Charts/tradeSocketPart';
 import {Tabs} from '@pages/Demos/tab';
-import {PartBuiltAheadOfTime} from '@pages/Demos/__test_support/PartBuiltAheadOfTime';
+import {PrerenderedPart} from '@pages/Demos/__test_support/PrerenderedPart';
 import {tradeSocketPart} from '../__test_support/tradeSocketPart';
 import {listingHeadings} from '@pages/Demos/tutorial/AnnotatedListing';
 
@@ -25,7 +25,7 @@ afterEach(() => {
 describe('the messages, as they arrive', () => {
   test('are not offered to the reader before the page’s script runs', async () => {
     render(<TestApp at={theSocketPage}>
-      <PartBuiltAheadOfTime tab={Tabs.charts}><TradeSocketPart/></PartBuiltAheadOfTime>
+      <PrerenderedPart tab={Tabs.charts}><TradeSocketPart/></PrerenderedPart>
     </TestApp>);
 
     expect(await tradeSocketPart.nextMessage()).toBeDisabled();
