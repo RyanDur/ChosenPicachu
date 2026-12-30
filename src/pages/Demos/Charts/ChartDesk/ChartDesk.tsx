@@ -12,7 +12,7 @@ import {marketReads} from '@components/market';
 import {useMarketRead} from '@components/market/Trading';
 import {useDesk, desk} from '../desk';
 import {useDeskReport} from '../deskReport';
-import {HandOffCause, FocusHandOff, nextFocus} from './nextFocus';
+import {HandOffCause, ChartHandOff, nextFocus} from './nextFocus';
 import {useChartTravel} from './useChartTravel';
 import {Grip} from './Grip';
 import {PriceChart} from '../PriceChart';
@@ -41,7 +41,7 @@ export const ChartDesk: FC = () => {
   const hydrated = useHydration();
   const [{handOff}, dispatch] = useReducer(nextFocus.reduce, nextFocus.initial);
   const nameAt = (at: number): string => chartKinds.names[seats[at].kind];
-  const takesTheFocus = ({cause}: FocusHandOff) => (doorway: HTMLAnchorElement | null): void => {
+  const takesTheFocus = ({cause}: ChartHandOff) => (doorway: HTMLAnchorElement | null): void => {
     maybe(doorway).map(drawn => {
       drawn.focus(focusOptions[cause]);
       dispatch(nextFocus.given());
