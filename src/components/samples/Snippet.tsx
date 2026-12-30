@@ -4,7 +4,7 @@ import {Label} from './highlight';
 import {Line} from './sample';
 import {InkedLines} from './InkedLines';
 import {fileNames} from './fileNames';
-import {writtenForThisPage} from './writtenForThisPage';
+import {sampleOriginNote} from './sampleOriginNote';
 
 type Props = {
   label: Label;
@@ -48,7 +48,7 @@ export const Snippet: FC<Props> = ({label, lines, saysWritten = false}) => {
       {sharedFiles.map(source => <a key={source.path} className="signpost reachable"
         href={linesOnGitHub(source)} target="_blank" rel="noreferrer">
         {fileNames.of(source.path, source.owner)} on GitHub</a>)}
-      {not(has(sources)) && writtenForThisPage}
+      {not(has(sources)) && sampleOriginNote}
     </figcaption>}
   </figure>;
 };

@@ -1,5 +1,5 @@
 export {Snippet} from './Snippet';
-export {writtenForThisPage} from './writtenForThisPage';
+export {sampleOriginNote} from './sampleOriginNote';
 export {lines} from './lines';
 export {carve} from './carve';
 export {fileNames} from './fileNames';
