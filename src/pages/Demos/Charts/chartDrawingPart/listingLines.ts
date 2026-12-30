@@ -1,6 +1,6 @@
 import {Line, lines} from '@components/samples';
 import {Place} from '../Bar';
-import {printed} from './printed';
+import {printed} from './drawings';
 
 const plain = (written: readonly string[]): Line[] => written.map(lines.plain);
 

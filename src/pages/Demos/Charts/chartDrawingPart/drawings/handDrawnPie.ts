@@ -1,5 +1,5 @@
-import {pieShapes, SideWedge} from '../Pie';
-import {SideTotals} from '../tally';
+import {pieShapes, SideWedge} from '../../Pie';
+import {SideTotals} from '../../tally';
 import {MadeUpBucket, madeUpBuckets} from './madeUpBuckets';
 
 export type PieDrawing = {

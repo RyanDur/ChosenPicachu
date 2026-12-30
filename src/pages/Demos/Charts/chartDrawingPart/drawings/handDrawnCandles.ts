@@ -1,5 +1,5 @@
 import {Candle} from '@components/market/candles';
-import {CandleShape, candleShapes, VolumeShape} from '../Candles';
+import {CandleShape, candleShapes, VolumeShape} from '../../Candles';
 import {MadeUpBucket, madeUpBuckets} from './madeUpBuckets';
 
 const width = 240;

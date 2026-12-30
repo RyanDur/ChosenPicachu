@@ -6,7 +6,7 @@ import {InkedLines} from '@components/samples/InkedLines';
 import {ResultNote} from '../../Exhibit';
 import {pressureShapes} from '../Pressure';
 import {barDepth} from '../Bar';
-import {handDrawnPressure} from './handDrawnPressure';
+import {handDrawnPressure} from './drawings';
 import {useBuckets} from './useBuckets';
 import {BucketButtons} from './BucketButtons';
 import {BucketCountsCaption} from './BucketCountsCaption';

@@ -10,7 +10,7 @@ import {Exhibit, ResultNote} from '../../Exhibit';
 import {chartsBook, chartsBookPlace} from '../partPages';
 import {useChosenChart} from '../chosenChart';
 import {ChartPartSection} from '../ChartPartSection';
-import {Drawing, handDrawn, PrintedPoint} from './handDrawn';
+import {Drawing, handDrawn, PrintedPoint, ChartDrawingsContext} from './drawings';
 import {sideOf} from '../sides';
 import {useBuckets} from './useBuckets';
 import {BucketButtons} from './BucketButtons';
@@ -20,7 +20,6 @@ import {DrawnCandles} from './DrawnCandles';
 import {DrawnPressure} from './DrawnPressure';
 import {DrawnPie} from './DrawnPie';
 import {drawnCharts} from './drawnCharts';
-import {ChartDrawingsContext} from './chartDrawingsContext';
 import {TabLink} from '@pages/Demos/TabLink';
 import {Tabs} from '@pages/Demos/tab';
 import {dragSortBook} from '@pages/Demos/DragAndDrop';
@@ -219,8 +218,8 @@ const LineDrawingSection: FC = () => {
     <ResultNote label="Script:">a few lines work out every number above from the closes, each time a bucket is
       added. The listing shows what they wrote for the buckets drawn now.</ResultNote>
     <WorkingCode paths={[
-      'src/pages/Demos/Charts/chartDrawingPart/handDrawn.ts',
-      'src/pages/Demos/Charts/chartDrawingPart/printed.ts',
+      'src/pages/Demos/Charts/chartDrawingPart/drawings/handDrawn.ts',
+      'src/pages/Demos/Charts/chartDrawingPart/drawings/printed.ts',
       'src/pages/Demos/Charts/PriceChart/sparkline.ts'
     ]}/>
     <output className="paragraph bold">{resultOf(drawing)}</output>
