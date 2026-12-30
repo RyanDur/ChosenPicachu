@@ -12,7 +12,9 @@ import {demosAt} from '@pages/Demos/__test_support';
 import {recentTradesNewestFirst} from '@components/market/__test_support';
 import {stillTable} from '../../builds/StillTable/__test_support/stillTable';
 import {listings} from '@pages/Demos/tutorial/__test_support';
-import {columnWidthsChoice, numbersChoice, tablesTab} from '../../__test_support';
+import {tablesTab} from '../../__test_support';
+import {columnWidthsChoice} from '../__test_support/columnWidthsChoice';
+import {numbersChoice} from '../__test_support/numbersChoice';
 import {partStory} from '@pages/Demos/Tables/recipe/__test_support';
 import {stillFrame} from '../../builds/StillTable/StillTableBuild/__test_support/stillFrame';
 

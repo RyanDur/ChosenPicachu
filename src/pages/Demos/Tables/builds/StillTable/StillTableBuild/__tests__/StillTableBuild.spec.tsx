@@ -5,7 +5,7 @@ import {paragraphOpening} from '@__test_support/paragraph';
 import {tradeHistoryKeepsQuiet} from '@__test_support/server';
 import {demosAt} from '@pages/Demos/__test_support';
 import {stillTable} from '../../__test_support/stillTable';
-import {numbersChoice} from '../../../../__test_support';
+import {numbersChoice} from '../../../../stillTablePart/__test_support/numbersChoice';
 
 const search = '?demos-world=react&demos-numbers=set-1';
 const thePage = demosAt('tables/the-still-table', search);
