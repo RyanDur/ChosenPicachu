@@ -1,9 +1,9 @@
 import {FC, useEffect, useState} from 'react';
 import {ScrollRestoration, useLocation} from 'react-router';
 import {not} from '@ryandur/sand';
-import {scrollPlace} from '@navigation';
 import {usePagePaints} from '@page/pagePaints';
 import {usePage} from '@page/pageWindow';
+import {scrollPlace} from './scrollPlace';
 
 // ScrollRestoration takes scrolling over as the page hydrates, and a browser stops restoring the reader's place then.
 // The router doesn't restore it on a page that was built. So the page the reader arrives on is the browser's to restore

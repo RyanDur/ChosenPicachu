@@ -1,5 +1,5 @@
 import {GameActionFailure} from '@components/lichess';
-import {DrawRequest, UnheardRequest} from './draws';
+import {DrawRequest, UnheardRequest} from '../draws';
 
 const busy = 'Lichess is busy. Try again in a minute.';
 

@@ -163,8 +163,6 @@ const readDirectly = new Set([
   'src/components/MdnLink.tsx',
   // a component only the routes draw, and the root reads the closedRoom index on every page
   'src/page/closedRoom/ClosedRoom.tsx',
-  // a component, and the rail reads the navigation index on every page
-  'src/navigation/RenamedAddressRedirect.tsx',
   // two pages read it, and every page reads the searchParams index
   'src/navigation/searchParams/bounded.ts',
   // the rail reads it through Practice on every page, and the Record's index would bring the moments along
