@@ -68,7 +68,7 @@ export const FriendsProvider: FC<PropsWithChildren> = ({children}) => {
   const found = mayAskForThese ? friendBook.notFollowedYet(known, search) : [];
   const mayFind = mayAskForThese && known.listing.type === 'listed' && lichessPlayers.canBeSearchedFor(written);
   const term = mayFind ? written : '';
-  const yetToSee = presences.yetToSee(known.presences, [...shown, ...found]);
+  const yetToSee = presences.yetToSee(known.presences, [...shown.map(({name}) => name), ...found]);
   const yetToRate = mayAsk && not(isPhone) ? friendBook.yetToRate(known, found) : [];
   const namesToRate = yetToRate.join();
   const namesToSee = yetToSee.join();

@@ -93,17 +93,16 @@ const isOnlyOwnNameFound = (known: FriendBook, search: string): boolean => {
 const isListed = ({listing}: FriendBook, name: string): boolean =>
   friendList.named(listing, name).map(() => true).orElse(false);
 
-const notFollowedYet = (known: FriendBook, search: string): readonly Friend[] => namesFound(known, search)
-  .filter(name => not(isListed(known, name)) && not(isOwnName(known, name)))
-  .map((name): Friend => ratings.of(known.ratings, name).orElse({name, rapid: 'notKnown'}));
+const notFollowedYet = (known: FriendBook, search: string): readonly string[] =>
+  namesFound(known, search).filter(name => not(isListed(known, name)) && not(isOwnName(known, name)));
 
 const ratingOf = (known: FriendBook, name: string): Friend => ratings.of(known.ratings, name)
   .or(() => friendList.named(known.listing, name))
   .orElse({name, rapid: 'notKnown'});
 
-const yetToRate = (known: FriendBook, found: readonly Friend[]): readonly string[] => {
+const yetToRate = (known: FriendBook, found: readonly string[]): readonly string[] => {
   const followedUnrated = friendList.of(known.listing).friends.filter(({rapid}) => rapid === 'notKnown');
-  return ratings.yetToRate(known.ratings, [...found, ...followedUnrated].map(({name}) => name));
+  return ratings.yetToRate(known.ratings, [...found, ...followedUnrated.map(({name}) => name)]);
 };
 
 const told = (change: FriendsChange, player?: string): PlayerChange => ({player, change});

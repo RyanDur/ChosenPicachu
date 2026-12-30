@@ -2,7 +2,7 @@ import {ReactNode, useContext} from 'react';
 import {empty, has, maybe, Maybe, not, nothing} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {usePlayer} from '@components/lichess';
-import type {Friend, FriendList, PresenceFailure, SearchFailure} from '@components/lichess/otherPlayers';
+import type {FriendList, PresenceFailure, SearchFailure} from '@components/lichess/otherPlayers';
 import type {FriendsPermission} from '@components/lichess/signIn';
 import {useIsPhone} from '@page/pageWindow';
 import {FriendPage, friendPages} from './friendPages';
@@ -24,7 +24,7 @@ type FriendsView = {
   readonly said: string;
   readonly search: string;
   readonly opened: FriendPage;
-  readonly found: readonly Friend[];
+  readonly found: readonly string[];
   readonly whenRated: (name: string, shown: RatingViews) => ReactNode;
   readonly whenSeen: (name: string, show: (seen: FriendStatus) => ReactNode) => ReactNode;
   readonly whenHeard: (name: string, show: (heard: LastGame) => ReactNode, unheard: () => ReactNode) => ReactNode;
@@ -60,7 +60,7 @@ const missingAnswersOnPhone = (known: FriendBook): MissingAnswers =>
   ({...missingAnswers(known), ratingFailure: nothing(), stopReason: nothing()});
 
 const unansweredSaid = (
-  {presenceFailure, ratingFailure, stopReason, unanswered}: MissingAnswers, found: readonly Friend[]
+  {presenceFailure, ratingFailure, stopReason, unanswered}: MissingAnswers, found: readonly string[]
 ): string => {
   const notSeen = presenceFailure.map(why => reasons[why]).orElse('');
   const notRated = has(found) ? ratingFailure.map(why => reasons[why]).orElse('') : '';

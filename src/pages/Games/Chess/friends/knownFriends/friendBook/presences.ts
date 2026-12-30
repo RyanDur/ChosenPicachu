@@ -1,6 +1,6 @@
 import {maybe, Maybe, not, nothing, some} from '@ryandur/sand';
 import {reducers} from '@components/store';
-import type {Friend, Presence, PresenceFailure} from '@components/lichess/otherPlayers';
+import type {Presence, PresenceFailure} from '@components/lichess/otherPlayers';
 import type {FriendsChange} from './friendsChange';
 
 export type FriendStatus = Presence | 'notKnown';
@@ -12,10 +12,8 @@ export type Presences = {
 
 const atFirst: Presences = {seen: new Map(), failure: nothing()};
 
-const yetToSee = ({seen, failure}: Presences, shown: readonly Friend[]): readonly string[] => failure.either(
-  () => [],
-  () => shown.map(({name}) => name).filter(name => not(seen.has(name)))
-);
+const yetToSee = ({seen, failure}: Presences, names: readonly string[]): readonly string[] =>
+  failure.either(() => [], () => names.filter(name => not(seen.has(name))));
 
 const reduce = reducers.fromSome<Presences, FriendsChange>({
   seen: (presences, {names, now}): Presences => ({...presences, seen: new Map([
