@@ -7,7 +7,7 @@ import {useControls} from '../../readerSettings/useControls';
 import {World} from '../../readerSettings';
 import {PartTermLink} from '@pages/Demos/ZIndexDemo';
 import {DemoLink} from '@pages/Demos/DemoLink';
-import {chartsBook, maybeTaughtAt} from '@pages/Demos/Charts';
+import {chartsBook, maybeTaughtAt} from '@pages/Demos/Charts/partPages';
 import {tableParts, tableTutorials} from '../partPages';
 import arrangementSource from '@components/DragSortableTable/model/arrangement.ts?sample';
 import liftSource from '@components/DragSortableTable/model/lift.ts?sample';

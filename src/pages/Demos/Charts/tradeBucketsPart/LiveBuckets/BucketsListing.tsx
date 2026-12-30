@@ -25,8 +25,7 @@ import pieWedgesPath from '../../Pie/PieWedges/PieWedges.tsx?path';
 import {useChosenChart} from '../../useChosenChart';
 import {HtmlListing} from './HtmlListing';
 import {DemoLink} from '@pages/Demos/DemoLink';
-import {chartsBook} from '../../chartsBook';
-import {maybeTaughtAt} from '../../maybeTaught';
+import {chartsBook, maybeTaughtAt} from '../../partPages';
 import {pieceRuns} from '../../pieceRuns';
 
 const drawingPart = chartsBook.drawTheChart;

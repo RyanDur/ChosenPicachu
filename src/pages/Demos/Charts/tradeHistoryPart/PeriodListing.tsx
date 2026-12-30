@@ -4,7 +4,7 @@ import {InkedLines} from '@components/samples/InkedLines';
 import {AnnotatedListing, listingHeadings, PieceNote} from '../../tutorial/AnnotatedListing';
 import periodSource from '@components/market/candles/periods.ts?sample';
 import {DemoLink} from '@pages/Demos/DemoLink';
-import {chartsBook} from '../chartsBook';
+import {chartsBook} from '../partPages';
 import {pieceRuns} from '../pieceRuns';
 import {periodListingHeadingId} from './periodListingHeadingId';
 
