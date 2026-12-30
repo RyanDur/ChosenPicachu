@@ -7,21 +7,21 @@ const opens = async (page: Page, address: string): Promise<void> => {
   await siteFrame(page).hydrated();
 };
 
-const startsAGame = async (page: Page): Promise<void> => {
+const startsGame = async (page: Page): Promise<void> => {
   await pillSwitch(page, 'Players').choose('1');
   await pillSwitch(page, 'Computer level').choose('3');
   await pillSwitch(page, 'You play').choose('white');
-  await chessDashboard.startsAgainstTheComputer(page);
+  await chessDashboard.startsAgainstComputer(page);
 };
 
 test.beforeEach(({context}) => standInLichess.answersFor(context, 'Ryan_D'));
 
 test('a game goes on in a second tab when the first one closes', async ({page, context}) => {
   const game = await standInGames.opensFor(context);
-  await game.answersAMoveWith('g8f6');
+  await game.answersMoveWith('g8f6');
   await opens(page, 'games/');
   await playerSeat.signsIn(page, {keep: true});
-  await startsAGame(page);
+  await startsGame(page);
   const other = await context.newPage();
   await opens(other, standInGames.address);
   await chessGame.square(other, 'e2').click();
@@ -34,23 +34,23 @@ test('a game goes on in a second tab when the first one closes', async ({page, c
   game.plays('e7e5');
 
   await expect(chessGame.square(other, 'e5')).toHaveAccessibleName('e5, black pawn');
-  await expect(chessGame.saysOnTheMovesCard(other, 'Your move. You play white.')).toBeVisible();
+  await expect(chessGame.saysOnMovesCard(other, 'Your move. You play white.')).toBeVisible();
 });
 
 test('a signed-in player starts a game against the computer, makes a move, and is answered', async ({page, context}) => {
   const game = await standInGames.opensFor(context);
-  await game.answersAMoveWith('g8f6');
+  await game.answersMoveWith('g8f6');
   await opens(page, 'games/');
   await playerSeat.signsIn(page);
-  await startsAGame(page);
-  await expect(chessGame.saysOnTheMovesCard(page, 'Your move. You play white.')).toBeVisible();
+  await startsGame(page);
+  await expect(chessGame.saysOnMovesCard(page, 'Your move. You play white.')).toBeVisible();
 
   await chessGame.square(page, 'e2').click();
   await chessGame.square(page, 'e4').click();
 
   await expect(chessGame.square(page, 'f6')).toHaveAccessibleName('f6, black knight');
   await expect(chessGame.squareSaying(page, 'e4, white pawn')).toBeVisible();
-  await expect(chessGame.saysOnTheMovesCard(page, 'Your move. You play white.')).toBeVisible();
+  await expect(chessGame.saysOnMovesCard(page, 'Your move. You play white.')).toBeVisible();
 });
 
 test('a player with the black pieces moves a pawn up their board with the arrow keys', async ({page, context}) => {
@@ -60,7 +60,7 @@ test('a player with the black pieces moves a pawn up their board with the arrow 
   await opens(page, 'games/');
   await playerSeat.signsIn(page, {keep: true});
   await opens(page, standInGames.address);
-  await expect(chessGame.saysOnTheMovesCard(page, 'Your move. You play black.')).toBeVisible();
+  await expect(chessGame.saysOnMovesCard(page, 'Your move. You play black.')).toBeVisible();
 
   await chessGame.square(page, 'e7').click();
   await page.keyboard.press('ArrowUp');

@@ -18,7 +18,7 @@ test('a refresh brings new people to the users page', async ({page}) => {
 
   await page.reload();
 
-  await expect(users.firstInTheRoster).toBeVisible({timeout: arrivalPatience});
+  await expect(users.firstInRoster).toBeVisible({timeout: arrivalPatience});
   await expect(users.names).not.toHaveText(before);
 });
 
@@ -41,17 +41,17 @@ test('a reader with the phone held sideways follows Clone in the actions of the 
   await page.setViewportSize({width: 640, height: 320});
   await users.opens();
 
-  const cloned = await users.opensTheLastRowButOnesActionsAtTheFoot();
+  const cloned = await users.opensSecondLastRowActionsAtFoot();
 
-  await expect(users.cloneInTheOpenActions).toBeInViewport({ratio: 0.99});
-  await users.cloneInTheOpenActions.click();
+  await expect(users.cloneInOpenActions).toBeInViewport({ratio: 0.99});
+  await users.cloneInOpenActions.click();
   await expect.poll(() => users.shownName()).toBe(cloned);
 });
 
 test('a keyboard reader who follows View in a row\'s actions is back on that row\'s actions button', async ({page}) => {
   const users = usersPage(page);
   await users.opens();
-  await users.opensTheFirstRowsActionsByKeyboard();
+  await users.opensFirstRowActionsByKeyboard();
 
   await users.followsViewByKeyboard();
 
@@ -62,11 +62,11 @@ test('a keyboard reader who follows View in a row\'s actions is back on that row
 test('a Command-click on View in a row\'s actions opens that person in a new tab and leaves the actions open', async ({page, context}) => {
   const users = usersPage(page);
   await users.opens();
-  await users.opensTheFirstRowsActions();
+  await users.opensFirstRowActions();
   await expect(await users.firstRowMenu()).toBeVisible();
   const newTab = context.waitForEvent('page');
 
-  await users.followsViewInANewTab();
+  await users.followsViewInNewTab();
 
   await expect(await newTab).toHaveURL(/users-mode=view/);
   await expect(await users.firstRowMenu()).toBeVisible();
@@ -77,7 +77,7 @@ const tapsStateChoice = async (page: Page, end: 'start' | 'end'): Promise<void> 
   await page.goto('users');
   await expect(users.homeState).toBeVisible();
 
-  await users.tapTheHomeStateAt(end);
+  await users.tapHomeStateAt(end);
 
   await expect(users.homeState).toBeFocused();
 };
@@ -87,7 +87,7 @@ test.describe('a reader on an iPhone', {tag: '@iPhone'}, () => {
     const users = usersPage(page);
     await users.opens();
 
-    await users.pointAtTheRoster();
+    await users.pointAtRoster();
 
     await users.scrollSideways();
 
@@ -106,5 +106,5 @@ test('a users page reloaded past its worker is taken back by it', async ({page})
 
   await users.reloadPastItsWorker();
 
-  await expect(users.firstInTheRoster).toBeVisible({timeout: arrivalPatience});
+  await expect(users.firstInRoster).toBeVisible({timeout: arrivalPatience});
 });

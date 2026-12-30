@@ -4,7 +4,7 @@ import {chartsPage, clipboard, hydration, pillSwitch, siteFrame} from './__test_
 
 test('a reader builds a desk of charts, copies its link, and whoever opens the link finds the same desk', {tag: ['@iPhone', '@desktop', '@firefox', '@webkit', '@serverRendered']}, async ({page, context}) => {
   const charts = chartsPage(page);
-  await clipboard.takesWhatThePageCopies(context);
+  await clipboard.allowsPageToCopy(context);
   await page.goto('demos/charts/the-workspace/');
   await siteFrame(page).hydrated();
   await expect(charts.verdict).toHaveText('1 chart on the desk: Price line.');
@@ -94,9 +94,9 @@ test.describe('a mouse dragging a chart on the desk', {tag: '@desktop'}, () => {
     await siteFrame(page).hydrated();
     await page.goto('demos/charts/the-workspace/?demos-charts=price,pie');
     await siteFrame(page).hydrated();
-    const carried = await chartsPage(page).carryByTheGrip('Price line');
-    await carried.toHeightsBelowThePress(0.6);
-    await expect(chartsPage(page).inTheLastSeat('Price line')).toBeVisible();
+    const carried = await chartsPage(page).carryByGrip('Price line');
+    await carried.carryBelowPress(0.6);
+    await expect(chartsPage(page).lastSeatRegion('Price line')).toBeVisible();
     await page.mouse.up();
     await expect(chartsPage(page).verdict).toHaveText('2 charts on the desk: Pie, Price line.');
 

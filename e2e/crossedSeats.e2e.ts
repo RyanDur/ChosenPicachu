@@ -24,11 +24,11 @@ for (const stage of tableWorlds.stages) {
 
     // only Chromium's DevTools protocol moves a pointer whose button was let go elsewhere
     await test.step('a column whose button is let go outside the page lands where it was carried', async () => {
-      await trades.listenToTheMoveReport();
+      await trades.listenToMoveReport();
       const hold = await trades.holdColumn('buys');
       await hold.carryTo(trades.columnHeader('vwap'));
 
-      await hold.letGoOutsideThePage();
+      await hold.letGoOutsidePage();
 
       await expect.poll(trades.saidMoveReports).toEqual(['buys moved to column 5 of 7']);
       expect(await trades.columnOrder()).toEqual(['lookback', 'sells', 'volume', 'vwap', 'buys', 'trades', 'change']);

@@ -77,11 +77,11 @@ test('a reader opens one fold of the measured radio build, then another from the
   await expect(second.words).toBeHidden();
 });
 
-const pressesNeverReachTheScript = (): void => ['click', 'change'].forEach(press =>
+const pressesNeverReachScript = (): void => ['click', 'change'].forEach(press =>
   window.addEventListener(press, event => event.stopImmediatePropagation(), true));
 
 test('with its script never hearing the press, a fold of the measured checkbox build still opens and closes', async ({page}) => {
-  await page.addInitScript(pressesNeverReachTheScript);
+  await page.addInitScript(pressesNeverReachScript);
   await accordions.tab(page).goToMeasured('the measured checkbox build');
   const fold = accordions.tab(page).foldOf('the measured checkbox build', 0);
 
@@ -93,7 +93,7 @@ test('with its script never hearing the press, a fold of the measured checkbox b
 });
 
 test('with its script never hearing the press, a fold of the measured radio build still opens and closes', async ({page}) => {
-  await page.addInitScript(pressesNeverReachTheScript);
+  await page.addInitScript(pressesNeverReachScript);
   const build = 'the measured radio build';
   await accordions.tab(page).goToMeasured(build);
   const fold = accordions.tab(page).foldOf(build, 0);
@@ -107,7 +107,7 @@ test('with its script never hearing the press, a fold of the measured radio buil
 
 test('the plain script the page lists slides the fold open to all its text, still shows it after the window narrows, and slides it shut on a second press', async ({page}) => {
   await page.emulateMedia({reducedMotion: 'no-preference'});
-  const fold = await listedFoldScript.runsInPlaceOfTheSites(page);
+  const fold = await listedFoldScript.runsInPlaceOfSites(page);
 
   await fold.open();
   await expect(fold.panel).toHaveAttribute('data-slid', 'open');

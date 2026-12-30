@@ -6,7 +6,7 @@ import {
   standInFriends, standInGames, standInLichess
 } from './__test_support';
 
-const signsInWithAGameAgainstALongName = async (page: Page, context: BrowserContext): Promise<void> => {
+const signsInWithLongNamedOpponent = async (page: Page, context: BrowserContext): Promise<void> => {
   await standInLichess.answersFor(context, 'Ryan_D');
   await standInGames.opensFor(context, {opponent: 'longNamed', minutes: 15});
   await standInGames.listsOneGoing(context, 'longNamed', {minutes: 15});
@@ -39,7 +39,7 @@ test.describe('a game of chess on a phone held upright', () => {
 
     await chessGame.claimsDraw(page);
 
-    await expect(chessGame.saysOnTheMovesCard(page, 'The same position came up three times, and a draw was claimed.'))
+    await expect(chessGame.saysOnMovesCard(page, 'The same position came up three times, and a draw was claimed.'))
       .toBeVisible();
   });
 
@@ -49,13 +49,13 @@ test.describe('a game of chess on a phone held upright', () => {
 
     await chessGame.whiteResigns(page);
 
-    await expect(chessGame.saysOnTheMovesCard(page, 'White resigned. Black wins.')).toBeVisible();
+    await expect(chessGame.saysOnMovesCard(page, 'White resigned. Black wins.')).toBeVisible();
     await expect(chessGame.sides(page)).toHaveText(['White 15:00', 'Black 15:00'], {useInnerText: true});
   });
 
   test('a player whose opponent has a long name sees the opponent’s whole clock on a very small phone', async ({page, context}) => {
     await page.setViewportSize({width: 240, height: 500});
-    await signsInWithAGameAgainstALongName(page, context);
+    await signsInWithLongNamedOpponent(page, context);
 
     await chessDashboard.goesOnWithTheirGame(page);
 
@@ -70,7 +70,7 @@ test.describe('a game of chess on a phone held upright', () => {
 
     await chessGame.presses(page, 'e2', 'e4');
 
-    await expect(chessGame.saysOnTheMovesCard(page, notKept)).toBeVisible();
+    await expect(chessGame.saysOnMovesCard(page, notKept)).toBeVisible();
     await expect(chessGame.says(page, notKept)).toHaveCount(1);
   });
 
@@ -92,7 +92,7 @@ test.describe('a game of chess on a phone held sideways', () => {
   test.beforeEach(async ({page}) => page.setViewportSize(devices.phoneSideways.viewport));
 
   test('a player whose opponent has a long name sees the whole board and both clocks at once', async ({page, context}) => {
-    await signsInWithAGameAgainstALongName(page, context);
+    await signsInWithLongNamedOpponent(page, context);
 
     await chessDashboard.goesOnWithTheirGame(page);
 
@@ -109,19 +109,19 @@ test('a player in a small sideways window with the details hidden declines a dra
   await page.setViewportSize({width: 600, height: 500});
   await standInLichess.answersFor(context, 'Ryan_D');
   const game = await standInGames.opensFor(context, {opponent: 'person'});
-  await game.takesADecline();
+  await game.takesDecline();
   await standInGames.listsOneGoing(context, 'person');
   await chessDashboard.opens(page);
   await playerSeat.signsIn(page);
   await chessDashboard.goesOnWithTheirGame(page);
-  await chessGame.hidesTheDetails(page);
+  await chessGame.hidesDetails(page);
   game.offersDraw();
-  await expect(chessGame.offerToDeclineBesideTheBoard(page)).toBeInViewport({ratio: 0.99});
-  await expect(chessGame.offerToDeclineTheDraw(page)).toBeHidden();
+  await expect(chessGame.offerToDeclineBesideBoard(page)).toBeInViewport({ratio: 0.99});
+  await expect(chessGame.offerToDeclineDraw(page)).toBeHidden();
 
-  await chessGame.offerToDeclineBesideTheBoard(page).click();
+  await chessGame.offerToDeclineBesideBoard(page).click();
 
-  await expect(chessGame.offerToDeclineBesideTheBoard(page)).toBeHidden();
+  await expect(chessGame.offerToDeclineBesideBoard(page)).toBeHidden();
   await expect(chessGame.announcesAgainst(page, 'iris_mori', 'You declined the draw. Your move.')).toBeVisible();
 });
 

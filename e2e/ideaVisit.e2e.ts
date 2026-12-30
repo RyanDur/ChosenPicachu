@@ -12,7 +12,7 @@ test('a reader goes from Home to how a page is built, and on to where the idea c
   await site.hydrated();
 
   await test.step('the site’s pages are listed in order, with Home marked', async () => {
-    await site.bringsUpThePages();
+    await site.bringsUpPages();
 
     await expect(site.pageLinks).toHaveText(pages);
     await expect(site.railLink('Home')).toHaveAttribute('aria-current', 'page');
@@ -26,7 +26,7 @@ test('a reader goes from Home to how a page is built, and on to where the idea c
   });
 
   await test.step('Practice is now the page marked', async () => {
-    await site.bringsUpThePages();
+    await site.bringsUpPages();
 
     await expect(site.railLink('Practice')).toHaveAttribute('aria-current', 'page');
     await page.keyboard.press('Escape');

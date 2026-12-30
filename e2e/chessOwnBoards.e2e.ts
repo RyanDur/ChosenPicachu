@@ -6,7 +6,7 @@ import {
 
 test.beforeEach(({context}) => standInLichess.answersFor(context, 'Ryan_D'));
 
-const goesOnAgainstAPerson = async (page: Page, context: BrowserContext) => {
+const goesOnAgainstPerson = async (page: Page, context: BrowserContext) => {
   const game = await standInGames.opensFor(context, {opponent: 'person'});
   game.plays('e2e4');
   game.plays('e7e5');
@@ -15,7 +15,7 @@ const goesOnAgainstAPerson = async (page: Page, context: BrowserContext) => {
   await playerSeat.signsIn(page);
   await expect(chessDashboard.boards(page, 'Your boards')).toContainText(['You against iris_mori']);
   await chessDashboard.goesOnWithTheirGame(page);
-  await expect(chessGame.saysOnTheMovesCard(page, 'Your move. You play white.')).toBeVisible();
+  await expect(chessGame.saysOnMovesCard(page, 'Your move. You play white.')).toBeVisible();
   await expect(chessGame.against(page, 'iris_mori')).toBeFocused();
   return game;
 };
@@ -35,7 +35,7 @@ const goesOnAtMoveFortyFive = async (page: Page, context: BrowserContext) => {
 
 test('a player who reads the first moves of a game still going and reloads finds the list at the newest', async ({page, context}) => {
   await goesOnAtMoveFortyFive(page, context);
-  await chessGame.focusesTheFirstMoveListed(page);
+  await chessGame.focusesFirstMoveListed(page);
   await expect(chessGame.moveListedAt(page, 45)).not.toBeInViewport();
 
   await page.reload();
@@ -50,7 +50,7 @@ test('a player reloads on a move near the end of a finished game, and the list s
   await expect(chessGame.moveLine(page)).toBeVisible();
   await chessGame.moveListedAt(page, 40).click();
   await expect(page).toHaveURL(/games-move=40/);
-  await chessGame.focusesTheFirstMoveListed(page);
+  await chessGame.focusesFirstMoveListed(page);
 
   await page.reload();
 
@@ -64,24 +64,24 @@ test('a player who takes the list elsewhere before Lichess answers for the chat 
   await expect(chessGame.moveLine(page)).toBeVisible();
   await chessGame.moveListedAt(page, 3).click();
   await expect(page).toHaveURL(/games-move=3(&|#|$)/);
-  const letsTheChatIn = await game.holdsTheChat();
+  const letsChatIn = await game.holdsChat();
   await page.reload();
   await expect(gameChat.heading(page)).toBeVisible();
-  await chessGame.focusesTheLastMoveListed(page);
+  await chessGame.focusesLastMoveListed(page);
   await expect(chessGame.moveListedAt(page, 3)).not.toBeInViewport();
 
-  letsTheChatIn();
+  letsChatIn();
 
   await expect(gameChat.nothingSaidYet(page, 'iris_mori')).toBeVisible();
   await expect(chessGame.moveListedAt(page, 3)).not.toBeInViewport();
 });
 
 test('a player reading the first moves of a long game stays there as their opponent moves, and then resigns', async ({page, context}) => {
-  const game = await goesOnAgainstAPerson(page, context);
+  const game = await goesOnAgainstPerson(page, context);
   for (let round = 0; round < 4; round++) ['g1f3', 'g8f6', 'f3g1', 'f6g8'].forEach(move => game.plays(move));
   game.plays('g1f3');
   await expect(chessGame.movesListed(page)).toHaveCount(19);
-  await chessGame.focusesTheFirstMoveListed(page);
+  await chessGame.focusesFirstMoveListed(page);
   await expect(chessGame.moveListedAt(page, 1)).toBeInViewport();
   await expect(chessGame.moveListedAt(page, 19)).not.toBeInViewport();
 
@@ -96,14 +96,14 @@ test('a player reading the first moves of a long game stays there as their oppon
 
 test('a player on a phone declines a draw by keyboard, and is on the game with the page where it was', async ({page, context}) => {
   await page.setViewportSize({width: 390, height: 844});
-  const game = await goesOnAgainstAPerson(page, context);
+  const game = await goesOnAgainstPerson(page, context);
   game.offersDraw();
-  await expect(chessGame.offerToDeclineTheDraw(page)).toBeVisible();
+  await expect(chessGame.offerToDeclineDraw(page)).toBeVisible();
   await expect.poll(() => documentScroll.y(page)).toBeGreaterThan(0);
-  await wheel.toTheTop(page);
+  await wheel.toTop(page);
   await expect.poll(() => documentScroll.y(page)).toBe(0);
 
-  await chessGame.offerToDeclineTheDraw(page).press('Enter');
+  await chessGame.offerToDeclineDraw(page).press('Enter');
 
   await expect(chessGame.against(page, 'iris_mori')).toBeFocused();
   expect(await documentScroll.y(page)).toBe(0);

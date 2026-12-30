@@ -19,7 +19,7 @@ const minutelyFrames = (prices: number[]): string[] =>
 type Trades = {readonly thenOneAt: (price: number) => Promise<void>};
 
 const scriptedMarket = async (page: Page, prices: number[]): Promise<Trades> => {
-  const {promise: sendsToThePage, resolve: feedOpened} = Promise.withResolvers<(frame: string) => void>();
+  const {promise: sendsToPage, resolve: feedOpened} = Promise.withResolvers<(frame: string) => void>();
   await page.route(/\/products\/.*\/candles/, route =>
     route.fulfill({json: [], headers: {'access-control-allow-origin': '*'}}));
   await page.routeWebSocket(/ws-feed/, socket => {
@@ -30,7 +30,7 @@ const scriptedMarket = async (page: Page, prices: number[]): Promise<Trades> => 
   });
   return {
     thenOneAt: async (price: number): Promise<void> => {
-      const sends = await sendsToThePage;
+      const sends = await sendsToPage;
       sends(tradeFrame(prices.length, price, Date.now()));
     }
   };
@@ -42,9 +42,9 @@ export const chartsPage = (page: Page) => {
   const periodMenu = page.getByLabel('price period by');
   const seat = (region: string): Locator => page.getByRole('listitem').filter({has: page.getByRole('region', {name: region, exact: true})});
   const report = page.getByRole('status', {name: 'The desk report, which a screen reader announces:'});
-  const carryByTheGrip = async (
+  const carryByGrip = async (
     region: string
-  ): Promise<{toHeightsBelowThePress: (heights: number) => Promise<void>}> => {
+  ): Promise<{carryBelowPress: (heights: number) => Promise<void>}> => {
     const chart = seat(region);
     await chart.hover();
     const noGrip = `the ${region} chart has no grip`;
@@ -58,7 +58,7 @@ export const chartsPage = (page: Page) => {
     await page.mouse.down();
     await page.mouse.move(x, pressedAt + 10, {steps: 5});
     return {
-      toHeightsBelowThePress: async (heights: number): Promise<void> => {
+      carryBelowPress: async (heights: number): Promise<void> => {
         const y = pressedAt + box.height * heights;
         await page.mouse.move(x, y);
         // Chromium can send a move onto another element as a dragenter alone, and the dragover only with the next move
@@ -66,22 +66,22 @@ export const chartsPage = (page: Page) => {
       }
     };
   };
-  const middleOfTheDrawing = async (region: string): Promise<{x: number; y: number}> => {
+  const drawingMiddle = async (region: string): Promise<{x: number; y: number}> => {
     await siteFrame(page).hydrated();
     const drawing = page.getByRole('region', {name: region, exact: true}).getByRole('figure');
     await dragReadings.centeredInView(drawing);
     return middleOf(await boxOf(drawing, `the ${region} drawing is not shown`));
   };
-  const clickTheMiddleOfTheDrawing = async (region: string): Promise<void> => {
-    const {x, y} = await middleOfTheDrawing(region);
+  const clickMiddleOfDrawing = async (region: string): Promise<void> => {
+    const {x, y} = await drawingMiddle(region);
     await page.mouse.click(x, y);
   };
-  const tapTheMiddleOfTheDrawing = async (region: string): Promise<void> => {
-    const {x, y} = await middleOfTheDrawing(region);
+  const tapMiddleOfDrawing = async (region: string): Promise<void> => {
+    const {x, y} = await drawingMiddle(region);
     await page.touchscreen.tap(x, y);
   };
-  const dragByTheDrawingOntoTheNext = async (region: string): Promise<void> => {
-    const pressed = await middleOfTheDrawing(region);
+  const dragByDrawingOntoNext = async (region: string): Promise<void> => {
+    const pressed = await drawingMiddle(region);
     const {height} = await boxOf(seat(region), `the ${region} chart is not shown`);
     const y = pressed.y + height * 0.6;
     await page.mouse.move(pressed.x, pressed.y);
@@ -91,7 +91,7 @@ export const chartsPage = (page: Page) => {
     await page.mouse.move(pressed.x, y);
     await page.mouse.up();
   };
-  const fingerOnTheGrip = async (region: string): Promise<{canceled: () => Promise<void>}> => {
+  const fingerOnGrip = async (region: string): Promise<{canceled: () => Promise<void>}> => {
     const devtools = await page.context().newCDPSession(page);
     const grip = seat(region).getByRole('button', {name: 'move chart', exact: true});
     await grip.scrollIntoViewIfNeeded();
@@ -104,12 +104,12 @@ export const chartsPage = (page: Page) => {
   return {
     scriptedMarket: (prices: number[]): Promise<Trades> => scriptedMarket(page, prices),
     seat,
-    inTheLastSeat: (region: string): Locator => page.getByRole('list', {name: 'charts', exact: true}).getByRole('listitem')
+    lastSeatRegion: (region: string): Locator => page.getByRole('list', {name: 'charts', exact: true}).getByRole('listitem')
       .filter({has: page.getByRole('link', {name: /^Draw the .+ in part 1$/})}).last()
       .getByRole('region', {name: region, exact: true}),
-    clickTheMiddleOfTheDrawing,
-    tapTheMiddleOfTheDrawing,
-    drawingOfTheClosingPrices: page.getByRole('figure', {name: /^The drawing · /}),
+    clickMiddleOfDrawing,
+    tapMiddleOfDrawing,
+    closingPricesDrawing: page.getByRole('figure', {name: /^The drawing · /}),
     region: (name: string): Locator => page.getByRole('region', {name}),
     doorway: (chart: string): Locator => page.getByRole('link', {name: `Draw the ${chart.toLowerCase()} in part 1`, exact: true}),
     partLink: (name: string): Locator =>
@@ -118,10 +118,10 @@ export const chartsPage = (page: Page) => {
       await seat(region).hover();
       await seat(region).getByRole('button', {name: 'remove chart', exact: true}).click();
     },
-    carryByTheGrip,
-    dragByTheDrawingOntoTheNext,
+    carryByGrip,
+    dragByDrawingOntoNext,
     wordsDropped: (): Promise<unknown> => dragReadings.drop.words(report),
-    fingerOnTheGrip,
+    fingerOnGrip,
     priceShown: (price: string): Locator => priceCard.getByText(price),
     priceCardScope: async (): Promise<string> =>
       `section[aria-labelledby="${await priceCard.getAttribute('aria-labelledby')}"]`,

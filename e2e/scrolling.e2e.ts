@@ -11,7 +11,7 @@ const risesAbove = async (part: Locator, mark: number): Promise<void> =>
 
 test('a followed link lands at the top of the next page, and going back shows the link the reader left from', {tag: '@desktop'}, async ({page}) => {
   await page.goto('record/');
-  const away = recordPage(page).linkToTheDemos;
+  const away = recordPage(page).linkToDemos;
   await away.scrollIntoViewIfNeeded();
   await expect(recordPage(page).timelineStory(1)).not.toBeInViewport();
 
@@ -23,7 +23,7 @@ test('a followed link lands at the top of the next page, and going back shows th
 
   await test.step('Back', async () => {
     await page.goBack();
-    await expect(recordPage(page).linkToTheDemos).toBeInViewport();
+    await expect(recordPage(page).linkToDemos).toBeInViewport();
   });
 });
 

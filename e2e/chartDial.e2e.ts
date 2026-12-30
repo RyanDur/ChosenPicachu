@@ -8,7 +8,7 @@ test('a reader on a phone held sideways, with the parts hidden, scrolls to the c
   await page.goto('demos/charts/?demos-parts=hidden');
   await siteFrame(page).hydrated();
   await expect(partsPanel(page).showParts).toBeInViewport();
-  const chart = chartsPage(page).drawingOfTheClosingPrices;
+  const chart = chartsPage(page).closingPricesDrawing;
 
   await chart.scrollIntoViewIfNeeded();
 

@@ -7,15 +7,15 @@ test('a reader of the live table in Vanilla reads what the store holds, under th
   await standInMarket(page).keepsItsFeedQuiet();
   await page.goto('demos/tables/the-live-table-and-the-store/?demos-world=vanilla');
   await siteFrame(page).hydrated();
-  const {saysUnderTheTable, stepOnThePath} = liveTables.part(page);
+  const {saysUnderTable, stepOnPath} = liveTables.part(page);
 
-  await expect(saysUnderTheTable(/^2 trades held\. The last write changed \d+ of 30 cells\.$/)).toBeVisible();
-  await expect.soft(stepOnThePath('3 · the store')).toHaveText(/2 trades in the last hour/);
+  await expect(saysUnderTable(/^2 trades held\. The last write changed \d+ of 30 cells\.$/)).toBeVisible();
+  await expect.soft(stepOnPath('3 · the store')).toHaveText(/2 trades in the last hour/);
 });
 
 test('a reader of the live table in Vanilla reads on the path of a trade that a delivery arrived', async ({page}) => {
   await page.goto('demos/tables/the-live-table-and-the-store/?demos-world=vanilla');
   await siteFrame(page).hydrated();
 
-  await expect(liveTables.part(page).newsOnTheStep('2 · an action')).toHaveText(/^tradesArrived: /);
+  await expect(liveTables.part(page).newsOnStep('2 · an action')).toHaveText(/^tradesArrived: /);
 });

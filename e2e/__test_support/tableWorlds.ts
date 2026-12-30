@@ -95,8 +95,8 @@ const rowPartInVanilla: RowStage = {
 const rowsAsTold = async (page: Page, {holder, viewStartsAt}: RowStage): Promise<string> => {
   const [, ...bodyRows] = await holder(page).getByRole('row').all();
   const rows = await Promise.all(bodyRows.map(row => boxOf(row)));
-  const topOfTheView = await viewStartsAt(page);
-  return `the rows start ${Math.round(rows[0].y - topOfTheView)}px from the top, and they are ${
+  const viewTop = await viewStartsAt(page);
+  return `the rows start ${Math.round(rows[0].y - viewTop)}px from the top, and they are ${
     rows.map(({height}) => Math.round(height)).join(', ')}px tall.`;
 };
 

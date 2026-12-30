@@ -108,14 +108,14 @@ test('a click inside the dialog’s edge keeps Feedback open', {tag: '@webkit'},
 test('Tab from the open dialog never reaches the Accordions tab on the page behind it', {tag: '@webkit'}, async ({page}) => {
   await standInGithub.answers(page);
   const feedback = siteFeedback(page);
-  const nextOnThePageBehind = demosPage(page).tab('Accordions');
+  const tabBehindDialog = demosPage(page).tab('Accordions');
   await page.goto('demos/accordions/');
   await feedback.open.click();
   await expect(feedback.words).toBeFocused();
 
-  await tabKey.to(page, nextOnThePageBehind, {within: 8});
+  await tabKey.to(page, tabBehindDialog, {within: 8});
 
-  await expect(nextOnThePageBehind).not.toBeFocused();
+  await expect(tabBehindDialog).not.toBeFocused();
 });
 
 const sendsAndClosesNote = async (page: Page) => {

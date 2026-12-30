@@ -14,7 +14,7 @@ const slideEndScript = `document.addEventListener('transitionend', ({target, pro
 type SlidingFold = Fold & {panel: Locator};
 
 export const listedFoldScript = {
-  runsInPlaceOfTheSites: async (page: Page): Promise<SlidingFold> => {
+  runsInPlaceOfSites: async (page: Page): Promise<SlidingFold> => {
     const {code} = await transformWithOxc(readFileSync(listing, 'utf8'), listing);
     await page.route(/\/assets\/.*\.js$/, route => route.abort());
     await page.addInitScript(`document.addEventListener('DOMContentLoaded', () => {

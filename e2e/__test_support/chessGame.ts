@@ -19,9 +19,9 @@ const promotion = (page: Page): Locator => page.getByRole('dialog', {name: 'The 
 
 const movesCard = (page: Page): Locator => page.getByRole('region', {name: 'Moves', exact: true});
 
-const offerOfTheMenu = (page: Page): Locator => page.getByRole('button', {name: 'Game', exact: true});
+const offerOfMenu = (page: Page): Locator => page.getByRole('button', {name: 'Game', exact: true});
 
-const opensTheMenu = (page: Page): Promise<void> => offerOfTheMenu(page).click();
+const opensMenu = (page: Page): Promise<void> => offerOfMenu(page).click();
 
 const menu = (page: Page): Locator => page.getByRole('list', {name: 'Game', exact: true});
 
@@ -29,7 +29,7 @@ const menuItem = (page: Page, name: string): Locator => menu(page).getByRole('bu
 
 const movesListed = (page: Page): Locator => page.getByRole('region', {name: 'Moves so far', exact: true});
 
-const stepsUnderTheBoard = (page: Page): Locator => page.getByRole('group', {name: 'Step through the game', exact: true});
+const stepsUnderBoard = (page: Page): Locator => page.getByRole('group', {name: 'Step through the game', exact: true});
 
 const region = (page: Page): Locator =>
   page.getByRole('region', {name: 'A game of chess for two players at this screen'});
@@ -40,24 +40,24 @@ const offerToShowDetails = (page: Page): Locator => page.getByRole('button', {na
 
 export const chessGame = {
   says: (page: Page, words: string | RegExp): Locator => region(page).getByRole('paragraph').filter({hasText: words}),
-  readsInTheGame: (page: Page, words: string): Locator => region(page).getByText(words),
+  wordsInGame: (page: Page, words: string): Locator => region(page).getByText(words),
   announced: (page: Page): Locator => region(page).getByRole('status'),
   sides: (page: Page): Locator => page.getByRole('list', {name: 'The two sides'}).getByRole('listitem'),
-  nameOfASide: (page: Page, name: 'White' | 'Black'): Locator =>
+  sideName: (page: Page, name: 'White' | 'Black'): Locator =>
     page.getByRole('list', {name: 'The two sides'}).getByText(name),
   offerToShowDetails,
-  hidesTheDetails: (page: Page): Promise<void> => offerToHideDetails(page).click(),
-  showsTheDetails: (page: Page): Promise<void> => offerToShowDetails(page).click(),
+  hidesDetails: (page: Page): Promise<void> => offerToHideDetails(page).click(),
+  showsDetails: (page: Page): Promise<void> => offerToShowDetails(page).click(),
   piece,
   board,
   squareSaying,
   square,
   presses,
-  whiteReachesTheLastRow: (page: Page): Promise<void> => presses(page,
+  whiteReachesLastRow: (page: Page): Promise<void> => presses(page,
     'a2', 'a4', 'b7', 'b5', 'a4', 'b5', 'a7', 'a6', 'b5', 'a6', 'c8', 'b7', 'a6', 'b7', 'b8', 'c6', 'b7', 'b8'),
-  stepsUnderTheBoard,
-  everyStepUnderTheBoard: (page: Page): Locator => stepsUnderTheBoard(page).getByRole('button'),
-  stepUnderTheBoard: (page: Page, name: string): Locator => stepsUnderTheBoard(page).getByRole('button', {name}),
+  stepsUnderBoard,
+  everyStepUnderBoard: (page: Page): Locator => stepsUnderBoard(page).getByRole('button'),
+  stepUnderBoard: (page: Page, name: string): Locator => stepsUnderBoard(page).getByRole('button', {name}),
   step: (page: Page, name: string): Locator =>
     page.getByRole('group', {name: 'Go back through the game', exact: true}).getByRole('button', {name, exact: true}),
   waysBackOneMove: (page: Page): Locator => page.getByRole('button', {name: 'Back one move', exact: true}),
@@ -65,25 +65,25 @@ export const chessGame = {
   moveShown: (page: Page): Locator => movesCard(page).getByRole('heading', {level: 3}),
   moveLine: (page: Page): Locator => page.getByRole('slider', {name: 'Move shown'}),
   movesListed: (page: Page): Locator => movesListed(page).getByRole('button'),
-  focusesTheFirstMoveListed: (page: Page): Promise<void> => movesListed(page).getByRole('button').last().press('Home'),
-  focusesTheLastMoveListed: (page: Page): Promise<void> => movesListed(page).getByRole('button').first().press('End'),
+  focusesFirstMoveListed: (page: Page): Promise<void> => movesListed(page).getByRole('button').last().press('Home'),
+  focusesLastMoveListed: (page: Page): Promise<void> => movesListed(page).getByRole('button').first().press('End'),
   moveListedAt: (page: Page, place: number): Locator => movesListed(page).getByRole('button').nth(place - 1),
   moveScored: (page: Page, name: string): Locator => region(page).getByRole('button', {name}),
   movesCard,
-  menuOnTheMovesCard: (page: Page): Locator => movesCard(page).getByRole('button', {name: 'Game', exact: true}),
+  menuOnMovesCard: (page: Page): Locator => movesCard(page).getByRole('button', {name: 'Game', exact: true}),
   movesHeading: (page: Page): Locator => region(page).getByRole('heading', {name: 'Moves'}),
   asksToSignIn: (page: Page): Locator => page.getByText('Sign in to open that game.'),
-  saysOnTheMovesCard: (page: Page, words: string | RegExp): Locator => movesCard(page).getByText(words),
+  saysOnMovesCard: (page: Page, words: string | RegExp): Locator => movesCard(page).getByText(words),
   whiteResigns: async (page: Page): Promise<void> => {
-    await opensTheMenu(page);
+    await opensMenu(page);
     await page.getByRole('button', {name: 'White resigns'}).click();
   },
   claimsDraw: async (page: Page): Promise<void> => {
-    await opensTheMenu(page);
+    await opensMenu(page);
     await page.getByRole('button', {name: 'Claim a draw'}).click();
   },
-  offerToDeclineTheDraw: (page: Page): Locator => movesCard(page).getByRole('button', {name: 'Decline'}),
-  offerToDeclineBesideTheBoard: (page: Page): Locator => page.getByRole('button', {name: 'Decline'}),
+  offerToDeclineDraw: (page: Page): Locator => movesCard(page).getByRole('button', {name: 'Decline'}),
+  offerToDeclineBesideBoard: (page: Page): Locator => page.getByRole('button', {name: 'Decline'}),
   against,
   announcesAgainst: (page: Page, opponent: string, words: string): Locator =>
     against(page, opponent).getByRole('status').filter({hasText: words}),
@@ -101,16 +101,16 @@ export const chessGame = {
   promotionChoice: (page: Page, name: string): Locator => promotion(page).getByRole('button', {name}),
   becomes: (page: Page, piece: string): Promise<void> => promotion(page).getByRole('button', {name: piece}).click(),
   menu,
-  offerOfTheMenu,
+  offerOfMenu,
   menuItem,
   menuPutAway: (page: Page): Locator => page.getByRole('button', {includeHidden: true}).filter({hasText: /^Game/}),
   resigns: async (page: Page): Promise<void> => {
-    await opensTheMenu(page);
+    await opensMenu(page);
     await page.getByRole('button', {name: 'Resign'}).click();
   },
-  opensTheMenu,
-  returnsToTheDashboard: async (page: Page): Promise<void> => {
-    await opensTheMenu(page);
+  opensMenu,
+  returnsToDashboard: async (page: Page): Promise<void> => {
+    await opensMenu(page);
     await page.getByRole('link', {name: 'Back to the dashboard'}).click();
   }
 };

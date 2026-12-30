@@ -19,7 +19,7 @@ const documentDown = async (page: Page, pixels: number): Promise<number> => {
   return documentScroll.y(page);
 };
 
-const toTheTop = (page: Page): Promise<void> => page.mouse.wheel(0, -3000);
+const toTop = (page: Page): Promise<void> => page.mouse.wheel(0, -3000);
 
 const away = async (page: Page, {points, stillToScroll}: Wheel): Promise<void> => {
   if (Math.abs(await stillToScroll()) > 1) {
@@ -30,4 +30,4 @@ const away = async (page: Page, {points, stillToScroll}: Wheel): Promise<void> =
   if (Math.abs(short) > 1) throw new Error(`the wheel stops ${short}px short`);
 };
 
-export const wheel = {away, documentDown, toTheTop};
+export const wheel = {away, documentDown, toTop};

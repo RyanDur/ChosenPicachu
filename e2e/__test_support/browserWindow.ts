@@ -33,13 +33,13 @@ const placeOf = async (page: Page, shown: Locator): Promise<Place> => {
 
 const paddingInsetPixels = 4;
 
-const pointsInsideTheEdgeOf = async (page: Page, exhibit: Locator): Promise<void> =>
+const pointsInsideEdgeOf = async (page: Page, exhibit: Locator): Promise<void> =>
   page.mouse.move((await boxOf(exhibit)).x + paddingInsetPixels, heightOf(page) / 2);
 
 type BrowserWindow = {
   placeOf: typeof placeOf;
   heightOf: typeof heightOf;
-  pointsInsideTheEdgeOf: typeof pointsInsideTheEdgeOf;
+  pointsInsideEdgeOf: typeof pointsInsideEdgeOf;
 };
 
-export const browserWindow: BrowserWindow = {placeOf, heightOf, pointsInsideTheEdgeOf};
+export const browserWindow: BrowserWindow = {placeOf, heightOf, pointsInsideEdgeOf};

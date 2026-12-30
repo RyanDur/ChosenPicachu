@@ -12,7 +12,7 @@ import {middleOf} from './middleOf';
 
 type HoveringItem = {
   readonly carryBack: () => Promise<void>;
-  readonly letGoBesideTheItems: () => Promise<void>;
+  readonly letGoBesideItems: () => Promise<void>;
   readonly letGo: () => Promise<void>;
 };
 
@@ -48,13 +48,13 @@ export const threeItemsFigure = (page: Page, name: ExhibitName) => {
         pointer = stoppedAt;
         if (not(orderChanged)) throw new Error(`the carry back never traded: still ${orderBefore}`);
       },
-      letGoBesideTheItems: async (): Promise<void> => {
+      letGoBesideItems: async (): Promise<void> => {
         const list = await boxOf(itemList, 'the list never stood');
         const last = await boxOf(lastItem, 'the last item never stood');
-        const inThePadding = {x: (last.x + last.width + list.x + list.width) / 2, y: last.y + last.height / 2};
-        await page.mouse.move(inThePadding.x, inThePadding.y, {steps: 12});
+        const paddingPoint = {x: (last.x + last.width + list.x + list.width) / 2, y: last.y + last.height / 2};
+        await page.mouse.move(paddingPoint.x, paddingPoint.y, {steps: 12});
         await nudgeToDragover(page, itemList, 'at itself',
-          [1, 0, 1, 0, 1, 0, 1, 0].map(nudge => ({x: inThePadding.x, y: inThePadding.y + nudge})));
+          [1, 0, 1, 0, 1, 0, 1, 0].map(nudge => ({x: paddingPoint.x, y: paddingPoint.y + nudge})));
         await page.mouse.up();
       },
       letGo: (): Promise<void> => page.mouse.up()
@@ -62,7 +62,7 @@ export const threeItemsFigure = (page: Page, name: ExhibitName) => {
   };
 
   return {
-    letGoTheMomentItCrosses: async (item: string, onto: string): Promise<void> => {
+    letGoAsItCrosses: async (item: string, onto: string): Promise<void> => {
       await siteFrame(page).hydrated();
       await figure.scrollIntoViewIfNeeded();
       const from = await middleOfItem(itemNamed(item));

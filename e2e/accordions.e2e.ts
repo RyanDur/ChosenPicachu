@@ -41,7 +41,7 @@ test('a reader tries the accordion in HTML alone one fold at a time, picks Inclu
   });
 
   await test.step('part four has the choice', async () => {
-    await tab.followsInThePanel('The measured height');
+    await tab.followsInPanel('The measured height');
 
     await expect(tab.partTitle('The measured height')).toBeVisible();
     await expect.poll(pillSwitch(page, 'fold type').chosen).toBe('Inclusive');
@@ -135,7 +135,7 @@ test('a keyboard reader tabs from an open fold’s bar into its text and past a 
   await expect(open.words).toBeHidden();
 });
 
-const paddingUnderTheText = 16;
+const paddingUnderText = 16;
 
 test('in a narrow window, a reader who turns the wheel over an open fold reads its text to the last line', async ({page}) => {
   await page.setViewportSize({width: 390, height: 900});
@@ -146,7 +146,7 @@ test('in a narrow window, a reader who turns the wheel over an open fold reads i
   await fold.open();
   await foldText.showsIn(fold);
 
-  await expect.poll(textBelowItsBox).toBeGreaterThan(paddingUnderTheText);
+  await expect.poll(textBelowItsBox).toBeGreaterThan(paddingUnderText);
 
   await wheel.away(page, {points: () => box.hover(), stillToScroll: textBelowItsBox});
 
@@ -166,7 +166,7 @@ test('a keyboard reader opens a fold of the radio build, tabs into its text and 
     await tabKey.press(page);
     await expect(accordions.textOf(first.whole)).toBeFocused();
     await tabKey.press(page);
-    await expect(tab.nextAfterTheRadioBuild).toBeFocused();
+    await expect(tab.radioLink).toBeFocused();
   });
 
   await test.step('the second fold closes the first', async () => {

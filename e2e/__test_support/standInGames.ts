@@ -65,13 +65,13 @@ const streamed = async (context: BrowserContext, id: string, opponent: Opponent,
       lines.adds(state());
     },
     // Lichess tells a declined draw only in the game's chat, in English
-    declinesTheDraw: (side: Side): void => {
+    declinesDraw: (side: Side): void => {
       offers.push(undefined);
       const text = `${side === 'white' ? 'White' : 'Black'} declines draw`;
       lines.adds({type: 'chatLine', room: 'player', username: 'lichess', text});
     },
     says: (text: string): void => hears(person, text),
-    hearsThePlayer: (text: string): void => hears(player, text),
+    hearsPlayer: (text: string): void => hears(player, text),
     chat: () => said,
     ends: (status: string, winner?: Side): void => {
       endings.push({status, winner});
@@ -117,7 +117,7 @@ const listsOneResigned = async (context: BrowserContext): Promise<void> => {
 };
 
 // the lines Lichess's keepAliveStream sends, the challenge first, all at once since a route answers in one piece
-const acceptsAChallenge = async (context: BrowserContext): Promise<void> => {
+const acceptsChallenge = async (context: BrowserContext): Promise<void> => {
   await context.route(`**/lichess/api/challenge/${person.name}`, route => route.fulfill({
     contentType: 'application/x-ndjson',
     body: lineStreams.textOf({id: firstGame, status: 'created', rated: false, color: 'white', finalColor: 'white'}) +
@@ -126,11 +126,11 @@ const acceptsAChallenge = async (context: BrowserContext): Promise<void> => {
 };
 
 export const standInGames = {
-  acceptsAChallenge,
+  acceptsChallenge,
   listsOneGoing,
   listsNoneGoing,
   listsOneResigned,
-  answersForTheFinishedOnes: (page: Page): Promise<unknown> =>
+  answersForFinishedGames: (page: Page): Promise<unknown> =>
     page.waitForResponse(answer => answer.url().includes(finishedGames) && not(isAboutOneFriend(answer.url()))),
   address: `games/?games-board=${firstGame}#chess-game`,
   opensFor: async (context: BrowserContext, {side = 'white', opponent = 'computer', minutes}: OpenedGame = {}) => {
@@ -144,7 +144,7 @@ export const standInGames = {
     await context.route(chatsAddress, async route => {
       if (route.request().method() !== 'POST') return route.fulfill({json: game.chat()});
       await route.fulfill({json: {ok: true}});
-      return game.hearsThePlayer(new URLSearchParams(route.request().postData() ?? '').get('text') ?? '');
+      return game.hearsPlayer(new URLSearchParams(route.request().postData() ?? '').get('text') ?? '');
     });
     const answersMoves = (replies: readonly string[]): Promise<unknown> =>
       context.route(`**/lichess/api/board/game/${firstGame}/move/*`, async route => {
@@ -155,7 +155,7 @@ export const standInGames = {
       plays: game.plays,
       movesPlayed: game.movesPlayed,
       says: game.says,
-      holdsTheChat: async () => {
+      holdsChat: async () => {
         const letIn = Promise.withResolvers<void>();
         await context.route(chatsAddress, async route => {
           await letIn.promise;
@@ -164,16 +164,16 @@ export const standInGames = {
         return letIn.resolve;
       },
       takesEachMove: () => answersMoves([]),
-      answersAMoveWith: (reply: string) => answersMoves([reply]),
-      takesAResignation: () => context.route(`**/lichess/api/board/game/${firstGame}/resign`, async route => {
+      answersMoveWith: (reply: string) => answersMoves([reply]),
+      takesResignation: () => context.route(`**/lichess/api/board/game/${firstGame}/resign`, async route => {
         await route.fulfill({json: {ok: true}});
         game.ends('resign', theirs);
       }),
       theirResignation: () => game.ends('resign', side),
       offersDraw: () => game.offersDraw(theirs),
-      takesADecline: () => context.route(`**/lichess/api/board/game/${firstGame}/draw/no`, async route => {
+      takesDecline: () => context.route(`**/lichess/api/board/game/${firstGame}/draw/no`, async route => {
         await route.fulfill({json: {ok: true}});
-        game.declinesTheDraw(side);
+        game.declinesDraw(side);
       })
     };
   }

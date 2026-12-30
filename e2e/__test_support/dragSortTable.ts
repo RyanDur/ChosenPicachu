@@ -22,7 +22,7 @@ export type Hold = {
   readonly carryTo: (to: Locator) => Promise<void>;
   readonly carryHome: () => Promise<void>;
   readonly drop: () => Promise<void>;
-  readonly letGoOutsideThePage: () => Promise<void>;
+  readonly letGoOutsidePage: () => Promise<void>;
 };
 
 const held = async (page: Page, grip: Locator, along: 'x' | 'y', pressedAt: (grip: Locator) => Promise<Point>): Promise<Hold> => {
@@ -46,7 +46,7 @@ const held = async (page: Page, grip: Locator, along: 'x' | 'y', pressedAt: (gri
     },
     carryHome: () => moveTo(home),
     drop: () => page.mouse.up(),
-    letGoOutsideThePage: async () => {
+    letGoOutsidePage: async () => {
       const devtools = await page.context().newCDPSession(page);
       await devtools.send('Input.dispatchMouseEvent', {type: 'mouseMoved', x: at.x, y: at.y, button: 'none', buttons: 0});
     }
@@ -59,7 +59,7 @@ const dragTo = async (page: Page, start: Point, x: number, y: number): Promise<v
   await page.mouse.up();
 };
 
-const pressedOnTheName = async (header: Locator, name: string): Promise<Point> =>
+const pressedOnName = async (header: Locator, name: string): Promise<Point> =>
   centerOf(await boxOf(header.getByText(name, {exact: true})));
 
 export const dragSortTable = (page: Page, holder: Locator | FrameLocator) => {
@@ -67,7 +67,7 @@ export const dragSortTable = (page: Page, holder: Locator | FrameLocator) => {
   const row = (name: RegExp): Locator => holder.getByRole('row', {name});
   const grip = (row: number): Locator => holder.getByRole('button', {name: `move row ${row}`, exact: true});
   const holdColumn = (column: string): Promise<Hold> =>
-    held(page, columnHeader(column), 'x', header => pressedOnTheName(header, column));
+    held(page, columnHeader(column), 'x', header => pressedOnName(header, column));
   const holdRow = (row: number): Promise<Hold> =>
     held(page, grip(row), 'y', async rowGrip => centerOf(await boxOf(rowGrip)));
   const resizeHandle = (name: string): Locator => holder.getByRole('button', {name: new RegExp(`^resize ${name}`)});
@@ -118,7 +118,7 @@ export const dragSortTable = (page: Page, holder: Locator | FrameLocator) => {
     fingerDragColumn: async (name: string, {by}: {by: number}): Promise<void> => {
       const devtools = await page.context().newCDPSession(page);
       await columnHeader(name).scrollIntoViewIfNeeded();
-      const pressed = await pressedOnTheName(columnHeader(name), name);
+      const pressed = await pressedOnName(columnHeader(name), name);
       const touch = (type: 'touchStart' | 'touchMove' | 'touchEnd', x: number): Promise<unknown> =>
         devtools.send('Input.dispatchTouchEvent', {type, touchPoints: type === 'touchEnd' ? [] : [{x, y: pressed.y}]});
       await touch('touchStart', pressed.x);
@@ -148,7 +148,7 @@ export const dragSortTable = (page: Page, holder: Locator | FrameLocator) => {
       await page.mouse.up();
     },
     grip,
-    bringGripToTheMiddle: async (row: number): Promise<void> => {
+    bringGripToMiddle: async (row: number): Promise<void> => {
       await siteFrame(page).hydrated();
       await dragReadings.centeredInView(grip(row));
     },
@@ -229,23 +229,23 @@ export const dragSortTable = (page: Page, holder: Locator | FrameLocator) => {
       await columnHeader(column).scrollIntoViewIfNeeded();
       const from = await boxOf(columnHeader(column));
       const to = await boxOf(columnHeader(past));
-      const start = await pressedOnTheName(columnHeader(column), column);
+      const start = await pressedOnName(columnHeader(column), column);
       await dragTo(page, start, to.x + to.width * (to.x < from.x ? 0.2 : 0.8), start.y);
     },
     // scrolling the grip itself into view would scroll the cell that clips it, and uncover the side pressed here
-    dragRowPastByTheGripsFarSide: async (row: number, past: RegExp): Promise<void> => {
+    dragRowPastByFarSide: async (row: number, past: RegExp): Promise<void> => {
       await holder.getByRole('rowheader').nth(row - 1).scrollIntoViewIfNeeded();
       const pressed = farSideOf(await boxOf(grip(row)));
       const pastRow = await boxOf(holder.getByRole('row', {name: past}));
       await dragTo(page, pressed, pressed.x, pastRow.y + pastRow.height * 0.8);
     },
-    listenToTheMoveReport: async (): Promise<void> => {
+    listenToMoveReport: async (): Promise<void> => {
       await siteFrame(page).hydrated();
       await dragReadings.moveReport.listenTo(holder.getByRole('status', {name: 'move report'}));
     },
     saidMoveReports: (): Promise<unknown[]> =>
       dragReadings.moveReport.said(holder.getByRole('status', {name: 'move report'})),
-    opensTheSortMenu: async (column: string): Promise<void> => {
+    opensSortMenu: async (column: string): Promise<void> => {
       await holder.getByRole('button', {name: `sort ${column}`}).click();
       const menu = holder.getByLabel(`sort ${column} by`);
       await waitUntilSteady(page, async () => (await boxOf(menu, 'no sort menu opened')).y);

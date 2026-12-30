@@ -2,26 +2,26 @@ import {expect, Page} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {chessDashboard, hydration, siteFrame} from './__test_support';
 
-const opensTheClock = async (page: Page): Promise<void> => {
+const opensClock = async (page: Page): Promise<void> => {
   await page.goto('games/?games-clock=whole');
   await siteFrame(page).hydrated();
-  await chessDashboard.opensTheClockSetting(page);
+  await chessDashboard.opensClockSetting(page);
 };
 
-const timeInTheAddress = (page: Page) => new URL(page.url()).searchParams.get('games-time');
+const addressTime = (page: Page) => new URL(page.url()).searchParams.get('games-time');
 
 test('a player who holds an arrow in the starting time reaches the most it takes', {tag: '@webkit'}, async ({page}) => {
-  await opensTheClock(page);
+  await opensClock(page);
 
   await chessDashboard.startingTime(page).focus();
   for (let step = 15; step < 180; step += 1) await page.keyboard.press('ArrowUp');
 
   await expect(chessDashboard.startingTime(page)).toHaveValue('180');
-  await expect.poll(() => timeInTheAddress(page)).toBe('180');
+  await expect.poll(() => addressTime(page)).toBe('180');
 });
 
 test('a stray letter after the starting time leaves the time typed', async ({page}) => {
-  await opensTheClock(page);
+  await opensClock(page);
   await chessDashboard.startingTime(page).fill('20');
   await chessDashboard.startingTime(page).press('End');
 
@@ -31,7 +31,7 @@ test('a stray letter after the starting time leaves the time typed', async ({pag
 });
 
 test('a player who leaves the starting time after a stray letter finds the time they typed', async ({page}) => {
-  await opensTheClock(page);
+  await opensClock(page);
   await chessDashboard.startingTime(page).fill('20');
   await chessDashboard.startingTime(page).press('End');
   await chessDashboard.startingTime(page).press('e');
@@ -42,7 +42,7 @@ test('a player who leaves the starting time after a stray letter finds the time 
 });
 
 test('a player who leaves the seconds added after a stray letter finds the seconds they typed', async ({page}) => {
-  await opensTheClock(page);
+  await opensClock(page);
   await chessDashboard.secondsAdded(page).fill('5');
   await chessDashboard.secondsAdded(page).press('End');
   await chessDashboard.secondsAdded(page).press('e');

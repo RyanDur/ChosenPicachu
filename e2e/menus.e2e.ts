@@ -2,7 +2,7 @@ import {expect, Locator, Page} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {arrivalPatience, chartsPage, dragSortTable, siteFrame, tableWorlds} from './__test_support';
 
-const opensFromTheKeyboardClosesOnEscape = async (
+const opensAndClosesByKeyboard = async (
   page: Page,
   at: string,
   toggle: Locator,
@@ -21,12 +21,12 @@ const opensFromTheKeyboardClosesOnEscape = async (
 };
 
 test('the price period menu opens from the keyboard and closes on Escape', ({page}) =>
-  opensFromTheKeyboardClosesOnEscape(page, 'demos/charts/the-workspace/', chartsPage(page).periodToggle, chartsPage(page).periodMenu));
+  opensAndClosesByKeyboard(page, 'demos/charts/the-workspace/', chartsPage(page).periodToggle, chartsPage(page).periodMenu));
 
 test("a column's sort menu opens from the keyboard and closes on Escape", ({page}) => {
   const trades = dragSortTable(page, tableWorlds.resizePartInReact.holder(page));
 
-  return opensFromTheKeyboardClosesOnEscape(page, 'demos/tables/resize/', trades.sortToggle('trades'), trades.sortMenu('trades'));
+  return opensAndClosesByKeyboard(page, 'demos/tables/resize/', trades.sortToggle('trades'), trades.sortMenu('trades'));
 });
 
 for (const stage of tableWorlds.menuPart) {
@@ -34,7 +34,7 @@ for (const stage of tableWorlds.menuPart) {
     await page.setViewportSize({width: 320, height: 480});
     const trades = await tableWorlds.opened(page, stage, {patience: arrivalPatience});
 
-    await trades.opensTheSortMenu('volume');
+    await trades.opensSortMenu('volume');
     await trades.sortMenuChoice('volume', 'descending').click();
 
     await expect(trades.columnHeader('volume')).toHaveAttribute('aria-sort', 'descending');

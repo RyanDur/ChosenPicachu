@@ -3,7 +3,7 @@ import {test} from './__test_support/journey';
 import {chessGame, finishedChessGame, documentScroll} from './__test_support';
 
 test('players look through a long game, and its list is at the move shown but where they take it themselves', async ({page}) => {
-  await finishedChessGame.opensALongOne(page);
+  await finishedChessGame.opensLongGame(page);
   await expect(chessGame.moveListedAt(page, 150)).toBeInViewport();
 
   await test.step('step by the arrows and the slider, and the list follows', async () => {
@@ -15,7 +15,7 @@ test('players look through a long game, and its list is at the move shown but wh
   });
 
   await test.step('go up the list by keyboard, and stay there until they step', async () => {
-    await chessGame.focusesTheFirstMoveListed(page);
+    await chessGame.focusesFirstMoveListed(page);
     await expect(chessGame.moveListedAt(page, 1)).toBeInViewport();
     await expect(chessGame.moveListedAt(page, 149)).not.toBeInViewport();
     await chessGame.step(page, 'Back one move').click();
@@ -26,7 +26,7 @@ test('players look through a long game, and its list is at the move shown but wh
   await test.step('press an early move, take the list elsewhere and reload, and it opens at that move', async () => {
     await chessGame.moveListedAt(page, 3).click();
     await expect(page).toHaveURL(/games-move=3(&|#|$)/);
-    await chessGame.focusesTheLastMoveListed(page);
+    await chessGame.focusesLastMoveListed(page);
     await expect(chessGame.moveListedAt(page, 3)).not.toBeInViewport();
     await page.reload();
 
@@ -34,9 +34,9 @@ test('players look through a long game, and its list is at the move shown but wh
   });
 
   await test.step('take it elsewhere again and leave, and come Back to that move', async () => {
-    await chessGame.focusesTheLastMoveListed(page);
+    await chessGame.focusesLastMoveListed(page);
     await expect(chessGame.moveListedAt(page, 3)).not.toBeInViewport();
-    await chessGame.returnsToTheDashboard(page);
+    await chessGame.returnsToDashboard(page);
     await page.goBack();
 
     await expect(chessGame.moveShown(page)).toHaveText('Moves 3 of 150');
@@ -46,11 +46,11 @@ test('players look through a long game, and its list is at the move shown but wh
 
 test('players step under the board with the list below the screen, and it follows with the page where it was', {tag: '@firefox'}, async ({page}) => {
   await page.setViewportSize({width: 390, height: 400});
-  await finishedChessGame.opensALongOne(page);
-  await chessGame.stepUnderTheBoard(page, 'Forward one move').scrollIntoViewIfNeeded();
+  await finishedChessGame.opensLongGame(page);
+  await chessGame.stepUnderBoard(page, 'Forward one move').scrollIntoViewIfNeeded();
   const where = await documentScroll.y(page);
 
-  await chessGame.stepUnderTheBoard(page, 'To the start of the game').click();
+  await chessGame.stepUnderBoard(page, 'To the start of the game').click();
 
   await expect(chessGame.moveShown(page)).toHaveText('Moves 0 of 150');
   await expect.poll(() => documentScroll.y(page)).toBe(where);
@@ -59,7 +59,7 @@ test('players step under the board with the list below the screen, and it follow
 });
 
 test('players hold an arrow through a long game, and the address ends on the move shown', {tag: '@webkit'}, async ({page}) => {
-  await finishedChessGame.opensALongOne(page, 0);
+  await finishedChessGame.opensLongGame(page, 0);
 
   await chessGame.step(page, 'Forward one move').focus();
   for (let press = 0; press < 120; press++) await page.keyboard.press('Enter');

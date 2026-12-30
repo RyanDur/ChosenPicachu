@@ -11,10 +11,10 @@ const opens = async (page: Page): Promise<void> => {
   await siteFrame(page).hydrated();
 };
 
-const offerToStartAGame = (page: Page): Locator => page.getByRole('link', {name: 'Start a game'});
+const offerToStartGame = (page: Page): Locator => page.getByRole('link', {name: 'Start a game'});
 
-const startsAGame = async (page: Page): Promise<void> => {
-  await offerToStartAGame(page).click();
+const startsGame = async (page: Page): Promise<void> => {
+  await offerToStartGame(page).click();
   await chessGame.board(page).waitFor();
 };
 
@@ -32,26 +32,26 @@ const newGame = (page: Page): Locator => page.getByRole('region', {name: 'New ga
 export const chessDashboard = {
   opens,
   newGame,
-  startsAGame,
-  startsAgainstTheComputer: async (page: Page): Promise<void> => {
+  startsGame,
+  startsAgainstComputer: async (page: Page): Promise<void> => {
     await page.getByRole('button', {name: 'Start a game'}).click();
     await chessGame.board(page).waitFor();
   },
   clockSetting,
   clockSetTo: (page: Page, time: string): Locator => page.getByRole('button', {name: `The clock: ${time}`}),
-  opensTheClockSetting: (page: Page): Promise<void> => clockSetting(page).click(),
+  opensClockSetting: (page: Page): Promise<void> => clockSetting(page).click(),
   startingTime: (page: Page): Locator => page.getByRole('spinbutton', {name: 'Each player starts with'}),
   startingUnit: (page: Page): Locator => page.getByRole('combobox', {name: 'Unit'}),
   secondsAdded: (page: Page): Locator => page.getByRole('spinbutton', {name: 'Added after each move'}),
-  closesTheClock: (page: Page): Promise<void> => page.getByRole('button', {name: 'Done'}).click(),
+  closesClock: (page: Page): Promise<void> => page.getByRole('button', {name: 'Done'}).click(),
   keptGames,
-  goesOnWithTheKeptGame: (page: Page): Promise<void> => keptGames(page).getByRole('link', {name: 'Continue'}).click(),
+  goesOnWithKeptGame: (page: Page): Promise<void> => keptGames(page).getByRole('link', {name: 'Continue'}).click(),
   goesOnWithTheirGame: (page: Page): Promise<void> =>
     boards(page, 'Your boards').getByRole('link', {name: 'Continue'}).click(),
-  signsInWithAnAnonymousBoard: async (page: Page): Promise<void> => {
+  signsInWithAnonymousBoard: async (page: Page): Promise<void> => {
     await openChessGame(page);
     await chessGame.whiteOpens(page);
-    await chessGame.returnsToTheDashboard(page);
+    await chessGame.returnsToDashboard(page);
     await playerSeat.signsIn(page);
   },
   copiesToTheirBoards: (page: Page): Promise<void> => offerToCopyIt(page).press('Enter'),
@@ -65,7 +65,7 @@ export const chessDashboard = {
   challengeButton: (page: Page): Locator => newGame(page).getByRole('button', {name: 'Challenge'}),
   friend: (page: Page): Locator => newGame(page).getByRole('combobox', {name: 'Friend'}),
   challenges: (page: Page): Promise<void> => chessDashboard.challengeButton(page).click(),
-  saidOfTheChallenge: (page: Page): Locator => newGame(page).getByRole('status'),
+  challengeStatus: (page: Page): Locator => newGame(page).getByRole('status'),
   goesToGame: (page: Page): Promise<void> =>
     newGame(page).getByRole('link', {name: 'Go to the game.'}).click()
 };

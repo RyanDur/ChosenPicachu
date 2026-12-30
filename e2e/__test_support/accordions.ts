@@ -104,7 +104,7 @@ const showing = (build: BuildName): string =>
 
 const detailsBuilds: BuildName[] = ['the inclusive details build', 'the details build'];
 
-const closeBarsBeforeTheFolds = (build: BuildName): number => build === 'the radio build' || build === 'the measured radio build' ? 1 : 0;
+const closeBarsBeforeFolds = (build: BuildName): number => build === 'the radio build' || build === 'the measured radio build' ? 1 : 0;
 
 const tab = (page: Page) => {
   const htmlAlone = page.getByRole('region', {name: 'An accordion in HTML alone', exact: true});
@@ -114,7 +114,7 @@ const tab = (page: Page) => {
   const folds = (build: BuildName): Locator =>
     detailsBuilds.includes(build) ? built(build).getByRole('group') : built(build).getByRole('listitem');
   const foldOf = (build: BuildName, index: number): Fold => {
-    const fold = folds(build).nth(index + closeBarsBeforeTheFolds(build));
+    const fold = folds(build).nth(index + closeBarsBeforeFolds(build));
     return {...foldIn[build]({page, fold, exhibit: built(build), index}), ...readable(fold)};
   };
   const htmlAloneFold = (name: string): WatchedFold => {
@@ -138,9 +138,9 @@ const tab = (page: Page) => {
     htmlAloneFold,
     exhibitsSource: page.getByRole('heading', {name: 'The exhibit’s source'}),
     titleOf: (build: BuildName): Locator => page.getByRole('heading', {name: headings[build], exact: true}),
-    followsInThePanel: (part: string): Promise<void> =>
+    followsInPanel: (part: string): Promise<void> =>
       page.getByRole('navigation', {name: 'Parts', exact: true}).getByRole('link', {name: part}).click(),
-    nextAfterTheRadioBuild: page.getByRole('region', {name: 'A box remembers the fold, and a rule reads it', exact: true})
+    radioLink: page.getByRole('region', {name: 'A box remembers the fold, and a rule reads it', exact: true})
       .getByRole('link', {name: 'radio', exact: true}),
     tallestMeasuredFold: async (): Promise<WatchedFold> => {
       const everyFold = folds('the measured checkbox build');

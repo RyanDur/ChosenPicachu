@@ -36,5 +36,5 @@ const opens = async (page: Page, moves: readonly Move[], at?: number): Promise<v
 
 export const finishedChessGame = {
   opens: (page: Page, at?: number): Promise<void> => opens(page, twelveMoves, at),
-  opensALongOne: (page: Page, at?: number): Promise<void> => opens(page, longMoves, at)
+  opensLongGame: (page: Page, at?: number): Promise<void> => opens(page, longMoves, at)
 };

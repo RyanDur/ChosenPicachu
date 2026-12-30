@@ -4,7 +4,7 @@ import {columnHeaders, standInMarket, partFoot, siteFrame, tableWorlds} from './
 
 const moved = ['lookback', 'buys', 'trades', 'sells', 'volume', 'vwap', 'change'];
 const rowsMoved = ['this minute', 'last 5 minutes', 'session', 'last 15 minutes', 'this hour'];
-const movedInTheAddress = 'demos-columns=buys,trades,sells,volume,vwap';
+const movedColumnsQuery = 'demos-columns=buys,trades,sells,volume,vwap';
 
 test('a trader arranges the live table: they move a column, move a row, order the rows by volume and narrow a column, and each part keeps what the last one left', {tag: ['@iPhone', '@desktop', '@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
   const {card} = tableWorlds.card(page);
@@ -18,20 +18,20 @@ test('a trader arranges the live table: they move a column, move a row, order th
     await hold.drop();
 
     await columnHeaders.inOrder(card, moved);
-    await expect(page).toHaveURL(new RegExp(`[?&]${movedInTheAddress}(&|$)`));
+    await expect(page).toHaveURL(new RegExp(`[?&]${movedColumnsQuery}(&|$)`));
   });
 
   await test.step('drags the bottom row to the top, and reads what the grab measured and where the row landed', async () => {
     await partFoot(page).link('Next: 7. Move a row').click();
-    await expect(page).toHaveURL(new RegExp(`/demos/tables/row/\\?.*${movedInTheAddress}`));
+    await expect(page).toHaveURL(new RegExp(`/demos/tables/row/\\?.*${movedColumnsQuery}`));
     await siteFrame(page).hydrated();
     await columnHeaders.inOrder(card, moved);
-    await table.bringGripToTheMiddle(5);
-    const rowsBeforeTheGrab = await tableWorlds.rowsAsTold(page, tableWorlds.rowPartInReact);
+    await table.bringGripToMiddle(5);
+    const rowsBeforeGrab = await tableWorlds.rowsAsTold(page, tableWorlds.rowPartInReact);
 
     const hold = await table.holdRow(5);
     await expect(tableWorlds.movedRowsToldLine(page, 'Read at the grab:'))
-      .toHaveText(`Read at the grab: ${rowsBeforeTheGrab} The drag takes no more measurements.`);
+      .toHaveText(`Read at the grab: ${rowsBeforeGrab} The drag takes no more measurements.`);
     await hold.carryTo(table.row(/^this minute/));
     await hold.drop();
 
@@ -57,7 +57,7 @@ test('a trader arranges the live table: they move a column, move a row, order th
 
   const rowsByVolume = await test.step('orders the rows by volume, largest first', async () => {
     await partFoot(page).link('Next: 8. Order the rows by a measure').click();
-    await expect(page).toHaveURL(new RegExp(`/demos/tables/menu/\\?.*${movedInTheAddress}`));
+    await expect(page).toHaveURL(new RegExp(`/demos/tables/menu/\\?.*${movedColumnsQuery}`));
     await siteFrame(page).hydrated();
     await columnHeaders.inOrder(card, moved);
     await expect(table.row(/^this hour/)).toContainText('0.35');
@@ -73,7 +73,7 @@ test('a trader arranges the live table: they move a column, move a row, order th
 
   await test.step('drags a column’s edge, which narrows it and widens its neighbor, in the order they left the columns', async () => {
     await partFoot(page).link('Next: 9. Widen a column').click();
-    await expect(page).toHaveURL(new RegExp(`/demos/tables/resize/\\?.*${movedInTheAddress}`));
+    await expect(page).toHaveURL(new RegExp(`/demos/tables/resize/\\?.*${movedColumnsQuery}`));
     await siteFrame(page).hydrated();
     await columnHeaders.inOrder(card, moved);
     await expect.poll(table.rowOrder).toEqual(rowsByVolume);

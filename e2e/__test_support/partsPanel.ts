@@ -3,26 +3,26 @@ import {partFoot} from './partFoot';
 import {siteFrame} from './siteFrame';
 
 export const partsPanel = (page: Page) => ({
-  openTheTab: async (address: string): Promise<void> => {
+  openTab: async (address: string): Promise<void> => {
     await page.goto(address);
     await siteFrame(page).hydrated();
   },
-  goToTheTab: (): Promise<void> =>
+  goToTab: (): Promise<void> =>
     page.getByRole('navigation', {name: 'demos', exact: true}).getByRole('link', {name: 'Tables', exact: true}).click(),
-  hideTheParts: async (): Promise<void> => {
+  hideParts: async (): Promise<void> => {
     await page.getByRole('button', {name: 'Hide parts'}).click();
     await page.getByRole('button', {name: 'Show parts'}).waitFor();
   },
-  hideThePartsByKey: async (): Promise<void> => {
+  hidePartsByKey: async (): Promise<void> => {
     await page.getByRole('button', {name: 'Hide parts', exact: true}).focus();
     await page.keyboard.press('Enter');
     await page.getByRole('button', {name: 'Show parts', exact: true}).waitFor();
   },
-  showTheParts: async (): Promise<void> => {
+  revealParts: async (): Promise<void> => {
     await page.getByRole('button', {name: 'Show parts'}).click();
     await page.getByRole('button', {name: 'Hide parts'}).waitFor();
   },
-  goToTheNextPart: (): Promise<void> =>
+  goToNextPart: (): Promise<void> =>
     partFoot(page).followsNext(),
   parts: page.getByRole('navigation', {name: 'Parts', exact: true}),
   showParts: page.getByRole('button', {name: 'Show parts'}),

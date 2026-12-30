@@ -9,9 +9,9 @@ const searchesForLilies = async (page: Page) => {
   await expect(page).toHaveURL(/gallery-search=lilies/);
 };
 
-const searchedForLiliesInTheSettings = async (page: Page) => {
+const searchesForLiliesInSettings = async (page: Page) => {
   const gallery = galleryPage(page);
-  await gallery.answerEveryWallFromTheRecording();
+  await gallery.answerEveryWallFromRecording();
   await page.goto('gallery/?gallery-tab=vam');
   await gallery.openSettings();
   await searchesForLilies(page);
@@ -37,7 +37,7 @@ test.describe('a reader on an upright phone', {tag: '@iPhone'}, () => {
 
   test('gives the focus back to the Gallery settings button on Back, for a reader who opened them by keyboard', async ({page}) => {
     const gallery = galleryPage(page);
-    await gallery.answerEveryWallFromTheRecording();
+    await gallery.answerEveryWallFromRecording();
     await page.goto('gallery/?gallery-tab=vam');
     await gallery.openSettingsByKeyboard();
     await searchesForLilies(page);
@@ -50,7 +50,7 @@ test.describe('a reader on an upright phone', {tag: '@iPhone'}, () => {
   });
 
   test('sends nothing typed in the settings and never sent on Back', async ({page}) => {
-    const gallery = await searchedForLiliesInTheSettings(page);
+    const gallery = await searchesForLiliesInSettings(page);
     await gallery.pageSize.fill('12');
 
     await page.goBack();
@@ -61,7 +61,7 @@ test.describe('a reader on an upright phone', {tag: '@iPhone'}, () => {
 
   test('keeps the search when Escape empties the search field and then closes the gallery settings', async ({page}) => {
     const gallery = galleryPage(page);
-    await gallery.answerEveryWallFromTheRecording();
+    await gallery.answerEveryWallFromRecording();
     await page.goto('gallery/?gallery-tab=vam&gallery-search=roses&gallery-page=4');
     await gallery.openSettings();
     await gallery.searchField.focus();
@@ -76,7 +76,7 @@ test.describe('a reader on an upright phone', {tag: '@iPhone'}, () => {
 
   test('goes to a page typed in the gallery settings once Escape closes them', async ({page}) => {
     const gallery = galleryPage(page);
-    await gallery.answerEveryWallFromTheRecording();
+    await gallery.answerEveryWallFromRecording();
     await page.goto('gallery/?gallery-tab=vam');
     await gallery.openSettings();
     await gallery.pageNumber.fill('2');
@@ -88,7 +88,7 @@ test.describe('a reader on an upright phone', {tag: '@iPhone'}, () => {
 
   test('goes to a page typed in the gallery settings once a tap outside closes them', {tag: '@webkit'}, async ({page}) => {
     const gallery = galleryPage(page);
-    await gallery.answerEveryWallFromTheRecording();
+    await gallery.answerEveryWallFromRecording();
     await page.goto('gallery/?gallery-tab=vam');
     await gallery.openSettings();
     await gallery.pageNumber.fill('2');
@@ -115,8 +115,8 @@ test.describe('a reader at a desk or an upright iPad', {tag: ['@iPadUpright', '@
     await page.goto('gallery/?gallery-tab=vam');
     await expect(gallery.firstPiece).toBeVisible();
 
-    await expect(gallery.searchInTheHeader).toBeVisible();
-    await expect(gallery.pageNumberInThePanel).toBeVisible();
+    await expect(gallery.searchInHeader).toBeVisible();
+    await expect(gallery.pageNumberInPanel).toBeVisible();
     await expect(gallery.settings).toBeHidden();
   });
 });
@@ -124,7 +124,7 @@ test.describe('a reader at a desk or an upright iPad', {tag: ['@iPadUpright', '@
 test.describe('a desktop window made narrow', {tag: '@desktop'}, () => {
   test('leaves the gallery where it was when it is no longer a phone\'s width, with words typed in its settings and never sent', async ({page}) => {
     const gallery = galleryPage(page);
-    await gallery.answerEveryWallFromTheRecording();
+    await gallery.answerEveryWallFromRecording();
     await page.setViewportSize(devices.iPhone.viewport);
     await page.goto('gallery/?gallery-tab=vam&gallery-page=3');
     await gallery.openSettings();
@@ -148,15 +148,15 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
     await page.keyboard.press('End');
     await expect.poll(() => documentScroll.leftBelow(page)).toBeLessThan(1);
 
-    expect(await gallery.isAboveThePager(gallery.lastPiece)).toBe(true);
+    expect(await gallery.isAbovePager(gallery.lastPiece)).toBe(true);
   });
 
   test('keeps the words sent from a piece\'s page in the search while the gallery loads', async ({page}) => {
     const gallery = galleryPage(page);
-    await gallery.answerEveryWallFromTheRecording();
+    await gallery.answerEveryWallFromRecording();
     await page.goto('gallery/O9138?gallery-tab=vam&gallery-search=roses');
     await expect(gallery.searchField).toHaveValue('roses');
-    const galleryArrives = await gallery.holdTheScriptsStillToLoad();
+    const galleryArrives = await gallery.holdScriptsStillToLoad();
     await gallery.searchField.fill('lilies');
 
     await gallery.searchField.press('Enter');
@@ -168,7 +168,7 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
 
   test('goes to a page typed in exponent form', async ({page}) => {
     const gallery = galleryPage(page);
-    await gallery.answerEveryWallFromTheRecording();
+    await gallery.answerEveryWallFromRecording();
     await page.goto('gallery/?gallery-tab=vam');
     await siteFrame(page).hydrated();
     await gallery.pageNumber.fill('1e2');
@@ -180,7 +180,7 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
 
   test('sends a number per page typed in exponent form', async ({page}) => {
     const gallery = galleryPage(page);
-    await gallery.answerEveryWallFromTheRecording();
+    await gallery.answerEveryWallFromRecording();
     await page.goto('gallery/?gallery-tab=vam');
     await siteFrame(page).hydrated();
     await gallery.pageSize.fill('1e1');
@@ -192,7 +192,7 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
 
   test('has nothing to scroll to sideways on a far page of the gallery in a narrow window', async ({page}) => {
     const gallery = galleryPage(page);
-    await gallery.answerEveryWallFromTheRecording();
+    await gallery.answerEveryWallFromRecording();
     await page.setViewportSize({width: 640, height: 900});
     await page.goto('gallery/?gallery-tab=vam&gallery-page=1000');
     await siteFrame(page).hydrated();
@@ -202,8 +202,8 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
   });
 
   test('has nothing to scroll to sideways on a piece whose picture is partly here', async ({page}) => {
-    const {opensAPieceWhosePictureStopsHalfway, loadingSign} = piecePage(page);
-    await opensAPieceWhosePictureStopsHalfway();
+    const {opensPieceWithStalledPicture, loadingSign} = piecePage(page);
+    await opensPieceWithStalledPicture();
     await expect(loadingSign).toBeVisible();
 
     expect(await documentScroll.leftBeside(page)).toBe(0);
@@ -211,12 +211,12 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
 
   test('keeps the focus on a piece whose picture arrives while it holds it', async ({page}) => {
     const gallery = galleryPage(page);
-    const letThePicturesThrough = await gallery.holdEveryPicture();
+    const letPicturesThrough = await gallery.holdEveryPicture();
     await page.goto('gallery/?gallery-tab=vam');
     const piece = gallery.firstPainting;
     await piece.focus();
 
-    letThePicturesThrough();
+    letPicturesThrough();
 
     await expect(gallery.pictureOf(gallery.firstPiece)).toBeVisible();
     await expect(piece).toBeFocused();
@@ -224,7 +224,7 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
 
   test('shows the page and the number per page the address is on in their fields', {tag: '@serverRendered'}, async ({page}) => {
     const gallery = galleryPage(page);
-    await gallery.answerEveryWallFromTheRecording();
+    await gallery.answerEveryWallFromRecording();
 
     await page.goto('gallery/?gallery-tab=vam&gallery-page=4&gallery-size=30');
     await siteFrame(page).hydrated();
@@ -235,7 +235,7 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
 
   test('keeps the focus and the letters of a reader who types in the search while a link saved with the old museum and search names is renamed', {tag: '@serverRendered'}, async ({page}) => {
     const gallery = galleryPage(page);
-    await gallery.answerEveryWallFromTheRecording();
+    await gallery.answerEveryWallFromRecording();
     const saved = 'gallery/?tab=vam&search=roses';
     await hydration(page).holdBack(saved);
     await page.goto(saved);
@@ -251,7 +251,7 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
 
   test('keeps the focus on the page field of a reader who types a page before the page\'s script runs and sends it with Enter after', {tag: '@serverRendered'}, async ({page}) => {
     const gallery = galleryPage(page);
-    await gallery.answerEveryWallFromTheRecording();
+    await gallery.answerEveryWallFromRecording();
     await hydration(page).holdBack('gallery/?gallery-tab=vam&gallery-page=4&gallery-size=30');
     await page.goto('gallery/?gallery-tab=vam&gallery-page=4&gallery-size=30');
     await gallery.pageNumber.fill('7');
@@ -266,7 +266,7 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
 
   test('keeps the focus and the number of a reader who types a page before the script renames an old address', {tag: '@serverRendered'}, async ({page}) => {
     const gallery = galleryPage(page);
-    await gallery.answerEveryWallFromTheRecording();
+    await gallery.answerEveryWallFromRecording();
     await hydration(page).holdBack('gallery/?tab=vam&page=4&size=30');
     await page.goto('gallery/?tab=vam&page=4&size=30');
     await gallery.pageNumber.fill('7');
@@ -281,7 +281,7 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
 
   test('lands at the top of the page it goes to from the page field, in a window so short that the emptied wall still scrolls', async ({page}) => {
     const gallery = galleryPage(page);
-    await gallery.answerEveryWallFromTheRecording();
+    await gallery.answerEveryWallFromRecording();
     await page.setViewportSize({width: 1440, height: 400});
     await page.goto('gallery/?gallery-tab=vam');
     await expect(gallery.firstPiece).toBeVisible();
@@ -298,12 +298,12 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
   test('takes the loading sign off a piece whose picture will not load', async ({page}) => {
     const gallery = galleryPage(page);
     await gallery.refuseEveryPicture();
-    const letThePicturesGo = await gallery.holdEveryPicture();
+    const letPicturesGo = await gallery.holdEveryPicture();
     await page.goto('gallery/?gallery-tab=vam');
     const work = gallery.firstPiece;
     await expect(gallery.loadingSignOn(work)).toHaveCount(1);
 
-    letThePicturesGo();
+    letPicturesGo();
 
     await expect(gallery.standInOf(work)).toBeVisible();
     await expect(gallery.loadingSignOn(work)).toHaveCount(0);
@@ -334,7 +334,7 @@ test.describe('a visitor at a desk', {tag: '@desktop'}, () => {
 test.describe('a reader on a phone held sideways, partway down the gallery', {tag: '@phoneSideways'}, () => {
   test('following NEXT opens the next page at its top', async ({page}) => {
     const gallery = galleryPage(page);
-    await gallery.answerEveryWallFromTheRecording();
+    await gallery.answerEveryWallFromRecording();
     await page.goto('gallery/?gallery-tab=vam');
     await expect(gallery.firstPiece).toBeVisible();
     await gallery.lastPiece.scrollIntoViewIfNeeded();

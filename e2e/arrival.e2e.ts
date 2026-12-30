@@ -4,37 +4,37 @@ import {
   demosPage, hydration, documentScroll, siteFrame, tablesDemo, wheel, zIndexTab, clickInPlace
 } from './__test_support';
 
-const backAndForwardReturnTheReader = async (
-  page: Page, otherTab: string, arrivedOnTheOtherTab: Locator
+const backAndForwardReturnReader = async (
+  page: Page, otherTab: string, otherTabArrival: Locator
 ): Promise<void> => {
   const slicesTitle = tablesDemo(page).tutorials.title('Slice the design into stories');
   await page.goto('demos/tables/#station-6');
   await expect(page).toHaveURL(/\/demos\/tables\/the-slices\/#the-slices-heading$/);
   await expect(slicesTitle).toBeInViewport();
-  const atTheTutorial = await documentScroll.atRest(page);
+  const tutorialPosition = await documentScroll.atRest(page);
   await clickInPlace(page, demosPage(page).tab(otherTab));
-  await expect(arrivedOnTheOtherTab).toBeAttached();
-  const onTheOtherTab = await documentScroll.atRest(page);
+  await expect(otherTabArrival).toBeAttached();
+  const otherTabPosition = await documentScroll.atRest(page);
 
   await page.goBack();
 
   await expect(slicesTitle).toBeAttached();
-  await expect.poll(() => documentScroll.y(page)).toBe(atTheTutorial);
+  await expect.poll(() => documentScroll.y(page)).toBe(tutorialPosition);
 
   await page.goForward();
 
-  await expect(arrivedOnTheOtherTab).toBeAttached();
-  await expect.poll(() => documentScroll.y(page)).toBe(onTheOtherTab);
+  await expect(otherTabArrival).toBeAttached();
+  await expect.poll(() => documentScroll.y(page)).toBe(otherTabPosition);
 };
 
 test.describe('a phone', {tag: '@iPhone'}, () => {
   test('Back to a tutorial from another tab, and Forward again, return the reader to where they were', ({page}) =>
-    backAndForwardReturnTheReader(page, 'Previous tab: Charts', demosPage(page).titleOf('Charts')));
+    backAndForwardReturnReader(page, 'Previous tab: Charts', demosPage(page).titleOf('Charts')));
 });
 
 test.describe('a desk', {tag: '@desktop'}, () => {
   test('Back to a tutorial from another tab, and Forward again, return the reader to where they were', ({page}) =>
-    backAndForwardReturnTheReader(page, 'Z-index', zIndexTab(page).partLink('Why Third is on top')));
+    backAndForwardReturnReader(page, 'Z-index', zIndexTab(page).partLink('Why Third is on top')));
 });
 
 test('a page opened by its address opens at its top, for the first time after another page or again after the reader left it', async ({page}) => {
@@ -60,8 +60,8 @@ test('Back into a page that had to load again returns the reader to where they w
   await page.addInitScript(() => addEventListener('unload', () => undefined));
   await page.goto('record/');
   await siteFrame(page).hydrated();
-  const onTheRecord = await wheel.documentDown(page, 3000);
-  expect(onTheRecord).toBeGreaterThan(300);
+  const recordPosition = await wheel.documentDown(page, 3000);
+  expect(recordPosition).toBeGreaterThan(300);
   await clickInPlace(page, siteFrame(page).railLink('Practice'));
   await expect(page).toHaveURL(/practice\//);
   await page.goto('demos/tables/');
@@ -73,18 +73,18 @@ test('Back into a page that had to load again returns the reader to where they w
   await page.goBack();
 
   await expect(page).toHaveURL(/record\/$/);
-  await expect.poll(() => documentScroll.y(page)).toBe(onTheRecord);
+  await expect.poll(() => documentScroll.y(page)).toBe(recordPosition);
 });
 
-const reloadReturnsTheReader = async (
-  page: Page, beforeTheReload: () => Promise<void> = async () => undefined
+const reloadReturnsReader = async (
+  page: Page, stepBeforeReload: () => Promise<void> = async () => undefined
 ): Promise<void> => {
   await page.goto('record/');
   await siteFrame(page).hydrated();
   await wheel.documentDown(page, 3000);
-  const where = await documentScroll.atRestForAMoment(page);
+  const where = await documentScroll.savedPosition(page);
   expect(where).toBeGreaterThan(300);
-  await beforeTheReload();
+  await stepBeforeReload();
 
   await page.reload();
   await siteFrame(page).hydrated();
@@ -92,16 +92,16 @@ const reloadReturnsTheReader = async (
   await expect.poll(() => documentScroll.y(page)).toBe(where);
 };
 
-test('a reload returns the reader to where they were on the page', {tag: '@webkit'}, ({page}) => reloadReturnsTheReader(page));
+test('a reload returns the reader to where they were on the page', {tag: '@webkit'}, ({page}) => reloadReturnsReader(page));
 
 test('a reload whose style sheet arrives late returns the reader to where they were on the page', {tag: '@webkit'}, ({page}) =>
-  reloadReturnsTheReader(page, siteFrame(page).styleSheetArrivesLate));
+  reloadReturnsReader(page, siteFrame(page).styleSheetArrivesLate));
 
 const scrolledPartwayDownUsers = async (page: Page): Promise<number> => {
   await page.goto('users/');
   await siteFrame(page).hydrated();
   await wheel.documentDown(page, 300);
-  const where = await documentScroll.atRestForAMoment(page);
+  const where = await documentScroll.savedPosition(page);
   expect(where).toBeGreaterThan(0);
   return where;
 };
@@ -192,7 +192,7 @@ test('Back to a page left before it had loaded returns the reader to where they 
   expect(await documentScroll.atRest(page)).toBe(where);
 });
 
-const opensAtTheSlideInStep = async (page: Page): Promise<void> => {
+const opensAtSlideInStep = async (page: Page): Promise<void> => {
   await page.goto('demos/z-index/lets-build-this-feature/#step-slide-in');
   const story = 'The user can have multiple banners';
 
@@ -201,10 +201,10 @@ const opensAtTheSlideInStep = async (page: Page): Promise<void> => {
   await expect(page).toHaveURL(/\/lets-build-this-feature\/#step-slide-in$/);
 };
 
-test('a shared link to a step inside a closed story opens with the story open and the step focused', ({page}) => opensAtTheSlideInStep(page));
+test('a shared link to a step inside a closed story opens with the story open and the step focused', ({page}) => opensAtSlideInStep(page));
 
 test('a shared link to a step inside a closed story opens with the story open and the step focused, with motion allowed', async ({page}) => {
   await page.emulateMedia({reducedMotion: 'no-preference'});
 
-  await opensAtTheSlideInStep(page);
+  await opensAtSlideInStep(page);
 });

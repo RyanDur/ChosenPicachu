@@ -32,7 +32,7 @@ test.describe('the part Widen a column in react, its parts hidden', {tag: '@desk
     await waitUntilSteady(page, () => held.textContent());
     const resized = await held.textContent();
 
-    await partsPanel(page).hideTheParts();
+    await partsPanel(page).hideParts();
 
     await expect(held).toHaveText(String(resized));
   });
@@ -45,7 +45,7 @@ test.describe('a desk link opened on a phone, with the table then drawn by a pre
     const table = dragSortTable(page, tableWorlds.resizePartInReact.holder(page));
     await expect(table.resizeHandle('lookback')).toHaveAccessibleName(/^resize lookback, \d+%$/);
 
-    await table.dragRowPastByTheGripsFarSide(1, /^last 5 minutes/);
+    await table.dragRowPastByFarSide(1, /^last 5 minutes/);
 
     await expect.poll(table.rowOrder).toEqual(['last 5 minutes', 'this minute', 'last 15 minutes', 'this hour', 'session']);
   });

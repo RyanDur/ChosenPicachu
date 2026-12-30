@@ -34,7 +34,7 @@ test('an absolute Second whose parent is positioned is not measured from the lit
   const second = await exhibit.spotOf('Second');
   expect(second).not.toEqual({x: 24, y: 16});
 
-  await exhibit.wheelsTheLittlePage(120);
+  await exhibit.wheelsLittlePage(120);
 
   await expect.poll(async () => (await exhibit.spotOf('Second')).y).toBeLessThan(second.y);
 });
@@ -56,7 +56,7 @@ test('a fixed Second stays where it is in the little window when the little page
   const before = await exhibit.spotOf('Second');
   const first = await exhibit.spotOf('First');
 
-  await exhibit.wheelsTheLittlePage(120);
+  await exhibit.wheelsLittlePage(120);
 
   await expect.poll(async () => (await exhibit.spotOf('First')).y).toBeLessThan(first.y);
   await expect.poll(() => exhibit.spotOf('Second')).toEqual(before);
@@ -67,7 +67,7 @@ test('a sticky Second holds at the top of the little window while its parent scr
   await page.goto(address);
   await exhibit.chooses('sticky');
 
-  await exhibit.wheelsTheLittlePage(200);
+  await exhibit.wheelsLittlePage(200);
 
   await expect.poll(async () => (await exhibit.spotOf('Second')).y).toBe(0);
 });
@@ -77,7 +77,7 @@ test('a sticky Second leaves the top of the little window when its parent does',
   await page.goto(address);
   await exhibit.chooses('sticky');
 
-  await exhibit.wheelsTheLittlePage(5000);
+  await exhibit.wheelsLittlePage(5000);
 
   await expect.poll(async () => (await exhibit.spotOf('Second')).y).toBeLessThan(0);
 });

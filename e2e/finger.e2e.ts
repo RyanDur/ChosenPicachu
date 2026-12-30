@@ -2,7 +2,7 @@ import {Page, expect} from '@playwright/test';
 import {test} from './__test_support/journey';
 import {accordions, finger, galleryPage, recordPage, siteFrame, topLayerExhibit, zIndexTab} from './__test_support';
 
-const opensEveryFoldOnTheRecord = async (page: Page): Promise<void> => {
+const opensEveryFoldOnRecord = async (page: Page): Promise<void> => {
   await page.goto('record/');
   const record = recordPage(page);
   await expect(record.timelineStory(1)).toBeVisible();
@@ -11,12 +11,12 @@ const opensEveryFoldOnTheRecord = async (page: Page): Promise<void> => {
   expect(await record.untappableFolds()).toEqual([]);
 };
 
-const opensTheGallerySettings = async (page: Page): Promise<void> => {
+const opensGallerySettings = async (page: Page): Promise<void> => {
   const gallery = galleryPage(page);
   await page.goto('gallery/?gallery-tab=vam');
   await expect(gallery.settings).toBeVisible();
 
-  await finger.tapTheWordsOf(page, gallery.settings);
+  await finger.tapWordsOf(page, gallery.settings);
 
   await expect(gallery.sheet).toBeVisible();
 };
@@ -32,9 +32,9 @@ test.describe('a reader on a phone held upright', {tag: '@iPhone'}, () => {
     await expect(page).toHaveURL(/users/);
   });
 
-  test('opens every fold on the record from a finger that lands just off its bar', ({page}) => opensEveryFoldOnTheRecord(page));
+  test('opens every fold on the record from a finger that lands just off its bar', ({page}) => opensEveryFoldOnRecord(page));
 
-  test('opens the gallery settings from a finger that lands just off their tile', ({page}) => opensTheGallerySettings(page));
+  test('opens the gallery settings from a finger that lands just off their tile', ({page}) => opensGallerySettings(page));
 
   test('opens cinder, in the accordion in HTML alone, from a finger that lands just off its name', async ({page}) => {
     await page.goto('demos/accordions/');

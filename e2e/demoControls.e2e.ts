@@ -30,7 +30,7 @@ test.describe('a reader on an upright phone', {tag: '@iPhone'}, () => {
     await expect(list.firstItem).toBeVisible();
     const first = await list.firstItem.textContent();
 
-    await list.pressBesideAGripAndDropOnItsNeighbor();
+    await list.pressBesideGripAndDrop();
 
     await expect.poll(() => list.firstItem.textContent()).not.toBe(first);
   });
@@ -39,7 +39,7 @@ test.describe('a reader on an upright phone', {tag: '@iPhone'}, () => {
 test.describe('a reader on a phone held sideways', {tag: '@phoneSideways'}, () => {
   test('runs a search on a piece\'s page from a finger that lands just off its button', async ({page}) => {
     const gallery = galleryPage(page);
-    await gallery.answerEveryWallFromTheRecording();
+    await gallery.answerEveryWallFromRecording();
     await page.goto('gallery/O9138?gallery-tab=vam');
     await siteFrame(page).hydrated();
 
@@ -51,7 +51,7 @@ test.describe('a reader on a phone held sideways', {tag: '@phoneSideways'}, () =
 
   test('clears the search on a piece\'s page from a finger that lands just off its button', async ({page}) => {
     const gallery = galleryPage(page);
-    await gallery.answerEveryWallFromTheRecording();
+    await gallery.answerEveryWallFromRecording();
     await page.goto('gallery/O9138?gallery-tab=vam&gallery-search=lilies');
     await siteFrame(page).hydrated();
 

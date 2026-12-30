@@ -6,13 +6,13 @@ test('a reader finds a piece they like in the Gallery, and comes back to the pag
   const site = siteFrame(page);
   const gallery = galleryPage(page);
   const {piece, pictureNamed} = piecePage(page);
-  await gallery.hangsASundayInTheArtInstitute();
+  await gallery.hangsGrandeJatteInArtInstitute();
   await gallery.namesEachWorkForWhatWasAsked();
   await page.goto('');
   await site.hydrated();
 
   await test.step('chooses Gallery from the site’s pages', async () => {
-    await site.bringsUpThePages();
+    await site.bringsUpPages();
     await site.railLink('Gallery').click();
 
     await expect(page).toHaveURL(/\/gallery\//);
@@ -34,7 +34,7 @@ test('a reader finds a piece they like in the Gallery, and comes back to the pag
     await gallery.searchField.fill('lilies');
     await gallery.searchField.press('Enter');
     await expect(page).toHaveURL(/[?&]gallery-search=lilies(&|$)/);
-    await gallery.leavesTheSettings();
+    await gallery.leavesSettings();
 
     await expect(gallery.sheet).toBeHidden();
     await expect(gallery.firstPiece).toHaveAccessibleName('lilies, page 1, work 1');
@@ -43,7 +43,7 @@ test('a reader finds a piece they like in the Gallery, and comes back to the pag
   await test.step('sees every picture on the wall, and goes on to the next page from partway down it', async () => {
     expect(await gallery.picturesNotShown()).toEqual([]);
     await expect(gallery.loadingSignOn(gallery.firstPiece)).toHaveCount(0);
-    await gallery.scrollsHalfwayDownTheWall();
+    await gallery.scrollsHalfwayDownWall();
     await paintWait.twoFrames(page);
     expect(await documentScroll.y(page)).toBeGreaterThan(0);
     await clickInPlace(page, gallery.nextPage);

@@ -69,7 +69,7 @@ for (const stage of tableWorlds.stages) {
     const table = await tableWorlds.opened(page, stage, {patience: arrivalPatience});
     await narrowedToItsGrips(table);
 
-    await table.dragRowPastByTheGripsFarSide(1, /^last 5 minutes/);
+    await table.dragRowPastByFarSide(1, /^last 5 minutes/);
 
     await expect.poll(table.rowOrder).toEqual(['last 5 minutes', 'this minute', 'last 15 minutes', 'this hour', 'session']);
   });
@@ -80,7 +80,7 @@ test('a finger, in react, moves a row by the far side of its grip once the phone
   await page.setViewportSize({width: 844, height: 390});
   await narrowedToItsGrips(table);
 
-  await table.dragRowPastByTheGripsFarSide(1, /^last 5 minutes/);
+  await table.dragRowPastByFarSide(1, /^last 5 minutes/);
 
   await expect.poll(table.rowOrder).toEqual(['last 5 minutes', 'this minute', 'last 15 minutes', 'this hour', 'session']);
 });

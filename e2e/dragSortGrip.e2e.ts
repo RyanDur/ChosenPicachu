@@ -19,7 +19,7 @@ test('on the keyboard part, an item pulled by its letter stays, one let go on th
   });
 
   await test.step('let go the moment it crosses', async () => {
-    await list.letGoTheMomentItCrosses('A', 'B');
+    await list.letGoAsItCrosses('A', 'B');
 
     await expect(list.items).toHaveText(['B', 'A', 'C']);
     await expect.soft(list.heard).toHaveText('A moved to 2 of 3');
@@ -31,7 +31,7 @@ test('on the keyboard part, an item pulled by its letter stays, one let go on th
     await expect(list.items).toHaveText(['A', 'B', 'C']);
     await expect.poll(list.atRest).toBe(true);
 
-    await carried.letGoInTheGap();
+    await carried.letGoInGap();
 
     await expect(list.items).toHaveText(['A', 'B', 'C']);
     await expect.soft(list.heard).toHaveText('B moved to 2 of 3');
@@ -42,7 +42,7 @@ test('on the keyboard part, an item pulled by its letter stays, one let go on th
     const carried = await list.carry('A', 'C');
     await expect(list.items).toHaveText(['B', 'C', 'A']);
 
-    await carried.letGoAwayFromTheList();
+    await carried.letGoAwayFromList();
 
     await expect(list.items).toHaveText(['A', 'B', 'C']);
     await expect.soft(list.heard).toHaveText('A went back to 1 of 3');
@@ -56,7 +56,7 @@ test('on the keyboard part, an item pulled by its letter stays, one let go on th
     await carried.carryBackAcross('B');
     await expect(list.heard).toHaveText('A moved to 1 of 3');
 
-    await carried.letGoAwayFromTheList();
+    await carried.letGoAwayFromList();
 
     await expect(list.items).toHaveText(['A', 'B', 'C']);
     await expect.soft(list.heard).toHaveText('A moved to 1 of 3');
@@ -73,7 +73,7 @@ test('on the keyboard part, a dragged item says where it landed, and the arrow k
   await expect(list.heard).toHaveText('A moved to 3 of 3');
   await expect.poll(list.atRest).toBe(true);
 
-  await list.focusTheGripOf('A');
+  await list.focusGripOf('A');
   await page.keyboard.press('ArrowLeft');
   await expect.poll(list.seats).toEqual(['B', 'A', 'C']);
   await expect(list.heard).toHaveText('A moved to 2 of 3');
@@ -105,10 +105,10 @@ test('on the keyboard part, an item dropped past its neighbor has carried its na
 test('on the keyboard part, a finger pressed on a grip and taken over by the browser leaves its item at rest', {tag: '@iPhone'}, async ({page}) => {
   await page.goto(keyboardReorderAddress);
   const list = sortableList(page);
-  const finger = await list.fingerOnTheGrip('A');
+  const finger = await list.fingerOnGrip('A');
   await expect(list.item('A')).toHaveAttribute('draggable', 'true');
 
-  await finger.takenOverByTheBrowser();
+  await finger.takenOverByBrowser();
 
   await expect(list.item('A')).toHaveAttribute('draggable', 'false');
 });

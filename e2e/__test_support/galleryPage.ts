@@ -18,25 +18,25 @@ const pieceAnswer = schema.object({required: {record: anyRecord}});
 
 const wallOfEight = '/vam/objects/search?page=1&page_size=8&images_exist=true';
 
-const recordedOnTheStage = (key: string) =>
+const recordedOnStage = (key: string) =>
   stageAnswers.forceDecode(JSON.parse(readFileSync('scripts/lighthouse/fixtures/rest.json', 'utf8')))
     .find(answer => answer.key === key);
 
-const wallRecording = () => maybe(recordedOnTheStage(wallOfEight)).either(answer => answer, () => {
+const wallRecording = () => maybe(recordedOnStage(wallOfEight)).either(answer => answer, () => {
   throw new Error(`the stage has no recording of ${wallOfEight}`);
 });
 
 const recordedPiece = '/vam/museumobject/O9138';
 
-const pieceRecording = () => maybe(recordedOnTheStage(recordedPiece)).either(answer => answer, () => {
+const pieceRecording = () => maybe(recordedOnStage(recordedPiece)).either(answer => answer, () => {
   throw new Error(`the stage has no recording of ${recordedPiece}`);
 });
 
-const anyWallOfTheVictoriaAndAlbert = /\/vam\/objects\/search\?/;
+const anyWallOfVictoriaAndAlbert = /\/vam\/objects\/search\?/;
 
-const anyPieceOfTheVictoriaAndAlbert = /\/vam\/museumobject\//;
+const anyPieceOfVictoriaAndAlbert = /\/vam\/museumobject\//;
 
-const anyWallOfTheArtInstitute = /\/aic\/search\?/;
+const anyWallOfArtInstitute = /\/aic\/search\?/;
 
 const pictureOf = (work: Locator): Locator => work.getByRole('link').getByRole('img');
 
@@ -53,13 +53,13 @@ export const galleryPage = (page: Page) => {
     wall,
     firstPiece: wall.first(),
     lastPiece: wall.last(),
-    scrollsHalfwayDownTheWall: async (): Promise<void> =>
+    scrollsHalfwayDownWall: async (): Promise<void> =>
       wall.nth(Math.floor(await wall.count() / 2)).scrollIntoViewIfNeeded(),
     searchField,
     pageNumber: page.getByRole('spinbutton', {name: 'Page', exact: true}),
     pageSize: page.getByRole('spinbutton', {name: 'Per page', exact: true}),
-    searchInTheHeader: page.getByRole('banner').getByRole('combobox', {name: 'Search', exact: true}),
-    pageNumberInThePanel: settingsPanel.getByRole('spinbutton', {name: 'Page', exact: true}),
+    searchInHeader: page.getByRole('banner').getByRole('combobox', {name: 'Search', exact: true}),
+    pageNumberInPanel: settingsPanel.getByRole('spinbutton', {name: 'Page', exact: true}),
     settings: page.getByRole('button', {name: /^Gallery settings/}),
     sheet,
     openSettings: async (): Promise<void> => {
@@ -72,7 +72,7 @@ export const galleryPage = (page: Page) => {
       if (await choice.isVisible()) await choice.selectOption(name);
       else await page.getByRole('navigation', {name: 'museums'}).getByRole('link', {name, exact: true}).click();
     },
-    leavesTheSettings: async (): Promise<void> => {
+    leavesSettings: async (): Promise<void> => {
       if (await sheet.isVisible()) await page.touchscreen.tap(10, 10);
     },
     openSettingsByKeyboard: async (): Promise<void> => {
@@ -80,11 +80,11 @@ export const galleryPage = (page: Page) => {
       await page.getByRole('button', {name: /^Gallery settings/}).press('Enter');
       await searchField.waitFor();
     },
-    isAboveThePager: async (part: Locator): Promise<boolean> => {
+    isAbovePager: async (part: Locator): Promise<boolean> => {
       const {y, height} = await boxOf(part);
       return y + height <= (await boxOf(page.getByRole('contentinfo'))).y;
     },
-    isClearOfTheBars: async (part: Locator): Promise<boolean> => {
+    isClearOfBars: async (part: Locator): Promise<boolean> => {
       const {y, height} = await boxOf(part);
       const bars = [page.getByRole('contentinfo'), page.getByRole('region', {name: 'pages and feedback', exact: true})];
       const tops = await Promise.all(bars.map(async bar => (await boxOf(bar)).y));
@@ -108,12 +108,12 @@ export const galleryPage = (page: Page) => {
       }
       return missing;
     },
-    answerEveryWallFromTheRecording: async (): Promise<void> => {
+    answerEveryWallFromRecording: async (): Promise<void> => {
       const {contentType, body} = wallRecording();
-      await page.route(anyWallOfTheVictoriaAndAlbert, route => route.fulfill({contentType, body}));
+      await page.route(anyWallOfVictoriaAndAlbert, route => route.fulfill({contentType, body}));
     },
-    hangsASundayInTheArtInstitute: async (): Promise<void> => {
-      await page.route(anyWallOfTheArtInstitute, route => route.fulfill({
+    hangsGrandeJatteInArtInstitute: async (): Promise<void> => {
+      await page.route(anyWallOfArtInstitute, route => route.fulfill({
         json: {pagination: {total: 1, limit: 8, total_pages: 1}, data: [artInstitutePainting.record]}
       }));
       await page.route(artInstitutePainting.pictures, route => route.fulfill({
@@ -123,7 +123,7 @@ export const galleryPage = (page: Page) => {
     namesEachWorkForWhatWasAsked: async (): Promise<void> => {
       const wallRecorded = wallRecording();
       const pieceRecorded = pieceRecording();
-      await page.route(anyWallOfTheVictoriaAndAlbert, route => {
+      await page.route(anyWallOfVictoriaAndAlbert, route => {
         const asked = new URL(route.request().url()).searchParams;
         const words = maybe(asked.get('q')).orElse('everything');
         const pageAsked = maybe(asked.get('page')).orElse('1');
@@ -137,7 +137,7 @@ export const galleryPage = (page: Page) => {
           }))
         }});
       });
-      await page.route(anyPieceOfTheVictoriaAndAlbert, route => {
+      await page.route(anyPieceOfVictoriaAndAlbert, route => {
         const id = decodeURIComponent(maybe(new URL(route.request().url()).pathname.split('/').pop()).orElse(''));
         const [place, pageAsked, ...words] = id.split('-').reverse();
         const {record} = pieceAnswer.forceDecode(JSON.parse(pieceRecorded.body));
@@ -149,9 +149,9 @@ export const galleryPage = (page: Page) => {
     titleEveryUntitledWork: async (title: string): Promise<void> => {
       const {contentType, body} = wallRecording();
       const titled = body.replaceAll('"_primaryTitle":""', `"_primaryTitle":"${title}"`);
-      await page.route(anyWallOfTheVictoriaAndAlbert, route => route.fulfill({contentType, body: titled}));
+      await page.route(anyWallOfVictoriaAndAlbert, route => route.fulfill({contentType, body: titled}));
     },
-    holdTheScriptsStillToLoad: async (): Promise<() => void> => {
+    holdScriptsStillToLoad: async (): Promise<() => void> => {
       const {promise: released, resolve: release} = Promise.withResolvers<void>();
       await page.route('**/assets/*.js', async route => {
         await released;

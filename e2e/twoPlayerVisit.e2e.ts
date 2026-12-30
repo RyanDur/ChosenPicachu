@@ -8,7 +8,7 @@ test('two players play a game of chess on one screen, leave it, and come back to
   await site.hydrated();
 
   await test.step('choose Games from the site’s pages', async () => {
-    await site.bringsUpThePages();
+    await site.bringsUpPages();
     await site.railLink('Games').click();
 
     await expect(page).toHaveURL(/\/games\//);
@@ -16,10 +16,10 @@ test('two players play a game of chess on one screen, leave it, and come back to
   });
 
   await test.step('give each other ten minutes, and start as soon as it is typed', async () => {
-    await chessDashboard.opensTheClockSetting(page);
+    await chessDashboard.opensClockSetting(page);
     await chessDashboard.startingTime(page).fill('10');
-    await chessDashboard.closesTheClock(page);
-    await chessDashboard.startsAGame(page);
+    await chessDashboard.closesClock(page);
+    await chessDashboard.startsGame(page);
 
     await expect(chessGame.clock(page, 'White’s clock')).toHaveText('10:00');
     await expect(chessGame.clock(page, 'Black’s clock')).toHaveText('10:00');
@@ -44,21 +44,21 @@ test('two players play a game of chess on one screen, leave it, and come back to
   });
 
   await test.step('leave for the dashboard from the Game menu', async () => {
-    await chessGame.returnsToTheDashboard(page);
+    await chessGame.returnsToDashboard(page);
 
     await expect(chessDashboard.playHeading(page)).toBeFocused();
     await expect(chessDashboard.keptGames(page)).toHaveCount(1);
   });
 
   await test.step('go on with it for three more moves, and White resigns', async () => {
-    await chessDashboard.goesOnWithTheKeptGame(page);
+    await chessDashboard.goesOnWithKeptGame(page);
     await expect(chessGame.piece(page, 'e4, white pawn')).toBeVisible();
     await chessGame.blackAnswers(page);
     await chessGame.presses(page, 'g1', 'f3', 'b8', 'c6');
     await expect(chessGame.piece(page, 'c6, black knight')).toBeVisible();
     await chessGame.whiteResigns(page);
 
-    await expect(chessGame.saysOnTheMovesCard(page, 'White resigned. Black wins.')).toBeVisible();
+    await expect(chessGame.saysOnMovesCard(page, 'White resigned. Black wins.')).toBeVisible();
   });
 
   await test.step('go back one move', async () => {
@@ -87,7 +87,7 @@ test('two players play a game of chess on one screen, leave it, and come back to
   });
 
   await test.step('return to the dashboard, which says how it ended', async () => {
-    await chessGame.returnsToTheDashboard(page);
+    await chessGame.returnsToDashboard(page);
 
     await expect(chessDashboard.keptGames(page)).toContainText(['White resigned. Black wins.']);
   });

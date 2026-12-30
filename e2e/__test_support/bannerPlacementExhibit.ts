@@ -13,30 +13,30 @@ export const bannerPlacementExhibit = (page: Page) => {
   const places = exhibit.getByRole('group', {name: 'It lands', exact: true});
   const dismissOf = (words: string): Locator => exhibit.getByRole('button', {name: `dismiss ${words}`, exact: true});
   const directions = exhibit.getByRole('group', {name: 'A new banner goes', exact: true});
-  const toTheRight = directions.getByRole('button', {name: 'to the right', exact: true});
+  const toRightButton = directions.getByRole('button', {name: 'to the right', exact: true});
   const news = exhibit.getByRole('paragraph').filter({hasText: /^(Saved|Copied|Sent|Synced)\./});
   return {
     banner,
     news,
-    toTheRight,
+    toRightButton,
     lists: exhibit.getByRole('list'),
-    eachBelowTheOneBefore: async (): Promise<boolean> => {
+    eachBelowPrevious: async (): Promise<boolean> => {
       const shown = await boxesOf(news);
       return shown.length > 1 && shown.slice(1).every(({y}, index) => y >= shown[index].y + shown[index].height);
     },
-    eachRightOfTheOneBefore: async (): Promise<boolean> => {
+    eachRightOfPrevious: async (): Promise<boolean> => {
       const shown = await boxesOf(news);
       return shown.length > 1 && shown.slice(1).every(({x}, index) => x >= shown[index].x + shown[index].width);
     },
     goes: (named: string): Promise<void> => directions.getByRole('button', {name: named, exact: true}).click(),
-    dismissesThe: (words: string): Promise<void> => dismissOf(words).click(),
+    dismissesBanner: (words: string): Promise<void> => dismissOf(words).click(),
     dismissOf,
-    wheelsThePageDown: async (): Promise<void> => {
-      await browserWindow.pointsInsideTheEdgeOf(page, exhibit);
+    wheelsPageDown: async (): Promise<void> => {
+      await browserWindow.pointsInsideEdgeOf(page, exhibit);
       await wheel.documentDown(page, 500);
-      await browserWindow.pointsInsideTheEdgeOf(page, exhibit);
+      await browserWindow.pointsInsideEdgeOf(page, exhibit);
       await wheel.documentDown(page, 500);
-      await browserWindow.pointsInsideTheEdgeOf(page, exhibit);
+      await browserWindow.pointsInsideEdgeOf(page, exhibit);
       await wheel.documentDown(page, 500);
     },
     tabsOnFromSave: async (): Promise<void> => {
@@ -48,9 +48,9 @@ export const bannerPlacementExhibit = (page: Page) => {
       await exhibit.scrollIntoViewIfNeeded();
       await save.click();
     },
-    pressesTheLittlePage: (): Promise<void> =>
+    pressesLittlePage: (): Promise<void> =>
       exhibit.getByRole('region', {name: 'The banner’s little page', exact: true}).click({position: {x: 4, y: 4}}),
-    pressesToTheRightThroughTheGapBetweenTheFirstTwoBanners: async (): Promise<void> => {
+    pressesToRightThroughBannerGap: async (): Promise<void> => {
       await news.nth(1).waitFor();
       const [first, second] = await boxesOf(news);
       const gap = {
@@ -59,19 +59,19 @@ export const bannerPlacementExhibit = (page: Page) => {
         width: Math.min(first.x + first.width, second.x + second.width) - Math.max(first.x, second.x),
         height: second.y - (first.y + first.height)
       };
-      const middleOfTheGap = gap.y + gap.height / 2;
+      const gapMiddle = gap.y + gap.height / 2;
       await wheel.away(page, {
-        points: () => browserWindow.pointsInsideTheEdgeOf(page, exhibit),
+        points: () => browserWindow.pointsInsideEdgeOf(page, exhibit),
         stillToScroll: async () => {
-          const {y, height} = await boxOf(toTheRight);
-          return y + height / 2 - middleOfTheGap;
+          const {y, height} = await boxOf(toRightButton);
+          return y + height / 2 - gapMiddle;
         }
       });
-      const {x, y} = drawingOverlap.middleOf([gap, await boxOf(toTheRight)]);
+      const {x, y} = drawingOverlap.middleOf([gap, await boxOf(toRightButton)]);
       await page.mouse.click(x, y);
     },
     dismisses: (): Promise<void> => dismissOf('Saved.').click(),
     landsAt: (named: string): Promise<void> => places.getByRole('button', {name: named, exact: true}).click(),
-    placeInTheWindow: () => browserWindow.placeOf(page, banner)
+    placeInWindow: () => browserWindow.placeOf(page, banner)
   };
 };

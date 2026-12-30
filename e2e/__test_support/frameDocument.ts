@@ -12,7 +12,7 @@ export const frameDocument = (frame: Locator) => ({
     element.addEventListener('load', () => loaded(), {once: true});
     element.contentWindow.location.reload();
   })),
-  reloadUntilItHasThePagesChoices: async (): Promise<void> => {
+  reloadUntilChoicesArrive: async (): Promise<void> => {
     const givingUp = Promise.withResolvers<void>();
     const patience = setTimeout(() =>
       givingUp.reject(new Error('the reloaded frame never said it had the page’s choices')), arrivalPatience);
