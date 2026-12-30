@@ -2,9 +2,9 @@ import {not} from '@ryandur/sand';
 import {useDecodedSearchParams} from '@navigation/searchParams';
 import {bounded} from '@navigation/searchParams/bounded';
 import {
-  Drawing, handDrawnLine, CandlesDrawing, handDrawnCandles, handDrawnPressure, PressureDrawing, handDrawnPie, PieDrawing,
-  MadeUpBucket, madeUpBuckets
-} from './drawings';
+  Drawing, handDrawnLine, CandlesDrawing, handDrawnCandles, handDrawnPressure, PressureDrawing, handDrawnPie,
+  PieDrawing, MadeUpBucket, madeUpBuckets
+} from '../drawings';
 
 type Buckets = {
   buckets: readonly MadeUpBucket[];
