@@ -7,7 +7,7 @@ import {columnSort} from '../ordering';
 
 export const useColumnSort = () => {
   const {[columnSort.name]: written, keep} = useDecodedSearchParams({[columnSort.name]: columnSort.decoder});
-  const ordering = useMemo(() => maybe(written).mBind(columnSort.sortIn), [written]);
+  const ordering = useMemo(() => maybe(written).mBind(columnSort.of), [written]);
   const kept = useCallback((chosen: Maybe<Sort>, options: {state?: unknown} = {}) => {
     if (chosen.map(columnSort.writtenFrom).orElse('') === ordering.map(columnSort.writtenFrom).orElse('')) return;
     chosen.either(

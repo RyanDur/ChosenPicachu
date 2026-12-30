@@ -7,7 +7,7 @@ const measures: readonly string[] = cells.numberNames;
 
 const name = 'demos-ordered';
 
-const sortIn = (written: string): Maybe<Sort> => {
+const of = (written: string): Maybe<Sort> => {
   const [column, chosen, ...beyond] = written.split(',');
   return sorting.choiceOf(chosen).mBind(sorting.directionOf)
     .mBind(direction => maybe(measures.includes(column) && not(beyond.length) ? {column, direction} : undefined));
@@ -18,9 +18,9 @@ const refused = (written: string): never => {
 };
 
 const decoder: schema.Decoder<string> = schema.string.andThen(written =>
-  sortIn(written).either(() => written, () => refused(written)));
+  of(written).either(() => written, () => refused(written)));
 
-const readFrom = (search: string): Maybe<Sort> => maybe(new URLSearchParams(search).get(name)).mBind(sortIn);
+const readFrom = (search: string): Maybe<Sort> => maybe(new URLSearchParams(search).get(name)).mBind(of);
 
 const writtenFrom = ({column, direction}: Sort): string => `${column},${direction}`;
 
@@ -29,4 +29,4 @@ const given = (ordering: Maybe<Sort>, showing?: Sort): Maybe<ArrangementAction> 
   () => maybe(showing).map(({column}) => arrangements.sorted({column, direction: nothing()}))
 );
 
-export const columnSort = {name, decoder, sortIn, readFrom, writtenFrom, given};
+export const columnSort = {name, decoder, of, readFrom, writtenFrom, given};
