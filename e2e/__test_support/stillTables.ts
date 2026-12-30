@@ -68,6 +68,7 @@ const stillTableOf = ({page, world, holder, shown}: Parts) => {
 };
 
 export const stillTables = {
+  marketHourCells: ['2', '1', '1', '0.35', '$50,001.71', '+$1.00'],
   react: (page: Page) => stillTableOf({page, world: 'react', holder: page, shown: tableIn(page)}),
   vanilla: (page: Page) => {
     const still = stillTableOf({page, world: 'vanilla', holder: page.getByTitle(frameTitle).contentFrame(),

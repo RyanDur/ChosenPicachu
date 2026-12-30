@@ -16,6 +16,7 @@ export {usersPage, type Person} from './usersPage';
 export {axeViolations} from './axeViolations';
 export {devices} from './devices';
 export {scrolling} from './scrolling';
+export {clickInPlace} from './clickInPlace';
 export {paintWait} from './paintWait';
 export {reading} from './reading';
 export {focusRing} from './focusRing';

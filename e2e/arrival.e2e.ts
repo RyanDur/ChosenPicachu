@@ -1,6 +1,6 @@
 import {type Locator, type Page, expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {demosPage, hydration, scrolling, siteFrame, tablesDemo, wheel, zIndexTab} from './__test_support';
+import {demosPage, hydration, scrolling, siteFrame, tablesDemo, wheel, zIndexTab, clickInPlace} from './__test_support';
 
 const backAndForwardReturnTheReader = async (
   page: Page, otherTab: string, arrivedOnTheOtherTab: Locator
@@ -10,7 +10,7 @@ const backAndForwardReturnTheReader = async (
   await expect(page).toHaveURL(/\/demos\/tables\/the-slices\/#the-slices-heading$/);
   await expect(theSlices).toBeInViewport();
   const atTheTutorial = await scrolling.documentAtRest(page);
-  await scrolling.clickWhereItIs(page, demosPage(page).tab(otherTab));
+  await clickInPlace(page, demosPage(page).tab(otherTab));
   await expect(arrivedOnTheOtherTab).toBeAttached();
   const onTheOtherTab = await scrolling.documentAtRest(page);
 
@@ -60,7 +60,7 @@ test('Back into a page that had to load again returns the reader to where they w
   await siteFrame(page).hydrated();
   const onTheRecord = await wheel.documentDown(page, 3000);
   expect(onTheRecord).toBeGreaterThan(300);
-  await scrolling.clickWhereItIs(page, siteFrame(page).railLink('Practice'));
+  await clickInPlace(page, siteFrame(page).railLink('Practice'));
   await expect(page).toHaveURL(/practice\//);
   await page.goto('demos/tables/');
   await siteFrame(page).hydrated();
@@ -165,7 +165,7 @@ test('a link pressed before a reloaded page has loaded opens the next page at it
   await page.reload({waitUntil: 'commit'});
   await siteFrame(page).hydrated();
 
-  await scrolling.clickWhereItIs(page, siteFrame(page).railLink('Practice'));
+  await clickInPlace(page, siteFrame(page).railLink('Practice'));
   await expect(page).toHaveURL(/practice\//);
   pageLoads();
   await page.waitForLoadState('load');
@@ -179,7 +179,7 @@ test('Back to a page left before it had loaded returns the reader to where they 
   await siteFrame(page).hydrated();
   const where = await wheel.documentDown(page, 3000);
   expect(where).toBeGreaterThan(300);
-  await scrolling.clickWhereItIs(page, siteFrame(page).railLink('Practice'));
+  await clickInPlace(page, siteFrame(page).railLink('Practice'));
   await expect(page).toHaveURL(/practice\//);
 
   await page.goBack({waitUntil: 'commit'});

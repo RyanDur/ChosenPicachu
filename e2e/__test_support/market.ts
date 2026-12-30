@@ -38,9 +38,7 @@ export const market = (page: Page) => ({
       }
     };
   },
-  heldThisHour: (count: number) => page.getByText(`${count} trades in the last hour`, {exact: true}).first(),
   refuses: async (): Promise<void> => {
     await page.route(history, route => route.fulfill({status: 500, json: []}));
-  },
-  thisHour: ['2', '1', '1', '0.35', '$50,001.71', '+$1.00']
+  }
 });

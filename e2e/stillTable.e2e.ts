@@ -69,7 +69,7 @@ for (const [world, build] of [['react', 'React'], ['vanilla', 'Vanilla']] as con
     await market(page).answers();
     await page.goto(`demos/tables/the-still-table/?demos-world=${world}&demos-widths=sized`);
     await siteFrame(page).hydrated();
-    await expect(still.thisHour).toHaveText(market(page).thisHour);
+    await expect(still.thisHour).toHaveText(stillTables.marketHourCells);
 
     await test.step('columns sized by what is in them move with the numbers', async () => {
       await still.showOtherNumbers();

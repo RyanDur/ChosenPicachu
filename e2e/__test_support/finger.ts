@@ -1,8 +1,6 @@
-import {maybe, not} from '@ryandur/sand';
 import type {Locator, Page} from '@playwright/test';
 import {boxOf} from './box';
 import {dragReadings} from './dragReadings';
-import {assertionPatience} from './patience';
 import {paintWait} from './paintWait';
 
 const fingerReach = 44;
@@ -22,19 +20,4 @@ const wordsOf = (control: Locator): Locator => control.getByText(/\S/).first();
 
 const tapTheWordsOf = (page: Page, control: Locator): Promise<void> => tap(page, wordsOf(control));
 
-const showsAParagraphOrAList = (fold: Locator): Promise<boolean> =>
-  fold.getByRole('paragraph').or(fold.getByRole('list')).first().waitFor({timeout: assertionPatience})
-    .then(() => true, () => false);
-
-const foldsLeftShut = async (page: Page, folds: Locator[]): Promise<string[]> => {
-  const shut: string[] = [];
-  for (const fold of folds) {
-    await tapTheWordsOf(page, fold);
-    if (not(await showsAParagraphOrAList(fold))) {
-      shut.push(maybe(await wordsOf(fold).textContent()).orElse(''));
-    }
-  }
-  return shut;
-};
-
-export const finger = {miss, tap, tapTheWordsOf, foldsLeftShut};
+export const finger = {miss, tap, wordsOf, tapTheWordsOf};

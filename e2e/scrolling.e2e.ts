@@ -3,7 +3,7 @@ import {test} from './__test_support/journey';
 import {assertionPatience} from './__test_support/patience';
 import {
   boxOf, chessDashboard, demosPage, siteFeedback, friendsTab, paintWait, practicePage, recordPage, scrolling,
-  siteFrame, standInFriends, standInLichess, wheel, zIndexTab
+  siteFrame, standInFriends, standInLichess, wheel, zIndexTab, clickInPlace
 } from './__test_support';
 
 const topOf = async (part: Locator): Promise<number> => (await boxOf(part)).y;
@@ -48,7 +48,7 @@ test.describe('a keyboard and a mouse', {tag: '@desktop'}, () => {
     const tabs = demosPage(page).tabs;
     const where = await topOf(tabs);
 
-    await scrolling.clickWhereItIs(page, demosPage(page).tab('Z-index'));
+    await clickInPlace(page, demosPage(page).tab('Z-index'));
 
     await expect(zIndexTab(page).partLink('Why Third is on top')).toBeAttached();
     await paintWait.twoFrames(page);
@@ -62,7 +62,7 @@ test.describe('a keyboard and a mouse', {tag: '@desktop'}, () => {
     await expect.poll(() => scrolling.documentY(page)).toBeGreaterThan(0);
     const where = await scrolling.documentAtRest(page);
 
-    await scrolling.clickWhereItIs(page, practicePage(page).tab('Behavior'));
+    await clickInPlace(page, practicePage(page).tab('Behavior'));
 
     await expect(practicePage(page).title('Behavior')).toBeAttached();
     expect(await scrolling.documentAtRest(page)).toBe(where);
@@ -76,7 +76,7 @@ test.describe('a keyboard and a mouse', {tag: '@desktop'}, () => {
     await held.hover();
     const before = await scrolling.documentY(page);
     expect(await wheel.documentDown(page, 200)).toBeGreaterThan(before);
-    await scrolling.clickWhereItIs(page, siteFeedback(page).open);
+    await clickInPlace(page, siteFeedback(page).open);
     await expect(siteFeedback(page).dialog).toBeVisible();
     const where = await scrolling.documentY(page);
 
@@ -98,7 +98,7 @@ test('a chess player signed in, in a window too short for either tab, keeps thei
   expect(downFriends).toBeGreaterThan(0);
 
   await test.step('from Friends to Games', async () => {
-    await scrolling.clickWhereItIs(page, friendsTab.tab(page, 'Games'));
+    await clickInPlace(page, friendsTab.tab(page, 'Games'));
     await expect(chessDashboard.newGame(page)).toBeAttached();
     expect(await scrolling.documentAtRest(page)).toBe(downFriends);
   });
@@ -106,7 +106,7 @@ test('a chess player signed in, in a window too short for either tab, keeps thei
   await test.step('from Games back to Friends', async () => {
     const downGames = await wheel.documentDown(page, 50);
     expect(downGames).toBeGreaterThan(downFriends);
-    await scrolling.clickWhereItIs(page, friendsTab.tab(page, 'Friends'));
+    await clickInPlace(page, friendsTab.tab(page, 'Friends'));
     await expect(friendsTab.list(page)).toBeAttached();
     expect(await scrolling.documentAtRest(page)).toBe(downGames);
   });
