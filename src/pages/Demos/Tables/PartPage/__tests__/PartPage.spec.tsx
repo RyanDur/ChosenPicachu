@@ -503,7 +503,7 @@ describe('the tables tab’s parts, each on its own page', () => {
         ['Tables/frame/useReaderChoices.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/frame/useReaderChoices.ts'],
         ['Tables/builds/TableBuild.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/builds/TableBuild.css'],
         ['Tables/TableRoom.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/TableRoom.css'],
-        ['StillTable/StillTableSizing.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/builds/StillTable/StillTableSizing.css'],
+        ['Tables/StillTableSizing.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/StillTableSizing.css'],
         ['styles/surface.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/styles/surface.css']
       ]);
     });
@@ -549,7 +549,7 @@ describe('the tables tab’s parts, each on its own page', () => {
         ['StillTable/tableSnapshotContext.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/builds/StillTable/tableSnapshotContext.ts'],
         ['Tables/builds/TableBuild.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/builds/TableBuild.css'],
         ['Tables/TableRoom.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/TableRoom.css'],
-        ['StillTable/StillTableSizing.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/builds/StillTable/StillTableSizing.css'],
+        ['Tables/StillTableSizing.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/StillTableSizing.css'],
         ['styles/surface.css', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/styles/surface.css']
       ]);
     });

@@ -10,6 +10,7 @@ const inTheCheckout = path => join(process.cwd(), path);
 const withIndex = inTheCheckout('src/banners/Probe.ts');
 const inNoDirectory = inTheCheckout('src/components/NoSuchDirectory/Probe.ts');
 const home = inTheCheckout('src/pages/Home/Probe.tsx');
+const backend = inTheCheckout('backend/users/Probe.ts');
 
 const tester = new RuleTester({languageOptions: {
   parser,
@@ -29,12 +30,26 @@ tester.run('one-export', structure.rules['one-export'], {
 
 tester.run('through-index', structure.rules['through-index'], {
   valid: [
+    {name: 'should accept a dynamic import of a path worked out as the code runs', code: 'const opened = path => import(path);', filename: home},
     {name: 'should accept an import of the directory', code: "import {bannerChange} from '@banners';", filename: home},
     {name: 'should accept an import of a directory inside another', code: "import {Banners} from '@banners/Banners';", filename: home},
     {name: 'should accept an import of a file from inside its own directory', code: "import {sideParam} from './params';", filename: withIndex},
-    {name: 'should accept an import of a file named as read directly', code: "import {modifierKeys} from '@components/modifierKeys';", filename: home}
+    {name: 'should accept an import of a file named as read directly', code: "import {modifierKeys} from '@components/modifierKeys';", filename: home},
+    {name: 'should accept a style sheet in the component’s own directory', code: "import './Banners.css';", filename: inTheCheckout('src/banners/Banners/Banners.tsx')},
+    {name: 'should accept a style sheet in a directory above the component', code: "import '../Accordions.css';", filename: inTheCheckout('src/pages/Demos/Accordions/platformPart/Probe.tsx')},
+    {name: 'should accept a style sheet from elsewhere read as text for a listing', code: "import sheet from '@components/Menu/Menu.css?sample';", filename: home},
+    {name: 'should accept a backend’s import of a file named as read directly', code: "import {fibs} from '@components/fibs';", filename: backend},
+    {name: 'should accept a backend’s import of the file it alone reads directly', code: "import {Person} from '@components/roster/profile';", filename: backend},
+    {name: 'should accept a backend’s import of a file beside it', code: "import {respond} from './respond';", filename: backend}
   ],
   invalid: [
+    {name: 'should refuse a style sheet from a directory that doesn’t hold the component', code: "import '@components/Menu/Menu.css';", filename: home, errors: [{message: /^@components\/Menu\/Menu\.css is in src\/components\/Menu, which doesn’t hold this file/}]},
+    {name: 'should refuse a style sheet from a directory below the component’s', code: "import './PileExhibit/PileExhibit.css';", filename: inTheCheckout('src/pages/Demos/ZIndex/Probe.tsx'), errors: 1},
+    {name: 'should refuse a backend’s import past a directory’s index', code: "import {ids} from '@components/ids';", filename: backend, errors: [{message: /^@components\/ids is inside src\/components;/}]},
+    {name: 'should refuse a page’s import of the file only the backend reads directly', code: "import {Person} from '@components/roster/profile';", filename: home, errors: 1},
+    {name: 'should refuse a re-export of a file inside another directory', code: "export {ids} from '@components/ids';", filename: home, errors: 1},
+    {name: 'should refuse a re-export of everything in a file inside another directory', code: "export * from '@components/ids';", filename: home, errors: 1},
+    {name: 'should refuse a dynamic import of a file inside another directory', code: "const ids = import('@components/ids');", filename: home, errors: 1},
     {name: 'should refuse an import past another directory\'s index', code: "import {bannerNews} from '@banners/bannerNews';", filename: home, errors: 1},
     {name: 'should refuse an import of a file beside one named as read directly', code: "import {ids} from '@components/ids';", filename: home, errors: 1}
   ]
