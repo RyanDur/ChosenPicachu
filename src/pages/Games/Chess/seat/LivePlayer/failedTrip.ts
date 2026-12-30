@@ -1,6 +1,6 @@
 import {Maybe, nothing, some} from '@ryandur/sand';
 import {unions} from '@components/unions';
-import type {TripFailure, SignInFailure, ApprovalFailure} from '@components/lichess';
+import type {TripFailure, SignInFailure, ApprovalFailure} from '@components/lichess/signIn';
 import {approvalFailureText} from '../approvalFailureText';
 import {signInKeepFailureText} from '../signInKeepFailureText';
 

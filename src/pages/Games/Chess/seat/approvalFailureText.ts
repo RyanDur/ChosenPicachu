@@ -1,5 +1,4 @@
-import type {ApprovalFailure} from '@components/lichess';
-import type {DepartureFailure} from '@components/lichess/signIn';
+import type {ApprovalFailure, DepartureFailure} from '@components/lichess/signIn';
 
 export const approvalFailureText: Record<Exclude<ApprovalFailure, 'declined' | 'signedOutMeanwhile'> | DepartureFailure, string> = {
   silent: 'Lichess did not answer, so it has not approved this yet. Try again in a minute.',

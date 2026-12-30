@@ -1,10 +1,9 @@
 export {account} from './account';
-export type {AccountFailure, SignIn} from './account';
 export {heldSignIn} from './heldSignIn';
 export type {SignInState} from './heldSignIn';
-export {keptSignIn} from './keptSignIn';
 export type {KeptSignIn} from './keptSignIn';
 export {permissions} from './permissions';
 export type {Permission} from './permissions';
-export {roundTrip} from './roundTrip';
-export type {TripAnswer, DepartureFailure} from './roundTrip';
+export type {DepartureFailure} from './roundTrip';
+export {signInReturn} from './signInReturn';
+export type {ApprovalFailure, SignInFailure, SignInReturn, TripFailure} from './signInReturn';
