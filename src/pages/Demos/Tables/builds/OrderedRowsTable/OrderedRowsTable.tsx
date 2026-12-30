@@ -5,10 +5,10 @@ import {DragSortableProvider, useArrangedTable} from '@components/DragSortableTa
 import {tableReports, tableReads} from '@components/DragSortableTable/model';
 import {cells, marketReads} from '@components/market';
 import {useMarketRead} from '@components/market/Trading';
-import {DirectionWord} from '../../DirectionWord';
+import {DirectionWord} from '../DirectionWord';
 import {useColumnsKept, useOrderingKept, useRowsKept} from '../../keptArrangement';
 import '../still-table.css';
-import '../../ticking.css';
+import '../Ticking.css';
 
 export const OrderedRowsTable: FC<PropsWithChildren> = ({children}) => {
   const orderingKept = useOrderingKept();

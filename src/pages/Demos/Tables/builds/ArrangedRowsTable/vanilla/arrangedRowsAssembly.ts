@@ -1,7 +1,7 @@
 import rowGripCss from '@components/DragSortableTable/RowHeader/RowGrip/RowGrip.css?frame';
 import {FeedSettings} from '@components/market';
 import stillCss from '../../still-table.css?frame';
-import tickingCss from '../../../ticking.css?frame';
+import tickingCss from '../../Ticking.css?frame';
 import arrangedRowsJs from './arrangedRows.main.ts?frame';
 import arrangedRowsHtml from './arranged-rows-table.html?raw';
 import {FrameStyleSheet, siteStyleSheets} from '../../../frame/siteStyleSheets';
@@ -14,7 +14,7 @@ const sheets: readonly FrameStyleSheet[] = [
   ...movableTableStyleSheets,
   {name: 'RowGrip.css', css: rowGripCss},
   {name: 'still-table.css', css: stillCss},
-  {name: 'ticking.css', css: tickingCss}
+  {name: 'Ticking.css', css: tickingCss}
 ];
 
 export const arrangedRowsAssembly = {

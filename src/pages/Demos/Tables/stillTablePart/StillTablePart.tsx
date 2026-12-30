@@ -36,7 +36,7 @@ import choicesAppliedMessagePath from '../readerChoices/choicesAppliedMessage.ts
 import storePath from '@components/store/store.ts?path';
 import marketRefusalPath from '../builds/marketRefusal.ts?path';
 import readerSettingsPath from '../../readerSettings/readerSettings.ts?path';
-import tableSizingCssPath from '../still-table-sizing.css?path';
+import tableSizingCssPath from '../builds/StillTable/StillTableSizing.css?path';
 import stillTableBuildPath from '../StillTableBuild/StillTableBuild.tsx?path';
 import columnWidthsChoicePath from '../ColumnWidthsChoice.tsx?path';
 import numbersChoicePath from '../NumbersChoice.tsx?path';
@@ -61,7 +61,7 @@ import './StillTableChoices.css';
 import {ColumnWidthsNote} from '../ColumnWidthsNote';
 import {WorldDial} from '../WorldDial';
 import {tableParts, tableTutorials} from '../partPages';
-import '../still-table-sizing.css';
+import '../builds/StillTable/StillTableSizing.css';
 
 const livePart = tableParts.told('the-live-table-and-the-store').ordinal;
 
