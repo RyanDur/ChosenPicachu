@@ -1,12 +1,12 @@
 import * as schema from 'schemawax';
 import {maybe, Maybe} from '@ryandur/sand';
-import {NumbersShown, readerSettings, Widths} from '../../readerSettings';
+import {NumberSet, readerSettings, Widths} from '../../readerSettings';
 import {columnOrder} from '../columnOrder';
 import {rowOrder} from '../rowOrder';
 
 export type ReaderChoices = {
   readonly widths: Widths;
-  readonly numbers: NumbersShown;
+  readonly numbers: NumberSet;
   readonly columns?: string;
   readonly rows?: string;
   readonly ordered?: string;

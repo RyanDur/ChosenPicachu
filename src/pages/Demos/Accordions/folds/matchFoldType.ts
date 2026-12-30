@@ -1,4 +1,4 @@
 import {matchOn} from '@ryandur/sand';
-import {inOrder} from '../../readerSettings';
+import {settingValues} from '../../readerSettings';
 
-export const matchFoldType = matchOn([...inOrder.foldTypes]);
+export const matchFoldType = matchOn([...settingValues.foldTypes]);

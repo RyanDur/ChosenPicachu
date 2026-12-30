@@ -1,24 +1,24 @@
 import {useDecodedSearchParams} from '@navigation/searchParams';
 import {Placement, unplaced} from '@banners';
 import {
-  Address, ChecksWritten, Connection, FoldMotion, FoldType, ParentPosition, PartsShown, Past,
-  Position, readerSettings, RequestWritten, Widths, NumbersShown, World, Worn
+  Address, CheckWay, Connection, FoldMotion, FoldType, ParentPosition, PartsVisibility, Past,
+  Position, readerSettings, RequestWay, Widths, NumberSet, World, ContextTrigger
 } from './readerSettings';
 
 export type Settings = Placement & {
   world: World;
   foldType: FoldType;
   foldMotion: FoldMotion;
-  wears: Worn;
-  parts: PartsShown;
+  wears: ContextTrigger;
+  parts: PartsVisibility;
   chosenPosition: Position;
   chosenParentPosition: ParentPosition;
   connection: Connection;
-  checksWritten: ChecksWritten;
+  checkWay: CheckWay;
   past: Past;
-  requestWritten: RequestWritten;
+  requestWay: RequestWay;
   widths: Widths;
-  numbers: NumbersShown;
+  numbers: NumberSet;
 };
 
 export type Controls = Settings & {change: (next: Partial<Settings>) => void};
@@ -52,16 +52,16 @@ const settingsFrom = (address: Address): Settings => ({
   chosenPosition: address['demos-second-position'],
   chosenParentPosition: address['demos-parent-position'],
   connection: address['demos-connection'],
-  checksWritten: address['demos-checks'],
+  checkWay: address['demos-checks'],
   past: address['demos-past'],
-  requestWritten: address['demos-request'],
+  requestWay: address['demos-request'],
   widths: address['demos-widths'],
   numbers: address['demos-numbers']
 });
 
-type EveryNameOf<T> = {[K in keyof T]: T[K] | undefined};
+type WrittenAddress = {[K in keyof Address]: Address[K] | undefined};
 
-const addressFrom = (settings: Partial<Settings>): EveryNameOf<Address> => ({
+const addressFrom = (settings: Partial<Settings>): WrittenAddress => ({
   'demos-world': settings.world,
   'demos-fold-type': settings.foldType,
   'demos-fold-motion': settings.foldMotion,
@@ -72,9 +72,9 @@ const addressFrom = (settings: Partial<Settings>): EveryNameOf<Address> => ({
   'demos-second-position': settings.chosenPosition,
   'demos-parent-position': settings.chosenParentPosition,
   'demos-connection': settings.connection,
-  'demos-checks': settings.checksWritten,
+  'demos-checks': settings.checkWay,
   'demos-past': settings.past,
-  'demos-request': settings.requestWritten,
+  'demos-request': settings.requestWay,
   'demos-widths': settings.widths,
   'demos-numbers': settings.numbers
 });

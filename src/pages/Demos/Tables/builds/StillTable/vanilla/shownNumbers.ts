@@ -1,7 +1,7 @@
 import {Maybe, maybe} from '@ryandur/sand';
 import {actions, reducers} from '@components/store';
 import {Measures} from '@components/market/lookbacks';
-import {NumbersShown} from '../../../../readerSettings';
+import {NumberSet} from '../../../../readerSettings';
 import {pressedNumber, PressedNumber} from '../../../pressedNumber';
 import {numberSets} from '../numberSets';
 import {marketSnapshot} from '../snapshot';
@@ -9,7 +9,7 @@ import {TableSnapshot} from '../tableSnapshotContext';
 
 export type ShownNumbers = {
   readonly market: TableSnapshot;
-  readonly numbers: NumbersShown;
+  readonly numbers: NumberSet;
   readonly pressed?: PressedNumber;
 };
 
@@ -17,7 +17,7 @@ export type ShownNumbersAction =
   | {readonly type: 'marketAnswered'; readonly rows: readonly Measures[]}
   | {readonly type: 'marketRefused'}
   | {readonly type: 'marketUnasked'}
-  | {readonly type: 'readerChose'; readonly numbers: NumbersShown}
+  | {readonly type: 'readerChose'; readonly numbers: NumberSet}
   | {readonly type: 'numberPressed'; readonly pressed?: PressedNumber};
 
 const waitingRows = marketSnapshot.waitingRows;

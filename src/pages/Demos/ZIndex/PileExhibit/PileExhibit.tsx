@@ -4,7 +4,7 @@ import {classes} from '@components';
 import {carve, Line, lines, Snippet} from '@components/samples';
 import {Exhibit} from '../../Exhibit';
 import {exhibitSteps} from '../../exhibitSteps';
-import {inOrder, RaisedCard} from '../../readerSettings';
+import {settingValues, RaisedCard} from '../../readerSettings';
 import {Card, CardLines} from './pileOrder';
 import {pileCode} from './pileCode';
 import {PileLines} from './PileLines';
@@ -19,7 +19,7 @@ const steps: Choice<Step>[] = exhibitSteps.numbered([
   {words: 'Block', value: 'block'}, {words: 'Inline', value: 'inline'},
   {words: 'Overlap', value: 'overlap'}, {words: 'Z-index', value: 'z-index'}
 ]);
-const cardsToRaise: Choice<RaisedCard>[] = inOrder.raisedCards.map(value => ({words: names[value], value}));
+const cardsToRaise: Choice<RaisedCard>[] = settingValues.raisedCards.map(value => ({words: names[value], value}));
 
 const stories: Record<Step, string> = {
   block: 'Some boxes go down the page. Each one takes the whole width, so the next one starts below it. We call those blocks.',

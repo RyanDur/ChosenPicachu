@@ -1,21 +1,21 @@
 import * as schema from 'schemawax';
 import type {Entrance, Stack} from '@banners';
-import {inOrder} from './inOrder';
+import {settingValues} from './settingValues';
 
 export type World = 'react' | 'vanilla';
-export type FoldType = typeof inOrder.foldTypes[number];
+export type FoldType = typeof settingValues.foldTypes[number];
 export type FoldMotion = 'reveal' | 'drawer' | 'static';
-export type RaisedCard = typeof inOrder.raisedCards[number];
-export type Worn = typeof inOrder.worn[number];
-export type PartsShown = 'shown' | 'hidden';
+export type RaisedCard = typeof settingValues.raisedCards[number];
+export type ContextTrigger = typeof settingValues.contextTriggers[number];
+export type PartsVisibility = 'shown' | 'hidden';
 export type Connection = 'open' | 'closed';
-export type ChecksWritten = 'maybe' | 'typescript-alone';
+export type CheckWay = 'maybe' | 'typescript-alone';
 export type Past = 'fetched' | 'not-fetched';
-export type RequestWritten = 'async-result' | 'typescript-alone';
+export type RequestWay = 'async-result' | 'typescript-alone';
 export type Widths = 'sized' | 'dealt';
-export type NumbersShown = 'market' | 'set-1' | 'set-2' | 'set-3';
-export type Position = typeof inOrder.positions[number];
-export type ParentPosition = typeof inOrder.parentPositions[number];
+export type NumberSet = 'market' | 'set-1' | 'set-2' | 'set-3';
+export type Position = typeof settingValues.positions[number];
+export type ParentPosition = typeof settingValues.parentPositions[number];
 
 export type Address = {
   'demos-world': World;
@@ -23,28 +23,28 @@ export type Address = {
   'demos-fold-motion': FoldMotion;
   'demos-enter': Entrance;
   'demos-stack': Stack;
-  'demos-wears': Worn;
-  'demos-parts': PartsShown;
+  'demos-wears': ContextTrigger;
+  'demos-parts': PartsVisibility;
   'demos-second-position': Position;
   'demos-parent-position': ParentPosition;
   'demos-connection': Connection;
-  'demos-checks': ChecksWritten;
+  'demos-checks': CheckWay;
   'demos-past': Past;
-  'demos-request': RequestWritten;
+  'demos-request': RequestWay;
   'demos-widths': Widths;
-  'demos-numbers': NumbersShown;
+  'demos-numbers': NumberSet;
 };
 
 const decoders: {[K in keyof Address]: schema.Decoder<Address[K]>} = {
   'demos-world': schema.literalUnion('react', 'vanilla'),
-  'demos-fold-type': schema.literalUnion(...inOrder.foldTypes),
+  'demos-fold-type': schema.literalUnion(...settingValues.foldTypes),
   'demos-fold-motion': schema.literalUnion('reveal', 'drawer', 'static'),
   'demos-enter': schema.literalUnion('above', 'below', 'left', 'right'),
   'demos-stack': schema.literalUnion('down', 'up', 'left', 'right'),
-  'demos-wears': schema.literalUnion(...inOrder.worn),
+  'demos-wears': schema.literalUnion(...settingValues.contextTriggers),
   'demos-parts': schema.literalUnion('shown', 'hidden'),
-  'demos-second-position': schema.literalUnion(...inOrder.positions),
-  'demos-parent-position': schema.literalUnion(...inOrder.parentPositions),
+  'demos-second-position': schema.literalUnion(...settingValues.positions),
+  'demos-parent-position': schema.literalUnion(...settingValues.parentPositions),
   'demos-connection': schema.literalUnion('open', 'closed'),
   'demos-checks': schema.literalUnion('maybe', 'typescript-alone'),
   'demos-past': schema.literalUnion('fetched', 'not-fetched'),

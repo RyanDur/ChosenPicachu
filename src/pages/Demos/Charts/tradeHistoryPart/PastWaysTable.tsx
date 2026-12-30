@@ -1,8 +1,8 @@
 import {FC} from 'react';
-import {RequestWritten} from '../../readerSettings';
+import {RequestWay} from '../../readerSettings';
 import {Way, WaysTable} from '../WaysTable';
 
-const pastWays: readonly Way<RequestWritten>[] = [{
+const pastWays: readonly Way<RequestWay>[] = [{
   written: 'async-result',
   way: 'With AsyncResult',
   gives: 'The request and its four checks read top to bottom as one chain. A failure carries its reason past every ' +
@@ -18,4 +18,4 @@ const pastWays: readonly Way<RequestWritten>[] = [{
 }];
 
 export const PastWaysTable: FC = () =>
-  <WaysTable ways={pastWays} dial="requestWritten"/>;
+  <WaysTable ways={pastWays} dial="requestWay"/>;

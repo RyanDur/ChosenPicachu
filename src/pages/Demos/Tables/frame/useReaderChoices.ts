@@ -1,11 +1,11 @@
 import {useContext, useMemo} from 'react';
 import {Maybe} from '@ryandur/sand';
-import {NumbersShown} from '../../readerSettings';
+import {NumberSet} from '../../readerSettings';
 import {ReaderChoices} from '../readerChoices';
 import {ReaderChoicesContext} from './readerChoicesContext';
 
 type PossibleReaderChoices = {
-  numbersOr: (fallback: NumbersShown) => NumbersShown;
+  numbersOr: (fallback: NumberSet) => NumberSet;
   whenChosen: (tell: (choices: ReaderChoices) => void) => void;
   settledWhen: (doneWaiting: boolean) => boolean;
 };

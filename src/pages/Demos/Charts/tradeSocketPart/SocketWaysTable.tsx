@@ -1,8 +1,8 @@
 import {FC} from 'react';
-import {ChecksWritten} from '../../readerSettings';
+import {CheckWay} from '../../readerSettings';
 import {Way, WaysTable} from '../WaysTable';
 
-const socketWays: readonly Way<ChecksWritten>[] = [{
+const socketWays: readonly Way<CheckWay>[] = [{
   written: 'maybe',
   way: 'With Maybe',
   gives: 'The checks read top to bottom as one chain. The first starts the Maybe, and each check after it reaches the ' +
@@ -19,4 +19,4 @@ const socketWays: readonly Way<ChecksWritten>[] = [{
 }];
 
 export const SocketWaysTable: FC = () =>
-  <WaysTable ways={socketWays} dial="checksWritten"/>;
+  <WaysTable ways={socketWays} dial="checkWay"/>;

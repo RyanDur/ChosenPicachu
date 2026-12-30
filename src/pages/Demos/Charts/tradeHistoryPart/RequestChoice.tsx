@@ -3,7 +3,7 @@ import {PillGlider} from '@components/PillGlider';
 import {useControls} from '../../readerSettings/useControls';
 
 export const RequestChoice: FC = () => {
-  const {requestWritten, change} = useControls();
+  const {requestWay, change} = useControls();
   return <fieldset>
     <legend className="drawn-legend">The request, written</legend>
     <PillGlider name="request-written"
@@ -11,7 +11,7 @@ export const RequestChoice: FC = () => {
         {words: 'with AsyncResult', value: 'async-result'},
         {words: 'with TypeScript alone', value: 'typescript-alone'}
       ]}
-      chosen={requestWritten}
-      onChosen={next => change({requestWritten: next})}/>
+      chosen={requestWay}
+      onChosen={next => change({requestWay: next})}/>
   </fieldset>;
 };

@@ -6,7 +6,7 @@ import '../../LittleWindow.css';
 
 export const FeedLog: FC = () => {
   const [{newestFirst}] = useFeed();
-  const {checksWritten} = useControls();
+  const {checkWay} = useControls();
   const barId = useId();
   return <figure className="little-window outlined-card">
     <figcaption id={barId} className="little-bar captioned-bar">A made-up feed · the
@@ -14,13 +14,13 @@ export const FeedLog: FC = () => {
     <section className="little-view feed-view">
       <ol className="feed-messages" aria-labelledby={barId}>
         {newestFirst.map(message => <li key={message.at} className="feed-message caption">
-          {madeUpFeed.kept(message, checksWritten)
+          {madeUpFeed.kept(message, checkWay)
             ? <code className="monospaced ellipsis">{message.text}</code>
             : <s className="muted-ink ellipsis"><code className="monospaced">{message.text}</code></s>} <span>{
-            madeUpFeed.saidOf(message, checksWritten)}</span>
+            madeUpFeed.saidOf(message, checkWay)}</span>
         </li>)}
       </ol>
-      <p className="caption monospaced">the newest message: {madeUpFeed.newestTraced(newestFirst, checksWritten)}</p>
+      <p className="caption monospaced">the newest message: {madeUpFeed.newestTraced(newestFirst, checkWay)}</p>
     </section>
   </figure>;
 };

@@ -10,7 +10,7 @@ import {useFeed} from './useFeed';
 import '@pages/Demos/LittleButton.css';
 
 export const ConnectionChoice: FC = () => {
-  const {connection, checksWritten, change} = useControls();
+  const {connection, checkWay, change} = useControls();
   const [, dispatch] = useFeed();
   const waiting = not(useHydration());
   return <fieldset className="control-row">
@@ -25,7 +25,7 @@ export const ConnectionChoice: FC = () => {
         chosen={connection}
         onChosen={next => change({connection: next})}/>
     </fieldset>
-    <DemoButton type="button" onClick={() => dispatch(feed.messageBrought({connection, checksWritten}))} disabled={waiting}
+    <DemoButton type="button" onClick={() => dispatch(feed.messageBrought({connection, checkWay}))} disabled={waiting}
       className="little-button button little-pressable attentive smoked-while-disabled">bring the next
       message</DemoButton>
   </fieldset>;

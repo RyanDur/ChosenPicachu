@@ -1,6 +1,6 @@
 export {readerSettings} from './readerSettings';
-export {inOrder} from './inOrder';
+export {settingValues} from './settingValues';
 export type {
-  ChecksWritten, Connection, FoldMotion, FoldType, ParentPosition, Past,
-  Position, RaisedCard, RequestWritten, Widths, NumbersShown, World, Worn
+  CheckWay, Connection, FoldMotion, FoldType, ParentPosition, Past,
+  Position, RaisedCard, RequestWay, Widths, NumberSet, World, ContextTrigger
 } from './readerSettings';

@@ -10,14 +10,14 @@ const languages: readonly Language[] = ['html', 'css', 'script'];
 
 const namesOf: Record<Language, string> = {html: 'HTML', css: 'CSS', script: 'script'};
 
-type Exhibited = PropsWithChildren<{
+type Props = PropsWithChildren<{
   kind?: ExhibitKind;
   name: string;
   heading?: string;
   writtenIn?: readonly Language[];
 }>;
 
-export const Exhibit: FC<Exhibited> = ({
+export const Exhibit: FC<Props> = ({
   kind = 'Exhibit',
   name,
   heading,

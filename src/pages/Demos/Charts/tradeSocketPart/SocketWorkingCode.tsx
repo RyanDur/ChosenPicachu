@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {WorkingCode} from '../../tutorial';
 import {useControls} from '../../readerSettings/useControls';
-import {ChecksWritten} from '../../readerSettings';
+import {CheckWay} from '../../readerSettings';
 import exchangePath from '@components/market/exchange.ts?path';
 import frameBatchPath from '@components/market/frameBatch.ts?path';
 import coinbasePath from '@components/market/coinbase.ts?path';
@@ -10,10 +10,10 @@ import marketSlicePath from '@components/market/marketSlice.ts?path';
 import plainCoinbasePath from '@components/market/plainTypeScript/plainCoinbase.ts?path';
 import tracksPath from '@components/market/plainTypeScript/tracks.ts?path';
 
-const pathsWritten: Record<ChecksWritten, readonly string[]> = {
+const pathsWritten: Record<CheckWay, readonly string[]> = {
   maybe: [coinbasePath, exchangePath, frameBatchPath, liveTradesPath, marketSlicePath],
   'typescript-alone': [coinbasePath, plainCoinbasePath, exchangePath, frameBatchPath, liveTradesPath,
     marketSlicePath, tracksPath]
 };
 
-export const SocketWorkingCode: FC = () => <WorkingCode paths={pathsWritten[useControls().checksWritten]}/>;
+export const SocketWorkingCode: FC = () => <WorkingCode paths={pathsWritten[useControls().checkWay]}/>;

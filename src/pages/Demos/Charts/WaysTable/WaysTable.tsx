@@ -1,14 +1,14 @@
 import {FC} from 'react';
 import {classes} from '@components';
 import {useControls} from '../../readerSettings/useControls';
-import {ChecksWritten, RequestWritten} from '../../readerSettings';
+import {CheckWay, RequestWay} from '../../readerSettings';
 import './WaysTable.css';
 
 export type Way<Written extends string> = {written: Written; way: string; gives: string; expect: string};
 
 type Props =
-  | {ways: readonly Way<ChecksWritten>[]; dial: 'checksWritten'}
-  | {ways: readonly Way<RequestWritten>[]; dial: 'requestWritten'};
+  | {ways: readonly Way<CheckWay>[]; dial: 'checkWay'}
+  | {ways: readonly Way<RequestWay>[]; dial: 'requestWay'};
 
 const heads = {gives: 'What it gives us', expect: 'What to expect from it'};
 

@@ -1,6 +1,6 @@
 import {Maybe, maybe, nothing} from '@ryandur/sand';
 import {actions, reducers} from '@components/store';
-import {ChecksWritten, Connection} from '../../readerSettings';
+import {CheckWay, Connection} from '../../readerSettings';
 import {MadeUpMessage, madeUpFeed} from './madeUpFeed';
 
 type Counts = {
@@ -16,20 +16,20 @@ export type Feed = Counts & {
 };
 
 export type FeedAction =
-  | {type: 'messageArrived'; checksWritten: ChecksWritten}
-  | {type: 'messageBrought'; connection: Connection; checksWritten: ChecksWritten}
+  | {type: 'messageArrived'; checkWay: CheckWay}
+  | {type: 'messageBrought'; connection: Connection; checkWay: CheckWay}
   | {type: 'connectionChanged'; connection: Connection};
 
-type FeedStart = {count: number; checksWritten: ChecksWritten};
+type FeedStart = {count: number; checkWay: CheckWay};
 
 const shownAtOnce = 6;
 
-const arrival = (feed: Feed, checksWritten: ChecksWritten): Feed => {
+const arrival = (feed: Feed, checkWay: CheckWay): Feed => {
   const message = madeUpFeed.messageAt(feed.arrived);
   return {
     ...feed,
     arrived: feed.arrived + 1,
-    kept: madeUpFeed.kept(message, checksWritten) ? feed.kept + 1 : feed.kept,
+    kept: madeUpFeed.kept(message, checkWay) ? feed.kept + 1 : feed.kept,
     newestFirst: [message, ...feed.newestFirst].slice(0, shownAtOnce)
   };
 };
@@ -41,8 +41,8 @@ const heardSilently = (feed: Feed, connection: Connection): Feed => ({...feed, a
 
 const nothingArrived: Feed = {arrived: 0, kept: 0, newestFirst: [], announcement: nothing()};
 
-const startingWith = ({count, checksWritten}: FeedStart): Feed =>
-  [...Array(count).keys()].reduce(feed => arrival(feed, checksWritten), nothingArrived);
+const startingWith = ({count, checkWay}: FeedStart): Feed =>
+  [...Array(count).keys()].reduce(feed => arrival(feed, checkWay), nothingArrived);
 
 const action = actions.creatorsOf<FeedAction>();
 
@@ -51,8 +51,8 @@ const messageBrought = action('messageBrought');
 const connectionChanged = action('connectionChanged');
 
 const reduce = reducers.from<Feed, FeedAction>({
-  messageArrived: (feed, {checksWritten}): Feed => arrival(feed, checksWritten),
-  messageBrought: (feed, {connection, checksWritten}): Feed => announcing(arrival(feed, checksWritten), connection),
+  messageArrived: (feed, {checkWay}): Feed => arrival(feed, checkWay),
+  messageBrought: (feed, {connection, checkWay}): Feed => announcing(arrival(feed, checkWay), connection),
   connectionChanged: (feed, {connection}): Feed => feed.announcement.either(
     lastAnnounced => lastAnnounced.connection === connection ? feed : announcing(feed, connection),
     () => heardSilently(feed, connection)

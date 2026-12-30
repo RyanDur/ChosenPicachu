@@ -10,8 +10,8 @@ import './MinuteBoxes.css';
 
 export const MinuteBoxes: FC = () => {
   const [{arrived}] = useFeed();
-  const {past, requestWritten} = useControls();
-  const {minutes} = pastMinutes.joined(past, requestWritten, arrived);
+  const {past, requestWay} = useControls();
+  const {minutes} = pastMinutes.joined(past, requestWay, arrived);
   const barId = useId();
   return <figure className="little-window outlined-card">
     <figcaption id={barId} className="little-bar captioned-bar">One box for each minute ·

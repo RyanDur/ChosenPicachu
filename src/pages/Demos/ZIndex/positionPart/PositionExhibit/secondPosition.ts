@@ -1,6 +1,6 @@
-import {inOrder, ParentPosition, Position} from '../../../readerSettings';
+import {settingValues, ParentPosition, Position} from '../../../readerSettings';
 
-const all = inOrder.positions;
+const all = settingValues.positions;
 
 export type MeasureOrigin = 'nowhere' | 'own-place' | 'parent' | 'little-page' | 'view' | 'scroll-edge';
 

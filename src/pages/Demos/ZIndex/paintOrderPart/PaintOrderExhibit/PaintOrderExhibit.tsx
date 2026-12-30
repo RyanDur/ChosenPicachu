@@ -2,14 +2,14 @@ import {FC} from 'react';
 import {not} from '@ryandur/sand';
 import {PillGlider} from '@components/PillGlider';
 import {classes, useHydration} from '@components';
-import {inOrder, RaisedCard} from '../../../readerSettings';
+import {settingValues, RaisedCard} from '../../../readerSettings';
 import {Exhibit} from '../../../Exhibit';
 import {usePileCards} from './usePileCards';
 import {useRaisedCard} from './useRaisedCard';
 import './PaintOrderExhibit.css';
 
 const words: Record<RaisedCard, string> = {none: 'None', first: 'First', second: 'Second', third: 'Third'};
-const cardsToRaise = inOrder.raisedCards.map(value => ({words: words[value], value}));
+const cardsToRaise = settingValues.raisedCards.map(value => ({words: words[value], value}));
 
 export const PaintOrderExhibit: FC = () => {
   const {raised, raise} = useRaisedCard();

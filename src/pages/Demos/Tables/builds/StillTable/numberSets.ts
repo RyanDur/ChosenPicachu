@@ -1,8 +1,8 @@
 import {Lookback, Measures, tradeTotals} from '@components/market/lookbacks';
-import {NumbersShown} from '../../../readerSettings';
+import {NumberSet} from '../../../readerSettings';
 import {TableSnapshot} from './tableSnapshotContext';
 
-type FixedSet = Exclude<NumbersShown, 'market'>;
+type FixedSet = Exclude<NumberSet, 'market'>;
 
 type WrittenRow = readonly [trades: string, buys: string, sells: string, volume: string, vwap: string, change: string];
 
@@ -45,21 +45,21 @@ const rowsOf = (set: WrittenSet): readonly Measures[] => tradeTotals.lookbacks.m
   };
 });
 
-const after: Readonly<Record<NumbersShown, FixedSet>> = {
+const after: Readonly<Record<NumberSet, FixedSet>> = {
   market: 'set-1',
   'set-1': 'set-2',
   'set-2': 'set-3',
   'set-3': 'set-1'
 };
 
-const named: Readonly<Record<NumbersShown, string>> = {
+const named: Readonly<Record<NumberSet, string>> = {
   market: 'the market’s numbers',
   'set-1': 'set 1 of 3',
   'set-2': 'set 2 of 3',
   'set-3': 'set 3 of 3'
 };
 
-const shown = (numbers: NumbersShown, market: TableSnapshot): TableSnapshot =>
+const shown = (numbers: NumberSet, market: TableSnapshot): TableSnapshot =>
   numbers === 'market' ? market : {rows: rowsOf(written[numbers]), busy: false, refused: false};
 
 export const numberSets = {after, named, shown};
