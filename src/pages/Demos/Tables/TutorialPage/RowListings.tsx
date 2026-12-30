@@ -52,7 +52,7 @@ const columnPart = tableTutorials.ordinalOf('column');
 const sortMenuPart = tableTutorials.ordinalOf('menu');
 const resizePart = tableTutorials.ordinalOf('resize');
 
-const whyTheGripCarries = 'The button that lifts the row also carries it. If another element took the pointer ' +
+const gripNote = 'The button that lifts the row also carries it. If another element took the pointer ' +
   'partway, Safari would take it from the grip at once, and the row would drop.';
 
 const sharedPieces = <>
@@ -203,7 +203,7 @@ const scriptPieces: Record<World, ReactNode> = {
         the grip walks the row one place. When a move ends in a new place, <code
         className="monospaced">landed</code> hands the page the new order
         through <code className="monospaced">onRowLanded</code>. When the row is let go where it began, <code
-        className="monospaced">carriedHome</code> tells the page that instead. {whyTheGripCarries} The grip’s ref is a
+        className="monospaced">carriedHome</code> tells the page that instead. {gripNote} The grip’s ref is a
         function React calls with the button. It measures the button, so that in <DemoLink to={tableTutorials.addressOf('resize')}>part {resizePart}</DemoLink>, {tableTutorials.nameOf('resize')}, the trader can’t narrow the column past it.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
@@ -237,7 +237,7 @@ const scriptPieces: Record<World, ReactNode> = {
         row’s name from its header cell. <code className="monospaced">gripping</code> gives the grip its listeners: the
         lift on pointerdown, the follow while it is held, and the arrow keys. <code
         className="monospaced">pointerLift.row</code> and <code className="monospaced">arrows.row</code> are the same
-        functions the React build uses, imported from the table’s model. {whyTheGripCarries}</PieceNote>
+        functions the React build uses, imported from the table’s model. {gripNote}</PieceNote>
     </li>
     <li className="piece muted-rule-above">
       <pre className="snippet listing"><code><InkedLines label="TS" lines={[

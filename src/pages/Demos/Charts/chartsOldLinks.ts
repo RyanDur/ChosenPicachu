@@ -8,7 +8,7 @@ const oldDeskName = 'charts';
 
 const deskAtTheTab = (pathname: string, namesAsWritten: ReadonlySet<string>): Maybe<Path> =>
   pathname === chartsBook.address(chartsBook.drawTheChart) && namesAsWritten.has(oldDeskName)
-    ? some({pathname: chartsBook.address(chartsBook.theWorkspace), search: '', hash: ''})
+    ? some({pathname: chartsBook.address(chartsBook.workspace), search: '', hash: ''})
     : nothing();
 
 export const chartsOldLinks: OldLinks = {

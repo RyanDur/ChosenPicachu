@@ -35,9 +35,9 @@ const pastPart = chartsBook.joinThePast;
 
 export const WorkspacePart: FC = () => {
   const deskLink = useDeskLink().whole;
-  return <CurrentPartContext value={chartsBookPlace.partOf(chartsBook.theWorkspace)}><PartSection>
+  return <CurrentPartContext value={chartsBookPlace.partOf(chartsBook.workspace)}><PartSection>
     <PartBody>
-      <PartOpening><p className="paragraph">{chartsBook.overviews[chartsBook.theWorkspace].says}</p></PartOpening>
+      <PartOpening><p className="paragraph">{chartsBook.overviews[chartsBook.workspace].says}</p></PartOpening>
       <section className="part-demo">
         <Exhibit name={deskExhibitWords.name}>
           <p className="paragraph">Each chart answers one question about the same trades. The price line shows where the

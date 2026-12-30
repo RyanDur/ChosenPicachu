@@ -5,13 +5,13 @@ const drawTheChart = 'draw-the-chart' as const;
 const openASocket = 'open-a-socket' as const;
 const joinThePast = 'join-the-past' as const;
 const groupTradesIntoBuckets = 'group-trades-into-buckets' as const;
-const theWorkspace = 'the-workspace' as const;
+const workspace = 'the-workspace' as const;
 
-export type ChartPage = typeof openASocket | typeof joinThePast | typeof groupTradesIntoBuckets | typeof theWorkspace;
+export type ChartPage = typeof openASocket | typeof joinThePast | typeof groupTradesIntoBuckets | typeof workspace;
 
 export type ChartPart = typeof drawTheChart | ChartPage;
 
-const pages: readonly ChartPage[] = [openASocket, joinThePast, groupTradesIntoBuckets, theWorkspace];
+const pages: readonly ChartPage[] = [openASocket, joinThePast, groupTradesIntoBuckets, workspace];
 
 const all: readonly ChartPart[] = [drawTheChart, ...pages];
 
@@ -24,7 +24,7 @@ const names: Record<ChartPart, string> = {
   [openASocket]: 'Open a socket',
   [joinThePast]: 'Join the past to the present',
   [groupTradesIntoBuckets]: 'Group trades into buckets, and let the script set the numbers',
-  [theWorkspace]: 'The workspace'
+  [workspace]: 'The workspace'
 };
 
 const overviews: Record<ChartPart, PartOverview> = {
@@ -39,7 +39,7 @@ const overviews: Record<ChartPart, PartOverview> = {
   [groupTradesIntoBuckets]: {
     says: 'Raw trades arrive too fast to draw. A chart needs one set of numbers for each bucket of time.'
   },
-  [theWorkspace]: {
+  [workspace]: {
     says: 'The trader reads several charts of the same trades together, because each one answers a different '
       + 'question, and comes back to find them as they left them.'
   }
@@ -60,7 +60,7 @@ const addresses: Record<ChartPart, string> = {
   [openASocket]: `${tabAddress}${openASocket}/`,
   [joinThePast]: `${tabAddress}${joinThePast}/`,
   [groupTradesIntoBuckets]: `${tabAddress}${groupTradesIntoBuckets}/`,
-  [theWorkspace]: `${tabAddress}${theWorkspace}/`
+  [workspace]: `${tabAddress}${workspace}/`
 };
 
 const address = (part: ChartPart): string => addresses[part];
@@ -68,6 +68,6 @@ const address = (part: ChartPart): string => addresses[part];
 const shownAt = (pathname: string): Maybe<ChartPage> => maybe(pages.find(page => pathname === address(page)));
 
 export const chartsBook = {
-  drawTheChart, openASocket, joinThePast, groupTradesIntoBuckets, theWorkspace, all, names, overviews, address, shownAt,
+  drawTheChart, openASocket, joinThePast, groupTradesIntoBuckets, workspace, all, names, overviews, address, shownAt,
   previous, next, ordinalOf, numbered
 };

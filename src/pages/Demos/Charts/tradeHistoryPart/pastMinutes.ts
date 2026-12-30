@@ -18,13 +18,13 @@ type JoinedHistory = {
   meetAt: Maybe<number>;
 };
 
-const thePeriod = Period.hour;
-const bucketMilliseconds = periods.bucketMilliseconds[thePeriod];
+const historyPeriod = Period.hour;
+const bucketMilliseconds = periods.bucketMilliseconds[historyPeriod];
 const shown = 7;
 type Prices = Pick<Candle, 'open' | 'high' | 'low' | 'close'>;
 
 const historyRow = (minutesFromTheOpening: number, {open, high, low, close}: Prices): readonly number[] =>
-  [(madeUpFeed.opening + minutesFromTheOpening * bucketMilliseconds) / 1000, low, high, open, close, 1];
+  [(madeUpFeed.openingMilliseconds + minutesFromTheOpening * bucketMilliseconds) / 1000, low, high, open, close, 1];
 
 const madeUpHistory: unknown = [
   historyRow(1, {open: 103, high: 105, low: 101, close: 102}),
@@ -64,7 +64,7 @@ const joined = (past: Past, requestWay: RequestWay, arrived: number): JoinedHist
   const seed = seeds[requestWay][past];
   const liveCandles = liveCandlesFrom(arrived);
   const meetAt = maybe(liveCandles[0]).map(({openedAt}) => openedAt);
-  const kept = joinWith[requestWay](seed, liveCandles, thePeriod).slice(-shown);
+  const kept = joinWith[requestWay](seed, liveCandles, historyPeriod).slice(-shown);
   const drawnAt = (openedAt: number): boolean => kept.some(candle => candle.openedAt === openedAt);
   const dropped = meetAt
     .map(firstLiveOpenedAt => seed.filter(({openedAt}) => openedAt >= firstLiveOpenedAt && drawnAt(openedAt)))

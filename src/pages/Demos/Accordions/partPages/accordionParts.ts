@@ -34,7 +34,7 @@ type AccordionParts = {
   overviewOf: (part: AccordionPart) => PartOverview;
   addressOf: (part: AccordionPart) => string;
   shownAt: (pathname: string) => Maybe<AccordionPart>;
-  whereIs: (heading: BookPart) => Place;
+  placeOf: (heading: BookPart) => Place;
   entryOf: (heading: BookPart) => PartsEntry;
   titleOf: (heading: BookPart) => string;
   numbered: (heading: BookPart) => string;
@@ -60,10 +60,10 @@ const tabAddress = demoTab.address(Tabs.accordions);
 
 const addressOf = (part: AccordionPart): string => `${tabAddress}${part}/`;
 
-const placeOf = (heading: BookPart): number => bookParts.indexOf(heading);
+const indexOf = (heading: BookPart): number => bookParts.indexOf(heading);
 
 const neighborOf = (part: AccordionPart, step: number): Maybe<BookPart> =>
-  maybe(bookParts[placeOf(headedParts[part].heading) + step]);
+  maybe(bookParts[indexOf(headedParts[part].heading) + step]);
 
 const isPart = (name: string): name is AccordionPart => Object.keys(headedParts).includes(name);
 
@@ -72,13 +72,13 @@ const parts = Object.keys(headedParts).filter(isPart);
 const partWith = (heading: BookPart): Maybe<AccordionPart> =>
   maybe(parts.find(part => headedParts[part].heading === heading));
 
-const whereIs = (heading: BookPart): Place =>
+const placeOf = (heading: BookPart): Place =>
   partWith(heading).either(
     part => ({to: addressOf(part)}),
     () => ({to: tabAddress, heading}));
 
 const entryOf = (heading: BookPart): PartsEntry => ({
-  ...whereIs(heading),
+  ...placeOf(heading),
   name: titles[heading],
   ...partWith(heading).either(
     part => ({says: accordionPartListings[part].description, languages: headedParts[part].languages}),
@@ -96,16 +96,16 @@ export const accordionParts: AccordionParts = {
     return {
       heading,
       name: titles[heading],
-      ordinal: placeOf(heading) + 1,
+      ordinal: indexOf(heading) + 1,
       says: accordionPartListings[part].description
     };
   },
   addressOf,
   shownAt: partAt,
-  whereIs,
+  placeOf,
   entryOf,
   titleOf: heading => titles[heading],
-  numbered: heading => `${placeOf(heading) + 1}. ${titles[heading]}`,
+  numbered: heading => `${indexOf(heading) + 1}. ${titles[heading]}`,
   previousOf: part => neighborOf(part, -1),
   nextOf: part => neighborOf(part, 1),
   inTheBook: bookParts.length

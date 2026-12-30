@@ -62,7 +62,7 @@ const announcements: Record<FoldType, string> = {
   exclusive: ' a radio, one of six.'
 };
 
-const theArrowsTurn = [
+const arrowTurnRules = [
   lines.blank,
   ...carve.between(timingCss, '--accordion-arrow-turn-duration:', '--accordion-arrow-turn-duration:'), lines.blank,
   ...lines.fromTheExhibit(carve.unit(accordionsCss, ':is(.reveal, .drawer) &:not(.close) .info-toggle ~ .info-label::after {'))
@@ -196,7 +196,7 @@ export const RememberedFoldPart: FC = () => {
                 ...lines.fromTheExhibit(carve.unit(accordionsCss, '&:not(.close) .info-label {')), lines.blank,
                 ...lines.fromTheExhibit(carve.unit(accordionsCss, '.opening-arrow::after {')), lines.blank,
                 ...lines.fromTheExhibit(carve.unit(accordionsCss, '.info-toggle:checked ~ .info-label::after {')),
-                ...foldMotion === 'static' ? [] : theArrowsTurn
+                ...foldMotion === 'static' ? [] : arrowTurnRules
               ]}/>
               <Snippet label="CSS" lines={carve.unit(surfaceCss, '.corner-after::after {')}/>
               <ChevronDiagram/>
