@@ -12,7 +12,7 @@ export const demosPage = (page: Page) => {
     previousTab: (name: string): Locator => tabs.getByRole('link', {name: `Previous tab: ${name}`}),
     partTitle: (name: string): Locator => page.getByRole('heading', {level: 2, name, exact: true}),
     section,
-    whatTheTabShows: (name: string): Locator => section(name).first(),
+    shownSection: (name: string): Locator => section(name).first(),
     titleOf: (name: string): Locator => page.getByRole('heading', {level: 1, name: `Demos ${name}`, exact: true})
   };
 };

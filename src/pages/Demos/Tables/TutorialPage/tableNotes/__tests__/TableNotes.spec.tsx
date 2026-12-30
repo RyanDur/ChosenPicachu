@@ -15,37 +15,37 @@ const readLine = 'Read at the grab:';
 const vanillaMeasuredLine = 'Measured at the grab:';
 const reportLine = 'The move report, which a screen reader announces:';
 
-const theVanillaColumnPart = async (): Promise<void> => {
+const opensVanillaColumnPart = async (): Promise<void> => {
   render(<TestApp at={demosAt('tables/column', '?demos-world=vanilla')}/>);
   await aggregations.framedBy(movedColumns);
 };
 
-const theColumnPart = async (): Promise<void> => {
+const opensColumnPart = async (): Promise<void> => {
   render(<TestApp at={demosAt('tables/column')}/>);
   await aggregations.framedBy(movedColumns);
 };
 
 describe('what the table tells under it on the part Move a column', () => {
   test('speaks only through the table\'s move report', async () => {
-    await theColumnPart();
+    await opensColumnPart();
 
     expect(aggregations.statusesIn(movedColumns)).toEqual([aggregations.moveReport()]);
   });
 
   test('before any press, holds the columns in their first order', async () => {
-    await theColumnPart();
+    await opensColumnPart();
 
     expect(aggregations.told(movedColumns, arrangementLine)).toBe('lookback, trades, buys, sells, volume, vwap, change');
   });
 
   test('in the vanilla world, holds the columns in their first order before the frame tells', async () => {
-    await theVanillaColumnPart();
+    await opensVanillaColumnPart();
 
     expect(aggregations.told(movedColumns, arrangementLine)).toBe('lookback, trades, buys, sells, volume, vwap, change');
   });
 
   test('in the vanilla world, tells what was measured at a grab on the table that stands in for the frame', async () => {
-    await theVanillaColumnPart();
+    await opensVanillaColumnPart();
 
     await aggregations.mouseButtonOn('trades').press();
 
@@ -53,7 +53,7 @@ describe('what the table tells under it on the part Move a column', () => {
   });
 
   test('in the vanilla world, tells the report of a move on the table that stands in for the frame', async () => {
-    await theVanillaColumnPart();
+    await opensVanillaColumnPart();
 
     await aggregations.moveColumnByKey('trades', '{ArrowRight}');
 
@@ -61,19 +61,19 @@ describe('what the table tells under it on the part Move a column', () => {
   });
 
   test('before any press, has measured nothing', async () => {
-    await theColumnPart();
+    await opensColumnPart();
 
     expect(aggregations.told(movedColumns, readLine)).toBe('nothing yet. Press a header.');
   });
 
   test('before any move, has reported nothing', async () => {
-    await theColumnPart();
+    await opensColumnPart();
 
     expect(aggregations.told(movedColumns, reportLine)).toBe('nothing yet');
   });
 
   test('while a header is held, tells the sizes read at the grab', async () => {
-    await theColumnPart();
+    await opensColumnPart();
 
     await aggregations.mouseButtonOn('trades').press();
 
@@ -81,7 +81,7 @@ describe('what the table tells under it on the part Move a column', () => {
   });
 
   test('once the header is let go, has nothing measured again', async () => {
-    await theColumnPart();
+    await opensColumnPart();
     const mouseButton = aggregations.mouseButtonOn('trades');
     await mouseButton.press();
 
@@ -91,7 +91,7 @@ describe('what the table tells under it on the part Move a column', () => {
   });
 
   test('after a move, holds the columns in their new order', async () => {
-    await theColumnPart();
+    await opensColumnPart();
 
     await aggregations.moveColumnByKey('trades', '{ArrowRight}');
 
@@ -99,7 +99,7 @@ describe('what the table tells under it on the part Move a column', () => {
   });
 
   test('after a move, tells the move report', async () => {
-    await theColumnPart();
+    await opensColumnPart();
 
     await aggregations.moveColumnByKey('trades', '{ArrowRight}');
 
@@ -107,7 +107,7 @@ describe('what the table tells under it on the part Move a column', () => {
   });
 
   test('a new press clears the last move’s report', async () => {
-    await theColumnPart();
+    await opensColumnPart();
     await aggregations.moveColumnByKey('trades', '{ArrowRight}');
 
     await aggregations.mouseButtonOn('buys').press();
@@ -118,33 +118,33 @@ describe('what the table tells under it on the part Move a column', () => {
 
 const handedLine = 'The order the read hands the table:';
 
-const theOrderedPart = async (world = 'react'): Promise<void> => {
+const opensOrderedPart = async (world = 'react'): Promise<void> => {
   render(<TestApp at={demosAt('tables/menu', `?demos-world=${world}`)}/>);
   await aggregations.framedBy(orderedRows);
 };
 
 describe('what the table tells under it on the part Order the rows by a measure', () => {
   test('speaks only through the table\'s move report', async () => {
-    await theOrderedPart();
+    await opensOrderedPart();
 
     expect(aggregations.statusesIn(orderedRows)).toEqual([aggregations.moveReport()]);
   });
 
   test('before any choice, holds the columns and the trader’s rows, ordered by no measure', async () => {
-    await theOrderedPart();
+    await opensOrderedPart();
 
     expect(aggregations.told(orderedRows, arrangementLine)).toMatch(
       /^columns: lookback, trades, buys, sells, volume, vwap, change\. Rows: .+\. Ordered by: no measure\.$/);
   });
 
   test('before any choice, hands the table the trader’s rows', async () => {
-    await theOrderedPart();
+    await opensOrderedPart();
 
     expect(aggregations.told(orderedRows, handedLine)).toBe('this minute, last 5 minutes, last 15 minutes, this hour, session.');
   });
 
   test('once a measure orders the rows, holds that measure and its direction', async () => {
-    await theOrderedPart();
+    await opensOrderedPart();
 
     await aggregations.sort('volume', 'descending');
 
@@ -152,13 +152,13 @@ describe('what the table tells under it on the part Order the rows by a measure'
   });
 
   test('before any press, asks for a grip or a header', async () => {
-    await theOrderedPart();
+    await opensOrderedPart();
 
     expect(aggregations.told(orderedRows, readLine)).toBe('nothing yet. Press a grip or a header.');
   });
 
   test('while a row is held by its grip, tells where the rows start and how tall they are', async () => {
-    await theOrderedPart();
+    await opensOrderedPart();
 
     await aggregations.mouseButtonOnGrip(1).press();
 
@@ -166,45 +166,45 @@ describe('what the table tells under it on the part Order the rows by a measure'
   });
 
   test('in the vanilla world, holds the trader’s rows before the frame tells', async () => {
-    await theOrderedPart('vanilla');
+    await opensOrderedPart('vanilla');
 
     expect(aggregations.told(orderedRows, arrangementLine)).toMatch(/\. Rows: .+\. Ordered by: no measure\.$/);
   });
 });
 
 describe('what the table tells under it on the part Move a row', () => {
-  const theRowPart = async (world: 'react' | 'vanilla' = 'react'): Promise<void> => {
+  const opensRowPart = async (world: 'react' | 'vanilla' = 'react'): Promise<void> => {
     render(<TestApp at={demosAt('tables/row', `?demos-world=${world}`)}/>);
     await aggregations.framedBy(movedRows);
   };
 
   test('speaks only through the table\'s move report', async () => {
-    await theRowPart();
+    await opensRowPart();
 
     expect(aggregations.statusesIn(movedRows)).toEqual([aggregations.moveReport()]);
   });
 
   test('before any move, holds the columns and the rows in their first order', async () => {
-    await theRowPart();
+    await opensRowPart();
 
     expect(aggregations.told(movedRows, arrangementLine)).toBe('columns: lookback, trades, buys, sells, volume, vwap, change. ' +
       'Rows: this minute, last 5 minutes, last 15 minutes, this hour, session.');
   });
 
   test('before any press, asks for a grip or a header', async () => {
-    await theRowPart();
+    await opensRowPart();
 
     expect(aggregations.told(movedRows, readLine)).toBe('nothing yet. Press a grip or a header.');
   });
 
   test('before any move, has reported nothing', async () => {
-    await theRowPart();
+    await opensRowPart();
 
     expect(aggregations.told(movedRows, reportLine)).toBe('nothing yet');
   });
 
   test('while a row is held by its grip, tells where the rows start and how tall they are', async () => {
-    await theRowPart();
+    await opensRowPart();
 
     await aggregations.mouseButtonOnGrip(1).press();
 
@@ -212,7 +212,7 @@ describe('what the table tells under it on the part Move a row', () => {
   });
 
   test('while a header is held, tells where the table starts and how wide its columns are', async () => {
-    await theRowPart();
+    await opensRowPart();
 
     await aggregations.mouseButtonOn('trades').press();
 
@@ -220,7 +220,7 @@ describe('what the table tells under it on the part Move a row', () => {
   });
 
   test('after session is moved to the top, reports where it landed', async () => {
-    await theRowPart();
+    await opensRowPart();
 
     await aggregations.moveRowByKey(5, '{ArrowUp}{ArrowUp}{ArrowUp}{ArrowUp}');
 
@@ -228,7 +228,7 @@ describe('what the table tells under it on the part Move a row', () => {
   });
 
   test('in the vanilla world, reports where a row moved on the table that stands in for the frame', async () => {
-    await theRowPart('vanilla');
+    await opensRowPart('vanilla');
 
     await aggregations.moveRowByKey(5, '{ArrowUp}{ArrowUp}{ArrowUp}{ArrowUp}');
 
@@ -237,25 +237,25 @@ describe('what the table tells under it on the part Move a row', () => {
 });
 
 describe('what the table tells under it on the part Widen a column', () => {
-  const theWidenedPart = async (): Promise<void> => {
+  const opensWidenedPart = async (): Promise<void> => {
     render(<TestApp at={demosAt('tables/resize')}/>);
     await aggregations.framedBy(widenedColumns);
   };
 
   test('speaks only through the table\'s move report', async () => {
-    await theWidenedPart();
+    await opensWidenedPart();
 
     expect(aggregations.statusesIn(widenedColumns)).toEqual([aggregations.moveReport()]);
   });
 
   test('before any press, asks for a header', async () => {
-    await theWidenedPart();
+    await opensWidenedPart();
 
     expect(aggregations.told(widenedColumns, readLine)).toBe('nothing yet. Press a header.');
   });
 
   test('while a row is held by its grip, has measured nothing', async () => {
-    await theWidenedPart();
+    await opensWidenedPart();
 
     await aggregations.mouseButtonOnGrip(1).press();
 
@@ -263,7 +263,7 @@ describe('what the table tells under it on the part Widen a column', () => {
   });
 
   test('while a header is held, tells the sizes read at the grab', async () => {
-    await theWidenedPart();
+    await opensWidenedPart();
 
     await aggregations.mouseButtonOn('trades').press();
 

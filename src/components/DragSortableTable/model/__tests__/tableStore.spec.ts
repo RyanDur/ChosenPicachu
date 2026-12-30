@@ -200,9 +200,9 @@ describe('the arrangement', () => {
   });
 
   test('a foreign action leaves the arrangement as it was', () => {
-    const aBatchOfTrades = {type: 'tradesArrived', trades: []};
+    const tradeBatch = {type: 'tradesArrived', trades: []};
 
-    expect(arrangements.reducer(arranged, aBatchOfTrades)).toBe(arranged);
+    expect(arrangements.reducer(arranged, tradeBatch)).toBe(arranged);
   });
 });
 

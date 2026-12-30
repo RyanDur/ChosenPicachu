@@ -43,7 +43,7 @@ const seatTraded = async (): Promise<Feed> => {
   return feed;
 };
 
-const aCheapTradeArrives = async (feed: Feed): Promise<void> => {
+const broadcastsCheapTrade = async (feed: Feed): Promise<void> => {
   standInFeed.broadcast(feed, [feedFrames.tradeWith({id: 5, price: '10', at: now + 1000})]);
   await tradesInThisMinute('2');
 };
@@ -181,7 +181,7 @@ describe('sort criteria menus', () => {
     await widenedColumnsTable.choose('vwap', 'ascending');
     expect(widenedColumnsTable.lookbackNames()).toEqual(['last 5 minutes', 'this hour', 'session', 'this minute', 'last 15 minutes']);
 
-    await aCheapTradeArrives(feed);
+    await broadcastsCheapTrade(feed);
     expect(widenedColumnsTable.lookbackNames()).toEqual(['this minute', 'last 5 minutes', 'this hour', 'session', 'last 15 minutes']);
   });
 
@@ -264,7 +264,7 @@ describe('sort criteria menus', () => {
     widenedColumnsTable.focusRow('this hour');
     await widenedColumnsTable.press('{ArrowUp}');
 
-    await aCheapTradeArrives(feed);
+    await broadcastsCheapTrade(feed);
 
     expect(widenedColumnsTable.lookbackNames()).toEqual(['last 15 minutes', 'this hour', 'this minute', 'session', 'last 5 minutes']);
   });
@@ -352,7 +352,7 @@ describe('a press of the mouse', () => {
 
     await widenedColumnsTable.pressSortToggle('buys');
 
-    await aCheapTradeArrives(feed);
+    await broadcastsCheapTrade(feed);
     expect(widenedColumnsTable.announced()).toEqual(['trades moved to column 3 of 7']);
   });
 
@@ -363,7 +363,7 @@ describe('a press of the mouse', () => {
 
     await widenedColumnsTable.pressSortChoice('buys', 'descending');
 
-    await aCheapTradeArrives(feed);
+    await broadcastsCheapTrade(feed);
     expect(widenedColumnsTable.announced()).toEqual(['trades moved to column 3 of 7']);
   });
 
@@ -375,7 +375,7 @@ describe('a press of the mouse', () => {
     await widenedColumnsTable.pressHeader('lookback');
     await widenedColumnsTable.pressHeader('change');
 
-    await aCheapTradeArrives(feed);
+    await broadcastsCheapTrade(feed);
     expect(widenedColumnsTable.announced()).toEqual(['trades moved to column 3 of 7']);
   });
 });

@@ -11,7 +11,7 @@ test.describe('a width between a phone\'s and a desk\'s', {tag: '@justPastAPhone
     for (const demo of demos) {
       await test.step(demo, async () => {
         await demosPage(page).tab(demo).click();
-        await expect(demosPage(page).whatTheTabShows(demo)).toBeVisible();
+        await expect(demosPage(page).shownSection(demo)).toBeVisible();
       });
     }
   });

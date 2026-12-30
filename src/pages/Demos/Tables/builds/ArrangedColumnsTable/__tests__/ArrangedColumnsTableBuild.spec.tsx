@@ -36,7 +36,7 @@ describe('the story part 6 builds', () => {
     standInTradeHistory.keepsQuiet();
     render(<TestApp at={columnAddress}/>);
 
-    expect(await partStory.howWeWillKnow()).toEqual([
+    expect(await partStory.completionLines()).toEqual([
       'How we will know it is done',
       'Before we build, we ask the trader how we will know this story is done, and write down a few examples we can '
         + 'check.',
@@ -91,7 +91,7 @@ describe('the story part 6 builds', () => {
     standInTradeHistory.keepsQuiet();
     render(<TestApp at={columnAddress}/>);
 
-    expect(await partStory.whatWePutInFrontOfTheTrader()).toEqual([
+    expect(await partStory.proposalLines()).toEqual([
       'What we put in front of the trader',
       'The live table, with columns they can move. We go through the examples with them. We also ask '
         + 'something the sketch left open: whether their arrangement should still be there the next time they open '

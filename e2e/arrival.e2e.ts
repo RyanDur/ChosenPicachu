@@ -7,10 +7,10 @@ import {
 const backAndForwardReturnTheReader = async (
   page: Page, otherTab: string, arrivedOnTheOtherTab: Locator
 ): Promise<void> => {
-  const theSlices = tablesDemo(page).tutorials.title('Slice the design into stories');
+  const slicesTitle = tablesDemo(page).tutorials.title('Slice the design into stories');
   await page.goto('demos/tables/#station-6');
   await expect(page).toHaveURL(/\/demos\/tables\/the-slices\/#the-slices-heading$/);
-  await expect(theSlices).toBeInViewport();
+  await expect(slicesTitle).toBeInViewport();
   const atTheTutorial = await documentScroll.atRest(page);
   await clickInPlace(page, demosPage(page).tab(otherTab));
   await expect(arrivedOnTheOtherTab).toBeAttached();
@@ -18,7 +18,7 @@ const backAndForwardReturnTheReader = async (
 
   await page.goBack();
 
-  await expect(theSlices).toBeAttached();
+  await expect(slicesTitle).toBeAttached();
   await expect.poll(() => documentScroll.y(page)).toBe(atTheTutorial);
 
   await page.goForward();

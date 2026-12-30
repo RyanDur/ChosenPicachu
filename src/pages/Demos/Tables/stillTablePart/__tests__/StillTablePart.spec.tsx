@@ -14,7 +14,7 @@ import {partStory} from '@pages/Demos/Tables/stories/__test_support';
 import {stillFrame} from '../../builds/StillTable/StillTableBuild/__test_support/stillFrame';
 
 const stillTablePage = demosAt('tables/the-still-table', '?demos-world=react');
-const theCssOf = async (): Promise<HTMLElement> => listings.headed(await tablesTab.region('The table, standing still'),
+const cssListing = async (): Promise<HTMLElement> => listings.headed(await tablesTab.region('The table, standing still'),
   'CSS · under each piece, what it means and when it changes');
 const notesOpening = (listing: HTMLElement): string[] => listings.steps(listing).map(([note]) => note);
 
@@ -89,7 +89,7 @@ describe('the columns’ widths', () => {
     async () => {
       render(<TestApp at={stillTablePage}/>);
 
-      expect(notesOpening(await theCssOf())).toEqual(['This is not the site’s code']);
+      expect(notesOpening(await cssListing())).toEqual(['This is not the site’s code']);
     });
 
   test('should show, dealt by the style sheet, the site’s own CSS', async () => {
@@ -97,7 +97,7 @@ describe('the columns’ widths', () => {
 
     await columnWidthsChoice.choose('dealt by the style sheet');
 
-    expect(notesOpening(await theCssOf())).not.toContain('This is not the site’s code');
+    expect(notesOpening(await cssListing())).not.toContain('This is not the site’s code');
   });
 
   test('should say, dealt by the style sheet, that the columns hold still', async () => {
@@ -181,7 +181,7 @@ describe('the numbers', () => {
 });
 
 describe('the frame in Vanilla', () => {
-  const aFrameToldTheChoices = async () => {
+  const tellsFrameChoices = async () => {
     render(<TestApp at={demosAt('tables/the-still-table', '?demos-world=vanilla&demos-numbers=set-2')}/>);
     const frame = await stillFrame.found();
     expect(frame).toBeInTheDocument();
@@ -189,24 +189,24 @@ describe('the frame in Vanilla', () => {
     await waitFor(() => expect(heard).toHaveLength(1));
   };
 
-  const aFrameToldTheChoicesOnAHeldClock = async () => {
+  const tellsFrameChoicesOnHeldClock = async () => {
     heldClock.hold();
     onTestFinished(() => {
       vi.useRealTimers();
     });
-    return aFrameToldTheChoices();
+    return tellsFrameChoices();
   };
 
   test('should keep the table it drew in place of the frame until the frame says it has applied the reader’s choices',
     async () => {
-      await aFrameToldTheChoices();
+      await tellsFrameChoices();
 
       expect(stillTable.inThePage()).toBeInTheDocument();
     });
 
   test('should show the frame in place of the table it drew a second after it loads, though the frame never says it has applied the reader’s choices',
     async () => {
-      await aFrameToldTheChoicesOnAHeldClock();
+      await tellsFrameChoicesOnHeldClock();
 
       await heldClock.moves(1000);
 
@@ -251,7 +251,7 @@ describe('the story part 4 builds', () => {
     standInTradeHistory.keepsQuiet();
     render(<TestApp at={stillTablePage}/>);
 
-    expect(await partStory.howWeWillKnow()).toEqual([
+    expect(await partStory.completionLines()).toEqual([
       'How we will know it is done',
       'Before we build, we ask the trader how we will know this story is done, and write down a few examples we can '
         + 'check.',
@@ -296,7 +296,7 @@ describe('the story part 4 builds', () => {
     standInTradeHistory.keepsQuiet();
     render(<TestApp at={stillTablePage}/>);
 
-    expect(await partStory.whatWePutInFrontOfTheTrader()).toEqual([
+    expect(await partStory.proposalLines()).toEqual([
       'What we put in front of the trader',
       'A table with their periods and their measures, holding numbers that do not move yet. We go through the '
         + 'examples with them. We also ask two things the sketch chose for them: whether these are the measures '

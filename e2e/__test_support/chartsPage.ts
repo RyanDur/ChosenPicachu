@@ -13,7 +13,7 @@ const tradeFrame = (id: number, price: number, at: number): string => JSON.strin
   time: new Date(at).toISOString()
 });
 
-const aMinuteApartEndingNow = (prices: number[]): string[] =>
+const minutelyFrames = (prices: number[]): string[] =>
   prices.map((price, id) => tradeFrame(id, price, Date.now() - (prices.length - 1 - id) * 60_000));
 
 type Trades = {readonly thenOneAt: (price: number) => Promise<void>};
@@ -24,7 +24,7 @@ const scriptedMarket = async (page: Page, prices: number[]): Promise<Trades> => 
     route.fulfill({json: [], headers: {'access-control-allow-origin': '*'}}));
   await page.routeWebSocket(/ws-feed/, socket => {
     socket.onMessage(() => {
-      aMinuteApartEndingNow(prices).forEach(frame => socket.send(frame));
+      minutelyFrames(prices).forEach(frame => socket.send(frame));
       feedOpened(frame => socket.send(frame));
     });
   });

@@ -36,7 +36,7 @@ export const partStory = {
     ].filter(shown => not(maybe(partHead).map(head => head.contains(shown)).orElse(false))).sort(readingOrder.compare);
     return maybe(computeAccessibleName(first), name => not(empty(name))).orElse(textOf(first));
   },
-  howWeWillKnow: async (): Promise<string[]> => {
+  completionLines: async (): Promise<string[]> => {
     const section = await screen.findByRole('region', {name: 'How we will know it is done'});
     const examples = within(section).getByRole('list');
     return [...linesIn(section).filter(line => not(examples.contains(line))), examples]
@@ -64,7 +64,7 @@ export const partStory = {
       .map(section => computeAccessibleName(section))
       .orElse('nothing before the part’s foot');
   },
-  whatWePutInFrontOfTheTrader: async (): Promise<string[]> =>
+  proposalLines: async (): Promise<string[]> =>
     linesOf(await screen.findByRole('region', {name: 'What we put in front of the trader'})),
   inOrderAround: async (exhibit: string, story: string): Promise<string[]> =>
     [

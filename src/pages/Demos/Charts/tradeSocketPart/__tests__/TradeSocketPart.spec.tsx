@@ -142,7 +142,7 @@ describe('what a screen reader hears', () => {
   test('nothing of how many messages we keep', async () => {
     render(<TestApp at={socketPage}/>);
 
-    expect(await tradeSocketPart.howManyWeKeep()).not.toHaveRole('status');
+    expect(await tradeSocketPart.keptLimit()).not.toHaveRole('status');
   });
 
   test('nothing of what the drawing stands in for', async () => {
