@@ -364,7 +364,7 @@ export const playerSession = (
     }).orElse(why);
   };
 
-  const forTheSignIn = (lichess: string, signIn: SignIn): Result.Async<SignIn, SignInFailure> => {
+  const checksSignIn = (lichess: string, signIn: SignIn): Result.Async<SignIn, SignInFailure> => {
     readAgain();
     const signedOutMeanwhile = (): Result.Async<SignIn, SignInFailure> => {
       account.signOut(lichess, [signIn.token]);
@@ -378,7 +378,7 @@ export const playerSession = (
     });
   };
 
-  const forTheApproval = (lichess: string, signIn: SignIn): Result.Async<SignIn, ApprovalFailure> => {
+  const checksApproval = (lichess: string, signIn: SignIn): Result.Async<SignIn, ApprovalFailure> => {
     readAgain();
     const refused = (why: ApprovalFailure): Result.Async<SignIn, ApprovalFailure> => {
       account.signOut(lichess, [signIn.token]);
@@ -454,9 +454,9 @@ export const playerSession = (
         player.dispatch(signInChange.answered({search}));
         const fromThisTab = maybe(answer.from).map((): boolean => true).orElse(false);
         const signIn = answer.wasSignedIn
-          ? answered(answer, lichess, forTheApproval).or(why => asyncFailure<TripFailure, SignIn>(
+          ? answered(answer, lichess, checksApproval).or(why => asyncFailure<TripFailure, SignIn>(
             fromThisTab ? {type: 'approval', why} : {type: 'notFromThisTab', why}))
-          : answered(answer, lichess, forTheSignIn).or(why => asyncFailure<TripFailure, SignIn>(
+          : answered(answer, lichess, checksSignIn).or(why => asyncFailure<TripFailure, SignIn>(
             fromThisTab ? {type: 'signIn', why} : {type: 'notFromThisTab', why}));
         return {from: answer.from, signIn};
       }),

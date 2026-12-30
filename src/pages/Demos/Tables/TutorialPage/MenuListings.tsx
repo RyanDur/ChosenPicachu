@@ -175,7 +175,7 @@ const scriptPieces: Record<World, ReactNode> = {
       <pre className="snippet listing"><code><InkedLines label="TS" lines={[
         ...carve.unit(frameMenusSource, 'const choose = ('), lines.blank,
         ...carve.unit(frameMenusSource, 'const choosing = ('), lines.blank,
-        ...carve.unit(frameMenusSource, 'const keepingTheColumnStill = ('), lines.blank,
+        ...carve.unit(frameMenusSource, 'const keepsColumnStill = ('), lines.blank,
         ...carve.unit(frameMenusSource, 'const wire = (')
       ]}/></code></pre>
       <PieceNote when={'wire runs once for each menu, when the page’s script starts. choose runs each time the trader ' +
@@ -184,7 +184,7 @@ const scriptPieces: Record<World, ReactNode> = {
         value, turns it into a choice, and <code className="monospaced">choose</code> sends <code
           className="monospaced">sorted</code> from the table element, a custom event like part {rowPart}’s <code
           className="monospaced">row-moved</code>, then records the choice in the table’s own store for the report. The
-        header is also what the trader drags, so <code className="monospaced">keepingTheColumnStill</code> stops <code
+        header is also what the trader drags, so <code className="monospaced">keepsColumnStill</code> stops <code
           className="monospaced">pointerdown</code> on the menu and its button from reaching it. The menu needs no
         listener to open, or to close on a press elsewhere or the Escape key: the browser does that. A frame can’t hear
         Back and Forward, since they move the page and not the frame. So the page tells the frame, and <code
@@ -208,7 +208,7 @@ const scriptPieces: Record<World, ReactNode> = {
         way, on that header and takes it off the others.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(framedOrderingSource, 'const sharedWithThePage')}/></code></pre>
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(framedOrderingSource, 'const connectsToPage')}/></code></pre>
       <PieceNote when={'Runs when the page sends its choices or the reader goes Back or Forward, each time the trader ' +
         'chooses, and when a row is carried back to where it began.'}>The frame’s half. When the page sends an ordering,
         the frame orders the rows by it. When the trader chooses, the frame tells the page, and the page writes the

@@ -67,7 +67,7 @@ export const TopLayerStory: FC = () => <Story titleId="news-top-story"
       <StepCode>
         <Snippet label="TS" lines={[
           ...carve.unit(providerSource, 'export const BannerNewsProvider'), lines.blank,
-          ...carve.unit(bannersSource, 'const raisedOverThePage'), lines.blank,
+          ...carve.unit(bannersSource, 'const raisesOverPage'), lines.blank,
           ...carve.between(bannersSource, 'return has(banners)', "className={classes.of('banners unfilled top center'")
         ]}/>
       </StepCode>

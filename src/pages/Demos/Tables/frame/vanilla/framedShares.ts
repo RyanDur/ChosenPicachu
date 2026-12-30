@@ -2,7 +2,7 @@ import {tableEvents} from './tableBehavior';
 import {chosenShares, columnShares, columnsResizedMessage, sharesForgottenMessage} from '../../columnShares';
 import {framesPage} from './framesPage';
 
-const sharedWithThePage = (framed: Window, table: HTMLTableElement): void => {
+const connectsToPage = (framed: Window, table: HTMLTableElement): void => {
   framed.addEventListener('message', heard => {
     if (framesPage.sent(framed, heard)) {
       columnShares.givenFrom(chosenShares.heard(heard.data)).map(given => tableEvents.tell(table, 'shares-given', given));
@@ -15,4 +15,4 @@ const sharedWithThePage = (framed: Window, table: HTMLTableElement): void => {
     framed.parent.postMessage(columnsResizedMessage.telling(columnShares.writtenFrom(shares)), framed.origin));
 };
 
-export const framedShares = {sharedWithThePage};
+export const framedShares = {connectsToPage};

@@ -35,7 +35,7 @@ const stacked = (pending: readonly Closer[], glyph: string): Maybe<readonly Clos
   return pending[pending.length - 1] === glyph ? some(pending.slice(0, -1)) : nothing();
 };
 
-const halfAStatement = (line: string): boolean => line.split('')
+const isHalfStatement = (line: string): boolean => line.split('')
   .reduce<Maybe<readonly Closer[]>>((pending, glyph) => pending.mBind(open => stacked(open, glyph)), some([]))
   .either(pending => has(pending) && not(opensABlock(line, pending)), () => true);
 
@@ -78,7 +78,7 @@ const between = (sample: Sample, from: string, to: string): Line[] => {
   const start = source.lastIndexOf('\n', first) + 1;
   const close = source.indexOf('\n', last);
   const lines = source.slice(start, close < 0 ? source.length : close).split('\n');
-  if (lines.length === 1 && halfAStatement(lines[0])) {
+  if (lines.length === 1 && isHalfStatement(lines[0])) {
     throw new Error(`the one line at "${from}" is half a statement; carve its whole statement`);
   }
   return dedented(lines, sample, lineAt(source, start));

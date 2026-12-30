@@ -362,7 +362,7 @@ const scriptPieces: Record<World, ReactNode> = {
     </li>
     <li className="piece muted-rule-above">
       <pre className="snippet listing"><code><InkedLines label="TS" lines={[
-        ...carve.unit(framedSharesSource, 'const sharedWithThePage = '), lines.blank,
+        ...carve.unit(framedSharesSource, 'const connectsToPage = '), lines.blank,
         ...carve.unit(stateSource, 'const resized = '), lines.blank,
         ...carve.between(dragSortableSource, 'hand.subscribe((previous, current) =>\n    tableState.resized',
           'hand.dispatch(tableActions.widthsForgotten()));'), lines.blank,

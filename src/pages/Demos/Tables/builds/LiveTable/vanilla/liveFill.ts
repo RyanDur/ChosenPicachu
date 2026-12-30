@@ -14,13 +14,13 @@ const write = (table: HTMLTableElement, rows: readonly Measures[]): void =>
 const tellThePage = (state: MarketState): void =>
   window.parent.postMessage(tradesHeldMessage.telling(tradesFacts.of(state)), window.origin);
 
-const toldThePage = (previous: MarketState, state: MarketState): void => {
+const tellPageIfChanged = (previous: MarketState, state: MarketState): void => {
   if (not(tradesFacts.alike(tradesFacts.of(previous), tradesFacts.of(state)))) tellThePage(state);
 };
 
 const fromItsPage = ({source, origin}: MessageEvent): boolean => source === window.parent && origin === window.origin;
 
-const answeredThePage = (market: MarketStore) => (heard: MessageEvent): void => {
+const answersPage = (market: MarketStore) => (heard: MessageEvent): void => {
   if (fromItsPage(heard) && tradesAskedMessage.heard(heard.data)) tellThePage(market.state);
 };
 
@@ -30,14 +30,14 @@ const tableIn = (document: Document): Maybe<HTMLTableElement> =>
 const fill = (table: HTMLTableElement, status: Element, environment: FeedSettings): void => {
   const market = marketStore(exchange(environment, window, () => undefined));
   market.subscribe(previous => {
-    toldThePage(previous, market.state);
+    tellPageIfChanged(previous, market.state);
     const trouble = marketTrouble.said(market.state);
     if (status.textContent !== trouble) status.textContent = trouble;
     if (marketReads.historyStatus(market.state) === 'waiting') return;
     write(table, marketReads.lookbackRows(market.state));
     table.setAttribute('aria-busy', 'false');
   });
-  window.addEventListener('message', answeredThePage(market));
+  window.addEventListener('message', answersPage(market));
   market.dispatch(marketActions.feedRequested());
 };
 

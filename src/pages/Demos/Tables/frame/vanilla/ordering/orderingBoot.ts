@@ -25,12 +25,12 @@ const fed = (table: HTMLTableElement): void => {
   market.subscribe(previous => reconcile(marketReads.columns(previous)));
   reconcile([]);
   market.dispatch(marketActions.feedRequested());
-  framedColumns.sharedWithThePage(window, table, market);
-  framedRowOrder.sharedWithThePage(window, table, market);
-  framedRows.sharedWithThePage(window, market);
-  framedOrdering.sharedWithThePage(window, table, market);
-  framedShares.sharedWithThePage(window, table);
-  framedMenus.sharedWithThePage(window, table);
+  framedColumns.connectsToPage(window, table, market);
+  framedRowOrder.connectsToPage(window, table, market);
+  framedRows.connectsToPage(window, market);
+  framedOrdering.connectsToPage(window, table, market);
+  framedShares.connectsToPage(window, table);
+  framedMenus.connectsToPage(window, table);
 };
 
 export const orderingBoot = {

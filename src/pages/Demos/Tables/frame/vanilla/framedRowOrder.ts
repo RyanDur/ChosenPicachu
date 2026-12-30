@@ -3,7 +3,7 @@ import {MarketStore} from '@components/market';
 import {chosenRows, rowOrder, rowsMovedMessage} from '../../rowOrder';
 import {framesPage} from './framesPage';
 
-const sharedWithThePage = (framed: Window, table: HTMLTableElement, market: MarketStore): void => {
+const connectsToPage = (framed: Window, table: HTMLTableElement, market: MarketStore): void => {
   table.addEventListener('row-landed', () => {
     const rows = rowOrder.writtenFrom(market.state.arrangement.rows);
     framed.parent.postMessage(rowsMovedMessage.telling(rows), framed.origin);
@@ -16,4 +16,4 @@ const sharedWithThePage = (framed: Window, table: HTMLTableElement, market: Mark
   });
 };
 
-export const framedRowOrder = {sharedWithThePage};
+export const framedRowOrder = {connectsToPage};

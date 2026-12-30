@@ -6,7 +6,7 @@ import {Banner, bannerChange} from '../bannerChange';
 import {has, maybe} from '@ryandur/sand';
 import './Banners.css';
 
-const raisedOverThePage = (banner: HTMLElement | null) => {
+const raisesOverPage = (banner: HTMLElement | null) => {
   maybe(banner).map(panel => panel.showPopover());
 };
 
@@ -23,7 +23,7 @@ export const Banners: FC = () => {
   };
 
   return has(banners) &&
-    <section id="banners" role="alert" popover="manual" ref={raisedOverThePage}
+    <section id="banners" role="alert" popover="manual" ref={raisesOverPage}
       className={classes.of('banners unfilled top center', `from-${enter}`, `stack-${stack}`)}>
       <ul className="troubles">
         {banners.map(banner =>

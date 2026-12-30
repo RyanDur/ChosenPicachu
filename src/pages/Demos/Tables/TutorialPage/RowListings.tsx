@@ -267,7 +267,7 @@ const scriptPieces: Record<World, ReactNode> = {
         is rewritten to its new place, such as “move row 2”, and only when it differs.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(framedRowOrderSource, 'const sharedWithThePage')}/></code></pre>
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(framedRowOrderSource, 'const connectsToPage')}/></code></pre>
       <PieceNote when="Runs when the page sends its choices, and each time a move lands.">The frame’s half. When the
         page sends its choices, the frame puts the rows in the order they carry. When a move lands, the frame tells the
         page the new order, and the page writes it into the address.</PieceNote>

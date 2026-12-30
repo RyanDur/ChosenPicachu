@@ -4,7 +4,7 @@ import {choicesAppliedMessage} from '../../readerChoices';
 import {chosenColumns, columnOrder, columnsMovedMessage} from '../../columnOrder';
 import {framesPage} from './framesPage';
 
-const sharedWithThePage = (framed: Window, table: HTMLTableElement, market: MarketStore): void => {
+const connectsToPage = (framed: Window, table: HTMLTableElement, market: MarketStore): void => {
   framed.addEventListener('message', heard => {
     if (framesPage.sent(framed, heard)) {
       chosenColumns.heard(heard.data).map(columns => {
@@ -19,4 +19,4 @@ const sharedWithThePage = (framed: Window, table: HTMLTableElement, market: Mark
   });
 };
 
-export const framedColumns = {sharedWithThePage};
+export const framedColumns = {connectsToPage};

@@ -12,7 +12,7 @@ export const FrameNumberNote: FC = () => {
   const {pressed, addressedNumber, press} = usePressedNumber();
   const {load} = facts;
 
-  const pressedInTheFrame = useEffectEvent((number: PressedNumber): void => {
+  const takesFramePress = useEffectEvent((number: PressedNumber): void => {
     dispatch(frameFactsChange.numberHeld({held: number}));
     press(number);
   });
@@ -20,7 +20,7 @@ export const FrameNumberNote: FC = () => {
   useEffect(() => maybe(load).map(({framed}) => {
     const hearing = ({source, origin, data}: MessageEvent): void => {
       if (source === framed && origin === page.origin) {
-        numberPressedMessage.heard(data).map(pressed => pressed.map(pressedInTheFrame));
+        numberPressedMessage.heard(data).map(pressed => pressed.map(takesFramePress));
         numberSaidMessage.heard(data)
           .map(said => dispatch(frameFactsChange.numberSaid({said: said.orElse(undefined)})));
       }

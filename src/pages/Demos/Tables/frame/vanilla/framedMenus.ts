@@ -1,7 +1,7 @@
 import {historyTraversedMessage} from '../historyTraversedMessage';
 import {framesPage} from './framesPage';
 
-const sharedWithThePage = (framed: Window, table: HTMLTableElement): void => {
+const connectsToPage = (framed: Window, table: HTMLTableElement): void => {
   framed.addEventListener('message', heard => {
     if (framesPage.sent(framed, heard) && historyTraversedMessage.heard(heard.data)) {
       [...table.querySelectorAll('[data-sort-menu]:popover-open')]
@@ -11,4 +11,4 @@ const sharedWithThePage = (framed: Window, table: HTMLTableElement): void => {
   });
 };
 
-export const framedMenus = {sharedWithThePage};
+export const framedMenus = {connectsToPage};

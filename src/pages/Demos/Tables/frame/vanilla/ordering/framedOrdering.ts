@@ -6,7 +6,7 @@ import {framesPage} from '../framesPage';
 import {columnSort, columnSortMessage} from '../../../ordering';
 import {rowOrder, rowsMovedMessage} from '../../../rowOrder';
 
-const sharedWithThePage = (framed: Window, table: HTMLTableElement, market: MarketStore): void => {
+const connectsToPage = (framed: Window, table: HTMLTableElement, market: MarketStore): void => {
   const given = (ordering: Maybe<Sort>): void => {
     columnSort.given(ordering, market.state.arrangement.sort).map(asked => market.dispatch(asked));
   };
@@ -29,4 +29,4 @@ const sharedWithThePage = (framed: Window, table: HTMLTableElement, market: Mark
   });
 };
 
-export const framedOrdering = {sharedWithThePage};
+export const framedOrdering = {connectsToPage};
