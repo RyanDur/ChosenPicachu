@@ -2,7 +2,7 @@ import {asyncFailure, Maybe, Result} from '@ryandur/sand';
 import * as schema from 'schemawax';
 import {decoded, http, jsonText} from '@transport';
 import {bearing} from '../bearing';
-import {GameRequest} from '../onlineGame';
+import {GameRequest} from '../playerRequest';
 import {patience} from '../requestQueue';
 import {ReadFailure, readFailure} from '../readFailure';
 

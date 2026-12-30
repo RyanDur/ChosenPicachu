@@ -5,7 +5,7 @@ import {Move, Side} from '@components/chess';
 import {Clock} from '@components/chess/clock';
 import {bearing} from './bearing';
 import {lichessClock} from './clocks';
-import {PlayerRequest} from './playerRequest';
+import {GameRequest, PlayerRequest} from './playerRequest';
 import {patience, Asker} from './requestQueue';
 import {uciMoves} from './uciMoves';
 
@@ -14,8 +14,6 @@ type ComputerGameRequest = PlayerRequest & {
   readonly side: Side;
   readonly clock?: Clock;
 };
-
-export type GameRequest = PlayerRequest & {readonly id: string};
 
 type MoveRequest = GameRequest & {readonly move: Move};
 

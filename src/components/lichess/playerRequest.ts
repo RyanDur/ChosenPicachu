@@ -5,3 +5,5 @@ export type PlayerRequest = {
   readonly lichess: string;
   readonly token: string;
 };
+
+export type GameRequest = PlayerRequest & {readonly id: string};
