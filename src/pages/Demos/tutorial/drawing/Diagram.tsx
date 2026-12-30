@@ -1,6 +1,6 @@
 import {FC, PropsWithChildren} from 'react';
 import '../Figure.css';
-import '../../Diagram.css';
+import './Diagram.css';
 
 export const Diagram: FC<PropsWithChildren<{lead: string; says: string; height: number}>> =
   ({lead, says, height, children}) =>
