@@ -21,7 +21,7 @@ type ChatLineRequest = GameRequest & {readonly words: string};
 
 type QueuedGameRequest = Omit<GameRequest, 'lichessRequests'> & {readonly ask: Asker};
 
-type PostOptions = {readonly fields?: Record<string, string>; readonly waits?: number};
+type PostOptions = {readonly fields?: Record<string, string>; readonly waitMilliseconds?: number};
 
 export type StartedGame = {readonly id: string; readonly side: Side};
 
@@ -61,12 +61,12 @@ const actionFailures: Partial<Record<HTTPError, GameActionFailure>> = {
 
 const tellsTheGame = (
   {ask, lichess, token, id}: QueuedGameRequest, what: string,
-  {fields = {}, waits = requestTimeouts.stayingMilliseconds}: PostOptions = {}
+  {fields = {}, waitMilliseconds = requestTimeouts.stayingMilliseconds}: PostOptions = {}
 ): Result.Async<void, GameActionFailure> =>
   ask(() => http.postForm<unknown>(
     `${lichess}/api/board/game/${id}/${what}`,
     fields,
-    {headers: tokenHeader.with(token), signal: requestTimeouts.after(waits)}
+    {headers: tokenHeader.with(token), signal: requestTimeouts.after(waitMilliseconds)}
   ))
     .map((): void => undefined)
     .or(error => asyncFailure(maybe(actionFailures[error]).orElse('silent')));
@@ -85,7 +85,7 @@ const declinesADraw = (game: GameRequest): Result.Async<void, GameActionFailure>
 
 const say = ({words, lichessRequests, ...game}: ChatLineRequest): Result.Async<void, GameActionFailure> => tellsTheGame(
   {...game, ask: request => lichessRequests.ask(request)}, 'chat',
-  {fields: {room: 'player', text: words}, waits: requestTimeouts.chatLineMilliseconds}
+  {fields: {room: 'player', text: words}, waitMilliseconds: requestTimeouts.chatLineMilliseconds}
 );
 
 export const onlineGame = {startAgainstTheComputer, play, resign, agreesToADraw, declinesADraw, say};

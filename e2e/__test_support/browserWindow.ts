@@ -8,11 +8,13 @@ const edgeReachPixels = 24;
 
 type EdgePlace<Edge> = Edge | 'middle' | 'neither';
 
-const sits = <Edge extends string>(first: Edge, last: Edge, toTheFirst: number, toTheLast: number): EdgePlace<Edge> => {
-  if (Math.round(Math.min(toTheFirst, toTheLast)) < 0) return 'neither';
-  if (Math.abs(toTheFirst - toTheLast) <= middleTolerancePixels) return 'middle';
-  if (toTheFirst <= edgeReachPixels) return first;
-  return toTheLast <= edgeReachPixels ? last : 'neither';
+const sits = <Edge extends string>(
+  first: Edge, last: Edge, firstDistancePixels: number, lastDistancePixels: number
+): EdgePlace<Edge> => {
+  if (Math.round(Math.min(firstDistancePixels, lastDistancePixels)) < 0) return 'neither';
+  if (Math.abs(firstDistancePixels - lastDistancePixels) <= middleTolerancePixels) return 'middle';
+  if (firstDistancePixels <= edgeReachPixels) return first;
+  return lastDistancePixels <= edgeReachPixels ? last : 'neither';
 };
 
 type Place = {down: EdgePlace<'top' | 'bottom'>; across: EdgePlace<'left' | 'right'>};
