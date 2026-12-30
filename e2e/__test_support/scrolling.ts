@@ -1,5 +1,4 @@
-import {expect, type Locator, type Page} from '@playwright/test';
-import {boxOf} from './box';
+import {expect, type Page} from '@playwright/test';
 import {paintWait} from './paintWait';
 import {arrivalPatience} from './patience';
 import {reading} from './reading';
@@ -27,11 +26,6 @@ const leftBeside = (page: Page): Promise<number> =>
     return scrollWidth - clientWidth;
   });
 
-const clickWhereItIs = async (page: Page, target: Locator): Promise<void> => {
-  const box = await boxOf(target, 'nothing on screen to click');
-  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
-};
-
 const documentAtRest = async (page: Page): Promise<number> => {
   await reading.stopsChanging(page, () => documentY(page));
   return documentY(page);
@@ -54,5 +48,5 @@ const whereTheReaderStaysAMoment = async (page: Page): Promise<number> => {
 };
 
 export const scrolling = {
-  clickWhereItIs, documentAtRest, documentY, leftBelow, leftBeside, reachesTheFoot, whereTheReaderStaysAMoment
+  documentAtRest, documentY, leftBelow, leftBeside, reachesTheFoot, whereTheReaderStaysAMoment
 };

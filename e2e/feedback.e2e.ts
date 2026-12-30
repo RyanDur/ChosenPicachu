@@ -1,6 +1,6 @@
 import {expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {demosPage, siteFeedback, github, paintWait, scrolling, siteFrame, tabsTo} from './__test_support';
+import {demosPage, siteFeedback, github, paintWait, siteFrame, tabsTo, clickInPlace} from './__test_support';
 
 test('a reader finds Feedback on the page they are reading, sends what they found, and opens Feedback again to read it on GitHub', {tag: ['@iPhone', '@desktop', '@firefox', '@webkit', '@serverRendered']}, async ({page}) => {
   const posted = await github.answers(page);
@@ -33,7 +33,7 @@ test('a reader finds Feedback on the page they are reading, sends what they foun
     await expect(feedback.open).toBeFocused();
     await paintWait.twoFrames(page);
 
-    await scrolling.clickWhereItIs(page, feedback.open);
+    await clickInPlace(page, feedback.open);
 
     await expect(feedback.dialog).toBeVisible();
     await expect(feedback.noteOnGitHub).toHaveAttribute('href', 'https://github.com/RyanDur/ChosenPicachu/discussions/9');
@@ -140,7 +140,7 @@ test('a reader on a phone reaches the site menu once the sent note’s dialog cl
   await aNoteSentAndClosed(page);
   await paintWait.twoFrames(page);
 
-  await scrolling.clickWhereItIs(page, siteFrame(page).menu);
+  await clickInPlace(page, siteFrame(page).menu);
 
   await expect(siteFrame(page).nav).toBeVisible();
 });

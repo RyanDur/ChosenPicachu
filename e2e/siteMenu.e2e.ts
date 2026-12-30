@@ -1,6 +1,6 @@
 import {expect, type Page} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {devices, hydration, paintWait, scrolling, siteFrame, tabsTo} from './__test_support';
+import {devices, hydration, paintWait, siteFrame, tabsTo, clickInPlace} from './__test_support';
 
 test('Escape closes the site menu', {tag: '@iPhone'}, async ({page}) => {
   const site = siteFrame(page);
@@ -154,7 +154,7 @@ test('the site menu keeps Home in reach on a screen too short to show it whole',
 
   await paintWait.twoFrames(page);
 
-  await scrolling.clickWhereItIs(page, siteFrame(page).home);
+  await clickInPlace(page, siteFrame(page).home);
 
   await expect(page).toHaveURL(/\/ChosenPicachu\/$/);
 });
