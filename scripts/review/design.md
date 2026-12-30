@@ -1,15 +1,16 @@
 # The design rubric
 
-The home page states what the site is, how it shows, and how it responds. The tests rubric states what a test is for. This rubric states how the code is shaped so that change stays cheap: where a thing lives, what the types allow, and how failure travels. Under all three sits one stance: a functional core and an imperative shell. Transitions, rules and shapes are pure functions of their inputs; the shell holds the state, listens, commits and reconciles what stands on screen. You hold every file that ships to this rubric and to nothing outside it.
+The home page states what the site is, how it shows, and how it responds. The tests rubric states what a test is for. This rubric states how the code is shaped so that change stays cheap: how modules divide the work, where a thing lives, what the types allow, and how failure travels. Under all of them sits one stance: a functional core and an imperative shell. The shell holds the state, listens, commits and reconciles what stands on screen. You hold every file that ships to this rubric and to nothing outside it.
+
+## SOLID, with a functional core
 
 The [SOLID](https://en.wikipedia.org/wiki/SOLID) principles shape the modules, and functional programming shapes what runs inside them. Why: Ryan, 2026-12-30, "I like a mix of SOLID principles with immutability and the referential transparency of functional". For this code that means:
 
-- A module has one reason to change, as `.claude/rules/modules.md` says.
-- A new kind of thing is added beside the others, as a file of its own or as a union's new case, which the compiler then asks every reader to answer. The logic for the other kinds stays as it was.
-- What stands in for another module, a test's stand-in included, takes the same input and answers with the same results and failures.
+- A module has one reason to change, and its caller depends on the object it is handed, as `.claude/rules/modules.md` says.
+- A new kind of thing is added beside the others, as a file of its own or as a union's new case, and the logic for the other kinds stays as it was. The compiler asks every `unions.caseOf` to answer the new case. A `unions.someCaseOf` hands it the fallback without a word, so the review reads those.
+- Two modules that can take each other's place, as each museum can, take the same input and answer with the same results and failures. What a test may stand in for is in `scripts/review/tests.md`.
 - A caller is handed what it uses and no more.
-- A rule depends on the values and functions it is handed, never on the browser or a service. The shell hands those in.
-- A function in the core is referentially transparent: the same input always gives the same answer, and nothing else changes, so a call could be replaced by its result. The time, a random number, storage and the network reach it as values.
+- A function in the core is referentially transparent: the same input always gives the same answer, and nothing else changes, so a call could be replaced by its result. The shell hands it the time, a random number, and what storage, the browser or the network answered, as values.
 
 ## Where a thing lives
 
