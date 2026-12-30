@@ -13,7 +13,7 @@ const sharedWithThePage = (framed: Window, table: HTMLTableElement, market: Mark
   framed.addEventListener('message', heard => {
     if (framesPage.sent(framed, heard)) {
       choicesMessage.heard(heard.data).mBind(({ordered}) => maybe(ordered))
-        .map(written => given(columnSort.sortIn(written)));
+        .map(written => given(columnSort.of(written)));
       columnSortMessage.heard(heard.data).map(given);
     }
   });

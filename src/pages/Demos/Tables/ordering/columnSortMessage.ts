@@ -11,7 +11,7 @@ const message: schema.Decoder<ColumnSorted> = schema.object({
 });
 
 const heard = (posted: unknown): Maybe<Maybe<Sort>> =>
-  maybe(message.decode(posted)).map(({ordered}) => maybe(ordered).mBind(columnSort.sortIn));
+  maybe(message.decode(posted)).map(({ordered}) => maybe(ordered).mBind(columnSort.of));
 
 const telling = (ordering: Maybe<Sort>): ColumnSorted => ordering.either(
   (sort): ColumnSorted => ({type: 'columnSorted', ordered: columnSort.writtenFrom(sort)}),
