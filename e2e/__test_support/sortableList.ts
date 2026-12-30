@@ -10,14 +10,14 @@ import {carryToNewOrder} from './carryToNewOrder';
 import type {Point} from './point';
 import {middleOf} from './middleOf';
 
-type Carried = {
+type CarriedItem = {
   readonly carryBackAcross: (neighbor: string) => Promise<void>;
   readonly drop: () => Promise<void>;
   readonly letGoInTheGap: () => Promise<void>;
   readonly letGoAwayFromTheList: () => Promise<void>;
 };
 
-type Pressed = {
+type PressedItem = {
   readonly takenOverByTheBrowser: () => Promise<void>;
 };
 
@@ -92,7 +92,7 @@ export const sortableList = (page: Page) => {
       await carryAcross(item, neighbor);
       await letGoUntilTheDragEnds();
     },
-    carry: async (item: string, onto: string): Promise<Carried> => {
+    carry: async (item: string, onto: string): Promise<CarriedItem> => {
       const from = await middleInView(await pressable(gripFor(item)));
       const to = await pastTheMiddleOf(seatOf(onto), from);
       await listenForTheDragEnd();
@@ -133,7 +133,7 @@ export const sortableList = (page: Page) => {
         }
       };
     },
-    fingerOnTheGrip: async (item: string): Promise<Pressed> => {
+    fingerOnTheGrip: async (item: string): Promise<PressedItem> => {
       const devtools = await page.context().newCDPSession(page);
       const pressed = await middleInView(await pressable(gripFor(item)));
       await devtools.send('Input.dispatchTouchEvent', {type: 'touchStart', touchPoints: [pressed]});

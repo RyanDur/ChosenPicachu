@@ -32,13 +32,13 @@ export type FreshBrowser = {
 
 type Entries = ReadonlyMap<string, string>;
 
-type Hearing = {
+type TabListener = {
   readonly tab: symbol;
   readonly type: string;
   readonly listener: EventListenerOrEventListenerObject;
 };
 
-type Written = {readonly key: string; readonly oldValue: string | null; readonly newValue: string | null};
+type StorageChange = {readonly key: string; readonly oldValue: string | null; readonly newValue: string | null};
 
 const room = 5_000_000;
 
@@ -48,20 +48,22 @@ const filler = 'filler';
 
 const nothingKept = () => store<Entries, Entries>({slice: {initial: new Map(), reduce: (_, next) => next}});
 
-type Kept = ReturnType<typeof nothingKept>;
+type StoredEntries = ReturnType<typeof nothingKept>;
 
 const taken = (entries: Entries): number =>
   [...entries].reduce((sum, [key, text]) => sum + key.length + text.length, 0);
 
 const without = (entries: Entries, gone: string): Entries => new Map([...entries].filter(([key]) => key !== gone));
 
-const holds = (kept: Kept, key: string, text: string): void => {
+const holds = (kept: StoredEntries, key: string, text: string): void => {
   const next = new Map([...kept.state, [key, text]]);
   if (taken(next) > room) throw new DOMException('The quota has been exceeded.', 'QuotaExceededError');
   kept.dispatch(next);
 };
 
-const storageOver = (kept: Kept, tellsOf: (written: Written) => void = () => undefined): Page['localStorage'] => {
+const storageOver = (
+  kept: StoredEntries, tellsOf: (written: StorageChange) => void = () => undefined
+): Page['localStorage'] => {
   const textAt = (key: string): string | null => maybe(kept.state.get(key)).orNull();
   const tellsWhatChanged = (key: string, write: () => void): void => {
     const oldValue = textAt(key);
@@ -80,13 +82,13 @@ const storageOver = (kept: Kept, tellsOf: (written: Written) => void = () => und
   };
 };
 
-const isTheSameAs = (one: Hearing) => (other: Hearing): boolean =>
+const isTheSameAs = (one: TabListener) => (other: TabListener): boolean =>
   one.tab === other.tab && one.type === other.type && one.listener === other.listener;
 
-const leaves = (heard: readonly Hearing[], hearing: Hearing): readonly Hearing[] =>
+const leaves = (heard: readonly TabListener[], hearing: TabListener): readonly TabListener[] =>
   heard.filter(other => not(isTheSameAs(hearing)(other)));
 
-const joins = (heard: readonly Hearing[], hearing: Hearing): readonly Hearing[] =>
+const joins = (heard: readonly TabListener[], hearing: TabListener): readonly TabListener[] =>
   heard.some(isTheSameAs(hearing)) ? heard : [...heard, hearing];
 
 const tells = (listener: EventListenerOrEventListenerObject, event: Event): void =>
@@ -105,7 +107,9 @@ export const freshBrowser = (origin = runnersOrigin): FreshBrowser => {
   const kept = nothingKept();
   const blocking = store<boolean, boolean>({slice: {initial: false, reduce: (_, next) => next}});
   const away = store<readonly symbol[], readonly symbol[]>({slice: {initial: [], reduce: (_, next) => next}});
-  const heard = store<readonly Hearing[], readonly Hearing[]>({slice: {initial: [], reduce: (_, next) => next}});
+  const heard = store<readonly TabListener[], readonly TabListener[]>({
+    slice: {initial: [], reduce: (_, next) => next}
+  });
 
   const tellsTheTabs = (hears: (tab: symbol) => boolean, event: Event): void => heard.state
     .filter(({tab, type}) => hears(tab) && type === event.type)

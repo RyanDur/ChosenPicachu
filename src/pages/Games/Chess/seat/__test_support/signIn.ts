@@ -24,23 +24,23 @@ type Visit = {
   readonly visitsInANewTab: (at: string) => Visit;
 };
 
-type Varied = (page: Tab) => Tab;
+type TabVariant = (page: Tab) => Tab;
 
-const asItIs: Varied = page => page;
+const asItIs: TabVariant = page => page;
 
 // a browser gives a page served over plain http no `subtle`
-const notSecure: Varied = page => ({
+const notSecure: TabVariant = page => ({
   ...page, crypto: {getRandomValues: bytes => page.crypto.getRandomValues(bytes)}
 });
 
-const onAPhone: Varied = page => {
+const onAPhone: TabVariant = page => {
   page.turnsInto('phone');
   return page;
 };
 
 const drawsBlack = () => {
   const draws: string[] = [];
-  const drawing: Varied = page => ({
+  const drawing: TabVariant = page => ({
     ...page, crypto: {
       subtle: page.crypto.subtle,
       getRandomValues: bytes => {

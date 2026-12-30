@@ -6,16 +6,16 @@ import {minuteOfRest, requests} from '../../requestQueue';
 
 const lichess = 'https://lichess.test';
 
-type Told = {readonly lines: readonly NamedLine[]; readonly missing?: ChatNews['missing']};
+type ChatSummary = {readonly lines: readonly NamedLine[]; readonly missing?: ChatNews['missing']};
 
-const whoSaidWhat = ({lines, missing}: ChatNews): Told =>
+const whoSaidWhat = ({lines, missing}: ChatNews): ChatSummary =>
   ({lines: lines.map(({name, text}) => ({name, text})), missing});
 
 const follows = () => {
   const leaving = new AbortController();
   const chat = lichessChat.askedAt(lichess);
   const lichessRequests = requests(minuteOfRest());
-  const told: Told[] = [];
+  const told: ChatSummary[] = [];
   const followed = followedChat({
     reads: leaving => gameChat.read({lichessRequests, lichess, token: 'lio_madeUp', id: 'Xe0KZgVJ', leaving}),
     tell: heard => void told.push(whoSaidWhat(heard)),
@@ -32,7 +32,7 @@ const goodLuck = {name: 'iris_mori', text: 'good luck'};
 const written = ({name, text}: typeof hi) => lichessChat.line(name, text);
 
 const refusedFor = (why: ChatReadFailure | 'withheld') => {
-  const told: Told[] = [];
+  const told: ChatSummary[] = [];
   const asked: string[] = [];
   const followed = followedChat({
     reads: () => {

@@ -1,13 +1,13 @@
 import {expect, type Locator, type Page} from '@playwright/test';
 import type {Point} from './point';
 
-type Heard = 'within' | 'at itself';
+type HearingPlace = 'within' | 'at itself';
 
 // WebKit drops nothing where the page has not yet heard a dragover, and a move onto an element the pointer has just
 // reached can fire dragenter with no dragover. So the element listens first, and the pointer nudges through the aims
 // it is given until the element hears one.
 export const nudgeToDragover = async (
-  page: Page, hearing: Locator, heard: Heard, aims: readonly Point[]
+  page: Page, hearing: Locator, heard: HearingPlace, aims: readonly Point[]
 ): Promise<void> => {
   await hearing.evaluate((element, counted) => {
     delete element.dataset.dragoverHeard;

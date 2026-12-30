@@ -30,7 +30,7 @@ const sideNamed = {white: 'White', black: 'Black'};
 const declinesTheDraw = (side: 'white' | 'black'): Line =>
   ({type: 'chatLine', room: 'player', username: 'lichess', text: `${sideNamed[side]} declines draw`});
 
-type Told = {
+export type GameFields = {
   readonly side?: 'white' | 'black';
   readonly opponent?: Line;
   readonly status?: string;
@@ -53,7 +53,7 @@ const timesSent = ({white, black}: TimeLeft): Line => ({wtime: white, btime: bla
 
 const full = (
   moves: string,
-  {side = 'white', opponent = computer, status = 'started', winner, timed, timeLeft, drawOfferedBy}: Told = {}
+  {side = 'white', opponent = computer, status = 'started', winner, timed, timeLeft, drawOfferedBy}: GameFields = {}
 ): Line => ({
   ...maybe(timed).map(clockSent).orElse({}),
   type: 'gameFull', id: 'Xe0KZgVJ', variant: {key: 'standard', name: 'Standard'}, initialFen: 'startpos',

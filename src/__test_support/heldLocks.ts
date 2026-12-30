@@ -2,9 +2,9 @@ import type {Page} from '@page/pageWindow';
 
 type Locks = NonNullable<Page['navigator']['locks']>;
 
-type Granted = (lock: Lock | null) => unknown;
+type LockCallback = (lock: Lock | null) => unknown;
 
-const isGranted = (asked: unknown): asked is Granted => typeof asked === 'function';
+const isGranted = (asked: unknown): asked is LockCallback => typeof asked === 'function';
 
 // jsdom has no locks of its own, and a browser grants one a moment later
 export const heldLocks = () => {

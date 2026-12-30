@@ -5,7 +5,7 @@ import {environment} from '@transport';
 import {heldClock} from '@__test_support/heldClock';
 import {heldLocks} from '@__test_support/heldLocks';
 import {server} from '@__test_support/server';
-import {lichessChat, lichessGame} from '@components/lichess/__test_support';
+import {lichessChat, GameFields, lichessGame} from '@components/lichess/__test_support';
 import {chessGame} from '../../../ChessGame/__test_support/chessGame';
 import {gameChat} from '../__test_support/gameChat';
 import {movesCardFold} from '../../../ChessClub/__test_support/movesCardFold';
@@ -16,10 +16,8 @@ const lichess = environment.lichessDomain;
 
 const board = `${Paths.games}?games-board=Xe0KZgVJ#chess-game`;
 
-type Seated = Parameters<typeof lichessGame.full>[1];
-
 const opensTheGame = async (
-  seated: Seated = {}, moves = '', account: () => Response | Promise<Response> = () => HttpResponse.json({username: 'Ryan_D'})
+  seated: GameFields = {}, moves = '', account: () => Response | Promise<Response> = () => HttpResponse.json({username: 'Ryan_D'})
 ) => {
   const browser = signIn.siteBrowser();
   server.use(http.get(`${lichess}/api/account`, account));

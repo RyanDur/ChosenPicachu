@@ -5,16 +5,16 @@ import {server} from '@__test_support/server';
 import {HTTPError} from '@transport';
 import {github} from '../github';
 
-type Asked = {query: string; variables: Record<string, string>};
+type GithubRequest = {query: string; variables: Record<string, string>};
 
 const askedShape = schema.object({required: {query: schema.unknown, variables: schema.record(schema.unknown)}});
 
 const asking = {endpoint: 'https://api.github.com/graphql', token: 'token'};
 
-const githubAnswering = (answer: (asked: Asked) => JsonBodyType, status = 200) => {
-  const asked: Asked[] = [];
+const githubAnswering = (answer: (asked: GithubRequest) => JsonBodyType, status = 200) => {
+  const asked: GithubRequest[] = [];
   server.use(http.post(asking.endpoint, async ({request}) => {
-    const question: Asked = maybe(askedShape.decode(await request.json()))
+    const question: GithubRequest = maybe(askedShape.decode(await request.json()))
       .map(({query, variables}) => ({
         query: String(query),
         variables: Object.fromEntries(Object.entries(variables).map(([key, value]) => [key, String(value)]))

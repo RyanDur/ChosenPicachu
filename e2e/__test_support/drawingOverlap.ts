@@ -9,7 +9,7 @@ import type {Point} from './point';
 import {paintWait} from './paintWait';
 import {siteFrame} from './siteFrame';
 
-export type Pressed = 'the list' | 'card B';
+export type OverlappedBox = 'the list' | 'card B';
 
 const aPressLandsWithin = 1_000;
 
@@ -70,8 +70,8 @@ const takesAPressWhereAllMeet = async (
   return after !== 'not drawn yet' && Math.abs(after.x - position.x) <= 1 && Math.abs(after.y - position.y) <= 1;
 };
 
-const takesAPressWhereTheyMeet = (drawing: Locator, pressed: Pressed): Promise<boolean> => {
-  const drawn: Record<Pressed, Locator> = {
+const takesAPressWhereTheyMeet = (drawing: Locator, pressed: OverlappedBox): Promise<boolean> => {
+  const drawn: Record<OverlappedBox, Locator> = {
     'the list': drawing.getByRole('list'),
     'card B': drawing.getByText('Card B · z-index: 1', {exact: true})
   };

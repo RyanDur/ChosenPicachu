@@ -17,9 +17,9 @@ test('a link saved with an old name and a setting the demos no longer offer sett
     expect(after.filter(search => /[?&]style=/.test(search))).toEqual([]);
   });
 
-type ScrolledBeforeItsScript = {readonly scrolledTo: number; readonly release: () => Promise<boolean>};
+type EarlyScroll = {readonly scrolledTo: number; readonly release: () => Promise<boolean>};
 
-const scrolledBeforeItsScriptRuns = async (page: Page, address: string): Promise<ScrolledBeforeItsScript> => {
+const scrolledBeforeItsScriptRuns = async (page: Page, address: string): Promise<EarlyScroll> => {
   const script = hydration(page);
   await script.holdBack(address);
   await page.goto(address);

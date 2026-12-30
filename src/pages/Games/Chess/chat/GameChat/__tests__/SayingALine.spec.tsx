@@ -450,14 +450,14 @@ describe('a line that is out when another line of the player’s arrives', () =>
 });
 
 describe('the chat when the player signs out in another tab', () => {
-  type Opened = Awaited<ReturnType<typeof opensTheChat>>;
+  type OpenedChat = Awaited<ReturnType<typeof opensTheChat>>;
 
-  const signsOutElsewhere = async ({browser}: Opened): Promise<void> => {
+  const signsOutElsewhere = async ({browser}: OpenedChat): Promise<void> => {
     signIn.signsOutInAnotherTab({browser});
     await signIn.opener();
   };
 
-  const signsInElsewhere = async ({browser, streams}: Opened): Promise<void> => {
+  const signsInElsewhere = async ({browser, streams}: OpenedChat): Promise<void> => {
     signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_newer');
     await signIn.player('Ryan_D');
     (await streams.live()).sends(lichessGame.full('', {opponent: lichessGame.person}));

@@ -5,7 +5,7 @@ import {lichessStreams} from './lichessStreams';
 
 type Line = Record<string, unknown>;
 
-type Sent = {
+type ChallengeFields = {
   readonly id?: string;
   readonly from?: string;
   readonly to?: string;
@@ -25,22 +25,22 @@ const account = (name: string): Line => ({id: name.toLowerCase(), name, rating: 
 const written = ({
   id = 'Xe0KZgVJ', from = 'marco_egret', to = 'Ryan_D', theirSide = 'white', timeControl = tenAndFive,
   speed = 'rapid', variant = 'standard', isRated = false, isDrawn = false
-}: Sent): Line => ({
+}: ChallengeFields): Line => ({
   id, status: 'created', challenger: account(from), destUser: account(to), rated: isRated, speed,
   variant: {key: variant, name: variant}, timeControl, color: isDrawn ? 'random' : theirSide, finalColor: theirSide
 });
 
 // lila's EventStream.scala adds `compat` to a challenge that comes now, and not to one that was waiting already
-const waiting = (sent: Sent = {}): Line => ({type: 'challenge', challenge: written(sent)});
+const waiting = (sent: ChallengeFields = {}): Line => ({type: 'challenge', challenge: written(sent)});
 
 const fromSomeoneWithoutAnAccount = (): Line =>
   ({type: 'challenge', challenge: {...written({}), challenger: null}});
 
-const arriving = (sent: Sent = {}): Line => ({...waiting(sent), compat: {bot: false, board: true}});
+const arriving = (sent: ChallengeFields = {}): Line => ({...waiting(sent), compat: {bot: false, board: true}});
 
-const canceled = (sent: Sent = {}): Line => ({type: 'challengeCanceled', challenge: written(sent)});
+const canceled = (sent: ChallengeFields = {}): Line => ({type: 'challengeCanceled', challenge: written(sent)});
 
-const declined = (sent: Sent = {}): Line => ({type: 'challengeDeclined', challenge: written(sent)});
+const declined = (sent: ChallengeFields = {}): Line => ({type: 'challengeDeclined', challenge: written(sent)});
 
 const gameStarts = (id: string): Line => ({type: 'gameStart', game: {id, gameId: id, color: 'black'}});
 

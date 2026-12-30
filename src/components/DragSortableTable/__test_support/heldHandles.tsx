@@ -5,9 +5,9 @@ import {HeldTable} from './HeldTable';
 const mouse = 1;
 const arrived = ['lookback', 'trades', 'buys'];
 
-type Redrawing = {readonly redrawn: (order: readonly string[]) => void};
+type RedrawnTable = {readonly redrawn: (order: readonly string[]) => void};
 
-const shown = (): Redrawing => {
+const shown = (): RedrawnTable => {
   const {rerender} = render(<HeldTable order={arrived}/>);
   return {redrawn: order => rerender(<HeldTable order={order}/>)};
 };

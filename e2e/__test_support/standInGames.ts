@@ -6,7 +6,7 @@ type Side = 'white' | 'black';
 
 type Opponent = 'computer' | 'person' | 'longNamed';
 
-type Opened = {readonly side?: Side; readonly opponent?: Opponent; readonly minutes?: number};
+type OpenedGame = {readonly side?: Side; readonly opponent?: Opponent; readonly minutes?: number};
 
 const firstGame = 'Xe0KZgVJ';
 
@@ -85,10 +85,10 @@ const positions = {
   afterTwoMoves: 'rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2'
 };
 
-type Going = {readonly minutes?: number; readonly position?: keyof typeof positions};
+type ListedGame = {readonly minutes?: number; readonly position?: keyof typeof positions};
 
 const listsOneGoing = async (
-  context: BrowserContext, against: keyof typeof listed, {minutes, position = 'afterOneMove'}: Going = {}
+  context: BrowserContext, against: keyof typeof listed, {minutes, position = 'afterOneMove'}: ListedGame = {}
 ): Promise<void> => {
   const pace = maybe(minutes).map(each => ({speed: 'rapid', secondsLeft: each * 60})).orElse({speed: 'correspondence'});
   await context.route('**/lichess/api/account/playing?*', route => route.fulfill({json: {nowPlaying: [{
@@ -133,7 +133,7 @@ export const standInGames = {
   answersForTheFinishedOnes: (page: Page): Promise<unknown> =>
     page.waitForResponse(answer => answer.url().includes(finishedGames) && not(isAboutOneFriend(answer.url()))),
   address: `games/?games-board=${firstGame}#chess-game`,
-  opensFor: async (context: BrowserContext, {side = 'white', opponent = 'computer', minutes}: Opened = {}) => {
+  opensFor: async (context: BrowserContext, {side = 'white', opponent = 'computer', minutes}: OpenedGame = {}) => {
     const game = await streamed(context, firstGame, opponent, minutes);
     game.takes(side);
     // `player` in Lichess's answer is whose turn it is, never which side the player has
