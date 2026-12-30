@@ -1,9 +1,8 @@
 import {Locator, expect} from '@playwright/test';
 import {test} from './__test_support/journey';
-import {assertionPatience} from './__test_support/patience';
 import {
-  boxOf, chessDashboard, demosPage, siteFeedback, friendsTab, paintWait, practicePage, recordPage, documentScroll,
-  siteFrame, standInFriends, standInLichess, wheel, zIndexTab, clickInPlace
+  assertionPatience, boxOf, chessDashboard, demosPage, siteFeedback, friendsTab, paintWait, practicePage, recordPage,
+  documentScroll, siteFrame, standInFriends, standInLichess, wheel, zIndexTab, clickInPlace
 } from './__test_support';
 
 const topOf = async (part: Locator): Promise<number> => (await boxOf(part)).y;
