@@ -15,10 +15,15 @@ import {rowsToldMessage} from '../../rowsToldMessage';
 import {choicesMessage, Chose, choicesAppliedMessage} from '../../readerChoices';
 import {chosenColumns, ColumnsChosen, columnOrder, columnsMovedMessage} from '../../columnOrder';
 import {chosenRows, RowsChosen, rowOrder, rowsMovedMessage} from '../../rowOrder';
-import {useReaderChoices} from '../../useReaderChoices';
-import {useColumnOrder, useRowOrder, useColumnsTraversed, useRowsTraversed, useOrderedBy, useOrderingTraversed, useColumnShares, useSharesTraversed} from '../../keptArrangement';
+import {useReaderChoices} from '../useReaderChoices';
+import {
+  useColumnOrder, useRowOrder, useColumnsTraversed, useRowsTraversed, useOrderedBy, useOrderingTraversed,
+  useColumnShares, useSharesTraversed
+} from '../../keptArrangement';
 import {orderedByMessage, OrderedBy} from '../../ordering';
-import {columnShares, columnsResizedMessage, chosenShares, SharesChosen, sharesForgottenMessage, SharesForgotten} from '../../columnShares';
+import {
+  columnShares, columnsResizedMessage, chosenShares, SharesChosen, sharesForgottenMessage, SharesForgotten
+} from '../../columnShares';
 import {historyTraversedMessage, HistoryTraversed} from '../../historyTraversedMessage';
 import './TableFrame.css';
 
