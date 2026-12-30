@@ -1,7 +1,7 @@
 import {FC, useId} from 'react';
 import {Exhibit} from '../../../Exhibit';
 import {designWords} from './designWords';
-import './DesignAsk.css';
+import './TableDesign.css';
 
 const heading = {need: 'the need', choice: 'what we choose', why: 'why'};
 
@@ -87,7 +87,7 @@ const Sketch: FC = () =>
     </table>
   </section>;
 
-export const DesignAsk: FC = () => {
+export const TableDesign: FC = () => {
   const settledId = useId();
   const unansweredId = useId();
   return <>
