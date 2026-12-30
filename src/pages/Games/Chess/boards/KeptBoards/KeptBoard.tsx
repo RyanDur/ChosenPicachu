@@ -45,7 +45,7 @@ export const KeptBoard: FC = () => {
     {isRemovable && removals.asksAbout(removal, id) ? <RemovalQuestion/> : <section className="board-ways">
       <CarriedLink className={classes.of('board-link rounded-corners paragraph reachable',
         hasEnded ? 'card hairline-outline attentive' : 'club-pressable')}
-      to={chessPlaces.toGame(id)} leaving={chessPlaces.leftAtTheBoard}
+      to={chessPlaces.toGame(id)} leaving={chessPlaces.namesDroppedAtBoard}
       aria-describedby={gameInWords}>{hasEnded ? 'Replay' : 'Continue'}</CarriedLink>
       <BoardCopy aria-describedby={gameInWords}/>
       {isRemovable && <button type="button" autoFocus={removals.wasKept(removal, id)} onClick={asksToRemove}

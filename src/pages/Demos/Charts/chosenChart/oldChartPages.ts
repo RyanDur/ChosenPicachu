@@ -8,10 +8,10 @@ const oldPageOf = (slug: string): string => `${generatePath(Paths.chartTutorial,
 const kindAt = (pathname: string): Maybe<ChartKind> =>
   maybe(chartKinds.all.find(kind => pathname === oldPageOf(kind)));
 
-const drawTheChart = oldPageOf('draw-the-chart');
+const chartDrawingPart = oldPageOf('draw-the-chart');
 
 export const oldChartPages = {
-  drawTheChart,
+  chartDrawingPart,
   kindAt,
-  all: [drawTheChart, ...chartKinds.all.map(oldPageOf)]
+  all: [chartDrawingPart, ...chartKinds.all.map(oldPageOf)]
 };

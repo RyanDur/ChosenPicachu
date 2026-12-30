@@ -13,7 +13,7 @@ const bucketsFoot = 'The same buckets of trades, drawn as the chart this tutoria
 
 export const drawnCharts: Record<ChartKind, DrawnChart> = {
   price: {
-    opening: chartsBook.overviews[chartsBook.drawTheChart].says,
+    opening: chartsBook.overviews[chartsBook.chartDrawingPart].says,
     exhibitName: 'A line through the closing prices',
     foot: 'Each point is one bucket of trades, at its close.'
   },

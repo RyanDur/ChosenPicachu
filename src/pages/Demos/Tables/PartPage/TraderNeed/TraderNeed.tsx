@@ -56,7 +56,7 @@ export const TraderNeed: FC = () => {
         asks, from the z-index part <ZIndexPartLink part="lets-build-this-feature"/>, where each phrase becomes a clue
         that commits the build to an element. Here each phrase becomes a need, which names no element yet. A class
         and a dial are from the <TabLink to={Tabs.accordions}>accordions tab</TabLink>,
-        and <DemoLink to={chartsBook.address(chartsBook.workspace)}><code
+        and <DemoLink to={chartsBook.address(chartsBook.workspacePart)}><code
         className="monospaced">unions.caseOf</code></DemoLink> is from the charts tab’s workspace part. What is new here
         is the table element, the store that keeps the table current, a drag inside a table, and a column that
         resizes.</p>

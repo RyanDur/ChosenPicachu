@@ -18,13 +18,13 @@ type PathLinkProps = PropsWithChildren<{
   readonly to: string;
 }>;
 
-const leftOnTheWay = (to: string): readonly string[] => to === Paths.users ? openingNames : [];
+const namesDroppedFor = (to: string): readonly string[] => to === Paths.users ? openingNames : [];
 
 const PathLink: FC<PathLinkProps> = ({id, to, children}) => useUnknownPage()
   ? <CarriedLink id={id} className="path rail-path bold attentive field void-dot-before reachable" to={to}
-    leaving={leftOnTheWay(to)}>{children}</CarriedLink>
+    leaving={namesDroppedFor(to)}>{children}</CarriedLink>
   : <CarriedNavLink id={id} className={() => 'path rail-path bold attentive field void-dot-before reachable'} to={to}
-    leaving={leftOnTheWay(to)}>{children}</CarriedNavLink>;
+    leaving={namesDroppedFor(to)}>{children}</CarriedNavLink>;
 
 type TabbedPage = Paths.practice | Paths.demos;
 

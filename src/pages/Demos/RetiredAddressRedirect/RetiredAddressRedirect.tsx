@@ -10,8 +10,8 @@ import {movedAddress} from './movedAddress';
 export const RetiredAddressRedirect: FC = () => {
   const {pathname, hash, search} = useLocation();
   const namesAsWritten = new Set(new URLSearchParams(search).keys());
-  const retiredInTheAddress = useDecodedSearchParams(allRetiredChoices.decoders);
-  const decoded = decodedChoices.pickedFrom(allRetiredChoices.names, retiredInTheAddress);
+  const decodedRetiredChoices = useDecodedSearchParams(allRetiredChoices.decoders);
+  const decoded = decodedChoices.pickedFrom(allRetiredChoices.names, decodedRetiredChoices);
   const written = useDecodedSearchParams(allRetiredChoices.asWritten);
   const carried = useCarriedAddress().without(allRetiredChoices.names);
   const hydrated = useHydration();
@@ -21,7 +21,7 @@ export const RetiredAddressRedirect: FC = () => {
     .map(place => carried.toward(place).address);
   const asksARetiredName = allRetiredChoices.names.some(name => not(maybe(written[name]).isNothing));
   const settling = hydrated && moved.isNothing && asksARetiredName;
-  const {correctedWithout} = retiredInTheAddress;
+  const {correctedWithout} = decodedRetiredChoices;
   useEffect(() => {
     if (settling) correctedWithout(allRetiredChoices.names);
   }, [settling, correctedWithout]);

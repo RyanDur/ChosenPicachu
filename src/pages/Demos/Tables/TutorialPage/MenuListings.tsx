@@ -43,8 +43,8 @@ import tableFramePath from '../frame/TableFrame/TableFrame.tsx?path';
 const livePart = tableParts.overviewOf('the-live-table-and-the-store').ordinal;
 const rowPart = tableTutorials.ordinalOf('row');
 const resizePart = tableTutorials.ordinalOf('resize');
-const maybePart = chartsBook.ordinalOf(chartsBook.openASocket);
-const sharedMenuPart = chartsBook.ordinalOf(chartsBook.workspace);
+const maybePart = chartsBook.ordinalOf(chartsBook.tradeSocketPart);
+const sharedMenuPart = chartsBook.ordinalOf(chartsBook.workspacePart);
 
 const sharedPieces = <>
   <li className="piece muted-rule-above">
@@ -136,7 +136,7 @@ const scriptPieces: Record<World, ReactNode> = {
         carve.between(sortMenuSource, 'export const SortMenu', '</>;\n};')}/></code></pre>
       <PieceNote when="Drawn once for each header. The click runs each time the trader chooses.">The menu, <code
         className="monospaced">SortMenu</code>. <code className="monospaced">Menu</code> is the shared menu
-        from <DemoLink to={chartsBook.address(chartsBook.workspace)}>Charts part {sharedMenuPart}</DemoLink>,
+        from <DemoLink to={chartsBook.address(chartsBook.workspacePart)}>Charts part {sharedMenuPart}</DemoLink>,
         and <code className="monospaced">choosable</code> is the class that gives its choices one look. Each
         choice is an li holding a button, and what the button does when pressed is the sort
         menu’s own. The button’s ref measures how wide the button is, so that

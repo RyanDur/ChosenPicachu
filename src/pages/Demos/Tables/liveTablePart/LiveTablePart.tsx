@@ -67,13 +67,13 @@ import {LiveExhibit} from './LiveExhibit';
 import {LiveTableBuild} from '../builds/LiveTable/LiveTableBuild';
 import {WorldDial} from '../WorldDial';
 
-const opensTheSocket = chartsBook.openASocket;
+const socketPart = chartsBook.tradeSocketPart;
 
 const opening = <>
   <p className="paragraph">Part 4 filled the table once, from one call to the exchange for its last thousand trades.
     The store’s first load is that same call. What this part adds is the feed: the trades that keep arriving after it,
-    from the same feed the charts draw. <DemoLink to={chartsBook.address(opensTheSocket)}>Charts
-      part {chartsBook.ordinalOf(opensTheSocket)}</DemoLink> opens the socket and checks each message, so this part
+    from the same feed the charts draw. <DemoLink to={chartsBook.address(socketPart)}>Charts
+      part {chartsBook.ordinalOf(socketPart)}</DemoLink> opens the socket and checks each message, so this part
     does not build it again.</p>
   <p className="paragraph">What is new here is where a trade goes once it has passed its checks. State is the values a
     page holds and draws from, as taught in the z-index part <PartLink part="why-the-popover-wins"/>. This page keeps
@@ -117,7 +117,7 @@ const storePieces = <>
       'const tradesReducer =', "feedFailed: (trades): TradesState => ({...trades, status: 'failed'}),")}/></code></pre>
     <PieceNote when="Runs on every action.">The <Term word="reducer">reducer</Term> takes the trades as they were
       and an action, and returns the trades as they now are. <DemoLink
-      to={chartsBook.address(opensTheSocket)}><code className="monospaced">reducers.fromSome</code></DemoLink> makes
+      to={chartsBook.address(socketPart)}><code className="monospaced">reducers.fromSome</code></DemoLink> makes
       it from its cases: the reducer runs the case for the action, and keeps the trades as they were when it has
       none. The two cases here set the feed’s <code className="monospaced">status</code>.</PieceNote>
   </li>

@@ -185,7 +185,7 @@ const reportPiece =
     <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.between(reportSource, 'const move = (',
       'moved to column ${landedAt')}/></code></pre>
     <PieceNote when="Runs when a move ends in a new place.">The move report. <DemoLink
-      to={chartsBook.address(chartsBook.workspace)}><code
+      to={chartsBook.address(chartsBook.workspacePart)}><code
         className="monospaced">unions.caseOf</code></DemoLink> reads the report’s <code
       className="monospaced">type</code> and runs the case named for it. When a column lands somewhere new, the
       sentence in <code className="monospaced">column</code> goes into the output element after the table, and a screen

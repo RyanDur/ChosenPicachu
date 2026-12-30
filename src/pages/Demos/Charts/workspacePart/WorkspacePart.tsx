@@ -29,15 +29,15 @@ import {DemoLink} from '@pages/Demos/DemoLink';
 
 const keyboardReorderAddress = dragSortBook.keyboardReorderPart.address;
 
-const bucketsPart = chartsBook.groupTradesIntoBuckets;
+const bucketsPart = chartsBook.tradeBucketsPart;
 
-const pastPart = chartsBook.joinThePast;
+const pastPart = chartsBook.tradeHistoryPart;
 
 export const WorkspacePart: FC = () => {
   const deskLink = useDeskLink().whole;
-  return <CurrentPartContext value={chartsBookPlace.partOf(chartsBook.workspace)}><PartSection>
+  return <CurrentPartContext value={chartsBookPlace.partOf(chartsBook.workspacePart)}><PartSection>
     <PartBody>
-      <PartOpening><p className="paragraph">{chartsBook.overviews[chartsBook.workspace].says}</p></PartOpening>
+      <PartOpening><p className="paragraph">{chartsBook.overviews[chartsBook.workspacePart].says}</p></PartOpening>
       <section className="part-demo">
         <Exhibit name={deskExhibitWords.name}>
           <p className="paragraph">Each chart answers one question about the same trades. The price line shows where the

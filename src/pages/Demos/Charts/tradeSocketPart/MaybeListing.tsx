@@ -43,7 +43,7 @@ export const MaybeListing: FC = () => <AnnotatedListing heading={listingHeadings
       className="monospaced">map</code> for one that returns a plain value. <code
       className="monospaced">orElse</code> gives back what the Maybe holds, or the value you pass it when it holds
       nothing. Receive doesn’t need it, since a message that held nothing is simply not kept. Only a trade is held for
-      the page, as explained below in <DemoLink to={chartsBook.address(chartsBook.openASocket)}
+      the page, as explained below in <DemoLink to={chartsBook.address(chartsBook.tradeSocketPart)}
       heading={heldTradesHeadingId}>how the trades are held and handed to the store</DemoLink>.</PieceNote>
   </li>
   <li className="piece muted-rule-above">
