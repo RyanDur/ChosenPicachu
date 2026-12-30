@@ -1,14 +1,15 @@
 import {FC, PropsWithChildren, useEffect, useEffectEvent, useReducer} from 'react';
 import {maybe, not} from '@ryandur/sand';
 import {useHydration} from '@components';
-import {usePlayer} from '@components/lichess';
+import {useGameActs, usePlayer} from '@components/lichess';
 import {missingGamesReasons} from '@components/lichess/listedGames';
 import {stoppableRequest} from '../stoppableRequest';
 import {onlineGames, OnlineGamesChange} from './onlineGames';
 import {OnlineGamesContext} from './onlineGamesContext';
 
 export const OnlineGamesProvider: FC<PropsWithChildren> = ({children}) => {
-  const {signedInAs, listsGames} = usePlayer();
+  const {signedInAs} = usePlayer();
+  const {listsGames} = useGameActs();
   const hydrated = useHydration();
   const player = signedInAs().orElse(undefined);
   const [online, dispatch] = useReducer(onlineGames.reduce, player, onlineGames.initial);

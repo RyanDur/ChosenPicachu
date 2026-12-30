@@ -1,6 +1,6 @@
 import {FC, PropsWithChildren, useEffect, useEffectEvent, useMemo, useReducer} from 'react';
 import {has, maybe, not} from '@ryandur/sand';
-import {lichessGameId, usePlayer} from '@components/lichess';
+import {lichessGameId, useFollowedGameActs, useGameActs, usePlayer} from '@components/lichess';
 import {GameNews} from '@components/lichess/followedGame';
 import {gameKind} from '../../gameKind';
 import {useKeptGames} from '../../keptGames';
@@ -15,7 +15,9 @@ import {useWaitForLichess} from '../useWaitForLichess';
 export const FollowedGameProvider: FC<PropsWithChildren> = ({children}) => {
   const id = useBoardId();
   const {gameOn, typeOf, isAnothers} = useKeptGames();
-  const {signedInAs, followsGame, readsWaitingChat, saysInGame} = usePlayer();
+  const {signedInAs} = usePlayer();
+  const {followsGame, readsWaitingChat} = useFollowedGameActs();
+  const {saysInGame} = useGameActs();
   const player = signedInAs().orElse(undefined);
   const isOnLichess = not(isAnothers(id))
     && typeOf(id).map(type => type === 'online').orElse(lichessGameId.isWrittenLikeOne(id));
