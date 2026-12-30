@@ -1,8 +1,8 @@
 import * as schema from 'schemawax';
 import {maybe, Maybe} from '@ryandur/sand';
-import {NumbersShown, readerSettings, Widths} from '../readerSettings';
-import {columnOrder} from './columnOrder';
-import {rowOrder} from './rowOrder';
+import {NumbersShown, readerSettings, Widths} from '../../readerSettings';
+import {columnOrder} from '../columnOrder';
+import {rowOrder} from '../rowOrder';
 
 export type ReaderChoices = {
   readonly widths: Widths;

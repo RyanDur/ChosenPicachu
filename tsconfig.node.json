@@ -19,5 +19,5 @@
     "playwright.config.cjs", "playwright.smoke.config.cjs", "playwright.looks.config.cjs", "playwright.media.config.cjs", "vite.config.cjs",
     "src/components/roster/usersServer/usersServer.ts", "src/pages/Practice/practiceDrawings.ts", "scripts/frameCss.cjs", "scripts/customMedia.mjs",
     "src/pages/**/*?Listing.ts", "src/pages/**/*?Listings.ts", "src/pages/Demos/DragAndDrop/slideClasses.ts",
-    "src/pages/Demos/Tables/choicesAppliedMessage.ts"]
+    "src/pages/Demos/Tables/readerChoices/choicesAppliedMessage.ts"]
 }

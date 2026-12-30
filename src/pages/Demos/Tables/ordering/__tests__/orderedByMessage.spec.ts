@@ -1,6 +1,6 @@
 import {nothing, some} from '@ryandur/sand';
 import {Sort} from '@components/DragSortableTable/model';
-import {choicesMessage} from '../../choicesMessage';
+import {choicesMessage} from '../../readerChoices';
 import {orderedByMessage} from '../orderedByMessage';
 
 describe('the ordering told between the page and its frame', () => {
