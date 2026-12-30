@@ -1,6 +1,6 @@
 import {render, waitFor} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
-import {tradeHistoryKeepsQuiet} from '@__test_support/server';
+import {standInTradeHistory} from '@__test_support/standInTradeHistory';
 import {appAddress} from '@__test_support/address';
 import {demosAt} from '@pages/Demos/__test_support';
 import {broadcast, listeningFeed, tradeFrame} from '@components/market/__test_support';
@@ -12,7 +12,7 @@ const narrowVwap = 'demos-shares=lookback:30.4,trades:10.1,buys:10.1,sells:10.1,
 
 describe('the widths of the columns, as the address holds them on the part Widen a column', () => {
   test('should open a copied link with the shares it holds', async () => {
-    tradeHistoryKeepsQuiet();
+    standInTradeHistory.keepsQuiet();
     render(<TestApp at={`${widenAColumn}&${narrowVwap}`}/>);
     await aggregations.arrived();
 
@@ -20,7 +20,7 @@ describe('the widths of the columns, as the address holds them on the part Widen
   });
 
   test('should keep the style sheet’s widths when the link holds shares the address refuses', async () => {
-    tradeHistoryKeepsQuiet();
+    standInTradeHistory.keepsQuiet();
     render(<TestApp at={`${widenAColumn}&demos-shares=lookback:30.4,vwap:69.6`}/>);
     await aggregations.arrived();
 
@@ -28,7 +28,7 @@ describe('the widths of the columns, as the address holds them on the part Widen
   });
 
   test('should make no share for a column widened by key before the headers have reported their sizes', async () => {
-    tradeHistoryKeepsQuiet();
+    standInTradeHistory.keepsQuiet();
     render(<TestApp at={widenAColumn}/>);
     await aggregations.arrived();
 
@@ -38,7 +38,7 @@ describe('the widths of the columns, as the address holds them on the part Widen
   });
 
   test('should keep a resize in the address, so a copied link opens with the same widths', async () => {
-    tradeHistoryKeepsQuiet();
+    standInTradeHistory.keepsQuiet();
     const linked = `${widenAColumn}&${narrowVwap}`;
     render(<TestApp at={linked}/>);
     await aggregations.arrived();
@@ -51,7 +51,7 @@ describe('the widths of the columns, as the address holds them on the part Widen
   });
 
   test('should put the widths back as they were when the reader goes back past a resize', async () => {
-    tradeHistoryKeepsQuiet();
+    standInTradeHistory.keepsQuiet();
     const linked = `${widenAColumn}&${narrowVwap}`;
     render(<TestApp at={linked} cameFrom={demosAt('tables', '?demos-world=react')}/>);
     await aggregations.arrived();
@@ -69,7 +69,7 @@ describe('a column resized by the arrows on its handle', () => {
   const linked = `${widenAColumn}&demos-shares=lookback:20,trades:13,buys:12,sells:12,volume:14,vwap:12,change:17`;
 
   test('should take two points from the column beside it at the right arrow', async () => {
-    tradeHistoryKeepsQuiet();
+    standInTradeHistory.keepsQuiet();
     render(<TestApp at={linked}/>);
     await aggregations.sharesArrived();
 
@@ -80,7 +80,7 @@ describe('a column resized by the arrows on its handle', () => {
   });
 
   test('should give two points to the column beside it at the left arrow', async () => {
-    tradeHistoryKeepsQuiet();
+    standInTradeHistory.keepsQuiet();
     render(<TestApp at={linked}/>);
     await aggregations.sharesArrived();
 
@@ -91,7 +91,7 @@ describe('a column resized by the arrows on its handle', () => {
   });
 
   test('should stay in its place', async () => {
-    tradeHistoryKeepsQuiet();
+    standInTradeHistory.keepsQuiet();
     render(<TestApp at={linked}/>);
     await aggregations.sharesArrived();
 
@@ -101,7 +101,7 @@ describe('a column resized by the arrows on its handle', () => {
   });
 
   test('should trade two points with the column that has moved past it', async () => {
-    tradeHistoryKeepsQuiet();
+    standInTradeHistory.keepsQuiet();
     render(<TestApp at={linked}/>);
     await aggregations.sharesArrived();
     await aggregations.moveColumnByKey('trades', '{ArrowRight}');
@@ -115,7 +115,7 @@ describe('a column resized by the arrows on its handle', () => {
   test('should say nothing while the arrow is held', async () => {
     const now = 1700000000000;
     const feed = await listeningFeed();
-    tradeHistoryKeepsQuiet();
+    standInTradeHistory.keepsQuiet();
     render(<TestApp at={linked} feed={feed}/>);
     await aggregations.sharesArrived();
     await aggregations.afterItsFirstTrade(feed, tradeFrame(50001, now));
@@ -128,7 +128,7 @@ describe('a column resized by the arrows on its handle', () => {
   });
 
   test('should say the share it came to when the arrow is let go', async () => {
-    tradeHistoryKeepsQuiet();
+    standInTradeHistory.keepsQuiet();
     render(<TestApp at={linked}/>);
     await aggregations.sharesArrived();
     const arrow = await aggregations.holdArrowOnHandle('vwap', {repeats: 3});
@@ -139,7 +139,7 @@ describe('a column resized by the arrows on its handle', () => {
   });
 
   test('should say its share when the reader tabs away with the arrow still held', async () => {
-    tradeHistoryKeepsQuiet();
+    standInTradeHistory.keepsQuiet();
     render(<TestApp at={linked}/>);
     await aggregations.sharesArrived();
     const arrow = await aggregations.holdArrowOnHandle('vwap', {repeats: 1});

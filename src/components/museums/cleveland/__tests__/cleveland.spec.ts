@@ -1,4 +1,5 @@
-import {anyRequestRespondsWith, requestsAsked} from '@__test_support/server';
+import {allRequests} from '@__test_support/allRequests';
+import {requestLog} from '@__test_support/requestLog';
 import {
   clevelandArtOptions,
   clevelandArtResponse,
@@ -17,7 +18,7 @@ import {faker} from '@faker-js/faker';
 describe('art from Cleveland', () => {
   describe('a page of works', () => {
     test('turns a Cleveland page of works into art', async () => {
-      anyRequestRespondsWith(JSON.stringify(clevelandArtResponse));
+      allRequests.answerWith(JSON.stringify(clevelandArtResponse));
 
       const actual = await collections.pageOfWorks({page: 1, size: 8, museum: Museum.CLEVELAND}).orNull();
 
@@ -43,7 +44,7 @@ describe('art from Cleveland', () => {
 
   describe('one piece', () => {
     test('turns a Cleveland piece into art', async () => {
-      anyRequestRespondsWith(JSON.stringify(clevelandPieceResponse));
+      allRequests.answerWith(JSON.stringify(clevelandPieceResponse));
 
       const actual = await collections.work({id: fromClevelandToPiece.id, museum: Museum.CLEVELAND}).orNull();
 
@@ -51,7 +52,7 @@ describe('art from Cleveland', () => {
     });
 
     test('pictures a piece from its print when Cleveland has no web image', async () => {
-      anyRequestRespondsWith(JSON.stringify(clevelandPrintOnlyResponse));
+      allRequests.answerWith(JSON.stringify(clevelandPrintOnlyResponse));
 
       const actual = await collections.work({id: fromClevelandPrintOnly.id, museum: Museum.CLEVELAND}).orNull();
 
@@ -60,7 +61,7 @@ describe('art from Cleveland', () => {
 
     test('names no artist when Cleveland has no creator and no tombstone', async () => {
       const {tombstone: _, ...untold} = clevelandPieceResponse.data;
-      anyRequestRespondsWith(JSON.stringify({data: {...untold, creators: []}}));
+      allRequests.answerWith(JSON.stringify({data: {...untold, creators: []}}));
 
       const actual = await collections.work({id: fromClevelandToPiece.id, museum: Museum.CLEVELAND}).orNull();
 
@@ -69,7 +70,7 @@ describe('art from Cleveland', () => {
 
     test('names the artist from the creators that have a description', async () => {
       const creators = [{description: 'Ana'}, {description: ''}, {description: null}, {}, {description: 'Bo'}];
-      anyRequestRespondsWith(JSON.stringify({data: {...clevelandPieceResponse.data, creators}}));
+      allRequests.answerWith(JSON.stringify({data: {...clevelandPieceResponse.data, creators}}));
 
       const actual = await collections.work({id: fromClevelandToPiece.id, museum: Museum.CLEVELAND}).orNull();
 
@@ -79,7 +80,7 @@ describe('art from Cleveland', () => {
     test('leaves the srcset out when Cleveland gives no image a width', async () => {
       const url = faker.internet.url();
       const images = {web: {url, width: ''}, print: {url}};
-      anyRequestRespondsWith(JSON.stringify({data: {...clevelandPieceResponse.data, images}}));
+      allRequests.answerWith(JSON.stringify({data: {...clevelandPieceResponse.data, images}}));
 
       const actual = await collections.work({id: fromClevelandToPiece.id, museum: Museum.CLEVELAND}).orNull();
 
@@ -91,7 +92,7 @@ describe('art from Cleveland', () => {
     const search = faker.lorem.word();
 
     test("reads the suggestions out of Cleveland's answer", async () => {
-      anyRequestRespondsWith(JSON.stringify(clevelandArtOptions));
+      allRequests.answerWith(JSON.stringify(clevelandArtOptions));
 
       const actual = await collections.suggestions({search, count: options.length, museum: Museum.CLEVELAND}).orNull();
 
@@ -99,8 +100,8 @@ describe('art from Cleveland', () => {
     });
 
     test('asks Cleveland for as many suggestions as it was told', async () => {
-      const countsAsked = requestsAsked(({searchParams}) => searchParams.get('limit'));
-      anyRequestRespondsWith(JSON.stringify(clevelandArtOptions));
+      const countsAsked = requestLog.asked(({searchParams}) => searchParams.get('limit'));
+      allRequests.answerWith(JSON.stringify(clevelandArtOptions));
 
       await collections.suggestions({search, count: 3, museum: Museum.CLEVELAND}).orNull();
 

@@ -1,6 +1,7 @@
 import {appAddress} from '@__test_support/address';
 import {TestApp} from '@__test_support/TestApp';
-import {anyRequestRespondsWith, requestsAsked} from '@__test_support/server';
+import {allRequests} from '@__test_support/allRequests';
+import {requestLog} from '@__test_support/requestLog';
 import {render, waitFor} from '@testing-library/react';
 import {Museum} from '@components/museums/museum';
 import {faker} from '@faker-js/faker';
@@ -33,7 +34,7 @@ describe('search', () => {
 
   const searchWord = faker.lorem.word().toUpperCase();
   beforeEach(() => {
-    anyRequestRespondsWith(JSON.stringify(aicSuggestionsOf([searchWord])));
+    allRequests.answerWith(JSON.stringify(aicSuggestionsOf([searchWord])));
   });
 
   it('the search field holds the word searched for, 100% and all', async () => {
@@ -295,7 +296,7 @@ describe('search', () => {
     });
 
     it('a title the museum suggests twice is offered once', async () => {
-      anyRequestRespondsWith(JSON.stringify(aicSuggestionsOf([searchWord, searchWord])));
+      allRequests.answerWith(JSON.stringify(aicSuggestionsOf([searchWord, searchWord])));
       const heldSearch = search.held();
       render(<TestApp at={`${Paths.artGallery}?gallery-tab=${Museum.AIC}`}/>);
 
@@ -311,7 +312,7 @@ describe('search', () => {
       await heldSearch.type(searchWord);
       await heldSearch.pauseEnds();
       await waitFor(() => expect(heldSearch.suggestions()).toHaveTextContent(searchWord));
-      anyRequestRespondsWith(HTTPError.SERVER_ERROR, 500);
+      allRequests.answerWith(HTTPError.SERVER_ERROR, 500);
 
       await heldSearch.type('X');
       await heldSearch.pauseEnds();
@@ -320,7 +321,7 @@ describe('search', () => {
     });
 
     it('a word asks the museum for suggestions once, and not again while it stands', async () => {
-      const suggestionsAsked = requestsAsked(asked => asked.href.includes('suggest_autocomplete_all') ? asked.href : null);
+      const suggestionsAsked = requestLog.asked(asked => asked.href.includes('suggest_autocomplete_all') ? asked.href : null);
       const heldSearch = search.held();
       render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic`}/>);
       await heldSearch.type(searchWord);
@@ -333,7 +334,7 @@ describe('search', () => {
     });
 
     it('a word asks the museum for five suggestions', async () => {
-      const countsAsked = requestsAsked(({searchParams}) => searchParams.has('query[term][title]') ? searchParams.get('limit') : null);
+      const countsAsked = requestLog.asked(({searchParams}) => searchParams.has('query[term][title]') ? searchParams.get('limit') : null);
       const heldSearch = search.held();
       render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic`}/>);
 
@@ -344,7 +345,7 @@ describe('search', () => {
     });
 
     it("the page gives up on an old word's answer, so it cannot land over the new word's suggestions", async () => {
-      const wordsAsked = requestsAsked(asked => asked.searchParams.get('query[term][title]'));
+      const wordsAsked = requestLog.asked(asked => asked.searchParams.get('query[term][title]'));
       const monk = heldAICSuggestions('mon', aicSuggestionsOf(['MONK']));
       const monet = heldAICSuggestions('monet', aicSuggestionsOf(['MONET']));
       const heldSearch = search.held();

@@ -1,7 +1,7 @@
 import {render, waitFor} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {freshBrowser} from '@__test_support/freshBrowser';
-import {tradeHistoryKeepsQuiet} from '@__test_support/server';
+import {standInTradeHistory} from '@__test_support/standInTradeHistory';
 import {demosPage, demosAt} from '@pages/Demos/__test_support';
 import {tableFrame} from '../__test_support/tableFrame';
 import {TableFrame} from '..';
@@ -16,7 +16,7 @@ describe('a frame that was given no table', () => {
 
 describe('a frame on a page the reader moves back through', () => {
   test('tells the frame the reader went back', async () => {
-    tradeHistoryKeepsQuiet();
+    standInTradeHistory.keepsQuiet();
     const tab = freshBrowser().tab();
     render(<TestApp at={demosAt('tables/menu', '?demos-world=vanilla&demos-ordered=trades,descending')} page={tab}/>);
     const heard = tableFrame.heardBy(await tableFrame.found());

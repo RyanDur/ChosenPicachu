@@ -1,4 +1,6 @@
-import {anyRequestRespondsWith, server, requestsAsked} from '@__test_support/server';
+import {allRequests} from '@__test_support/allRequests';
+import {requestLog} from '@__test_support/requestLog';
+import {server} from '@__test_support/server';
 import {http, HttpResponse} from 'msw';
 import {
   fromHarvardArt,
@@ -16,7 +18,7 @@ import {environment} from '@transport';
 describe('art from Harvard', () => {
   describe('a page of works', () => {
     test('turns a Harvard page of works into art', async () => {
-      anyRequestRespondsWith(JSON.stringify(harvardArtResponse));
+      allRequests.answerWith(JSON.stringify(harvardArtResponse));
 
       const actual = await collections.pageOfWorks({page: 1, size: 12, museum: Museum.HARVARD}).orNull();
 
@@ -39,7 +41,7 @@ describe('art from Harvard', () => {
 
   describe('one piece', () => {
     test('turns a Harvard piece into art', async () => {
-      anyRequestRespondsWith(JSON.stringify(harvardPieceResponse));
+      allRequests.answerWith(JSON.stringify(harvardPieceResponse));
 
       const actual = await collections.work({id: harvardPiece.id, museum: Museum.HARVARD}).orNull();
 
@@ -47,7 +49,7 @@ describe('art from Harvard', () => {
     });
 
     test('names no artist when Harvard credits none', async () => {
-      anyRequestRespondsWith(JSON.stringify({...harvardPieceResponse, people: []}));
+      allRequests.answerWith(JSON.stringify({...harvardPieceResponse, people: []}));
 
       const actual = await collections.work({id: harvardPiece.id, museum: Museum.HARVARD}).orNull();
 
@@ -59,7 +61,7 @@ describe('art from Harvard', () => {
     const search = faker.lorem.word();
 
     test("reads the suggestions out of Harvard's answer", async () => {
-      anyRequestRespondsWith(JSON.stringify(harvardArtOptions));
+      allRequests.answerWith(JSON.stringify(harvardArtOptions));
 
       const actual = await collections.suggestions({search, count: options.length, museum: Museum.HARVARD}).orNull();
 
@@ -67,8 +69,8 @@ describe('art from Harvard', () => {
     });
 
     test('asks Harvard for as many suggestions as it was told', async () => {
-      const countsAsked = requestsAsked(({searchParams}) => searchParams.get('size'));
-      anyRequestRespondsWith(JSON.stringify(harvardArtOptions));
+      const countsAsked = requestLog.asked(({searchParams}) => searchParams.get('size'));
+      allRequests.answerWith(JSON.stringify(harvardArtOptions));
 
       await collections.suggestions({search, count: 3, museum: Museum.HARVARD}).orNull();
 

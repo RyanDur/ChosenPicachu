@@ -1,6 +1,6 @@
 import {render, waitFor} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
-import {tradeHistoryAnswers} from '@__test_support/server';
+import {standInTradeHistory} from '@__test_support/standInTradeHistory';
 import {demosAt} from '@pages/Demos/__test_support';
 import {recentTradesNewestFirst} from '@components/market/__test_support';
 import {aggregations} from '@pages/Demos/Tables/__test_support';
@@ -290,7 +290,7 @@ describe('the rows told under the table once the reader has moved or ordered the
   });
 
   test('while a measure orders the rows, still holds the trader’s rows', async () => {
-    tradeHistoryAnswers(recentTradesNewestFirst);
+    standInTradeHistory.answers(recentTradesNewestFirst);
     render(<TestApp at={demosAt('tables/menu', '?demos-world=react')}/>);
     await filled();
 
@@ -301,7 +301,7 @@ describe('the rows told under the table once the reader has moved or ordered the
   });
 
   test('while a measure orders the rows, hands the table the rows in that measure’s order', async () => {
-    tradeHistoryAnswers(recentTradesNewestFirst);
+    standInTradeHistory.answers(recentTradesNewestFirst);
     render(<TestApp at={demosAt('tables/menu', '?demos-world=react')}/>);
     await filled();
 
@@ -312,7 +312,7 @@ describe('the rows told under the table once the reader has moved or ordered the
   });
 
   test('once the reader resets the ordering, hands the table the trader’s rows again', async () => {
-    tradeHistoryAnswers(recentTradesNewestFirst);
+    standInTradeHistory.answers(recentTradesNewestFirst);
     render(<TestApp at={demosAt('tables/menu', '?demos-world=react')}/>);
     await filled();
     await aggregations.sort('volume', 'descending');
@@ -323,7 +323,7 @@ describe('the rows told under the table once the reader has moved or ordered the
   });
 
   test('once the reader resets the ordering, holds no measure', async () => {
-    tradeHistoryAnswers(recentTradesNewestFirst);
+    standInTradeHistory.answers(recentTradesNewestFirst);
     render(<TestApp at={demosAt('tables/menu', '?demos-world=react')}/>);
     await filled();
     await aggregations.sort('volume', 'descending');

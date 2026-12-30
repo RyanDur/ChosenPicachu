@@ -2,7 +2,7 @@ import {FC} from 'react';
 import {render, waitFor} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {blurFocusOnMoves} from '@__test_support/focus';
-import {tradeHistoryKeepsQuiet} from '@__test_support/server';
+import {standInTradeHistory} from '@__test_support/standInTradeHistory';
 import {Column} from '@components/DragSortableTable';
 import {SortableTableProvider, useArrangedTable} from '@components/DragSortableTable/sortableTable';
 import {feedIsSubscribed, broadcast, Feed, listeningFeed, tradeFrameWith} from '@components/market/__test_support';
@@ -25,7 +25,7 @@ const startingTrades = [
 ];
 
 const seat = async (): Promise<void> => {
-  tradeHistoryKeepsQuiet();
+  standInTradeHistory.keepsQuiet();
   render(<TestApp at="/"><LiveMarket><WidenedColumnsTable/></LiveMarket></TestApp>);
   await aggregations.arrived();
 };

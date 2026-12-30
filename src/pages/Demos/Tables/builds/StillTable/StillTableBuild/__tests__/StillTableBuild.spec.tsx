@@ -2,7 +2,7 @@ import {render, waitFor} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {paragraphOpening} from '@__test_support/paragraph';
-import {tradeHistoryKeepsQuiet} from '@__test_support/server';
+import {standInTradeHistory} from '@__test_support/standInTradeHistory';
 import {demosAt} from '@pages/Demos/__test_support';
 import {stillTable} from '../../__test_support/stillTable';
 import {numbersChoice} from '../../../../stillTablePart/__test_support/numbersChoice';
@@ -50,7 +50,7 @@ describe('the number a reader presses in the still table', () => {
   });
 
   test('should keep asking for a press while the number pressed is a dash', async () => {
-    tradeHistoryKeepsQuiet();
+    standInTradeHistory.keepsQuiet();
     render(<TestApp at={demosAt('tables/the-still-table', '?demos-world=react')}/>);
     await stillTable.found();
 

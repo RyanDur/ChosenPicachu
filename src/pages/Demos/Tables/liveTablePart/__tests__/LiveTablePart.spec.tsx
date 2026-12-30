@@ -1,6 +1,6 @@
 import {render, waitFor} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
-import {tradeHistoryAnswers, tradeHistoryKeepsQuiet, tradeHistoryRefuses} from '@__test_support/server';
+import {standInTradeHistory} from '@__test_support/standInTradeHistory';
 import {appAddress} from '@__test_support/address';
 import {chartPageAt, demosPage, demosAt, dials} from '@pages/Demos/__test_support';
 import {
@@ -18,7 +18,7 @@ const refusal = 'The market didn’t answer. Reload to try again.';
 const now = 1700000000000;
 
 const theLivePartStreaming = async () => {
-  tradeHistoryAnswers([]);
+  standInTradeHistory.answers([]);
   const feed = await listeningFeed();
   render(<TestApp at={theLivePart} feed={feed}/>);
   await feedIsSubscribed(feed);
@@ -41,7 +41,7 @@ describe('the live table on its part', () => {
   });
 
   test('should show the table in a window whose bar says what its colors mean', async () => {
-    tradeHistoryAnswers([]);
+    standInTradeHistory.answers([]);
     render(<TestApp at={theLivePart}/>);
 
     expect(await stillTable.findFigure(
@@ -50,7 +50,7 @@ describe('the live table on its part', () => {
   });
 
   test('should show the path of a trade before the table’s window', async () => {
-    tradeHistoryAnswers([]);
+    standInTradeHistory.answers([]);
     render(<TestApp at={theLivePart}/>);
 
     const path = await tradePath.found();
@@ -92,7 +92,7 @@ describe('the live table on its part', () => {
     });
 
   test('should fill its numbers from the market’s recent trades', async () => {
-    tradeHistoryAnswers(recentTradesNewestFirst);
+    standInTradeHistory.answers(recentTradesNewestFirst);
     render(<TestApp at={theLivePart}/>);
 
     await waitFor(() => expect(stillTable.numbersOf('this hour').map(ticked.numberIn))
@@ -101,7 +101,7 @@ describe('the live table on its part', () => {
   });
 
   test('should tell a refused recent past once, in the banner, and not under the table', async () => {
-    tradeHistoryRefuses();
+    standInTradeHistory.refuses();
     render(<TestApp at={theLivePart}/>);
 
     expect(await demosPage.findAlert()).toHaveTextContent(/the trade history/);
@@ -201,7 +201,7 @@ describe('the live table on its part', () => {
 
   test('while the recent past is still on its way, should say how many trades the store holds, and nothing of a write',
     async () => {
-      tradeHistoryKeepsQuiet();
+      standInTradeHistory.keepsQuiet();
       const feed = await listeningFeed();
       render(<TestApp at={theLivePart} feed={feed}/>);
       await feedIsSubscribed(feed);
@@ -247,14 +247,14 @@ describe('the story part 5 builds', () => {
   const theStory = 'The trader can watch the market live, one period beside another';
 
   test('should open the part on the story, before anything else under the part’s head', async () => {
-    tradeHistoryKeepsQuiet();
+    standInTradeHistory.keepsQuiet();
     render(<TestApp at={theLivePart}/>);
 
     expect(await partStory.firstUnderTheHead('Watch the market live')).toBe(theStory);
   });
 
   test('should name the card by the story, with the trader’s words', async () => {
-    tradeHistoryKeepsQuiet();
+    standInTradeHistory.keepsQuiet();
     render(<TestApp at={theLivePart}/>);
 
     expect(await partStory.card(theStory)).toEqual([
@@ -266,7 +266,7 @@ describe('the story part 5 builds', () => {
   });
 
   test('should say how we will know it is done before it gives the examples', async () => {
-    tradeHistoryKeepsQuiet();
+    standInTradeHistory.keepsQuiet();
     render(<TestApp at={theLivePart}/>);
 
     expect(await partStory.howWeWillKnow()).toEqual([
@@ -278,7 +278,7 @@ describe('the story part 5 builds', () => {
   });
 
   test('should link its examples to the z-index part that teaches a story’s confirmation', async () => {
-    tradeHistoryKeepsQuiet();
+    standInTradeHistory.keepsQuiet();
     render(<TestApp at={theLivePart}/>);
 
     await partStory.followFromTheExamples('examples');
@@ -288,7 +288,7 @@ describe('the story part 5 builds', () => {
   });
 
   test('should write five examples, each a given, a when and a then', async () => {
-    tradeHistoryKeepsQuiet();
+    standInTradeHistory.keepsQuiet();
     render(<TestApp at={theLivePart}/>);
 
     expect(await partStory.examples()).toEqual([
@@ -321,7 +321,7 @@ describe('the story part 5 builds', () => {
   });
 
   test('should say what we put in front of the trader, and what their answer decides', async () => {
-    tradeHistoryKeepsQuiet();
+    standInTradeHistory.keepsQuiet();
     render(<TestApp at={theLivePart}/>);
 
     expect(await partStory.whatWePutInFrontOfTheTrader()).toEqual([
@@ -333,7 +333,7 @@ describe('the story part 5 builds', () => {
   });
 
   test('should end the part on what we put in front of the trader', async () => {
-    tradeHistoryKeepsQuiet();
+    standInTradeHistory.keepsQuiet();
     render(<TestApp at={theLivePart}/>);
 
     expect(await partStory.lastBeforeTheFoot('Watch the market live')).toBe('What we put in front of the trader');
@@ -341,7 +341,7 @@ describe('the story part 5 builds', () => {
 
   test('should put the story and its examples before the table, and what we put in front of the trader after it',
     async () => {
-      tradeHistoryKeepsQuiet();
+      standInTradeHistory.keepsQuiet();
       render(<TestApp at={theLivePart}/>);
 
       expect(await partStory.inOrderAround('The table, kept current by a store', theStory)).toEqual([

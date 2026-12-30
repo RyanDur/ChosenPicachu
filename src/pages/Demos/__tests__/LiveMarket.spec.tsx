@@ -3,12 +3,12 @@ import {demosPage, demosAt} from '@pages/Demos/__test_support';
 import {aggregations} from '@pages/Demos/Tables/__test_support';
 import {recentTradesNewestFirst} from '@components/market/__test_support';
 import {render, waitFor} from '@testing-library/react';
-import {tradeHistoryAnswers, tradeHistoryUnreachable} from '@__test_support/server';
+import {standInTradeHistory} from '@__test_support/standInTradeHistory';
 import {dragSortableTable} from '@components/DragSortableTable/__test_support';
 
 describe('the lookbacks hydrate from history', () => {
   test('a pull of recent trades fills the lookbacks before the socket speaks', async () => {
-    tradeHistoryAnswers(recentTradesNewestFirst);
+    standInTradeHistory.answers(recentTradesNewestFirst);
 
     render(<TestApp at={demosAt('tables/resize')}/>);
 
@@ -20,7 +20,7 @@ describe('the lookbacks hydrate from history', () => {
   });
 
   test('a history that cannot be reached leaves the lookbacks empty, and the page says so', async () => {
-    tradeHistoryUnreachable();
+    standInTradeHistory.isUnreachable();
 
     render(<TestApp at={demosAt('tables/resize')}/>);
 

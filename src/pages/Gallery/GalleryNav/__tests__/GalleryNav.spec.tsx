@@ -9,7 +9,7 @@ import {
 import {Paths} from '@navigation';
 import {artGallery} from '@pages/Gallery/ArtGallery/__test_support';
 import {limits} from '@pages/Gallery/limits';
-import {anyRequestFailsToConnect} from '@__test_support/server';
+import {allRequests} from '@__test_support/allRequests';
 import {appAddress} from '@__test_support/address';
 import {galleryNav} from '../__test_support';
 
@@ -147,7 +147,7 @@ describe('Gallery Navigation', () => {
     setupAICEveryPage(aicArtResponse);
     render(<TestApp at={`${Paths.artGallery}?gallery-page=1&gallery-size=${limit}`}/>);
     await artGallery.framesAppear();
-    anyRequestFailsToConnect();
+    allRequests.failToConnect();
 
     await galleryNav.go('next page');
 

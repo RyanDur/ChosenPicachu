@@ -1,6 +1,6 @@
 import {render, waitFor} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
-import {tradeHistoryKeepsQuiet} from '@__test_support/server';
+import {standInTradeHistory} from '@__test_support/standInTradeHistory';
 import {appAddress} from '@__test_support/address';
 import {demosPage, demosAt} from '@pages/Demos/__test_support';
 import {listeningFeed, broadcast, tradeFrame} from '@components/market/__test_support';
@@ -14,14 +14,14 @@ describe('the story part 6 builds', () => {
   const theStory = 'The trader can move a column';
 
   test('should open the part on the story, before anything else under the part’s head', async () => {
-    tradeHistoryKeepsQuiet();
+    standInTradeHistory.keepsQuiet();
     render(<TestApp at={moveAColumn}/>);
 
     expect(await partStory.firstUnderTheHead('Move a column')).toBe(theStory);
   });
 
   test('should name the card by the story, with the trader’s words', async () => {
-    tradeHistoryKeepsQuiet();
+    standInTradeHistory.keepsQuiet();
     render(<TestApp at={moveAColumn}/>);
 
     expect(await partStory.card(theStory)).toEqual([
@@ -33,7 +33,7 @@ describe('the story part 6 builds', () => {
   });
 
   test('should say how we will know it is done before it gives the examples', async () => {
-    tradeHistoryKeepsQuiet();
+    standInTradeHistory.keepsQuiet();
     render(<TestApp at={moveAColumn}/>);
 
     expect(await partStory.howWeWillKnow()).toEqual([
@@ -45,7 +45,7 @@ describe('the story part 6 builds', () => {
   });
 
   test('should link its examples to the z-index part that teaches a story’s confirmation', async () => {
-    tradeHistoryKeepsQuiet();
+    standInTradeHistory.keepsQuiet();
     render(<TestApp at={moveAColumn}/>);
 
     await partStory.followFromTheExamples('examples');
@@ -55,7 +55,7 @@ describe('the story part 6 builds', () => {
   });
 
   test('should write five examples, each a given, a when and a then, in the board’s words', async () => {
-    tradeHistoryKeepsQuiet();
+    standInTradeHistory.keepsQuiet();
     render(<TestApp at={moveAColumn}/>);
 
     expect(await partStory.examples()).toEqual([
@@ -88,7 +88,7 @@ describe('the story part 6 builds', () => {
   });
 
   test('should say what we put in front of the trader, and what their answer decides', async () => {
-    tradeHistoryKeepsQuiet();
+    standInTradeHistory.keepsQuiet();
     render(<TestApp at={moveAColumn}/>);
 
     expect(await partStory.whatWePutInFrontOfTheTrader()).toEqual([
@@ -100,7 +100,7 @@ describe('the story part 6 builds', () => {
   });
 
   test('should end the part on what we put in front of the trader', async () => {
-    tradeHistoryKeepsQuiet();
+    standInTradeHistory.keepsQuiet();
     render(<TestApp at={moveAColumn}/>);
 
     expect(await partStory.lastBeforeTheFoot('Move a column')).toBe('What we put in front of the trader');
@@ -108,7 +108,7 @@ describe('the story part 6 builds', () => {
 
   test('should put the story and its examples before the table, and what we put in front of the trader after it',
     async () => {
-      tradeHistoryKeepsQuiet();
+      standInTradeHistory.keepsQuiet();
       render(<TestApp at={moveAColumn}/>);
 
       expect(await partStory.inOrderAround('A column that moves while the numbers keep arriving', theStory)).toEqual([
@@ -125,7 +125,7 @@ describe('the table part 6 builds', () => {
     async () => {
       const now = 1700000000000;
       const feed = await listeningFeed();
-      tradeHistoryKeepsQuiet();
+      standInTradeHistory.keepsQuiet();
       render(<TestApp at={demosAt('tables/resize', '?demos-world=react')} feed={feed}/>);
       await aggregations.afterItsFirstTrade(feed, tradeFrame(50001, now - 120000));
       broadcast(feed, [tradeFrame(50002, now)]);
@@ -140,7 +140,7 @@ describe('the table part 6 builds', () => {
     });
 
   test('should give no row a grip and no column a menu or a handle', async () => {
-    tradeHistoryKeepsQuiet();
+    standInTradeHistory.keepsQuiet();
     render(<TestApp at={moveAColumn}/>);
 
     await aggregations.arrived();
@@ -149,7 +149,7 @@ describe('the table part 6 builds', () => {
   });
 
   test('should move a column one place to the right on the right arrow, and keep the focus on its header', async () => {
-    tradeHistoryKeepsQuiet();
+    standInTradeHistory.keepsQuiet();
     render(<TestApp at={moveAColumn}/>);
     await aggregations.arrived();
 
@@ -160,7 +160,7 @@ describe('the table part 6 builds', () => {
   });
 
   test('should say where a moved column landed', async () => {
-    tradeHistoryKeepsQuiet();
+    standInTradeHistory.keepsQuiet();
     render(<TestApp at={moveAColumn}/>);
     await aggregations.arrived();
 
@@ -170,7 +170,7 @@ describe('the table part 6 builds', () => {
   });
 
   test('should keep the first column first when the column beside it is moved toward it', async () => {
-    tradeHistoryKeepsQuiet();
+    standInTradeHistory.keepsQuiet();
     render(<TestApp at={moveAColumn}/>);
     await aggregations.arrived();
 
@@ -180,7 +180,7 @@ describe('the table part 6 builds', () => {
   });
 
   test('should keep the last column last when the column beside it is moved toward it', async () => {
-    tradeHistoryKeepsQuiet();
+    standInTradeHistory.keepsQuiet();
     render(<TestApp at={moveAColumn}/>);
     await aggregations.arrived();
 
@@ -190,7 +190,7 @@ describe('the table part 6 builds', () => {
   });
 
   test('should open a copied link with the order of the columns it holds', async () => {
-    tradeHistoryKeepsQuiet();
+    standInTradeHistory.keepsQuiet();
     render(<TestApp at={`${moveAColumn}&demos-columns=vwap,trades,buys,sells,volume`}/>);
     await aggregations.arrived();
 
@@ -199,7 +199,7 @@ describe('the table part 6 builds', () => {
   });
 
   test('should refuse a doubled order and move from the default', async () => {
-    tradeHistoryKeepsQuiet();
+    standInTradeHistory.keepsQuiet();
     render(<TestApp at={`${moveAColumn}&demos-columns=vwap,vwap,buys,sells,volume`}/>);
     await aggregations.arrived();
 
@@ -210,7 +210,7 @@ describe('the table part 6 builds', () => {
   });
 
   test('should keep a move in the address, so a copied link opens with the same order', async () => {
-    tradeHistoryKeepsQuiet();
+    standInTradeHistory.keepsQuiet();
     render(<TestApp at={moveAColumn}/>);
     await aggregations.arrived();
 
@@ -221,7 +221,7 @@ describe('the table part 6 builds', () => {
   });
 
   test('should keep the moved order once the address holds it', async () => {
-    tradeHistoryKeepsQuiet();
+    standInTradeHistory.keepsQuiet();
     render(<TestApp at={moveAColumn}/>);
     await aggregations.arrived();
 
@@ -232,7 +232,7 @@ describe('the table part 6 builds', () => {
   });
 
   test('should put the columns back as they were when the reader goes back past a move', async () => {
-    tradeHistoryKeepsQuiet();
+    standInTradeHistory.keepsQuiet();
     render(<TestApp at={moveAColumn} cameFrom={theTables}/>);
     await aggregations.arrived();
     await aggregations.moveColumnByKey('buys', '{ArrowRight}');
@@ -247,7 +247,7 @@ describe('the table part 6 builds', () => {
   test('should say which way a trade moved a number', async () => {
     const now = 1700000000000;
     const feed = await listeningFeed();
-    tradeHistoryKeepsQuiet();
+    standInTradeHistory.keepsQuiet();
     render(<TestApp at={moveAColumn} feed={feed}/>);
     await aggregations.afterItsFirstTrade(feed, tradeFrame(50001, now));
 
@@ -261,7 +261,7 @@ describe('a column the reader holds in part 6', () => {
   const tradesOnePlaceOver = ['lookback', 'buys', 'trades', 'sells', 'volume', 'vwap', 'change'];
 
   test('should stay in its place when an arrow key is pressed', async () => {
-    tradeHistoryKeepsQuiet();
+    standInTradeHistory.keepsQuiet();
     render(<TestApp at={moveAColumn} cameFrom={theTables}/>);
     await aggregations.arrived();
     const hand = aggregations.handOn('trades');
@@ -278,7 +278,7 @@ describe('a column the reader holds in part 6', () => {
   });
 
   test('should keep an arrow key from moving any other column', async () => {
-    tradeHistoryKeepsQuiet();
+    standInTradeHistory.keepsQuiet();
     render(<TestApp at={moveAColumn} cameFrom={theTables}/>);
     await aggregations.arrived();
     const hand = aggregations.handOn('trades');
@@ -295,7 +295,7 @@ describe('a column the reader holds in part 6', () => {
   });
 
   test('should write nothing when it is let go where it was pressed', async () => {
-    tradeHistoryKeepsQuiet();
+    standInTradeHistory.keepsQuiet();
     render(<TestApp at={moveAColumn} cameFrom={theTables}/>);
     await aggregations.arrived();
     await aggregations.moveColumnByKey('trades', '{ArrowRight}');

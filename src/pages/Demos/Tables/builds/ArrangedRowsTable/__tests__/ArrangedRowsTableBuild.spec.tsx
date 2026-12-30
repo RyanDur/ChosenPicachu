@@ -2,7 +2,7 @@ import {render, waitFor} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {blurFocusOnMoves} from '@__test_support/focus';
-import {tradeHistoryKeepsQuiet} from '@__test_support/server';
+import {standInTradeHistory} from '@__test_support/standInTradeHistory';
 import {demosAt} from '@pages/Demos/__test_support';
 import {broadcast, listeningFeed, tradeFrame} from '@components/market/__test_support';
 import {aggregations} from '../../../__test_support';
@@ -14,7 +14,7 @@ const tradersRows = ['this minute', 'last 5 minutes', 'last 15 minutes', 'this h
 const sessionOverTheHour = ['this minute', 'last 5 minutes', 'last 15 minutes', 'session', 'this hour'];
 
 describe('the table part 7 builds', () => {
-  beforeEach(() => tradeHistoryKeepsQuiet());
+  beforeEach(() => standInTradeHistory.keepsQuiet());
 
   test('should move a row one place up on the up arrow, and keep the focus on its grip', async () => {
     blurFocusOnMoves();
@@ -78,7 +78,7 @@ describe('the table part 7 builds', () => {
 });
 
 describe('the order of the rows, as the address holds it on the part Move a row', () => {
-  beforeEach(() => tradeHistoryKeepsQuiet());
+  beforeEach(() => standInTradeHistory.keepsQuiet());
 
   test('should keep a move in the address', async () => {
     render(<TestApp at={moveARow}/>);

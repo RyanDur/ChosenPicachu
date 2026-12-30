@@ -2,7 +2,7 @@ import {render, waitFor} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/address';
 import {freshBrowser} from '@__test_support/freshBrowser';
-import {tradeHistoryAnswers} from '@__test_support/server';
+import {standInTradeHistory} from '@__test_support/standInTradeHistory';
 import {demosAt} from '@pages/Demos/__test_support';
 import {partFoot} from '@pages/Demos/part/PartFoot/__test_support/partFoot';
 import {
@@ -24,7 +24,7 @@ const filled = async (): Promise<void> => {
 };
 
 describe('the table part 8 builds', () => {
-  beforeEach(() => tradeHistoryAnswers(recentTradesNewestFirst));
+  beforeEach(() => standInTradeHistory.answers(recentTradesNewestFirst));
 
   test('should give every measure a sort menu, and the lookback none', async () => {
     render(<TestApp at={orderTheRows}/>);
@@ -92,7 +92,7 @@ describe('the table part 8 builds', () => {
 });
 
 describe('the ordering of the rows, as the address holds it on the part Order the rows by a measure', () => {
-  beforeEach(() => tradeHistoryAnswers(recentTradesNewestFirst));
+  beforeEach(() => standInTradeHistory.answers(recentTradesNewestFirst));
 
   test('should open a copied link ordered by the measure it names', async () => {
     render(<TestApp at={byVolume}/>);

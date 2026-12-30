@@ -1,7 +1,7 @@
 import {waitFor} from '@testing-library/react';
 import {maybe} from '@ryandur/sand';
 import {environment} from '@transport';
-import {tradeHistoryAnswers, tradeHistoryKeepsQuiet, tradeHistoryRefuses} from '@__test_support/server';
+import {standInTradeHistory} from '@__test_support/standInTradeHistory';
 import {recentTradesNewestFirst} from '@components/market/__test_support';
 import stillHtml from '../StillTable/vanilla/still-table.html?raw';
 import {framedFill} from '../StillTable/vanilla';
@@ -23,7 +23,7 @@ const stand = (feedSettings = environment): Window => {
 
 describe('the still frame', () => {
   test('should show a dash for every number, and say it is busy, until the market answers', async () => {
-    tradeHistoryKeepsQuiet();
+    standInTradeHistory.keepsQuiet();
     stand();
 
     expect(await stillTable.found()).toHaveAttribute('aria-busy', 'true');
@@ -31,7 +31,7 @@ describe('the still frame', () => {
   });
 
   test('should fill its numbers from the market’s recent trades', async () => {
-    tradeHistoryAnswers(recentTradesNewestFirst);
+    standInTradeHistory.answers(recentTradesNewestFirst);
     stand();
 
     await waitFor(() => expect(stillTable.numbersOf('this hour'))
@@ -40,7 +40,7 @@ describe('the still frame', () => {
   });
 
   test('should say under the table that the market didn’t answer when it refuses', async () => {
-    tradeHistoryRefuses();
+    standInTradeHistory.refuses();
     stand();
 
     expect(await stillTable.refusal()).toBeInTheDocument();
@@ -65,7 +65,7 @@ describe('the still frame', () => {
       numberSaidMessage.heard(data).map(said => wordsTold.push(said.orElse('nothing')));
     };
     const standFilled = async (): Promise<void> => {
-      tradeHistoryAnswers(recentTradesNewestFirst);
+      standInTradeHistory.answers(recentTradesNewestFirst);
       stand();
       await waitFor(() => expect(stillTable.numberAt('this hour', 'vwap')).toBe('$50,001.93'));
     };
@@ -99,7 +99,7 @@ describe('the still frame', () => {
     });
 
     test('should have nothing said of it while it is a dash', async () => {
-      tradeHistoryKeepsQuiet();
+      standInTradeHistory.keepsQuiet();
       stand();
 
       await stillTable.press('this hour', 'vwap');
@@ -109,7 +109,7 @@ describe('the still frame', () => {
     });
 
     test('should not be told as pressed again when its number arrives', async () => {
-      tradeHistoryAnswers(recentTradesNewestFirst);
+      standInTradeHistory.answers(recentTradesNewestFirst);
       stand();
 
       await stillTable.press('this hour', 'vwap');

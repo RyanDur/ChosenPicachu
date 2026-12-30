@@ -10,7 +10,7 @@ import {chartDial} from '../../ChartPartSection/ChartDial/__test_support/chartDi
 import {chartDesk} from '../__test_support/chartDesk';
 import {workspacePart} from '../../workspacePart/__test_support/workspacePart';
 import {format} from 'date-fns';
-import {tradeHistoryRefuses} from '@__test_support/server';
+import {standInTradeHistory} from '@__test_support/standInTradeHistory';
 import {blurFocusOnMoves} from '@__test_support/focus';
 import {appAddress} from '@__test_support/address';
 import {outOfReadingOrder} from '@__test_support/readingOrder';
@@ -592,7 +592,7 @@ describe('live trades', () => {
   });
 
   test('a trade history that cannot be loaded tells the user', async () => {
-    tradeHistoryRefuses();
+    standInTradeHistory.refuses();
     const feed = await listeningFeed();
 
     render(<TestApp at={chartPageAt('the-workspace')} feed={feed}/>);
