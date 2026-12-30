@@ -4,7 +4,7 @@ import {useHydration} from '@components';
 import {unions} from '@components/unions';
 import type {LichessBrowser} from './lichessBrowser';
 import {playerSession} from './playerSession';
-import type {SignInState, TripFailure} from './signIn';
+import {friendsPermission, type SignInState, type TripFailure} from './signIn';
 import {LichessPlayer, PlayerContext} from './playerContext';
 
 type LichessNeeds = {
@@ -52,6 +52,7 @@ export const PlayerProvider: FC<PlayerProviderProps> = ({needs, children}) => {
   const lichessPlayer = useMemo((): LichessPlayer => ({
     ...session.acts,
     signedInAs: () => unions.someCaseOf(session.now(), {signedIn: ({who}): string => who.name}),
+    friendsPermission: wanted => friendsPermission.heldIn(session.now(), wanted),
     onSignedOut: session.onSignedOut,
     whenSignedIn: show => unions.someCaseOf(signInState, {
       signedIn: ({who}): ReactNode => hydrated && show(who)
