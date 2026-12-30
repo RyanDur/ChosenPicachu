@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {lines, Snippet} from '@components/samples';
 import {MdnLink} from '@components/MdnLink';
-import {MaxHeightDiagram} from '../diagrams';
+import {MaxHeightDiagram} from './MaxHeightDiagram';
 import {RememberedFoldLink} from '../partLinks';
 import '../../Passages.css';
 

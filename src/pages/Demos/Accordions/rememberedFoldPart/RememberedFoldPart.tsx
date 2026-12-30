@@ -14,14 +14,12 @@ import {dealtFolds, foldInput, matchFoldType} from '../exhibitFolds';
 import {customPropertiesTaughtAt} from '../partPages';
 import {ExclusiveAccordion} from './ExclusiveAccordion';
 import {InclusiveAccordion} from './InclusiveAccordion';
-import {
-  FocusRingDiagram,
-  OffScreenInputDiagram,
-  RadioGroupDiagram,
-  KnownHeightDiagram,
-  SiblingSelectorDiagram,
-  ChevronDiagram
-} from '../diagrams';
+import {FocusRingDiagram} from './FocusRingDiagram';
+import {OffScreenInputDiagram} from './OffScreenInputDiagram';
+import {RadioGroupDiagram} from './RadioGroupDiagram';
+import {KnownHeightDiagram} from './KnownHeightDiagram';
+import {SiblingSelectorDiagram} from './SiblingSelectorDiagram';
+import {ChevronDiagram} from './ChevronDiagram';
 import exclusiveAccordionSource from './ExclusiveAccordion.tsx?sample';
 import inclusiveAccordionSource from './InclusiveAccordion.tsx?sample';
 import accordionsCss from '../Accordions.css?sample';
