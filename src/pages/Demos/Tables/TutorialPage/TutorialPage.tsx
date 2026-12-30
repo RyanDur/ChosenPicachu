@@ -1,12 +1,12 @@
 import {FC, ReactElement} from 'react';
 import {matchOn} from '@ryandur/sand';
-import {PartSection, PartBody, CurrentPartContext, PartOpening} from '@pages/Demos/part';
+import {PartSection, PartBody, CurrentPartContext, PartOpening, shownPart} from '@pages/Demos/part';
 import {PartFoot} from '@pages/Demos/part/PartFoot';
 import {Tabs, demoTab} from '@pages/Demos/tab';
 import {ArrangedColumnsTableBuild} from '../builds/ArrangedColumnsTable';
 import {ArrangedRowsTableBuild} from '../builds/ArrangedRowsTable';
 import {OrderedRowsTableBuild} from '../builds/OrderedRowsTable';
-import {Tutorial, tableTutorials, tableParts, tablesBook, tablesBookNeighbors} from '../partPages';
+import {Tutorial, tableTutorials, tableParts, tablesBook, tablesBookNeighbors, useShownTutorial} from '../partPages';
 import {AcceptanceExamples, PartStory, TraderPreview} from '../stories';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {ColumnListings} from './ColumnListings';
@@ -15,7 +15,6 @@ import {MenuListings} from './MenuListings';
 import {ResizeListings} from './ResizeListings';
 import {RowListings} from './RowListings';
 import {RowOpening} from './RowOpening';
-import {useTutorialOnThePage} from './useTutorialOnThePage';
 import {WorldDial} from '../WorldDial';
 import {Exhibit} from '../../Exhibit';
 import {TableNotes, WidenedTableNotes, RowsNotes, MovedRowsNotes} from './tableNotes';
@@ -91,7 +90,7 @@ const BuiltStoresNote: FC = () => {
 };
 
 export const TutorialPage: FC = () =>
-  useTutorialOnThePage().whenShown(tutorial => {
+  shownPart(useShownTutorial()).whenShown(tutorial => {
     const ordinal = tableTutorials.ordinalOf(tutorial);
     const place = `${demoTab.names[Tabs.tables]} · part ${ordinal} of ${tablesBook.partCount}`;
     const part = {
