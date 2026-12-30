@@ -346,6 +346,7 @@ tester.run('named-where-written', components.rules['named-where-written'], {
   valid: [
     {name: 'should accept a component written in the file', code: 'const Row = ({name}) => <li>{name}</li>;\nconst list = <Row name="a"/>;'},
     {name: 'should accept an imported component', code: 'import {Row} from "./Row";\nconst list = <Row name="a"/>;'},
+    {name: 'should accept a component lazy loads', code: 'const Room = lazy(() => import("./Room").then(({Room}) => ({default: Room})));\nconst page = <Room/>;'},
     {name: 'should accept a component made by memo', code: 'const Row = memo(({name}) => <li>{name}</li>);\nconst list = <Row name="a"/>;'},
     {name: 'should accept a component wrapped by React.memo where it is written', code: 'const Row = React.memo(({name}) => <li>{name}</li>);\nconst list = <Row name="a"/>;'},
     {name: 'should accept a component wrapped by forwardRef where it is written', code: 'const Row = forwardRef((props, ref) => <li ref={ref}/>);\nconst list = <Row/>;'},
@@ -443,11 +444,6 @@ tester.run('named-where-written', components.rules['named-where-written'], {
     {
       name: 'should refuse a picked component that memo wraps',
       code: 'const Table = memo(tables[build]);\nconst page = <Table/>;',
-      errors: [{messageId: 'picked', data: {name: 'Table'}}]
-    },
-    {
-      name: 'should refuse a component lazy makes',
-      code: 'const Table = lazy(() => import("./Table"));\nconst page = <Table/>;',
       errors: [{messageId: 'picked', data: {name: 'Table'}}]
     },
     {

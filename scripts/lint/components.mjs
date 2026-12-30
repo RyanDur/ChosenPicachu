@@ -479,12 +479,12 @@ const namedWhereWritten = {
     /**
      * @param {any} value
      * @param {readonly any[]} passed the definitions passed through on the way to it
-     * @returns {boolean} whether a value is a component written on the spot, a context, or either wrapped
+     * @returns {boolean} whether it is a component written on the spot, one lazy loads, a context, or one wrapped
      */
     const isWrittenHere = (value, passed) => {
       if (has(functionIn(value))) return true;
       if (value.type !== 'CallExpression') return false;
-      if (calledAs(value.callee) === 'createContext') return true;
+      if (['createContext', 'lazy'].includes(calledAs(value.callee))) return true;
       const inner = unwrapped(value.arguments[0]);
       if (empty(inner) || not(wrapsAComponent(value.callee))) return false;
       if (inner.type !== 'Identifier') return isWrittenHere(inner, passed);
