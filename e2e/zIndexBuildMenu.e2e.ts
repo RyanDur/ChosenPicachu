@@ -98,7 +98,7 @@ test('resizing the window after hiding the parts closes the open menu throws no 
   const menu = anchoredMenuExhibit(page);
   await page.goto(`${address}?demos-menu=anchor`);
   await menu.open();
-  await partsPanel(page).hidePartsByKey();
+  await partsPanel(page).hideByKey();
 
   await menu.resizesWindowTo({width: 1000, height: 900});
 

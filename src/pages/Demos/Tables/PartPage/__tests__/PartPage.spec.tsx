@@ -12,7 +12,7 @@ import {listingHeadings} from '@pages/Demos/tutorial/AnnotatedListing';
 import {explanation, listings} from '@pages/Demos/tutorial/__test_support';
 import {headingAbove} from '@__test_support/headingAbove';
 
-const needTitle = 'Start with the need';
+const needPartTitle = 'Start with the need';
 const needPage = demosAt('tables/the-need-and-its-clues');
 const sketchTitle = 'Sketch a design from the need';
 const sketchPage = demosAt('tables/the-sketch');
@@ -59,7 +59,7 @@ describe('the tables tab’s parts, each on its own page', () => {
     await tablesTab.place();
 
     expect(tablesTab.tabsOpening()).toBeVisible();
-    expect(tablesTab.tabsOpeningLeads(needTitle)).toBe(true);
+    expect(tablesTab.tabsOpeningLeads(needPartTitle)).toBe(true);
   });
 
   test('the tab’s own opening on the need’s page should stand outside the part, so the part opens with its own title',
@@ -68,7 +68,7 @@ describe('the tables tab’s parts, each on its own page', () => {
 
       await tablesTab.place();
 
-      expect(tablesTab.tabsOpeningInPart(needTitle)).toBe(false);
+      expect(tablesTab.tabsOpeningInPart(needPartTitle)).toBe(false);
     });
 
   test('the sketch’s page should leave the tab’s own opening to the need’s page', async () => {
@@ -82,7 +82,7 @@ describe('the tables tab’s parts, each on its own page', () => {
   test('following the need from the tables tab should open its page', async () => {
     render(<TestApp at={demosAt('tables')}/>);
 
-    await tablesTab.followPart(needTitle);
+    await tablesTab.followPart(needPartTitle);
 
     expect(await appAddress.movedOnFrom(demosAt('tables'))).toBe(needPage);
     expect(await tablesTab.place()).toBeVisible();
@@ -130,8 +130,8 @@ describe('the tables tab’s parts, each on its own page', () => {
 
     await tablesTab.place();
 
-    expect(tablesTab.titles(needTitle, 2)).toHaveLength(1);
-    expect(tablesTab.titles(needTitle)).toHaveLength(1);
+    expect(tablesTab.titles(needPartTitle, 2)).toHaveLength(1);
+    expect(tablesTab.titles(needPartTitle)).toHaveLength(1);
   });
 
   test('the need’s page should link the grip and its arrow keys to the drag sort tab’s keyboard part', async () => {
@@ -192,7 +192,7 @@ describe('the tables tab’s parts, each on its own page', () => {
   test('the build chosen on the tables tab should carry into the part it opens', async () => {
     render(<TestApp at={demosAt('tables', '?demos-world=vanilla')}/>);
 
-    await tablesTab.followPart(needTitle);
+    await tablesTab.followPart(needPartTitle);
 
     expect(await appAddress.movedOnFrom(demosAt('tables', '?demos-world=vanilla'))).toBe(demosAt('tables/the-need-and-its-clues', '?demos-world=vanilla'));
   });

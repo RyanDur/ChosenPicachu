@@ -91,7 +91,7 @@ describe('declining a challenge', () => {
   });
 
   test('should name a player without an account as another player', async () => {
-    const {declining} = await isChallenged(sentChallenges.anonymousChallenge());
+    const {declining} = await isChallenged(sentChallenges.anonymous());
     await waitingChallengeList.presses('Decline', 'Another player');
 
     await declining.takes();

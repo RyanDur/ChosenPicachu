@@ -50,7 +50,7 @@ const copiesRemovedBoardDuringQuestion = async (): Promise<void> => {
   opensAsRyan(browser);
   await removalQuestion.asksAbout(1);
   browser.loses(keptGames.keyOf('two'));
-  await boardCopy.asksForOfferedCopy();
+  await boardCopy.asksForOfferedOne();
   expect(await chessDashboard.says(notKept)).toBeVisible();
 };
 
@@ -246,7 +246,7 @@ describe('copying an anonymous board', () => {
     opensAsRyan(browserHoldingTwo());
     await removalQuestion.asksAbout(0);
 
-    await boardCopy.asksForOfferedCopy();
+    await boardCopy.asksForOfferedOne();
 
     expect(await chessDashboard.diagrams('Your boards')).toEqual(['The board after 1 move']);
     expect(await removalQuestion.shown()).toBeVisible();
@@ -257,7 +257,7 @@ describe('copying an anonymous board', () => {
     opensAsRyan(browser);
     await removalQuestion.asksAbout(1);
     browser.blocksStorage();
-    await boardCopy.asksForOfferedCopy();
+    await boardCopy.asksForOfferedOne();
     browser.allowsStorageAgain();
 
     keptGames.writeTo(browser.tab(), {...oneMoveGame, id: 'three', lastPlayed: 3});

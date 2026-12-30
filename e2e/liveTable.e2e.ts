@@ -7,9 +7,9 @@ test('a reader of the live table in Vanilla reads what the store holds, under th
   await standInMarket(page).keepsItsFeedQuiet();
   await page.goto('demos/tables/the-live-table-and-the-store/?demos-world=vanilla');
   await siteFrame(page).hydrated();
-  const {saysUnderTable, stepOnPath} = liveTables.part(page);
+  const {saysUnderneath, stepOnPath} = liveTables.part(page);
 
-  await expect(saysUnderTable(/^2 trades held\. The last write changed \d+ of 30 cells\.$/)).toBeVisible();
+  await expect(saysUnderneath(/^2 trades held\. The last write changed \d+ of 30 cells\.$/)).toBeVisible();
   await expect.soft(stepOnPath('3 · the store')).toHaveText(/2 trades in the last hour/);
 });
 

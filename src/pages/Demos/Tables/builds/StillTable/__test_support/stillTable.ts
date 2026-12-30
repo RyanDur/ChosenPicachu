@@ -16,9 +16,9 @@ export const stillTable = {
   rowNames: (): string[] => within(table()).getAllByRole('rowheader').map(textOf),
   found: (): Promise<HTMLElement> => screen.findByRole('table', {name: tableName}),
   drawn: (): HTMLElement => table(),
-  pageTable: (): HTMLElement | null => screen.queryByRole('table', {name: tableName}),
+  inPage: (): HTMLElement | null => screen.queryByRole('table', {name: tableName}),
   section: (): HTMLElement => screen.getByRole('region', {name: 'the still table'}),
-  liveRegionTable: (): HTMLElement =>
+  inLiveRegion: (): HTMLElement =>
     within(screen.getByRole('region', {name: 'the live table'})).getByRole('table', {name: tableName}),
   everyOne: (): HTMLElement[] => screen.getAllByRole('table', {name: tableName}),
   numbersIn: (drawn: HTMLElement): string[] => within(drawn).getAllByRole('cell').map(textOf),

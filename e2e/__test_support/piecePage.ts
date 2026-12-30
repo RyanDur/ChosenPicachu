@@ -13,7 +13,7 @@ export const piecePage = (page: Page) => {
   return {
     piece,
     pictureNamed: (name: string): Locator => piece.getByRole('img', {name, exact: true}),
-    opensPieceWithStalledPicture: async (): Promise<void> => {
+    opensWithStalledPicture: async (): Promise<void> => {
       const picture = readFileSync('scripts/lighthouse/fixtures/assets/vam-0-800.jpg');
       await page.route(artInstitutePieceAddress, route => route.fulfill({
         json: {data: artInstitutePainting.record}

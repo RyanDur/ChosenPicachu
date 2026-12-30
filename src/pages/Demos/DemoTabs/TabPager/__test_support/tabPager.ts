@@ -24,7 +24,7 @@ export const tabPager = {
     const [currentTab] = await currentLinks('page');
     return currentTab;
   },
-  currentTabButNotPage: async (): Promise<HTMLElement> => {
+  currentButNotPage: async (): Promise<HTMLElement> => {
     const [currentTab] = await currentLinks(true);
     return currentTab;
   },

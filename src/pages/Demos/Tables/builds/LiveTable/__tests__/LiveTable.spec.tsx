@@ -29,7 +29,7 @@ describe('the live table', () => {
     standInTradeHistory.answers([]);
     await liveTableStreaming();
 
-    expect(stillTable.liveRegionTable())
+    expect(stillTable.inLiveRegion())
       .toBeInTheDocument();
   });
 

@@ -70,7 +70,7 @@ const takesPressAtSharedPoint = async (
   return after !== 'not drawn yet' && Math.abs(after.x - position.x) <= 1 && Math.abs(after.y - position.y) <= 1;
 };
 
-const takesPressAtOverlap = (drawing: Locator, pressed: OverlappedBox): Promise<boolean> => {
+const listOrCardTakesPress = (drawing: Locator, pressed: OverlappedBox): Promise<boolean> => {
   const drawn: Record<OverlappedBox, Locator> = {
     'the list': drawing.getByRole('list'),
     'card B': drawing.getByText('Card B · z-index: 1', {exact: true})
@@ -79,5 +79,5 @@ const takesPressAtOverlap = (drawing: Locator, pressed: OverlappedBox): Promise<
 };
 
 export const drawingOverlap = {
-  boxesOnceAllDrawn, meet, middleOf: overlapMiddle, takesPressAtSharedPoint, takesPressAtOverlap
+  boxesOnceAllDrawn, meet, middleOf: overlapMiddle, takesPressAtSharedPoint, listOrCardTakesPress
 };

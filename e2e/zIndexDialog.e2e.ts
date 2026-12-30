@@ -23,7 +23,7 @@ test.describe('with script turned off', {tag: '@serverRendered'}, () => {
     const exhibit = modalDialogExhibit(page);
     await page.goto(address);
 
-    await exhibit.openDialogFromHTML();
+    await exhibit.openFromHTML();
 
     await expect.poll(exhibit.placeInWindow).toEqual(windowMiddle);
   });
@@ -31,7 +31,7 @@ test.describe('with script turned off', {tag: '@serverRendered'}, () => {
   test('a modal opened from the HTML alone keeps Tab from Open, on the page behind it', async ({page}) => {
     const exhibit = modalDialogExhibit(page);
     await page.goto(address);
-    await exhibit.openDialogFromHTML();
+    await exhibit.openFromHTML();
 
     await tabsWithoutReachingOpen(page);
   });
@@ -50,7 +50,7 @@ test('a dialog opened with show() lets the Tab key go on past its buttons to Ope
   const exhibit = modalDialogExhibit(page);
   await page.goto(address);
   await exhibit.openWith('show()');
-  await exhibit.openDialog();
+  await exhibit.openOnceHydrated();
 
   await page.keyboard.press('Tab');
   await expect(exhibit.confirm).toBeFocused();
@@ -62,7 +62,7 @@ test('a dialog opened with show() lets the Tab key go on past its buttons to Ope
 test('a dialog opened with show-modal closes on Cancel', async ({page}) => {
   const exhibit = modalDialogExhibit(page);
   await page.goto(address);
-  await exhibit.openDialog();
+  await exhibit.openOnceHydrated();
 
   await exhibit.closeBy('Cancel');
 
@@ -72,7 +72,7 @@ test('a dialog opened with show-modal closes on Cancel', async ({page}) => {
 test('a dialog opened with show-modal closes on Delete', async ({page}) => {
   const exhibit = modalDialogExhibit(page);
   await page.goto(address);
-  await exhibit.openDialog();
+  await exhibit.openOnceHydrated();
 
   await exhibit.closeBy('Delete');
 
@@ -82,7 +82,7 @@ test('a dialog opened with show-modal closes on Delete', async ({page}) => {
 test('a closed modal gives the focus back to Delete card', async ({page}) => {
   const exhibit = modalDialogExhibit(page);
   await page.goto(address);
-  await exhibit.openDialog();
+  await exhibit.openOnceHydrated();
 
   await exhibit.closeBy('Escape');
 
@@ -94,7 +94,7 @@ test('a modal taken away by Back gives the focus back to Delete card', async ({p
   await page.goto(address);
   await exhibit.openWith('show()');
   await exhibit.openWith('show-modal');
-  await exhibit.openDialog();
+  await exhibit.openOnceHydrated();
 
   await page.goBack();
 
@@ -106,7 +106,7 @@ test('a dialog opened with show() opens under its button, over card two', async 
   await page.goto(address);
   await exhibit.openWith('show()');
 
-  await exhibit.openDialog();
+  await exhibit.openOnceHydrated();
 
   await expect.poll(exhibit.underItsButtonOverCardTwo).toBe(true);
 });
@@ -118,11 +118,11 @@ test('a dialog left open with show() opens with show-modal after Forward to the 
   await exhibit.openWith('show-modal');
   await page.goBack();
   await exhibit.showsWay('show()');
-  await exhibit.openDialog();
+  await exhibit.openOnceHydrated();
   await page.goForward();
   await exhibit.showsWay('show-modal');
 
-  await exhibit.openDialog();
+  await exhibit.openOnceHydrated();
 
   await expect.poll(exhibit.placeInWindow).toEqual(windowMiddle);
 });

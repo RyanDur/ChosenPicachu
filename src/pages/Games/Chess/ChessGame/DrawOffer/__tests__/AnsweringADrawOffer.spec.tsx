@@ -33,7 +33,7 @@ const opensBoard = async (seated: GameFields = {}, at = board) => {
   return {streams, stream, moving, answering};
 };
 
-const isOfferedDraw = async (seated: GameFields = {}, at = board) => {
+const receivesDrawOffer = async (seated: GameFields = {}, at = board) => {
   const opened = await opensBoard(seated, at);
   opened.stream.sends(lichessGame.offersDraw(oneMoveEach, 'black'));
   await waitFor(async () => expect(await drawOffer.saidOnCard()).not.toHaveLength(0));
@@ -59,25 +59,25 @@ describe('a draw the other player offers', () => {
   });
 
   test('should be the opponent’s when they have no name', async () => {
-    await isOfferedDraw({opponent: lichessGame.anonymousOpponent});
+    await receivesDrawOffer({opponent: lichessGame.anonymousOpponent});
 
     expect(await drawOffer.saidOnCard()).toEqual(['Your opponent offers a draw.']);
   });
 
   test('should be said under the board when the details are hidden', async () => {
-    await isOfferedDraw({}, boardWithNoDetails);
+    await receivesDrawOffer({}, boardWithNoDetails);
 
     expect(await drawOffer.saidUnderBoard()).toEqual(['iris_mori offers a draw.']);
   });
 
   test('should be said only on the card when the details are shown', async () => {
-    await isOfferedDraw();
+    await receivesDrawOffer();
 
     expect(await drawOffer.saidUnderBoard()).toEqual([]);
   });
 
   test('should be gone, and said to be declined, when the player declines it in another place', async () => {
-    const {stream} = await isOfferedDraw();
+    const {stream} = await receivesDrawOffer();
 
     stream.sends(lichessGame.declinesDraw('white'));
 
@@ -86,7 +86,7 @@ describe('a draw the other player offers', () => {
   });
 
   test('should be gone once the game has ended', async () => {
-    const {stream} = await isOfferedDraw();
+    const {stream} = await receivesDrawOffer();
 
     stream.sends({...lichessGame.offersDraw(oneMoveEach, 'black', 'resign'), winner: 'white'});
 
@@ -97,7 +97,7 @@ describe('a draw the other player offers', () => {
 
 describe('accepting a draw', () => {
   test('should tell Lichess yes', async () => {
-    const {answering} = await isOfferedDraw();
+    const {answering} = await receivesDrawOffer();
 
     await drawOffer.accepts();
 
@@ -105,7 +105,7 @@ describe('accepting a draw', () => {
   });
 
   test('should tell Lichess yes from under the board', async () => {
-    const {answering} = await isOfferedDraw({}, boardWithNoDetails);
+    const {answering} = await receivesDrawOffer({}, boardWithNoDetails);
 
     await drawOffer.answersUnderBoard('Accept');
 
@@ -113,7 +113,7 @@ describe('accepting a draw', () => {
   });
 
   test('should take the offer off the page while Lichess is asked', async () => {
-    await isOfferedDraw();
+    await receivesDrawOffer();
 
     await drawOffer.accepts();
 
@@ -121,7 +121,7 @@ describe('accepting a draw', () => {
   });
 
   test('should leave the focus in the game', async () => {
-    await isOfferedDraw();
+    await receivesDrawOffer();
 
     await drawOffer.accepts();
 
@@ -129,7 +129,7 @@ describe('accepting a draw', () => {
   });
 
   test('should end the game as a draw agreed', async () => {
-    const {stream, answering} = await isOfferedDraw();
+    const {stream, answering} = await receivesDrawOffer();
     await drawOffer.accepts();
     await answering.takes();
 
@@ -140,7 +140,7 @@ describe('accepting a draw', () => {
   });
 
   test('should leave no piece that can be picked up', async () => {
-    const {stream} = await isOfferedDraw();
+    const {stream} = await receivesDrawOffer();
     await drawOffer.accepts();
     stream.sends(lichessGame.offersDraw(oneMoveEach, 'black', 'draw'));
     await chessGame.resultSaid('Draw agreed.');
@@ -151,7 +151,7 @@ describe('accepting a draw', () => {
   });
 
   test('should say so, and show the offer again, when Lichess does not take the answer', async () => {
-    const {answering} = await isOfferedDraw();
+    const {answering} = await receivesDrawOffer();
     await drawOffer.accepts();
 
     await answering.refuses();
@@ -162,7 +162,7 @@ describe('accepting a draw', () => {
   });
 
   test('should say the answer may not have been sent when Lichess is silent', async () => {
-    const {answering} = await isOfferedDraw();
+    const {answering} = await receivesDrawOffer();
     await drawOffer.accepts();
 
     await answering.goesSilent();
@@ -171,7 +171,7 @@ describe('accepting a draw', () => {
   });
 
   test('should say Lichess is busy when it asks for a wait', async () => {
-    const {answering} = await isOfferedDraw();
+    const {answering} = await receivesDrawOffer();
     await drawOffer.accepts();
 
     await answering.refuses(429);
@@ -186,7 +186,7 @@ describe('an accepted draw that Lichess took and has not ended the game for', ()
   const isAccepted = async () => {
     heldClock.hold();
     onTestFinished(() => void vi.useRealTimers());
-    const opened = await isOfferedDraw();
+    const opened = await receivesDrawOffer();
     await drawOffer.accepts();
     await opened.answering.takes();
     return opened;
@@ -286,7 +286,7 @@ describe('declining a draw', () => {
   const notSent = 'Lichess did not answer, so your answer may not have been sent.';
 
   test('should tell Lichess no', async () => {
-    const {answering} = await isOfferedDraw();
+    const {answering} = await receivesDrawOffer();
 
     await drawOffer.declines();
 
@@ -294,7 +294,7 @@ describe('declining a draw', () => {
   });
 
   test('should leave the focus in the game', async () => {
-    await isOfferedDraw();
+    await receivesDrawOffer();
 
     await drawOffer.declines();
 
@@ -302,7 +302,7 @@ describe('declining a draw', () => {
   });
 
   test('should say the player declined, and that the game goes on', async () => {
-    const {answering} = await isOfferedDraw();
+    const {answering} = await receivesDrawOffer();
     await drawOffer.declines();
 
     await answering.takes();
@@ -312,7 +312,7 @@ describe('declining a draw', () => {
   });
 
   test('should tell a screen reader only that, and not the last move again', async () => {
-    const {answering} = await isOfferedDraw();
+    const {answering} = await receivesDrawOffer();
     await drawOffer.declines();
 
     await answering.takes();
@@ -321,7 +321,7 @@ describe('declining a draw', () => {
   });
 
   test('should say so when Lichess tells of it before it answers', async () => {
-    const {stream} = await isOfferedDraw();
+    const {stream} = await receivesDrawOffer();
     await drawOffer.declines();
 
     stream.sends(lichessGame.declinesDraw('white'));
@@ -330,7 +330,7 @@ describe('declining a draw', () => {
   });
 
   test('should say so when Lichess tells of it after it did not answer', async () => {
-    const {stream, answering} = await isOfferedDraw();
+    const {stream, answering} = await receivesDrawOffer();
     await drawOffer.declines();
     await answering.goesSilent();
     await chessGame.resultSaid(notSent);
@@ -342,7 +342,7 @@ describe('declining a draw', () => {
   });
 
   test('should no longer be said after the player’s next move', async () => {
-    const {answering} = await isOfferedDraw();
+    const {answering} = await receivesDrawOffer();
     await drawOffer.declines();
     await answering.takes();
     await chessGame.resultSaid('You declined the draw. Your move. You play white.');
@@ -355,7 +355,7 @@ describe('declining a draw', () => {
 
 describe('moving instead of answering a draw', () => {
   test('should take the offer off the page', async () => {
-    await isOfferedDraw();
+    await receivesDrawOffer();
 
     await chessGame.pressInTurn('g1', 'f3');
 
@@ -363,7 +363,7 @@ describe('moving instead of answering a draw', () => {
   });
 
   test('should not bring the offer back with the line for that move', async () => {
-    const {stream} = await isOfferedDraw();
+    const {stream} = await receivesDrawOffer();
     await chessGame.pressInTurn('g1', 'f3');
 
     stream.sends(lichessGame.offersDraw(movesAfterKnight, 'black'));
@@ -377,7 +377,7 @@ describe('moving instead of answering a draw', () => {
   test('should not bring the offer back when the connection drops in between', async () => {
     heldClock.hold();
     onTestFinished(() => void vi.useRealTimers());
-    const {streams, stream} = await isOfferedDraw();
+    const {streams, stream} = await receivesDrawOffer();
     await chessGame.pressInTurn('g1', 'f3');
     stream.breaks();
     await chessGame.resultSaid('Lichess stopped answering, so this board may be behind. Trying again.');
@@ -392,7 +392,7 @@ describe('moving instead of answering a draw', () => {
   });
 
   test('should show the offer again when Lichess sends the move back', async () => {
-    const {moving} = await isOfferedDraw();
+    const {moving} = await receivesDrawOffer();
     await chessGame.pressInTurn('g1', 'f3');
     await noOfferIsShown();
 
@@ -404,7 +404,7 @@ describe('moving instead of answering a draw', () => {
 
 describe('a draw that nobody agreed', () => {
   test('should not be said to be agreed when a move brought it, with an offer standing', async () => {
-    const {stream} = await isOfferedDraw();
+    const {stream} = await receivesDrawOffer();
 
     stream.sends(lichessGame.offersDraw(movesAfterKnight, 'black', 'draw'));
 

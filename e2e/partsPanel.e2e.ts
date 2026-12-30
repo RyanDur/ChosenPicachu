@@ -15,7 +15,7 @@ test('a reader opens a shared link with the parts hidden, brings them back to ch
   });
 
   await test.step('shows the parts and follows one', async () => {
-    await panel.revealParts();
+    await panel.reveal();
     await tablesDemo(page).partLink('Slice the design into stories').click();
 
     await expect(page).toHaveURL(/\/demos\/tables\/the-slices\/\?demos-parts=shown$/);
@@ -23,7 +23,7 @@ test('a reader opens a shared link with the parts hidden, brings them back to ch
   });
 
   await test.step('hides the parts, and their count and Show parts stay', async () => {
-    await panel.hideParts();
+    await panel.hide();
 
     await expect(panel.parts).toBeHidden();
     await expect(panel.partsCount).toBeVisible();
@@ -31,7 +31,7 @@ test('a reader opens a shared link with the parts hidden, brings them back to ch
   });
 
   await test.step('goes on to the next part, where the parts are still hidden and its world dial shows', async () => {
-    await panel.goToNextPart();
+    await panel.goToNext();
 
     await expect(page).toHaveURL(/\/demos\/tables\/the-still-table\/\?demos-parts=hidden$/);
     await expect(panel.partTitled('Read the market in a table')).toBeVisible();
@@ -60,7 +60,7 @@ test('a reader opens a shared link with the parts hidden, brings them back to ch
   await test.step('goes Back and shows the parts, with the part they are on marked', async () => {
     await page.goBack();
     await expect(panel.partTitled('Slice the design into stories')).toBeVisible();
-    await panel.revealParts();
+    await panel.reveal();
 
     await expect(panel.parts).toBeVisible();
     await expect.soft(tablesDemo(page).partLink('Slice the design into stories')).toHaveAttribute('aria-current', 'page');

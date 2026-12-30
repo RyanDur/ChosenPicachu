@@ -32,7 +32,7 @@ test.describe('the part Widen a column in react, its parts hidden', {tag: '@desk
     await waitUntilSteady(page, () => held.textContent());
     const resized = await held.textContent();
 
-    await partsPanel(page).hideParts();
+    await partsPanel(page).hide();
 
     await expect(held).toHaveText(String(resized));
   });

@@ -201,7 +201,7 @@ describe('the frame in Vanilla', () => {
     async () => {
       await tellsFrameChoices();
 
-      expect(stillTable.pageTable()).toBeInTheDocument();
+      expect(stillTable.inPage()).toBeInTheDocument();
     });
 
   test('should show the frame in place of the table it drew a second after it loads, though the frame never says it has applied the reader’s choices',
@@ -210,7 +210,7 @@ describe('the frame in Vanilla', () => {
 
       await heldClock.moves(1000);
 
-      await waitFor(() => expect(stillTable.pageTable()).not.toBeInTheDocument());
+      await waitFor(() => expect(stillTable.inPage()).not.toBeInTheDocument());
     });
 });
 

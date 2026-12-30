@@ -3,7 +3,7 @@ import {test} from './__test_support/journey';
 import {chessGame, finishedChessGame, documentScroll} from './__test_support';
 
 test('players look through a long game, and its list is at the move shown but where they take it themselves', async ({page}) => {
-  await finishedChessGame.opensLongGame(page);
+  await finishedChessGame.opensLongOne(page);
   await expect(chessGame.moveListedAt(page, 150)).toBeInViewport();
 
   await test.step('step by the arrows and the slider, and the list follows', async () => {
@@ -46,7 +46,7 @@ test('players look through a long game, and its list is at the move shown but wh
 
 test('players step under the board with the list below the screen, and it follows with the page where it was', {tag: '@firefox'}, async ({page}) => {
   await page.setViewportSize({width: 390, height: 400});
-  await finishedChessGame.opensLongGame(page);
+  await finishedChessGame.opensLongOne(page);
   await chessGame.stepUnderBoard(page, 'Forward one move').scrollIntoViewIfNeeded();
   const where = await documentScroll.y(page);
 
@@ -59,7 +59,7 @@ test('players step under the board with the list below the screen, and it follow
 });
 
 test('players hold an arrow through a long game, and the address ends on the move shown', {tag: '@webkit'}, async ({page}) => {
-  await finishedChessGame.opensLongGame(page, 0);
+  await finishedChessGame.opensLongOne(page, 0);
 
   await chessGame.step(page, 'Forward one move').focus();
   for (let press = 0; press < 120; press++) await page.keyboard.press('Enter');

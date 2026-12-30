@@ -19,7 +19,7 @@ export const modalDialogExhibit = (page: Page) => {
   const dialog = page.getByRole('dialog', {name: 'Delete this card?', exact: true});
   const cardTwosWords = exhibit.getByText('Card two', {exact: true});
   const open = littlePage.getByRole('button', {name: 'Open', exact: true});
-  const openDialogFromHTML = async (): Promise<void> => {
+  const openFromHTML = async (): Promise<void> => {
     await deleteCard.focus();
     await page.keyboard.press('Enter');
     await dialog.waitFor();
@@ -40,11 +40,11 @@ export const modalDialogExhibit = (page: Page) => {
       await littlePage.focus();
       await page.keyboard.press('Tab');
     },
-    openDialog: async (): Promise<void> => {
+    openOnceHydrated: async (): Promise<void> => {
       await siteFrame(page).hydrated();
-      await openDialogFromHTML();
+      await openFromHTML();
     },
-    openDialogFromHTML,
+    openFromHTML,
     closeBy: async (way: ClosedBy): Promise<void> => way === 'Escape'
       ? page.keyboard.press('Escape')
       : dialog.getByRole('button', {name: way, exact: true}).press('Enter'),

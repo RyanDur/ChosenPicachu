@@ -34,7 +34,7 @@ describe('the live frame', () => {
     standInTradeHistory.keepsQuiet();
     await standStreaming();
 
-    expect(stillTable.liveRegionTable())
+    expect(stillTable.inLiveRegion())
       .toBeInTheDocument();
   });
 

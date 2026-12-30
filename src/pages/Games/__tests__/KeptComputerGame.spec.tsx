@@ -130,7 +130,7 @@ describe('a kept game against the computer', () => {
 
     await removalQuestion.asksAbout(0, 'Your boards');
 
-    expect(await removalQuestion.computerGameQuestion()).toBeVisible();
+    expect(await removalQuestion.forComputerGame()).toBeVisible();
   });
 
   test('should be kept again when the player opens it after removing it', async () => {
