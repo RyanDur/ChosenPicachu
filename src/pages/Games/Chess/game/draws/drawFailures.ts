@@ -1,4 +1,4 @@
-import {WhyNotTaken} from '@components/lichess';
+import {GameActionFailure} from '@components/lichess';
 import {DrawAsked, Unheard} from './draws';
 
 const busy = 'Lichess is busy. Try again in a minute.';
@@ -7,7 +7,7 @@ const offerSignInChanged = 'Your sign-in changed before Lichess took your draw o
 
 const answerSignInChanged = 'Your sign-in changed before Lichess took your answer on the draw. Answer again.';
 
-const answering: Readonly<Record<WhyNotTaken, string>> = {
+const answering: Readonly<Record<GameActionFailure, string>> = {
   refused: 'Lichess did not take your answer on the draw. The board will show how the game stands.',
   silent: 'Lichess did not answer, so your answer may not have been sent.',
   busy,
@@ -15,7 +15,7 @@ const answering: Readonly<Record<WhyNotTaken, string>> = {
   signInEnded: answerSignInChanged
 };
 
-const notTaken: Readonly<Record<DrawAsked, Readonly<Record<WhyNotTaken, string>>>> = {
+const notTaken: Readonly<Record<DrawAsked, Readonly<Record<GameActionFailure, string>>>> = {
   offering: {
     refused: 'Lichess did not take your draw offer. The board will show how the game stands.',
     silent: 'Lichess did not answer, so your draw offer may not have been sent.',
@@ -33,6 +33,6 @@ const unheard: Readonly<Record<Unheard, string>> = {
 };
 
 export const drawFailures = {
-  said: (asked: DrawAsked, why: WhyNotTaken): string => notTaken[asked][why],
+  said: (asked: DrawAsked, why: GameActionFailure): string => notTaken[asked][why],
   unheardSaid: (asked: Unheard): string => unheard[asked]
 };

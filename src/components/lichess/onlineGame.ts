@@ -5,50 +5,45 @@ import {Move, Side} from '@components/chess';
 import {Clock} from '@components/chess/clock';
 import {bearing} from './bearing';
 import {lichessClock} from './clocks';
-import {patience, Ask, Requests} from './requestQueue';
+import {PlayerRequest} from './playerRequest';
+import {patience, Asker} from './requestQueue';
 import {uciMoves} from './uciMoves';
 
-type AsThePlayer = {
-  readonly lichessRequests: Requests;
-  readonly lichess: string;
-  readonly token: string;
-};
-
-type Asked = AsThePlayer & {
+type ComputerGameRequest = PlayerRequest & {
   readonly level: number;
   readonly side: Side;
   readonly clock?: Clock;
 };
 
-type OfTheGame = AsThePlayer & {readonly id: string};
+type GameRequest = PlayerRequest & {readonly id: string};
 
-type Moving = OfTheGame & {readonly move: Move};
+type MoveRequest = GameRequest & {readonly move: Move};
 
-type Talking = OfTheGame & {readonly words: string};
+type ChatLineRequest = GameRequest & {readonly words: string};
 
-type Telling = Omit<OfTheGame, 'lichessRequests'> & {readonly ask: Ask};
+type QueuedGameRequest = Omit<GameRequest, 'lichessRequests'> & {readonly ask: Asker};
 
-type ToldWith = {readonly fields?: Record<string, string>; readonly waits?: number};
+type PostOptions = {readonly fields?: Record<string, string>; readonly waits?: number};
 
 export type StartedGame = {readonly id: string; readonly side: Side};
 
-type WhyNotDone = 'signedOut' | 'signInEnded' | 'busy' | 'silent' | 'refused';
+type GameFailure = 'signedOut' | 'signInEnded' | 'busy' | 'silent' | 'refused';
 
-export type WhyNotStarted = WhyNotDone;
+export type StartFailure = GameFailure;
 
-export type WhyNotTaken = WhyNotDone;
+export type GameActionFailure = GameFailure;
 
 const given = schema.object({required: {id: schema.string}});
 
-const reasons: Partial<Record<HTTPError, WhyNotStarted>> = {
+const reasons: Partial<Record<HTTPError, StartFailure>> = {
   [HTTPError.UNAUTHORIZED]: 'signInEnded',
   [HTTPError.TOO_MANY_REQUESTS]: 'busy',
   [HTTPError.NETWORK_ERROR]: 'silent'
 };
 
 const startAgainstTheComputer = (
-  {lichessRequests, lichess, token, level, side, clock}: Asked
-): Result.Async<StartedGame, WhyNotStarted> =>
+  {lichessRequests, lichess, token, level, side, clock}: ComputerGameRequest
+): Result.Async<StartedGame, StartFailure> =>
   lichessRequests.ask(() => http.postForm<unknown>(
     `${lichess}/api/challenge/ai`,
     {level: String(level), color: side, ...lichessClock.fields(clock)},
@@ -58,7 +53,7 @@ const startAgainstTheComputer = (
     .map(({id}): StartedGame => ({id, side}))
     .or(error => asyncFailure(maybe(reasons[error]).orElse('refused')));
 
-const reasonsNotTaken: Partial<Record<HTTPError, WhyNotTaken>> = {
+const actionFailures: Partial<Record<HTTPError, GameActionFailure>> = {
   [HTTPError.UNAUTHORIZED]: 'signInEnded',
   [HTTPError.TOO_MANY_REQUESTS]: 'busy',
   [HTTPError.BAD_REQUEST]: 'refused',
@@ -67,30 +62,30 @@ const reasonsNotTaken: Partial<Record<HTTPError, WhyNotTaken>> = {
 };
 
 const tellsTheGame = (
-  {ask, lichess, token, id}: Telling, what: string,
-  {fields = {}, waits = patience.whenStaying}: ToldWith = {}
-): Result.Async<void, WhyNotTaken> =>
+  {ask, lichess, token, id}: QueuedGameRequest, what: string,
+  {fields = {}, waits = patience.whenStaying}: PostOptions = {}
+): Result.Async<void, GameActionFailure> =>
   ask(() => http.postForm<unknown>(
     `${lichess}/api/board/game/${id}/${what}`,
     fields,
     {...bearing(token), signal: patience.runsOutAfter(waits)}
   ))
     .map((): void => undefined)
-    .or(error => asyncFailure(maybe(reasonsNotTaken[error]).orElse('silent')));
+    .or(error => asyncFailure(maybe(actionFailures[error]).orElse('silent')));
 
-const cutsIn = ({lichessRequests, ...game}: OfTheGame, what: string): Result.Async<void, WhyNotTaken> =>
+const cutsIn = ({lichessRequests, ...game}: GameRequest, what: string): Result.Async<void, GameActionFailure> =>
   tellsTheGame({...game, ask: request => lichessRequests.cutIn(request)}, what);
 
-const play = ({move, ...asked}: Moving): Result.Async<void, WhyNotTaken> =>
-  cutsIn(asked, `move/${uciMoves.written(move)}`);
+const play = ({move, ...game}: MoveRequest): Result.Async<void, GameActionFailure> =>
+  cutsIn(game, `move/${uciMoves.written(move)}`);
 
-const resign = (asked: OfTheGame): Result.Async<void, WhyNotTaken> => cutsIn(asked, 'resign');
+const resign = (game: GameRequest): Result.Async<void, GameActionFailure> => cutsIn(game, 'resign');
 
-const agreesToADraw = (asked: OfTheGame): Result.Async<void, WhyNotTaken> => cutsIn(asked, 'draw/yes');
+const agreesToADraw = (game: GameRequest): Result.Async<void, GameActionFailure> => cutsIn(game, 'draw/yes');
 
-const declinesADraw = (asked: OfTheGame): Result.Async<void, WhyNotTaken> => cutsIn(asked, 'draw/no');
+const declinesADraw = (game: GameRequest): Result.Async<void, GameActionFailure> => cutsIn(game, 'draw/no');
 
-const say = ({words, lichessRequests, ...game}: Talking): Result.Async<void, WhyNotTaken> => tellsTheGame(
+const say = ({words, lichessRequests, ...game}: ChatLineRequest): Result.Async<void, GameActionFailure> => tellsTheGame(
   {...game, ask: request => lichessRequests.ask(request)}, 'chat',
   {fields: {room: 'player', text: words}, waits: patience.whenAMoveMayWait}
 );

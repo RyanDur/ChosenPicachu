@@ -3,8 +3,9 @@ import * as schema from 'schemawax';
 import {decoded, http, HTTPError} from '@transport';
 import {bearing} from '../bearing';
 import {clientId} from './clientId';
-import {patience, Requests} from '../requestQueue';
-import {WhyNotKnown, whyNotKnown} from '../whyNotKnown';
+import {PlayerRequest} from '../playerRequest';
+import {patience} from '../requestQueue';
+import {ReadFailure, readFailure} from '../readFailure';
 
 export type SignedIn = {
   readonly token: string;
@@ -33,8 +34,6 @@ const player = schema.object({required: {username: schema.string}});
 
 // Lichess writes `kid` only for a child's account, and leaves it out of its documents
 const childs = schema.object({optional: {kid: schema.boolean}}).andThen(({kid = false}) => kid);
-
-type Asked = {readonly lichessRequests: Requests; readonly lichess: string; readonly token: string};
 
 type Named = Pick<SignedIn, 'name' | 'isAChilds'>;
 
@@ -66,11 +65,11 @@ const signOutToLeave = (lichess: string, tokens: readonly string[]): Result.Asyn
 const accountOf = (lichess: string, token: string, signal: AbortSignal): Result.Async<unknown, HTTPError> =>
   http.get<unknown>(`${lichess}/api/account`, {...bearing(token), signal});
 
-const isAChilds = ({lichessRequests, lichess, token}: Asked): Result.Async<boolean, WhyNotKnown> =>
+const isAChilds = ({lichessRequests, lichess, token}: PlayerRequest): Result.Async<boolean, ReadFailure> =>
   lichessRequests
     .askGivingWay(cutInto => accountOf(lichess, token, patience.runsOutOnLeaving(patience.whenStaying, cutInto)))
     .mBind(decoded.by(childs))
-    .or(error => asyncFailure(whyNotKnown.from(error)));
+    .or(error => asyncFailure(readFailure.from(error)));
 
 const nameOf = (lichess: string, token: string, signal: AbortSignal): Result.Async<Named, HTTPError> =>
   accountOf(lichess, token, signal)

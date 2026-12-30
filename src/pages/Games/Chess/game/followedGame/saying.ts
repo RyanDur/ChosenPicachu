@@ -1,5 +1,5 @@
 import {has, is, maybe, Maybe, not} from '@ryandur/sand';
-import {WhyNotTaken} from '@components/lichess';
+import {GameActionFailure} from '@components/lichess';
 import {Chat} from '@components/lichess/followedGame';
 
 type Lines = Chat['lines'];
@@ -8,7 +8,7 @@ type Counted = {readonly alreadySaid: number; readonly isInPart: boolean};
 
 export type LineSent = {readonly words: string; readonly counted: Counted};
 
-export type WhyNotSaid = WhyNotTaken | 'unheard';
+export type WhyNotSaid = GameActionFailure | 'unheard';
 
 type Sent = {
   readonly line: LineSent;
@@ -44,7 +44,7 @@ const answered = (held: Saying, {line, ...told}: Omit<Sent, 'counted'>): Saying 
 
 const taken = (held: Saying, line: LineSent): Saying => answered(held, {line, stands: 'taken'});
 
-const notTaken = (held: Saying, line: LineSent, whyNot: WhyNotTaken): Saying =>
+const notTaken = (held: Saying, line: LineSent, whyNot: GameActionFailure): Saying =>
   answered(held, {line, stands: 'notSaid', whyNot});
 
 const isWaitedFor = ({sent}: Saying): boolean => maybe(sent).map(({stands}) => stands === 'taken').orElse(false);

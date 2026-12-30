@@ -1,18 +1,18 @@
 import {Maybe, nothing, some} from '@ryandur/sand';
 import {actions, reducers} from '@components/store';
 import {unions} from '@components/unions';
-import {WhyNotStarted} from '@components/lichess';
+import {StartFailure} from '@components/lichess';
 
 export type Start =
   | {readonly type: 'ready'}
   | {readonly type: 'asking'}
   | {readonly type: 'opened'; readonly id: string}
-  | {readonly type: 'failed'; readonly why: WhyNotStarted};
+  | {readonly type: 'failed'; readonly why: StartFailure};
 
 export type StartChange =
   | {readonly type: 'asked'}
   | {readonly type: 'opened'; readonly id: string}
-  | {readonly type: 'failed'; readonly why: WhyNotStarted};
+  | {readonly type: 'failed'; readonly why: StartFailure};
 
 const initial: Start = {type: 'ready'};
 
@@ -38,7 +38,7 @@ const keptWhere = 'The game is kept in this browser and on Lichess.';
 
 const couldNotStart = 'Lichess could not start the game. Try again in a minute.';
 
-const reasons: Record<WhyNotStarted, Maybe<string>> = {
+const reasons: Record<StartFailure, Maybe<string>> = {
   busy: some('Lichess is busy. Try again in a minute.'),
   silent: some('Lichess did not answer, so no game opened here. Try again in a minute.'),
   refused: some(couldNotStart),
@@ -48,7 +48,7 @@ const reasons: Record<WhyNotStarted, Maybe<string>> = {
 
 const askingSaid = 'Asking Lichess for a game.';
 
-const reasonFor = (why: WhyNotStarted): Maybe<string> => reasons[why];
+const reasonFor = (why: StartFailure): Maybe<string> => reasons[why];
 
 const said = (start: Start): string => unions.someCaseOf(start, {
   asking: (): Maybe<string> => some(askingSaid),

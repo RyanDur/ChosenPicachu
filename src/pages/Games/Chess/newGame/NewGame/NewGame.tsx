@@ -1,6 +1,6 @@
 import {FC, useId} from 'react';
 import {Choice, PillGlider} from '@components/PillGlider';
-import {ColorAsked} from '@components/lichess';
+import {ColorChoice} from '@components/lichess';
 import {CarriedLink} from '@navigation/carriedLink';
 import {BoardDiagram} from '../../BoardDiagram';
 import {useChallenge} from '../../challenging';
@@ -23,7 +23,7 @@ const playersOffered: readonly Choice<'1' | '2'>[] = [{words: '1', value: '1'}, 
 
 const levels = (['1', '2', '3', '4', '5', '6', '7', '8'] as const).map(level => ({words: level, value: level}));
 
-const colors: readonly Choice<ColorAsked>[] = [
+const colors: readonly Choice<ColorChoice>[] = [
   {words: 'white', value: 'white'}, {words: 'either', value: 'either'}, {words: 'black', value: 'black'}
 ];
 

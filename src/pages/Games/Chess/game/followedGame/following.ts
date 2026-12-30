@@ -1,7 +1,7 @@
 import {maybe} from '@ryandur/sand';
 import {actions, reducers} from '@components/store';
 import {unions} from '@components/unions';
-import {WhyNotTaken} from '@components/lichess';
+import {GameActionFailure} from '@components/lichess';
 import {Chat, GameNews} from '@components/lichess/followedGame';
 import {LineSent, Saying, saying} from './saying';
 
@@ -32,7 +32,7 @@ type AboutALine =
   | {readonly type: 'lineTyped'; readonly asked: Asked; readonly typed: string}
   | {readonly type: 'lineSent'; readonly asked: Asked; readonly line: LineSent}
   | {readonly type: 'lineTaken'; readonly asked: Asked; readonly line: LineSent}
-  | {readonly type: 'lineNotTaken'; readonly asked: Asked; readonly line: LineSent; readonly why: WhyNotTaken}
+  | {readonly type: 'lineNotTaken'; readonly asked: Asked; readonly line: LineSent; readonly why: GameActionFailure}
   | {readonly type: 'lineUnheard'; readonly asked: Asked};
 
 const askingFor = (asked: Asked): Following => ({

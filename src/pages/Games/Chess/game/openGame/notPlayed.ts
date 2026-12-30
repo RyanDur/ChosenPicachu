@@ -1,9 +1,9 @@
-import {WhyNotTaken} from '@components/lichess';
+import {GameActionFailure} from '@components/lichess';
 
 const signInChanged = 'Your sign-in changed before Lichess took that move, so your piece is back where it was. '
   + 'Make the move again.';
 
-const reasons: Readonly<Record<WhyNotTaken, string>> = {
+const reasons: Readonly<Record<GameActionFailure, string>> = {
   refused: 'Lichess did not allow that move, so your piece is back where it was.',
   silent: 'Lichess did not answer, so your move may not have been played. If it was, the board will show it.',
   busy: 'Lichess is busy. Try again in a minute.',
@@ -12,5 +12,5 @@ const reasons: Readonly<Record<WhyNotTaken, string>> = {
 };
 
 export const notPlayed = {
-  said: (why: WhyNotTaken): string => reasons[why]
+  said: (why: GameActionFailure): string => reasons[why]
 };

@@ -3,7 +3,7 @@ import {reducers, Middleware, store, Store} from '@components/store';
 import {unions} from '@components/unions';
 import {game, Game, GameAction, Move, SoFar} from '@components/chess';
 import {TimeLeft} from '@components/chess/clock';
-import {WhyNotTaken} from '@components/lichess';
+import {GameActionFailure} from '@components/lichess';
 import {NotKept} from '../../keptGames';
 import {drawFailures, DrawAsked, Draws, draws, Unheard} from '../draws';
 import {GameClock, gameClock} from './gameClock';
@@ -34,9 +34,9 @@ type Opening = {
   readonly keep: (played: SoFar & {readonly timeLeft?: TimeLeft; readonly everKept: boolean}) => Result<void, NotKept>;
   readonly clock?: GameClock;
   readonly now?: () => number;
-  readonly plays?: (move: Move) => Result.Async<void, WhyNotTaken>;
-  readonly resigns?: () => Result.Async<void, WhyNotTaken>;
-  readonly asksAboutADraw?: (asked: DrawAsked) => Result.Async<void, WhyNotTaken>;
+  readonly plays?: (move: Move) => Result.Async<void, GameActionFailure>;
+  readonly resigns?: () => Result.Async<void, GameActionFailure>;
+  readonly asksAboutADraw?: (asked: DrawAsked) => Result.Async<void, GameActionFailure>;
 };
 
 export type OpenGameStore = Store<OpenGame, OpenGameAction> & {

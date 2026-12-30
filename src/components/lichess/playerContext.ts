@@ -1,7 +1,7 @@
 import {createContext, ReactNode} from 'react';
 import {asyncFailure, Maybe, nothing, Result} from '@ryandur/sand';
 import {ChallengeNews, DeclineReason, WhyNotAnswered} from './challenges';
-import {WhyNotStarted, WhyNotTaken} from './onlineGame';
+import {StartFailure, GameActionFailure} from './onlineGame';
 import {GameNews} from './followedGame';
 import {
   FriendsListed, NowByName, WhyNoFriends, WhyNotFollowed, WhyNotSeen, RatedByName, WhyNotFound
@@ -12,23 +12,23 @@ import {
   ChallengesHeard, ChatAsked, FriendAsked, FriendsPermission, GameAsked, GameFollowed, LineSaid, MoveMade,
   PlayersGame
 } from './playerSignIn';
-import {WhyNotKnown} from './whyNotKnown';
+import {ReadFailure} from './readFailure';
 
-type Who = Pick<KeptSignIn, 'name' | 'kept'>;
+type PlayerIdentity = Pick<KeptSignIn, 'name' | 'kept'>;
 
 export type LichessPlayer = {
   readonly signedInAs: () => Maybe<string>;
   readonly onSignedOut: (heard: () => void) => () => void;
-  readonly whenSignedIn: (show: (who: Who) => ReactNode) => ReactNode;
+  readonly whenSignedIn: (show: (who: PlayerIdentity) => ReactNode) => ReactNode;
   readonly whenSigningIn: (show: () => ReactNode) => ReactNode;
   readonly whenSignedOut: (show: (signedOut: {readonly justNow: boolean}) => ReactNode) => ReactNode;
   readonly leavesForLichess: (keep: boolean) => Result.Async<void, WhyNotLeft>;
-  readonly startsComputerGame: (asked: GameAsked) => Result.Async<PlayersGame, WhyNotStarted>;
-  readonly playsMove: (made: MoveMade) => Result.Async<void, WhyNotTaken>;
-  readonly resignsGame: (id: string) => Result.Async<void, WhyNotTaken>;
-  readonly agreesToADraw: (id: string) => Result.Async<void, WhyNotTaken>;
-  readonly declinesADraw: (id: string) => Result.Async<void, WhyNotTaken>;
-  readonly saysInTheGame: (said: LineSaid) => Result.Async<void, WhyNotTaken>;
+  readonly startsComputerGame: (asked: GameAsked) => Result.Async<PlayersGame, StartFailure>;
+  readonly playsMove: (made: MoveMade) => Result.Async<void, GameActionFailure>;
+  readonly resignsGame: (id: string) => Result.Async<void, GameActionFailure>;
+  readonly agreesToADraw: (id: string) => Result.Async<void, GameActionFailure>;
+  readonly declinesADraw: (id: string) => Result.Async<void, GameActionFailure>;
+  readonly saysInTheGame: (said: LineSaid) => Result.Async<void, GameActionFailure>;
   readonly followsGame: (followed: GameFollowed, tell: (news: GameNews) => void) => () => void;
   readonly readsChatWhileWaiting: (asked: ChatAsked, tell: (news: GameNews) => void) => () => void;
   readonly hearsChallenges: (tell: (news: ChallengesHeard) => void) => () => void;
@@ -40,7 +40,7 @@ export type LichessPlayer = {
   readonly listsFriends: (leaving: AbortSignal) => Result.Async<FriendsListed, WhyNoFriends | 'signedOut'>;
   readonly lastPlayedWith: (
     friend: string, leaving: AbortSignal
-  ) => Result.Async<Maybe<number>, WhyNotKnown | 'signedOut'>;
+  ) => Result.Async<Maybe<number>, ReadFailure | 'signedOut'>;
   readonly seesFriends: (names: readonly string[], leaving: AbortSignal) => Result.Async<NowByName, WhyNotSeen>;
   readonly findsPlayers: (term: string, leaving: AbortSignal) => Result.Async<readonly string[], WhyNotFound>;
   readonly ratesPlayers: (names: readonly string[], leaving: AbortSignal) => Result.Async<RatedByName, WhyNotFound>;
