@@ -38,7 +38,7 @@ jobs:
               site=false
             fi
             made='^(src|public|backend|patches|e2e|scripts/(lighthouse|node|playwright))/'
-            made+='|^(package|package-lock|lighthouserc|tsconfig|tsconfig\.app)\.json$|^(vite|playwright)\.config\.cjs$'
+            made+='|^(package|package-lock|lighthouserc|tsconfig|tsconfig\.app|tsconfig\.backend)\.json$|^(vite|playwright)\.config\.cjs$'
             made+='|^scripts/[^/]+\.[cm]?js$|^\.(env\.test|nvmrc|npmrc)$|^\.github/workflows/checks\.yml$'
             unwalked='^(src|scripts|backend)/(.*/)?(__tests__|__test_support)/|\.md$|^scripts/(pagesSummary|rulesByFile)\.mjs$'
             if ! grep -vE "$unwalked" <<< "$files" | grep -qE "$made"; then
