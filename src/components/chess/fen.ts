@@ -7,7 +7,7 @@ export type Position = {readonly placed: Placement; readonly turn: Side; readonl
 
 type Row = {readonly rank: Rank; readonly written: string};
 
-type Standing = readonly [Square, Piece];
+type PlacedPiece = readonly [Square, Piece];
 
 const ranksAsWritten = [8, 7, 6, 5, 4, 3, 2, 1] as const;
 
@@ -27,10 +27,10 @@ const pieceWritten = (letter: string): Maybe<Piece> => {
 const squareBySquare = (written: string): string =>
   written.replace(/[1-8]/g, count => emptySquare.repeat(Number(count)));
 
-const standingOn = ({rank, written}: Row): readonly Standing[] => {
+const piecesOn = ({rank, written}: Row): readonly PlacedPiece[] => {
   const along = squareBySquare(written);
   return squares.onRank(rank).flatMap((square, at) =>
-    pieceWritten(along[at]).map((piece): readonly Standing[] => [[square, piece]]).orElse([]));
+    pieceWritten(along[at]).map((piece): readonly PlacedPiece[] => [[square, piece]]).orElse([]));
 };
 
 const rowsIn = (written: string): Maybe<readonly Row[]> => {
@@ -45,7 +45,7 @@ const readFrom = (written: string): Maybe<Position> =>
   maybe(position.exec(written)?.groups).mBind(({rows, turn: letter, moveNumber}) => {
     const turn: Side = letter === 'w' ? 'white' : 'black';
     return rowsIn(rows).map((read): Position =>
-      ({placed: new Map(read.flatMap(standingOn)), turn, movesPlayed: movesBefore(Number(moveNumber), turn)}));
+      ({placed: new Map(read.flatMap(piecesOn)), turn, movesPlayed: movesBefore(Number(moveNumber), turn)}));
   });
 
 export const fen = {readFrom};

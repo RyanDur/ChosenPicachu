@@ -2,7 +2,7 @@ import {useContext} from 'react';
 import {has, is, maybe, not} from '@ryandur/sand';
 import {clocks, timeLeftWritten} from '@components/chess/clock';
 import {Square} from '@components/chess';
-import {OnASquare, placement} from '@components/chess/rules';
+import {BoardSquare, placement} from '@components/chess/rules';
 import {gameSetUp} from '../../gameSetUp';
 import {GameKind} from '../../gameKind';
 import {StillGameContext} from './stillGameContext';
@@ -15,7 +15,7 @@ type StillGameReading = {
   readonly hasEnded: boolean;
   readonly said: string;
   readonly timeLeftSaid: string;
-  readonly on: (square: Square) => OnASquare;
+  readonly on: (square: Square) => BoardSquare;
 };
 
 export const useStillGame = (): StillGameReading => {

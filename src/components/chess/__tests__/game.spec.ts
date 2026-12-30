@@ -806,13 +806,13 @@ describe('a pawn that reaches the last row', () => {
   test('should stop asking what the pawn becomes when another tab moves', () => {
     const chosenElsewhere: readonly Move[] = [...reached.moves, {from: 'b7', to: 'b8', becomes: 'rook'}];
 
-    expect(game.reduce(reached, game.playedElsewhere({soFar: {moves: chosenElsewhere}})).promoting).toBeUndefined();
+    expect(game.reduce(reached, game.playedElsewhere({record: {moves: chosenElsewhere}})).promoting).toBeUndefined();
   });
 });
 
 describe('a game whose moves come from elsewhere', () => {
   const kingsPawns: readonly Move[] = [{from: 'e2', to: 'e4'}, {from: 'e7', to: 'e5'}];
-  const elsewhere = (played: Game): Game => game.reduce(played, game.playedElsewhere({soFar: {moves: kingsPawns}}));
+  const elsewhere = (played: Game): Game => game.reduce(played, game.playedElsewhere({record: {moves: kingsPawns}}));
 
   test('should stand as it was left when it is come back to', () => {
     expect(game.read(game.comeBackTo({moves: kingsPawns})).on('e5').named()).toBe('e5, black pawn');
@@ -840,7 +840,7 @@ describe('a game whose moves come from elsewhere', () => {
   });
 
   test('should say how the players ended it in another tab', () => {
-    const resigned = game.playedElsewhere({soFar: {moves: kingsPawns, ending: {type: 'resigned', side: 'white'}}});
+    const resigned = game.playedElsewhere({record: {moves: kingsPawns, ending: {type: 'resigned', side: 'white'}}});
 
     expect(game.read(game.reduce(game.start, resigned)).heard()).toBe('White resigned. Black wins.');
   });

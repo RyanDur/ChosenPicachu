@@ -1,12 +1,12 @@
 import {actions} from '@components/store';
 import {TimeLeft} from '@components/chess/clock';
-import {Move, SoFar} from '@components/chess';
+import {Move, GameRecord} from '@components/chess';
 import {GameActionFailure} from '@components/lichess';
 import {NotKept} from '../../keptGames';
 import {DrawAsked, DrawHeard} from '../draws';
 
 export type KeepingTold = {readonly type: 'keepingTold'; readonly notKept?: NotKept};
-export type Followed = {readonly type: 'followed'; readonly soFar: SoFar; readonly offered?: DrawHeard['offered']};
+export type Followed = {readonly type: 'followed'; readonly record: GameRecord; readonly offered?: DrawHeard['offered']};
 export type OutMove = {readonly move: Move; readonly after: readonly Move[]};
 type NotPlayed = {readonly type: 'notPlayed'; readonly out: OutMove; readonly why: GameActionFailure};
 type ResignationChosen = {readonly type: 'resignationChosen'};

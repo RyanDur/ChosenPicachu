@@ -1,10 +1,10 @@
 import {FC, PropsWithChildren, useEffect, useEffectEvent, useMemo, useReducer, useState, useSyncExternalStore} from 'react';
 import {has, maybe, not} from '@ryandur/sand';
 import {useDecodedSearchParams} from '@navigation/searchParams';
-import {game, scoreSheet, SoFar, Square} from '@components/chess';
+import {game, scoreSheet, GameRecord, Square} from '@components/chess';
 import {usePlayer} from '@components/lichess';
 import {clockInTheAddress, useClockChosen, chessPlaces} from '../chessAddress';
-import {gameSoFar} from '../gameSoFar';
+import {recordedGame} from '../recordedGame';
 import {useKeptGames} from '../keptGames';
 import {gameSetUp} from '../gameSetUp';
 import {usePlaceForTheFocus} from '../keyboardFocus';
@@ -32,8 +32,8 @@ export const ChessGameProvider: FC<PropsWithChildren<{id: string}>> = ({id, chil
   const {clock} = useClockChosen();
   const [kind] = useState(() => kindOr({type: 'local', clock}));
   const [store] = useState(() => openGame({
-    opened: gameSoFar.of(kind, gameOn(id)
-      .map((kept): SoFar => kept)
+    opened: recordedGame.of(kind, gameOn(id)
+      .map((kept): GameRecord => kept)
       .or(() => maybe(position))),
     isKept: keptSoFar,
     clock: gameClock.from(kind.clock, gameOn(id).mBind(kept => maybe(kept.timeLeft))
@@ -54,14 +54,14 @@ export const ChessGameProvider: FC<PropsWithChildren<{id: string}>> = ({id, chil
 
   useEffect(() => onPlayedElsewhere(id, kept => {
     maybe(kept.timeLeft).map(left => store.dispatch(openGameChange.timeTold({left, at: Date.now()})));
-    store.dispatch(game.playedElsewhere({soFar: kept}));
+    store.dispatch(game.playedElsewhere({record: kept}));
   }),
   [id, onPlayedElsewhere, store]);
 
   useEffect(() => {
     maybe(position).map(({moves, ending, timeLeft, side, drawOfferedBy}) => {
       maybe(timeLeft).map(left => store.dispatch(openGameChange.timeTold({left, at: Date.now()})));
-      store.dispatch(openGameChange.followed({soFar: {moves, ending}, offered: maybe(drawOfferedBy)
+      store.dispatch(openGameChange.followed({record: {moves, ending}, offered: maybe(drawOfferedBy)
         .map(by => ({by, isPlayers: by === side})).orElse(undefined)}));
     });
   }, [position, store]);
@@ -72,8 +72,8 @@ export const ChessGameProvider: FC<PropsWithChildren<{id: string}>> = ({id, chil
   const {played} = open;
   const sheet = useMemo(() => scoreSheet.of(played.moves), [played.moves]);
   const ended = useMemo(() => game.read(played).hasEnded(), [played]);
-  const {at, goneBack, whenJustGoneTo, goTo, slideTo, playing, playOrStop, slid} = useShownMove(played, ended);
-  const reading = useMemo(() => game.read(played, goneBack), [played, goneBack]);
+  const {at, replayPoint, whenJustGoneTo, goTo, slideTo, playing, playOrStop, slid} = useShownMove(played, ended);
+  const reading = useMemo(() => game.read(played, replayPoint), [played, replayPoint]);
   const [movesFocused, dispatchMovesFocus] = useReducer(movesFocus.reduce, movesFocus.initial);
   const [boardFocused, dispatchBoardFocus] = useReducer(boardFocus.reduce, boardFocus.initial);
   const region = usePlaceForTheFocus({preventScroll: true});

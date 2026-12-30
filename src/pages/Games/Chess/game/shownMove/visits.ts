@@ -1,6 +1,6 @@
 import {maybe, Maybe} from '@ryandur/sand';
 import {actions, reducers} from '@components/store';
-import {Game, GoneBack} from '@components/chess';
+import {Game, ReplayPoint} from '@components/chess';
 
 type Moves = Game['moves'];
 
@@ -10,7 +10,7 @@ type Played = {readonly moves: Moves; readonly during: Happening};
 
 type PlayingThrough = {readonly moves: Moves; readonly millisecondsUntilTheNextMove: number};
 
-type MoveGoneTo = GoneBack & {
+type MoveGoneTo = ReplayPoint & {
   readonly saidByTheSlider: boolean;
   readonly during: Happening;
   readonly playingThrough?: PlayingThrough;
