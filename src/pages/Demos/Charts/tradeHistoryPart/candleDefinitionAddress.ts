@@ -1,4 +1,4 @@
 import {createPath} from 'react-router';
 import {firstPart} from '../chosenChart';
 
-export const candleDefinedAt = createPath(firstPart.building('candles'));
+export const candleDefinitionAddress = createPath(firstPart.building('candles'));

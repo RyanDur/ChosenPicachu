@@ -1,6 +1,6 @@
 import {FC, ReactNode} from 'react';
 import {DemoLink} from '@pages/Demos/DemoLink';
-import {chartsBook, maybeTaughtAt} from '@pages/Demos/Charts/partPages';
+import {chartsBook, maybeDefinitionAddress} from '@pages/Demos/Charts/partPages';
 import {PartLink} from '@pages/Demos/ZIndex/partLinks';
 import {carve, lines} from '@components/samples';
 import {InkedLines} from '@components/samples/InkedLines';
@@ -60,8 +60,8 @@ const sharedPieces = <>
     <PieceNote when={'The types never run. sorted runs each time the trader chooses from a menu, and when the address ' +
       'brings an ordering.'}>The three choices, and the action. Reset is a choice and not a direction, so <code
         className="monospaced">directionOf</code> turns a choice into a Maybe of a direction: some direction for
-      ascending or descending, and nothing for reset. Maybe is the type from <DemoLink to={maybeTaughtAt}>Charts
-        part {maybePart}</DemoLink>. The action carries the column and that Maybe,
+      ascending or descending, and nothing for reset. Maybe is the type from <DemoLink
+        to={maybeDefinitionAddress}>Charts part {maybePart}</DemoLink>. The action carries the column and that Maybe,
       and <code className="monospaced">action</code> makes the function that builds it, as in
       part {livePart}.</PieceNote>
   </li>

@@ -25,7 +25,7 @@ import pieWedgesPath from '../../Pie/PieWedges/PieWedges.tsx?path';
 import {useChosenChart} from '../../chosenChart';
 import {HtmlListing} from './HtmlListing';
 import {DemoLink} from '@pages/Demos/DemoLink';
-import {chartsBook, maybeTaughtAt} from '../../partPages';
+import {chartsBook, maybeDefinitionAddress} from '../../partPages';
 import {pieceRuns} from '../../pieceRuns';
 
 const drawingPart = chartsBook.drawTheChart;
@@ -147,7 +147,7 @@ const PressureCountPieces: FC = () => <>
       className="monospaced">bucketOpening</code>. Each bucket keeps only what was bought and what was sold. The first
       trade in a bucket opens it, and each later one is added to it. It looks only at the last bucket it has kept. The
       find may come back empty, so <code className="monospaced">maybe</code> wraps it in a Maybe, a value that holds the
-      bucket or nothing, as <DemoLink to={maybeTaughtAt}>part {chartsBook
+      bucket or nothing, as <DemoLink to={maybeDefinitionAddress}>part {chartsBook
       .ordinalOf(chartsBook.openASocket)}</DemoLink> explains: <code className="monospaced">map</code> adds the trade
       to that bucket, and <code className="monospaced">orElse</code> opens a new one with <code
       className="monospaced">openedBy</code>. The chart keeps only its period’s last buckets, with <code

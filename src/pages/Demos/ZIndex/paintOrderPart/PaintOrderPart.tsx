@@ -2,7 +2,7 @@ import {ClassGloss} from '@pages/Demos/Accordions';
 import {FC} from 'react';
 import {Snippet, lines, carve} from '@components/samples';
 import {DemoLink} from '@pages/Demos/DemoLink';
-import {customPropertiesTaughtAt} from '@pages/Demos/Accordions/partPages';
+import {customPropertiesDefinitionAddress} from '@pages/Demos/Accordions/partPages';
 
 import {PaintOrderExhibit} from './PaintOrderExhibit';
 import {RaisedCardDiagram} from './RaisedCardDiagram';
@@ -26,8 +26,8 @@ export const PaintOrderPart: FC = () => <>
         it. No card here sets a z-index, so First is painted first, Third is painted last, and Third lands on
         top. While the pointer is over the collapsed pile, First turns 12 degrees and Second 6, so the cards fan
         apart, and the turn takes half a second. That time is
-        a <DemoLink to={customPropertiesTaughtAt}>custom property</DemoLink>, a value named once and read back by
-        name: <code className="monospaced">--card-fan-duration</code> is named in the site’s timing.css, and <code
+        a <DemoLink to={customPropertiesDefinitionAddress}>custom property</DemoLink>, a value named once and read back
+        by name: <code className="monospaced">--card-fan-duration</code> is named in the site’s timing.css, and <code
         className="monospaced">var()</code> reads it here.</p>
       <Snippet label="HTML" lines={carve.between(exhibitSource, '<ol id="z-index-pile"', '</ol>')}/>
       <Snippet label="CSS" lines={[

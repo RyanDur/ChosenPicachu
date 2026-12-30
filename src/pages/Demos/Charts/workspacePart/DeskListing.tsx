@@ -5,7 +5,7 @@ import {AnnotatedListing, listingHeadings, PieceNote} from '../../tutorial/Annot
 import deskSource from '../desk/desk.ts?sample';
 import useDeskSource from '../desk/useDesk.ts?sample';
 import {DemoLink} from '@pages/Demos/DemoLink';
-import {maybeTaughtAt} from '../partPages';
+import {maybeDefinitionAddress} from '../partPages';
 import {pieceRuns} from '../pieceRuns';
 import periodMenuSource from '../PeriodMenu/PeriodMenu.tsx?sample';
 import {PartLink} from '@pages/Demos/ZIndex/partLinks';
@@ -46,13 +46,13 @@ export const DeskListing: FC = () =>
       ]}/></code></pre>
       <PieceNote when={runsOnEveryDraw}>Reads the address. The address is text anyone can type, so we check it before we
         use it. <code className="monospaced">seatingOf</code> hands back a Maybe, which the <DemoLink
-        to={maybeTaughtAt}>Open a socket part</DemoLink> explains: an entry that names no chart becomes nothing,
-        and <code className="monospaced">reading</code> leaves it out. An entry is a chart’s name, with its period
-        after a colon when it isn’t the hour. A period given to a chart that has none, or a period the page doesn’t
-        know, leaves the chart on the hour, and that is noted too. <code className="monospaced">either</code> takes two
-        functions: the first gets the value when the Maybe holds one, the second runs when it holds none. A chart
-        named twice is kept once. If nothing is left, the desk gets the price line. Each entry it leaves out is noted
-        too, and the page lists them under “What the page left out”. <code
+        to={maybeDefinitionAddress}>Open a socket part</DemoLink> explains: an entry that names no chart becomes
+        nothing, and <code className="monospaced">reading</code> leaves it out. An entry is a chart’s name, with its
+        period after a colon when it isn’t the hour. A period given to a chart that has none, or a period the page
+        doesn’t know, leaves the chart on the hour, and that is noted too. <code
+        className="monospaced">either</code> takes two functions: the first gets the value when the Maybe holds one, the
+        second runs when it holds none. A chart named twice is kept once. If nothing is left, the desk gets the price
+        line. Each entry it leaves out is noted too, and the page lists them under “What the page left out”. <code
         className="monospaced">sameOmission</code> says whether two omissions tell the reader the same thing: the same
         reason, about the same entry, the same kind of chart, or the same chart with the same
         period. It chooses with <code

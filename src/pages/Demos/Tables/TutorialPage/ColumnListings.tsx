@@ -7,7 +7,7 @@ import {useControls} from '../../readerSettings/useControls';
 import {World} from '../../readerSettings';
 import {PartTermLink} from '@pages/Demos/ZIndex/partLinks';
 import {DemoLink} from '@pages/Demos/DemoLink';
-import {chartsBook, maybeTaughtAt} from '@pages/Demos/Charts/partPages';
+import {chartsBook, maybeDefinitionAddress} from '@pages/Demos/Charts/partPages';
 import {tableParts, tableTutorials} from '../partPages';
 import arrangementSource from '@components/DragSortableTable/model/arrangement.ts?sample';
 import liftSource from '@components/DragSortableTable/model/lift.ts?sample';
@@ -145,16 +145,16 @@ const surveyTaken: Record<World, ReactNode> = {
       makes the browser finish its layout first. We ask for the table, for each header and for each row’s height, once
       for each drag. <code
         className="monospaced">byName</code> files each size under the name of the column or row it belongs
-      to. <code className="monospaced">maybe</code> wraps each part in a <DemoLink to={maybeTaughtAt}>Maybe</DemoLink>,
-      a value that holds one thing or nothing, and <code className="monospaced">some</code> makes one that holds the
-      size. A name with no part or no size is left out. Part {rowPart} puts the heights to use. The answer is kept with
-      the drag.</PieceNote>
+      to. <code className="monospaced">maybe</code> wraps each part in a <DemoLink
+        to={maybeDefinitionAddress}>Maybe</DemoLink>, a value that holds one thing or nothing, and <code
+        className="monospaced">some</code> makes one that holds the size. A name with no part or no size is left out.
+      Part {rowPart} puts the heights to use. The answer is kept with the drag.</PieceNote>
   </li>
 };
 
 const seatRead: Record<World, ReactNode> = {
   react: <><code className="monospaced">maybe</code> wraps that seat in a <DemoLink
-    to={maybeTaughtAt}>Maybe</DemoLink>, a value that holds one thing or nothing, and <code
+    to={maybeDefinitionAddress}>Maybe</DemoLink>, a value that holds one thing or nothing, and <code
     className="monospaced">orElse</code> answers 0 when it holds nothing.</>,
   vanilla: <><code className="monospaced">maybe</code> wraps that seat, as it wrapped each part in the survey, and <code
     className="monospaced">orElse</code> answers 0 when there is no such seat.</>

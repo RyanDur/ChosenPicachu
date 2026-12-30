@@ -3,7 +3,7 @@ import {DemoLink} from '@pages/Demos/DemoLink';
 import {carve, lines} from '@components/samples';
 import {InkedLines} from '@components/samples/InkedLines';
 import {AnnotatedListing, listingHeadings, PieceNote} from '../../tutorial/AnnotatedListing';
-import {maybeTaughtAt} from '../partPages';
+import {maybeDefinitionAddress} from '../partPages';
 import {pieceRuns} from '../pieceRuns';
 import historySource from '@components/market/coinbaseHistory.ts?sample';
 import exchangeSource from '@components/market/exchange.ts?sample';
@@ -81,7 +81,7 @@ export const AsyncResultPastListing: FC = () => <AnnotatedListing heading={listi
       numbers, and fails when the answer has rows and none of them is. <code
       className="monospaced">HistoryRowDecoder</code> checks that a row has six places, and <code
       className="monospaced">CandleFields</code>, in the next piece, checks that each one holds a number. <code
-      className="monospaced">decode</code> hands back the rows, or null. <DemoLink to={maybeTaughtAt}><code
+      className="monospaced">decode</code> hands back the rows, or null. <DemoLink to={maybeDefinitionAddress}><code
       className="monospaced">maybe</code></DemoLink> wraps the rows, or nothing for null. <code
       className="monospaced">map</code> makes the rows a success, and <code
       className="monospaced">orElse</code> makes nothing a failure with its reason.</PieceNote>
