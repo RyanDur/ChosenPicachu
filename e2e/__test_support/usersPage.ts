@@ -23,10 +23,10 @@ export const usersPage = (page: Page) => {
   const firstRowActions = page.getByRole('button', {name: /^Actions for /}).first();
   const lastRowButOneName = names.nth(-2);
   const lastRowButOneActions = page.getByRole('button', {name: /^Actions for /}).nth(-2);
-  const theFirstRowsActions = async (): Promise<Locator> =>
+  const firstRowMenu = async (): Promise<Locator> =>
     page.getByLabel(`${await firstRowActions.getAttribute('aria-label')}, chosen`);
   const viewInTheFirstRowsActions = async (): Promise<Locator> =>
-    (await theFirstRowsActions()).getByRole('link', {name: 'View'});
+    (await firstRowMenu()).getByRole('link', {name: 'View'});
   const homeState = home.getByLabel(/^State/);
   const addButton = form.getByRole('button', {name: 'Add'});
   const fillOut = async ({firstName, lastName, born, street, city, state, zip}: Person): Promise<void> => {
@@ -53,7 +53,7 @@ export const usersPage = (page: Page) => {
     },
     roster: dragSortTable(page, candidates),
     firstRowActions,
-    theFirstRowsActions,
+    firstRowMenu,
     opensTheLastRowButOnesActionsAtTheFoot: async (): Promise<string> => {
       const name = await lastRowButOneName.innerText();
       await page.keyboard.press('End');

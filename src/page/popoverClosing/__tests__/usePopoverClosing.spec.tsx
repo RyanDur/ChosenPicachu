@@ -11,7 +11,7 @@ describe('a popover that closes on Back and past a phone', () => {
 
     page.goesThroughHistoryTo('/');
 
-    await waitFor(() => expect(closingPopovers.theOneKeptIsOpen()).toBe(false));
+    await waitFor(() => expect(closingPopovers.isKeptPopoverOpen()).toBe(false));
   });
 
   test('should leave nothing listening for Back once React takes it out while open', async () => {
@@ -45,7 +45,7 @@ describe('a popover that closes on Back and past a phone', () => {
     page.goesThroughHistoryTo('/');
 
     await waitFor(() => expect(closingPopovers.closingsOfTheOneWithoutItsElement()).toHaveTextContent('1'));
-    expect(closingPopovers.theOneWithoutItsElement()).toHaveTextContent('settled');
+    expect(closingPopovers.elementlessStatus()).toHaveTextContent('settled');
   });
 
   test('should still close on Back once a popover inside it has closed', async () => {
@@ -56,7 +56,7 @@ describe('a popover that closes on Back and past a phone', () => {
 
     page.goesThroughHistoryTo('/');
 
-    await waitFor(() => expect(closingPopovers.theOneKeptIsOpen()).toBe(false));
+    await waitFor(() => expect(closingPopovers.isKeptPopoverOpen()).toBe(false));
   });
 
   test('should hear no Back for a popover whose opening was refused', async () => {
@@ -67,7 +67,7 @@ describe('a popover that closes on Back and past a phone', () => {
 
     page.goesThroughHistoryTo('/');
 
-    await waitFor(() => expect(closingPopovers.theOneKeptIsOpen()).toBe(false));
+    await waitFor(() => expect(closingPopovers.isKeptPopoverOpen()).toBe(false));
     expect(closingPopovers.closingsOfTheOneRefused()).toHaveTextContent('0');
   });
 });

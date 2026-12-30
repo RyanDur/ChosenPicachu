@@ -22,13 +22,13 @@ const recordedOnTheStage = (key: string) =>
   stageAnswers.forceDecode(JSON.parse(readFileSync('scripts/lighthouse/fixtures/rest.json', 'utf8')))
     .find(answer => answer.key === key);
 
-const theRecordedWall = () => maybe(recordedOnTheStage(wallOfEight)).either(answer => answer, () => {
+const wallRecording = () => maybe(recordedOnTheStage(wallOfEight)).either(answer => answer, () => {
   throw new Error(`the stage has no recording of ${wallOfEight}`);
 });
 
 const recordedPiece = '/vam/museumobject/O9138';
 
-const thePieceRecorded = () => maybe(recordedOnTheStage(recordedPiece)).either(answer => answer, () => {
+const pieceRecording = () => maybe(recordedOnTheStage(recordedPiece)).either(answer => answer, () => {
   throw new Error(`the stage has no recording of ${recordedPiece}`);
 });
 
@@ -109,7 +109,7 @@ export const galleryPage = (page: Page) => {
       return missing;
     },
     answerEveryWallFromTheRecording: async (): Promise<void> => {
-      const {contentType, body} = theRecordedWall();
+      const {contentType, body} = wallRecording();
       await page.route(anyWallOfTheVictoriaAndAlbert, route => route.fulfill({contentType, body}));
     },
     hangsASundayInTheArtInstitute: async (): Promise<void> => {
@@ -121,8 +121,8 @@ export const galleryPage = (page: Page) => {
       }));
     },
     namesEachWorkForWhatWasAsked: async (): Promise<void> => {
-      const wallRecorded = theRecordedWall();
-      const pieceRecorded = thePieceRecorded();
+      const wallRecorded = wallRecording();
+      const pieceRecorded = pieceRecording();
       await page.route(anyWallOfTheVictoriaAndAlbert, route => {
         const asked = new URL(route.request().url()).searchParams;
         const words = maybe(asked.get('q')).orElse('everything');
@@ -147,7 +147,7 @@ export const galleryPage = (page: Page) => {
       });
     },
     titleEveryUntitledWork: async (title: string): Promise<void> => {
-      const {contentType, body} = theRecordedWall();
+      const {contentType, body} = wallRecording();
       const titled = body.replaceAll('"_primaryTitle":""', `"_primaryTitle":"${title}"`);
       await page.route(anyWallOfTheVictoriaAndAlbert, route => route.fulfill({contentType, body: titled}));
     },

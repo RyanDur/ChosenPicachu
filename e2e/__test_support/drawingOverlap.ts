@@ -41,14 +41,14 @@ const boxesOnceAllDrawn = async (drawn: Locator[]): Promise<Box[]> => {
 
 const beforeThePollGivesUp = (): number => Date.now() + assertionPatience - pressPatience;
 
-const whereTheyMeetOn = async (
+const meetingPoint = async (
   pressed: Locator, meeting: Locator[], giveUpAt = beforeThePollGivesUp()
 ): Promise<Point | 'not drawn yet'> => {
   const [on, ...boxes] = await boxesOnceAllDrawn([pressed, ...meeting]);
   if (boxes.length === 0) return 'not drawn yet';
   if (Date.now() < giveUpAt && not(meet(boxes))) {
     await paintWait.twoFrames(pressed.page());
-    return whereTheyMeetOn(pressed, meeting, giveUpAt);
+    return meetingPoint(pressed, meeting, giveUpAt);
   }
   const middle = middleOfTheOverlap(boxes);
   return {x: middle.x - on.x, y: middle.y - on.y};
@@ -64,9 +64,9 @@ const takesAPressWhereAllMeet = async (
 ): Promise<boolean> => {
   await siteFrame(pressed.page()).hydrated();
   await dragReadings.centeredInView(centered);
-  const position = await whereTheyMeetOn(pressed, meeting);
+  const position = await meetingPoint(pressed, meeting);
   if (position === 'not drawn yet' || not(await landsOn(pressed, position))) return false;
-  const after = await whereTheyMeetOn(pressed, meeting);
+  const after = await meetingPoint(pressed, meeting);
   return after !== 'not drawn yet' && Math.abs(after.x - position.x) <= 1 && Math.abs(after.y - position.y) <= 1;
 };
 

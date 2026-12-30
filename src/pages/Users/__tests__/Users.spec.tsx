@@ -13,7 +13,7 @@ import {usersPage} from '../__test_support';
 import {usersTable} from '@pages/Users/UsersTable/__test_support';
 import {openings} from '../openings';
 
-const aServerStillUnreachableAfterTheWait = async () => {
+const waitsOutUnreachableServer = async () => {
   heldClock.hold();
   onTestFinished(() => {
     vi.useRealTimers();
@@ -26,7 +26,7 @@ const aServerStillUnreachableAfterTheWait = async () => {
   return container;
 };
 
-const aCloneTypedIntoWhileAnotherAddIsHeld = async () => {
+const typesIntoCloneWhileAddIsHeld = async () => {
   const kai = aUser();
   const aiko = aUser({work: 'home'});
   standInRoster.lists([kai]);
@@ -61,7 +61,7 @@ describe('the users page', () => {
   });
 
   test('a users server that takes control after the wait takes down the could-not-be-reached banner', async () => {
-    const container = await aServerStillUnreachableAfterTheWait();
+    const container = await waitsOutUnreachableServer();
 
     container.takeControl();
     await usersTable.roster();
@@ -70,7 +70,7 @@ describe('the users page', () => {
   });
 
   test('a reader who leaves while the server is unreachable finds no such banner on coming back to it in control', async () => {
-    const container = await aServerStillUnreachableAfterTheWait();
+    const container = await waitsOutUnreachableServer();
     await site.followRail('Practice');
     container.takeControl();
 
@@ -81,7 +81,7 @@ describe('the users page', () => {
   });
 
   test('a reader who leaves while the server is unreachable should not be told so on the next page', async () => {
-    await aServerStillUnreachableAfterTheWait();
+    await waitsOutUnreachableServer();
 
     await site.followRail('Practice');
     await site.arrivedAt('Practice');
@@ -405,7 +405,7 @@ describe('the users page', () => {
     });
 
     it('a clone under way survives another user\'s confirmed add', async () => {
-      const {kai, aiko, adds} = await aCloneTypedIntoWhileAnotherAddIsHeld();
+      const {kai, aiko, adds} = await typesIntoCloneWhileAddIsHeld();
 
       adds.answer();
 
@@ -414,7 +414,7 @@ describe('the users page', () => {
     });
 
     it('a clone added while another add is in flight keeps what the reader typed', async () => {
-      const {kai, aiko, adds} = await aCloneTypedIntoWhileAnotherAddIsHeld();
+      const {kai, aiko, adds} = await typesIntoCloneWhileAddIsHeld();
       await userInformation.add();
 
       adds.answer();
