@@ -10,19 +10,19 @@ const whole = 100;
 
 const roundingRoom = 0.5;
 
-type Named = readonly [string, number];
+type NamedShare = readonly [string, number];
 
-const namedIn = (written: string): Named[] => written.split(',').map(pair => {
+const namedIn = (written: string): NamedShare[] => written.split(',').map(pair => {
   const [column, share] = pair.split(':');
   return [column, Number(share)];
 });
 
-const sumOf = (named: readonly Named[]): number => named.reduce((sum, [, share]) => sum + share, 0);
+const sumOf = (named: readonly NamedShare[]): number => named.reduce((sum, [, share]) => sum + share, 0);
 
-const sharesFill = (named: readonly Named[]): boolean =>
+const sharesFill = (named: readonly NamedShare[]): boolean =>
   named.every(([, share]) => share > 0) && Math.abs(sumOf(named) - whole) <= roundingRoom;
 
-const namesEachColumnOnce = (named: readonly Named[]): boolean =>
+const namesEachColumnOnce = (named: readonly NamedShare[]): boolean =>
   addressedOrder.namesEachOnce(named.map(([column]) => column), columnOrder.columns);
 
 const refused = (written: string): never => {

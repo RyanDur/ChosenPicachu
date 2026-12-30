@@ -26,21 +26,21 @@ import marketReadsPath from '@components/market/marketReads.ts?path';
 import orderedRowsTableSource from '../builds/OrderedRowsTable/OrderedRowsTable.tsx?sample';
 import frameHtml from '../builds/OrderedRowsTable/vanilla/ordered-rows-table.html?sample';
 import tableBuildPath from '../builds/OrderedRowsTable/OrderedRowsTableBuild.tsx?path';
-import orderingKeptSource from '../keptArrangement/useOrderingKept.ts?sample';
-import orderedByHookPath from '../keptArrangement/useOrderedBy.ts?path';
-import orderedByPath from '../ordering/orderedBy.ts?path';
-import orderingTraversedPath from '../keptArrangement/useOrderingTraversed.ts?path';
-import orderedByMessagePath from '../ordering/orderedByMessage.ts?path';
+import keptSortSource from '../keptArrangement/useKeptSort.ts?sample';
+import columnSortHookPath from '../keptArrangement/useColumnSort.ts?path';
+import columnSortPath from '../ordering/columnSort.ts?path';
+import sortTraversalPath from '../keptArrangement/useSortTraversal.ts?path';
+import columnSortMessagePath from '../ordering/columnSortMessage.ts?path';
 import framedMenusPath from '../frame/vanilla/framedMenus.ts?path';
 import historyTraversedMessagePath from '../frame/historyTraversedMessage.ts?path';
 import frameMenusSource from '../frame/vanilla/tableBehavior/menus.ts?sample';
 import frameRowsPath from '../frame/vanilla/tableBehavior/rows.ts?path';
-import eagerPath from '../frame/vanilla/eager.ts?path';
+import dragSortablePath from '../frame/vanilla/dragSortable.ts?path';
 import orderingBootSource from '../frame/vanilla/ordering/orderingBoot.ts?sample';
 import framedOrderingSource from '../frame/vanilla/ordering/framedOrdering.ts?sample';
 import tableFramePath from '../frame/TableFrame/TableFrame.tsx?path';
 
-const livePart = tableParts.told('the-live-table-and-the-store').ordinal;
+const livePart = tableParts.overviewOf('the-live-table-and-the-store').ordinal;
 const rowPart = tableTutorials.ordinalOf('row');
 const resizePart = tableTutorials.ordinalOf('resize');
 const maybePart = chartsBook.ordinalOf(chartsBook.openASocket);
@@ -153,9 +153,9 @@ const scriptPieces: Record<World, ReactNode> = {
     </li>
     <li className="piece muted-rule-above">
       <pre className="snippet listing"><code><InkedLines label="TS" lines={[
-        ...carve.between(orderedRowsTableSource, '<Headers onColumnMoved', 'onSorted={orderingKept.sorted}>'),
+        ...carve.between(orderedRowsTableSource, '<Headers onColumnMoved', 'onSorted={keptSort.sorted}>'),
         lines.blank,
-        ...carve.unit(orderingKeptSource, 'export const useOrderingKept'), lines.blank,
+        ...carve.unit(keptSortSource, 'export const useKeptSort'), lines.blank,
         ...carve.between(draggableColumnSource, 'aria-sort={sorted}', 'aria-sort={sorted}')
       ]}/></code></pre>
       <PieceNote when={'sorted runs each time the trader chooses. given runs when the page arrives and each time the ' +
@@ -283,11 +283,11 @@ const sharedCode = [sortingSource.path, arrangementSource.path, cellsSource.path
 const workingCode: Record<World, readonly string[]> = {
   react: [...sharedCode, sortMenuSource.path, selfMeasuredPath, selfMeasuresPath, menuPath,
     orderedRowsTableSource.path,
-    tableBuildPath, orderingKeptSource.path, orderedByHookPath, orderedByPath, orderingTraversedPath,
+    tableBuildPath, keptSortSource.path, columnSortHookPath, columnSortPath, sortTraversalPath,
     draggableColumnSource.path, reportSource.path, headerCss.path, menuCss.path, placementCss.path],
-  vanilla: [...sharedCode, frameMenusSource.path, orderingBootSource.path, eagerPath, frameRowsPath,
-    framedOrderingSource.path, orderedByMessagePath, framedMenusPath, historyTraversedMessagePath, orderedByPath,
-    tableBuildPath, tableFramePath, orderedByHookPath, reportSource.path, headerCss.path, menuCss.path,
+  vanilla: [...sharedCode, frameMenusSource.path, orderingBootSource.path, dragSortablePath, frameRowsPath,
+    framedOrderingSource.path, columnSortMessagePath, framedMenusPath, historyTraversedMessagePath, columnSortPath,
+    tableBuildPath, tableFramePath, columnSortHookPath, reportSource.path, headerCss.path, menuCss.path,
     placementCss.path, frameHtml.path]
 };
 

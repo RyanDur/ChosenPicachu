@@ -5,7 +5,7 @@ import {PartPlace, tableParts} from './tableParts';
 
 export type Tutorial = keyof typeof tableTutorialListings;
 
-type ToldInAStory = Exclude<Tutorial, 'column'>;
+type StoryTutorial = Exclude<Tutorial, 'column'>;
 
 type TableTutorials = {
   all: () => readonly Tutorial[];
@@ -35,7 +35,7 @@ const named: Record<Tutorial, string> = {
   resize: 'Widen a column'
 };
 
-const stories: Record<ToldInAStory, string> = {
+const stories: Record<StoryTutorial, string> = {
   row: 'sort-row-story',
   menu: 'menu-rank-story',
   resize: 'resize-widen-story'
@@ -43,9 +43,9 @@ const stories: Record<ToldInAStory, string> = {
 
 const retired = new Map<string, readonly Tutorial[]>([['sort', ['column', 'row']]]);
 
-const storiesTold: Partial<Record<Tutorial, string>> = stories;
+const storyIds: Partial<Record<Tutorial, string>> = stories;
 
-const storyIdOf = (tutorial: Tutorial): Maybe<string> => maybe(storiesTold[tutorial]);
+const storyIdOf = (tutorial: Tutorial): Maybe<string> => maybe(storyIds[tutorial]);
 
 const fragmentOf = (tutorial: Tutorial): Maybe<string> => storyIdOf(tutorial).map(id => `#${id}`);
 

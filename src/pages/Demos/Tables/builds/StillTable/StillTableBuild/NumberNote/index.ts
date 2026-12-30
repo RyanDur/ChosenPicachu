@@ -1,3 +1,3 @@
 export {NumberNote} from './NumberNote';
-export {wordsSaid} from './wordsSaid';
-export {WordsSaidContext} from './wordsSaidContext';
+export {spokenWords} from './spokenWords';
+export {SpokenWordsContext} from './spokenWordsContext';

@@ -7,13 +7,13 @@ import {marketReads} from '@components/market';
 import {cells} from '@components/market/lookbacks';
 import {useMarketRead} from '@components/market/Trading';
 import {DirectionWord} from '../DirectionWord';
-import {useColumnsKept, useRowsKept} from '../../keptArrangement';
+import {useKeptColumns, useKeptRows} from '../../keptArrangement';
 import '../TableBuild.css';
 import '../Ticking.css';
 
 export const ArrangedRowsTable: FC<PropsWithChildren> = ({children}) => {
-  const orderKept = useColumnsKept();
-  const rowsKept = useRowsKept();
+  const keptColumns = useKeptColumns();
+  const keptRows = useKeptRows();
   const rows = useMarketRead(marketReads.rowsAsMoved);
   const sortable = useArrangedTable(useMarketRead(marketReads.columnsAsMoved), cells.seated(rows));
   return <DragSortableProvider value={sortable}>
@@ -21,7 +21,7 @@ export const ArrangedRowsTable: FC<PropsWithChildren> = ({children}) => {
       <Table id="live-aggregations">
         <caption className="off-screen">Live totals by lookback</caption>
         <thead>
-          <Headers onColumnMoved={orderKept.moved} onColumnLanded={orderKept.landed}>
+          <Headers onColumnMoved={keptColumns.moved} onColumnLanded={keptColumns.landed}>
             <Column column="lookback" className="lookback"/>
             <DraggableColumn column="trades" className="trades numbers-lined-up"/>
             <DraggableColumn column="buys" className="buys numbers-lined-up"/>
@@ -31,7 +31,7 @@ export const ArrangedRowsTable: FC<PropsWithChildren> = ({children}) => {
             <Column column="change" className="change numbers-lined-up"/>
           </Headers>
         </thead>
-        <Body onRowMoved={rowsKept.moved} onRowLanded={rowsKept.landed}>
+        <Body onRowMoved={keptRows.moved} onRowLanded={keptRows.landed}>
           {rows.map(row => {
             const lookback = row.lookback.key;
             return <Row key={lookback}>

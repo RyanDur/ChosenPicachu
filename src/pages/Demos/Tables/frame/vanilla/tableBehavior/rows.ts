@@ -4,7 +4,7 @@ import {cells, Measures} from '@components/market/lookbacks';
 import {numberCell} from './numberCell';
 import {MountedTable} from './tableState';
 import {orders} from './orders';
-import {keepingFocus} from './focus';
+import {keepingFocus} from './keepingFocus';
 import {frameColumns} from './columns';
 
 const named = (lane: HTMLTableRowElement): string =>

@@ -28,9 +28,9 @@ import columnSource from '@components/DragSortableTable/Column.tsx?sample';
 import tableCss from '@components/DragSortableTable/Table.css?sample';
 import useResizeDispatchPath from '@components/DragSortableTable/ResizeHandle/useResizeDispatch.ts?path';
 import draggableColumnPath from '@components/DragSortableTable/DraggableColumn.tsx?path';
-import sharesKeptSource from '../builds/WidenedColumnsTable/useSharesKept.ts?sample';
+import keptSharesSource from '../builds/WidenedColumnsTable/useKeptShares.ts?sample';
 import columnSharesHookPath from '../keptArrangement/useColumnShares.ts?path';
-import sharesTraversedPath from '../keptArrangement/useSharesTraversed.ts?path';
+import shareTraversalPath from '../keptArrangement/useShareTraversal.ts?path';
 import columnSharesPath from '../columnShares/columnShares.ts?path';
 import chosenSharesPath from '../columnShares/chosenShares.ts?path';
 import columnsResizedMessagePath from '../columnShares/columnsResizedMessage.ts?path';
@@ -39,14 +39,14 @@ import widenedColumnsTablePath from '../builds/WidenedColumnsTable/WidenedColumn
 import tableBuildCssPath from '../builds/TableBuild.css?path';
 import tableBuildPath from '../builds/WidenedColumnsTable/WidenedColumnsTableBuild.tsx?path';
 import frameHtml from '../builds/WidenedColumnsTable/vanilla/widened-columns-table.html?sample';
-import frameHandleSource from '../frame/vanilla/tableBehavior/handle.ts?sample';
+import frameResizeHandleSource from '../frame/vanilla/tableBehavior/resizeHandle.ts?sample';
 import frameResizeSource from '../frame/vanilla/tableBehavior/resize.ts?sample';
-import framePartsPath from '../frame/vanilla/tableBehavior/parts.ts?path';
-import eagerSource from '../frame/vanilla/eager.ts?sample';
+import wirePartsPath from '../frame/vanilla/tableBehavior/wireParts.ts?path';
+import dragSortableSource from '../frame/vanilla/dragSortable.ts?sample';
 import framedSharesSource from '../frame/vanilla/framedShares.ts?sample';
 import tableFramePath from '../frame/TableFrame/TableFrame.tsx?path';
 
-const awakenSource = {react: stateSource, vanilla: frameHandleSource};
+const awakenSource = {react: stateSource, vanilla: frameResizeHandleSource};
 
 const awakenCalled: Record<World, ReactNode> = {
   react: <>A handle dispatches <code className="monospaced">awoken</code>, and the store answers
@@ -310,7 +310,7 @@ const scriptPieces: Record<World, ReactNode> = {
       <pre className="snippet listing"><code><InkedLines label="TS" lines={[
         ...carve.unit(stateSource, 'const resized = '), lines.blank,
         ...carve.unit(resizeDispatchSource, 'const reporting = '), lines.blank,
-        ...carve.unit(sharesKeptSource, 'export const useSharesKept'), lines.blank,
+        ...carve.unit(keptSharesSource, 'export const useKeptShares'), lines.blank,
         ...carve.unit(stateSource, 'const give = ')
       ]}/></code></pre>
       <PieceNote when={'reporting runs on every dispatch from a handle. giveShares runs when the page arrives, when the ' +
@@ -328,8 +328,8 @@ const scriptPieces: Record<World, ReactNode> = {
     <SharedPieces/>
     <li className="piece muted-rule-above">
       <pre className="snippet listing"><code><InkedLines label="TS" lines={[
-        ...carve.unit(frameHandleSource, 'const resizing = '), lines.blank,
-        ...carve.unit(frameHandleSource, 'export const resizeHandle = ')
+        ...carve.unit(frameResizeHandleSource, 'const resizing = '), lines.blank,
+        ...carve.unit(frameResizeHandleSource, 'export const resizeHandle = ')
       ]}/></code></pre>
       <PieceNote when="resizing runs once for each handle, when the page’s script starts.">Wires each handle. <code
         className="monospaced">resizeHandle</code> finds the handle’s header and the column it names. <code
@@ -364,7 +364,7 @@ const scriptPieces: Record<World, ReactNode> = {
       <pre className="snippet listing"><code><InkedLines label="TS" lines={[
         ...carve.unit(framedSharesSource, 'const sharedWithThePage = '), lines.blank,
         ...carve.unit(stateSource, 'const resized = '), lines.blank,
-        ...carve.between(eagerSource, 'hand.subscribe((previous, current) =>\n    tableState.resized',
+        ...carve.between(dragSortableSource, 'hand.subscribe((previous, current) =>\n    tableState.resized',
           'hand.dispatch(tableActions.widthsForgotten()));'), lines.blank,
         ...carve.unit(stateSource, 'const give = ')
       ]}/></code></pre>
@@ -422,14 +422,14 @@ const sharedCode = [
 const workingCode: Record<World, readonly string[]> = {
   react: [...sharedCode, handleSource.path, selfMeasuresSource.path, selfMeasuredSource.path, tableMeasuresPath,
     arrangedTablePath,
-    sortMenuPath, resizeDispatchSource.path, useResizeDispatchPath, sharesKeptSource.path, columnSharesHookPath,
-    sharesTraversedPath, columnSharesPath, widenedColumnsTablePath, tableBuildPath, draggableColumnPath,
+    sortMenuPath, resizeDispatchSource.path, useResizeDispatchPath, keptSharesSource.path, columnSharesHookPath,
+    shareTraversalPath, columnSharesPath, widenedColumnsTablePath, tableBuildPath, draggableColumnPath,
     columnSource.path, looksSource.path, tableCss.path, tableBuildCssPath],
-  vanilla: [...sharedCode, frameHandleSource.path, byNamePath, measuredTableSource.path,
-    frameResizeSource.path, framePartsPath,
-    eagerSource.path, framedSharesSource.path, chosenSharesPath, columnsResizedMessagePath, sharesForgottenMessagePath,
-    columnSharesPath, tableBuildPath, tableFramePath, columnSharesHookPath, tableCss.path, tableBuildCssPath,
-    frameHtml.path]
+  vanilla: [...sharedCode, frameResizeHandleSource.path, byNamePath, measuredTableSource.path,
+    frameResizeSource.path, wirePartsPath,
+    dragSortableSource.path, framedSharesSource.path, chosenSharesPath, columnsResizedMessagePath,
+    sharesForgottenMessagePath, columnSharesPath, tableBuildPath, tableFramePath, columnSharesHookPath, tableCss.path,
+    tableBuildCssPath, frameHtml.path]
 };
 
 export const ResizeListings: FC = () => {

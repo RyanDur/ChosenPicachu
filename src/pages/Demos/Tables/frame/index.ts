@@ -1,12 +1,12 @@
-export {frameScaffold} from './framed';
+export {frameScaffold} from './frameScaffold';
 export {FrameSourceContext} from './frameSourceContext';
-export {FrameHeardProvider} from './FrameHeardProvider';
+export {FrameReportProvider} from './FrameReportProvider';
 export {ReadyFrameGate} from './ReadyFrameGate';
 export {PendingFrameGate} from './PendingFrameGate';
-export {useFrameHeard} from './useFrameHeard';
-export type {FrameHeard} from './frameHeard';
-export {frameHeard} from './frameHeard';
-export {frameHeardChange} from './frameHeardChange';
+export {useFrameReport} from './useFrameReport';
+export type {FrameReport} from './frameReport';
+export {frameReport} from './frameReport';
+export {frameReportChange} from './frameReportChange';
 export {ReaderChoicesContext} from './readerChoicesContext';
 export {useAddressedChoices} from './useAddressedChoices';
 export {useReaderChoices} from './useReaderChoices';

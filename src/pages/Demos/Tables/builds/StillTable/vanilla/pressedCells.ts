@@ -1,5 +1,5 @@
 import {Maybe} from '@ryandur/sand';
-import {numberCells, Pressing, pressedNumber, PressedNumber} from '../../../pressedNumber';
+import {numberCells, CellPress, pressedNumber, PressedNumber} from '../../../pressedNumber';
 
 const mark = ({tBodies: [body]}: HTMLTableElement, pressed: Maybe<PressedNumber>): void =>
   pressedNumber.every.forEach(number => numberCells.cellIn(body, number).map(cell => {
@@ -7,7 +7,7 @@ const mark = ({tBodies: [body]}: HTMLTableElement, pressed: Maybe<PressedNumber>
     cell.tabIndex = pressedNumber.isTabStop(pressed, number) ? 0 : -1;
   }));
 
-const listen = ({tBodies: [body]}: HTMLTableElement, pressing: () => Pressing): void =>
+const listen = ({tBodies: [body]}: HTMLTableElement, pressing: () => CellPress): void =>
   pressedNumber.every.forEach(number => numberCells.cellIn(body, number).map(cell => {
     cell.addEventListener('click', () => numberCells.clicked({number, cell}, pressing()));
     cell.addEventListener('keydown', event => numberCells.keyed(event, {number, cell}, pressing()));

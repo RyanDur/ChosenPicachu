@@ -7,14 +7,14 @@ import {marketReads} from '@components/market';
 import {cells} from '@components/market/lookbacks';
 import {useMarketRead} from '@components/market/Trading';
 import {DirectionWord} from '../DirectionWord';
-import {useColumnsKept, useOrderingKept, useRowsKept} from '../../keptArrangement';
+import {useKeptColumns, useKeptSort, useKeptRows} from '../../keptArrangement';
 import '../TableBuild.css';
 import '../Ticking.css';
 
 export const OrderedRowsTable: FC<PropsWithChildren> = ({children}) => {
-  const orderingKept = useOrderingKept();
-  const orderKept = useColumnsKept();
-  const rowsKept = useRowsKept();
+  const keptSort = useKeptSort();
+  const keptColumns = useKeptColumns();
+  const keptRows = useKeptRows();
   const rows = useMarketRead(marketReads.rows);
   const sortable = useArrangedTable(useMarketRead(marketReads.columns), cells.seated(rows));
   return <DragSortableProvider value={sortable}>
@@ -22,8 +22,8 @@ export const OrderedRowsTable: FC<PropsWithChildren> = ({children}) => {
       <Table id="live-aggregations">
         <caption className="off-screen">Live totals by lookback</caption>
         <thead>
-          <Headers onColumnMoved={orderKept.moved} onColumnLanded={orderKept.landed}
-            onSorted={orderingKept.sorted}>
+          <Headers onColumnMoved={keptColumns.moved} onColumnLanded={keptColumns.landed}
+            onSorted={keptSort.sorted}>
             <Column column="lookback" className="lookback"/>
             <DraggableColumn column="trades" className="trades">
               <SortMenu column="trades"/>
@@ -45,7 +45,7 @@ export const OrderedRowsTable: FC<PropsWithChildren> = ({children}) => {
             </Column>
           </Headers>
         </thead>
-        <Body onRowMoved={rowsKept.moved} onRowLanded={rowsKept.landed} onRowCarriedHome={rowsKept.carriedHome}>
+        <Body onRowMoved={keptRows.moved} onRowLanded={keptRows.landed} onRowCarriedHome={keptRows.carriedHome}>
           {rows.map(row => {
             const lookback = row.lookback.key;
             return <Row key={lookback}>

@@ -11,7 +11,7 @@ type BuiltStory = TableStory & {
 };
 
 const builtInPart = (part: TablePart): Pick<BuiltStory, 'ordinal' | 'builtAt'> =>
-  ({ordinal: tableParts.told(part).ordinal, builtAt: tableParts.addressOf(part)});
+  ({ordinal: tableParts.overviewOf(part).ordinal, builtAt: tableParts.addressOf(part)});
 
 const builtInTutorial = (tutorial: Tutorial): Pick<BuiltStory, 'ordinal' | 'builtAt'> =>
   ({ordinal: tableTutorials.ordinalOf(tutorial), builtAt: tableTutorials.addressOf(tutorial)});

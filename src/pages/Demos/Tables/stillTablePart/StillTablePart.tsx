@@ -25,9 +25,9 @@ import numberCellsSource from '../pressedNumber/numberCells.ts?sample';
 import pressedNumberSource from '../pressedNumber/pressedNumber.ts?sample';
 import usePressedNumberPath from '../builds/StillTable/usePressedNumber.ts?path';
 import numberNotePath from '../builds/StillTable/StillTableBuild/NumberNote/NumberNote.tsx?path';
-import wordsSaidPath from '../builds/StillTable/StillTableBuild/NumberNote/wordsSaid.ts?path';
-import wordsSaidContextPath from '../builds/StillTable/StillTableBuild/NumberNote/wordsSaidContext.ts?path';
-import useWordsSaidPath from '../builds/StillTable/StillTableBuild/NumberNote/useWordsSaid.ts?path';
+import spokenWordsPath from '../builds/StillTable/StillTableBuild/NumberNote/spokenWords.ts?path';
+import spokenWordsContextPath from '../builds/StillTable/StillTableBuild/NumberNote/spokenWordsContext.ts?path';
+import useSpokenWordsPath from '../builds/StillTable/StillTableBuild/NumberNote/useSpokenWords.ts?path';
 import frameNumberNoteSource from '../builds/StillTable/StillTableBuild/FrameNumberNote.tsx?sample';
 import numberPressedMessagePath from '../pressedNumber/numberPressedMessage.ts?path';
 import numberSaidMessagePath from '../pressedNumber/numberSaidMessage.ts?path';
@@ -63,7 +63,7 @@ import {WorldDial} from '../WorldDial';
 import {tableParts, tableTutorials} from '../partPages';
 import '../builds/StillTable/StillTableSizing.css';
 
-const livePart = tableParts.told('the-live-table-and-the-store').ordinal;
+const livePart = tableParts.overviewOf('the-live-table-and-the-store').ordinal;
 
 const eachMeasureInJsx = '{/* … one for each measure */}';
 const eachMeasureInHtml = '<!-- … one for each measure -->';
@@ -334,7 +334,7 @@ const scriptPieces: Record<World, ReactNode> = {
 
 const fetchCode = [snapshotPath, recentTradesSource.path, tradeTotalsSource.path, cellsPath];
 
-const numberNoteCode = [numberNotePath, wordsSaidPath, wordsSaidContextPath, useWordsSaidPath];
+const numberNoteCode = [numberNotePath, spokenWordsPath, spokenWordsContextPath, useSpokenWordsPath];
 
 const workingCode: Record<World, readonly string[]> = {
   react: [stillTableSource.path, useNumberCellsSource.path, numberCellsSource.path, pressedNumberSource.path,

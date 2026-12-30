@@ -9,16 +9,16 @@ const write = (table: HTMLTableElement, rows: readonly Measures[]): void =>
       cell.textContent = rows[at][cells.numberNames[column]].display;
     }));
 
-type Told = {
+type FillHandlers = {
   arrived: (rows: readonly Measures[]) => void;
   refused: () => void;
   unasked: () => void;
 };
 
-const ask = ({tradeHistory, tradeProduct}: FeedSettings, told: Told): void => {
+const ask = ({tradeHistory, tradeProduct}: FeedSettings, handlers: FillHandlers): void => {
   maybe(tradeHistory, has).either(
-    base => marketSnapshot.taken(base, tradeProduct).onSuccess(told.arrived).onFailure(told.refused),
-    told.unasked);
+    base => marketSnapshot.taken(base, tradeProduct).onSuccess(handlers.arrived).onFailure(handlers.refused),
+    handlers.unasked);
 };
 
 export const marketFill = {write, ask};

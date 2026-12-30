@@ -5,17 +5,17 @@ import {
 import {cells, Measures} from '@components/market/lookbacks';
 import {marketTrouble} from '../../marketTrouble';
 import {numberCell} from '../../../frame/vanilla/tableBehavior';
-import {tradesHeld, tradesHeldMessage, tradesAskedMessage} from '../../../tradesHeld';
+import {tradesReport, tradesHeldMessage, tradesAskedMessage} from '../../../tradesReport';
 
 const write = (table: HTMLTableElement, rows: readonly Measures[]): void =>
   [...table.tBodies[0].rows].forEach((row, at) =>
     [...row.cells].slice(1).forEach((cell, column) => numberCell.write(cell, rows[at][cells.numberNames[column]])));
 
 const tellThePage = (state: MarketState): void =>
-  window.parent.postMessage(tradesHeldMessage.telling(tradesHeld.of(state)), window.origin);
+  window.parent.postMessage(tradesHeldMessage.telling(tradesReport.of(state)), window.origin);
 
 const toldThePage = (previous: MarketState, state: MarketState): void => {
-  if (not(tradesHeld.alike(tradesHeld.of(previous), tradesHeld.of(state)))) tellThePage(state);
+  if (not(tradesReport.alike(tradesReport.of(previous), tradesReport.of(state)))) tellThePage(state);
 };
 
 const fromItsPage = ({source, origin}: MessageEvent): boolean => source === window.parent && origin === window.origin;

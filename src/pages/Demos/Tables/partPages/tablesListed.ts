@@ -3,7 +3,7 @@ import {TablePart, tableParts} from './tableParts';
 import {tableTutorials} from './tableTutorials';
 
 const entryOf = (part: TablePart): PartsEntry =>
-  ({to: tableParts.addressOf(part), ...tableParts.told(part), languages: []});
+  ({to: tableParts.addressOf(part), ...tableParts.overviewOf(part), languages: []});
 
 export const tablesListed: ListedParts = [
   {

@@ -40,7 +40,7 @@ const shownAt = (pathname: string): Maybe<Demo> => tabIn(pathname).mBind(tab => 
   [Tabs.tables]: (): Maybe<Demo> => tableTutorials.at(pathname)
     .map(tutorial => demoWithin(Tabs.tables, tableTutorials.nameOf(tutorial), tableTutorialListings[tutorial]))
     .or(() => tableParts.shownAt(pathname)
-      .map(part => demoWithin(Tabs.tables, tableParts.told(part).name, tablePartListings[part])))
+      .map(part => demoWithin(Tabs.tables, tableParts.overviewOf(part).name, tablePartListings[part])))
 }).mBind(shownWithin => shownWithin.or(() => tabDemo(pathname))));
 
 const addressOfPlace = (place: string): Maybe<string> => shownAt(place).map(() => place);

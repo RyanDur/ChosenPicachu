@@ -1,14 +1,12 @@
 import {maybe} from '@ryandur/sand';
-import {Arrangement} from '@components/DragSortableTable/model';
+import {Sort} from '@components/DragSortableTable/model';
 import {MarketState, marketReads} from '@components/market';
 import {Measures} from '@components/market/lookbacks';
-
-type OrderedBy = NonNullable<Arrangement['sort']>;
 
 export type RowsFacts = {
   readonly held: readonly string[];
   readonly handed: readonly string[];
-  readonly orderedBy?: OrderedBy;
+  readonly orderedBy?: Sort;
 };
 
 const namesOf = (rows: readonly Measures[]): readonly string[] => rows.map(({lookback}) => lookback.display);
@@ -22,14 +20,14 @@ const of = (state: MarketState): RowsFacts => ({
 const namesAlike = (names: readonly string[], otherNames: readonly string[]): boolean =>
   names.length === otherNames.length && names.every((name, index) => name === otherNames[index]);
 
-const orderedAlike = (orderedBy?: OrderedBy, otherOrderedBy?: OrderedBy): boolean =>
+const orderedAlike = (orderedBy?: Sort, otherOrderedBy?: Sort): boolean =>
   orderedBy?.column === otherOrderedBy?.column && orderedBy?.direction === otherOrderedBy?.direction;
 
 const alike = (facts: RowsFacts, otherFacts: RowsFacts): boolean =>
   namesAlike(facts.held, otherFacts.held) && namesAlike(facts.handed, otherFacts.handed)
   && orderedAlike(facts.orderedBy, otherFacts.orderedBy);
 
-const orderOf = ({column, direction}: OrderedBy): string => `${column}, ${direction}`;
+const orderOf = ({column, direction}: Sort): string => `${column}, ${direction}`;
 
 const heldWorded = (columns: readonly string[]) => ({held: rows}: RowsFacts): string =>
   `columns: ${columns.join(', ')}. Rows: ${rows.join(', ')}.`;

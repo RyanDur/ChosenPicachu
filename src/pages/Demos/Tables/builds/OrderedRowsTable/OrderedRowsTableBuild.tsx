@@ -5,16 +5,16 @@ import {worldBuild} from '../../world';
 import {OrderedRowsTable} from './OrderedRowsTable';
 import {orderedRowsFrame} from './vanilla';
 import {
-  ReadyFrameGate, FrameHeardProvider, FrameSourceContext, PendingFrameGate, ReaderChoicesContext, useAddressedChoices
+  ReadyFrameGate, FrameReportProvider, FrameSourceContext, PendingFrameGate, ReaderChoicesContext, useAddressedChoices
 } from '../../frame';
 import {TableFrame} from '../../frame/TableFrame';
-import {orderedBy} from '../../ordering';
+import {columnSort} from '../../ordering';
 import {rowOrder} from '../../rowOrder';
-import {useOrderedBy, useRowOrder} from '../../keptArrangement';
+import {useColumnSort, useRowOrder} from '../../keptArrangement';
 
 export const OrderedRowsTableBuild: FC<PropsWithChildren> = ({children}) => {
   const rows = rowOrder.writtenFrom(useRowOrder().order);
-  const ordered = useOrderedBy().ordering.map(orderedBy.writtenFrom).orElse(undefined);
+  const ordered = useColumnSort().ordering.map(columnSort.writtenFrom).orElse(undefined);
   const addressedChoices = useAddressedChoices();
   const choices = useMemo(() => addressedChoices.map(chose => ({...chose, rows, ordered})),
     [addressedChoices, rows, ordered]);
@@ -23,12 +23,12 @@ export const OrderedRowsTableBuild: FC<PropsWithChildren> = ({children}) => {
     {worldBuild.of(useControls().world, {
       react: () => <OrderedRowsTable>{children}</OrderedRowsTable>,
       vanilla: () => <ReaderChoicesContext value={choices}><FrameSourceContext value={orderedRowsFrame}>
-        <FrameHeardProvider>
+        <FrameReportProvider>
           <TableFrame>
             <PendingFrameGate><OrderedRowsTable>{children}</OrderedRowsTable></PendingFrameGate>
             <ReadyFrameGate>{children}</ReadyFrameGate>
           </TableFrame>
-        </FrameHeardProvider>
+        </FrameReportProvider>
       </FrameSourceContext></ReaderChoicesContext>
     })}
     <Explainer>

@@ -1,6 +1,6 @@
 import {FC} from 'react';
-import {ResultNote} from '../../../../../Exhibit';
-import {useWordsSaid} from './useWordsSaid';
+import {ResultNote} from '@pages/Demos/Exhibit';
+import {useSpokenWords} from './useSpokenWords';
 
 export const NumberNote: FC = () =>
-  <ResultNote label="A screen reader says:">{useWordsSaid().saidOr('press a number in the table.')}</ResultNote>;
+  <ResultNote label="A screen reader says:">{useSpokenWords().saidOr('press a number in the table.')}</ResultNote>;
