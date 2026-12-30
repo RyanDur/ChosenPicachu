@@ -14,7 +14,7 @@ export type Middleware<State, Action> =
   (next: Store<State, Action>['dispatch']) =>
   Store<State, Action>['dispatch'];
 
-type StoreSnapshot<State, Action> = {
+type StoreContents<State, Action> = {
   readonly state: State;
   readonly listeners: readonly Listener<State, Action>[];
 };
@@ -28,8 +28,8 @@ export const store = <State, Action>(
   {slice: {initial, reduce: reducer}, middleware = []}: StoreOptions<State, Action>
 ): Store<State, Action> => {
   // eslint-disable-next-line no-restricted-syntax -- the store is the one module that holds state between events
-  let held: StoreSnapshot<State, Action> = {state: initial, listeners: []};
-  const keep = (next: StoreSnapshot<State, Action>): void => {
+  let held: StoreContents<State, Action> = {state: initial, listeners: []};
+  const keep = (next: StoreContents<State, Action>): void => {
     // eslint-disable-next-line no-restricted-syntax -- the store's one write
     held = next;
   };

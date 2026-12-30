@@ -71,9 +71,9 @@ export const DraggableColumn: FC<ComponentProps<'th'> & {column: string}> = ({
   };
 
   const lift = (grab: Grab): void => dispatch(tableActions.lifted({carry: {type: 'column', held: column}, grab}));
-  const moved = (held: ColumnDrag) => (pointer: PointerPosition): void => {
-    dispatch(tableActions.drifted(pointer));
-    travel.eager(survey.columnUnder(order, held.survey), column, neighbor => beside(neighbor, held.survey))(pointer);
+  const moved = (held: ColumnDrag) => (position: PointerPosition): void => {
+    dispatch(tableActions.drifted(position));
+    travel.eager(survey.columnUnder(order, held.survey), column, neighbor => beside(neighbor, held.survey))(position);
   };
   const release = (): void => {
     tableState.dragOfColumn(tableNow(), column).mBind(tableState.landing).map(landed);

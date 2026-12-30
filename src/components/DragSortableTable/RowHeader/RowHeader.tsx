@@ -51,9 +51,9 @@ export const RowHeader: FC<ComponentProps<'th'> & {column: string; row: string; 
   };
 
   const lift = (grab: Grab): void => dispatch(tableActions.lifted({carry: {type: 'row', held: row}, grab}));
-  const moved = (held: RowDrag) => (pointer: PointerPosition): void => {
-    dispatch(tableActions.drifted(pointer));
-    travel.eager(survey.rowUnder(standing, held.survey), row, neighbor => beside(neighbor, held.survey))(pointer);
+  const moved = (held: RowDrag) => (position: PointerPosition): void => {
+    dispatch(tableActions.drifted(position));
+    travel.eager(survey.rowUnder(standing, held.survey), row, neighbor => beside(neighbor, held.survey))(position);
   };
   const release = (): void => {
     drag.map(held => tableState.rowLanding(held, standing).either(landed, carriedHome));
