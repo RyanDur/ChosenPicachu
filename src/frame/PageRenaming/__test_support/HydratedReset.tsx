@@ -1,8 +1,7 @@
 import {FC, useEffect, useState} from 'react';
 import {not} from '@ryandur/sand';
 import {useHydration} from '@components';
-import {useDecodedSearchParams} from '@navigation/searchParams';
-import {numberParam} from '../numberParam';
+import {numberParam, useDecodedSearchParams} from '@navigation/searchParams';
 
 export const HydratedReset: FC = () => {
   const {without} = useDecodedSearchParams({'demos-buckets': numberParam});

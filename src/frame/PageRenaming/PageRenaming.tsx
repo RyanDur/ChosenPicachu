@@ -1,8 +1,8 @@
 import {FC, PropsWithChildren} from 'react';
 import {useLocation} from 'react-router';
-import {RenamedAddressRedirect} from '@navigation/RenamedAddressRedirect';
 import {RenamedNamesContext} from '@navigation/searchParams';
 import {pageRenames} from './pageRenames';
+import {RenamedAddressRedirect} from './RenamedAddressRedirect';
 
 export const PageRenaming: FC<PropsWithChildren> = ({children}) =>
   <RenamedNamesContext.Provider value={pageRenames.under(useLocation().pathname)}>

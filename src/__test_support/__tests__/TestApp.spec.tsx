@@ -4,10 +4,10 @@ import {Route} from 'react-router';
 import * as schema from 'schemawax';
 import {CarriedLink} from '@navigation/carriedLink';
 import {useDecodedSearchParams} from '@navigation/searchParams';
-import {tabStrip} from '../__test_support/tabStrip';
 import {appAddress} from '@__test_support/address';
 import {appErrors} from '@__test_support/errors';
 import {freshBrowser} from '@__test_support/freshBrowser';
+import {tabStrip} from '@__test_support/tabStrip';
 import {TestApp} from '@__test_support/TestApp';
 
 const doors = [{display: 'First', param: 'first', to: '?tab=first'}, {display: 'Second', param: 'second', to: '?tab=second'}];
