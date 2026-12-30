@@ -2,13 +2,13 @@ import {FC, PropsWithChildren, useReducer} from 'react';
 import {NavigationType, useLocation, useNavigationType} from 'react-router';
 import {maybe} from '@ryandur/sand';
 import {useSettledCheck} from '@navigation/settled';
-import {ClockChoices, clockInTheAddress, useClockChosen} from '../../chessAddress';
-import {useWrittenOnceStill} from '../../useWrittenOnceStill';
+import {ClockChoices, clockInTheAddress, useClockSetting} from '../../chessAddress';
+import {useDelayedWrite} from '../../useDelayedWrite';
 import {amountsDraft} from './amountsDraft';
 import {NewGameClock, NewGameClockContext} from './newGameClockContext';
 
 export const NewGameClockProvider: FC<PropsWithChildren> = ({children}) => {
-  const {chosen: shown, chooses, replaces} = useClockChosen();
+  const {chosen: shown, chooses, replaces} = useClockSetting();
   const location = useLocation();
   const {key: visit} = location;
   const replaced = useNavigationType() === NavigationType.Replace;
@@ -24,7 +24,7 @@ export const NewGameClockProvider: FC<PropsWithChildren> = ({children}) => {
       replaces(sent);
     });
   };
-  useWrittenOnceStill(writes, unwritten);
+  useDelayedWrite(writes, unwritten);
 
   const newGameClock: NewGameClock = {
     ...chosen,

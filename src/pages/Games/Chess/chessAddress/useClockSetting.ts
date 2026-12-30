@@ -10,7 +10,7 @@ type ClockSetting = {
   readonly replaces: (changed: Partial<ClockChoices>) => void;
 };
 
-export const useClockChosen = (): ClockSetting => {
+export const useClockSetting = (): ClockSetting => {
   const {keep, ...shown} = useDecodedSearchParams<ClockChoices, ClockChoices>(
     clockInTheAddress.params, clockInTheAddress.atFirst
   );

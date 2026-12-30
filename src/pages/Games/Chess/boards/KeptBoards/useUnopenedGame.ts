@@ -4,7 +4,7 @@ import {usePlayer} from '@components/lichess';
 import {GameRefusal, AnswerStanding, useFollowedGame} from '../../game/followedGame';
 import {useKeptGames} from '../../keptGames';
 import {notKeptSaid} from './notKeptSaid';
-import {useBoardAsked} from '../../chessAddress';
+import {useBoardId} from '../../chessAddress';
 
 const unreadableSaid = 'That game could not be read.';
 
@@ -32,7 +32,7 @@ type UnopenedGame = {
 };
 
 export const useUnopenedGame = (): UnopenedGame => {
-  const asked = useBoardAsked();
+  const asked = useBoardId();
   const {blocked, isAnothers, unreadable} = useKeptGames();
   const {isOnLichess, unanswered, refused} = useFollowedGame();
   const {signedInAs} = usePlayer();

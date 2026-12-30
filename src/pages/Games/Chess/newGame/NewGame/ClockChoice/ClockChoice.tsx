@@ -7,7 +7,7 @@ import {clocks} from '@components/chess/clock';
 import {ClockKind} from '../../../chessAddress';
 import {EachMoveClock} from './EachMoveClock';
 import {useNewGameClock} from '../../newGameClock';
-import {useTooFastOnline} from '../useTooFastOnline';
+import {useSpeedWarning} from '../useSpeedWarning';
 import {WholeGameClock} from './WholeGameClock';
 import './ClockChoice.css';
 
@@ -17,7 +17,7 @@ const kinds: readonly Choice<ClockKind>[] = [
 
 export const ClockChoice: FC = () => {
   const {'games-clock': kind, clock, chooses} = useNewGameClock();
-  const {isTooFast, tooFastSaid} = useTooFastOnline();
+  const {isTooFast, tooFastSaid} = useSpeedWarning();
   const menuId = useId();
   const titleId = useId();
   const inWords = clocks.said(clock);

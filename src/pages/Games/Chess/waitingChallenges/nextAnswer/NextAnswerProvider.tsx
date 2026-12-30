@@ -1,13 +1,13 @@
 import {FC, PropsWithChildren, useEffect, useEffectEvent, useReducer} from 'react';
 import {maybe} from '@ryandur/sand';
-import {usePlaceForTheFocus} from '../../keyboardFocus';
+import {useFocusPlace} from '../../keyboardFocus';
 import {focusDeparture} from './focusDeparture';
 import {NextAnswerContext} from './nextAnswerContext';
 import {useChallengeInbox} from '../useChallengeInbox';
 
 export const NextAnswerProvider: FC<PropsWithChildren> = ({children}) => {
   const {held: {challenges}} = useChallengeInbox();
-  const playHeading = usePlaceForTheFocus();
+  const playHeading = useFocusPlace();
   const [{leftFrom}, dispatch] = useReducer(focusDeparture.reduce, focusDeparture.initial);
   const next = maybe(leftFrom).mBind(at => maybe(challenges[Math.min(at, challenges.length - 1)]));
 

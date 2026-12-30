@@ -9,11 +9,11 @@ import {useSettledCheck} from '@navigation/settled';
 import {useIsPhone} from '@page/pageWindow';
 import {stoppableRequest} from '../../stoppableRequest';
 import {chessPlaces, useNewGame} from '../../chessAddress';
-import {useWrittenOnceStill} from '../../useWrittenOnceStill';
+import {useDelayedWrite} from '../../useDelayedWrite';
 import {friendPages} from './friendPages';
 import {Change, friendBook, LastGame, MissingFriendsReason} from './friendBook';
 import {FriendsContext} from './friendsContext';
-import {useFriendsAsked} from './useFriendsAsked';
+import {useFriendsPlace} from './useFriendsPlace';
 
 const searchNames = [...chessPlaces.friendsSearchNames, ...chessPlaces.friendsPageNames];
 
@@ -37,7 +37,7 @@ export const FriendsProvider: FC<PropsWithChildren> = ({children}) => {
   const {
     signedInAs, friendsPermission, listsFriends, seesFriends, lastPlayedWith, findsPlayers, ratesPlayers, followsPlayer
   } = usePlayer();
-  const {isShown, page: pageAsked, search: written} = useFriendsAsked();
+  const {isShown, page: pageAsked, search: written} = useFriendsPlace();
   const isPhone = useIsPhone();
   const {keep, without} = useDecodedSearchParams(chessPlaces.friendsParams);
   const player = signedInAs().orElse(undefined);
@@ -136,7 +136,7 @@ export const FriendsProvider: FC<PropsWithChildren> = ({children}) => {
   const writes = (): void => {
     if (settledAt(location)) maybe(unwritten).map(text => writesTheAddress(text.trim()));
   };
-  useWrittenOnceStill(writes, unwritten);
+  useDelayedWrite(writes, unwritten);
   const clearsTheSearch = useEffectEvent(writes);
 
   useEffect(

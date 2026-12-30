@@ -6,7 +6,7 @@ export type FocusPlace = {
   readonly takesTheFocus: () => void;
 };
 
-export const usePlaceForTheFocus = (how?: FocusOptions): FocusPlace => {
+export const useFocusPlace = (how?: FocusOptions): FocusPlace => {
   const [place, keeps] = useState<HTMLElement | null>(null);
   return {
     keeps,

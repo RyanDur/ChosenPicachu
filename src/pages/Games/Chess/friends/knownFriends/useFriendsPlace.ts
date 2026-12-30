@@ -4,7 +4,7 @@ import {chessPlaces} from '../../chessAddress';
 
 type FriendsPlace = {readonly isShown: boolean; readonly page: number; readonly search: string};
 
-export const useFriendsAsked = (): FriendsPlace => {
+export const useFriendsPlace = (): FriendsPlace => {
   const {'games-tab': tab, 'games-friends-page': page, 'games-friends-search': typed} =
     useDecodedSearchParams(chessPlaces.friendsParams, {'games-friends-page': 1, 'games-friends-search': ''});
   const {signedInAs} = usePlayer();

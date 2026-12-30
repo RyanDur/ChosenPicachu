@@ -4,7 +4,7 @@ import * as schema from 'schemawax';
 import {clockLimits} from '@components/lichess/clocks';
 import {AmountField} from './AmountField';
 import {useNewGameClock} from '../../newGameClock';
-import {useTooFastOnline} from '../useTooFastOnline';
+import {useSpeedWarning} from '../useSpeedWarning';
 
 const amountsAtFirst = {seconds: 30, minutes: 15, hours: 1};
 
@@ -18,7 +18,7 @@ export const WholeGameClock: FC = () => {
     'games-time': amount, 'games-unit': unitChosen, 'games-added': secondsAdded,
     limitsSaid, chooses, typesTheTime, emptiesTheTime, typesWhatIsAdded, leavesTheField
   } = useNewGameClock();
-  const {enoughSaid} = useTooFastOnline();
+  const {enoughSaid} = useSpeedWarning();
   const unitId = useId();
   const secondsId = useId();
   const most = clockLimits.most[unitChosen];

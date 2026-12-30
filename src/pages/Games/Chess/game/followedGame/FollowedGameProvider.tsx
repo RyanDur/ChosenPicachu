@@ -4,7 +4,7 @@ import {lichessGameId, usePlayer} from '@components/lichess';
 import {GameNews} from '@components/lichess/followedGame';
 import {gameSetUp} from '../../gameSetUp';
 import {useKeptGames} from '../../keptGames';
-import {useBoardAsked} from '../../chessAddress';
+import {useBoardId} from '../../chessAddress';
 import {followedGameState} from './followedGameState';
 import {unsaidReasons} from './unsaidReasons';
 import {chatComposer} from './chatComposer';
@@ -13,7 +13,7 @@ import {ChatDraftContext} from './chatDraftContext';
 import {useWaitForLichess} from '../useWaitForLichess';
 
 export const FollowedGameProvider: FC<PropsWithChildren> = ({children}) => {
-  const id = useBoardAsked();
+  const id = useBoardId();
   const {gameOn, typeOf, isAnothers} = useKeptGames();
   const {signedInAs, followsGame, readsChatWhileWaiting, saysInTheGame} = usePlayer();
   const player = signedInAs().orElse(undefined);

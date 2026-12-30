@@ -1,5 +1,5 @@
-export {useFocusHandedOn} from './useFocusHandedOn';
+export {useFocusHandoff} from './useFocusHandoff';
 export {useHeldFocus} from './useHeldFocus';
 export type {HeldFocus} from './useHeldFocus';
-export {usePlaceForTheFocus} from './usePlaceForTheFocus';
-export type {FocusPlace} from './usePlaceForTheFocus';
+export {useFocusPlace} from './useFocusPlace';
+export type {FocusPlace} from './useFocusPlace';

@@ -5,7 +5,7 @@ import {useNewGameClock} from '../newGameClock';
 import {SignInButton} from './SignInButton';
 import {starts, useComputerGame} from '../../starting';
 import {useNewGame} from '../../chessAddress';
-import {useTooFastOnline} from './useTooFastOnline';
+import {useSpeedWarning} from './useSpeedWarning';
 
 export const ComputerGameButton: FC = () => {
   const {whenSignedIn} = usePlayer();
@@ -13,7 +13,7 @@ export const ComputerGameButton: FC = () => {
   const {level, color} = useNewGame();
   const {start, asksFor} = useComputerGame();
   const {clock} = useNewGameClock();
-  const {isTooFast} = useTooFastOnline();
+  const {isTooFast} = useSpeedWarning();
 
   const asksTheComputer = (): void => {
     if (isTooFast) return;

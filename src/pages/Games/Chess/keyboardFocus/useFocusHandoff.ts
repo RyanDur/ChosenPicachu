@@ -1,7 +1,7 @@
 import {useEffect, useEffectEvent} from 'react';
 import {HeldFocus, useHeldFocus} from './useHeldFocus';
 
-export const useFocusHandedOn = (to: () => void): Pick<HeldFocus, 'holds' | 'watched'> => {
+export const useFocusHandoff = (to: () => void): Pick<HeldFocus, 'holds' | 'watched'> => {
   const {held, holds, watched} = useHeldFocus();
   const handsOn = useEffectEvent((): void => {
     if (held) to();

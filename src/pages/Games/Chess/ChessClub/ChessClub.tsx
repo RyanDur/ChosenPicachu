@@ -11,14 +11,14 @@ import {FollowedGameProvider, useFollowedGame} from '../game/followedGame';
 import {ChessDashboard} from '../ChessDashboard';
 import {ChessGame} from '../ChessGame';
 import {MovesCardFold} from './MovesCardFold';
-import {chessPlaces, useBoardAsked, useMovesCard} from '../chessAddress';
+import {chessPlaces, useBoardId, useMovesCard} from '../chessAddress';
 import {StartProvider} from '../starting';
 import {useNewGameId} from './useNewGameId';
 import {ChallengeArrival, ChallengeInboxProvider} from '../waitingChallenges';
 import './ChessClub.css';
 
 const ChessRoom: FC = () => {
-  const asked = useBoardAsked();
+  const asked = useBoardId();
   const newGameId = useNewGameId();
   const id = asked === chessPlaces.newGame ? newGameId : asked;
   const {isKept, isYours} = useKeptGames();

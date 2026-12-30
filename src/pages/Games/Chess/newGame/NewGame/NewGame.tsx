@@ -11,12 +11,12 @@ import {FriendField} from './FriendField';
 import {useListedFriends} from '../../friends/knownFriends';
 import {StorageNote} from './StorageNote';
 import {useNewGameClock} from '../newGameClock';
-import {useAgainst, useNewGameFriend} from '../newGameFriend';
+import {useOpponentChoice, useNewGameFriend} from '../newGameFriend';
 import {SignInGate} from './SignInGate';
 import {ComputerGameButton} from './ComputerGameButton';
 import {starts, useStart} from '../../starting';
 import {turnedBoard} from '../../boardLook';
-import {useTooFastOnline} from './useTooFastOnline';
+import {useSpeedWarning} from './useSpeedWarning';
 import './NewGame.css';
 
 const playersOffered: readonly Choice<'1' | '2'>[] = [{words: '1', value: '1'}, {words: '2', value: '2'}];
@@ -31,13 +31,13 @@ const tooFastSaid = 'The clock is too fast for an online game. Open Clock to cha
 
 export const NewGame: FC = () => {
   const {players, level, color, forPlayers, atLevel, playing} = useNewGame();
-  const against = useAgainst();
+  const against = useOpponentChoice();
   const {friend} = useNewGameFriend();
   const {start} = useStart();
   const {said, sends, choosesAnotherGame, whenAccepted} = useChallenge();
   const {clock} = useNewGameClock();
   const {listedAs} = useListedFriends();
-  const {isTooFast} = useTooFastOnline();
+  const {isTooFast} = useSpeedWarning();
   const friendForm = useId();
 
   const challengesThem = (): void => {

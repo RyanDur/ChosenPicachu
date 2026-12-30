@@ -240,7 +240,7 @@ const refsWithAReason = [
   'src/pages/Demos/ZIndex/modalDialogPart/ModalDialogExhibit/ModalDialogExhibit.tsx',
   // reason (2): as the move shown changes, the list measures where it, its head and that move's row are; no event
   // hands them over when a game opens at a move or plays through its moves
-  'src/pages/Games/Chess/ChessGame/MovesCard/MoveList/useListAtTheMoveShown.ts'
+  'src/pages/Games/Chess/ChessGame/MovesCard/MoveList/useMoveListRefs.ts'
 ];
 
 const specsAndTheirSupport = ['**/__tests__/**', '**/__test_support/**'];
@@ -262,7 +262,7 @@ const stateWithAReason = [
   // the element reports whether it holds the focus
   'src/pages/Games/Chess/keyboardFocus/useHeldFocus.ts',
   // holds the heading, region or answer that takes the focus, handed over by a callback ref
-  'src/pages/Games/Chess/keyboardFocus/usePlaceForTheFocus.ts'
+  'src/pages/Games/Chess/keyboardFocus/useFocusPlace.ts'
 ];
 
 const dressedWithAReason = [

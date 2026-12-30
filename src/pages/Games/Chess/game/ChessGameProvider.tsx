@@ -3,11 +3,11 @@ import {has, maybe, not} from '@ryandur/sand';
 import {useDecodedSearchParams} from '@navigation/searchParams';
 import {game, scoreSheet, GameRecord, Square} from '@components/chess';
 import {LagReason, usePlayer} from '@components/lichess';
-import {clockInTheAddress, useClockChosen, chessPlaces} from '../chessAddress';
+import {clockInTheAddress, useClockSetting, chessPlaces} from '../chessAddress';
 import {recordedGame} from '../recordedGame';
 import {useKeptGames} from '../keptGames';
 import {gameSetUp} from '../gameSetUp';
-import {usePlaceForTheFocus} from '../keyboardFocus';
+import {useFocusPlace} from '../keyboardFocus';
 import {draws} from './draws';
 import {useFollowedGame} from './followedGame';
 import {boardFocus, movesFocus} from './gameFocus';
@@ -29,7 +29,7 @@ export const ChessGameProvider: FC<PropsWithChildren<{id: string}>> = ({id, chil
   const {playsMove, resignsGame, agreesToADraw, declinesADraw} = usePlayer();
   const keptSoFar = isKept(id);
   const {'games-board': asked, keep: keepInTheAddress} = useDecodedSearchParams(chessPlaces.boardParam);
-  const {clock} = useClockChosen();
+  const {clock} = useClockSetting();
   const [kind] = useState(() => kindOr({type: 'local', clock}));
   const [store] = useState(() => openGame({
     opened: recordedGame.of(kind, gameOn(id)
@@ -76,8 +76,8 @@ export const ChessGameProvider: FC<PropsWithChildren<{id: string}>> = ({id, chil
   const reading = useMemo(() => game.read(played, replayPoint), [played, replayPoint]);
   const [movesFocused, dispatchMovesFocus] = useReducer(movesFocus.reduce, movesFocus.initial);
   const [boardFocused, dispatchBoardFocus] = useReducer(boardFocus.reduce, boardFocus.initial);
-  const region = usePlaceForTheFocus({preventScroll: true});
-  const chatHeading = usePlaceForTheFocus({preventScroll: true});
+  const region = useFocusPlace({preventScroll: true});
+  const chatHeading = useFocusPlace({preventScroll: true});
   const mayBeBehind = maybe(ended ? undefined : behind).map(why => behindSaid[why]).orElse('');
   const drawSaid = draws.said(open.draws, played.moves, gameSetUp.opponentNamed(kind));
   const heldChessGame = {
