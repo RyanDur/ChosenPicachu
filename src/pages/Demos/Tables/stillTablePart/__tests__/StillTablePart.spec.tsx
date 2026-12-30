@@ -14,7 +14,7 @@ import {stillTable} from '../../builds/StillTable/__test_support/stillTable';
 import {listings} from '@pages/Demos/tutorial/__test_support';
 import {columnWidthsChoice, numbersChoice, tablesTab} from '../../__test_support';
 import {partStory} from '@pages/Demos/Tables/recipe/__test_support';
-import {stillFrame} from '../../StillTableBuild/__test_support/stillFrame';
+import {stillFrame} from '../../builds/StillTable/StillTableBuild/__test_support/stillFrame';
 
 const theStillTablesPage = demosAt('tables/the-still-table', '?demos-world=react');
 const theCssOf = async (): Promise<HTMLElement> => listings.headed(await tablesTab.region('The table, standing still'),

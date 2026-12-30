@@ -3,7 +3,7 @@ import {Store, store} from '@components/store';
 import {FeedSettings} from '@components/market';
 import {ReaderChoices, choicesMessage, choicesAppliedMessage} from '../../../readerChoices';
 import {numberPressedMessage, numberSaidMessage, Pressing} from '../../../pressedNumber';
-import {marketRefusal} from '../..';
+import {marketRefusal} from '../../marketRefusal';
 import {TableSnapshot} from '../tableSnapshotContext';
 import {marketFill} from './fill';
 import {pressedCells} from './pressedCells';

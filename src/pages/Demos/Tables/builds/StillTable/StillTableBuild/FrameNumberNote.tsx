@@ -1,12 +1,10 @@
 import {FC, useEffect, useEffectEvent} from 'react';
 import {maybe, not} from '@ryandur/sand';
 import {usePage} from '@page/pageWindow';
-import {frameHeard, frameHeardChange, useFrameHeard} from './frame';
-import {numberPressedMessage, numberSaidMessage, PressedNumber, pressedNumber} from './pressedNumber';
-import {NumberNote} from './NumberNote';
-import {WordsSaidContext} from './wordsSaidContext';
-import {usePressedNumber} from './usePressedNumber';
-import {wordsSaid} from './wordsSaid';
+import {frameHeard, frameHeardChange, useFrameHeard} from '../../../frame';
+import {numberPressedMessage, numberSaidMessage, PressedNumber, pressedNumber} from '../../../pressedNumber';
+import {NumberNote, WordsSaidContext, wordsSaid} from './NumberNote';
+import {usePressedNumber} from '../usePressedNumber';
 
 export const FrameNumberNote: FC = () => {
   const page = usePage();

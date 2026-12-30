@@ -1,5 +1,5 @@
-import {ReaderChoices, choicesMessage} from '../../readerChoices';
-import {titledFrame} from '../../frame/__test_support/titledFrame';
+import {ReaderChoices, choicesMessage} from '../../../../readerChoices';
+import {titledFrame} from '../../../../frame/__test_support/titledFrame';
 
 const found = (): Promise<HTMLIFrameElement> => titledFrame.found('the still table, in vanilla');
 

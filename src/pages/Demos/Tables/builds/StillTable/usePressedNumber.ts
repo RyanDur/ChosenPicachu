@@ -2,7 +2,7 @@ import {useCallback, useMemo} from 'react';
 import {Maybe, maybe} from '@ryandur/sand';
 import {useDecodedSearchParams} from '@navigation/searchParams';
 import {usePage} from '@page/pageWindow';
-import {pressedNumber, PressedNumber} from './pressedNumber';
+import {pressedNumber, PressedNumber} from '../../pressedNumber';
 
 export const usePressedNumber = () => {
   const page = usePage();
