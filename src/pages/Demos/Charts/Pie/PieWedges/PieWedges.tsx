@@ -3,7 +3,7 @@ import {classes} from '@components';
 import {sideOf} from '../../sides';
 import {pieShapes} from '../pieShapes';
 import {pieMeasures} from '../pieMeasures';
-import {useShapedPie} from '../useShapedPie';
+import {useShapedPie} from './useShapedPie';
 import './PieWedges.css';
 
 const {size, radius, depth, partingGap, halfDisc, dressings, lowering} = pieMeasures;
