@@ -446,6 +446,13 @@ const contextThroughAHook = {
 const contextTags = new Set(['Provider', 'Consumer']);
 
 /**
+ * @param {any} definition
+ * @returns {boolean} whether it is a module imported whole: by its namespace, or React by its default
+ */
+const importsAWhole = ({node, parent}) => node.type === 'ImportNamespaceSpecifier'
+  || node.type === 'ImportDefaultSpecifier' && parent.source.value === 'react';
+
+/**
  * @param {any} scope
  * @param {string} name
  * @returns {any} the variable a name means in a scope or the nearest scope around it
@@ -468,38 +475,45 @@ const namedWhereWritten = {
      * @param {any} identifier
      * @returns {any} where the name it reads was defined
      */
-    const definitionOf = identifier => variableNamed(source.getScope(identifier), identifier.name)?.defs[0];
+    const definitionNamedBy = identifier => variableNamed(source.getScope(identifier), identifier.name)?.defs[0];
     /**
      * @param {any} value
+     * @param {readonly any[]} passed the definitions passed through on the way to it
      * @returns {boolean} whether a value is a component written on the spot, a context, or either wrapped
      */
-    const isWrittenHere = value => {
+    const isWrittenHere = (value, passed) => {
       if (has(functionIn(value))) return true;
       if (value.type !== 'CallExpression') return false;
       const name = calledAs(value.callee);
       if (name === 'createContext') return true;
       const inner = unwrapped(value.arguments[0]);
       if (empty(inner) || not(name === 'lazy' || wrapsAComponent(value.callee))) return false;
-      return inner.type === 'Identifier' ? has(definitionOf(inner)) && not(lookedUp(definitionOf(inner))) : isWrittenHere(inner);
+      if (inner.type !== 'Identifier') return isWrittenHere(inner, passed);
+      const wrappedDefinition = definitionNamedBy(inner);
+      return has(wrappedDefinition) && not(lookedUp(wrappedDefinition, passed));
     };
     /**
      * @param {any} definition where a JSX name was defined
+     * @param {readonly any[]} [passed] the definitions passed through on the way to it
      * @returns {boolean} whether the name was given to a looked-up value, not to a component written or imported
      */
-    const lookedUp = definition => {
+    const lookedUp = (definition, passed = []) => {
       if (definition.type === 'Parameter') return true;
       if (definition.type !== 'Variable') return false;
       const {id, init} = definition.node;
-      if (id.type !== 'Identifier' || empty(init)) return true;
-      return not(isWrittenHere(unwrapped(init)));
+      if (id.type !== 'Identifier' || empty(init) || passed.includes(definition)) return true;
+      return not(isWrittenHere(unwrapped(init), [...passed, definition]));
     };
     /**
      * @param {any} name a JSX name
      * @param {any} definition where the name it starts from was defined
      * @returns {boolean} whether it is a member of a record, not of a context or of a module imported whole
      */
-    const isAMember = (name, definition) => name.type === 'JSXMemberExpression'
-      && not(contextTags.has(name.property.name)) && definition.node.type !== 'ImportNamespaceSpecifier';
+    const isAMember = (name, definition) => {
+      if (name.type !== 'JSXMemberExpression') return false;
+      const isAContextTag = name.object.type === 'JSXIdentifier' && contextTags.has(name.property.name);
+      return not(isAContextTag) && not(importsAWhole(definition));
+    };
     /**
      * @param {any} node a JSX name, `Row` or `build.Row`
      * @returns {any} the name it starts from
@@ -508,7 +522,7 @@ const namedWhereWritten = {
     return {
       JSXOpeningElement: ({name}) => {
         if (name.type === 'JSXIdentifier' && not(pascalCase.test(name.name))) return;
-        const definition = definitionOf(startOf(name));
+        const definition = definitionNamedBy(startOf(name));
         const isPicked = has(definition) && (lookedUp(definition) || isAMember(name, definition));
         if (isPicked) context.report({node: name, messageId: 'picked', data: {name: source.getText(name)}});
       }
