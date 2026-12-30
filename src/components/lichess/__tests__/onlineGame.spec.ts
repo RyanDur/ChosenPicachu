@@ -2,7 +2,7 @@ import {delay, http, HttpResponse} from 'msw';
 import {heldClock} from '@__test_support/heldClock';
 import {server} from '@__test_support/server';
 import {lichessChat} from '../__test_support/lichessChat';
-import {gameChat} from '../followedGame';
+import {gameChat} from '../followedGame/gameChat';
 import {minuteOfRest, requests} from '../requestQueue';
 import {onlineGame} from '../onlineGame';
 
