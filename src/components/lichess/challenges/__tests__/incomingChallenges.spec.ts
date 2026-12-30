@@ -2,7 +2,7 @@ import {http, HttpResponse} from 'msw';
 import {heldClock} from '@__test_support/heldClock';
 import {server} from '@__test_support/server';
 import {sentChallenges} from '../../__test_support';
-import {ChallengesNews, incomingChallenges} from '../incomingChallenges';
+import {ChallengeListNews, incomingChallenges} from '../incomingChallenges';
 import {minuteOfRest} from '../../requestQueue';
 
 const lichess = 'https://lichess.test';
@@ -11,20 +11,21 @@ const aSecond = 1000;
 const listens = (otherwise: () => void = () => undefined) => {
   const streams = sentChallenges.streamsAt(lichess);
   otherwise();
-  const news: ChallengesNews[] = [];
+  const news: ChallengeListNews[] = [];
   const asked = {lichess, token: 'lio_madeUp', player: 'Ryan_D', rest: minuteOfRest()};
   onTestFinished(incomingChallenges.listen(asked, told => void news.push(told)));
-  const told = (count: number): Promise<ChallengesNews> => vi.waitFor(() => {
+  const told = (count: number): Promise<ChallengeListNews> => vi.waitFor(() => {
     expect(news).toHaveLength(count);
     return news[count - 1];
   });
   return {streams, news, told};
 };
 
-const namesIn = (news: ChallengesNews): unknown =>
+const namesIn = (news: ChallengeListNews): unknown =>
   news.type === 'challengesListed' ? news.challenges.map(({challenger}) => challenger) : news;
 
-const arrivedIn = (news: ChallengesNews): unknown => news.type === 'challengesListed' ? news.arrived?.challenger : news;
+const arrivedIn = (news: ChallengeListNews): unknown =>
+  news.type === 'challengesListed' ? news.arrived?.challenger : news;
 
 describe('hearing the challenges sent to the player', () => {
   beforeEach(() => {

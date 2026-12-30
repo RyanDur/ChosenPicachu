@@ -1,8 +1,8 @@
 import {actions} from '@components/store';
 import {Standing} from './gameLines';
-import {Opponents} from '../opponents';
+import {Pairing} from '../pairing';
 
-type Opened = {readonly type: 'opened'; readonly opponents: Opponents};
+type Opened = {readonly type: 'opened'; readonly pairing: Pairing};
 type Stood = {readonly type: 'stood'; readonly standing: Standing};
 
 export type FollowedGameChange = Opened | Stood;

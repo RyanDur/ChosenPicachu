@@ -9,11 +9,11 @@ import {ToldEnding} from '@components/chess/endings';
 import {bearing} from '../bearing';
 import {gamesMissingFor, MissingGamesReason, GameListFailure} from './gamesMissingFor';
 import {lichessClock} from '../clocks';
-import {Opponent, opponents, Opponents} from '../opponents';
+import {Opponent, pairing, Pairing} from '../pairing';
 import {patience, Requests} from '../requestQueue';
 import {reportedEnding} from '../reportedEnding';
 
-export type LichessGame = Opponents & {readonly id: string; readonly position: Position};
+export type LichessGame = Pairing & {readonly id: string; readonly position: Position};
 
 export type OngoingGame = LichessGame & {readonly playersTimeLeft?: PlayersTimeLeft};
 
@@ -90,7 +90,7 @@ type WrittenOpponent = {readonly id: string | null; readonly username: string; r
 
 // Lichess writes a person's title before their name in this list, and only here
 const opponentFrom = ({id, username, ai}: WrittenOpponent): Opponent =>
-  opponents.from({aiLevel: ai, id: maybe(id).orElse(''), name: username.slice(username.lastIndexOf(' ') + 1)});
+  pairing.opponentIn({aiLevel: ai, id: maybe(id).orElse(''), name: username.slice(username.lastIndexOf(' ') + 1)});
 
 const goingIn = (written: unknown): Maybe<OngoingGame> =>
   maybe(goingNow.decode(written))
@@ -119,7 +119,7 @@ const finishedIn = (line: string, player: string): Maybe<FinishedGame> =>
   jsonText.readBy(over)(line).mBind(({
     id, players, source, status, winner, lastMoveAt: lastPlayed, lastFen, moves, ...timed
   }) =>
-    opponents.sittingIn(players, player)
+    pairing.sittingIn(players, player)
       .mBind(playing => maybe(staysListed(playing.opponent, source) ? playing : undefined))
       .and(endedAt(lastFen, moves)).mBind(([playing, position]) =>
         maybe(reportedEnding.from({status, winner, toMove: position.turn}))
