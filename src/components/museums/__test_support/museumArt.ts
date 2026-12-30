@@ -1,4 +1,3 @@
-import {maybe} from '@ryandur/sand';
 import {AICArt, AICArtResponse} from '@components/museums/aic/aicSchema';
 import {AllArt, Art} from '@components/museums/answers';
 import {environment} from '@transport';
@@ -7,7 +6,7 @@ import {museumResponses} from './museumResponses';
 // Cleveland's answer gives no page size, so its pages are counted by the size the specs ask for
 const clevelandPageSize = 8;
 
-const aicArtFrom = (piece: AICArt, width: number): Art => ({
+const aicArtFrom = (piece: AICArt, width: number, altText: string): Art => ({
   id: String(piece.id),
   title: piece.title,
   picture: {
@@ -15,8 +14,13 @@ const aicArtFrom = (piece: AICArt, width: number): Art => ({
     srcSet: [400, 800, 1200].map(candidate => `${environment.aicPictures}/${piece.image_id}/full/${candidate},/0/default.jpg ${candidate}w`).join(', ')
   },
   artistInfo: piece.artist_display,
-  altText: maybe(piece.thumbnail).mBind(thumbnail => maybe(thumbnail.alt_text)).orElse(piece.term_titles.join(' '))
+  altText
 });
+
+const aicAltTexts = [
+  'A crowded park by a river', 'graphite pastel', 'A bowl of oranges', 'woodblock print',
+  'Two dancers at a mirror', 'bronze horse', 'Snow on a stone bridge', 'photograph street night'
+];
 
 const aicWall: AllArt = {
   pagination: {
@@ -24,10 +28,10 @@ const aicWall: AllArt = {
     limit: museumResponses.aic.allArt.pagination.limit,
     totalPages: museumResponses.aic.allArt.pagination.total_pages
   },
-  pieces: museumResponses.aic.allArt.data.map(piece => aicArtFrom(piece, 800))
+  pieces: museumResponses.aic.allArt.data.map((piece, index) => aicArtFrom(piece, 800, aicAltTexts[index]))
 };
 
-const aicPieceFrom = ({data}: AICArtResponse): Art => aicArtFrom(data, 843);
+const aicPieceFrom = ({data}: AICArtResponse): Art => aicArtFrom(data, 843, 'A lighthouse in fog');
 
 const clevelandWall: AllArt = {
   pagination: {
@@ -59,14 +63,28 @@ const clevelandPrintOnly: Art = {
   altText: museumResponses.cleveland.printOnly.data.title
 };
 
-const harvardPieceFrom = (record: typeof museumResponses.harvard.piece): Art => ({
+type HarvardCaption = {readonly title: string; readonly artistInfo: string};
+
+const harvardArtFrom = (
+  record: typeof museumResponses.harvard.piece, {title, artistInfo}: HarvardCaption
+): Art => ({
   id: String(record.id),
-  title: maybe(record.title).orElse('Untitled'),
+  title,
   picture: {src: record.primaryimageurl},
-  artistInfo: maybe(record.people).mBind(people => maybe(people.find(({role}) => role === 'Artist')))
-    .map(({displayname}) => displayname).orElse(undefined),
-  altText: maybe(record.title).orElse('Untitled')
+  artistInfo,
+  altText: title
 });
+
+const harvardCaptions: readonly HarvardCaption[] = [
+  {title: 'Untitled', artistInfo: 'Ana Duarte'},
+  {title: 'Boats at Rest', artistInfo: 'Bo Lindqvist'},
+  {title: 'The Orchard Wall', artistInfo: 'Chidi Eze'},
+  {title: 'Woman Reading', artistInfo: 'Dina Farouk'},
+  {title: 'Harbor at Dusk', artistInfo: 'Emil Novak'},
+  {title: 'Study of a Hand', artistInfo: 'Fumiko Abe'},
+  {title: 'Three Pears', artistInfo: 'Gita Rao'},
+  {title: 'The Long Field', artistInfo: 'Hugo Martin'}
+];
 
 const harvardWall: AllArt = {
   pagination: {
@@ -74,8 +92,16 @@ const harvardWall: AllArt = {
     limit: museumResponses.harvard.allArt.info.totalrecordsperquery,
     totalPages: museumResponses.harvard.allArt.info.pages
   },
-  pieces: museumResponses.harvard.allArt.records.map(harvardPieceFrom)
+  pieces: museumResponses.harvard.allArt.records.map((record, index) => harvardArtFrom(record, harvardCaptions[index]))
 };
+
+const harvardPiece = harvardArtFrom(
+  museumResponses.harvard.piece, {title: 'The Blue Door', artistInfo: 'Ines Costa'}
+);
+
+const vamTitles = [
+  'Teapot', 'The Garden Gate', 'Tea Service', 'Lady with a Fan', 'Winter Coat', 'Rose Pattern', 'The Fox and the Crane', 'Sea Chart'
+];
 
 const vamWall: AllArt = {
   pagination: {
@@ -83,15 +109,15 @@ const vamWall: AllArt = {
     limit: museumResponses.vam.allArt.info.page_size,
     totalPages: museumResponses.vam.allArt.info.pages
   },
-  pieces: museumResponses.vam.allArt.records.map(record => ({
+  pieces: museumResponses.vam.allArt.records.map((record, index) => ({
     id: record.systemNumber,
-    title: record._primaryTitle || record.objectType,
+    title: vamTitles[index],
     picture: {
       src: `${record._images._iiif_image_base_url}full/!800,800/0/default.jpg`,
       srcSet: [400, 800, 1200].map(size => `${record._images._iiif_image_base_url}full/!${size},${size}/0/default.jpg ${size}w`).join(', ')
     },
     artistInfo: record._primaryMaker.name,
-    altText: record._primaryTitle || record.objectType
+    altText: vamTitles[index]
   }))
 };
 
@@ -106,6 +132,6 @@ const vamPiece: Art = {
 export const museumArt = {
   aic: {wall: aicWall, pieceFrom: aicPieceFrom},
   cleveland: {wall: clevelandWall, piece: clevelandPiece, printOnly: clevelandPrintOnly},
-  harvard: {wall: harvardWall, piece: harvardPieceFrom(museumResponses.harvard.piece)},
+  harvard: {wall: harvardWall, piece: harvardPiece},
   vam: {wall: vamWall, piece: vamPiece}
 };
