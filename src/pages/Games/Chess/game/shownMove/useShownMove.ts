@@ -5,6 +5,7 @@ import {useSettledCheck} from '@navigation/settledCheck';
 import {useDecodedSearchParams} from '@navigation/searchParams';
 import {Game, ReplayPoint} from '@components/chess';
 import {chessPlaces} from '../../chessAddress';
+import {stillnessMilliseconds} from '../../stillnessMilliseconds';
 import {Visit, visits} from './visits';
 
 type ShownMove = {
@@ -19,8 +20,6 @@ type ShownMove = {
 };
 
 export type MoveJump = (move: number) => void;
-
-const stillnessMilliseconds = 200;
 
 const replacing = {replace: true};
 
