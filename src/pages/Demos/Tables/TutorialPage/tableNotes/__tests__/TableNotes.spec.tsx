@@ -47,7 +47,7 @@ describe('what the table tells under it on the part Move a column', () => {
   test('in the vanilla world, tells what was measured at a grab on the table that stands in for the frame', async () => {
     await theVanillaColumnPart();
 
-    await aggregations.handOn('trades').press();
+    await aggregations.mouseButtonOn('trades').press();
 
     expect(aggregations.told(movedColumns, vanillaMeasuredLine)).toMatch(/^the table starts /);
   });
@@ -75,17 +75,17 @@ describe('what the table tells under it on the part Move a column', () => {
   test('while a header is held, tells the sizes read at the grab', async () => {
     await theColumnPart();
 
-    await aggregations.handOn('trades').press();
+    await aggregations.mouseButtonOn('trades').press();
 
     expect(aggregations.told(movedColumns, readLine)).toMatch(/^the table starts /);
   });
 
   test('once the header is let go, has nothing measured again', async () => {
     await theColumnPart();
-    const hand = aggregations.handOn('trades');
-    await hand.press();
+    const mouseButton = aggregations.mouseButtonOn('trades');
+    await mouseButton.press();
 
-    await hand.letGo();
+    await mouseButton.letGo();
 
     expect(aggregations.told(movedColumns, readLine)).toBe('nothing yet. Press a header.');
   });
@@ -110,7 +110,7 @@ describe('what the table tells under it on the part Move a column', () => {
     await theColumnPart();
     await aggregations.moveColumnByKey('trades', '{ArrowRight}');
 
-    await aggregations.handOn('buys').press();
+    await aggregations.mouseButtonOn('buys').press();
 
     expect(aggregations.told(movedColumns, reportLine)).toBe('nothing yet');
   });
@@ -160,7 +160,7 @@ describe('what the table tells under it on the part Order the rows by a measure'
   test('while a row is held by its grip, tells where the rows start and how tall they are', async () => {
     await theOrderedPart();
 
-    await aggregations.handOnGrip(1).press();
+    await aggregations.mouseButtonOnGrip(1).press();
 
     expect(aggregations.told(orderedRows, readLine)).toMatch(/^the rows start /);
   });
@@ -206,7 +206,7 @@ describe('what the table tells under it on the part Move a row', () => {
   test('while a row is held by its grip, tells where the rows start and how tall they are', async () => {
     await theRowPart();
 
-    await aggregations.handOnGrip(1).press();
+    await aggregations.mouseButtonOnGrip(1).press();
 
     expect(aggregations.told(movedRows, readLine)).toMatch(/^the rows start /);
   });
@@ -214,7 +214,7 @@ describe('what the table tells under it on the part Move a row', () => {
   test('while a header is held, tells where the table starts and how wide its columns are', async () => {
     await theRowPart();
 
-    await aggregations.handOn('trades').press();
+    await aggregations.mouseButtonOn('trades').press();
 
     expect(aggregations.told(movedRows, readLine)).toMatch(/^the table starts /);
   });
@@ -257,7 +257,7 @@ describe('what the table tells under it on the part Widen a column', () => {
   test('while a row is held by its grip, has measured nothing', async () => {
     await theWidenedPart();
 
-    await aggregations.handOnGrip(1).press();
+    await aggregations.mouseButtonOnGrip(1).press();
 
     expect(aggregations.told(widenedColumns, readLine)).toBe('nothing yet. Press a header.');
   });
@@ -265,7 +265,7 @@ describe('what the table tells under it on the part Widen a column', () => {
   test('while a header is held, tells the sizes read at the grab', async () => {
     await theWidenedPart();
 
-    await aggregations.handOn('trades').press();
+    await aggregations.mouseButtonOn('trades').press();
 
     expect(aggregations.told(widenedColumns, readLine)).toMatch(/^the table starts /);
   });

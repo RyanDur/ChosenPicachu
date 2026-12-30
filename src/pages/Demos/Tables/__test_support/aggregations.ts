@@ -36,7 +36,7 @@ const afterItsFirstTrade = async (feed: Feed, trade: string): Promise<void> => {
   });
 };
 
-const handOn = (measure: string): MouseButton =>
+const mouseButtonOn = (measure: string): MouseButton =>
   mouseButton.on(within(card()).getByRole('columnheader', {name: new RegExp(`^${measure}`)}));
 
 const resizeHandle = (measure: string): HTMLElement =>
@@ -57,7 +57,7 @@ const holdArrowOnHandle = async (measure: string, {repeats}: {repeats: number}):
   };
 };
 
-const handOnGrip = (row: number): MouseButton => mouseButton.on(within(card()).getByRole('button', {name: `move row ${row}`}));
+const mouseButtonOnGrip = (row: number): MouseButton => mouseButton.on(within(card()).getByRole('button', {name: `move row ${row}`}));
 
 const columnsWithAButton = (named: RegExp): (string | null)[] => within(card()).getAllByRole('columnheader')
   .filter(header => is(within(header).queryByRole('button', {name: named})))
@@ -109,8 +109,8 @@ export const aggregations = {
     await userEvent.keyboard(key);
   },
   holdArrowOnHandle,
-  handOn,
-  handOnGrip,
+  mouseButtonOn,
+  mouseButtonOnGrip,
   gripIn: (lookback: string): HTMLElement => within(rowOf(lookback)).getByRole('button', {name: /^move row/}),
   columnsWithASortMenu: (): (string | null)[] => columnsWithAButton(/^sort /),
   columnsWithAResizeHandle: (): (string | null)[] => columnsWithAButton(/^resize /),

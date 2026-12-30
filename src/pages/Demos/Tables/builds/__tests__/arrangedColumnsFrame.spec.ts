@@ -75,11 +75,11 @@ describe('a column the reader holds in the arranged columns frame', () => {
     const feed = await standInFeed.listens();
     vanillaFrame.standAs(arrangedColumnsHtml, arrangedColumnsBoot.into, {feed});
     await standInFeed.waitsForASubscriber(feed);
-    const hand = vanillaFrame.handOn('trades');
-    await hand.press();
+    const mouseButton = vanillaFrame.mouseButtonOn('trades');
+    await mouseButton.press();
 
     await vanillaFrame.moveColumnByKey('trades', '{ArrowRight}');
-    await hand.letGo();
+    await mouseButton.letGo();
 
     standInFeed.broadcast(feed, [feedFrames.trade(100)]);
     await waitFor(() => expect(vanillaFrame.numberIn('session', 'trades')).toBe('1'));
@@ -90,11 +90,11 @@ describe('a column the reader holds in the arranged columns frame', () => {
     const feed = await standInFeed.listens();
     vanillaFrame.standAs(arrangedColumnsHtml, arrangedColumnsBoot.into, {feed});
     await standInFeed.waitsForASubscriber(feed);
-    const hand = vanillaFrame.handOn('trades');
-    await hand.press();
+    const mouseButton = vanillaFrame.mouseButtonOn('trades');
+    await mouseButton.press();
 
     await vanillaFrame.moveColumnByKey('buys', '{ArrowRight}');
-    await hand.letGo();
+    await mouseButton.letGo();
 
     standInFeed.broadcast(feed, [feedFrames.trade(100)]);
     await waitFor(() => expect(vanillaFrame.numberIn('session', 'trades')).toBe('1'));
@@ -129,9 +129,9 @@ describe('what the arranged columns frame tells its page', () => {
 
   test('should be no landing for a column let go where it was pressed', async () => {
     vanillaFrame.standAs(arrangedColumnsHtml, arrangedColumnsBoot.into);
-    const hand = vanillaFrame.handOn('trades');
-    await hand.press();
-    await hand.letGo();
+    const mouseButton = vanillaFrame.mouseButtonOn('trades');
+    await mouseButton.press();
+    await mouseButton.letGo();
 
     await vanillaFrame.moveColumnByKey('trades', '{ArrowRight}');
 
@@ -141,10 +141,10 @@ describe('what the arranged columns frame tells its page', () => {
 
   test('should be no landing for an arrow key pressed on a column being held', async () => {
     vanillaFrame.standAs(arrangedColumnsHtml, arrangedColumnsBoot.into);
-    const hand = vanillaFrame.handOn('trades');
-    await hand.press();
+    const mouseButton = vanillaFrame.mouseButtonOn('trades');
+    await mouseButton.press();
     await vanillaFrame.moveColumnByKey('trades', '{ArrowRight}');
-    await hand.letGo();
+    await mouseButton.letGo();
 
     await vanillaFrame.moveColumnByKey('trades', '{ArrowRight}');
 
@@ -154,10 +154,10 @@ describe('what the arranged columns frame tells its page', () => {
 
   test('should be no landing for an arrow key pressed on another column while one is held', async () => {
     vanillaFrame.standAs(arrangedColumnsHtml, arrangedColumnsBoot.into);
-    const hand = vanillaFrame.handOn('trades');
-    await hand.press();
+    const mouseButton = vanillaFrame.mouseButtonOn('trades');
+    await mouseButton.press();
     await vanillaFrame.moveColumnByKey('buys', '{ArrowRight}');
-    await hand.letGo();
+    await mouseButton.letGo();
 
     await vanillaFrame.moveColumnByKey('trades', '{ArrowRight}');
 

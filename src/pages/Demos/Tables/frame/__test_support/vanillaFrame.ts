@@ -68,7 +68,7 @@ export const vanillaFrame = {
   pressHeader: async (name: string): Promise<void> => {
     await userEvent.pointer({keys: '[MouseLeft>]', target: header(name)});
   },
-  handOn: (column: string): MouseButton => mouseButton.on(header(column)),
+  mouseButtonOn: (column: string): MouseButton => mouseButton.on(header(column)),
   pressSortToggle: async (column: string): Promise<void> =>
     mouseButton.on(screen.getByRole('button', {name: `sort ${column}`})).press(),
   pressSortChoice: async (column: string, choice: MenuChoice): Promise<void> =>

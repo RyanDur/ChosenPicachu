@@ -303,10 +303,10 @@ describe('a press of the mouse in the frame table', () => {
 
   it('on a column keeps the focus there once it is let go, and an arrow moves the column next', async () => {
     vanillaFrame.stand();
-    const hand = vanillaFrame.handOn('trades');
+    const mouseButton = vanillaFrame.mouseButtonOn('trades');
 
-    await hand.press();
-    await hand.letGo();
+    await mouseButton.press();
+    await mouseButton.letGo();
     expect(vanillaFrame.header('trades')).toHaveFocus();
     await vanillaFrame.press('{ArrowRight}');
 
