@@ -165,13 +165,13 @@ describe('the group trades into buckets part', () => {
 
   test('tells a screen reader what the CSS is when the reader chooses another chart', async () => {
     render(<TestApp at={bucketsPage}/>);
-    const theCss = await tradeBucketsPart.theCss();
-    const onThePriceLine = theCss.textContent;
+    const cssBefore = await tradeBucketsPart.cssLine();
+    const onThePriceLine = cssBefore.textContent;
 
     await chartDial.choose('candles');
 
-    expect(await tradeBucketsPart.theCss()).toBe(theCss);
-    expect(theCss.textContent).not.toBe(onThePriceLine);
+    expect(await tradeBucketsPart.cssLine()).toBe(cssBefore);
+    expect(cssBefore.textContent).not.toBe(onThePriceLine);
   });
 
   test('draws the chart the reader chose', async () => {
@@ -501,6 +501,6 @@ describe('what a screen reader hears', () => {
 
     await tradeBucketsPart.bringTheNextMessage();
 
-    expect(await tradeBucketsPart.whatTheFeedKept()).toHaveTextContent(/^10 messages so far: /);
+    expect(await tradeBucketsPart.feedAnnouncement()).toHaveTextContent(/^10 messages so far: /);
   });
 });

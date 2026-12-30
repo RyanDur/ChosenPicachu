@@ -13,7 +13,7 @@ const historyAnswers = (answer: () => Response): void => {
 };
 const fetchedFor = (signal = new AbortController().signal) =>
   plainHistory.periodCandles(standInAddresses.history, 'BTC-USD', 'granularity=60', signal);
-const aRequestForTheHour = () => {
+const hourRequest = () => {
   const dispatched: MarketAction[] = [];
   const told: FeedTrouble[] = [];
   const stop = plainHistory.candlesFor(
@@ -87,7 +87,7 @@ describe('the history, with TypeScript alone', () => {
 
   test('hands the candles that arrive to the store', async () => {
     historyAnswers(() => HttpResponse.json([[1700000000, 1, 3, 2, 2.5, 1]]));
-    const {dispatched} = aRequestForTheHour();
+    const {dispatched} = hourRequest();
 
     await vi.waitFor(() =>
       expect(dispatched)
@@ -96,7 +96,7 @@ describe('the history, with TypeScript alone', () => {
 
   test('records refused candles in the store, and tells the reason', async () => {
     historyAnswers(() => HttpResponse.json([], {status: 500}));
-    const {dispatched, told} = aRequestForTheHour();
+    const {dispatched, told} = hourRequest();
 
     await vi.waitFor(() => expect(told).toEqual([{type: 'candlesRefused', cause: HTTPError.SERVER_ERROR}]));
     expect(dispatched).toEqual([marketActions.candlesRefused({period: Period.hour})]);
@@ -121,7 +121,7 @@ describe('the history, with TypeScript alone', () => {
     onTestFinished(() => {
       server.events.removeListener('request:match', noteSettled);
     });
-    const {dispatched, told, stop} = aRequestForTheHour();
+    const {dispatched, told, stop} = hourRequest();
     await vi.waitFor(() => expect(asked).toEqual(['asked']));
 
     stop();

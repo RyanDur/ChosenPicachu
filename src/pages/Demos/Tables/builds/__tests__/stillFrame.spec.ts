@@ -8,7 +8,7 @@ import {framedFill} from '../StillTable/vanilla';
 import {numberPressedMessage, numberSaidMessage, pressedNumber} from '../../pressedNumber';
 import {stillTable} from '../StillTable/__test_support/stillTable';
 
-const aWindowOfItsOwn = (): Window => {
+const frameWindow = (): Window => {
   const frame = document.createElement('iframe');
   document.body.append(frame);
   return maybe(frame.contentWindow).orElse(window);
@@ -16,7 +16,7 @@ const aWindowOfItsOwn = (): Window => {
 
 const stand = (feedSettings = environment): Window => {
   document.body.innerHTML = stillHtml;
-  const framed = aWindowOfItsOwn();
+  const framed = frameWindow();
   framedFill.into(document, framed, feedSettings);
   return framed;
 };

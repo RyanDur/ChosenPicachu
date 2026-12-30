@@ -26,7 +26,7 @@ export const tradeHistoryPart = {
     /^(\d+ fetched candles?, then|\d+ live candles\.|The fetched candles have all left)/,
     {ignore: 'output, script, style'}
   ),
-  whatTheFeedKept: async (): Promise<HTMLElement> =>
+  feedAnnouncement: async (): Promise<HTMLElement> =>
     within(await part()).getByRole('status', {name: 'what the feed kept'}),
   says: async (sentence: string): Promise<HTMLElement> => within(await part()).getByText(sentence),
   inThisDrawing: async (): Promise<HTMLElement> => labeledLines.shown(await exhibit(), 'In this drawing:'),

@@ -118,10 +118,10 @@ describe('the workspace part', () => {
   test('should link the state it glosses to the z-index part that defines it', async () => {
     render(<TestApp at={workspacePage}/>);
 
-    const whyThePopoverWins = demosAt('z-index/why-the-popover-wins');
+    const topLayerPage = demosAt('z-index/why-the-popover-wins');
 
-    expect(demosPage.linksToPageIn(await workspacePart.find(), whyThePopoverWins))
-      .toContainEqual(['state', whyThePopoverWins]);
+    expect(demosPage.linksToPageIn(await workspacePart.find(), topLayerPage))
+      .toContainEqual(['state', topLayerPage]);
   });
 
   test('should send the reader from the period menu’s piece to the z-index part that teaches the popover', async () => {

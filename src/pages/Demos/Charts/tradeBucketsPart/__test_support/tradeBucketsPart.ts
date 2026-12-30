@@ -25,9 +25,9 @@ export const tradeBucketsPart = {
   result: async (): Promise<HTMLElement> => within(await exhibitRegion()).getByText(/^\d+ trades? so far, in /),
   liveRegionsCounting: async (): Promise<HTMLElement[]> => within(await exhibitRegion()).queryAllByRole('status')
     .filter(region => /trades? so far/.test(region.textContent ?? '')),
-  whatTheFeedKept: async (): Promise<HTMLElement> =>
+  feedAnnouncement: async (): Promise<HTMLElement> =>
     within(await part()).getByRole('status', {name: 'what the feed kept'}),
-  theCss: async (): Promise<HTMLElement> => within(await exhibitRegion()).getByRole('status', {name: 'The CSS:'}),
+  cssLine: async (): Promise<HTMLElement> => within(await exhibitRegion()).getByRole('status', {name: 'The CSS:'}),
   inThisDrawing: async (): Promise<HTMLElement> => labeledLines.shown(await exhibitRegion(), 'In this drawing:'),
   choose: async (pill: 'open' | 'closed'): Promise<void> =>
     userEvent.click(within(await exhibitRegion()).getByRole('radio', {name: pill})),

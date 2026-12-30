@@ -5,7 +5,7 @@ import {
 } from './__test_support';
 
 test('a link saved with an old name keeps the reader’s place on the page while the address takes the new name', {tag: '@serverRendered'}, async ({page}) => {
-  const {charts, release} = await theWorkspaceWithItsScriptHeldBack(page, 'demos/charts/the-workspace/?charts=price');
+  const {charts, release} = await opensWithoutItsScript(page, 'demos/charts/the-workspace/?charts=price');
   await charts.doorway('Price line').focus();
   await page.mouse.wheel(0, 400);
   await expect.poll(() => documentScroll.y(page)).toBeGreaterThan(0);
@@ -152,7 +152,7 @@ test('deleting a chart just moved by an arrow key leaves the next chart in view'
 test.describe('on a desk with every chart', () => {
   const everyChart = 'price,candles,pressure,pie';
   const fullDeskPage = `demos/charts/the-workspace/?demos-charts=${everyChart}`;
-  const theFirstPartBuilding = (kind: string): RegExp =>
+  const firstPartAddress = (kind: string): RegExp =>
     new RegExp(`/demos/charts/\\?demos-charts=${everyChart}&demos-builds=${kind}$`);
 
   test('a press in the middle of the price line drawing opens the first part, building that chart', async ({page}) => {
@@ -160,7 +160,7 @@ test.describe('on a desk with every chart', () => {
 
     await chartsPage(page).clickTheMiddleOfTheDrawing('Price line');
 
-    await expect(page).toHaveURL(theFirstPartBuilding('price'));
+    await expect(page).toHaveURL(firstPartAddress('price'));
   });
 
   test('a press in the middle of the candles drawing opens the first part, building that chart', async ({page}) => {
@@ -168,7 +168,7 @@ test.describe('on a desk with every chart', () => {
 
     await chartsPage(page).clickTheMiddleOfTheDrawing('Candles');
 
-    await expect(page).toHaveURL(theFirstPartBuilding('candles'));
+    await expect(page).toHaveURL(firstPartAddress('candles'));
   });
 
   test('a press in the middle of the pressure drawing opens the first part, building that chart', async ({page}) => {
@@ -176,7 +176,7 @@ test.describe('on a desk with every chart', () => {
 
     await chartsPage(page).clickTheMiddleOfTheDrawing('Pressure');
 
-    await expect(page).toHaveURL(theFirstPartBuilding('pressure'));
+    await expect(page).toHaveURL(firstPartAddress('pressure'));
   });
 
   test('a press in the middle of the pie drawing opens the first part, building that chart', {tag: ['@iPhone', '@desktop']}, async ({page, hasTouch}) => {
@@ -185,7 +185,7 @@ test.describe('on a desk with every chart', () => {
 
     await (hasTouch ? charts.tapTheMiddleOfTheDrawing('Pie') : charts.clickTheMiddleOfTheDrawing('Pie'));
 
-    await expect(page).toHaveURL(theFirstPartBuilding('pie'));
+    await expect(page).toHaveURL(firstPartAddress('pie'));
   });
 });
 
@@ -274,7 +274,7 @@ test('a finger pressed on a chart\'s grip and taken over by the browser leaves t
   await expect(charts.seat('Price line')).not.toHaveAttribute('draggable', 'true');
 });
 
-const theWorkspaceWithItsScriptHeldBack = async (page: Page, address: string) => {
+const opensWithoutItsScript = async (page: Page, address: string) => {
   const script = hydration(page);
   await script.holdBack(address);
   await page.goto(address);

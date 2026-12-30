@@ -225,7 +225,7 @@ describe('what the part tells the reader', () => {
 
     await tradeHistoryPart.bringTheNextMessage();
 
-    expect(await tradeHistoryPart.whatTheFeedKept())
+    expect(await tradeHistoryPart.feedAnnouncement())
       .toHaveTextContent(/^10 messages so far: 8 kept as trades, 2 dropped\.$/);
   });
 
@@ -234,7 +234,7 @@ describe('what the part tells the reader', () => {
 
     await tradeHistoryPart.choose('closed');
 
-    expect(await tradeHistoryPart.whatTheFeedKept()).toHaveTextContent(new RegExp('^9 messages so far: 8 kept as trades, '
+    expect(await tradeHistoryPart.feedAnnouncement()).toHaveTextContent(new RegExp('^9 messages so far: 8 kept as trades, '
       + '1 dropped\\. The connection is closed, so nothing more arrives by itself\\.$'));
   });
 

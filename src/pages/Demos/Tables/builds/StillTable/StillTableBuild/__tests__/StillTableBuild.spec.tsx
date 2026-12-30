@@ -13,7 +13,7 @@ const pressedTablePage = demosAt('tables/the-still-table', `${search}&demos-pres
 
 const asksForANumber = 'A screen reader says: press a number in the table.';
 
-const theLine = (): HTMLElement => paragraphs.opening(/^A screen reader says:/);
+const spokenLine = (): HTMLElement => paragraphs.opening(/^A screen reader says:/);
 
 const standing = async (at: string): Promise<void> => {
   render(<TestApp at={at}/>);
@@ -33,7 +33,7 @@ describe('the number a reader presses in the still table', () => {
   test('should be written out from a link, without taking the focus', async () => {
     await standing(pressedTablePage);
 
-    await waitFor(() => expect(theLine())
+    await waitFor(() => expect(spokenLine())
       .toHaveTextContent('A screen reader says: last 5 minutes, vwap, $97,405.66'));
     expect(document.body).toHaveFocus();
   });
@@ -57,7 +57,7 @@ describe('the number a reader presses in the still table', () => {
     await stillTable.press('last 5 minutes', 'vwap');
 
     expect(stillTable.cellAt('last 5 minutes', 'vwap')).toHaveFocus();
-    expect(theLine()).toHaveTextContent(asksForANumber);
+    expect(spokenLine()).toHaveTextContent(asksForANumber);
   });
 
   test('should be written out as a screen reader says it', async () => {
@@ -65,7 +65,7 @@ describe('the number a reader presses in the still table', () => {
 
     await stillTable.press('last 5 minutes', 'vwap');
 
-    await waitFor(() => expect(theLine())
+    await waitFor(() => expect(spokenLine())
       .toHaveTextContent('A screen reader says: last 5 minutes, vwap, $97,405.66'));
   });
 
@@ -84,7 +84,7 @@ describe('the number a reader presses in the still table', () => {
     await stillTable.pressKeys('{ArrowRight}', '{ArrowRight}', '{ArrowDown}');
 
     expect(stillTable.cellAt('last 15 minutes', 'change')).toHaveFocus();
-    await waitFor(() => expect(theLine())
+    await waitFor(() => expect(spokenLine())
       .toHaveTextContent('A screen reader says: last 15 minutes, change, -$4.02'));
   });
 
@@ -96,22 +96,22 @@ describe('the number a reader presses in the still table', () => {
     expect(stillTable.cellAt('this minute', 'trades')).toHaveFocus();
     await numbersChoice.showOtherNumbers();
     await waitFor(() => expect(stillTable.numberAt('last 5 minutes', 'vwap')).toBe('$97,421.37'));
-    expect(theLine()).toHaveTextContent(asksForANumber);
+    expect(spokenLine()).toHaveTextContent(asksForANumber);
 
     stillTable.section().focus();
     await stillTable.tabOn();
     await stillTable.pressKeys(' ');
-    await waitFor(() => expect(theLine()).toHaveTextContent('A screen reader says: this minute, trades, 3'));
+    await waitFor(() => expect(spokenLine()).toHaveTextContent('A screen reader says: this minute, trades, 3'));
   });
 });
 
 describe('going Back past a number pressed in the still table', () => {
   const pressedAnotherAfterChangingTheNumbers = async (): Promise<void> => {
-    await waitFor(() => expect(theLine()).toHaveTextContent('A screen reader says: last 5 minutes, vwap, $97,405.66'));
+    await waitFor(() => expect(spokenLine()).toHaveTextContent('A screen reader says: last 5 minutes, vwap, $97,405.66'));
     await numbersChoice.showOtherNumbers();
-    await waitFor(() => expect(theLine()).toHaveTextContent('A screen reader says: last 5 minutes, vwap, $97,421.37'));
+    await waitFor(() => expect(spokenLine()).toHaveTextContent('A screen reader says: last 5 minutes, vwap, $97,421.37'));
     await stillTable.press('this hour', 'trades');
-    await waitFor(() => expect(theLine()).toHaveTextContent('A screen reader says: this hour, trades, 755'));
+    await waitFor(() => expect(spokenLine()).toHaveTextContent('A screen reader says: this hour, trades, 755'));
   };
 
   test('should say the number pressed before it again', async () => {
@@ -120,7 +120,7 @@ describe('going Back past a number pressed in the still table', () => {
 
     await appAddress.back();
 
-    await waitFor(() => expect(theLine())
+    await waitFor(() => expect(spokenLine())
       .toHaveTextContent('A screen reader says: last 5 minutes, vwap, $97,405.66'));
     expect(appAddress.shown()).toBe(pressedTablePage);
   });
@@ -130,7 +130,7 @@ describe('going Back past a number pressed in the still table', () => {
     await pressedAnotherAfterChangingTheNumbers();
 
     await appAddress.back();
-    await waitFor(() => expect(theLine())
+    await waitFor(() => expect(spokenLine())
       .toHaveTextContent('A screen reader says: last 5 minutes, vwap, $97,405.66'));
     // a browser's own Back leaves the focus on the cell; the button that stands in for it here takes it
     stillTable.cellAt('this hour', 'trades').focus();
@@ -143,21 +143,21 @@ describe('going Back past a number pressed in the still table', () => {
     render(<TestApp cameFrom="/" at={stillTablePage}/>);
     await numbersChoice.showOtherNumbers();
     await stillTable.press('this hour', 'trades');
-    await waitFor(() => expect(theLine()).toHaveTextContent('A screen reader says: this hour, trades, 755'));
+    await waitFor(() => expect(spokenLine()).toHaveTextContent('A screen reader says: this hour, trades, 755'));
 
     await appAddress.back();
 
-    await waitFor(() => expect(theLine()).toHaveTextContent(asksForANumber));
+    await waitFor(() => expect(spokenLine()).toHaveTextContent(asksForANumber));
   });
 
   test('should bring Tab to the first number when none was pressed before it', async () => {
     render(<TestApp cameFrom="/" at={stillTablePage}/>);
     await numbersChoice.showOtherNumbers();
     await stillTable.press('this hour', 'trades');
-    await waitFor(() => expect(theLine()).toHaveTextContent('A screen reader says: this hour, trades, 755'));
+    await waitFor(() => expect(spokenLine()).toHaveTextContent('A screen reader says: this hour, trades, 755'));
 
     await appAddress.back();
-    await waitFor(() => expect(theLine()).toHaveTextContent(asksForANumber));
+    await waitFor(() => expect(spokenLine()).toHaveTextContent(asksForANumber));
     stillTable.section().focus();
     await stillTable.tabOn();
 
@@ -170,7 +170,7 @@ describe('going Back past a number pressed in the still table', () => {
 
     await appAddress.back();
 
-    await waitFor(() => expect(theLine())
+    await waitFor(() => expect(spokenLine())
       .toHaveTextContent('A screen reader says: last 5 minutes, vwap, $97,405.66'));
     expect(stillTable.cellsWithFocus()).toEqual([]);
   });

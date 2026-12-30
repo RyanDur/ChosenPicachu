@@ -37,7 +37,7 @@ export const chartDrawingPart = {
   opening: async (): Promise<HTMLElement> => within(await part()).getByText(/^A few closing prices become /),
   buckets: async (): Promise<HTMLElement> => within(await exhibit()).getByRole('group'),
   figureNamed: async (name: string): Promise<HTMLElement> => within(await exhibit()).getByRole('figure', {name}),
-  howItStretches: async (): Promise<HTMLElement> => within(await exhibit()).getByText(/^Nothing on the page /),
+  stretchNote: async (): Promise<HTMLElement> => within(await exhibit()).getByText(/^Nothing on the page /),
   script: async (): Promise<HTMLElement> => labeledLines.shown(await exhibit(), 'Script:'),
   workingCode: async (): Promise<(string | null)[][]> => listings.workingCode(await exhibit())
 };

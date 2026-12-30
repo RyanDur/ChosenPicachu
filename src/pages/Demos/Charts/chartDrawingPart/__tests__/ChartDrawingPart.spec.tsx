@@ -200,7 +200,7 @@ describe('the draw the chart part', () => {
   test('should say nothing is measured, and the browser stretches the drawing to its width', async () => {
     render(<TestApp at={chartDrawingPage}/>);
 
-    expect(await chartDrawingPart.howItStretches()).toHaveTextContent(new RegExp(
+    expect(await chartDrawingPart.stretchNote()).toHaveTextContent(new RegExp(
       '^Nothing on the page is measured\\. The points are worked out in the drawing’s own 240 by 60, ' +
       'and the browser stretches the drawing to the width it has\\.$'));
   });
