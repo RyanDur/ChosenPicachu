@@ -7,9 +7,7 @@ import {measures, tableReports, tableReads} from '@components/DragSortableTable/
 import {cells, marketReads} from '@components/market';
 import {useMarketRead} from '@components/market/Trading';
 import {DirectionWord} from '../../DirectionWord';
-import {useColumnsKept} from '../../useColumnsKept';
-import {useOrderingKept} from '../../useOrderingKept';
-import {useRowsKept} from '../../useRowsKept';
+import {useColumnsKept, useOrderingKept, useRowsKept} from '../../keptArrangement';
 import {useSharesKept} from './useSharesKept';
 import '../still-table.css';
 import './widened-columns.css';

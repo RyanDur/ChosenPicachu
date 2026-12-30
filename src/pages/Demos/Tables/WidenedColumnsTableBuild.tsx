@@ -10,10 +10,8 @@ import {orderedBy} from './ordering';
 import {rowOrder} from './rowOrder';
 import {ReaderChoicesContext} from './readerChoicesContext';
 import {useAddressedChoices} from './useAddressedChoices';
-import {useOrderedBy} from './useOrderedBy';
-import {useRowOrder} from './useRowOrder';
+import {useOrderedBy, useRowOrder, useColumnShares} from './keptArrangement';
 import {columnShares} from './columnShares';
-import {useColumnShares} from './useColumnShares';
 
 export const WidenedColumnsTableBuild: FC<PropsWithChildren> = ({children}) => {
   const rows = rowOrder.writtenFrom(useRowOrder().order);

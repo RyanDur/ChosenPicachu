@@ -3,8 +3,8 @@ import {is, maybe} from '@ryandur/sand';
 import {arrangements} from '@components/DragSortableTable/model';
 import {useDecodedSearchParams} from '@navigation/searchParams';
 import {landedEntry} from './landedEntry';
-import {orderedBy} from './ordering';
-import {rowOrder} from './rowOrder';
+import {orderedBy} from '../ordering';
+import {rowOrder} from '../rowOrder';
 
 export const useRowOrder = () => {
   const {[rowOrder.name]: written, [orderedBy.name]: ordered, keep} = useDecodedSearchParams({

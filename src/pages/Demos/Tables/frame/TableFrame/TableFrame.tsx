@@ -16,17 +16,10 @@ import {choicesMessage, Chose, choicesAppliedMessage} from '../../readerChoices'
 import {chosenColumns, ColumnsChosen, columnOrder, columnsMovedMessage} from '../../columnOrder';
 import {chosenRows, RowsChosen, rowOrder, rowsMovedMessage} from '../../rowOrder';
 import {useReaderChoices} from '../../useReaderChoices';
-import {useColumnOrder} from '../../useColumnOrder';
-import {useRowOrder} from '../../useRowOrder';
-import {useOrderTraversed} from '../../useOrderTraversed';
-import {useRowsTraversed} from '../../useRowsTraversed';
+import {useColumnOrder, useRowOrder, useColumnsTraversed, useRowsTraversed, useOrderedBy, useOrderingTraversed, useColumnShares, useSharesTraversed} from '../../keptArrangement';
 import {orderedByMessage, OrderedBy} from '../../ordering';
-import {useOrderedBy} from '../../useOrderedBy';
-import {useOrderingTraversed} from '../../useOrderingTraversed';
 import {columnShares, columnsResizedMessage, chosenShares, SharesChosen, sharesForgottenMessage, SharesForgotten} from '../../columnShares';
 import {historyTraversedMessage, HistoryTraversed} from '../../historyTraversedMessage';
-import {useColumnShares} from '../../useColumnShares';
-import {useSharesTraversed} from '../../useSharesTraversed';
 import './TableFrame.css';
 
 const millisecondsTheFrameHasToApplyTheChoices = 1000;
@@ -108,7 +101,7 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
     readerChoices.whenChosen(chose =>
       tellTheFrame(choicesMessage.telling(owedTheOrder() ? chose : {widths: chose.widths, numbers: chose.numbers})));
   }, [readerChoices, tellTheFrame]);
-  useOrderTraversed(useCallback(traversed => {
+  useColumnsTraversed(useCallback(traversed => {
     if (movesColumns) {
       tellTheFrame(chosenColumns.telling(columnOrder.writtenFrom(traversed)));
     }
