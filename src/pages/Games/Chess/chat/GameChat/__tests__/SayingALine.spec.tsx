@@ -265,7 +265,7 @@ describe('how long Lichess is given to answer for the earlier lines', () => {
     return opened;
   };
 
-  const aMoveStopsTheAsking = async ({chat, moves}: Awaited<ReturnType<typeof opensOnAHeldClock>>): Promise<void> => {
+  const movesToStopAsking = async ({chat, moves}: Awaited<ReturnType<typeof opensOnAHeldClock>>): Promise<void> => {
     await chessGame.whitePlays();
     await moves.sentInAll(1);
     await moves.takes();
@@ -285,7 +285,7 @@ describe('how long Lichess is given to answer for the earlier lines', () => {
   test('should be ten seconds more when a move stops the asking', async () => {
     const opened = await opensOnAHeldClock();
     await heldClock.moves(6 * millisecondsInSecond);
-    await aMoveStopsTheAsking(opened);
+    await movesToStopAsking(opened);
     await heldClock.moves(8 * millisecondsInSecond);
     expect(await gameChat.saysIfAny(noAnswer)).toBeNull();
 

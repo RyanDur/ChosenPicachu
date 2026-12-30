@@ -48,8 +48,8 @@ const knightsOutAndBack: KeptGame['moves'] =
   [{from: 'g1', to: 'f3'}, {from: 'g8', to: 'f6'}, {from: 'f3', to: 'g1'}, {from: 'f6', to: 'g8'}];
 
 const opensOneMoveBeforeTheFifthTime = (address = ''): void => {
-  const aPositionFiveTimes = [...knightsOutAndBack, ...knightsOutAndBack, ...knightsOutAndBack, ...knightsOutAndBack];
-  opens(address, {type: 'local', id: 'nearlyDrawn', lastPlayed: 1, moves: aPositionFiveTimes.slice(0, -1)});
+  const fivefoldMoves = [...knightsOutAndBack, ...knightsOutAndBack, ...knightsOutAndBack, ...knightsOutAndBack];
+  opens(address, {type: 'local', id: 'nearlyDrawn', lastPlayed: 1, moves: fivefoldMoves.slice(0, -1)});
 };
 
 const opensEndedBeforeAnyMove = (): OpenedReplay => opens('', {...fourMoves, moves: [], ending: {type: 'drawn'}});

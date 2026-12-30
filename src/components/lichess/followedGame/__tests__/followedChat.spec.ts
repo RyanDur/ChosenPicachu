@@ -8,7 +8,7 @@ const lichess = 'https://lichess.test';
 
 type ChatSummary = {readonly lines: readonly NamedLine[]; readonly missing?: ChatNews['missing']};
 
-const whoSaidWhat = ({lines, missing}: ChatNews): ChatSummary =>
+const chatSummary = ({lines, missing}: ChatNews): ChatSummary =>
   ({lines: lines.map(({name, text}) => ({name, text})), missing});
 
 const follows = () => {
@@ -18,7 +18,7 @@ const follows = () => {
   const told: ChatSummary[] = [];
   const followed = followedChat({
     reads: leaving => gameChat.read({lichessRequests, lichess, token: 'lio_madeUp', id: 'Xe0KZgVJ', leaving}),
-    tell: heard => void told.push(whoSaidWhat(heard)),
+    tell: heard => void told.push(chatSummary(heard)),
     withheld: () => undefined,
     leaving: leaving.signal
   });
@@ -39,7 +39,7 @@ const refusedFor = (why: ChatReadFailure | 'withheld') => {
       asked.push('asked');
       return asyncFailure(why);
     },
-    tell: heard => void told.push(whoSaidWhat(heard)),
+    tell: heard => void told.push(chatSummary(heard)),
     withheld: () => undefined,
     leaving: new AbortController().signal
   });

@@ -131,12 +131,12 @@ describe('an open game on Lichess', () => {
   test('should count the same when a move is sent back, and one more at the next', async () => {
     const {open} = opened(() => asyncFailure('refused'));
     await vi.waitFor(() => expect(open.state.played.moves).toEqual([]));
-    const whenSentBack = open.state.movesMadeHere;
+    const countAtReturn = open.state.movesMadeHere;
 
     open.dispatch(game.pressed({square: 'd2'}));
     open.dispatch(game.pressed({square: 'd4'}));
 
-    expect([whenSentBack, open.state.movesMadeHere]).toEqual([1, 2]);
+    expect([countAtReturn, open.state.movesMadeHere]).toEqual([1, 2]);
   });
 
   test('should slide the computer’s move into place', () => {

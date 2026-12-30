@@ -36,7 +36,7 @@ const closesOnceOpen = (stream: Awaited<ReturnType<ReturnType<typeof lichessGame
 
 const newest = (news: readonly GameNews[]): GameNews => news[news.length - 1];
 
-const whoOffers = (news: readonly GameNews[]): unknown[] =>
+const drawOfferers = (news: readonly GameNews[]): unknown[] =>
   news.flatMap(told => told.type === 'position' ? [told.drawOfferedBy] : []);
 
 describe('following a game on Lichess', () => {
@@ -401,7 +401,7 @@ describe('following a game on Lichess', () => {
 
       stream.sends(lichessGame.offersADraw('e2e4', 'black'));
 
-      await vi.waitFor(() => expect(whoOffers(news)).toEqual([undefined, 'black']));
+      await vi.waitFor(() => expect(drawOfferers(news)).toEqual([undefined, 'black']));
     });
 
     test('should tell that White offers it', async () => {
@@ -409,7 +409,7 @@ describe('following a game on Lichess', () => {
 
       stream.sends(lichessGame.offersADraw('e2e4', 'white'));
 
-      await vi.waitFor(() => expect(whoOffers(news)).toEqual([undefined, 'white']));
+      await vi.waitFor(() => expect(drawOfferers(news)).toEqual([undefined, 'white']));
     });
 
     test('should tell an offer that was there when the game was opened', async () => {
@@ -419,7 +419,7 @@ describe('following a game on Lichess', () => {
       (await streams.opens(1))
         .sends(lichessGame.full('e2e4', {opponent: lichessGame.person, drawOfferedBy: 'black'}));
 
-      await vi.waitFor(() => expect(whoOffers(news)).toEqual(['black']));
+      await vi.waitFor(() => expect(drawOfferers(news)).toEqual(['black']));
     });
 
     test('should tell the offer is gone once Lichess says Black declined it', async () => {
@@ -428,7 +428,7 @@ describe('following a game on Lichess', () => {
 
       stream.sends(lichessGame.declinesTheDraw('black'));
 
-      await vi.waitFor(() => expect(whoOffers(news)).toEqual([undefined, 'white', undefined]));
+      await vi.waitFor(() => expect(drawOfferers(news)).toEqual([undefined, 'white', undefined]));
       expect(newest(news)).toMatchObject({type: 'position', moves});
     });
 
@@ -438,7 +438,7 @@ describe('following a game on Lichess', () => {
 
       stream.sends(lichessGame.declinesTheDraw('white'));
 
-      await vi.waitFor(() => expect(whoOffers(news)).toEqual([undefined, 'black', undefined]));
+      await vi.waitFor(() => expect(drawOfferers(news)).toEqual([undefined, 'black', undefined]));
     });
 
     test('should keep the offer when the other player only writes that they decline', async () => {
@@ -448,7 +448,7 @@ describe('following a game on Lichess', () => {
       stream.sends({...lichessGame.declinesTheDraw('black'), username: 'iris_mori'});
       stream.sends(lichessGame.offersADraw('e2e4 e7e5', 'white'));
 
-      await vi.waitFor(() => expect(whoOffers(news)).toEqual([undefined, 'white', 'white']));
+      await vi.waitFor(() => expect(drawOfferers(news)).toEqual([undefined, 'white', 'white']));
     });
 
     test('should tell nothing when Lichess says a draw was declined and none is offered', async () => {
@@ -614,7 +614,7 @@ describe('following a game on Lichess', () => {
 
       await vi.waitFor(() =>
         expect(newest(news)).toMatchObject({type: 'chat', lines: [chatLines.said('opponent', 'not yet')]}));
-      expect(whoOffers(news)).toEqual([undefined, 'white', undefined]);
+      expect(drawOfferers(news)).toEqual([undefined, 'white', undefined]);
     });
 
     test('should be asked for again when the stream opens again', async () => {

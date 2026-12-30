@@ -384,10 +384,10 @@ describe('taking in passing', () => {
   });
 
   test('should be refused one move later', () => {
-    const aMoveLater: GameStanding =
+    const oneMoveLater: GameStanding =
       {...justPassed, moves: [...justPassed.moves, {from: 'e1', to: 'e2'}, {from: 'h8', to: 'h7'}]};
 
-    expect(refusalOf(arbiter.judge(aMoveLater, {from: 'e5', to: 'd6'}))).toEqual({type: 'outOfReach', kind: 'pawn'});
+    expect(refusalOf(arbiter.judge(oneMoveLater, {from: 'e5', to: 'd6'}))).toEqual({type: 'outOfReach', kind: 'pawn'});
   });
 
   test('should be refused when the pawn came one square at a time', () => {

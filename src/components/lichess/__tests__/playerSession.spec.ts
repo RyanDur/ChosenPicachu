@@ -341,7 +341,7 @@ describe('the chat of a game another tab follows', () => {
     return {chat, news, stops, session};
   };
 
-  const aRequestAfterTheRest = async (session: PlayerSession): Promise<void> => {
+  const asksAfterRest = async (session: PlayerSession): Promise<void> => {
     server.use(http.get(`${lichess}/api/rel/following`, () => followedPlayers.linesOf([])));
     await session.listsFriends({lichess, leaving: new AbortController().signal}).value;
   };
@@ -364,7 +364,7 @@ describe('the chat of a game another tab follows', () => {
 
     answers.forEach(answer => answer(HttpResponse.json({username: 'Ryan_D'})));
 
-    await aRequestAfterTheRest(session);
+    await asksAfterRest(session);
     expect(news.map(({type}) => type)).not.toContain('chatAskedFor');
     expect(chat.tokens).toEqual([]);
   });
@@ -377,7 +377,7 @@ describe('the chat of a game another tab follows', () => {
 
     answers.forEach(answer => answer(HttpResponse.json({username: 'Ryan_D', kid: true})));
 
-    await aRequestAfterTheRest(session);
+    await asksAfterRest(session);
     expect(news.map(({type}) => type)).not.toContain('chatWithheld');
   });
 
@@ -388,7 +388,7 @@ describe('the chat of a game another tab follows', () => {
 
     await chat.answers(1, [lichessChat.line('iris_mori', 'hi')]);
 
-    await aRequestAfterTheRest(session);
+    await asksAfterRest(session);
     expect(news.map(({type}) => type)).not.toContain('chat');
   });
 });
