@@ -7,17 +7,6 @@
     align-items: center;
   }
 
-  .chart-header .period-toggle {
-    margin-left: auto;
-    width: auto;
-    height: var(--base-x-3);
-    padding: var(--base-x-0_25) var(--base);
-
-    &::after {
-      content: ' ▾';
-    }
-  }
-
   .chart-caption {
     min-height: var(--base-x-2);
     margin-block-start: var(--base-x-0_5);

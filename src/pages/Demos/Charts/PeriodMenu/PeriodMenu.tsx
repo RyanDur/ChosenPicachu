@@ -3,8 +3,9 @@ import {FC} from 'react';
 import {not} from '@ryandur/sand';
 import {useHydration} from '@components';
 import {Period} from '@components/market/candles';
-import {PeriodChartKind} from './chartKinds';
-import {useDesk} from './desk';
+import {PeriodChartKind} from '../chartKinds';
+import {useDesk} from '../desk';
+import './PeriodMenu.css';
 
 const spoken: Record<PeriodChartKind, string> = {price: 'price', candles: 'candle'};
 
