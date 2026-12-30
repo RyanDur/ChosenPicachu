@@ -49,3 +49,4 @@ A word goes here when someone has mistaken it, or when a rename retires it. The 
 | patience | Lichess | `request timeout`, for how long a request to Lichess may wait. |
 | trouble | Transport | `error phrase`, for what a page says of a request that failed. |
 | sitting | Chess club | `new game id`, for the id the next new game takes, and `visit`, for the reader's arrival that gave it. |
+| set up | Chess club | `gameKind`, for the facts of a game, and `gameWords`, for what the club says of it. The page still tells the reader how a game was set up. |
