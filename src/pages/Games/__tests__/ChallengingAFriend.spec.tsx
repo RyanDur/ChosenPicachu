@@ -14,7 +14,7 @@ import {keptGames} from '../Chess/keptGames';
 
 const lichess = environment.lichessDomain;
 
-const longerThanTypingSettles = 400;
+const typingPauseWaitMilliseconds = 400;
 
 const signedInAt = async (address: string): Promise<void> => {
   const {closes, visitsAgain} = await signIn.signsIn(true);
@@ -198,7 +198,7 @@ describe('a friend’s name still being typed', () => {
 
     await clockChoice.goesBackWhileTyping();
     await waitFor(() => expect(signIn.address()).toBe(Paths.games));
-    await heldClock.moves(longerThanTypingSettles);
+    await heldClock.moves(typingPauseWaitMilliseconds);
 
     expect(signIn.address()).toBe(Paths.games);
   });

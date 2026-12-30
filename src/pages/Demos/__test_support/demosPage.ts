@@ -3,7 +3,7 @@ import {is, maybe, not} from '@ryandur/sand';
 import {isInaccessible, screen, within} from '@testing-library/react';
 import {Tabs, demoTab} from '@pages/Demos/tab';
 
-const untilTheTabMounts = {timeout: 5000};
+const tabMountPatience = {timeout: 5000};
 
 const tabAddresses = Object.values(Tabs).map(demoTab.address);
 
@@ -50,16 +50,16 @@ export const assumedLinksIn = (holder: HTMLElement): (string | null)[][] =>
 
 export const demosPage = {
   part: (name: string): HTMLElement => screen.getByRole('region', {name}),
-  findExhibit: (name: string): Promise<HTMLElement> => screen.findByRole('region', {name}, untilTheTabMounts),
+  findExhibit: (name: string): Promise<HTMLElement> => screen.findByRole('region', {name}, tabMountPatience),
   kindHeardIn: (exhibit: HTMLElement, kind: string): boolean => not(isInaccessible(within(exhibit).getByText(kind))),
-  findTitle: (name: string): Promise<HTMLElement> => screen.findByRole('heading', {name}, untilTheTabMounts),
+  findTitle: (name: string): Promise<HTMLElement> => screen.findByRole('heading', {name}, tabMountPatience),
   partTitle: (name: string): HTMLElement => screen.getByRole('heading', {name, level: 2}),
   linkIn: (holder: HTMLElement, name: string): HTMLElement => within(holder).getByRole('link', {name}),
   linksNamedIn: (holder: HTMLElement, name: string): HTMLElement[] => within(holder).queryAllByRole('link', {name}),
   followIn: async (holder: HTMLElement, name: string): Promise<void> => userEvent.click(within(holder).getByRole('link', {name})),
   followFirst: async (name: string): Promise<void> => userEvent.click(within(screen.getByRole('main')).getAllByRole('link', {name})[0]),
   says: (told: string | RegExp): HTMLElement => screen.getByText(told),
-  findSays: (told: string | RegExp): Promise<HTMLElement> => screen.findByText(told, {}, untilTheTabMounts),
+  findSays: (told: string | RegExp): Promise<HTMLElement> => screen.findByText(told, {}, tabMountPatience),
   saysIfAny: (told: string | RegExp): HTMLElement | null => screen.queryByText(told),
   findAlert: (): Promise<HTMLElement> => screen.findByRole('alert'),
   alertSaying: async (told: string): Promise<HTMLElement> => within(await screen.findByRole('alert')).findByText(told),

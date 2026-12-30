@@ -12,7 +12,7 @@ import {listingHeadings} from '@pages/Demos/tutorial/AnnotatedListing';
 
 const theSocketPage = chartPageAt('open-a-socket');
 const whileClosed = chartPageAt('open-a-socket', '?demos-connection=closed');
-const aSecondAndAHalf = 1500;
+const feedPauseMilliseconds = 1500;
 
 beforeEach(() => {
   vi.useFakeTimers({toFake: ['setInterval', 'clearInterval']});
@@ -75,7 +75,7 @@ describe('the connection', () => {
     render(<TestApp at={theSocketPage}/>);
     await tradeSocketPart.result();
 
-    await tradeSocketPart.wait(aSecondAndAHalf);
+    await tradeSocketPart.wait(feedPauseMilliseconds);
 
     expect(await tradeSocketPart.messages()).toHaveLength(5);
     expect(await tradeSocketPart.newest()).toMatch(/dropped: it is not JSON$/);
@@ -85,7 +85,7 @@ describe('the connection', () => {
     render(<TestApp at={whileClosed}/>);
     await tradeSocketPart.result();
 
-    await tradeSocketPart.wait(aSecondAndAHalf * 3);
+    await tradeSocketPart.wait(feedPauseMilliseconds * 3);
 
     expect(await tradeSocketPart.messages()).toHaveLength(4);
   });
@@ -109,7 +109,7 @@ describe('the connection', () => {
     render(<TestApp at={theSocketPage}/>);
 
     await tradeSocketPart.choose('closed');
-    await tradeSocketPart.wait(aSecondAndAHalf * 3);
+    await tradeSocketPart.wait(feedPauseMilliseconds * 3);
 
     expect(await tradeSocketPart.messages()).toHaveLength(4);
   });
@@ -118,7 +118,7 @@ describe('the connection', () => {
     render(<TestApp at={whileClosed}/>);
 
     await tradeSocketPart.choose('open');
-    await tradeSocketPart.wait(aSecondAndAHalf);
+    await tradeSocketPart.wait(feedPauseMilliseconds);
 
     expect(await tradeSocketPart.messages()).toHaveLength(5);
   });
@@ -155,7 +155,7 @@ describe('what a screen reader hears', () => {
     render(<TestApp at={theSocketPage}/>);
     await tradeSocketPart.result();
 
-    await tradeSocketPart.wait(aSecondAndAHalf);
+    await tradeSocketPart.wait(feedPauseMilliseconds);
 
     expect(await tradeSocketPart.announced()).toBeEmptyDOMElement();
   });
@@ -180,7 +180,7 @@ describe('what a screen reader hears', () => {
     render(<TestApp at={theSocketPage}/>);
     await tradeSocketPart.bringTheNextMessage();
 
-    await tradeSocketPart.wait(aSecondAndAHalf * 2);
+    await tradeSocketPart.wait(feedPauseMilliseconds * 2);
 
     expect(await tradeSocketPart.announced()).toHaveTextContent(/^5 messages so far: 4 kept as trades, 1 dropped\.$/);
   });
@@ -220,7 +220,7 @@ describe('what a screen reader hears', () => {
   test('the newest count with the closed connection, never an older one', async () => {
     render(<TestApp at={theSocketPage}/>);
     await tradeSocketPart.bringTheNextMessage();
-    await tradeSocketPart.wait(aSecondAndAHalf);
+    await tradeSocketPart.wait(feedPauseMilliseconds);
 
     const heard = await tradeSocketPart.heardWhile(() => tradeSocketPart.choose('closed'));
 

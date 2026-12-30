@@ -83,13 +83,13 @@ const slider = async (): Promise<HTMLElement> => within(await card()).findByRole
 
 const controlsIfAny = (): HTMLElement | null => screen.queryByRole('group', {name: 'Go back through the game'});
 
-const longerThanTheStepsTakeToBeStill = 400;
+const stepPauseWaitMilliseconds = 400;
 
 // a press moves the router at once and React draws it later, so the steps become still in between
 const stepsAreStillDuringThePressOf = (words: string): void => {
   const pressed = ({target}: MouseEvent): void => {
     if (target instanceof Element && target.textContent === words) {
-      vi.advanceTimersByTime(longerThanTheStepsTakeToBeStill);
+      vi.advanceTimersByTime(stepPauseWaitMilliseconds);
     }
   };
   window.addEventListener('click', pressed);

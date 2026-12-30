@@ -39,13 +39,13 @@ const documentAtRest = async (page: Page): Promise<number> => {
 
 // WebKit saves the reader's place 300ms after the page last moved (pageScrollHysteresisDuration in its WebPage.cpp). It
 // fires no event for it, and a reload any sooner finds no place saved and opens at the top
-const aMoment = 400;
+const restMilliseconds = 400;
 
 const whereTheReaderStaysAMoment = async (page: Page): Promise<number> => {
   await expect(async () => {
     const resting = await documentY(page);
     const since = Date.now();
-    while (Date.now() - since < aMoment) {
+    while (Date.now() - since < restMilliseconds) {
       await paintWait.twoFrames(page);
       expect(await documentY(page), 'the page is still moving').toBe(resting);
     }

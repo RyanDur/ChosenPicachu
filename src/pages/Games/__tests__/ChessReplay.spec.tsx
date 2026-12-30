@@ -13,13 +13,13 @@ import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
 import {chessDashboard} from '../Chess/ChessClub/ChessDashboard/__test_support/chessDashboard';
 import {chessReplay} from '../Chess/ChessGame/MovesCard/__test_support/chessReplay';
 
-const longerThanAStepSettles = 400;
+const stepPauseWaitMilliseconds = 400;
 
-const untilTheFirstMove = 500;
+const firstMoveMilliseconds = 500;
 
-const untilJustBeforeTheFirstMove = 300;
+const partialWaitMilliseconds = 300;
 
-const untilTheNextMove = 700;
+const nextMoveMilliseconds = 700;
 
 const gallery = `${Paths.artGallery}${GalleryPaths.home}`;
 
@@ -253,7 +253,7 @@ describe('the address of a move', () => {
 
     await chessGame.followFromTheMenu('Back to the dashboard');
     await chessDashboard.part('Play');
-    await heldClock.moves(longerThanAStepSettles);
+    await heldClock.moves(stepPauseWaitMilliseconds);
 
     expect(chessReplay.address()).toBe('');
   });
@@ -343,7 +343,7 @@ describe('the address of a move', () => {
     await chessReplay.presses('Back one move');
 
     await appAddress.back();
-    await heldClock.moves(longerThanAStepSettles);
+    await heldClock.moves(stepPauseWaitMilliseconds);
 
     expect(await chessReplay.heading()).toBe('Moves 2 of 4');
     expect(chessReplay.address()).toBe('?games-board=aFinishedGame&games-move=2');
@@ -358,7 +358,7 @@ describe('the address of a move', () => {
     await chessReplay.presses('Back one move');
 
     await appAddress.forward();
-    await heldClock.moves(longerThanAStepSettles);
+    await heldClock.moves(stepPauseWaitMilliseconds);
 
     expect(await chessReplay.heading()).toBe('Moves 2 of 4');
     expect(chessReplay.address()).toBe('?games-board=aFinishedGame&games-move=2');
@@ -372,7 +372,7 @@ describe('the address of a move', () => {
     await chessReplay.presses('Back one move');
 
     await appAddress.back();
-    await heldClock.moves(longerThanAStepSettles);
+    await heldClock.moves(stepPauseWaitMilliseconds);
 
     expect(await chessReplay.heading()).toBe('Moves 4 of 4');
     expect(chessReplay.address()).toBe('?games-board=aFinishedGame');
@@ -387,7 +387,7 @@ describe('the address of a move', () => {
     await chessReplay.presses('Back one move');
 
     await appAddress.forward();
-    await heldClock.moves(longerThanAStepSettles);
+    await heldClock.moves(stepPauseWaitMilliseconds);
 
     expect(await chessReplay.heading()).toBe('Moves 4 of 4');
     expect(chessReplay.address()).toBe('?games-board=aFinishedGame');
@@ -448,7 +448,7 @@ describe('playing a finished game through', () => {
     chessReplay.opensFinished('&games-move=1');
     await chessReplay.pressesPlayThrough('Play it through from here');
 
-    await heldClock.moves(untilTheFirstMove);
+    await heldClock.moves(firstMoveMilliseconds);
 
     expect(await chessReplay.heading()).toBe('Moves 2 of 4');
   });
@@ -456,9 +456,9 @@ describe('playing a finished game through', () => {
   test('should show one move after another', async () => {
     chessReplay.opensFinished('&games-move=1');
     await chessReplay.pressesPlayThrough('Play it through from here');
-    await heldClock.moves(untilTheFirstMove);
+    await heldClock.moves(firstMoveMilliseconds);
 
-    await heldClock.moves(untilTheNextMove);
+    await heldClock.moves(nextMoveMilliseconds);
 
     expect(await chessReplay.heading()).toBe('Moves 3 of 4');
   });
@@ -466,11 +466,11 @@ describe('playing a finished game through', () => {
   test('should have stopped at the move shown once the player reloads', async () => {
     const {reloads} = chessReplay.opensFinished('&games-move=1');
     await chessReplay.pressesPlayThrough('Play it through from here');
-    await heldClock.moves(untilTheFirstMove);
+    await heldClock.moves(firstMoveMilliseconds);
     await waitFor(() => expect(chessReplay.address()).toContain('games-move=2'));
 
     reloads();
-    await heldClock.moves(untilTheNextMove);
+    await heldClock.moves(nextMoveMilliseconds);
 
     expect(await chessReplay.heading()).toBe('Moves 2 of 4');
     expect(await chessReplay.playThrough('Play it through from here')).toBeVisible();
@@ -488,7 +488,7 @@ describe('playing a finished game through', () => {
     chessReplay.opensFinished('&games-move=3');
     await chessReplay.pressesPlayThrough('Play it through from here');
 
-    await heldClock.moves(untilTheFirstMove);
+    await heldClock.moves(firstMoveMilliseconds);
 
     expect(await chessReplay.heading()).toBe('Moves 4 of 4');
     expect(await chessReplay.playThrough('Stop')).toBeVisible();
@@ -497,7 +497,7 @@ describe('playing a finished game through', () => {
   test('should stay at the last move when a player stops it there', async () => {
     chessReplay.opensFinished('&games-move=3');
     await chessReplay.pressesPlayThrough('Play it through from here');
-    await heldClock.moves(untilTheFirstMove);
+    await heldClock.moves(firstMoveMilliseconds);
 
     await chessReplay.pressesPlayThrough('Stop');
 
@@ -508,9 +508,9 @@ describe('playing a finished game through', () => {
   test('should offer to play from the start again once it is over', async () => {
     chessReplay.opensFinished('&games-move=3');
     await chessReplay.pressesPlayThrough('Play it through from here');
-    await heldClock.moves(untilTheFirstMove);
+    await heldClock.moves(firstMoveMilliseconds);
 
-    await heldClock.moves(untilTheNextMove);
+    await heldClock.moves(nextMoveMilliseconds);
 
     expect(await chessReplay.playThrough('Play it through from the start')).toHaveFocus();
   });
@@ -518,10 +518,10 @@ describe('playing a finished game through', () => {
   test('should stay at the move shown when a player stops it', async () => {
     chessReplay.opensFinished('&games-move=1');
     await chessReplay.pressesPlayThrough('Play it through from here');
-    await heldClock.moves(untilTheFirstMove);
+    await heldClock.moves(firstMoveMilliseconds);
     await chessReplay.pressesPlayThrough('Stop');
 
-    await heldClock.moves(untilTheNextMove);
+    await heldClock.moves(nextMoveMilliseconds);
 
     expect(await chessReplay.heading()).toBe('Moves 2 of 4');
   });
@@ -530,8 +530,8 @@ describe('playing a finished game through', () => {
     chessReplay.opensFinished('&games-move=2');
     await chessReplay.pressesPlayThrough('Play it through from here');
     await chessGame.tabIntoTheMoves();
-    await heldClock.moves(untilTheFirstMove);
-    await heldClock.moves(untilTheNextMove);
+    await heldClock.moves(firstMoveMilliseconds);
+    await heldClock.moves(nextMoveMilliseconds);
 
     await chessGame.moveKey('End');
 
@@ -543,7 +543,7 @@ describe('playing a finished game through', () => {
     await chessReplay.pressesPlayThrough('Play it through from here');
     await chessReplay.presses('Back one move');
 
-    await heldClock.moves(untilTheNextMove);
+    await heldClock.moves(nextMoveMilliseconds);
 
     expect(await chessReplay.heading()).toBe('Moves 1 of 4');
   });
@@ -561,7 +561,7 @@ describe('playing a finished game through', () => {
     await chessReplay.pressesPlayThrough('Play it through from here');
     await chessReplay.presses('Back one move');
 
-    await heldClock.moves(untilTheNextMove);
+    await heldClock.moves(nextMoveMilliseconds);
 
     expect(await chessReplay.heading()).toBe('Moves 0 of 4');
   });
@@ -571,7 +571,7 @@ describe('playing a finished game through', () => {
     await chessReplay.pressesPlayThrough('Play it through from here');
     await chessReplay.pressesMove('Go to move 1, pawn to e4, e4');
 
-    await heldClock.moves(untilTheNextMove);
+    await heldClock.moves(nextMoveMilliseconds);
 
     expect(await chessReplay.heading()).toBe('Moves 1 of 4');
   });
@@ -580,12 +580,12 @@ describe('playing a finished game through', () => {
     const browser = freshBrowser();
     chessReplay.opensFinished('&games-move=0', browser);
     await chessReplay.pressesPlayThrough('Play it through from here');
-    await heldClock.moves(untilTheFirstMove);
+    await heldClock.moves(firstMoveMilliseconds);
     secondTab.changesTheGame(browser, game =>
       ({...game, ending: undefined, moves: [...game.moves, {from: 'f1', to: 'c4'}]}));
     secondTab.changesTheGame(browser, game => ({...game, ending: {type: 'resigned', side: 'black'}}));
 
-    await heldClock.moves(untilTheNextMove);
+    await heldClock.moves(nextMoveMilliseconds);
 
     expect(await chessReplay.heading()).toBe('Moves 1 of 5');
     expect(await chessReplay.playThrough('Play it through from here')).toBeVisible();
@@ -595,12 +595,12 @@ describe('playing a finished game through', () => {
     const browser = freshBrowser();
     chessReplay.opensFinished('&games-move=1', browser);
     await chessReplay.pressesPlayThrough('Play it through from here');
-    await heldClock.moves(untilTheFirstMove);
-    await heldClock.moves(longerThanAStepSettles);
+    await heldClock.moves(firstMoveMilliseconds);
+    await heldClock.moves(stepPauseWaitMilliseconds);
     const whenRemoved = chessReplay.address();
 
     secondTab.removesTheGames(browser);
-    await heldClock.moves(untilTheNextMove);
+    await heldClock.moves(nextMoveMilliseconds);
 
     expect(await chessDashboard.says('That game is not kept in this browser.')).toBeVisible();
     expect(chessReplay.address()).toBe(whenRemoved);
@@ -611,7 +611,7 @@ describe('playing a finished game through', () => {
     await chessReplay.pressesPlayThrough('Play it through from here');
     await chessGame.press('b8');
 
-    await heldClock.moves(untilTheFirstMove);
+    await heldClock.moves(firstMoveMilliseconds);
 
     expect(await chessReplay.heading()).toBe('Moves 3 of 4');
   });
@@ -621,7 +621,7 @@ describe('playing a finished game through', () => {
     await chessReplay.pressesPlayThrough('Play it through from here');
     await chessReplay.followsTheLinkToTheFirstMove();
 
-    await heldClock.moves(untilTheNextMove);
+    await heldClock.moves(nextMoveMilliseconds);
 
     expect(await chessReplay.heading()).toBe('Moves 1 of 4');
   });
@@ -631,7 +631,7 @@ describe('playing a finished game through', () => {
     await chessReplay.pressesPlayThrough('Play it through from here');
     await site.followRail('Games');
 
-    await heldClock.moves(untilTheFirstMove);
+    await heldClock.moves(firstMoveMilliseconds);
 
     expect(await chessReplay.heading()).toBe('Moves 3 of 4');
   });
@@ -643,7 +643,7 @@ describe('playing a finished game through', () => {
     await chessReplay.pressesPlayThrough('Play it through from here');
     await site.followRail('Games');
 
-    await heldClock.moves(untilTheFirstMove);
+    await heldClock.moves(firstMoveMilliseconds);
 
     expect(await chessReplay.heading()).toBe('Moves 3 of 4');
   });
@@ -651,11 +651,11 @@ describe('playing a finished game through', () => {
   test('should play on when a player presses Games just as the next move is due', async () => {
     chessReplay.opensFinished('&games-move=1#chess-game');
     await chessReplay.pressesPlayThrough('Play it through from here');
-    await heldClock.moves(untilJustBeforeTheFirstMove);
+    await heldClock.moves(partialWaitMilliseconds);
     chessReplay.stepsAreStillDuringThePressOf('Games');
     await site.followRail('Games');
 
-    await heldClock.moves(untilTheNextMove);
+    await heldClock.moves(nextMoveMilliseconds);
 
     expect(await chessReplay.heading()).toBe('Moves 3 of 4');
   });
@@ -669,7 +669,7 @@ describe('playing a finished game through', () => {
     await chessReplay.pressesPlayThrough('Play it through from here');
     await site.followRail('Gallery');
 
-    await heldClock.moves(untilTheNextMove);
+    await heldClock.moves(nextMoveMilliseconds);
 
     expect(await chessReplay.heading()).toBe('Moves 1 of 4');
   });
@@ -677,10 +677,10 @@ describe('playing a finished game through', () => {
   test('should leave the dashboard’s address alone when the players leave', async () => {
     chessReplay.opensFinished('&games-move=1');
     await chessReplay.pressesPlayThrough('Play it through from here');
-    await heldClock.moves(untilTheFirstMove);
+    await heldClock.moves(firstMoveMilliseconds);
     await chessGame.followFromTheMenu('Back to the dashboard');
 
-    await heldClock.moves(untilTheNextMove);
+    await heldClock.moves(nextMoveMilliseconds);
 
     expect(chessReplay.address()).toBe('');
   });
@@ -689,7 +689,7 @@ describe('playing a finished game through', () => {
     chessReplay.opensFinished('&games-move=1');
     await chessReplay.pressesPlayThrough('Play it through from here');
 
-    await heldClock.moves(untilTheFirstMove);
+    await heldClock.moves(firstMoveMilliseconds);
 
     await waitFor(() => expect(chessReplay.address()).toBe('?games-board=aFinishedGame&games-move=2'));
   });
@@ -698,7 +698,7 @@ describe('playing a finished game through', () => {
     chessReplay.opensFinished('&games-move=1');
     await chessReplay.pressesPlayThrough('Play it through from here');
 
-    await heldClock.moves(untilTheFirstMove);
+    await heldClock.moves(firstMoveMilliseconds);
 
     expect(await chessGame.heard()).toBe('');
   });
@@ -706,9 +706,9 @@ describe('playing a finished game through', () => {
   test('should say the last move once it is over', async () => {
     chessReplay.opensFinished('&games-move=3');
     await chessReplay.pressesPlayThrough('Play it through from here');
-    await heldClock.moves(untilTheFirstMove);
+    await heldClock.moves(firstMoveMilliseconds);
 
-    await heldClock.moves(untilTheNextMove);
+    await heldClock.moves(nextMoveMilliseconds);
 
     expect(await chessGame.heard()).toBe('Move 4 of 4, knight to c6');
   });
@@ -716,7 +716,7 @@ describe('playing a finished game through', () => {
   test('should say the move shown when a player stops it', async () => {
     chessReplay.opensFinished('&games-move=1');
     await chessReplay.pressesPlayThrough('Play it through from here');
-    await heldClock.moves(untilTheFirstMove);
+    await heldClock.moves(firstMoveMilliseconds);
 
     await chessReplay.pressesPlayThrough('Stop');
 

@@ -2,17 +2,17 @@ import type {Locator, Page} from '@playwright/test';
 import {maybe} from '@ryandur/sand';
 import {boxOf} from './box';
 
-const aPixelOffTheMiddle = 2;
+const middleTolerance = 2;
 
-const besideAnEdge = 24;
+const edgeReach = 24;
 
 type EdgePlace<Edge> = Edge | 'middle' | 'neither';
 
 const sits = <Edge extends string>(first: Edge, last: Edge, toTheFirst: number, toTheLast: number): EdgePlace<Edge> => {
   if (Math.round(Math.min(toTheFirst, toTheLast)) < 0) return 'neither';
-  if (Math.abs(toTheFirst - toTheLast) <= aPixelOffTheMiddle) return 'middle';
-  if (toTheFirst <= besideAnEdge) return first;
-  return toTheLast <= besideAnEdge ? last : 'neither';
+  if (Math.abs(toTheFirst - toTheLast) <= middleTolerance) return 'middle';
+  if (toTheFirst <= edgeReach) return first;
+  return toTheLast <= edgeReach ? last : 'neither';
 };
 
 type Place = {down: EdgePlace<'top' | 'bottom'>; across: EdgePlace<'left' | 'right'>};
@@ -29,10 +29,10 @@ const placeOf = async (page: Page, shown: Locator): Promise<Place> => {
   };
 };
 
-const insideTheExhibitsPadding = 4;
+const paddingInset = 4;
 
 const pointsInsideTheEdgeOf = async (page: Page, exhibit: Locator): Promise<void> =>
-  page.mouse.move((await boxOf(exhibit)).x + insideTheExhibitsPadding, heightOf(page) / 2);
+  page.mouse.move((await boxOf(exhibit)).x + paddingInset, heightOf(page) / 2);
 
 type BrowserWindow = {
   placeOf: typeof placeOf;

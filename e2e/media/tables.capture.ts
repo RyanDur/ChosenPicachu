@@ -18,7 +18,7 @@ import {
 
 const demos = '/ChosenPicachu/demos/';
 
-const onTheName = 0.2;
+const nameAnchor = 0.2;
 
 test('sort reel', async ({browser}) => {
   const {page, finish} = await recording(browser, `${demos}tables/resize/`);
@@ -28,9 +28,9 @@ test('sort reel', async ({browser}) => {
 
   const trades = card.getByRole('columnheader', {name: /^trades/});
   const sells = card.getByRole('columnheader', {name: /^sells/});
-  const from = await grabbed(page, trades, onTheName);
+  const from = await grabbed(page, trades, nameAnchor);
   const past = await boxFor(sells);
-  await slowDrag(page, from, past.x + past.width * 0.8, {anchor: onTheName});
+  await slowDrag(page, from, past.x + past.width * 0.8, {anchor: nameAnchor});
   await page.waitForTimeout(700);
   await page.mouse.up();
   await page.waitForTimeout(1400);
@@ -47,8 +47,8 @@ test('sort stills: the lift, the strike, the slide', async ({browser}) => {
   const trades = card.getByRole('columnheader', {name: /^trades/});
   const buys = card.getByRole('columnheader', {name: /^buys/});
   const neighbor = await boxFor(buys);
-  const from = await grabbed(page, trades, onTheName);
-  await slowDrag(page, from, from.x + from.width * onTheName + 24, {steps: 6, anchor: onTheName});
+  const from = await grabbed(page, trades, nameAnchor);
+  await slowDrag(page, from, from.x + from.width * nameAnchor + 24, {steps: 6, anchor: nameAnchor});
 
   const ghost = page.locator('table.column-ghost');
   await expect(ghost).toBeVisible();
@@ -59,13 +59,13 @@ test('sort stills: the lift, the strike, the slide', async ({browser}) => {
   await shot(page, frame, `${mediaRoot}/sort/stills/the-lift.png`);
   await clearCallouts(page);
 
-  await slowDrag(page, from, neighbor.x + neighbor.width * 0.2, {steps: 6, anchor: onTheName});
+  await slowDrag(page, from, neighbor.x + neighbor.width * 0.2, {steps: 6, anchor: nameAnchor});
   await expect(hiddenOrigin).toHaveCount(1);
   await calloutOn(buys, 'the inner half earns the swap');
   await shot(page, frame, `${mediaRoot}/sort/stills/the-strike.png`);
   await clearCallouts(page);
 
-  await slowDrag(page, from, neighbor.x + neighbor.width * 0.65, {steps: 2, anchor: onTheName});
+  await slowDrag(page, from, neighbor.x + neighbor.width * 0.65, {steps: 2, anchor: nameAnchor});
   await page.evaluate(() => document.getAnimations().forEach(animation => animation.pause()));
   const displaced = card.locator('thead th[class*="displaced"]');
   await expect(displaced).toHaveCount(1);

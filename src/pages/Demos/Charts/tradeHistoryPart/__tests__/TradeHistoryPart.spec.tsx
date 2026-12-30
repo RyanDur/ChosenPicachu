@@ -11,7 +11,7 @@ const thePastPage = chartPageAt('join-the-past');
 const notFetchedYet = chartPageAt('join-the-past', '?demos-past=not-fetched');
 const whileClosed = chartPageAt('join-the-past', '?demos-connection=closed');
 const typeScriptAlone = chartPageAt('join-the-past', '?demos-request=typescript-alone');
-const aSecondAndAHalf = 1500;
+const feedPauseMilliseconds = 1500;
 const boxesOnceTheNewMinuteArrives = ['08:57 99 fetched', '08:58 97 fetched', '08:59 100 fetched',
   '09:00 106 live', '09:01 107 live', '09:02 102 live', '09:03 97 live'];
 
@@ -101,7 +101,7 @@ describe('the live trades', () => {
     render(<TestApp at={thePastPage}/>);
     await tradeHistoryPart.minutes();
 
-    await tradeHistoryPart.wait(aSecondAndAHalf * 2);
+    await tradeHistoryPart.wait(feedPauseMilliseconds * 2);
 
     expect((await tradeHistoryPart.minutes()).slice(0, 7)).toEqual(boxesOnceTheNewMinuteArrives);
   });
@@ -110,7 +110,7 @@ describe('the live trades', () => {
     render(<TestApp at={whileClosed}/>);
     await tradeHistoryPart.minutes();
 
-    await tradeHistoryPart.wait(aSecondAndAHalf * 3);
+    await tradeHistoryPart.wait(feedPauseMilliseconds * 3);
 
     expect((await tradeHistoryPart.minutes()).slice(0, 7)).toEqual([
       '08:56 100 fetched', '08:57 99 fetched', '08:58 97 fetched', '08:59 100 fetched',
@@ -138,7 +138,7 @@ describe('the live trades', () => {
     render(<TestApp at={thePastPage}/>);
     await tradeHistoryPart.minutes();
 
-    await tradeHistoryPart.wait(aSecondAndAHalf * 2);
+    await tradeHistoryPart.wait(feedPauseMilliseconds * 2);
 
     expect(await tradeHistoryPart.result())
       .toHaveTextContent(/^3 fetched candles, then 4 live ones\. They meet at 09:00\.$/);
@@ -148,7 +148,7 @@ describe('the live trades', () => {
     render(<TestApp at={thePastPage}/>);
     await tradeHistoryPart.minutes();
 
-    await tradeHistoryPart.wait(aSecondAndAHalf * 2);
+    await tradeHistoryPart.wait(feedPauseMilliseconds * 2);
 
     expect(await tradeHistoryPart.announced())
       .toHaveTextContent(/^The drawing joins the fetched candles to the live ones\.$/);
@@ -175,7 +175,7 @@ describe('the live trades', () => {
     render(<TestApp at={thePastPage}/>);
     await tradeHistoryPart.minutes();
 
-    await tradeHistoryPart.wait(aSecondAndAHalf * 7);
+    await tradeHistoryPart.wait(feedPauseMilliseconds * 7);
 
     expect(await tradeHistoryPart.result())
       .toHaveTextContent(/^1 fetched candle, then 6 live ones\. They meet at 09:00\.$/);
@@ -185,7 +185,7 @@ describe('the live trades', () => {
     render(<TestApp at={thePastPage}/>);
     await tradeHistoryPart.minutes();
 
-    await tradeHistoryPart.wait(aSecondAndAHalf * 10);
+    await tradeHistoryPart.wait(feedPauseMilliseconds * 10);
 
     expect(await tradeHistoryPart.result())
       .toHaveTextContent(/^The fetched candles have all left the drawing\. All 7 candles are live\.$/);
@@ -195,7 +195,7 @@ describe('the live trades', () => {
     render(<TestApp at={thePastPage}/>);
     await tradeHistoryPart.minutes();
 
-    await tradeHistoryPart.wait(aSecondAndAHalf * 13);
+    await tradeHistoryPart.wait(feedPauseMilliseconds * 13);
 
     expect((await tradeHistoryPart.minutes()).filter(minute => minute.endsWith('fetched, dropped')))
       .toEqual(['09:01 102 fetched, dropped']);
@@ -205,7 +205,7 @@ describe('the live trades', () => {
     render(<TestApp at={notFetchedYet}/>);
     await tradeHistoryPart.minutes();
 
-    await tradeHistoryPart.wait(aSecondAndAHalf * 13);
+    await tradeHistoryPart.wait(feedPauseMilliseconds * 13);
 
     expect(await tradeHistoryPart.result()).toHaveTextContent(/^7 live candles\. Nothing before them has been fetched\.$/);
   });

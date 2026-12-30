@@ -1,7 +1,7 @@
 import {screen} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
-const aFrame = 16;
+const frameMilliseconds = 16;
 
 type ArrivingReader = {
   readonly follows: (link: string) => Promise<void>;
@@ -29,7 +29,9 @@ export const arrivingReader = (): ArrivingReader => {
     goesBack: () => user.click(screen.getByRole('button', {name: 'back'})),
     presses: key => user.keyboard(key),
     waits: async milliseconds => {
-      for (let passed = 0; passed < milliseconds; passed += aFrame) await vi.advanceTimersByTimeAsync(aFrame);
+      for (let passed = 0; passed < milliseconds; passed += frameMilliseconds) {
+        await vi.advanceTimersByTimeAsync(frameMilliseconds);
+      }
     },
     sees: async heading => {
       await screen.findByRole('heading', {name: heading});

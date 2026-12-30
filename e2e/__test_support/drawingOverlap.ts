@@ -11,7 +11,7 @@ import {siteFrame} from './siteFrame';
 
 export type OverlappedBox = 'the list' | 'card B';
 
-const aPressLandsWithin = 1_000;
+const pressPatience = 1_000;
 
 const overlapOf = (boxes: Box[]): Box => {
   const x = Math.max(...boxes.map(box => box.x));
@@ -39,7 +39,7 @@ const boxesOnceAllDrawn = async (drawn: Locator[]): Promise<Box[]> => {
   return found.length === drawn.length ? found : [];
 };
 
-const beforeThePollGivesUp = (): number => Date.now() + assertionPatience - aPressLandsWithin;
+const beforeThePollGivesUp = (): number => Date.now() + assertionPatience - pressPatience;
 
 const whereTheyMeetOn = async (
   pressed: Locator, meeting: Locator[], giveUpAt = beforeThePollGivesUp()
@@ -55,7 +55,7 @@ const whereTheyMeetOn = async (
 };
 
 const landsOn = (pressed: Locator, position: Point): Promise<boolean> =>
-  inTime(pressed.click({trial: true, position, timeout: aPressLandsWithin}));
+  inTime(pressed.click({trial: true, position, timeout: pressPatience}));
 
 // a trial click that something covers scrolls and tries again, which can slide the target out from under it; it
 // leaves a box that is only partly in view where it is, so its first try can press below the window
