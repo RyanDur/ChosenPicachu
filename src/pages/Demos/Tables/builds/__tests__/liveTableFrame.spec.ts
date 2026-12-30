@@ -8,8 +8,7 @@ import liveHtml from '../LiveTable/vanilla/live-table.html?raw';
 import {liveFill} from '../LiveTable/vanilla';
 import {stillTable} from '../StillTable/__test_support/stillTable';
 import {ticked} from '../../__test_support/ticked';
-import {TradesHeld} from '../../tradesHeld';
-import {tradesHeldMessage} from '../../tradesHeldMessage';
+import {TradesHeld, tradesHeldMessage} from '../../tradesHeld';
 
 const now = 1700000000000;
 const refusal = 'The market didn’t answer. Reload to try again.';
