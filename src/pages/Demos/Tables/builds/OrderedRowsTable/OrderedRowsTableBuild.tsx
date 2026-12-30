@@ -1,7 +1,7 @@
 import {Explainer} from '@pages/Demos/Explainer';
 import {FC, PropsWithChildren, useEffect, useMemo} from 'react';
 import {useControls} from '../../../readerSettings/useControls';
-import {worldBuild} from '../../world';
+import {worldBuild} from '../worldBuild';
 import {OrderedRowsTable} from './OrderedRowsTable';
 import {orderedRowsFrame} from './vanilla';
 import {

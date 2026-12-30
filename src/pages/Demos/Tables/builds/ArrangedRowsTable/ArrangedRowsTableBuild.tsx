@@ -1,6 +1,6 @@
 import {FC, PropsWithChildren, useMemo} from 'react';
 import {useControls} from '../../../readerSettings/useControls';
-import {worldBuild} from '../../world';
+import {worldBuild} from '../worldBuild';
 import {ArrangedRowsTable} from './ArrangedRowsTable';
 import {arrangedRowsFrame} from './vanilla';
 import {

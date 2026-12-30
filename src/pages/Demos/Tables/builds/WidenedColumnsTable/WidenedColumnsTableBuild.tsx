@@ -1,7 +1,7 @@
 import {Explainer} from '@pages/Demos/Explainer';
 import {FC, PropsWithChildren, useEffect, useMemo} from 'react';
 import {useControls} from '../../../readerSettings/useControls';
-import {worldBuild} from '../../world';
+import {worldBuild} from '../worldBuild';
 import {WidenedColumnsTable} from './WidenedColumnsTable';
 import {widenedColumnsFrame} from './vanilla';
 import {
