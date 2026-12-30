@@ -20,7 +20,7 @@ const groupingSteps = 5;
 const noted = ['a note', 'when it runs'];
 const theBucketsPage = chartPageAt('group-trades-into-buckets');
 const whileClosed = chartPageAt('group-trades-into-buckets', '?demos-connection=closed');
-const aSecondAndAHalf = 1500;
+const feedPauseMilliseconds = 1500;
 const atTheStart = '8 trades so far, in 3 live buckets. Each trade changes the newest bucket, and the shapes follow.';
 const onceAMinuteBegins = '9 trades so far, in 4 live buckets. Each trade changes the newest bucket, and the shapes '
   + 'follow.';
@@ -44,7 +44,7 @@ describe('the chart, drawn by the feed', () => {
     render(<TestApp at={theBucketsPage}/>);
     await tradeBucketsPart.result();
 
-    await tradeBucketsPart.wait(aSecondAndAHalf * 2);
+    await tradeBucketsPart.wait(feedPauseMilliseconds * 2);
 
     expect(await tradeBucketsPart.result()).toHaveTextContent(onceAMinuteBegins);
   });
@@ -53,7 +53,7 @@ describe('the chart, drawn by the feed', () => {
     render(<TestApp at={whileClosed}/>);
     await tradeBucketsPart.result();
 
-    await tradeBucketsPart.wait(aSecondAndAHalf * 2);
+    await tradeBucketsPart.wait(feedPauseMilliseconds * 2);
 
     expect(await tradeBucketsPart.result()).toHaveTextContent(atTheStart);
   });
@@ -62,7 +62,7 @@ describe('the chart, drawn by the feed', () => {
     render(<TestApp at={theBucketsPage}/>);
     await tradeBucketsPart.result();
 
-    await tradeBucketsPart.wait(aSecondAndAHalf * 4);
+    await tradeBucketsPart.wait(feedPauseMilliseconds * 4);
 
     expect(await tradeBucketsPart.drawingSays(/^lowest close: 95\. /)).toBeInTheDocument();
   });
@@ -71,7 +71,7 @@ describe('the chart, drawn by the feed', () => {
     render(<TestApp at={whileClosed}/>);
     await tradeBucketsPart.result();
 
-    await tradeBucketsPart.wait(aSecondAndAHalf * 4);
+    await tradeBucketsPart.wait(feedPauseMilliseconds * 4);
 
     expect(await tradeBucketsPart.drawingSays(/^lowest close: 97\. /)).toBeInTheDocument();
   });
@@ -218,7 +218,7 @@ describe('the group trades into buckets part', () => {
     render(<TestApp at={chartPageAt('group-trades-into-buckets', '?demos-builds=pie')}/>);
     await tradeBucketsPart.result();
 
-    await tradeBucketsPart.wait(aSecondAndAHalf * 15);
+    await tradeBucketsPart.wait(feedPauseMilliseconds * 15);
 
     expect(await tradeBucketsPart.drawingSays('83% bought, 33 bitcoin')).toBeInTheDocument();
   });
@@ -491,7 +491,7 @@ describe('what a screen reader hears', () => {
     render(<TestApp at={theBucketsPage}/>);
     await tradeBucketsPart.result();
 
-    await tradeBucketsPart.wait(aSecondAndAHalf * 2);
+    await tradeBucketsPart.wait(feedPauseMilliseconds * 2);
 
     expect(await tradeBucketsPart.liveRegionsCounting()).toEqual([]);
   });

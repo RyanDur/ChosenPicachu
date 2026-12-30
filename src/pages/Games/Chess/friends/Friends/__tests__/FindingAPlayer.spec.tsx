@@ -12,7 +12,7 @@ const twoPermissions = ['board:play', 'follow:read'];
 
 const all = [...twoPermissions, 'follow:write'];
 
-const longerThanTypingSettles = 400;
+const typingPauseWaitMilliseconds = 400;
 
 const browserOf = (permissions: readonly string[]): FreshBrowser => {
   const browser = signIn.siteBrowser();
@@ -196,7 +196,7 @@ describe('searching the players someone follows', () => {
 
     await friends.goesBackWhileTyping();
     await waitFor(() => expect(appAddress.shown()).toBe(searchedFor('fri')));
-    await heldClock.moves(longerThanTypingSettles);
+    await heldClock.moves(typingPauseWaitMilliseconds);
 
     expect(appAddress.shown()).toBe(searchedFor('fri'));
     expect(await friends.field()).toHaveValue('fri');

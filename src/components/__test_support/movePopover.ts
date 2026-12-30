@@ -2,7 +2,7 @@ import {screen} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {heldClock} from '@__test_support/heldClock';
 
-const longerThanTheMouseMustRest = 200;
+const mouseRestWaitMilliseconds = 200;
 
 const move = (): HTMLElement => screen.getByRole('button', {name: 'Nf3'});
 
@@ -19,5 +19,5 @@ export const movePopover = {
   mouseCrosses,
   presses: async (): Promise<void> => userEvent.click(move()),
   pressesTab: async (): Promise<void> => userEvent.tab(),
-  untilItWouldHaveShown: (): Promise<void> => heldClock.moves(longerThanTheMouseMustRest)
+  untilItWouldHaveShown: (): Promise<void> => heldClock.moves(mouseRestWaitMilliseconds)
 };

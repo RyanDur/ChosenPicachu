@@ -8,7 +8,7 @@ type Position = 'static' | 'relative' | 'absolute' | 'fixed' | 'sticky';
 type ParentPosition = 'position: relative' | 'not positioned';
 type Spot = {x: number; y: number};
 
-const aNotch = 100;
+const wheelNotch = 100;
 
 const cornerOf = async (box: Locator): Promise<Spot> => {
   const {x, y} = await boxOf(box);
@@ -32,7 +32,7 @@ export const positionExhibit = (page: Page) => {
   };
   const wheelsTheLittlePage = async (pixels: number): Promise<void> => {
     await littlePage.hover();
-    for (let left = pixels; left > 0; left -= aNotch) await page.mouse.wheel(0, Math.min(aNotch, left));
+    for (let left = pixels; left > 0; left -= wheelNotch) await page.mouse.wheel(0, Math.min(wheelNotch, left));
   };
   const boxNamed = (name: string): Locator => littlePage.getByText(name, {exact: true});
   const spotOf = async (name: string): Promise<Spot> => {

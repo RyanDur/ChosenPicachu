@@ -13,7 +13,7 @@ const tenPlusFive = 'games-clock=whole&games-time=10&games-added=5';
 
 const tenMinutesPlusFive = {type: 'wholeGame', amount: 10, unit: 'minutes', secondsAdded: 5};
 
-const longerThanTypingSettles = 400;
+const typingPauseWaitMilliseconds = 400;
 
 const tooFastOnTheCard = 'The clock is too fast for an online game. Open Clock to change it.';
 
@@ -260,7 +260,7 @@ describe('a time still being typed', () => {
 
     await clockChoice.goesBackWhileTyping();
     await signIn.reaches(thirtyMinutes);
-    await heldClock.moves(longerThanTypingSettles);
+    await heldClock.moves(typingPauseWaitMilliseconds);
 
     expect(signIn.address()).toBe(thirtyMinutes);
     expect(await clockChoice.opener()).toHaveTextContent('30 minutes each');
@@ -274,10 +274,10 @@ describe('a time emptied one digit at a time', () => {
 
   const emptiesPausingAtOneMinute = async (): Promise<void> => {
     await clockChoice.deletesADigit();
-    await heldClock.moves(longerThanTypingSettles);
+    await heldClock.moves(typingPauseWaitMilliseconds);
     await signIn.reaches(oneMinute);
     await clockChoice.deletesADigit();
-    await heldClock.moves(longerThanTypingSettles);
+    await heldClock.moves(typingPauseWaitMilliseconds);
   };
 
   const goesBackToThirtyMinutes = async (): Promise<void> => {
@@ -352,7 +352,7 @@ describe('a time emptied one digit at a time', () => {
     await clockChoice.deletesDigits(2);
 
     await goesBackToThirtyMinutes();
-    await heldClock.moves(longerThanTypingSettles);
+    await heldClock.moves(typingPauseWaitMilliseconds);
 
     expect(signIn.address()).toBe(thirtyMinutes);
     expect(await clockChoice.opener()).toHaveAccessibleName('The clock: 30 minutes each. Change it.');
@@ -362,7 +362,7 @@ describe('a time emptied one digit at a time', () => {
     signIn.gamesAfter(thirtyMinutes, tenMinutes, signIn.siteBrowser());
     await clockChoice.deletesDigits(2);
     await goesBackToThirtyMinutes();
-    await heldClock.moves(longerThanTypingSettles);
+    await heldClock.moves(typingPauseWaitMilliseconds);
 
     await clockChoice.leavesTheField();
 

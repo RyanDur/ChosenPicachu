@@ -16,7 +16,7 @@ import {artPiece} from '@pages/Gallery/ArtPiece/__test_support';
 import {search} from '@pages/Gallery/settings/Search/__test_support';
 import {artGallery} from '@pages/Gallery/ArtGallery/__test_support';
 
-const longerThanAReaderPauses = 2000;
+const readerPauseWaitMilliseconds = 2000;
 
 const firstPiece = museumResponses.aic.allArt.data[0];
 const secondPiece = museumResponses.aic.allArt.data[1];
@@ -584,7 +584,7 @@ describe('The gallery.', () => {
     await artGalleryPage.opensSettings();
     await artGalleryPage.typePageInSettings('2');
 
-    await heldClock.moves(longerThanAReaderPauses);
+    await heldClock.moves(readerPauseWaitMilliseconds);
 
     expect(appAddress.search()).not.toHaveTextContent('gallery-page');
   });
