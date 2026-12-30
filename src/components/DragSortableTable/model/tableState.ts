@@ -125,14 +125,14 @@ const resized = (before: TableState, after: TableState): Maybe<Resized> =>
 const ownResize = (state: TableState, column: string): Maybe<ColumnResize> =>
   maybe(state.resize).mBind(resize => resize.column === column ? some(resize) : nothing());
 
-const resizeOf = (state: TableState, column: string): TableState =>
+const endOtherResize = (state: TableState, column: string): TableState =>
   ownResize(state, column).either(() => state, () => endResize(state));
 
 const startedAt = (state: TableState, column: string): Maybe<number> =>
   ownResize(state, column).map(({from}) => from).or(() => maybe(state.widths).mBind(widths => maybe(widths[column])));
 
 const tradeBy = (state: TableState, column: string, neighbor: string, delta: number): TableState => {
-  const ours = resizeOf(state, column);
+  const ours = endOtherResize(state, column);
   return startedAt(ours, column)
     .map((from): TableState => trade({...ours, resize: maybe(ours.resize).orElse<ColumnResize>({type: 'keyed', column, from})}, column, neighbor, delta))
     .orElse(ours);
@@ -142,7 +142,7 @@ const pointerResize = (resize: ColumnResize): Maybe<PointerResize> =>
   resize.type === 'keyed' ? nothing() : some(resize);
 
 const gripFor = (state: TableState, column: string, at: Grip, pointerId: number): TableState => {
-  const ours = resizeOf(state, column);
+  const ours = endOtherResize(state, column);
   return startedAt(ours, column)
     .mBind(from => widthsOf(ours)
       .map((began): TableState => ({...ours, resize: {type: 'gripped', column, from, grip: at, pointerId, began}})))
@@ -201,7 +201,7 @@ const unsettle = (state: TableState, carry: Carry, from: CellOffset): TableState
     ? {...state, columnTraces: traced(state.columnTraces, carry.held, {settlingFrom: from})}
     : {...state, rowTraces: traced(state.rowTraces, carry.held, {settlingFrom: from})};
 
-const offsetFromSeat = (seat: Drift): CellOffset => ({seat, drift: travel.still});
+const offsetWithoutDrift = (seat: Drift): CellOffset => ({seat, drift: travel.still});
 
 const settle = (state: TableState, carry: Carry): TableState =>
   carry.type === 'column'
@@ -279,7 +279,7 @@ const seatOffset = (
     ? {x: drag.stoodAt - survey.columnLeft(order, drag.survey)(drag.held), y: 0}
     : {x: 0, y: drag.stoodAt - survey.rowTop(standing, drag.survey)(drag.held)});
 
-const cellOffset = (state: TableState, order: readonly string[], standing: readonly string[]): CellOffset =>
+const carriedOffset = (state: TableState, order: readonly string[], standing: readonly string[]): CellOffset =>
   ({
     seat: seatOffset(state, order, standing).orElse(travel.still),
     drift: maybe(state.drag).map(drag => drag.drift).orElse(travel.still)
@@ -309,7 +309,7 @@ export const tableState = {
   endKeyedResizeOf,
   namedShare,
   unsettle,
-  offsetFromSeat,
+  offsetWithoutDrift,
   settle,
   shoveColumns,
   shoveRows,
@@ -325,5 +325,5 @@ export const tableState = {
   givenUnderHand,
   ground,
   seatOffset,
-  cellOffset
+  carriedOffset
 };

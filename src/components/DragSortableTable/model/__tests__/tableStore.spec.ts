@@ -245,7 +245,7 @@ describe('a held row', () => {
   });
 
   test('stays under the pointer once the row above it gives way', () => {
-    expect(tableState.cellOffset(lifted, [], ['minute', 'session', 'hour']).seat).toEqual({x: 0, y: 40});
+    expect(tableState.carriedOffset(lifted, [], ['minute', 'session', 'hour']).seat).toEqual({x: 0, y: 40});
   });
 });
 
@@ -622,7 +622,7 @@ describe('a held row carried past its neighbors', () => {
     }));
     store.dispatch(tableActions.dropped({
       carry,
-      from: tableState.offsetFromSeat({x: 0, y: 0}),
+      from: tableState.offsetWithoutDrift({x: 0, y: 0}),
       landing: {name: 'session', order: ['session', 'minute', 'hour']}
     }));
 

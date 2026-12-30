@@ -66,10 +66,10 @@ const driftOfRow = (key: string) => (view: TableView): Maybe<Drift> =>
   rowDrag(key)(view).map(drag => drag.drift);
 
 const columnOffsetIn = (name: string, order: readonly string[]) => (view: TableView): Maybe<CellOffset> =>
-  columnDrag(name)(view).map(() => tableState.cellOffset(view.state, order, standing(view)));
+  columnDrag(name)(view).map(() => tableState.carriedOffset(view.state, order, standing(view)));
 
 const rowOffsetIn = (key: string, standing: readonly string[]) => (view: TableView): Maybe<CellOffset> =>
-  rowDrag(key)(view).map(() => tableState.cellOffset(view.state, order(view), standing));
+  rowDrag(key)(view).map(() => tableState.carriedOffset(view.state, order(view), standing));
 
 export const tableReads = {
   order,
