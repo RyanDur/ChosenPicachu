@@ -1,4 +1,4 @@
-import {PressureBucket, PressureShape, pressureShapes} from '../Pressure';
+import {PressureBucket, PressureShape, pressureShapes} from '../../Pressure';
 import {MadeUpBucket, madeUpBuckets} from './madeUpBuckets';
 
 const width = 240;

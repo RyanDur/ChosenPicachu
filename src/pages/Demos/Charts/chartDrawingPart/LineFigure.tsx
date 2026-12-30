@@ -1,7 +1,6 @@
 import {FC} from 'react';
 import {classes} from '@components';
-import {handDrawn} from './handDrawn';
-import {useChartDrawings} from './useChartDrawings';
+import {handDrawn, useChartDrawings} from './drawings';
 import '../../LittleWindow.css';
 import './ChartFigure.css';
 

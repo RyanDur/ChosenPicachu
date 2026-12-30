@@ -5,7 +5,7 @@ import {WorkingCode} from '../../../tutorial';
 import {AnnotatedListing, listingHeadings, PieceNote} from '../../../tutorial/AnnotatedListing';
 import candlesSource from '@components/market/candles/candles.ts?sample';
 import sparklineSource from '../../PriceChart/sparkline.ts?sample';
-import handDrawnSource from '../../chartDrawingPart/handDrawn.ts?sample';
+import handDrawnSource from '../../chartDrawingPart/drawings/handDrawn.ts?sample';
 import shapesSource from '../../Bar/shapes.ts?sample';
 import pieSource from '../../Pie/pieShapes.ts?sample';
 import tallySource from '../../tally.ts?sample';

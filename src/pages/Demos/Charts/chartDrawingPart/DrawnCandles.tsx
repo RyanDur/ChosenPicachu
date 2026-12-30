@@ -6,7 +6,7 @@ import {InkedLines} from '@components/samples/InkedLines';
 import {ResultNote} from '../../Exhibit';
 import {barDepth} from '../Bar';
 import {sideOf} from '../sides';
-import {handDrawnCandles} from './handDrawnCandles';
+import {handDrawnCandles, MadeUpBucket} from './drawings';
 import {useBuckets} from './useBuckets';
 import {BucketButtons} from './BucketButtons';
 import {listingLines} from './listingLines';
@@ -14,7 +14,6 @@ import {listingNotes} from './listingNotes';
 import {customPropertiesTaughtAt} from '@pages/Demos/Accordions/partPages';
 import {ShapeCssListing} from './ShapeCssListing';
 import {scriptInTenths} from './scriptInTenths';
-import {MadeUpBucket} from './madeUpBuckets';
 import {DemoLink} from '@pages/Demos/DemoLink';
 
 const {changesWithTheBucket, neverChanges} = listingNotes;

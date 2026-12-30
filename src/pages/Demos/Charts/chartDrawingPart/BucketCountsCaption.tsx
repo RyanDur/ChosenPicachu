@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {MadeUpBucket} from './madeUpBuckets';
+import {MadeUpBucket} from './drawings';
 import {useBuckets} from './useBuckets';
 
 const bucketNumbers = ({bought, sold}: MadeUpBucket): string => `${bought} ${sold}`;

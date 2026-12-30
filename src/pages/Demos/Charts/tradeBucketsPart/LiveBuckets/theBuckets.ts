@@ -5,7 +5,9 @@ import {madeUpFeed} from '../../tradeSocketPart';
 import {thePast} from '../../tradeHistoryPart';
 import {PressureBucket, pressureShapes} from '../../Pressure';
 import {pieShapes} from '../../Pie';
-import {ChartDrawings, handDrawn, handDrawnCandles, handDrawnPie, handDrawnPressure} from '../../chartDrawingPart';
+import {
+  ChartDrawings, handDrawn, handDrawnCandles, handDrawnPie, handDrawnPressure
+} from '../../chartDrawingPart/drawings';
 
 const shown = 6;
 const bucketMilliseconds = periods.bucketMilliseconds[Period.hour];

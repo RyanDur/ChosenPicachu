@@ -1,8 +1,7 @@
 import {FC} from 'react';
 import {ShapedPressureContext} from '../Pressure';
 import {PressureBars} from '../Pressure/PressureBars';
-import {handDrawnPressure} from './handDrawnPressure';
-import {useChartDrawings} from './useChartDrawings';
+import {handDrawnPressure, useChartDrawings} from './drawings';
 import '../../LittleWindow.css';
 import './ChartFigure.css';
 
