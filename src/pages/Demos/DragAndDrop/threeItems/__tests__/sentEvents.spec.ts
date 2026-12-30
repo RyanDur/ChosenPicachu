@@ -31,14 +31,14 @@ describe('the events the browser sent', () => {
   });
 
   it('a dragover after a drag from outside the list left starts a record of its own', () => {
-    const leftList = sentEvents.leftList(sentEvents.overOn(sentEvents.overOn(sentEvents.none, 'C'), 'C'));
+    const listExited = sentEvents.listExited(sentEvents.overOn(sentEvents.overOn(sentEvents.none, 'C'), 'C'));
 
-    expect(sentEvents.toldOf(sentEvents.overOn(leftList, 'C'))).toBe('from outside the list: dragover on C ×1');
+    expect(sentEvents.toldOf(sentEvents.overOn(listExited, 'C'))).toBe('from outside the list: dragover on C ×1');
   });
 
   it('a drag of the list’s own that leaves the list is still under way', () => {
-    const leftList = sentEvents.leftList(sentEvents.overOn(sentEvents.startedOn('A'), 'B'));
+    const listExited = sentEvents.listExited(sentEvents.overOn(sentEvents.startedOn('A'), 'B'));
 
-    expect(sentEvents.toldOf(sentEvents.overOn(leftList, 'B'))).toBe('dragstart on A → dragover on B ×2');
+    expect(sentEvents.toldOf(sentEvents.overOn(listExited, 'B'))).toBe('dragstart on A → dragover on B ×2');
   });
 });

@@ -23,7 +23,7 @@ export type ThreeItemsChange =
   | {readonly type: 'started'; readonly on: string}
   | {readonly type: 'pictureTaken'}
   | {readonly type: 'draggedOver'; readonly on: string; readonly observation: DragObservation}
-  | {readonly type: 'leftList'}
+  | {readonly type: 'listExited'}
   | {readonly type: 'dropped'; readonly on: string; readonly carried: Maybe<string>}
   | {readonly type: 'ended'}
   | {readonly type: 'slid'; readonly on: string};
@@ -46,7 +46,7 @@ const pictureTaken: ThreeItemsChange = {type: 'pictureTaken'};
 
 const draggedOver = (on: string, observation: DragObservation = {}) => change('draggedOver')({on, observation});
 
-const leftList: ThreeItemsChange = {type: 'leftList'};
+const listExited: ThreeItemsChange = {type: 'listExited'};
 
 const dropped = change('dropped');
 
@@ -117,7 +117,7 @@ const next = reducers.from<ThreeItems, ThreeItemsChange>({
   }),
   pictureTaken: (items): ThreeItems => ({...items, sent: sentEvents.pictureTaken(items.sent)}),
   draggedOver: (items, {on, observation}): ThreeItems => overNeighbor(items, on, observation),
-  leftList: (items): ThreeItems => ({...items, sent: sentEvents.leftList(items.sent)}),
+  listExited: (items): ThreeItems => ({...items, sent: sentEvents.listExited(items.sent)}),
   dropped: (items, {on, carried}): ThreeItems => {
     const order = orderAfter(items, on, carried);
     return {
@@ -142,5 +142,5 @@ const next = reducers.from<ThreeItems, ThreeItemsChange>({
 
 export const threeItems = {
   letters, markup, markupOpenedBy, untouched, next,
-  started, pictureTaken, draggedOver, leftList, dropped, ended, slid
+  started, pictureTaken, draggedOver, listExited, dropped, ended, slid
 };

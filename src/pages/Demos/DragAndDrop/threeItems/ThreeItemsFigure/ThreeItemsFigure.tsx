@@ -34,7 +34,7 @@ export const ThreeItemsFigure: FC = () => {
       <ol className="three-items" onDragLeave={event => {
         const {currentTarget, relatedTarget} = event;
         if (not(relatedTarget instanceof Node && currentTarget.contains(relatedTarget))) {
-          dispatch(threeItems.leftList);
+          dispatch(threeItems.listExited);
         }
       }} onDragEnter={allowsDrop} onDragOver={allowsDrop} onDrop={event => {
         if (behaviorTraits[behavior].makesRoom && event.target === event.currentTarget) {
