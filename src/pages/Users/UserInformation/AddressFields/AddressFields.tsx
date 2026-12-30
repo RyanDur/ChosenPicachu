@@ -1,5 +1,5 @@
 import {FC, PropsWithChildren, useId} from 'react';
-import {FancyInput, FancySelect} from '../../fancyFields';
+import {FancyInput, FancySelect} from '../fancyFields';
 import {classes, PropsWithClassName} from '@components';
 import {stateAbbreviations} from './states';
 import {AddressName, useAddressDraft} from '../draft';

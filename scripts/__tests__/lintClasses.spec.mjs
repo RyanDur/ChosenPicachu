@@ -4,7 +4,7 @@ import {tmpdir} from 'node:os';
 import {dirname, join} from 'node:path';
 import {classes, classesOver} from '../lint/classes.mjs';
 
-const fancyField = join(process.cwd(), 'src/pages/Users/fancyFields/Probe.tsx');
+const fancyField = join(process.cwd(), 'src/pages/Users/UserInformation/fancyFields/Probe.tsx');
 const banners = join(process.cwd(), 'src/banners/Banners/Probe.tsx');
 const frameBuild = join(process.cwd(), 'src/pages/Demos/Tables/frame/Probe.ts');
 const candle = join(process.cwd(), 'src/pages/Demos/Charts/Candles/Probe.tsx');
@@ -69,7 +69,7 @@ describe('the class rules over html', () => {
     {files: ['**/*.html/*.htmlclasses'], plugins: {classes}, rules: {'classes/class-defined': 'error', 'classes/own-class-first': 'error'}}
   ]});
   const linted = async html => {
-    const [{messages}] = await eslint.lintText(html, {filePath: 'src/pages/Users/fancyFields/frame.html'});
+    const [{messages}] = await eslint.lintText(html, {filePath: 'src/pages/Users/UserInformation/fancyFields/frame.html'});
     return messages.map(({line, message}) => ({line, message}));
   };
 
