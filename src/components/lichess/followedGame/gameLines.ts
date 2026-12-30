@@ -104,7 +104,7 @@ const nextIn = (line: string): Maybe<Standing> => jsonText.readBy(next)(line).mB
 
 const declining = new Map<string, Side>([['White declines draw', 'white'], ['Black declines draw', 'black']]);
 
-const whoDeclinedIn = (line: string): Maybe<Side> =>
+const decliningSide = (line: string): Maybe<Side> =>
   jsonText.readBy(said)(line).mBind(({text}) => maybe(declining.get(text)));
 
-export const gameLines = {isFirst, firstIn, unopenedReason, nextIn, whoDeclinedIn};
+export const gameLines = {isFirst, firstIn, unopenedReason, nextIn, decliningSide};

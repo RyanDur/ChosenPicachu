@@ -23,7 +23,7 @@ export const usePopoverClosing = ({pastAPhone = false, leavesBehind}: ClosingOpt
   const leftBehind = useEffectEvent((): void => {
     maybe(leavesBehind).map(left => left());
   });
-  const open = popoverStanding.whenOpen(popover).orElse(undefined);
+  const open = popoverStanding.elementOpen(popover).orElse(undefined);
   useEffect(() => maybe(open).map(element => {
     const close = (): void => dispatch(popoverStanding.sentAway({element}));
     const layout = phoneLayout(page);
@@ -37,12 +37,12 @@ export const usePopoverClosing = ({pastAPhone = false, leavesBehind}: ClosingOpt
     };
   }).orElse(undefined), [open, page, pastAPhone]);
   useEffect(() => {
-    popoverStanding.whenFoundOpen(popover).map(element => dispatch(pastAPhone && not(phoneLayout(page).isOn())
+    popoverStanding.elementFoundOpen(popover).map(element => dispatch(pastAPhone && not(phoneLayout(page).isOn())
       ? popoverStanding.sentAway({element})
       : popoverStanding.opened({element})));
   }, [popover, page, pastAPhone]);
   useEffect(() => {
-    popoverStanding.whenLeaving(popover).map(element => {
+    popoverStanding.elementLeaving(popover).map(element => {
       element.hidePopover();
       leftBehind();
       dispatch(popoverStanding.closed());

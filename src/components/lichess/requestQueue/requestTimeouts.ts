@@ -42,5 +42,5 @@ const afterSilence = (milliseconds: number, leaving: AbortSignal): SilenceTimer 
 };
 
 export const requestTimeouts = {
-  whenStaying: 10_000, whenAMoveMayWait: 5000, whenLeaving: 2000, after, afterSilence
+  stayingMilliseconds: 10_000, chatLineMilliseconds: 5000, leavingMilliseconds: 2000, after, afterSilence
 };

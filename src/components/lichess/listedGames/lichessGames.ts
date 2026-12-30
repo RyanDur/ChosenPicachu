@@ -127,7 +127,7 @@ const ongoingGames = (
 ): Result.Async<OngoingGames, HTTPError> =>
   lichessRequests.ask(() => http.get<unknown>(
     `${lichess}/api/account/playing?nb=${newest}`,
-    {headers: tokenHeader.with(token), signal: requestTimeouts.after(requestTimeouts.whenStaying, leaving)}
+    {headers: tokenHeader.with(token), signal: requestTimeouts.after(requestTimeouts.stayingMilliseconds, leaving)}
   ))
     .mBind(decoded.by(playingNow))
     .map(({nowPlaying}): OngoingGames =>
@@ -149,7 +149,7 @@ const finished = (
   const taken = store<readonly string[], string>({slice: {initial: [], reduce: (before, line) => [...before, line]}});
   return lichessRequests.ask(() => http.body(`${lichess}/api/games/user/${name}?${finishedOnes}`, {
     headers: {...tokenHeader.with(token), accept: 'application/x-ndjson'},
-    signal: requestTimeouts.after(requestTimeouts.whenStaying, leaving)
+    signal: requestTimeouts.after(requestTimeouts.stayingMilliseconds, leaving)
   }).mBind(bodyLines.each(taken.dispatch))).map(() => readable(taken.state.map(line => finishedIn(line, name))));
 };
 

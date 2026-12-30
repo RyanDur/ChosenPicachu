@@ -68,6 +68,6 @@ export const drafts: Drafts = {
   avatarReport: ({avatarsDrawn}) =>
     avatarsDrawn === 0 ? '' : `${avatarsDrawn} new avatar${avatarsDrawn === 1 ? '' : 's'} drawn.`,
   sentAddConfirmed: ({confirmedAddsWhenSent}, confirmedAdds) =>
-    maybe(confirmedAddsWhenSent).map(whenSent => whenSent !== confirmedAdds).orElse(false),
+    maybe(confirmedAddsWhenSent).map(addsAtSending => addsAtSending !== confirmedAdds).orElse(false),
   reduce
 };

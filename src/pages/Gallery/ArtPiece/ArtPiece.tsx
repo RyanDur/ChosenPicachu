@@ -13,7 +13,7 @@ import noImage from '../../../assets/icons/missing-art.svg?url';
 import './ArtPiece.css';
 import '../StandIn.css';
 
-const theArtist = ({artistInfo}: Art) => ({
+const artistOf = ({artistInfo}: Art) => ({
   namedOr: (unnamed: string): string => maybe(artistInfo).orElse(unnamed)
 });
 
@@ -38,7 +38,7 @@ export const ArtPiece: FC = () => {
     {easel.type === 'answered' && <figure className="art-work">
       <Image src={easel.answer.picture?.src} srcSet={easel.answer.picture?.srcSet} sizes={pictureSizes.onItsOwnPage}
         alt={easel.answer.altText} title={easel.answer.title}/>
-      <figcaption className="artist-display trim hairline-outline italic caption ink">{theArtist(easel.answer).namedOr('Unknown')}</figcaption>
+      <figcaption className="artist-display trim hairline-outline italic caption ink">{artistOf(easel.answer).namedOr('Unknown')}</figcaption>
     </figure>}
     {easel.type === 'refused' && <img className="stand-in" src={noImage} alt="the museum refused to answer"/>}
   </>;

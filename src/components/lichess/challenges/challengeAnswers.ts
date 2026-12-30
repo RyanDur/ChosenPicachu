@@ -22,7 +22,7 @@ const answers = (
   lichessRequests.ask(() => http.postForm<unknown>(
     `${lichess}/api/challenge/${id}/${answer}`,
     fields,
-    {headers: tokenHeader.with(token), signal: requestTimeouts.after(requestTimeouts.whenStaying)}
+    {headers: tokenHeader.with(token), signal: requestTimeouts.after(requestTimeouts.stayingMilliseconds)}
   ))
     .map((): void => undefined)
     .or(error => asyncFailure(maybe(reasons[error]).orElse('silent')));

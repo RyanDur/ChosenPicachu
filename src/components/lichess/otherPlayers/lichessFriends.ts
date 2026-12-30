@@ -52,7 +52,7 @@ const linesAt = (
   const taken = store<readonly string[], string>({slice: {initial: [], reduce: (before, line) => [...before, line]}});
   const arrived = (): readonly string[] => taken.state.filter(line => has(line));
   return lichessRequests.ask(() => {
-    const {signal, whileListening} = requestTimeouts.afterSilence(requestTimeouts.whenStaying, leaving);
+    const {signal, whileListening} = requestTimeouts.afterSilence(requestTimeouts.stayingMilliseconds, leaving);
     return http.body(address, {headers: {...tokenHeader.with(token), accept: 'application/x-ndjson'}, signal})
       .mBind(bodyLines.each(whileListening(taken.dispatch)));
   }).map(arrived).or(error => asyncFailure({error, arrived: arrived()}));
@@ -119,7 +119,7 @@ const follow = (
   {lichessRequests, lichess, token, name}: PlayerRequest & {readonly name: string}
 ): Result.Async<void, FollowFailure> => {
   const asThePlayer = () => ({
-    headers: tokenHeader.with(token), signal: requestTimeouts.after(requestTimeouts.whenStaying)
+    headers: tokenHeader.with(token), signal: requestTimeouts.after(requestTimeouts.stayingMilliseconds)
   });
   // Lichess answers ok when the other player has blocked this one or takes no followers, and follows nobody
   const isFollowed = (): Result.Async<void, FollowFailure> => lichessRequests
@@ -150,7 +150,7 @@ const see = (
   const everyone = new URLSearchParams({ids: names.map(lichessIds.of).join()}).toString();
   return lichessRequests.ask(() => http.get<unknown>(
     `${lichess}/api/users/status?${everyone}`,
-    {signal: requestTimeouts.after(requestTimeouts.whenStaying, leaving)}
+    {signal: requestTimeouts.after(requestTimeouts.stayingMilliseconds, leaving)}
   ))
     .mBind(decoded.by(around))
     .map((answered): FriendPresences => new Map(names.flatMap(name =>
