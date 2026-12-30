@@ -91,6 +91,8 @@ describe('what a pull request changes', () => {
     expect(decidedFor(['tsconfig.json'])).toEqual({site: 'true', browsed: 'true'}));
   test('should walk the journeys when the site’s own TypeScript settings change', () =>
     expect(decidedFor(['tsconfig.app.json'])).toEqual({site: 'true', browsed: 'true'}));
+  test('should walk the journeys when the backend’s TypeScript settings change', () =>
+    expect(decidedFor(['tsconfig.backend.json'])).toEqual({site: 'true', browsed: 'true'}));
   test('should walk the journeys when the build’s settings change', () =>
     expect(decidedFor(['vite.config.cjs'])).toEqual({site: 'true', browsed: 'true'}));
   test('should walk the journeys when the build’s environment changes', () =>
