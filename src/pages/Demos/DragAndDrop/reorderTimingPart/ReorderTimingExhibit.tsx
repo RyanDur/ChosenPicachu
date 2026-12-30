@@ -4,7 +4,7 @@ import {Line, lines, Snippet} from '@components/samples';
 import {WorkingCode} from '@pages/Demos/tutorial';
 import {Exhibit, ResultLine} from '@pages/Demos/Exhibit';
 import {ThreeItemsFigure} from '../threeItems/ThreeItemsFigure';
-import {ThreeItemsProvider, useThreeItems} from '../threeItems/threeItemsStore';
+import {ThreeItemsProvider, useThreeItems} from '../threeItems/threeItemsState';
 import {ThreeItemsBehavior, ThreeItemsBehaviorContext} from '../threeItems/threeItemsBehavior';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {dragSortBook} from '../partPages';

@@ -9,7 +9,7 @@ import {Tabs} from '@pages/Demos/tab';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {dragSortBook} from '../partPages';
 import {ThreeItemsFigure} from '../threeItems/ThreeItemsFigure';
-import {ThreeItemsProvider} from '../threeItems/threeItemsStore';
+import {ThreeItemsProvider} from '../threeItems/threeItemsState';
 import {ThreeItemsBehavior, ThreeItemsBehaviorContext} from '../threeItems/threeItemsBehavior';
 import {threeItems} from '../threeItems';
 import {ChoiceExplanation} from '../choiceExplanation';

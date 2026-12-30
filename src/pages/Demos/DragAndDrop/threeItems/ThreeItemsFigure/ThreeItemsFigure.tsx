@@ -4,7 +4,7 @@ import {usePagePaints} from '@page/pagePaints';
 import {not, nothing} from '@ryandur/sand';
 import {sentEvents} from '../sentEvents';
 import {threeItems} from '../threeItems';
-import {useThreeItems} from '../threeItemsStore';
+import {useThreeItems} from '../threeItemsState';
 import {useThreeItemsBehavior, behaviorTraits} from '../threeItemsBehavior';
 import {itemSlide} from '../../itemSlide';
 import {dropReading} from './dropReading';

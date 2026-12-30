@@ -6,7 +6,7 @@ import {WorkingCode} from '@pages/Demos/tutorial';
 import {Exhibit, ResultNote} from '@pages/Demos/Exhibit';
 import {useExhibitStep} from '@pages/Demos/exhibitSteps';
 import {ThreeItemsFigure} from '../threeItems/ThreeItemsFigure';
-import {ThreeItemsProvider} from '../threeItems/threeItemsStore';
+import {ThreeItemsProvider} from '../threeItems/threeItemsState';
 import {ThreeItemsBehavior, ThreeItemsBehaviorContext} from '../threeItems/threeItemsBehavior';
 import {ChoiceExplanation} from '../choiceExplanation';
 import {KeyboardNote} from '../KeyboardNote';
