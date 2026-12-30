@@ -6,7 +6,7 @@ import {InkedLines} from '@components/samples/InkedLines';
 import {ResultNote} from '../../../Exhibit';
 import {pieMeasures, pieShapes, SideWedge} from '../../Pie';
 import {useBuckets, BucketButtons, BucketCountsCaption} from '../buckets';
-import {scriptInTenths, listingLines, listingNotes} from '../listing';
+import {scriptNote, listingLines, listingNotes} from '../listing';
 import {customPropertiesDefinitionAddress} from '@pages/Demos/Accordions/partPages';
 import {printedNumber} from '../drawings';
 import {DemoLink} from '@pages/Demos/DemoLink';
@@ -198,7 +198,7 @@ export const DrawnPie: FC = () => {
     <PieFigure/>
     <HtmlListing/>
     <CssListing/>
-    <ResultNote label="Script:">{scriptInTenths}</ResultNote>
+    <ResultNote label="Script:">{scriptNote}</ResultNote>
     <WorkingCode paths={['src/pages/Demos/Charts/Pie/pieShapes.ts', 'src/pages/Demos/Charts/Pie/PieWedges/PieWedges.tsx']}/>
     <output className="paragraph bold">{`Bought is ${totals.bought} of the ${totals.bought + totals.sold} bitcoin traded, so its wedge is ${
       sweep(bought)} degrees of the turn.`}</output>

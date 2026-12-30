@@ -6,7 +6,7 @@ export type {ColumnLanded, ColumnMoved, HeaderEvents, Sorted} from './headerEven
 export {useBodyEvents} from './useBodyEvents';
 export {useArrangedTable} from './useArrangedTable';
 export {useHeaderEvents} from './useHeaderEvents';
-export {useSelfMeasured} from './useSelfMeasured';
+export {useMeasuringRef} from './useMeasuringRef';
 export {useTableDispatch} from './useTableDispatch';
 export {useTableMeasures} from './useTableMeasures';
 export {useTableNow} from './useTableNow';

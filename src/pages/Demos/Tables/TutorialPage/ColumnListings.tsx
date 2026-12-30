@@ -14,7 +14,7 @@ import pointerLiftSource from '@components/DragSortableTable/model/pointerLift.t
 import surveySource from '@components/DragSortableTable/model/survey.ts?sample';
 import ownSizesSource from '@components/DragSortableTable/measurement/ownSizes.ts?sample';
 import measuresSource from '@components/DragSortableTable/model/measures.ts?sample';
-import selfMeasuredPath from '@components/DragSortableTable/sortableTable/useSelfMeasured.ts?path';
+import measuringRefPath from '@components/DragSortableTable/sortableTable/useMeasuringRef.ts?path';
 import tableMeasuresPath from '@components/DragSortableTable/sortableTable/useTableMeasures.ts?path';
 import selfMeasuresPath from '@components/DragSortableTable/measurement/selfMeasures.ts?path';
 import tableSource from '@components/DragSortableTable/Table.tsx?sample';
@@ -414,7 +414,7 @@ const sharedCode = [arrangementSource, marketReadsSource, pointerLiftSource, sur
 
 const workingCode: Record<World, readonly string[]> = {
   react: [...[...sharedCode, tableSource, ownSizesSource, measuresSource, draggableColumnSource].map(({path}) => path),
-    selfMeasuresPath, selfMeasuredPath, tableMeasuresPath, tableNowPath, arrangedTableSource.path,
+    selfMeasuresPath, measuringRefPath, tableMeasuresPath, tableNowPath, arrangedTableSource.path,
     tableStatePath, reducerPath, arrangedColumnsTableSource.path, tableBuildPath, keptColumnsSource.path,
     columnOrderHookPath, columnOrderPath, landedEntryPath, readerArrivalPath, columnTraversalSource.path,
     ...[rowSource, headersSource, namedCellsSource, reportSource, sortableCss].map(({path}) => path),

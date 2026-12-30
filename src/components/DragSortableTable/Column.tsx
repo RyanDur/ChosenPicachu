@@ -1,6 +1,6 @@
 import {ComponentProps, FC} from 'react';
 import {classes} from '@components';
-import {useTableRead, useSelfMeasured} from './sortableTable';
+import {useTableRead, useMeasuringRef} from './sortableTable';
 import {selfMeasures} from './measurement';
 import {looks, shares, tableReads} from './model';
 import './Header.css';
@@ -9,7 +9,7 @@ export const Column: FC<ComponentProps<'th'> & {column: string}> = ({column, cla
   const {sorted, data} = useTableRead(tableReads.columnNamed(column))
     .orElse(tableReads.unknownColumn(column));
   const width = useTableRead(tableReads.widthOfColumn(column));
-  const measuredHeader = useSelfMeasured(selfMeasures.header, column);
+  const measuredHeader = useMeasuringRef(selfMeasures.header, column);
 
   return <th {...th} ref={measuredHeader}
     data-column={column}

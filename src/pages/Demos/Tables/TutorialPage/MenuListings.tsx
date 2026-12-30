@@ -14,7 +14,7 @@ import arrangementSource from '@components/DragSortableTable/model/arrangement.t
 import reportSource from '@components/DragSortableTable/model/report.ts?sample';
 import sortMenuSource from '@components/DragSortableTable/SortMenu.tsx?sample';
 import selfMeasuresPath from '@components/DragSortableTable/measurement/selfMeasures.ts?path';
-import selfMeasuredPath from '@components/DragSortableTable/sortableTable/useSelfMeasured.ts?path';
+import measuringRefPath from '@components/DragSortableTable/sortableTable/useMeasuringRef.ts?path';
 import draggableColumnSource from '@components/DragSortableTable/DraggableColumn.tsx?sample';
 import headerCss from '@components/DragSortableTable/Header.css?sample';
 import menuCss from '@components/Menu/Menu.css?sample';
@@ -281,7 +281,7 @@ const sharedCode = [sortingSource.path, arrangementSource.path, cellsSource.path
   marketReadsPath];
 
 const workingCode: Record<World, readonly string[]> = {
-  react: [...sharedCode, sortMenuSource.path, selfMeasuredPath, selfMeasuresPath, menuPath,
+  react: [...sharedCode, sortMenuSource.path, measuringRefPath, selfMeasuresPath, menuPath,
     orderedRowsTableSource.path,
     tableBuildPath, keptSortSource.path, columnSortHookPath, columnSortPath, sortTraversalPath,
     draggableColumnSource.path, reportSource.path, headerCss.path, menuCss.path, placementCss.path],

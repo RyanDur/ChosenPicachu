@@ -7,7 +7,7 @@ import {framedMenus} from '../framedMenus';
 import {framedRowOrder} from '../framedRowOrder';
 import {framedRows} from '../framedRows';
 import {framedShares} from '../framedShares';
-import {keyOfLookbackNamed} from '../keyOfLookbackNamed';
+import {lookbackKey} from '../lookbackKey';
 import {framedOrdering} from './framedOrdering';
 
 const fed = (table: HTMLTableElement): void => {
@@ -18,7 +18,7 @@ const fed = (table: HTMLTableElement): void => {
   });
   table.addEventListener('column-moved', ({detail: {column, to}}) => market.dispatch(arrangements.columnMoved({column, to})));
   table.addEventListener('row-moved', ({detail: {row, to, standing}}) => {
-    const keyOf = keyOfLookbackNamed(marketReads.rows(market.state));
+    const keyOf = lookbackKey(marketReads.rows(market.state));
     market.dispatch(arrangements.rowMoved({row: keyOf(row), to, standing: standing.map(keyOf)}));
   });
   table.addEventListener('sorted', ({detail: {column, direction}}) => market.dispatch(arrangements.sorted({column, direction})));

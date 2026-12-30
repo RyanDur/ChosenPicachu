@@ -70,7 +70,7 @@ describe('the code of the part Widen a column', () => {
       ['DragSortableTable/model/report.ts', `${onGitHub}/components/DragSortableTable/model/report.ts`],
       ['ResizeHandle/ResizeHandle.tsx', `${onGitHub}/components/DragSortableTable/ResizeHandle/ResizeHandle.tsx`],
       ['DragSortableTable/measurement/selfMeasures.ts', `${onGitHub}/components/DragSortableTable/measurement/selfMeasures.ts`],
-      ['DragSortableTable/sortableTable/useSelfMeasured.ts', `${onGitHub}/components/DragSortableTable/sortableTable/useSelfMeasured.ts`],
+      ['DragSortableTable/sortableTable/useMeasuringRef.ts', `${onGitHub}/components/DragSortableTable/sortableTable/useMeasuringRef.ts`],
       ['DragSortableTable/sortableTable/useTableMeasures.ts', `${onGitHub}/components/DragSortableTable/sortableTable/useTableMeasures.ts`],
       ['DragSortableTable/sortableTable/useArrangedTable.ts', `${onGitHub}/components/DragSortableTable/sortableTable/useArrangedTable.ts`],
       ['DragSortableTable/SortMenu.tsx', `${onGitHub}/components/DragSortableTable/SortMenu.tsx`],

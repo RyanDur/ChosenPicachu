@@ -8,7 +8,7 @@ import {pressureShapes} from '../../Pressure';
 import {barDepth} from '../../barDepth';
 import {handDrawnPressure} from '../drawings';
 import {useBuckets, BucketButtons, BucketCountsCaption} from '../buckets';
-import {listingLines, listingNotes, ShapeCssListing, scriptInTenths} from '../listing';
+import {listingLines, listingNotes, ShapeCssListing, scriptNote} from '../listing';
 import {customPropertiesDefinitionAddress} from '@pages/Demos/Accordions/partPages';
 import {DemoLink} from '@pages/Demos/DemoLink';
 
@@ -101,7 +101,7 @@ export const DrawnPressure: FC = () => {
     <PressureFigure/>
     <HtmlListing/>
     <ShapeCssListing/>
-    <ResultNote label="Script:">{scriptInTenths}</ResultNote>
+    <ResultNote label="Script:">{scriptNote}</ResultNote>
     <WorkingCode paths={['src/pages/Demos/Charts/Pressure/pressureShapes.ts', 'src/pages/Demos/Charts/Bar.tsx']}/>
     <output className="paragraph bold">{`The tallest side is ${peak} bitcoin, and it reaches half the height.`}</output>
     <p className="paragraph">A bar is placed by its foot. A bought bar stands on the middle line, so its foot is the

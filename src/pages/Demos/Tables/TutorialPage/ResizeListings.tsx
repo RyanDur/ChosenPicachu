@@ -10,7 +10,7 @@ import sharesSource from '@components/DragSortableTable/model/shares.ts?sample';
 import measuresSource from '@components/DragSortableTable/model/measures.ts?sample';
 import ownSizesSource from '@components/DragSortableTable/measurement/ownSizes.ts?sample';
 import selfMeasuresSource from '@components/DragSortableTable/measurement/selfMeasures.ts?sample';
-import selfMeasuredSource from '@components/DragSortableTable/sortableTable/useSelfMeasured.ts?sample';
+import measuringRefSource from '@components/DragSortableTable/sortableTable/useMeasuringRef.ts?sample';
 import arrangedTablePath from '@components/DragSortableTable/sortableTable/useArrangedTable.ts?path';
 import tableMeasuresPath from '@components/DragSortableTable/sortableTable/useTableMeasures.ts?path';
 import sortMenuPath from '@components/DragSortableTable/SortMenu.tsx?path';
@@ -61,11 +61,11 @@ const sizesTaken: Record<World, ReactNode> = {
     <pre className="snippet listing"><code><InkedLines label="TS" lines={[
       ...carve.unit(selfMeasuresSource, 'const watched = '), lines.blank,
       ...carve.unit(selfMeasuresSource, 'const header = '), lines.blank,
-      ...carve.unit(selfMeasuredSource, 'export const useSelfMeasured')
+      ...carve.unit(measuringRefSource, 'export const useMeasuringRef')
     ]}/></code></pre>
     <PieceNote when="Runs when the part is first drawn, and again each time its size changes.">Each part measures
       itself. A callback ref is a function React calls with the element once it is on the page. <code
-      className="monospaced">useSelfMeasured</code> hands one back,
+      className="monospaced">useMeasuringRef</code> hands one back,
       and <code className="monospaced">watched</code> measures the element at once, then gives it
       a <code className="monospaced">ResizeObserver</code>, which the browser calls whenever the element’s size changes.
       Each call sends the new size to the table’s measures store, the store of sizes the survey in
@@ -420,7 +420,7 @@ const sharedCode = [
 ].map(({path}) => path);
 
 const workingCode: Record<World, readonly string[]> = {
-  react: [...sharedCode, handleSource.path, selfMeasuresSource.path, selfMeasuredSource.path, tableMeasuresPath,
+  react: [...sharedCode, handleSource.path, selfMeasuresSource.path, measuringRefSource.path, tableMeasuresPath,
     arrangedTablePath,
     sortMenuPath, resizeDispatchSource.path, useResizeDispatchPath, keptSharesSource.path, columnSharesHookPath,
     shareTraversalPath, columnSharesPath, widenedColumnsTablePath, tableBuildPath, draggableColumnPath,

@@ -22,7 +22,7 @@ import rowGripCss from '@components/DragSortableTable/RowHeader/RowGrip/RowGrip.
 import ownSizesPath from '@components/DragSortableTable/measurement/ownSizes.ts?path';
 import selfMeasuresSource from '@components/DragSortableTable/measurement/selfMeasures.ts?sample';
 import tableMeasuresPath from '@components/DragSortableTable/sortableTable/useTableMeasures.ts?path';
-import selfMeasuredPath from '@components/DragSortableTable/sortableTable/useSelfMeasured.ts?path';
+import measuringRefPath from '@components/DragSortableTable/sortableTable/useMeasuringRef.ts?path';
 import rowHeaderSource from '@components/DragSortableTable/RowHeader/RowHeader.tsx?sample';
 import tablePath from '@components/DragSortableTable/Table.tsx?path';
 import bodyPath from '@components/DragSortableTable/Body.tsx?path';
@@ -44,7 +44,7 @@ import frameRowGripSource from '../frame/vanilla/tableBehavior/rowGrip.ts?sample
 import frameRowsSource from '../frame/vanilla/tableBehavior/rows.ts?sample';
 import keepingFocusPath from '../frame/vanilla/tableBehavior/keepingFocus.ts?path';
 import carryPath from '../frame/vanilla/tableBehavior/carry.ts?path';
-import keyOfLookbackPath from '../frame/vanilla/keyOfLookbackNamed.ts?path';
+import lookbackKeyPath from '../frame/vanilla/lookbackKey.ts?path';
 import framedRowOrderSource from '../frame/vanilla/framedRowOrder.ts?sample';
 
 const livePart = tableParts.overviewOf('the-live-table-and-the-store').ordinal;
@@ -313,14 +313,14 @@ const sharedCode = [
 ];
 
 const workingCode: Record<World, readonly string[]> = {
-  react: [...sharedCode, rowGripSource.path, rowHeaderSource.path, selfMeasuredPath, tableMeasuresPath,
+  react: [...sharedCode, rowGripSource.path, rowHeaderSource.path, measuringRefPath, tableMeasuresPath,
     selfMeasuresSource.path,
     ownSizesPath, measuresSource.path, tablePath, bodyPath, arrangedRowsTableSource.path,
     tableBuildPath, keptRowsSource.path, rowOrderHookPath, rowOrderPath, rowTraversalPath, reportSource.path,
     rowGripCss.path, sortableCssPath],
   vanilla: [...sharedCode, ownSizesPath, byNamePath, surveyedTableSource.path,
     frameRowGripSource.path, carryPath, dragSortableSource.path,
-    bootSource.path, keyOfLookbackPath,
+    bootSource.path, lookbackKeyPath,
     frameRowsSource.path, keepingFocusPath, framedRowOrderSource.path, chosenRowsPath, rowsMovedPath, tableBuildPath,
     rowOrderHookPath, rowOrderPath, reportSource.path, rowGripCss.path, sortableCssPath, frameHtml.path]
 };
