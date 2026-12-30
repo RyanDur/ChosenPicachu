@@ -44,7 +44,7 @@ const RoutedSite: FC<RoutedSiteProps> = ({router, arrived}) => {
 };
 
 export const hydrateSite = {
-  overBuiltPage: (router: DataRouter): void => {
+  fromBuiltPage: (router: DataRouter): void => {
     startTransition(() => {
       hydrateRoot(document,
         <RoutedSite router={router} arrived={arrival(window)}/>);
