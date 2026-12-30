@@ -7,12 +7,12 @@ type Stood = {readonly type: 'stood'};
 type TableTold = {readonly type: 'told'; readonly facts: TableFacts};
 type RowsTold = {readonly type: 'rowsTold'; readonly facts: RowsFacts};
 type TradesHeldChange = {readonly type: 'tradesHeld'; readonly trades: TradesFacts};
-type NumberSaid = {readonly type: 'numberSaid'; readonly said?: string};
+type NumberSaidChange = {readonly type: 'numberSaid'; readonly said?: string};
 type NumberHeld = {readonly type: 'numberHeld'; readonly held?: PressedNumber};
 type Loaded = {readonly type: 'loaded'; readonly framed: Window};
 
 export type FrameStateChange =
-  Stood | TableTold | RowsTold | TradesHeldChange | NumberSaid | NumberHeld | Loaded;
+  Stood | TableTold | RowsTold | TradesHeldChange | NumberSaidChange | NumberHeld | Loaded;
 
 const change = actions.creatorsOf<FrameStateChange>();
 
