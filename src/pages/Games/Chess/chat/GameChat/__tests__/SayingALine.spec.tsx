@@ -367,7 +367,7 @@ describe('a line that does not arrive', () => {
   test('should not be said to be missing while the connection is down', async () => {
     const {stream, passes} = await isSaidOkTo('good luck');
     stream.breaks();
-    await chessGame.resultSaid(behind);
+    await chessGame.said(behind);
 
     await passes(6 * millisecondsInSecond);
 

@@ -90,7 +90,7 @@ describe('signing in with Lichess', () => {
     (await streams.live()).sends(lichessGame.full('e2e4', {side: 'black'}));
 
     await waitFor(async () => expect(await chessGame.nameOf('e4')).toBe('e4, white pawn'));
-    expect(await chessGame.resultSaid('Your move. You play black.')).toBeVisible();
+    expect(await chessGame.said('Your move. You play black.')).toBeVisible();
     expect(signIn.address()).toBe(theirGame);
   });
 

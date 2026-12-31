@@ -96,7 +96,7 @@ describe('following a game against the computer', () => {
     stream.sends(lichessGame.full('e2e4'));
     stream.breaks();
 
-    expect(await chessGame.resultSaid(behind)).toBeVisible();
+    expect(await chessGame.said(behind)).toBeVisible();
     expect(keptIn(browser)).toEqual([kept]);
   });
 
@@ -120,11 +120,11 @@ describe('following a game against the computer', () => {
     stream.sends(lichessGame.full('e2e4'));
     lichessGame.answersWith(lichess, 429);
     stream.breaks();
-    await chessGame.resultSaid(behind);
+    await chessGame.said(behind);
 
     await passes(millisecondsInSecond);
 
-    expect(await chessGame.resultSaid(busyBehind)).toBeVisible();
+    expect(await chessGame.said(busyBehind)).toBeVisible();
   });
 
   test('should say the board is up to date again once Lichess answers', async () => {
@@ -134,7 +134,7 @@ describe('following a game against the computer', () => {
     const stream = await streams.live();
     stream.sends(lichessGame.full('e2e4'));
     stream.breaks();
-    expect(await chessGame.resultSaid(behind)).toBeVisible();
+    expect(await chessGame.said(behind)).toBeVisible();
 
     await passes(millisecondsInSecond);
     (await streams.live()).sends(lichessGame.full('e2e4'));
@@ -180,7 +180,7 @@ describe('following a game against the computer', () => {
       signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_newer');
       lichessGame.refuses(lichess, 'lio_madeUp');
       stream.breaks();
-      await chessGame.resultSaid(behind);
+      await chessGame.said(behind);
       await passes(millisecondsInSecond);
       await waitFor(() => expect(streams.tokens).toEqual(['Bearer lio_madeUp', 'Bearer lio_newer']));
       return {streams, visit};
@@ -270,7 +270,7 @@ describe('two tabs on the same game', () => {
     const {sending, followed} = await opensTwoTabs();
     const askedToStart = newGame.lichessAnswers(429);
     followed.sends(lichessGame.state('e2e4 e7e5', 'resign', 'black'));
-    expect(await chessGame.resultSaid('You resigned. The computer wins.')).toBeVisible();
+    expect(await chessGame.said('You resigned. The computer wins.')).toBeVisible();
 
     await chessGame.pressInTurn('d2', 'd4');
 

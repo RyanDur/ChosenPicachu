@@ -81,7 +81,7 @@ describe('playing the computer again', () => {
     await appAddress.back();
 
     await signIn.reaches(boardOf('Xe0KZgVJ'));
-    expect(await chessGame.resultSaid('You resigned. The computer wins.')).toBeVisible();
+    expect(await chessGame.said('You resigned. The computer wins.')).toBeVisible();
   });
 
   test('should not be offered while the game is on', async () => {
@@ -96,8 +96,8 @@ describe('playing the computer again', () => {
 
     await gameMenu.choose('Play again');
 
-    expect(await chessGame.resultSaid('Lichess is busy. Try again in a minute.')).toBeVisible();
-    expect(await chessGame.resultSaid('You resigned. The computer wins.')).toBeVisible();
+    expect(await chessGame.said('Lichess is busy. Try again in a minute.')).toBeVisible();
+    expect(await chessGame.said('You resigned. The computer wins.')).toBeVisible();
   });
 
   test('should be heard when Lichess does not start one', async () => {
@@ -132,7 +132,7 @@ describe('playing the computer again', () => {
 
     await gameMenu.choose('Play again');
 
-    expect(await chessGame.resultSaid('Asking Lichess for a game.')).toBeVisible();
+    expect(await chessGame.said('Asking Lichess for a game.')).toBeVisible();
     await waitFor(async () => expect(await chessGame.heard()).toBe('Asking Lichess for a game.'));
   });
 

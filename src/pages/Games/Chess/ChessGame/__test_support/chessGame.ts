@@ -94,7 +94,7 @@ const pressAndSlideOff = async (name: string): Promise<void> => {
   await userEvent.pointer({keys: '[/MouseLeft]', target: await found()});
 };
 
-const resultSaid = async (words: string): Promise<HTMLElement> => screen.findByText(words, {selector: 'p'});
+const said = async (words: string): Promise<HTMLElement> => screen.findByText(words, {selector: 'p'});
 
 const saidIfAny = (words: string): HTMLElement | null => screen.queryByText(words, {selector: 'p'});
 
@@ -128,7 +128,7 @@ const tabBack = (): Promise<void> => userEvent.tab({shift: true});
 
 export const chessGame = {
   found, gameFound, squareNames, whitePlays, givesMateAsBlack, heard, square, holdsFocus, nameOf, nameWhenFirstShown,
-  saidWhenFirstShown, resultSaid, saidIfAny, noMoreRoomSaidIfAny, bringPawnToLastRow, makeRoomToCastle,
+  saidWhenFirstShown, said, saidIfAny, noMoreRoomSaidIfAny, bringPawnToLastRow, makeRoomToCastle,
   bringPositionUpThreeTimes, saidUnderBoard, tabInto, focusesHeard, step, stepToEdge, stepHolding, enter, escape,
   press, pressInTurn, pressAndSlideOff, tabOut, tabBack
 };
