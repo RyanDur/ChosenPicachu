@@ -180,8 +180,11 @@ describe('which players are around', () => {
     const leaving = new AbortController();
 
     lichessFriends.see({...asked(leaving, silence.request), names: ['ana']});
+    const moves = await silence.asksToMove();
 
-    expect(await silence.moveAfterLeaving(leaving)).toBe('played');
+    leaving.abort();
+
+    await vi.waitFor(() => expect(moves).toEqual(['played']));
   });
 });
 
@@ -219,8 +222,11 @@ describe('when someone last played a player they follow', () => {
     const leaving = new AbortController();
 
     lichessFriends.lastPlayedWith({...asked(leaving, silence.request), ...withIris});
+    const moves = await silence.asksToMove();
 
-    expect(await silence.moveAfterLeaving(leaving)).toBe('played');
+    leaving.abort();
+
+    await vi.waitFor(() => expect(moves).toEqual(['played']));
   });
 });
 

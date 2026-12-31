@@ -62,8 +62,11 @@ describe('searching Lichess for a player', () => {
     const leaving = new AbortController();
 
     lichessPlayers.find({...asked(leaving, silence.request), term: 'iris'});
+    const moves = await silence.asksToMove();
 
-    expect(await silence.moveAfterLeaving(leaving)).toBe('played');
+    leaving.abort();
+
+    await vi.waitFor(() => expect(moves).toEqual(['played']));
   });
 });
 
@@ -116,7 +119,10 @@ describe('the rapid ratings of players on Lichess', () => {
     const leaving = new AbortController();
 
     lichessPlayers.rate({...asked(leaving, silence.request), names: ['iris_moreau']});
+    const moves = await silence.asksToMove();
 
-    expect(await silence.moveAfterLeaving(leaving)).toBe('played');
+    leaving.abort();
+
+    await vi.waitFor(() => expect(moves).toEqual(['played']));
   });
 });
