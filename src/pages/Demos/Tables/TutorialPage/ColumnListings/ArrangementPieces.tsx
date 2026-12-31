@@ -7,7 +7,6 @@ import arrangementsSource from '@components/DragSortableTable/model/arrangements
 import marketReadsSource from '@components/market/marketReads.ts?sample';
 
 const livePart = tableParts.overviewOf('the-live-table-and-the-store').ordinal;
-const sortMenuPart = tableTutorials.ordinalOf('menu');
 
 export const ArrangementPieces: FC = () => <>
   <li className="piece muted-rule-above">
@@ -22,9 +21,9 @@ export const ArrangementPieces: FC = () => <>
     ]}/></code></pre>
     <PieceNote when="The types never run. columnMoved runs each time a column changes places.">The arrangement, and
       the action that changes it. The arrangement is the names of the columns and of the rows, each in the trader’s
-      order. It holds no numbers. Its sort comes in part {sortMenuPart}. The action says which column moved and the
-      place it moved to, and <code className="monospaced">action</code> makes the function that builds it, as in
-      part {livePart}.</PieceNote>
+      order. It holds no numbers. Its sort comes in part {tableTutorials.ordinalOf('menu')}. The action says which
+      column moved and the place it moved to, and <code className="monospaced">action</code> makes the function that
+      builds it, as in part {livePart}.</PieceNote>
   </li>
   <li className="piece muted-rule-above">
     <pre className="snippet listing"><code><InkedLines label="TS" lines={[

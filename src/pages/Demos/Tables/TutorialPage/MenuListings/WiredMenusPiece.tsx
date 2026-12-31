@@ -5,8 +5,6 @@ import {PieceNote} from '@pages/Demos/tutorial/AnnotatedListing';
 import {tableTutorials} from '../../partPages';
 import frameMenusSource from '../../frame/vanilla/tableBehavior/sortMenus.ts?sample';
 
-const rowPart = tableTutorials.ordinalOf('row');
-
 export const WiredMenusPiece: FC = () => <li className="piece muted-rule-above">
   <pre className="snippet listing"><code><InkedLines label="TS" lines={[
     ...carve.unit(frameMenusSource, 'const choose = ('), lines.blank,
@@ -18,7 +16,8 @@ export const WiredMenusPiece: FC = () => <li className="piece muted-rule-above">
     'chooses.'}>Wires each menu. <code className="monospaced">wire</code> finds the header the menu is in and gives
     each of its three buttons a click listener. <code className="monospaced">choosing</code> reads the button’s
     value, turns it into a choice, and <code className="monospaced">choose</code> sends <code
-      className="monospaced">sorted</code> from the table element, a custom event like part {rowPart}’s <code
+      className="monospaced">sorted</code> from the table element, a custom event like
+    part {tableTutorials.ordinalOf('row')}’s <code
       className="monospaced">row-moved</code>, then records the choice in the table’s own store for the report. The
     header is also what the trader drags, so <code className="monospaced">keepsColumnStill</code> stops <code
       className="monospaced">pointerdown</code> on the menu and its button from reaching it. The menu needs no

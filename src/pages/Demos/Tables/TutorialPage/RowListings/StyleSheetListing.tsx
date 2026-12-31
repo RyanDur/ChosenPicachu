@@ -5,8 +5,6 @@ import {AnnotatedListing, PieceNote, listingHeadings} from '@pages/Demos/tutoria
 import {tableTutorials} from '../../partPages';
 import rowGripCss from '@components/DragSortableTable/RowHeader/RowGrip/RowGrip.css?sample';
 
-const columnPart = tableTutorials.ordinalOf('column');
-
 export const StyleSheetListing: FC = () => <AnnotatedListing heading={listingHeadings.styleSheet}>
   <li className="piece muted-rule-above">
     <pre className="snippet listing"><code><InkedLines label="CSS" lines={[
@@ -17,6 +15,6 @@ export const StyleSheetListing: FC = () => <AnnotatedListing heading={listingHea
       asks whether the main pointer is coarse, which is true of a finger. Then the grip is at least <code
       className="monospaced">--finger-reach</code> wide and tall, so a finger can land on it. The open and closed hand,
       and <code className="monospaced">touch-action: none</code>, come from <code
-      className="monospaced">grabbable</code>, the class from part {columnPart}.</PieceNote>
+      className="monospaced">grabbable</code>, the class from part {tableTutorials.ordinalOf('column')}.</PieceNote>
   </li>
 </AnnotatedListing>;

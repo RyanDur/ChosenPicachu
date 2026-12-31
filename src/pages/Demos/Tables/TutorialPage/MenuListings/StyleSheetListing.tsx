@@ -7,8 +7,6 @@ import columnHeaderCss from '@components/DragSortableTable/ColumnHeader.css?samp
 import menuCss from '@components/Menu/Menu.css?sample';
 import placementCss from '../../../../../styles/placement.css?sample';
 
-const resizePart = tableTutorials.ordinalOf('resize');
-
 export const StyleSheetListing: FC = () => <AnnotatedListing heading={listingHeadings.styleSheet}>
   <li className="piece muted-rule-above">
     <pre className="snippet listing"><code><InkedLines label="CSS" lines={[
@@ -17,7 +15,7 @@ export const StyleSheetListing: FC = () => <AnnotatedListing heading={listingHea
       ...carve.unit(columnHeaderCss, ".sortable [aria-sort='ascending'] .menu-toggle::before {"), lines.blank,
       ...carve.unit(columnHeaderCss, ".sortable [aria-sort='descending'] .menu-toggle::before {"), lines.blank,
       ...carve.elidedFrom(carve.unit(columnHeaderCss, '@media (pointer: coarse) {'), ':has(.resize-handle)',
-        `/* … beside the resize handle of part ${resizePart} */`),
+        `/* … beside the resize handle of part ${tableTutorials.ordinalOf('resize')} */`),
       lines.plain('}')
     ]}/></code></pre>
     <PieceNote when="The rules never change. The picture changes when aria-sort does.">The menu’s button, and its
