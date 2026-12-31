@@ -126,7 +126,7 @@ describe('signing in with Lichess', () => {
   });
 
   test('should end when the tab closes', async () => {
-    const {closes, visitsInNewTab} = await signIn.signsIn();
+    const {closes, visitsInNewTab} = await signIn.succeeds();
     closes();
 
     visitsInNewTab(Paths.games);
@@ -135,7 +135,7 @@ describe('signing in with Lichess', () => {
   });
 
   test('should outlast the tab when the player asks to be kept signed in', async () => {
-    const {closes, visitsInNewTab} = await signIn.signsIn(true);
+    const {closes, visitsInNewTab} = await signIn.succeeds(true);
     closes();
 
     visitsInNewTab(Paths.games);
@@ -195,7 +195,7 @@ describe('signing in with Lichess', () => {
   });
 
   test('should not tell a player who is signed in that Lichess could not sign them in', async () => {
-    const {closes, visitsAgain} = await signIn.signsIn();
+    const {closes, visitsAgain} = await signIn.succeeds();
     closes();
 
     visitsAgain(`${Paths.games}?code=again&state=used-before`);
@@ -582,7 +582,7 @@ describe('leaving the Games page before Lichess has answered', () => {
 
 describe('signing out of Lichess', () => {
   test('should say the sign-in is for this tab only', async () => {
-    await signIn.signsIn();
+    await signIn.succeeds();
 
     await signIn.opensAccount();
 
@@ -590,7 +590,7 @@ describe('signing out of Lichess', () => {
   });
 
   test('should say the sign-in is kept on this computer', async () => {
-    await signIn.signsIn(true);
+    await signIn.succeeds(true);
 
     await signIn.opensAccount();
 
@@ -599,7 +599,7 @@ describe('signing out of Lichess', () => {
 
   test('should offer to sign in again, where the keyboard already is', async () => {
     signIn.accessTaken();
-    await signIn.signsIn();
+    await signIn.succeeds();
     await signIn.opensAccount();
 
     await signIn.signsOut();
@@ -639,7 +639,7 @@ describe('signing out of Lichess', () => {
 
   test('should take this site’s access to the account away', async () => {
     const taken = signIn.accessTaken();
-    await signIn.signsIn();
+    await signIn.succeeds();
     await signIn.opensAccount();
 
     await signIn.signsOut();
@@ -649,7 +649,7 @@ describe('signing out of Lichess', () => {
 
   test('should sign out a player another tab kept on this computer too, and take their access away', async () => {
     const taken = signIn.accessTaken();
-    signIn.keptByAnotherTab(await signIn.signsIn(), 'Grace', 'lio_another');
+    signIn.keptByAnotherTab(await signIn.succeeds(), 'Grace', 'lio_another');
     await signIn.opensAccount();
 
     await signIn.signsOut();
@@ -660,7 +660,7 @@ describe('signing out of Lichess', () => {
 
   test('should take both accesses away from a player signed in twice', async () => {
     const taken = signIn.accessTaken();
-    signIn.keptByAnotherTab(await signIn.signsIn(), 'Ryan_D', 'lio_second');
+    signIn.keptByAnotherTab(await signIn.succeeds(), 'Ryan_D', 'lio_second');
     await signIn.opensAccount();
 
     await signIn.signsOut();
@@ -670,7 +670,7 @@ describe('signing out of Lichess', () => {
 
   test('should still be signed out on the next visit after signing out a player signed in twice', async () => {
     signIn.accessTaken();
-    const visit = await signIn.signsIn();
+    const visit = await signIn.succeeds();
     signIn.keptByAnotherTab(visit, 'Ryan_D', 'lio_second');
     await signIn.opensAccount();
     await signIn.signsOut();
@@ -683,7 +683,7 @@ describe('signing out of Lichess', () => {
 
   test('should still be signed out on the next visit', async () => {
     signIn.accessTaken();
-    const {closes, visitsAgain} = await signIn.signsIn(true);
+    const {closes, visitsAgain} = await signIn.succeeds(true);
     await signIn.opensAccount();
     await signIn.signsOut();
     closes();
@@ -695,7 +695,7 @@ describe('signing out of Lichess', () => {
 
   test('should sign out here even when Lichess does not answer', async () => {
     signIn.keepsAccess();
-    await signIn.signsIn();
+    await signIn.succeeds();
     await signIn.opensAccount();
 
     await signIn.signsOut();
@@ -716,7 +716,7 @@ describe('signing out of Lichess', () => {
 
   test('should still be signed out on the next visit after going on to Lichess to sign out there', async () => {
     signIn.accessTaken();
-    const {closes, visitsAgain, leftFor} = await signIn.signsIn(true);
+    const {closes, visitsAgain, leftFor} = await signIn.succeeds(true);
     await signIn.opensAccount();
     await signIn.signsOutOfBoth();
     await waitFor(() => expect(leftFor()).toEqual(['https://lichess.test/logout']));
@@ -729,7 +729,7 @@ describe('signing out of Lichess', () => {
 
   test('should go on to Lichess’s sign-out page, signed out here', async () => {
     const taken = signIn.accessTaken();
-    const {leftFor} = await signIn.signsIn();
+    const {leftFor} = await signIn.succeeds();
     await signIn.opensAccount();
 
     await signIn.signsOutOfBoth();
@@ -741,7 +741,7 @@ describe('signing out of Lichess', () => {
 
   test('should go on to Lichess even when it kept this site’s access', async () => {
     signIn.keepsAccess();
-    const {leftFor} = await signIn.signsIn();
+    const {leftFor} = await signIn.succeeds();
     await signIn.opensAccount();
 
     await signIn.signsOutOfBoth();
@@ -753,7 +753,7 @@ describe('signing out of Lichess', () => {
     test('should go on to Lichess after two seconds without an answer', async () => {
       signIn.leavesAccessUnanswered();
       const {time, passes} = playersTime.stepped();
-      const {leftFor} = await signIn.signsIn(false, time);
+      const {leftFor} = await signIn.succeeds(false, time);
       await signIn.opensAccount();
 
       await signIn.signsOutOfBoth();
@@ -767,7 +767,7 @@ describe('signing out of Lichess', () => {
     test('should go on to Lichess only once when it has answered', async () => {
       signIn.accessTaken();
       const {time, passes} = playersTime.stepped();
-      const {leftFor} = await signIn.signsIn(false, time);
+      const {leftFor} = await signIn.succeeds(false, time);
       await signIn.opensAccount();
 
       await signIn.signsOutOfBoth();

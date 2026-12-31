@@ -93,8 +93,8 @@ export const newGame = {
     within(await card()).queryByRole('button', {name: 'Challenge'}),
   clearsFriend: async (): Promise<void> => userEvent.clear(await friendField()),
   challenges: async (): Promise<void> => userEvent.click(await challengeButton()),
-  gameLinkIfAny: (): HTMLElement | null => screen.queryByRole('link', {name: 'Go to the game.'}),
-  gameLinkSaid: async (): Promise<HTMLElement> =>
+  boardLinkIfAny: (): HTMLElement | null => screen.queryByRole('link', {name: 'Go to the game.'}),
+  boardLinkSaid: async (): Promise<HTMLElement> =>
     within(within(await card()).getByRole('status')).findByRole('link', {name: 'Go to the game.'}),
   goesToBoard: async (): Promise<void> =>
     userEvent.click(await within(await card()).findByRole('link', {name: 'Go to the game.'})),

@@ -10,7 +10,7 @@ import {signIn} from '../../../seat/__test_support/signIn';
 const onePlayer = `${Paths.games}?games-players=1`;
 
 const signedIn = async () => {
-  const visit = await signIn.signsIn(true);
+  const visit = await signIn.succeeds(true);
   await newGame.forOnePlayer();
   return visit;
 };
@@ -113,7 +113,7 @@ describe('starting a game against the computer', () => {
 
   test('should ask Lichess for the side the browser draws when either will do', async () => {
     const asked = newGame.lichessStarts('Xe0KZgVJ');
-    const {browser, closes} = await signIn.signsIn(true);
+    const {browser, closes} = await signIn.succeeds(true);
     closes();
     const {draws, drawing} = signIn.drawsBlack();
     signIn.gamesAt(onePlayer, drawing, browser);
@@ -296,7 +296,7 @@ describe('starting a game against the computer', () => {
 
   test('should still be signed out on the next visit after Lichess ended the sign-in', async () => {
     newGame.lichessAnswers(401);
-    const {closes, visitsInNewTab} = await signIn.signsIn(true);
+    const {closes, visitsInNewTab} = await signIn.succeeds(true);
     await newGame.forOnePlayer();
     await newGame.starts();
     await newGame.signInToPlay();
@@ -309,7 +309,7 @@ describe('starting a game against the computer', () => {
 
   test('should keep the sign-in another tab makes while Lichess is answering', async () => {
     const {asked, refuses} = newGame.lichessHoldsItsAnswer();
-    const visit = await signIn.signsIn(true);
+    const visit = await signIn.succeeds(true);
     await newGame.forOnePlayer();
     await newGame.starts();
     await waitFor(() => expect(asked).toHaveLength(1));

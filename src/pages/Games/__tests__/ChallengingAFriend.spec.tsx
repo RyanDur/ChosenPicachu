@@ -15,7 +15,7 @@ import {keptGames} from '../Chess/keptGames';
 const lichess = environment.lichessDomain;
 
 const signedInAt = async (address: string): Promise<void> => {
-  const {closes, visitsAgain} = await signIn.signsIn(true);
+  const {closes, visitsAgain} = await signIn.succeeds(true);
   closes();
   visitsAgain(address);
 };
@@ -24,7 +24,7 @@ const signedInWhileFollowing = async (friend: string, ...others: readonly string
   followedPlayers.areAt([friend, ...others].map(name => followedPlayers.someone(name)));
   followedPlayers.areAround({});
   followedPlayers.playedAt({});
-  await signIn.signsIn(true);
+  await signIn.succeeds(true);
   await friends.opens('Friends');
   await friends.row(friend);
   await friends.opens('Games');
@@ -32,7 +32,7 @@ const signedInWhileFollowing = async (friend: string, ...others: readonly string
 
 const isWaitingFor = async (friend = 'iris_mori') => {
   const answer = lichessChallenge.answersAt(lichess);
-  const visit = await signIn.signsIn(true);
+  const visit = await signIn.succeeds(true);
   await newGame.forFriend(friend);
   await newGame.challenges();
   const body = await answer();
@@ -53,7 +53,7 @@ describe('a game for two players', () => {
   });
 
   test('should challenge the friend a signed-in player names, and start no game at this screen', async () => {
-    await signIn.signsIn(true);
+    await signIn.succeeds(true);
 
     await newGame.forFriend('iris_mori');
 
@@ -62,7 +62,7 @@ describe('a game for two players', () => {
   });
 
   test('should start a game at this screen again once the friend’s name is cleared', async () => {
-    await signIn.signsIn(true);
+    await signIn.succeeds(true);
     await newGame.forFriend('iris_mori');
 
     await newGame.clearsFriend();
@@ -72,7 +72,7 @@ describe('a game for two players', () => {
   });
 
   test('should leave the friend’s field closed for a game against Lichess’s computer', async () => {
-    await signIn.signsIn(true);
+    await signIn.succeeds(true);
 
     await newGame.forOnePlayer();
     await newGame.forFriend('iris_mori');
@@ -102,7 +102,7 @@ describe('a game for two players', () => {
   });
 
   test('should not tell a signed-in player to sign in', async () => {
-    await signIn.signsIn(true);
+    await signIn.succeeds(true);
 
     expect(await newGame.friendField()).toHaveAccessibleDescription('');
   });
@@ -129,7 +129,7 @@ describe('choosing a game against a friend', () => {
   });
 
   test('should keep the friend in the address', async () => {
-    await signIn.signsIn(true);
+    await signIn.succeeds(true);
 
     await newGame.forFriend('iris_mori');
 
@@ -168,7 +168,7 @@ describe('choosing a game against a friend', () => {
 
 describe('a friend’s name still being typed', () => {
   test('should stay out of the address until the player stops typing', async () => {
-    await signIn.signsIn(true, playersTime.stepped().time);
+    await signIn.succeeds(true, playersTime.stepped().time);
 
     await newGame.forFriend('iris_mori');
 
@@ -176,7 +176,7 @@ describe('a friend’s name still being typed', () => {
   });
 
   test('should be in the address as soon as the player leaves the field', async () => {
-    await signIn.signsIn(true, playersTime.stepped().time);
+    await signIn.succeeds(true, playersTime.stepped().time);
     await newGame.forFriend('iris_mori');
 
     await newGame.leavesFriendField();
@@ -186,7 +186,7 @@ describe('a friend’s name still being typed', () => {
 
   test('should be dropped when the player goes back', async () => {
     const {time, passes} = playersTime.stepped();
-    const {browser, closes} = await signIn.signsIn(true);
+    const {browser, closes} = await signIn.succeeds(true);
     closes();
     signIn.gamesAfter(Paths.games, `${Paths.games}?games-level=5`, browser, time);
     await newGame.forFriend('iris_mori');
@@ -201,7 +201,7 @@ describe('a friend’s name still being typed', () => {
 
 describe('challenging a friend from the New game card', () => {
   test('should start a game at this screen when the name is only spaces', async () => {
-    await signIn.signsIn(true);
+    await signIn.succeeds(true);
 
     await newGame.forFriend('   ');
 
@@ -209,13 +209,13 @@ describe('challenging a friend from the New game card', () => {
   });
 
   test('should not ask for a name in the friend’s field while it is empty', async () => {
-    await signIn.signsIn(true);
+    await signIn.succeeds(true);
 
     expect(await newGame.friendField()).not.toBeRequired();
   });
 
   test('should ask for a name in the friend’s field once a friend is named', async () => {
-    await signIn.signsIn(true);
+    await signIn.succeeds(true);
 
     await newGame.forFriend('iris_mori');
 
@@ -224,7 +224,7 @@ describe('challenging a friend from the New game card', () => {
 
   test('should not send a challenge to the player’s own name', async () => {
     const asked = lichessChallenge.refusedAt(lichess, 429);
-    await signIn.signsIn(true);
+    await signIn.succeeds(true);
     await newGame.forFriend('ryan_d');
 
     await newGame.challenges();
@@ -235,7 +235,7 @@ describe('challenging a friend from the New game card', () => {
 
   test('should not send a challenge to a name Lichess uses for its open challenges', async () => {
     const asked = lichessChallenge.refusedAt(lichess, 429);
-    await signIn.signsIn(true);
+    await signIn.succeeds(true);
     await newGame.forFriend('Open');
 
     await newGame.challenges();
@@ -245,7 +245,7 @@ describe('challenging a friend from the New game card', () => {
   });
 
   test('should not send a challenge to a name no Lichess player can have', async () => {
-    await signIn.signsIn(true);
+    await signIn.succeeds(true);
     await newGame.forFriend('..');
 
     await newGame.challenges();
@@ -265,7 +265,7 @@ describe('challenging a friend from the New game card', () => {
 
   test('should ask Lichess for the friend, color and clock chosen', async () => {
     const asked = lichessChallenge.refusedAt(lichess, 429);
-    await signIn.signsIn(true);
+    await signIn.succeeds(true);
     await newGame.forFriend(' iris_mori ');
     await newGame.playing('black');
 
@@ -280,7 +280,7 @@ describe('challenging a friend from the New game card', () => {
 
   test('should ask Lichess for the side the browser draws when either will do', async () => {
     const asked = lichessChallenge.refusedAt(lichess, 429);
-    const {browser, closes} = await signIn.signsIn(true);
+    const {browser, closes} = await signIn.succeeds(true);
     closes();
     const {draws, drawing} = signIn.drawsBlack();
     signIn.gamesAt(Paths.games, drawing, browser);
@@ -312,7 +312,7 @@ describe('challenging a friend from the New game card', () => {
 
   test('should mark Challenge unavailable, with the focus still on it, until Lichess answers', async () => {
     const answer = lichessChallenge.answersAt(lichess);
-    await signIn.signsIn(true);
+    await signIn.succeeds(true);
     await newGame.forFriend('iris_mori');
 
     await newGame.challenges();
@@ -324,7 +324,7 @@ describe('challenging a friend from the New game card', () => {
 
   test('should keep to the friend it is asking for until Lichess answers', async () => {
     const answer = lichessChallenge.answersAt(lichess);
-    await signIn.signsIn(true);
+    await signIn.succeeds(true);
     await newGame.forFriend('iris_mori');
     await newGame.challenges();
     const body = await answer();
@@ -340,7 +340,7 @@ describe('challenging a friend from the New game card', () => {
     followedPlayers.areRefused(500);
     lichessChallenge.refusedAt(lichess, 400);
     lichessChallenge.findsNoPlayerAt(lichess);
-    await signIn.signsIn(true);
+    await signIn.succeeds(true);
     await newGame.forFriend('nobody_here');
 
     await newGame.challenges();
@@ -399,7 +399,7 @@ describe('challenging a friend from the New game card', () => {
     const {next} = followedPlayers.areHeld();
     lichessChallenge.refusedAt(lichess, 400);
     lichessChallenge.findsNoPlayerAt(lichess);
-    await signIn.signsIn(true);
+    await signIn.succeeds(true);
     await newGame.forFriend('nobody_here');
     await newGame.challenges();
 
@@ -412,7 +412,7 @@ describe('challenging a friend from the New game card', () => {
     followedPlayers.areCutShort([followedPlayers.someone('iris_mori', 1498)]);
     lichessChallenge.refusedAt(lichess, 400);
     lichessChallenge.findsNoPlayerAt(lichess);
-    await signIn.signsIn(true);
+    await signIn.succeeds(true);
     await newGame.goesToFriendField();
     await waitFor(async () => expect(await newGame.suggested()).toEqual(['iris_mori']));
     await newGame.forFriend('nobody_here');
@@ -424,7 +424,7 @@ describe('challenging a friend from the New game card', () => {
 
   test('should tell the player when their sign-in has ended', async () => {
     lichessChallenge.refusedAt(lichess, 401);
-    await signIn.signsIn(true);
+    await signIn.succeeds(true);
     await newGame.forFriend('iris_mori');
 
     await newGame.challenges();
@@ -435,7 +435,7 @@ describe('challenging a friend from the New game card', () => {
 
   test('should move the focus to Sign in to play when the player’s sign-in has ended', async () => {
     lichessChallenge.refusedAt(lichess, 401);
-    await signIn.signsIn(true);
+    await signIn.succeeds(true);
     await newGame.forFriend('iris_mori');
 
     await newGame.challenges();
@@ -446,7 +446,7 @@ describe('challenging a friend from the New game card', () => {
 
 describe('the names in the player’s list, on the New game card', () => {
   test('should be asked for while a game for two players is chosen', async () => {
-    await signIn.signsIn(true);
+    await signIn.succeeds(true);
 
     await waitFor(async () => expect(await newGame.suggested()).toEqual(['iris_mori', 'tom_vale']));
   });
@@ -463,7 +463,7 @@ describe('the names in the player’s list, on the New game card', () => {
 
   test('should be asked for once a visit', async () => {
     const {asked, next} = followedPlayers.areHeld();
-    await signIn.signsIn(true);
+    await signIn.succeeds(true);
     (await next()).lets(followedPlayers.linesOf([followedPlayers.someone('iris_mori', 1498)]));
     await waitFor(async () => expect(await newGame.suggested()).toEqual(['iris_mori']));
     await newGame.forOnePlayer();
@@ -475,7 +475,7 @@ describe('the names in the player’s list, on the New game card', () => {
 
   test('should be asked for again when the player leaves the Friends tab mid-request', async () => {
     const {next} = followedPlayers.areHeld();
-    await signIn.signsIn(true);
+    await signIn.succeeds(true);
     await friends.opens('Friends');
     const dropped = await next(2);
 
@@ -490,7 +490,7 @@ describe('the names in the player’s list, on the New game card', () => {
     const {next} = followedPlayers.areHeld();
     followedPlayers.areAround({});
     followedPlayers.playedAt({});
-    await signIn.signsIn(true);
+    await signIn.succeeds(true);
     (await next()).lets(new Response(null, {status: 500}));
 
     await friends.opens('Friends');
@@ -586,13 +586,13 @@ describe('a challenge that waits for a friend', () => {
 
     body.sends({done: 'accepted'});
 
-    expect(await newGame.gameLinkSaid()).toBeVisible();
+    expect(await newGame.boardLinkSaid()).toBeVisible();
   });
 
   test('should offer no game while it waits', async () => {
     await isWaitingFor();
 
-    expect(newGame.gameLinkIfAny()).not.toBeInTheDocument();
+    expect(newGame.boardLinkIfAny()).not.toBeInTheDocument();
   });
 
   test('should still wait after a look at the Friends tab', async () => {
@@ -638,7 +638,7 @@ describe('a challenge that waits for a friend', () => {
 
   test('should let the challenge go when the address goes back to no friend', async () => {
     const answer = lichessChallenge.answersAt(lichess);
-    const {browser, closes} = await signIn.signsIn(true);
+    const {browser, closes} = await signIn.succeeds(true);
     closes();
     signIn.gamesAfter(Paths.games, `${Paths.games}?games-friend=iris_mori`, browser);
     await newGame.challenges();
@@ -692,7 +692,7 @@ describe('a challenge that waits for a friend', () => {
     await newGame.clearsFriend();
 
     expect(await newGame.startHere()).toBeVisible();
-    expect(newGame.gameLinkIfAny()).not.toBeInTheDocument();
+    expect(newGame.boardLinkIfAny()).not.toBeInTheDocument();
   });
 
   test('should say nothing to another player who takes the seat', async () => {
@@ -717,7 +717,7 @@ describe('a challenge that waits for a friend', () => {
 
   test('should be let go when the player opens a board', async () => {
     const answer = lichessChallenge.answersAt(lichess);
-    const {page, closes, visitsAgain} = await signIn.signsIn(true);
+    const {page, closes, visitsAgain} = await signIn.succeeds(true);
     keptGames.writeTo(page, {type: 'local', id: 'kept', lastPlayed: 1, moves: [{from: 'e2', to: 'e4'}]});
     closes();
     visitsAgain(Paths.games);
