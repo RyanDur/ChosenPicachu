@@ -1,11 +1,7 @@
-import {FC, useEffect, useEffectEvent} from 'react';
-import {useNavigate} from 'react-router';
-import {has, not} from '@ryandur/sand';
+import {FC} from 'react';
+import {not} from '@ryandur/sand';
 import {classes} from '@components';
-import {usePlayer} from '@components/lichess';
-import {Paths} from '@navigation';
-import {useCarriedAddress} from '@navigation/searchParams';
-import {KeptGamesProvider, useKeptGames} from '../keptGames';
+import {KeptGamesProvider} from '../keptGames';
 import {ChessGameProvider, useGameKind} from '../game';
 import {FollowedGameProvider, useFollowedGame} from '../game/followedGame';
 import {ChessDashboard} from './ChessDashboard';
@@ -13,7 +9,9 @@ import {ChessGame} from '../ChessGame';
 import {MovesCardFold} from './MovesCardFold';
 import {chessPlaces, useBoardId, useMovesCard} from '../chessAddress';
 import {StartProvider} from '../computerGameStart';
+import {useBoardPresence} from './useBoardPresence';
 import {useNewGameId} from './useNewGameId';
+import {useSignOutDeparture} from './useSignOutDeparture';
 import {ChallengeArrival, ChallengeInboxProvider} from '../waitingChallenges';
 import './ChessClub.css';
 
@@ -21,19 +19,11 @@ const ChessRoom: FC = () => {
   const asked = useBoardId();
   const newGameId = useNewGameId();
   const id = asked === chessPlaces.newGame ? newGameId : asked;
-  const {isKept, isYours} = useKeptGames();
-  const {isOnLichess, position, refused} = useFollowedGame();
+  const opens = useBoardPresence();
+  const {isOnLichess} = useFollowedGame();
   const {title} = useGameKind(asked);
-  const {onSignedOut} = usePlayer();
-  const navigate = useNavigate();
-  const plainDashboard = useCarriedAddress().without(chessPlaces.gameNames).toward(Paths.games).address;
   const {shown} = useMovesCard();
-  const leavesYourGame = useEffectEvent(() => {
-    if (isYours(asked)) void navigate(plainDashboard, {replace: true});
-  });
-  useEffect(() => onSignedOut(() => leavesYourGame()), [onSignedOut]);
-  const isThere = not(isOnLichess && has(refused));
-  const opens = asked === chessPlaces.newGame || has(position) || isKept(asked) && isThere;
+  useSignOutDeparture();
   return <article className={classes.of('chess-club club-grounded', not(shown) && 'moves-card-away')}
     aria-labelledby="chess-club-name">
     <header className="chess-club-head club-filled inverse-ink">
