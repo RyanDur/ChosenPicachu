@@ -60,7 +60,7 @@ const hasEnded = (played: Game): boolean => endingOf(played).map(() => true).orE
 const hasMove = (played: Game): boolean => arbiter.hasMove(playedMoves.standing(played.moves));
 
 const still = (played: Game): StillBoard => ({
-  position: {placed: playedMoves.placement(played.moves), turn: turn(played), movesPlayed: played.moves.length},
+  position: {placed: playedMoves.board(played.moves), turn: turn(played), movesPlayed: played.moves.length},
   ended: endingOf(played)
 });
 

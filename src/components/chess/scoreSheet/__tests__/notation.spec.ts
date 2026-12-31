@@ -70,9 +70,9 @@ describe('a move that a like piece could also make', () => {
   });
 
   test('should name the file before the x when it takes', () => {
-    const placementWithPawnToTake: Board = new Map([...onOneRank, ['d1', {side: 'black', kind: 'pawn'}]]);
+    const boardWithPawnToTake: Board = new Map([...onOneRank, ['d1', {side: 'black', kind: 'pawn'}]]);
 
-    expect(scoreSheet.written(placementWithPawnToTake, {from: 'a1', to: 'd1'}).notation).toBe('Raxd1');
+    expect(scoreSheet.written(boardWithPawnToTake, {from: 'a1', to: 'd1'}).notation).toBe('Raxd1');
   });
 
   test('should say in words which square the piece came from', () => {

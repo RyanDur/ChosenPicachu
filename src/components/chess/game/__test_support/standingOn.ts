@@ -1,7 +1,7 @@
 import {placement} from '../../rules';
 import {Square} from '../../squares';
 import {Game} from '../game';
-import {placementOf} from './placementOf';
+import {boardOf} from './boardOf';
 
 export const standingOn = (played: Game, square: Square): string =>
-  placement.on(placementOf(played), square).named();
+  placement.on(boardOf(played), square).named();

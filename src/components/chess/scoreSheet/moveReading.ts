@@ -25,7 +25,7 @@ const kindTaken = (placed: Board, move: Move): Maybe<Kind> =>
     .or(() => placement.takenEnPassant(placed, move).mBind(square => placement.pieceOn(placed, square)))
     .map(({kind}) => kind);
 
-const oneStepPlacement = (placed: Board, move: Move): Board => placement.takenEnPassant(placed, move)
+const oneStepBoard = (placed: Board, move: Move): Board => placement.takenEnPassant(placed, move)
   .map(passed => placement.moved(placed, {from: passed, to: move.to}))
   .orElse(placed);
 
@@ -54,7 +54,7 @@ const originMark = (placed: Board, piece: Piece, move: Move, others: readonly Sq
   piece.kind === 'pawn' ? pawnsFile(placed, move) : disambiguation(move.from, others);
 
 const of = (placed: Board, piece: Piece, move: Move): MoveReading => {
-  const others = likePiecesFor(oneStepPlacement(placed, move), piece, move);
+  const others = likePiecesFor(oneStepBoard(placed, move), piece, move);
   const taken = kindTaken(placed, move);
   const enPassant = placement.takesEnPassant(placed, move);
   return {

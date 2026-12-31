@@ -55,10 +55,10 @@ describe('a pawn’s move to the last row', () => {
   });
 
   test('should name what it became before the check it gives', () => {
-    const placementWithKing: Board =
+    const boardWithKing: Board =
       new Map([['b7', {side: 'white', kind: 'pawn'}], ['e8', {side: 'black', kind: 'king'}]]);
 
-    expect(scoreSheet.written(placementWithKing, {from: 'b7', to: 'b8', becomes: 'queen'}))
+    expect(scoreSheet.written(boardWithKing, {from: 'b7', to: 'b8', becomes: 'queen'}))
       .toEqual({
         notation: 'b8=Q+',
         words: 'pawn to b8, becoming a queen, check',

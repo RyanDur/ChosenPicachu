@@ -28,12 +28,12 @@ const moveSaid = (before: Board, move: Move, voice: Voice): Maybe<string> => pla
     `${voice.mover(piece)}, ${move.from} to ${move.to}`, takingSaid(before, move), becomingSaid(move)
   ].join('')));
 
-const pieceSaid = ({moves}: Game, square: Square): string => placement.pieceOn(playedMoves.placement(moves), square)
+const pieceSaid = ({moves}: Game, square: Square): string => placement.pieceOn(playedMoves.board(moves), square)
   .map(({side, kind}) => `${pieces.sideNamed(side)} ${kind}, ${square}`)
   .orElse(square);
 
 const moveHeard = (played: Game, voice: Voice): string => playedMoves.last(played.moves)
-  .mBind(move => moveSaid(playedMoves.placementBeforeLast(played.moves), move, voice))
+  .mBind(move => moveSaid(playedMoves.boardBeforeLast(played.moves), move, voice))
   .map(saidMove => `${saidMove}. ${voice.standing}`)
   .orElse(voice.standing);
 

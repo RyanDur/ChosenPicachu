@@ -1,5 +1,5 @@
 import {squares} from '../../squares';
-import {placementOf} from '../__test_support/placementOf';
+import {boardOf} from '../__test_support/boardOf';
 import {pressedIn} from '../__test_support/pressedIn';
 import {game} from '../game';
 import {gameChange} from '../gameChange';
@@ -32,7 +32,7 @@ describe('resigning', () => {
   });
 
   test('should leave the pieces where they stood', () => {
-    expect(placementOf(blackResigned)).toEqual(placementOf(whitePawnOut));
+    expect(boardOf(blackResigned)).toEqual(boardOf(whitePawnOut));
   });
 
   test('should let go of a picked piece', () => {
