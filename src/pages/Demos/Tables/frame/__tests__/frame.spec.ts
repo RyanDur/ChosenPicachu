@@ -42,6 +42,7 @@ describe('the frame table', () => {
   it('a new press empties the last move’s report', async () => {
     vanillaFrame.stand();
     await vanillaFrame.moveColumnByKey('trades', '{ArrowRight}');
+    expect(vanillaFrame.moveReport()).toHaveTextContent('trades moved to column 3 of 7');
 
     await vanillaFrame.pressHeader('buys');
 
@@ -93,6 +94,7 @@ describe('the frame table', () => {
     vanillaFrame.stand();
 
     await vanillaFrame.choose('buys', 'ascending');
+    expect(vanillaFrame.header('buys')).toHaveAttribute('aria-sort', 'ascending');
     await vanillaFrame.choose('buys', 'reset');
 
     expect(vanillaFrame.lookbackNames()).toEqual(['this minute', 'last 5 minutes', 'last 15 minutes', 'this hour', 'session']);
@@ -113,6 +115,7 @@ describe('the frame table', () => {
     vanillaFrame.stand();
 
     await vanillaFrame.choose('buys', 'ascending');
+    expect(vanillaFrame.header('buys')).toHaveAttribute('aria-sort', 'ascending');
     await vanillaFrame.choose('trades', 'descending');
 
     expect(vanillaFrame.header('buys')).not.toHaveAttribute('aria-sort');

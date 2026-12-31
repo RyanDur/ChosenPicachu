@@ -131,6 +131,7 @@ describe('the table part 6 builds', () => {
       standInFeed.broadcast(feed, [feedFrames.trade(50002, now)]);
       await waitFor(() => expect(aggregations.spokenIn('this minute', 'trades')).toMatch(/^1/));
       await aggregations.sort('trades', 'descending');
+      expect(aggregations.header('trades')).toHaveAttribute('aria-sort', 'descending');
 
       await demosPage.followFirst('Move a column');
       await aggregations.arrived();

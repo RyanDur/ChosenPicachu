@@ -73,7 +73,7 @@ export const aggregations = {
   findExhibitTitle: (name: string): Promise<HTMLElement> =>
     screen.findByRole('heading', {name}, tabMountPatience),
   card,
-  shown: (): HTMLElement | null => screen.queryByRole('region', {name: /^(live aggregations|the still table)$/}),
+  shown: (): HTMLElement | null => screen.queryByRole('region', {name: /^(live aggregations|the live table|the still table)$/}),
   header: (measure: string): HTMLElement => within(card()).getByRole('columnheader', {name: new RegExp(`^${measure}`)}),
   rows: (): HTMLElement[] => within(card()).getAllByRole('row'),
   row: rowOf,

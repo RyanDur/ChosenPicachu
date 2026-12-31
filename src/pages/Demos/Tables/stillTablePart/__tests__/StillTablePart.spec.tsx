@@ -96,6 +96,7 @@ describe('the columns’ widths', () => {
 
   test('should show, dealt by the style sheet, the site’s own CSS', async () => {
     render(<TestApp at={stillTablePage}/>);
+    expect(notesOpening(await cssListing())).toContain('This is not the site’s code');
 
     await columnWidthsChoice.choose('dealt by the style sheet');
 

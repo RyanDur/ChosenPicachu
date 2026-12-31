@@ -13,7 +13,7 @@ type Headers = {
 
 const tabsOpening = /^This tab is about how a feature gets built/;
 
-const featureWords = /\b(drag\w*|resiz\w*|sort\w*|widen\w*|move[sd]?|moving|order\w*)\b/i;
+const featureWords = /\b(drag\w*|resiz\w*|sort\w*|widen\w*|move[sd]?|moving|(re)?order\w*|(re)?arrang\w*)\b/i;
 
 const textsIn = (node: Node): Text[] => node instanceof Text ? [node] : [...node.childNodes].flatMap(textsIn);
 

@@ -84,6 +84,7 @@ describe('the table tutorials, each on its own page', () => {
     render(<TestApp cameFrom="/" at={demosAt('tables')}/>);
     await tablesTab.followPart('Order the rows by a measure');
     await tablesTab.place();
+    expect(tablesTab.scriptsShown()).not.toHaveLength(0);
 
     await appAddress.back();
 
@@ -96,6 +97,7 @@ describe('the table tutorials, each on its own page', () => {
     render(<TestApp cameFrom="/" at={demosAt('tables')}/>);
     await tablesTab.followPart('Order the rows by a measure');
     await tablesTab.place();
+    expect(tablesTab.scriptsShown()).not.toHaveLength(0);
     await appAddress.back();
     await waitFor(() => expect(tablesTab.scriptsShown()).toHaveLength(0));
 

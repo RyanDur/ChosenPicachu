@@ -37,7 +37,7 @@ export const stillTable = {
     }
   },
   tabOn: async (): Promise<void> => userEvent.tab(),
-  cellsWithFocus: (): HTMLElement[] => within(table()).getAllByRole('cell').filter(cell => cell.matches(':focus')),
+  holdsFocus: (): boolean => stillTable.section().contains(document.activeElement),
   numberAt: (lookback: string, measure: string): string => maybe(cellAt(lookback, measure)).map(textOf).orElse(''),
   numbersOf: (lookback: string): string[] => cellsOf(lookback).slice(1).map(textOf),
   controls: (): HTMLElement[] => within(table()).queryAllByRole('button')

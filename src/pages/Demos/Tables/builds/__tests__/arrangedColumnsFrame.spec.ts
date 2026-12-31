@@ -148,8 +148,8 @@ describe('what the arranged columns frame tells its page', () => {
 
     await vanillaFrame.moveColumnByKey('trades', '{ArrowRight}');
 
-    await waitFor(() => expect(landings).toContain('buys,trades,sells,volume,vwap'));
-    expect(landings).not.toContain('trades,buys,sells,volume,vwap');
+    expect(vanillaFrame.columnOrder()).toEqual(['lookback', 'buys', 'trades', 'sells', 'volume', 'vwap', 'change']);
+    await waitFor(() => expect(landings).toEqual(['buys,trades,sells,volume,vwap']));
   });
 
   test('should be no landing for an arrow key pressed on a column being held', async () => {
@@ -161,8 +161,8 @@ describe('what the arranged columns frame tells its page', () => {
 
     await vanillaFrame.moveColumnByKey('trades', '{ArrowRight}');
 
-    await waitFor(() => expect(landings).toContain('buys,trades,sells,volume,vwap'));
-    expect(landings).not.toContain('trades,buys,sells,volume,vwap');
+    expect(vanillaFrame.columnOrder()).toEqual(['lookback', 'buys', 'trades', 'sells', 'volume', 'vwap', 'change']);
+    await waitFor(() => expect(landings).toEqual(['buys,trades,sells,volume,vwap']));
   });
 
   test('should be no landing for an arrow key pressed on another column while one is held', async () => {
@@ -174,7 +174,7 @@ describe('what the arranged columns frame tells its page', () => {
 
     await vanillaFrame.moveColumnByKey('trades', '{ArrowRight}');
 
-    await waitFor(() => expect(landings).toContain('buys,trades,sells,volume,vwap'));
-    expect(landings).not.toContain('trades,buys,sells,volume,vwap');
+    expect(vanillaFrame.columnOrder()).toEqual(['lookback', 'buys', 'trades', 'sells', 'volume', 'vwap', 'change']);
+    await waitFor(() => expect(landings).toEqual(['buys,trades,sells,volume,vwap']));
   });
 });
