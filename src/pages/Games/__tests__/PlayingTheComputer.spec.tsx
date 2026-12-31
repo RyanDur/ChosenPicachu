@@ -379,7 +379,16 @@ describe('a move Lichess does not take', () => {
     expect(chessGame.saidIfAny(notAnswered)).toBeNull();
   });
 
-  test('should stay where it is, and let the next move go out, when the board has already shown it played', async () => {
+  test('should stay where it is when the board has already shown it played', async () => {
+    const {sending, passes} = await opensOnMoveShownPlayed();
+
+    await sending.goesSilent();
+    await passes(1);
+
+    expect(await chessBoard.nameOf('e4')).toBe('e4, white pawn');
+  });
+
+  test('should let the next move go out when the board has already shown it played', async () => {
     const {sending, passes} = await opensOnMoveShownPlayed();
     await sending.goesSilent();
     await passes(1);
@@ -387,7 +396,6 @@ describe('a move Lichess does not take', () => {
     await chessBoard.pressInTurn('d2', 'd4');
 
     await waitFor(() => expect(sending.sent).toEqual(['e2e4', 'd2d4']));
-    expect(await chessBoard.nameOf('e4')).toBe('e4, white pawn');
   });
 });
 
