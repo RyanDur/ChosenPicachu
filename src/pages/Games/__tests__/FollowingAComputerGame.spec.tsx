@@ -417,7 +417,7 @@ describe('the address of a game this browser does not keep', () => {
     await streams.live();
 
     await passes(20 * millisecondsInSecond - 1);
-    expect(await unopenedGameNote.announcesIfAny(noGameAnswer)).toBeNull();
+    expect(await unopenedGameNote.saysIfAny(noGameAnswer)).toBeNull();
     await passes(1);
 
     expect(await unopenedGameNote.announces(noGameAnswer)).toBeVisible();
@@ -546,7 +546,7 @@ describe('the address of a game this browser does not keep', () => {
 
     await chessDashboard.boardsHeading();
     expect(signIn.address()).toBe(Paths.games);
-    expect(await unopenedGameNote.announcesIfAny(signInFirst)).toBeNull();
+    expect(await unopenedGameNote.saysIfAny(signInFirst)).toBeNull();
   });
 
   test('should say the sign-in has ended, and whose game it is, when Lichess refuses it', async () => {
