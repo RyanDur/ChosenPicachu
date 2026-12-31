@@ -12,6 +12,7 @@ import {chessDashboard} from '../Chess/ChessClub/ChessDashboard/__test_support/c
 import {removalQuestion} from '../Chess/boards/KeptBoards/RemovalQuestion/__test_support/removalQuestion';
 import {signIn} from '../Chess/seat/__test_support/signIn';
 import {KeptGame, keptGames} from '../Chess/keptGames';
+import {boardStanding} from '../Chess/boards/KeptBoards/__test_support/boardStanding';
 
 const asWhite: KeptGame = {
   type: 'online', opponent: {type: 'computer', level: 3}, side: 'white', id: 'Xe0KZgVJ', lastPlayed: 1, owner: 'Ryan_D',
@@ -87,37 +88,37 @@ describe('a kept game against the computer', () => {
   test('should say it is the player’s move', async () => {
     opensDashboardWith(asWhite);
 
-    expect(await chessDashboard.says('Your move')).toBeVisible();
+    expect(await boardStanding.saysOnFirst('Your move')).toBeVisible();
   });
 
   test('should say it is the computer’s move', async () => {
     opensDashboardWith({...asWhite, side: 'black'});
 
-    expect(await chessDashboard.says('Computer to move')).toBeVisible();
+    expect(await boardStanding.saysOnFirst('Computer to move')).toBeVisible();
   });
 
   test('should say how it ended', async () => {
     opensDashboardWith({...asWhite, ending: {type: 'resigned', side: 'white'}});
 
-    expect(await chessDashboard.says('You resigned. The computer wins.')).toBeVisible();
+    expect(await boardStanding.saysOnFirst('You resigned. The computer wins.')).toBeVisible();
   });
 
   test('should say who won when its last move gave checkmate and no ending was kept', async () => {
     opensDashboardWith(matedWithNoEndingKept);
 
-    expect(await chessDashboard.says('Checkmate. The computer wins.')).toBeVisible();
+    expect(await boardStanding.saysOnFirst('Checkmate. The computer wins.')).toBeVisible();
   });
 
   test('should be a draw when its last move left no move and no ending was kept', async () => {
     opensDashboardWith(stalematedWithNoEndingKept);
 
-    expect(await chessDashboard.says('Stalemate. The game is a draw.')).toBeVisible();
+    expect(await boardStanding.saysOnFirst('Stalemate. The game is a draw.')).toBeVisible();
   });
 
   test('should say whose move it is when only this site’s rules would end it', async () => {
     opensDashboardWith(samePositionFiveTimes);
 
-    expect(await chessDashboard.says('Your move')).toBeVisible();
+    expect(await boardStanding.saysOnFirst('Your move')).toBeVisible();
   });
 
   test('should come after the games still going when it ended in checkmate and no ending was kept', async () => {
