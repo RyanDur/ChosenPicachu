@@ -6,7 +6,7 @@ import {accordionParts} from '@pages/Demos/Accordions/partPages';
 import {PartLink} from './partLinks';
 import {zIndexParts} from './partPages';
 
-const popoverPart = zIndexParts.overviewOf('why-the-popover-wins').ordinal;
+const popoverPart = zIndexParts.ordinalOf('why-the-popover-wins');
 
 export const ZIndexIntroduction: FC = () =>
   <section className="tab-introduction">

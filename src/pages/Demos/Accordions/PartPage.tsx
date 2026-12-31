@@ -1,11 +1,8 @@
 import {FC, ReactNode} from 'react';
 import {PartSection, PartBody, CurrentPartContext, PartOpening} from '@pages/Demos/part';
 import {PartFoot} from '@pages/Demos/part/PartFoot';
-import {Neighbor, neighbors} from '@pages/Demos/part/neighbors';
-import {placeAddress} from '@navigation/searchParams';
-import {demoTab, Tabs} from '@pages/Demos/tab';
 import {useShownPart} from './useShownPart';
-import {AccordionPart, accordionParts, BookPart} from './partPages';
+import {AccordionPart, accordionParts} from './partPages';
 import {MaxHeightGuessIntroduction, MaxHeightGuessPart} from './maxHeightGuessPart';
 import {MeasuredHeightIntroduction, MeasuredHeightPart} from './measuredHeightPart';
 import {PlatformIntroduction, PlatformPart} from './platformPart';
@@ -48,14 +45,8 @@ const partContents: Record<AccordionPart, PartContents> = {
 };
 
 export const PartPage: FC = () => useShownPart().whenShown(part => {
-  const asNeighbor = (neighbor: BookPart): Neighbor =>
-    ({type: 'part', title: accordionParts.numbered(neighbor), address: placeAddress.of(accordionParts.placeOf(neighbor))});
-  const {name, ordinal} = accordionParts.overviewOf(part);
-  const before = neighbors.before(Tabs.accordions, accordionParts.previousOf(part).map(asNeighbor));
-  const after = neighbors.after(Tabs.accordions, accordionParts.nextOf(part).map(asNeighbor));
-  const place = `${demoTab.names[Tabs.accordions]} · part ${ordinal} of ${accordionParts.count}`;
   const {introduction, exhibitAndPassages, offersFoldDials} = partContents[part];
-  return <CurrentPartContext value={{heading: name, headingId: `${part}-heading`, place, previous: before, next: after}}>
+  return <CurrentPartContext value={accordionParts.currentPart(part)}>
     <PartSection>
       <PartBody>
         <PartOpening>{introduction}</PartOpening>

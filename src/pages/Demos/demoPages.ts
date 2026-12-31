@@ -30,9 +30,9 @@ const tabIn = (pathname: string): Maybe<Tabs> => segmentIn(pathname).mBind(demoT
 
 const shownAt = (pathname: string): Maybe<Demo> => tabIn(pathname).mBind(tab => matchTab(tab, {
   [Tabs.accordions]: (): Maybe<Demo> => accordionParts.shownAt(pathname).map(part =>
-    demoWithin(Tabs.accordions, accordionParts.overviewOf(part).name, partListings[Tabs.accordions][part])),
+    demoWithin(Tabs.accordions, accordionParts.nameOf(part), partListings[Tabs.accordions][part])),
   [Tabs.zIndex]: (): Maybe<Demo> => zIndexParts.shownAt(pathname).map(part =>
-    demoWithin(Tabs.zIndex, zIndexParts.overviewOf(part).name, partListings[Tabs.zIndex][part])),
+    demoWithin(Tabs.zIndex, zIndexParts.nameOf(part), partListings[Tabs.zIndex][part])),
   [Tabs.dragAndDrop]: (): Maybe<Demo> => dragSortBook.shownAt(pathname).map(page =>
     demoWithin(Tabs.dragAndDrop, dragSortBook.pages[page].name, partListings[Tabs.dragAndDrop][page])),
   [Tabs.charts]: (): Maybe<Demo> => chartsBook.shownAt(pathname)
