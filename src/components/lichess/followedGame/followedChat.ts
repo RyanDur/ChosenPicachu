@@ -2,7 +2,7 @@ import {has, is, maybe, not, Result} from '@ryandur/sand';
 import {reducers, store} from '@components/store';
 import {ChatChange, chatChange} from './chatChange';
 import {gameChat, LearnedLine, NamedLine} from './gameChat';
-import {missingLinesReason, MissingLinesReason} from './missingLinesReason';
+import {MissingLinesReason} from './missingLinesReason';
 import {ReadFailure} from '../readFailure';
 
 export type ChatReadFailure = ReadFailure | 'signedOut';
@@ -106,14 +106,26 @@ export const followedChat = ({reads, tell, withheld, leaving}: ChatSubscription)
     if (isOutdated) asks();
   };
 
-  const refused = (why: ChatReadFailure | 'withheld'): void => {
-    if (missingLinesReason.isOne(why)) {
-      transcript.dispatch(chatChange.refused({missing: why}));
-      return tell({lines: transcript.state.lines, missing: why});
-    }
-    transcript.dispatch(chatChange.refused());
-    if (why === 'withheld') withheld();
+  const linesMissing = (missing: MissingLinesReason): void => {
+    transcript.dispatch(chatChange.refused({missing}));
+    tell({lines: transcript.state.lines, missing});
   };
+
+  const chatClosed = (): void => transcript.dispatch(chatChange.refused());
+
+  const refusals: Readonly<Record<ChatReadFailure | 'withheld', () => void>> = {
+    busy: () => linesMissing('busy'),
+    silent: () => linesMissing('silent'),
+    unreadable: () => linesMissing('unreadable'),
+    signInEnded: chatClosed,
+    signedOut: chatClosed,
+    withheld: () => {
+      chatClosed();
+      withheld();
+    }
+  };
+
+  const refused = (why: ChatReadFailure | 'withheld'): void => refusals[why]();
 
   const asks = (): void => {
     if (transcript.state.isAsking) return transcript.dispatch(chatChange.outdated());
