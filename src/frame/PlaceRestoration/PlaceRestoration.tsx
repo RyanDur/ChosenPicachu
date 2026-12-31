@@ -2,7 +2,7 @@ import {FC, useEffect, useState} from 'react';
 import {ScrollRestoration, useLocation} from 'react-router';
 import {not} from '@ryandur/sand';
 import {usePagePaints} from '@page/pagePaints';
-import {usePage} from '@page/pageWindow';
+import {readerPlace, usePage} from '@page/pageWindow';
 import {scrollPlace} from './scrollPlace';
 
 // ScrollRestoration takes scrolling over as the page hydrates, and a browser stops restoring the reader's place then.
@@ -19,7 +19,7 @@ export const PlaceRestoration: FC = () => {
     if (not(isArrivalPlace)) return;
     const over = new AbortController();
     const routerTakesOver = (): void => {
-      page.history.scrollRestoration = 'manual';
+      readerPlace.restoredByPage(page);
       over.abort();
     };
     const inTwoFrames = (): void => {
@@ -29,7 +29,7 @@ export const PlaceRestoration: FC = () => {
       });
       over.signal.addEventListener('abort', () => paints.cancelAnimationFrame(first));
     };
-    page.history.scrollRestoration = 'auto';
+    readerPlace.restoredByBrowser(page);
     if (page.document.readyState === 'complete') inTwoFrames();
     else page.addEventListener('load', inTwoFrames);
     return () => {
