@@ -6,7 +6,7 @@ import {streamTab} from './streamTab';
 
 type SignInLapse = 'signedOut' | 'signInEnded';
 
-type Asks<T, Why> = (who: KeptSignIn) => Result.Async<T, Why | SignInLapse>;
+type PlayerAsk<T, Why> = (who: KeptSignIn) => Result.Async<T, Why | SignInLapse>;
 
 type Subscription<News> = {
   readonly listens: (who: KeptSignIn, hears: (news: News) => void) => () => void;
@@ -23,8 +23,8 @@ type QueuedSubscription<News> = Pick<Subscription<News>, 'listens' | 'isLast' | 
 
 export type PlayerAccess = {
   readonly who: () => Maybe<KeptSignIn>;
-  readonly sends: <T, Why>(asks: Asks<T, Why>) => Result.Async<T, Why | SignInLapse>;
-  readonly reads: <T, Why>(asks: Asks<T, Why>) => Result.Async<T, Why | SignInLapse>;
+  readonly sends: <T, Why>(asks: PlayerAsk<T, Why>) => Result.Async<T, Why | SignInLapse>;
+  readonly reads: <T, Why>(asks: PlayerAsk<T, Why>) => Result.Async<T, Why | SignInLapse>;
   readonly follows: <News extends {readonly type: string}>(subscription: QueuedSubscription<News>) => () => void;
   readonly whileSignedIn: (
     starts: (who: KeptSignIn, refused: () => void) => () => void
@@ -57,7 +57,7 @@ export const playerAccess = ({held, locks}: AccessNeeds): PlayerAccess => {
     stopping.addEventListener('abort', stops);
   };
 
-  const sends = <T, Why>(asksAs: Asks<T, Why>): Result.Async<T, Why | SignInLapse> => signedIn().either(
+  const sends = <T, Why>(asksAs: PlayerAsk<T, Why>): Result.Async<T, Why | SignInLapse> => signedIn().either(
     who => asksAs(who).onFailure(why => {
       if (why === 'signInEnded') held.refused(who.token);
     }),
@@ -67,7 +67,7 @@ export const playerAccess = ({held, locks}: AccessNeeds): PlayerAccess => {
   return {
     who: signedIn,
     sends,
-    reads: <T, Why>(asksAs: Asks<T, Why>) => {
+    reads: <T, Why>(asksAs: PlayerAsk<T, Why>) => {
       const readsAs = (who: KeptSignIn): Result.Async<T, Why | SignInLapse> => asksAs(who).or(why => {
         if (why !== 'signInEnded') return asyncFailure<Why | SignInLapse, T>(why);
         held.refused(who.token);
