@@ -1,4 +1,4 @@
-import {screen, waitFor, within} from '@testing-library/react';
+import {waitFor, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {artGalleryPage} from '@pages/Gallery/__test_support';
 
@@ -38,6 +38,5 @@ export const pageControl = {
   },
   sendFromGo: async (): Promise<void> => {
     await userEvent.keyboard('{Enter}');
-  },
-  nextPage: (): Promise<void> => userEvent.click(screen.getByRole('link', {name: 'next page'}))
+  }
 };

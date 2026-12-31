@@ -3,6 +3,7 @@ import {TestApp} from '@__test_support/TestApp';
 import {render, waitFor} from '@testing-library/react';
 import {museumResponses, standInMuseums} from '@components/museums/__test_support';
 import {Paths} from '@navigation';
+import {artGalleryPage} from '@pages/Gallery/__test_support';
 import {artGallery} from '@pages/Gallery/ArtGallery/__test_support';
 import {limits} from '@pages/Gallery/limits';
 import {pageControl} from '@pages/Gallery/settings/PageControl/__test_support';
@@ -26,9 +27,9 @@ describe('The page controls', () => {
       standInMuseums.aic.answersEveryPage(museumResponses.aic.allArt);
       render(<TestApp at={Paths.artGallery}/>);
       await artGallery.framesAppear();
-      await pageControl.nextPage();
+      await artGalleryPage.nextPage();
       await pageControl.pageFieldHolds(2);
-      await pageControl.nextPage();
+      await artGalleryPage.nextPage();
       await pageControl.pageFieldHolds(3);
 
       await pageControl.typeSize('45');
@@ -126,7 +127,7 @@ describe('The page controls', () => {
     await artGallery.framesAppear();
     await pageControl.typePage('9');
 
-    await pageControl.nextPage();
+    await artGalleryPage.nextPage();
 
     await waitFor(() => expect(appAddress.search()).toHaveTextContent('gallery-page=4'));
     expect(pageControl.pageField()).toHaveValue(9);
@@ -274,7 +275,7 @@ describe('The page controls', () => {
     await pageControl.sendWithEnter();
     await waitFor(() => expect(appAddress.search()).toHaveTextContent(/[?&]gallery-page=3(&|$)/));
 
-    await pageControl.nextPage();
+    await artGalleryPage.nextPage();
 
     await waitFor(() => expect(pageControl.pageField()).toHaveValue(4));
   });
