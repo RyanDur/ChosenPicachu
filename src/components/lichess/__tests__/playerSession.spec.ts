@@ -63,7 +63,7 @@ describe('saying a line in a game', () => {
 });
 
 describe('signing out while a line is on its way', () => {
-  test('should not be told as a sign-in that ended, when Lichess refuses the line after another tab saved something', async () => {
+  const saysLine = async () => {
     const answers: ((answer: Response) => void)[] = [];
     server.use(http.post(`${lichess}/api/board/game/:id/chat`, () =>
       new Promise<Response>(resolve => answers.push(resolve))));
@@ -76,13 +76,42 @@ describe('signing out while a line is on its way', () => {
     session.onSignInEnded(() => told.push('ended'));
     const said = session.acts.saysInGame({id: 'Xe0KZgVJ', words: 'good luck'}).value;
     await vi.waitFor(() => expect(answers).toHaveLength(1));
+    const isRefused = async () => {
+      answers.forEach(hear => hear(new HttpResponse(null, {status: 401})));
+      return (await said).either(() => 'said', why => why);
+    };
+    return {browser, session, told, isRefused};
+  };
+
+  test('should not be told as a sign-in that ended, when Lichess refuses the line after another tab saved something', async () => {
+    const {browser, session, told, isRefused} = await saysLine();
     session.signsOut();
     browser.tab().localStorage.setItem('kept-elsewhere', 'a game');
     await vi.waitFor(() => expect(session.now()).toEqual({type: 'signedOut'}));
 
-    answers.forEach(hear => hear(new HttpResponse(null, {status: 401})));
+    expect(await isRefused()).toBe('signInEnded');
 
-    expect((await said).either(() => 'said', why => why)).toBe('signInEnded');
+    expect(told).toEqual([]);
+  });
+
+  test('should not be told as a sign-in that ended, when the player signed out in another tab', async () => {
+    const {browser, session, told, isRefused} = await saysLine();
+    tabPlayerSession(browser.tab()).signsOut();
+    await vi.waitFor(() => expect(session.now()).toEqual({type: 'signedOut'}));
+
+    expect(await isRefused()).toBe('signInEnded');
+
+    expect(told).toEqual([]);
+  });
+
+  test('should not be told as a sign-in that ended, when the line went with a sign-in replaced since', async () => {
+    const {browser, session, told, isRefused} = await saysLine();
+    playersAccess.keptByAnotherTab({browser}, 'Ryan_D', 'lio_new');
+    await vi.waitFor(() => expect(session.now()).toMatchObject({type: 'signedIn', who: {token: 'lio_new'}}));
+    session.signsOut();
+
+    expect(await isRefused()).toBe('signInEnded');
+
     expect(told).toEqual([]);
   });
 });
