@@ -3,6 +3,7 @@ import {
 } from 'react';
 import {maybe} from '@ryandur/sand';
 import {unions} from '@components/unions';
+import {usePageTime} from '@page/pageTime';
 import {usePopoverClosing} from '@page/popoverClosing';
 import {approach} from './approach';
 
@@ -20,6 +21,7 @@ const mouseRestMilliseconds = 120;
 
 export const useApproachPopover = (): ApproachPopover => {
   const anchor = `--approached-${useId().replace(/[^a-zA-Z0-9-]/g, '')}`;
+  const {after} = usePageTime();
   const [popover, setPopover] = useState<HTMLElement | null>(null);
   const [approached, dispatch] = useReducer(approach.reduce, approach.initial);
   const {onBeforeToggle, ref: foundOpen} = usePopoverClosing();
@@ -31,17 +33,14 @@ export const useApproachPopover = (): ApproachPopover => {
     if (popover) {
       return unions.caseOf(approached, {
         away: (): Cleanup => undefined,
-        mouseResting: (): Cleanup => {
-          const intent = setTimeout(() => popover.togglePopover(true), mouseRestMilliseconds);
-          return () => clearTimeout(intent);
-        },
+        mouseResting: (): Cleanup => after(mouseRestMilliseconds, () => popover.togglePopover(true)),
         focusedOrPressed: (): Cleanup => {
           popover.togglePopover(true);
           return undefined;
         }
       });
     }
-  }, [popover, approached]);
+  }, [popover, approached, after]);
   const anchoredTogether = {'--approach-anchor': anchor};
   const hide = (): void => {
     maybe(popover).map(shown => shown.togglePopover(false));
