@@ -2,14 +2,14 @@ import {FC, ReactNode} from 'react';
 import {Choice, PillGlider} from '@components/PillGlider';
 import {Tabs} from '@pages/Demos/tab';
 import {TabLink} from '@pages/Demos/TabLink';
-import {carve, Line, lines, Snippet} from '@components/samples';
+import {Snippet} from '@components/samples';
 import {useControls} from '../../../readerSettings/useControls';
-import sheet from './PositionExhibit.css?sample';
 import {PartTermLink} from '../../partLinks';
 import {ClearfixTray} from './ClearfixTray';
 import {ParentPosition, Position} from '../../../readerSettings';
 import {PositionWindow} from './PositionWindow';
 import {MeasureOrigin, secondPosition} from './secondPosition';
+import {positionSamples} from './positionSamples';
 import {Exhibit, ResultLine} from '../../../Exhibit';
 import '../../ZIndex.css';
 import './PositionExhibit.css';
@@ -104,33 +104,6 @@ const parentPositionChoices: Choice<ParentPosition>[] = [
   {words: 'not positioned', value: 'not-positioned'}
 ];
 
-const pageMarkup = (position: Position, measuredFrom: MeasureOrigin): string[] => [
-  '<p>the top of the page</p>',
-  measuredFrom === 'parent' ? '<section class="parent positioned">' : '<section class="parent">',
-  '  <p>First</p>',
-  `  <p class="second ${position}">Second</p>`,
-  '  <p>Third</p>',
-  '  <p>more inside the parent</p>',
-  '</section>'
-];
-
-const transformedViewMarkup = (markup: string[]): string[] =>
-  ['<section class="little-view transformed">', ...markup.map(line => `  ${line}`), '</section>'];
-
-const markupShown = (position: Position, measuredFrom: MeasureOrigin): Line[] => {
-  const markup = pageMarkup(position, measuredFrom);
-  return lines.markedAt((measuredFrom === 'view' ? transformedViewMarkup(markup) : markup).map(lines.plain),
-    'class="second');
-};
-
-const rulesShown = (position: Position, measuredFrom: MeasureOrigin): Line[] => lines.fromExhibit([
-  ...lines.markedAt(carve.unit(sheet, `.second.${position} {`), `position: ${position};`),
-  ...measuredFrom === 'parent'
-    ? [lines.blank, ...lines.markedAt(carve.unit(sheet, '.parent.positioned {'), 'position: relative;')]
-    : [],
-  ...measuredFrom === 'view' ? [lines.blank, ...carve.unit(sheet, '.little-view.transformed {')] : []
-]);
-
 export const PositionExhibit: FC = () => {
   const {chosenPosition, chosenParentPosition, change} = useControls();
   const measuredFrom = secondPosition.measuredFrom(chosenPosition, chosenParentPosition);
@@ -155,8 +128,8 @@ export const PositionExhibit: FC = () => {
         <dt className="caption uppercase">Where we meet it</dt>
         <dd className="paragraph">{explanation.commonUse}</dd>
       </dl>
-      <Snippet label="HTML" lines={markupShown(chosenPosition, measuredFrom)} saysWritten/>
-      <Snippet label="CSS" lines={rulesShown(chosenPosition, measuredFrom)}/>
+      <Snippet label="HTML" lines={positionSamples.markup(chosenPosition, measuredFrom)} saysWritten/>
+      <Snippet label="CSS" lines={positionSamples.rules(chosenPosition, measuredFrom)}/>
       <PositionWindow/>
       <output className="paragraph bold" aria-label="where Second went">{explanation.verdict}</output>
       <ResultLine className="keyed-to-the-dot badge-before alarm-badge-before" label="Measured from:">
