@@ -220,9 +220,11 @@ const SharedPieces: FC = () => {
       <PieceNote when={'grippedAt and grip run once for each press. sought and dragHandle run on every move of the ' +
         'pointer.'}>The handle, held by a pointer. <code
           className="monospaced">ResizableColumns</code> is the shares, the floors, the resize under way and the last
-        report, and those are all these functions can read. <code className="monospaced">grippedAt</code> notes where
-        the pointer went down and how many pixels one share is: <code className="monospaced">tableWidth</code> over
-        100. <code
+        report, and those are all <code className="monospaced">gripFor</code>, <code
+          className="monospaced">heldByAnother</code>, <code className="monospaced">grip</code>, <code
+          className="monospaced">gripOf</code> and <code className="monospaced">dragHandle</code> can
+        read. <code className="monospaced">grippedAt</code> notes where the pointer went down and how many pixels one
+        share is: <code className="monospaced">tableWidth</code> over 100. <code
           className="monospaced">gripFor</code> keeps that, the pointer’s id, and the shares as they were, <code
           className="monospaced">began</code>. <code className="monospaced">sought</code> turns the pointer’s distance
         from where it went down into shares, and <code className="monospaced">dragHandle</code> trades that whole
