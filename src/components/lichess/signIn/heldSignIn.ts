@@ -26,7 +26,7 @@ const signInStateFrom = (signIn: Maybe<KeptSignIn>, otherwise: SignInState): Sig
   signIn.map((who): SignInState => ({type: 'signedIn', who, isApproving: false})).orElse(otherwise);
 
 const left = (held: Player): Player => unions.someCaseOf(held.signInState, {
-  signedIn: ({who}): Player => ({...held, signInState: {type: 'justSignedOut'}, endedToken: who.token})
+  signedIn: (): Player => ({...held, signInState: {type: 'justSignedOut'}})
 }).orElse({...held, signInState: signedOut});
 
 const approving = (signInState: SignInState): SignInState => unions.someCaseOf(signInState, {
@@ -48,6 +48,10 @@ const reread = (
   justSignedOut: (): SignInState => signInStateFrom(signIn, signedOut)
 });
 
+const isSignedInWith = (signInState: SignInState, token: string): boolean => unions.someCaseOf(signInState, {
+  signedIn: ({who}): boolean => who.token === token
+}).orElse(false);
+
 const playerAfter = reducers.from<Player, SignInChange>({
   answered: (held, {search}): Player => ({...held, answered: search}),
   started: (held): Player => ({...held, signInState: signingIn}),
@@ -55,8 +59,11 @@ const playerAfter = reducers.from<Player, SignInChange>({
   settled: (held, {signIn}): Player => ({...held, signInState: signInStateFrom(signIn, signedOut)}),
   signedOut: left,
   reread: (held, {signIn}): Player => ({...held, signInState: reread(held.signInState, signIn, signedOut)}),
-  ended: (held, {signIn, refusedToken}): Player =>
-    ({...held, signInState: reread(held.signInState, signIn, signingIn), endedToken: refusedToken})
+  ended: (held, {signIn, refusedToken}): Player => ({
+    ...held,
+    signInState: reread(held.signInState, signIn, signingIn),
+    endedToken: isSignedInWith(held.signInState, refusedToken) ? refusedToken : held.endedToken
+  })
 });
 
 export type HeldSignIn = {
