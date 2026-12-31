@@ -5,9 +5,6 @@ import {addressQuery} from './addressQuery';
 import {useHydratedSearchParams} from './useHydratedSearchParams';
 import {placesKept} from './placesKept';
 
-const carriedWith = (shown: URLSearchParams, own: URLSearchParams): URLSearchParams =>
-  new URLSearchParams([...addressQuery.without([...own.keys()], shown), ...own]);
-
 export type CarriedAddress = {readonly address: string};
 
 type AddressBuilder = {toward: (to: string) => CarriedAddress};
@@ -25,8 +22,8 @@ export const useCarriedAddress = (): CarriedAddressBuilder => {
     const [path, ownQuery = ''] = pathAndQuery.split('?');
     const toward = empty(path) ? pathname : path;
     const carried = hydrated ? placesKept.carriedOn(shown, pathname, toward) : new URLSearchParams();
-    const kept = addressQuery.without(leaving, carried);
-    const search = addressQuery.fromParams(carriedWith(kept, new URLSearchParams(ownQuery)));
+    const search = addressQuery.fromParams(
+      addressQuery.setInPlace(carried, [...new URLSearchParams(ownQuery)], leaving));
     return `${path}${search}${maybe(fragment).map(id => `#${id}`).orElse('')}`;
   };
   return {

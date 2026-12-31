@@ -376,7 +376,7 @@ describe('the rail goes straight to the first tab', () => {
     await site.nav();
 
     expect(site.railLink('Gallery'))
-      .toHaveAttribute('href', `${Paths.artGallery}?gallery-search=lilies&gallery-page=1&gallery-size=8&gallery-tab=aic`);
+      .toHaveAttribute('href', `${Paths.artGallery}?gallery-tab=aic&gallery-page=1&gallery-search=lilies&gallery-size=8`);
   });
 
   test('should leave the open user out of the rail’s users link, which opens an empty form to add one', async () => {
@@ -403,7 +403,7 @@ describe('the rail goes straight to the first tab', () => {
     expect(site.railLink('Users'))
       .toHaveAttribute('href', `${Paths.users}?demos-world=vanilla&gallery-tab=harvard&gallery-page=2&demos-place=tables`);
     expect(site.railLink('Gallery'))
-      .toHaveAttribute('href', `${Paths.artGallery}?demos-world=vanilla&demos-place=tables&gallery-page=1&gallery-size=8&gallery-tab=aic`);
+      .toHaveAttribute('href', `${Paths.artGallery}?demos-world=vanilla&gallery-tab=aic&gallery-page=1&demos-place=tables&gallery-size=8`);
   });
 });
 

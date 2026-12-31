@@ -1,23 +1,13 @@
 import {useCallback} from 'react';
 import {NavigateOptions, useLocation, useNavigate} from 'react-router';
-import {maybe, not} from '@ryandur/sand';
+import {maybe} from '@ryandur/sand';
 import * as schema from 'schemawax';
 import {useRenamedSearchParams} from './useRenamedSearchParams';
 import {useHydratedSearchParams} from './useHydratedSearchParams';
-import {addressQuery, Choices} from './addressQuery';
+import {addressQuery} from './addressQuery';
 import {keptScroll} from './keptScroll';
 
 export type DecodedValues = {[name: string]: string | number};
-
-const keptAndSet = (kept: [string, string][], chosen: Choices): URLSearchParams => {
-  const written = new Map(addressQuery.pairsOf(chosen));
-  const keptInItsPlace = (pair: [string, string], at: number, pairs: readonly [string, string][]): boolean =>
-    not(written.has(pair[0])) || addressQuery.firstOfItsName(pair, at, pairs);
-  const replaced = kept.filter(keptInItsPlace)
-    .map(([name, value]): [string, string] => [name, maybe(written.get(name)).orElse(value)]);
-  const added = [...written.entries()].filter(([name]) => not(kept.some(([key]) => key === name)));
-  return new URLSearchParams([...replaced, ...added]);
-};
 
 export type SearchParamDecoders<T> = {[K in keyof T]: schema.Decoder<T[K]>};
 
@@ -65,7 +55,8 @@ export function useDecodedSearchParams<T extends DecodedValues>(
     {...keptScroll, ...options}
   ), [navigate]);
   const keep = useCallback((chosen: Partial<T>, {without: dropped = [], ...options}: KeepOptions = {}) =>
-    goTo(keptAndSet([...addressQuery.without(dropped, searchParams)], chosen), options), [goTo, searchParams]);
+    goTo(addressQuery.setInPlace(searchParams, addressQuery.pairsOf(chosen), dropped), options),
+  [goTo, searchParams]);
   const without = useCallback((names: readonly string[], options?: MoveOptions) =>
     goTo(addressQuery.without(names, searchParams), options), [goTo, searchParams]);
   const correctedWithout = useCallback((names: readonly string[]) => void navigate(
