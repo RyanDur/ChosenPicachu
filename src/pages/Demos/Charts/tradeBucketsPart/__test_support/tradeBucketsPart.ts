@@ -1,6 +1,5 @@
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import {heldClock} from '@__test_support/heldClock';
 import {paragraphs} from '@__test_support/paragraphs';
 import {listings} from '@pages/Demos/tutorial/__test_support';
 import {listingHeadings} from '@pages/Demos/tutorial/AnnotatedListing';
@@ -33,7 +32,6 @@ export const tradeBucketsPart = {
     userEvent.click(within(await exhibitRegion()).getByRole('radio', {name: pill})),
   bringNextMessage: async (times = 1): Promise<void> =>
     connectionChoice.bringNextMessage(await exhibitRegion(), times),
-  wait: (milliseconds: number): Promise<void> => heldClock.moves(milliseconds),
   follow: async (link: string): Promise<void> =>
     userEvent.click(within(await exhibitRegion()).getByRole('link', {name: link})),
   followInScript: async (link: string): Promise<void> =>

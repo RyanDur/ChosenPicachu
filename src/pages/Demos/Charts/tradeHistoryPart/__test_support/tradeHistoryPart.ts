@@ -1,6 +1,5 @@
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import {heldClock} from '@__test_support/heldClock';
 import {listings} from '@pages/Demos/tutorial/__test_support';
 import {listingHeadings} from '@pages/Demos/tutorial/AnnotatedListing';
 import {connectionChoice} from '../../tradeSocketPart/__test_support/connectionChoice';
@@ -42,7 +41,6 @@ export const tradeHistoryPart = {
   wayRow: async (way: 'With AsyncResult' | 'With TypeScript alone'): Promise<HTMLElement> =>
     within(await exhibit()).getByRole('row', {name: new RegExp(`^${way} `)}),
   bringNextMessage: async (times = 1): Promise<void> => connectionChoice.bringNextMessage(await exhibit(), times),
-  wait: (milliseconds: number): Promise<void> => heldClock.moves(milliseconds),
   workingCode: async (): Promise<(string | null)[][]> => listings.workingCode(await exhibit()),
   periodListing,
   periodListingSteps: async (): Promise<string[][]> =>
