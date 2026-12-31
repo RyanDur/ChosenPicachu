@@ -1,4 +1,4 @@
-import {Maybe, Result} from '@ryandur/sand';
+import {has, maybe, Maybe, Result} from '@ryandur/sand';
 import {reducers, store} from '@components/store';
 import {unions} from '@components/unions';
 import type {LichessBrowser} from '../lichessBrowser';
@@ -52,10 +52,16 @@ const isSignedInWith = (signInState: SignInState, token: string): boolean => uni
   signedIn: ({who}): boolean => who.token === token
 }).orElse(false);
 
+const isSigningIn = (signInState: SignInState): boolean =>
+  unions.someCaseOf(signInState, {signingIn: (): boolean => true}).orElse(false);
+
+const hasNewlyEnded = (before: Player, {endedToken}: Player): boolean =>
+  has(endedToken) && (endedToken !== before.endedToken || isSigningIn(before.signInState));
+
 const playerAfter = reducers.from<Player, SignInChange>({
   answered: (held, {search}): Player => ({...held, answered: search}),
-  started: (held): Player => ({...held, signInState: signingIn}),
-  approvalStarted: (held): Player => ({...held, signInState: approving(held.signInState)}),
+  started: ({answered}): Player => ({answered, signInState: signingIn}),
+  approvalStarted: ({answered, signInState}): Player => ({answered, signInState: approving(signInState)}),
   settled: (held, {signIn}): Player => ({...held, signInState: signInStateFrom(signIn, signedOut)}),
   signedOut: left,
   reread: (held, {signIn}): Player => ({...held, signInState: reread(held.signInState, signIn, signedOut)}),
@@ -63,7 +69,9 @@ const playerAfter = reducers.from<Player, SignInChange>({
     ...held,
     signInState: reread(held.signInState, signIn, signingIn),
     endedToken: isSignedInWith(held.signInState, refusedToken) ? refusedToken : held.endedToken
-  })
+  }),
+  ranOut: (held, {signIn, token}): Player =>
+    ({...held, signInState: reread(held.signInState, signIn, signingIn), endedToken: token})
 });
 
 export type HeldSignIn = {
@@ -90,7 +98,21 @@ export const heldSignIn = (
   const player = store<Player, SignInChange>({slice: {
     initial: {signInState: signInStateFrom(read(), signedOut)}, reduce: playerAfter
   }});
-  const readsAgain = (): void => player.dispatch(signInChange.reread({signIn: read()}));
+
+  const runOutAt = (now: number): Maybe<SignIn> => {
+    const known = unions.someCaseOf(player.state.signInState, {signedIn: ({who}): readonly SignIn[] => [who]})
+      .orElse(keptSignIn.signInsIn(browser));
+    return maybe(known.find(signIn => keptSignIn.hasRunOut(signIn, now)));
+  };
+
+  const readsAgain = (): void => {
+    const now = Date.now();
+    const runOut = runOutAt(now);
+    keptSignIn.forgetRunOutIn(browser, now);
+    const signIn = keptSignIn.readFrom(browser, now);
+    player.dispatch(runOut.map(({token}): SignInChange => signInChange.ranOut({signIn, token}))
+      .orElse(signInChange.reread({signIn})));
+  };
 
   const tokensForgotten = (): readonly string[] => {
     const tokens = keptSignIn.tokensIn(browser);
@@ -107,8 +129,8 @@ export const heldSignIn = (
       if (signInState !== previous.signInState) unions.someCaseOf(signInState, {justSignedOut: (): void => heard()});
     }),
     onSignInEnded: heard => player.subscribe((previous, current) => {
-      const {signInState, endedToken} = current();
-      if (endedToken !== previous.endedToken) unions.someCaseOf(signInState, {signedOut: (): void => heard()});
+      const latest = current();
+      if (hasNewlyEnded(previous, latest)) unions.someCaseOf(latest.signInState, {signedOut: (): void => heard()});
     }),
     subscribe: changed => {
       const stopHearing = player.subscribe(() => changed());
@@ -123,6 +145,7 @@ export const heldSignIn = (
     readsAgain,
     refused: token => {
       keptSignIn.forgetTokenIn(browser, token);
+      keptSignIn.forgetRunOutIn(browser, Date.now());
       player.dispatch(signInChange.ended({signIn: read(), refusedToken: token}));
     },
     learned: known => {
