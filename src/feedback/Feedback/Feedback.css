@@ -4,7 +4,6 @@
   gap: var(--base-x-0_5);
 
   > .feedback-open {
-    inline-size: 100%;
     padding: var(--base-x-2);
     cursor: pointer;
   }
@@ -20,7 +19,6 @@
 
 @media (--narrow-window) {
   .feedback-item > .feedback-open {
-    inline-size: auto;
     padding: var(--base-x-0_5) 0;
   }
 }
@@ -136,7 +134,6 @@
 @media (--phone-width-or-height) {
   .feedback-dialog {
     inset: 0;
-    inline-size: 100%;
     block-size: 100dvh;
     max-inline-size: none;
     max-block-size: none;
@@ -152,7 +149,6 @@
 
   .feedback-field:has(.feedback-words) {
     grid-template-rows: auto 1fr;
-    align-self: stretch;
   }
 
   .feedback-words {

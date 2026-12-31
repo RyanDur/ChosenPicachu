@@ -27,6 +27,5 @@
   .menu:popover-open {
     inset: 0;
     margin: auto;
-    height: fit-content;
   }
 }

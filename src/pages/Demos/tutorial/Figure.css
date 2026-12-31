@@ -9,7 +9,6 @@
     --drawing-column: 100cqi;
 
     width: 100%;
-    height: auto;
     max-inline-size: var(--widest-drawing, none);
   }
 }
