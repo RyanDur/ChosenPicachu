@@ -3,7 +3,6 @@ import {limit} from '../wrap.mjs';
 import {indentOfLine} from './indentOfLine.mjs';
 
 /**
- * A line of prose that ends in a held space, and the line after its break.
  * @typedef {{
  *   spaceAt: number, nextAt: number, lineAt: number, newline: string,
  *   before: {text: string, holdsString: boolean},
@@ -12,7 +11,7 @@ import {indentOfLine} from './indentOfLine.mjs';
  */
 
 /**
- * A way to put the space between two words, with each line it leaves. max-len lets a line that holds a string run long.
+ * max-len lets a line that holds a string run long.
  * @typedef {{
  *   lines: {text: string, holdsString: boolean, lengthAllowed: number}[],
  *   fix: (fixer: import('eslint').Rule.RuleFixer) => import('eslint').Rule.Fix
