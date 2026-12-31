@@ -1,5 +1,5 @@
 import {FC, useId} from 'react';
-import {has, not} from '@ryandur/sand';
+import {not} from '@ryandur/sand';
 import {classes} from '@components';
 import {CarriedLink} from '@navigation/carriedLink';
 import {useStillGame} from '../../game/stillGame';
@@ -7,16 +7,16 @@ import {BoardDiagram} from '../../BoardDiagram';
 import {chessPlaces} from '../../chessAddress';
 import {gameCopies, useGameCopy} from '../gameCopy';
 import {BoardCopy} from './BoardCopy';
+import {BoardStanding} from './BoardStanding';
 import {gameKind} from '../../gameKind';
 import {gameWords} from '../../gameWords';
 import {useOnlineGames} from '../../onlineGames';
 import {removals, useRemoval} from '../removal';
 import {RemovalQuestion} from './RemovalQuestion';
 import {moveCount} from '../../moveCount';
-import '../../ChessStanding.css';
 
 export const KeptBoard: FC = () => {
-  const {id, kind, tags, movesPlayed, hasEnded, said, timeLeftSaid} = useStillGame();
+  const {id, kind, tags, movesPlayed, hasEnded} = useStillGame();
   const isRemovable = not(useOnlineGames().mayBeListed(id, kind));
   const {removal, dispatch} = useRemoval();
   const {dispatch: dispatchGameCopy} = useGameCopy();
@@ -34,13 +34,7 @@ export const KeptBoard: FC = () => {
       {tags.map(tag =>
         <li key={tag} className="board-tag club-tagged">{tag}</li>)}
     </ul>
-    {hasEnded
-      ? <p className="board-result paragraph bold" id={standingId}>{said}</p>
-      : <p className="board-standing" id={standingId}>
-        <span className="board-turn chess-standing club-marked caption">{said}</span>{
-          has(timeLeftSaid) && <> <span
-            className="board-time card club-outlined rounded-corners caption steady-figures">{timeLeftSaid}</span></>}
-      </p>}
+    <BoardStanding id={standingId}/>
     <p className="board-moves caption" id={movesPlayedId}>{moveCount.said(movesPlayed)} played.</p>
     {isRemovable && removals.asksAbout(removal, id) ? <RemovalQuestion/> : <section className="board-ways">
       <CarriedLink className={classes.of('board-link rounded-corners paragraph reachable',
