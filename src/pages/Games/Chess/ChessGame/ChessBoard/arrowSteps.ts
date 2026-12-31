@@ -1,5 +1,8 @@
-import {maybe, Maybe} from '@ryandur/sand';
+import {maybe, Maybe, nothing} from '@ryandur/sand';
 import {Step} from '@components/chess';
+import {ModifierKeys, modifierKeys} from '@components/modifierKeys';
+
+type KeyPress = ModifierKeys & {readonly key: string};
 
 type ArrowSteps = Readonly<Partial<Record<string, Step>>>;
 
@@ -31,7 +34,14 @@ const turned: Readonly<Partial<Record<string, ArrowSteps>>> = {
 
 const bottomSideOf = (board: HTMLElement): string => getComputedStyle(board).getPropertyValue('--at-the-bottom').trim();
 
-const on = (board: HTMLElement, key: string): Maybe<Step> =>
-  maybe(maybe(turned[bottomSideOf(board)]).orElse(stepsWithWhiteAtLeft)[key]);
+const stepOf = (board: HTMLElement, pressed: KeyPress): Maybe<Step> => modifierKeys.isBrowserShortcut(pressed)
+  ? nothing()
+  : maybe(maybe(turned[bottomSideOf(board)]).orElse(stepsWithWhiteAtLeft)[pressed.key]);
 
-export const arrowSteps = {on};
+export const arrowSteps = {
+  on: (board: HTMLElement, pressed: KeyPress) => ({
+    whenStepped: (goes: (step: Step) => void): void => {
+      stepOf(board, pressed).map(goes);
+    }
+  })
+};
