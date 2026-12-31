@@ -6,8 +6,9 @@ import {landedEntry} from './landedEntry';
 import {columnSort} from '../ordering';
 
 export const useColumnSort = () => {
-  const {[columnSort.name]: written, keep} = useDecodedSearchParams({[columnSort.name]: columnSort.decoder});
-  const ordering = useMemo(() => maybe(written).mBind(columnSort.of), [written]);
+  const {[columnSort.name]: addressed, keep} = useDecodedSearchParams({[columnSort.name]: columnSort.decoder});
+  const ordering = useMemo(() => maybe(addressed).mBind(columnSort.of), [addressed]);
+  const written = ordering.map(columnSort.writtenFrom).orElse(undefined);
   const kept = useCallback((chosen: Maybe<Sort>, options: {state?: unknown} = {}) => {
     if (chosen.map(columnSort.writtenFrom).orElse('') === ordering.map(columnSort.writtenFrom).orElse('')) return;
     chosen.either(
@@ -17,5 +18,5 @@ export const useColumnSort = () => {
   }, [keep, ordering]);
   const keepChosen = useCallback((chosen: Maybe<Sort>) => kept(chosen, {state: landedEntry.stamp}), [kept]);
   const keepFramedChosen = useCallback((chosen: Maybe<Sort>) => kept(chosen), [kept]);
-  return {ordering, keepChosen, keepFramedChosen};
+  return {ordering, written, keepChosen, keepFramedChosen};
 };

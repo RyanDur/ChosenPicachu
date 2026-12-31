@@ -8,15 +8,13 @@ import {
   ReadyFrameGate, FrameFactsProvider, FrameSourceContext, PendingFrameGate, ReaderChoicesContext, useAddressedChoices
 } from '../../frame';
 import {TableFrame} from '../../frame/TableFrame';
-import {columnSort} from '../../ordering';
 import {rowOrder} from '../../rowOrder';
 import {useColumnSort, useRowOrder, useColumnShares} from '../../keptArrangement';
-import {columnShares} from '../../columnShares';
 
 export const WidenedColumnsTableBuild: FC<PropsWithChildren> = ({children}) => {
   const rows = rowOrder.writtenFrom(useRowOrder().order);
-  const ordered = useColumnSort().ordering.map(columnSort.writtenFrom).orElse(undefined);
-  const shares = useColumnShares().given.map(columnShares.writtenFrom).orElse(undefined);
+  const {written: ordered} = useColumnSort();
+  const {written: shares} = useColumnShares();
   const addressedChoices = useAddressedChoices();
   const choices = useMemo(() => addressedChoices.map(chose => ({...chose, rows, ordered, shares})),
     [addressedChoices, rows, ordered, shares]);
