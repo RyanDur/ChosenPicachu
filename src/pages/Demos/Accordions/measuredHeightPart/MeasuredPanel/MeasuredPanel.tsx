@@ -67,7 +67,7 @@ export const MeasuredPanel: FC<PropsWithChildren<{namedBy: string}>> = ({namedBy
   useLayoutEffect(() => {
     const measured = panel.current;
     if (motion.type === 'pinned' && measured) {
-      void measured.offsetHeight;
+      measured.getBoundingClientRect();
       dispatch(panelChange.pinned({end: open ? textHeight(measured) : 0}));
     }
   }, [motion, open]);

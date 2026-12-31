@@ -20,7 +20,7 @@ if (toggle instanceof HTMLInputElement && panel instanceof HTMLElement) {
     }
     panel.style.setProperty('--measured-height', `${from}px`);
     panel.classList.add('sized', 'unmoving');
-    void panel.offsetHeight;
+    panel.getBoundingClientRect();
     panel.classList.remove('unmoving');
     panel.style.setProperty('--measured-height', `${to}px`);
   });
