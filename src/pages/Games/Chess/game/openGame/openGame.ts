@@ -64,7 +64,7 @@ const madeHere = (action: OpenGameAction): boolean => unions.someCaseOf(action, 
   drawTaken: (): boolean => false,
   drawNotTaken: (): boolean => false,
   drawUnheard: (): boolean => false,
-  gameEntered: (): boolean => false,
+  entered: (): boolean => false,
   timeTold: (): boolean => false,
   playedElsewhere: (): boolean => false,
   playedOn: (): boolean => false,
@@ -216,8 +216,8 @@ const reducedWith = (
   drawUnheard: (open): OpenGame => drawUnheard(open),
   timePassed: (open, {at}): OpenGame => readAt(open, at),
   pageHidden: (open, {at}): OpenGame => readAt(open, at),
-  gameExited: (open, {at}): OpenGame => withClock(readAt(open, at), {readAt: undefined}),
-  gameEntered: (open, {at}): OpenGame =>
+  exited: (open, {at}): OpenGame => withClock(readAt(open, at), {readAt: undefined}),
+  entered: (open, {at}): OpenGame =>
     withClock(open, {readAt: maybe(open.clock).mBind(({readAt}) => maybe(readAt)).orElse(at)}),
   timeTold: (open, {left, at}): OpenGame => withClock(open, {left, readAt: at}),
   resignationChosen: (open): OpenGame => ({...open, isResigning: true}),
@@ -242,15 +242,15 @@ const worthKeeping = (before: OpenGame, after: OpenGame, action: OpenGameAction)
   return unions.someCaseOf(action, {
     followed: (): boolean => changed || not(before.everKept),
     pageHidden: (): boolean => changed || isTimedHere(after),
-    gameExited: (): boolean => changed || isTimedHere(after)
+    exited: (): boolean => changed || isTimedHere(after)
   }).orElse(madeHere(action) && has(settledMoves(after)) && changed);
 };
 
 const bringsItsOwnTime = (action: OpenGameAction): boolean => unions.someCaseOf(action, {
   timePassed: (): boolean => true,
   pageHidden: (): boolean => true,
-  gameExited: (): boolean => true,
-  gameEntered: (): boolean => true,
+  exited: (): boolean => true,
+  entered: (): boolean => true,
   timeTold: (): boolean => true,
   followed: (): boolean => true,
   playedElsewhere: (): boolean => true
