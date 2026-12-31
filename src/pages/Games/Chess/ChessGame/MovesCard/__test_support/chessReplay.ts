@@ -31,12 +31,11 @@ const fourMoves: KeptGame = {
 };
 
 // a press moves the router at once and React draws it later, so the steps become still in between
-const duringPressOf = (words: string, happens: () => void): void => {
+const duringPressOf = (words: string, room: HTMLElement, happens: () => void): void => {
   const pressed = ({target}: MouseEvent): void => {
     if (target instanceof Element && target.textContent === words) happens();
   };
-  window.addEventListener('click', pressed);
-  onTestFinished(() => window.removeEventListener('click', pressed));
+  room.addEventListener('click', pressed);
 };
 
 const opens = (
@@ -46,7 +45,7 @@ const opens = (
   keptGames.writeTo(page, kept);
   const {time, passes, passesWithinPress, waitStarts} = playersTime.stepped();
   const opensAt = (at: string) => render(createElement(TestApp, {at, cameFrom: Paths.home, page, time}, ...rooms));
-  const {unmount} = opensAt(`${Paths.games}?games-board=${kept.id}${address}`);
+  const {unmount, container} = opensAt(`${Paths.games}?games-board=${kept.id}${address}`);
   return {
     reloads: () => {
       const at = `${Paths.games}${addressNow()}`;
@@ -59,7 +58,8 @@ const opens = (
       await passes(playMilliseconds.untilFirstMove);
       await waitStarts(playMilliseconds.betweenMoves);
     },
-    holdsStepsStillDuringPressOf: words => duringPressOf(words, () => passesWithinPress(stepPauseWaitMilliseconds))
+    holdsStepsStillDuringPressOf: words =>
+      duringPressOf(words, container, () => passesWithinPress(stepPauseWaitMilliseconds))
   };
 };
 
