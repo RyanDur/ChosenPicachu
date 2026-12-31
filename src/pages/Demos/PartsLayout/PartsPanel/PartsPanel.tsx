@@ -2,7 +2,7 @@ import {FC, PropsWithChildren} from 'react';
 import {PartsList} from './PartsList';
 import {partsListId} from '../partsListId';
 import './PartsIndex.css';
-import '../../PartsLayout.css';
+import './PartsPanel.css';
 
 export const PartsPanel: FC<PropsWithChildren> = ({children}) =>
   <section className="parts-panel">

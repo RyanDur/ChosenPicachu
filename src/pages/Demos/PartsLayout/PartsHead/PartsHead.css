@@ -1,0 +1,81 @@
+.parts-head {
+  pointer-events: none;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-row: 1 / -1;
+  grid-column: 1 / -1;
+  align-self: start;
+
+  & > * {
+    pointer-events: auto;
+    grid-row: 1;
+    grid-column: -2;
+  }
+
+  @media (--few-words-wide) {
+    grid-template-rows: var(--parts-count-reach) auto;
+  }
+}
+
+.parts-head.parts-away {
+  pointer-events: auto;
+  position: sticky;
+  inset-block-start: var(--parts-inset);
+
+  &:has(> .chart-dial) {
+    @media (--few-words-wide), (width < 44em) and (--phone-sideways) {
+      position: static;
+    }
+  }
+}
+
+.parts-count {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--parts-count-reach);
+  padding-block: var(--base);
+  padding-inline-end: calc(var(--parts-fold-span) + var(--base));
+
+  @media (--few-words-wide) {
+    grid-row: 1 / -1;
+    align-items: start;
+    padding-block-start: calc((var(--parts-count-reach) - 1lh) / 2);
+    padding-inline-end: var(--base);
+  }
+}
+
+.parts-fold {
+  justify-self: end;
+  align-self: center;
+  inline-size: var(--parts-fold-span);
+  min-block-size: var(--parts-button-reach);
+  padding-inline: var(--base);
+
+  @media (--few-words-wide) {
+    grid-row: 2;
+    margin-block: var(--base);
+  }
+}
+
+.parts-head:has(> .chart-dial) {
+  grid-template-rows: var(--parts-count-reach) auto;
+
+  @media (width < 22em) {
+    grid-template-rows: var(--parts-count-reach) auto auto;
+  }
+
+  & > .parts-count {
+    grid-row: 1;
+    padding-inline-end: var(--base);
+  }
+
+  & > .parts-fold {
+    grid-row: 2;
+    margin-block: var(--base);
+
+    @media (width < 22em) {
+      grid-row: 3;
+    }
+  }
+}

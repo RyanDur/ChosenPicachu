@@ -1,0 +1,42 @@
+.parts-head > .chart-dial {
+  grid-row: 2;
+  justify-self: start;
+  margin-block: var(--base);
+
+  @media (width >= 44em) {
+    .pills { flex-wrap: nowrap; }
+
+    .pill { white-space: nowrap; }
+  }
+}
+
+.parts-panel > .chart-dial {
+  margin-block-end: var(--base-x-3);
+}
+
+:is(.parts-head.parts-away, .parts-panel) > .chart-dial {
+  @media (width < 44em) {
+    .pills {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .pill { padding-block: 0; }
+  }
+
+  @media (--few-words-wide) {
+    .pill { padding-inline: var(--base-x-0_25); }
+  }
+
+  @media (width < 12em) {
+    .pills { grid-template-columns: 1fr; }
+  }
+}
+
+@media (--parts-stand-beside) {
+  .parts-panel > .chart-dial > .pills {
+    width: auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

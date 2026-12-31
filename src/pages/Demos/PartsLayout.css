@@ -1,7 +1,3 @@
-.parts-panel {
-  padding-block: calc(var(--parts-head-reach) + var(--base-x-2)) var(--demo-gap, var(--base-x-3));
-}
-
 .beside-the-parts {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -79,125 +75,8 @@
   }
 }
 
-.parts-head {
-  pointer-events: none;
-  z-index: 2;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-row: 1 / -1;
-  grid-column: 1 / -1;
-  align-self: start;
-
-  & > * {
-    pointer-events: auto;
-    grid-row: 1;
-    grid-column: -2;
-  }
-
-  @media (--few-words-wide) {
-    grid-template-rows: var(--parts-count-reach) auto;
-  }
-}
-
-.parts-head > .chart-dial {
-  grid-row: 2;
-  justify-self: start;
-  margin-block: var(--base);
-
-  @media (width >= 44em) {
-    .pills { flex-wrap: nowrap; }
-
-    .pill { white-space: nowrap; }
-  }
-}
-
-.parts-panel > .chart-dial {
-  margin-block-end: var(--base-x-3);
-}
-
-:is(.parts-head.parts-away, .parts-panel) > .chart-dial {
-  @media (width < 44em) {
-    .pills {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-    .pill { padding-block: 0; }
-  }
-
-  @media (--few-words-wide) {
-    .pill { padding-inline: var(--base-x-0_25); }
-  }
-
-  @media (width < 12em) {
-    .pills { grid-template-columns: 1fr; }
-  }
-}
-
-.parts-head.parts-away {
-  pointer-events: auto;
-  position: sticky;
-  inset-block-start: var(--parts-inset);
-
-  &:has(> .chart-dial) {
-    @media (--few-words-wide), (width < 44em) and (--phone-sideways) {
-      position: static;
-    }
-  }
-}
-
-.parts-count {
-  display: flex;
-  align-items: center;
-  min-block-size: var(--parts-count-reach);
-  padding-block: var(--base);
-  padding-inline-end: calc(var(--parts-fold-span) + var(--base));
-
-  @media (--few-words-wide) {
-    grid-row: 1 / -1;
-    align-items: start;
-    padding-block-start: calc((var(--parts-count-reach) - 1lh) / 2);
-    padding-inline-end: var(--base);
-  }
-}
-
-.parts-fold {
-  justify-self: end;
-  align-self: center;
-  inline-size: var(--parts-fold-span);
-  min-block-size: var(--parts-button-reach);
-  padding-inline: var(--base);
-
-  @media (--few-words-wide) {
-    grid-row: 2;
-    margin-block: var(--base);
-  }
-}
-
 .parts-head.parts-away ~ .parts-panel {
   display: none;
-}
-
-.parts-head:has(> .chart-dial) {
-  grid-template-rows: var(--parts-count-reach) auto;
-
-  @media (width < 22em) {
-    grid-template-rows: var(--parts-count-reach) auto auto;
-  }
-
-  & > .parts-count {
-    grid-row: 1;
-    padding-inline-end: var(--base);
-  }
-
-  & > .parts-fold {
-    grid-row: 2;
-    margin-block: var(--base);
-
-    @media (width < 22em) {
-      grid-row: 3;
-    }
-  }
 }
 
 :root:has(.parts-head.parts-away) {
@@ -221,31 +100,6 @@
 }
 
 @media (--parts-stand-beside) {
-  .parts-panel {
-    position: sticky;
-    inset-block-start: calc(var(--parts-inset) + var(--parts-head-reach) + var(--base-x-2));
-    max-block-size: calc(100svh - var(--parts-inset) - var(--parts-head-reach) - var(--base-x-4));
-    margin-block-start: calc(var(--parts-head-reach) + var(--base-x-2));
-    padding-block: 0;
-    overflow: hidden auto;
-    container-type: inline-size;
-    pointer-events: none;
-    display: grid;
-    grid-template-columns: minmax(0, 13fr) minmax(0, 1fr) minmax(0, 7fr);
-
-    & > * {
-      pointer-events: auto;
-      grid-column: 3;
-      inline-size: calc(100cqi * 7 / 21);
-    }
-
-    & > .chart-dial > .pills {
-      width: auto;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-
   .parts-head.parts-away ~ .parts-panel {
     display: grid;
     visibility: hidden;

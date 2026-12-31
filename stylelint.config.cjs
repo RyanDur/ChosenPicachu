@@ -40,11 +40,13 @@ const structure = [
 const ownBreakpoints = {
   'src/components/samples/InkedLines/InkedLines.css': ['200px'],
   'src/pages/Demos/Charts/Axes/Axes.css': ['40px', '80px', '110px', '160px', '180px', '260px'],
+  'src/pages/Demos/Charts/ChartPartSection/ChartPartSection.css': ['12em', '44em'],
   'src/pages/Demos/Charts/ChartDesk/ChartDesk.css': ['180px', '870px'],
   'src/pages/Demos/Charts/WaysTable/WaysTable.css': ['17.9em'],
   'src/pages/Demos/Charts/workspacePart/WorkspacePart.css': ['180px'],
   'src/pages/Demos/DemoTabs/DemoTabs.css': ['47.5em'],
   'src/pages/Demos/PartsLayout.css': ['12em', '44em', '22em'],
+  'src/pages/Demos/PartsLayout/PartsHead/PartsHead.css': ['44em', '22em'],
   'src/pages/Demos/Accordions/AccordionsTab/NumberedListing/NumberedListing.css': ['760px'],
   'src/pages/Demos/Tables/builds/TableBuild.css': ['700px'],
   'src/pages/Demos/Passages.css': ['92ch'],
@@ -69,6 +71,10 @@ const sharedTokens = ['colors', 'spacing', 'timing', 'typography', 'chess']
   .map(sheet => join(__dirname, 'src', 'styles', `${sheet}.css`));
 const measureReaders = {
   'src/BasePage.css': ['src/pages/Gallery/GalleryBars.css'],
+  'src/pages/Demos/PartsLayout.css': [
+    'src/pages/Demos/PartsLayout/PartsHead/PartsHead.css',
+    'src/pages/Demos/PartsLayout/PartsPanel/PartsPanel.css'
+  ],
   'src/pages/Games/Chess/BoardCards.css': [
     'src/pages/Games/Chess/boards/KeptBoards/KeptBoards.css',
     'src/pages/Games/Chess/waitingChallenges/WaitingChallengeList/WaitingChallengeList.css'
