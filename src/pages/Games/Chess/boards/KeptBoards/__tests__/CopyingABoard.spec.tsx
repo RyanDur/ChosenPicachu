@@ -8,6 +8,7 @@ import {newGame} from '../../../newGame/NewGame/__test_support/newGame';
 import {removalQuestion} from '../RemovalQuestion/__test_support/removalQuestion';
 import {signIn} from '../../../seat/__test_support/signIn';
 import {unopenedGameNote} from '../__test_support/unopenedGameNote';
+import {goneGameNote} from '../__test_support/goneGameNote';
 import {KeptGame, keptGames} from '../../../keptGames';
 
 const oneMoveGame: KeptGame = {type: 'local', id: 'one', lastPlayed: 1, moves: [{from: 'e2', to: 'e4'}]};
@@ -52,7 +53,7 @@ const copiesRemovedBoardDuringQuestion = async (): Promise<void> => {
   await removalQuestion.asksAbout(1);
   browser.loses(keptGames.keyOf('two'));
   await boardCopy.asksForOfferedOne();
-  expect(await chessDashboard.says(notKept)).toBeVisible();
+  expect(await goneGameNote.says(notKept)).toBeVisible();
 };
 
 describe('copying an anonymous board', () => {
@@ -158,7 +159,7 @@ describe('copying an anonymous board', () => {
     await boardCopy.button();
     browser.loses(keptGames.keyOf('two'));
     await boardCopy.asksForOne();
-    expect(await chessDashboard.says(notKept)).toBeVisible();
+    expect(await goneGameNote.says(notKept)).toBeVisible();
     browser.blocksStorage();
 
     await boardCopy.asksForOne();
@@ -183,7 +184,7 @@ describe('copying an anonymous board', () => {
   test('should say the game is not kept when another tab has just removed the board', async () => {
     await copiesRemovedBoard();
 
-    expect(await chessDashboard.says(notKept)).toBeVisible();
+    expect(await goneGameNote.says(notKept)).toBeVisible();
     expect(chessDashboard.heard()).toEqual([notKept]);
   });
 
@@ -209,7 +210,7 @@ describe('copying an anonymous board', () => {
 
     await boardCopy.asksForOne();
 
-    expect(await chessDashboard.says(notKept)).toBeVisible();
+    expect(await goneGameNote.says(notKept)).toBeVisible();
     expect(await unopenedGameNote.says(
       'That game is kept for the player who played it. Sign in as that player to open it.')).toBeVisible();
   });
@@ -220,11 +221,11 @@ describe('copying an anonymous board', () => {
     await boardCopy.button();
     browser.loses(keptGames.keyOf('two'));
     await boardCopy.asksForOne();
-    expect(await chessDashboard.says(notKept)).toBeVisible();
+    expect(await goneGameNote.says(notKept)).toBeVisible();
 
     await removalQuestion.asksAbout(0);
 
-    expect(chessDashboard.saysIfAny(notKept)).not.toBeInTheDocument();
+    expect(await goneGameNote.saysIfAny(notKept)).not.toBeInTheDocument();
   });
 
   test('should stop saying it once the player removes a board they were already asked about', async () => {
@@ -232,7 +233,7 @@ describe('copying an anonymous board', () => {
 
     await removalQuestion.removesIt();
 
-    expect(chessDashboard.saysIfAny(notKept)).not.toBeInTheDocument();
+    expect(await goneGameNote.saysIfAny(notKept)).not.toBeInTheDocument();
   });
 
   test('should stop saying it once the player keeps a board they were already asked about', async () => {
@@ -240,7 +241,7 @@ describe('copying an anonymous board', () => {
 
     await removalQuestion.keepsIt();
 
-    expect(chessDashboard.saysIfAny(notKept)).not.toBeInTheDocument();
+    expect(await goneGameNote.saysIfAny(notKept)).not.toBeInTheDocument();
   });
 
   test('should leave a removal question open on one board while another is copied', async () => {
