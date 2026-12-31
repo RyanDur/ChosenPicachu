@@ -11,7 +11,7 @@ type TableReadiness =
   | {readonly type: 'stood'}
   | {readonly type: 'told'; readonly facts: TableFacts};
 
-type FrameLoad = {readonly framed: Window};
+export type FrameLoad = {readonly framed: Window};
 
 export type FrameFacts = {
   readonly table: TableReadiness;

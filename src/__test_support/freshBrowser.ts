@@ -10,12 +10,15 @@ import {tabListeners} from './tabListeners';
 
 type Layout = 'phone' | 'desktop';
 
+type SentMessage = {readonly from: Window; readonly saying: unknown; readonly origin?: string};
+
 type ReaderMoves = Omit<TabAddress, 'location'> & Pick<TabFocus, 'losesReaderToAnotherWindow'>;
 
 export type Tab = Page & ReaderMoves & Readonly<Record<'sessionStorage', Page['localStorage']>> & {
   readonly goesThroughHistoryTo: (at: string) => void;
   readonly turnsInto: (layout: Layout) => void;
   readonly changesSize: () => Promise<void>;
+  readonly isSent: (message: SentMessage) => Promise<void>;
   readonly listenersFor: (type: string) => number;
   readonly listenersInAll: () => number;
   readonly isLeftForAnotherPage: () => Promise<void>;
@@ -70,6 +73,10 @@ export const freshBrowser = ({
         changesSize: async () => {
           await Promise.resolve();
           ownListeners.tells(new Event('resize'));
+        },
+        isSent: async ({from, saying, origin: sentFrom = origin}) => {
+          await Promise.resolve();
+          ownListeners.tells(new MessageEvent('message', {source: from, origin: sentFrom, data: saying}));
         },
         matchMedia: query => ({
           get matches() {
