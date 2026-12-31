@@ -67,11 +67,13 @@ const motionWithReason = ['src/pages/Demos/Accordions/HandBuiltFoldMotion.css'];
 
 const sharedTokens = ['colors', 'spacing', 'timing', 'typography', 'chess']
   .map(sheet => join(__dirname, 'src', 'styles', `${sheet}.css`));
-const boardCards = join(__dirname, 'src', 'pages', 'Games', 'Chess', 'BoardCards.css');
-const boardCardWearers = [
-  'src/pages/Games/Chess/boards/KeptBoards/KeptBoards.css',
-  'src/pages/Games/Chess/waitingChallenges/WaitingChallengeList/WaitingChallengeList.css'
-];
+const measureReaders = {
+  'src/BasePage.css': ['src/pages/Gallery/GalleryBars.css'],
+  'src/pages/Games/Chess/BoardCards.css': [
+    'src/pages/Games/Chess/boards/KeptBoards/KeptBoards.css',
+    'src/pages/Games/Chess/waitingChallenges/WaitingChallengeList/WaitingChallengeList.css'
+  ]
+};
 
 const supportedBrowsers = ['last 2 Chrome versions', 'last 2 Edge versions', 'last 2 Firefox versions',
   'last 2 Safari versions', 'last 2 iOS versions', 'last 2 Samsung versions',
@@ -115,10 +117,10 @@ module.exports = {
     {files: ['src/styles/typography.css'], rules: {'property-disallowed-list': [[...surface, swipeKept], {message: surfaceOrSwipe}]}},
     {files: ['src/styles/reset.css'], rules: {'property-disallowed-list': [[swipeKept], {message: typeOrSwipe}]}},
     {files: ['src/styles/reset.css'], rules: {'selector-max-type': null}},
-    {
-      files: boardCardWearers,
-      rules: {'csstools/value-no-unknown-custom-properties': [true, {importFrom: [...sharedTokens, boardCards]}]}
-    },
+    ...Object.entries(measureReaders).map(([sheet, files]) => ({
+      files,
+      rules: {'csstools/value-no-unknown-custom-properties': [true, {importFrom: [...sharedTokens, join(__dirname, sheet)]}]}
+    })),
     {files: motionWithReason, rules: {'chosen/compositor-motion': null, 'chosen/duration-token': null}}
   ],
   extends: ['stylelint-config-recommended'],

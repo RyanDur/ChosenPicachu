@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {Feedback} from '@feedback/Feedback';
-import {SideNav} from './SideNav';
-import {siteNav} from './siteNav';
+import {SideNav, siteNav} from './SideNav';
+import './Rail.css';
 
 export const Rail: FC = () =>
   <section className="rail backdrop backdrop-below" aria-label="pages and feedback">

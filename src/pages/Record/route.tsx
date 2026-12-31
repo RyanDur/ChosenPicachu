@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {Header} from '@page';
+import {Header} from '@page/Header';
 import {PageError} from '@page/closedRoom';
 import {RecordPage} from './RecordPage';
 import {listingBuilder} from './listingBuilder';

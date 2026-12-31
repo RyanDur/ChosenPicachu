@@ -12,6 +12,7 @@ import {openingNames} from '@pages/Users';
 import {usePopoverClosing} from '@page/popoverClosing';
 import {siteNav} from './siteNav';
 import {useUnknownPage} from './useUnknownPage';
+import './SideNav.css';
 
 type PathLinkProps = PropsWithChildren<{
   readonly id: string;

@@ -4,6 +4,7 @@ import {Search} from '@pages/Gallery/settings/Search';
 import {useGallery} from '@pages/Gallery/wall';
 import {museums} from '@components/museums';
 import {GallerySettingsPopover} from './GallerySettingsPopover';
+import '../../GalleryBars.css';
 import '../../StandingSettings.css';
 import './GallerySettings.css';
 

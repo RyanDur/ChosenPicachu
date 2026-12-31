@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {Header} from '@page';
+import {Header} from '@page/Header';
 import {noRoomListing} from './noRoomListing';
 import {NoRoom} from './NoRoom';
 

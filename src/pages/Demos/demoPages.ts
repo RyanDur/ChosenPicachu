@@ -1,6 +1,6 @@
 import {matchOn, maybe, Maybe} from '@ryandur/sand';
 import {Paths} from '@navigation';
-import type {Listing} from '@page';
+import type {Listing} from '@page/Header';
 import {accordionParts} from './Accordions/partPages';
 import {oldChartPages} from './Charts/chosenChart';
 import {chartsBook} from './Charts/partPages';

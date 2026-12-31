@@ -1,7 +1,7 @@
 import {FC, ReactElement} from 'react';
 import {Outlet, useLocation} from 'react-router';
 import {Maybe} from '@ryandur/sand';
-import {Header} from '@page';
+import {Header} from '@page/Header';
 import {PageError} from '@page/closedRoom';
 import {Room as NoSuchRoom} from '@pages/NoRoom';
 import {DemosPage} from './DemosPage';

@@ -9,6 +9,18 @@
   }
 }
 
+#root .feedback-item {
+  --filled-gap: 0 calc(-1 * var(--base));
+
+  grid-area: feedback;
+}
+
+@media (--narrow-window) {
+  #root .feedback-item {
+    --filled-gap: calc(-1 * var(--base)) 0;
+  }
+}
+
 .feedback-sent {
   text-align: center;
 

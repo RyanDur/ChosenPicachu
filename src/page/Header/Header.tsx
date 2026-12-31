@@ -1,5 +1,6 @@
 import {FC, PropsWithChildren} from 'react';
 import {usePageNaming} from '@pageName';
+import './Header.css';
 
 export type Listing = {readonly title: string; readonly description: string};
 

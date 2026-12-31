@@ -1,0 +1,87 @@
+#root .app-header {
+  grid-area: header;
+  display: grid;
+  gap: var(--base);
+
+  .app-title {
+    grid-area: title;
+    align-self: center;
+    width: 100%;
+  }
+
+  &:not(:has(.header-settings)) .app-title {
+    grid-column: title-start / search-end;
+  }
+}
+
+@media not (--window-without-gutters) {
+  #root .app-header {
+    grid-template-columns: subgrid;
+    grid-template-areas: '. title title title title title search search search search search search';
+
+    .app-title {
+      padding-inline-start: var(--page-inset);
+    }
+  }
+}
+
+@media (--window-without-gutters) {
+  #root .app-header {
+    grid-template-columns: calc(var(--base-x-5) + var(--base-x-16_5)) 1fr 1fr;
+    grid-template-areas: 'title title search';
+
+    .app-title {
+      grid-area: title;
+      align-self: center;
+      padding-inline-start: var(--page-inset);
+    }
+  }
+}
+
+@media (--narrow-window) {
+  #root .app-header {
+    padding-inline: var(--page-inset);
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: minmax(var(--base-x-10), auto);
+    grid-template-areas: 'title search';
+
+    .app-title {
+      padding-inline-start: 0;
+    }
+  }
+}
+
+@media (--few-words-wide) {
+  #root .app-header .app-title { white-space: normal; }
+}
+
+@media (--phone-width) {
+  #root .app-header {
+    padding-block-start: var(--base);
+    grid-template-columns: 1fr;
+    grid-auto-rows: auto;
+    grid-template-areas:
+      'title'
+      'search';
+  }
+}
+
+@media not (--few-words-wide) {
+  @media (--narrow-short-window) {
+    #root .app-header {
+      grid-template-columns: auto 1fr;
+      grid-auto-rows: auto;
+      grid-template-areas: 'title search';
+    }
+  }
+}
+
+@media not (pointer: coarse) {
+  @media (--past-a-phone) {
+    #root .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+  }
+}

@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {homeListing} from '@pages/Home';
-import {Header} from '@page';
+import {Header} from '@page/Header';
 
 export const WaitingRoom: FC = () =>
   <>
