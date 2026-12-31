@@ -71,7 +71,7 @@ const TimelineMoment: FC<{moment: MomentKey}> = ({moment}) =>
 
 const momentCount = calendar.inOrder.length;
 
-const momentCountInWords = numberWords.of(momentCount).orElse(String(momentCount));
+const momentCountInWords = numberWords.of(momentCount);
 
 const lowercased = (title: string): string => `${title.charAt(0).toLowerCase()}${title.slice(1)}`;
 
