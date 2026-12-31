@@ -1,5 +1,6 @@
 .part-languages {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--base-x-0_5);
   margin-block-start: var(--base-x-0_5);
 
