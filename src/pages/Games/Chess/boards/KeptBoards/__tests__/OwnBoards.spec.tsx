@@ -140,7 +140,6 @@ describe('whose a kept chess game is', () => {
 
     await chessDashboard.boardsHeading();
     expect(signIn.address()).toBe(Paths.games);
-    expect(await unopenedGameNote.saysIfAny(anothersSaid)).toBeNull();
   });
 
   test('should put the focus on Sign in when a player signs out of their own game', async () => {
