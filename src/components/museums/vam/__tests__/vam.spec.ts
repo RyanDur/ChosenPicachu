@@ -1,7 +1,6 @@
 import {allRequests} from '@__test_support/allRequests';
 import {requestLog} from '@__test_support/requestLog';
-import {museumArt, museumResponses, standInMuseums, suggestedTitles} from '@components/museums/__test_support';
-import {collections} from '@components/museums';
+import {museumArt, museumResponses, standInMuseums, suggestedTitles, siteCollections} from '@components/museums/__test_support';
 import {Museum} from '@components/museums/museum';
 import {faker} from '@faker-js/faker';
 
@@ -18,7 +17,7 @@ describe('art from VAM', () => {
     test('turns a VAM page of works into art', async () => {
       allRequests.answerWith(JSON.stringify(museumResponses.vam.allArt));
 
-      const actual = await collections.pageOfWorks({page: 1, size: 8, museum: Museum.VAM}).orNull();
+      const actual = await siteCollections.pageOfWorks({page: 1, size: 8, museum: Museum.VAM}).orNull();
 
       expect(actual).toEqual(museumArt.vam.wall);
     });
@@ -29,7 +28,7 @@ describe('art from VAM', () => {
         records: museumResponses.vam.allArt.records.map(({_primaryMaker: _, ...record}) => record)
       }));
 
-      const actual = await collections.pageOfWorks({page: 1, size: 8, museum: Museum.VAM}).orNull();
+      const actual = await siteCollections.pageOfWorks({page: 1, size: 8, museum: Museum.VAM}).orNull();
 
       expect(actual?.pieces).toHaveLength(museumResponses.vam.allArt.records.length);
       expect(actual?.pieces.filter(piece => 'artistInfo' in piece)).toEqual([]);
@@ -43,7 +42,7 @@ describe('art from VAM', () => {
         records: [{...first, _primaryMaker: {}}, ...others]
       }));
 
-      const actual = await collections.pageOfWorks({page: 1, size: 8, museum: Museum.VAM}).orNull();
+      const actual = await siteCollections.pageOfWorks({page: 1, size: 8, museum: Museum.VAM}).orNull();
 
       const [{artistInfo: _, ...firstWithNoArtist}, ...otherPieces] = museumArt.vam.wall.pieces;
       expect(actual?.pieces).toEqual([firstWithNoArtist, ...otherPieces]);
@@ -57,7 +56,7 @@ describe('art from VAM', () => {
         records: [{...first, _images: {}}, ...others]
       }));
 
-      const actual = await collections.pageOfWorks({page: 1, size: 8, museum: Museum.VAM}).orNull();
+      const actual = await siteCollections.pageOfWorks({page: 1, size: 8, museum: Museum.VAM}).orNull();
 
       const [{picture: _, ...firstWithNoPicture}, ...otherPieces] = museumArt.vam.wall.pieces;
       expect(actual?.pieces).toEqual([firstWithNoPicture, ...otherPieces]);
@@ -67,7 +66,7 @@ describe('art from VAM', () => {
     test('names a work with no title by what it is', async () => {
       allRequests.answerWith(wallOf({_primaryTitle: '', objectType: 'Tea caddy'}));
 
-      const actual = await collections.pageOfWorks({page: 1, size: 8, museum: Museum.VAM}).orNull();
+      const actual = await siteCollections.pageOfWorks({page: 1, size: 8, museum: Museum.VAM}).orNull();
 
       expect(actual?.pieces[0]).toMatchObject({title: 'Tea caddy', altText: 'Tea caddy'});
     });
@@ -76,7 +75,7 @@ describe('art from VAM', () => {
     test('names a work without the tags VAM sets its title in', async () => {
       allRequests.answerWith(wallOf({_primaryTitle: 'Mr Kemble in <i>Hamlet<i>'}));
 
-      const actual = await collections.pageOfWorks({page: 1, size: 8, museum: Museum.VAM}).orNull();
+      const actual = await siteCollections.pageOfWorks({page: 1, size: 8, museum: Museum.VAM}).orNull();
 
       expect(actual?.pieces[0]).toMatchObject({title: 'Mr Kemble in Hamlet', altText: 'Mr Kemble in Hamlet'});
     });
@@ -85,7 +84,7 @@ describe('art from VAM', () => {
     test('names a work without the tags VAM sets what it is in', async () => {
       allRequests.answerWith(wallOf({_primaryTitle: '', objectType: 'Armchair (<i>bergère</i>)'}));
 
-      const actual = await collections.pageOfWorks({page: 1, size: 8, museum: Museum.VAM}).orNull();
+      const actual = await siteCollections.pageOfWorks({page: 1, size: 8, museum: Museum.VAM}).orNull();
 
       expect(actual?.pieces[0]).toMatchObject({title: 'Armchair (bergère)', altText: 'Armchair (bergère)'});
     });
@@ -93,7 +92,7 @@ describe('art from VAM', () => {
     test('keeps a title that is only a less-than sign', async () => {
       allRequests.answerWith(wallOf({_primaryTitle: '<', objectType: 'Print'}));
 
-      const actual = await collections.pageOfWorks({page: 1, size: 8, museum: Museum.VAM}).orNull();
+      const actual = await siteCollections.pageOfWorks({page: 1, size: 8, museum: Museum.VAM}).orNull();
 
       expect(actual?.pieces[0]).toMatchObject({title: '<', altText: '<'});
     });
@@ -101,7 +100,7 @@ describe('art from VAM', () => {
     test('asks VAM for the works matching a search term', async () => {
       standInMuseums.vam.answersAllArt(museumResponses.vam.allArt, {limit: 8, page: 1, search: 'rad'});
 
-      const actual = await collections.pageOfWorks({page: 1, size: 8, search: 'rad', museum: Museum.VAM}).orNull();
+      const actual = await siteCollections.pageOfWorks({page: 1, size: 8, search: 'rad', museum: Museum.VAM}).orNull();
 
       expect(actual).toEqual(museumArt.vam.wall);
     });
@@ -109,7 +108,7 @@ describe('art from VAM', () => {
     test('asks VAM for the works matching a search that holds an ampersand', async () => {
       standInMuseums.vam.answersAllArt(museumResponses.vam.allArt, {limit: 8, page: 1, search: 'rock & roll'});
 
-      const actual = await collections.pageOfWorks({page: 1, size: 8, search: 'rock & roll', museum: Museum.VAM}).orNull();
+      const actual = await siteCollections.pageOfWorks({page: 1, size: 8, search: 'rock & roll', museum: Museum.VAM}).orNull();
 
       expect(actual).toEqual(museumArt.vam.wall);
     });
@@ -119,7 +118,7 @@ describe('art from VAM', () => {
       const asked = wordsAsked();
       allRequests.answerWith(JSON.stringify({info: {record_count: 7, pages: 0, page_size: 8}, records: []}));
 
-      await collections.pageOfWorks({page: 3, size: 8, search: 'romeo', museum: Museum.VAM}).orNull();
+      await siteCollections.pageOfWorks({page: 3, size: 8, search: 'romeo', museum: Museum.VAM}).orNull();
 
       expect(asked).toEqual(['romeo']);
     });
@@ -136,7 +135,7 @@ describe('art from VAM', () => {
       standInMuseums.vam.answersAllArt(noWorks, {limit: 8, page: 1, search: words});
       standInMuseums.vam.answersAllArt(museumResponses.vam.allArt, {limit: 8, page: 1, search: inQuotes});
 
-      const actual = await collections.pageOfWorks({page: 1, size: 8, search: words, museum: Museum.VAM}).orNull();
+      const actual = await siteCollections.pageOfWorks({page: 1, size: 8, search: words, museum: Museum.VAM}).orNull();
 
       expect(actual).toEqual(museumArt.vam.wall);
     });
@@ -145,7 +144,7 @@ describe('art from VAM', () => {
       standInMuseums.vam.answersAllArt(noWorks, {limit: 8, page: 2, search: words});
       standInMuseums.vam.answersAllArt(museumResponses.vam.allArt, {limit: 8, page: 2, search: inQuotes});
 
-      const actual = await collections.pageOfWorks({page: 2, size: 8, search: words, museum: Museum.VAM}).orNull();
+      const actual = await siteCollections.pageOfWorks({page: 2, size: 8, search: words, museum: Museum.VAM}).orNull();
 
       expect(actual).toEqual(museumArt.vam.wall);
     });
@@ -154,7 +153,7 @@ describe('art from VAM', () => {
       standInMuseums.vam.answersAllArt(noWorks, {limit: 8, page: 1, search: words});
       standInMuseums.vam.answersAllArt(noWorks, {limit: 8, page: 1, search: inQuotes});
 
-      const actual = await collections.pageOfWorks({page: 1, size: 8, search: words, museum: Museum.VAM}).orNull();
+      const actual = await siteCollections.pageOfWorks({page: 1, size: 8, search: words, museum: Museum.VAM}).orNull();
 
       expect(actual).toEqual({pagination: {total: 0, limit: 8, totalPages: 0}, pieces: []});
     });
@@ -163,7 +162,7 @@ describe('art from VAM', () => {
       const asked = wordsAsked();
       allRequests.answerWith(JSON.stringify(noWorks));
 
-      await collections.pageOfWorks({page: 1, size: 8, search: ' ', museum: Museum.VAM}).orNull();
+      await siteCollections.pageOfWorks({page: 1, size: 8, search: ' ', museum: Museum.VAM}).orNull();
 
       expect(asked).toEqual([' ']);
     });
@@ -171,7 +170,7 @@ describe('art from VAM', () => {
     test('says there are none when VAM refuses the words in quotation marks', async () => {
       standInMuseums.vam.answersAllArt(noWorks, {limit: 8, page: 1, search: words});
 
-      const actual = await collections.pageOfWorks({page: 1, size: 8, search: words, museum: Museum.VAM}).orNull();
+      const actual = await siteCollections.pageOfWorks({page: 1, size: 8, search: words, museum: Museum.VAM}).orNull();
 
       expect(actual).toEqual({pagination: {total: 0, limit: 8, totalPages: 0}, pieces: []});
     });
@@ -179,7 +178,7 @@ describe('art from VAM', () => {
     test('fails when VAM refuses the words as the reader typed them', async () => {
       standInMuseums.vam.answersAllArt(museumResponses.vam.allArt, {limit: 8, page: 1, search: inQuotes});
 
-      const actual = await collections.pageOfWorks({page: 1, size: 8, search: words, museum: Museum.VAM}).value;
+      const actual = await siteCollections.pageOfWorks({page: 1, size: 8, search: words, museum: Museum.VAM}).value;
 
       expect(actual.isSuccess).toBe(false);
     });
@@ -188,7 +187,7 @@ describe('art from VAM', () => {
       const asked = wordsAsked();
       allRequests.answerWith(JSON.stringify(noWorks));
 
-      await collections.pageOfWorks({page: 1, size: 8, search: inQuotes, museum: Museum.VAM}).orNull();
+      await siteCollections.pageOfWorks({page: 1, size: 8, search: inQuotes, museum: Museum.VAM}).orNull();
 
       expect(asked).toEqual([inQuotes]);
     });
@@ -198,7 +197,7 @@ describe('art from VAM', () => {
     test('turns a VAM piece into art', async () => {
       allRequests.answerWith(JSON.stringify(museumResponses.vam.piece));
 
-      const actual = await collections.work({id: museumArt.vam.piece.id, museum: Museum.VAM}).orNull();
+      const actual = await siteCollections.work({id: museumArt.vam.piece.id, museum: Museum.VAM}).orNull();
 
       expect(actual).toEqual(museumArt.vam.piece);
     });
@@ -207,7 +206,7 @@ describe('art from VAM', () => {
     test('names a piece without the tags VAM sets its title in', async () => {
       allRequests.answerWith(pieceOf({titles: [{title: 'Mr Kemble in <i>Hamlet<i>'}], objectType: 'Print'}));
 
-      const actual = await collections.work({id: museumArt.vam.piece.id, museum: Museum.VAM}).orNull();
+      const actual = await siteCollections.work({id: museumArt.vam.piece.id, museum: Museum.VAM}).orNull();
 
       expect(actual).toMatchObject({title: 'Mr Kemble in Hamlet', altText: 'Mr Kemble in Hamlet'});
     });
@@ -216,7 +215,7 @@ describe('art from VAM', () => {
     test('names a piece with no title by what it is', async () => {
       allRequests.answerWith(pieceOf({titles: [], objectType: 'Tea caddy'}));
 
-      const actual = await collections.work({id: museumArt.vam.piece.id, museum: Museum.VAM}).orNull();
+      const actual = await siteCollections.work({id: museumArt.vam.piece.id, museum: Museum.VAM}).orNull();
 
       expect(actual).toMatchObject({title: 'Tea caddy', altText: 'Tea caddy'});
     });
@@ -224,7 +223,7 @@ describe('art from VAM', () => {
     test('names a piece Untitled when VAM says neither its title nor what it is', async () => {
       allRequests.answerWith(pieceOf({titles: [], objectType: ''}));
 
-      const actual = await collections.work({id: museumArt.vam.piece.id, museum: Museum.VAM}).orNull();
+      const actual = await siteCollections.work({id: museumArt.vam.piece.id, museum: Museum.VAM}).orNull();
 
       expect(actual).toMatchObject({title: 'Untitled', altText: 'Untitled'});
     });
@@ -232,7 +231,7 @@ describe('art from VAM', () => {
     test('names no artist when VAM credits no maker', async () => {
       allRequests.answerWith(JSON.stringify({record: {...museumResponses.vam.piece.record, artistMakerPerson: []}}));
 
-      const actual = await collections.work({id: museumArt.vam.piece.id, museum: Museum.VAM}).orNull();
+      const actual = await siteCollections.work({id: museumArt.vam.piece.id, museum: Museum.VAM}).orNull();
 
       expect(actual).not.toHaveProperty('artistInfo');
     });
@@ -244,7 +243,7 @@ describe('art from VAM', () => {
     test("reads the suggestions out of VAM's answer", async () => {
       allRequests.answerWith(JSON.stringify(museumResponses.vam.suggestions));
 
-      const actual = await collections.suggestions({
+      const actual = await siteCollections.suggestions({
         search, count: suggestedTitles.length, museum: Museum.VAM
       }).orNull();
 
@@ -259,7 +258,7 @@ describe('art from VAM', () => {
         records: [{...first, _primaryMaker: {}}, ...others]
       }));
 
-      const actual = await collections.suggestions({
+      const actual = await siteCollections.suggestions({
         search, count: suggestedTitles.length, museum: Museum.VAM
       }).orNull();
 
@@ -271,7 +270,7 @@ describe('art from VAM', () => {
         museumResponses.vam.suggestions, {search, count: suggestedTitles.length}
       );
 
-      const actual = await collections.suggestions({
+      const actual = await siteCollections.suggestions({
         search, count: suggestedTitles.length, museum: Museum.VAM
       }).orNull();
 
@@ -283,7 +282,7 @@ describe('art from VAM', () => {
       const [first, ...others] = museumResponses.vam.suggestions.records;
       allRequests.answerWith(JSON.stringify({...museumResponses.vam.suggestions, records: [{...first, _primaryTitle: ''}, ...others]}));
 
-      const actual = await collections.suggestions({
+      const actual = await siteCollections.suggestions({
         search, count: suggestedTitles.length, museum: Museum.VAM
       }).orNull();
 
@@ -295,7 +294,7 @@ describe('art from VAM', () => {
       const [first] = museumResponses.vam.suggestions.records;
       allRequests.answerWith(JSON.stringify({...museumResponses.vam.suggestions, records: [{...first, _primaryTitle: '\tLeeds'}]}));
 
-      const actual = await collections.suggestions({
+      const actual = await siteCollections.suggestions({
         search, count: suggestedTitles.length, museum: Museum.VAM
       }).orNull();
 
@@ -307,7 +306,7 @@ describe('art from VAM', () => {
       const [first] = museumResponses.vam.suggestions.records;
       allRequests.answerWith(JSON.stringify({...museumResponses.vam.suggestions, records: [{...first, _primaryTitle: 'Mr Kemble in <i>Hamlet<i>'}]}));
 
-      const actual = await collections.suggestions({
+      const actual = await siteCollections.suggestions({
         search, count: suggestedTitles.length, museum: Museum.VAM
       }).orNull();
 

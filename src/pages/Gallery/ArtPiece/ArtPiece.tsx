@@ -5,10 +5,11 @@ import {useHydration} from '@components';
 import {useEasel} from '@pages/Gallery/ArtPiece/easel';
 import {Image, pictureSizes} from '@pages/Gallery/Image';
 import {useGallery} from '@pages/Gallery/wall';
+import {galleryCollections} from '@pages/Gallery/galleryCollections';
 import {openingChoices} from '@pages/Gallery/openingChoices';
 import {bannerChange, useBannerDispatch} from '@banners';
 import {errorPhrases} from '@transport';
-import {collections, Art, museumReply} from '@components/museums';
+import {Art, museumReply} from '@components/museums';
 import noImage from '../../../assets/icons/missing-art.svg?url';
 import './ArtPiece.css';
 import '../StandIn.css';
@@ -27,7 +28,7 @@ export const ArtPiece: FC = () => {
   useEffect(() => museumReply.ask(
     hydrated
       ? maybe(id).map(chosen => () =>
-        collections.work({id: chosen, museum: maybe(museum).orElse(openingChoices.museum)}))
+        galleryCollections.work({id: chosen, museum: maybe(museum).orElse(openingChoices.museum)}))
       : nothing(),
     dispatch,
     error => dispatchBanner(bannerChange.raised(errorPhrases.with('the museum')(error)))

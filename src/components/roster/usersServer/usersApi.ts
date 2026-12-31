@@ -1,7 +1,7 @@
 import * as schema from 'schemawax';
 import {isValid} from 'date-fns';
 import {Result} from '@ryandur/sand';
-import {environment, http} from '@transport';
+import {http} from '@transport';
 import {decoded} from '@transport';
 import {HTTPError} from '@transport';
 import {NewUser, User} from '../profile';
@@ -34,14 +34,14 @@ const UserDecoder = schema.object({
   optional: {work: schema.oneOf(schema.literal('home'), AddressDecoder), details: schema.string}
 });
 
-const {usersDomain} = environment;
+export const usersApi = (usersDomain: string): UsersAPI => {
+  const getAll = (): Result.Async<User[], HTTPError> =>
+    http.get(usersDomain).mBind(decoded.by(schema.array(UserDecoder)));
 
-const getAll = (): Result.Async<User[], HTTPError> =>
-  http.get(usersDomain).mBind(decoded.by(schema.array(UserDecoder)));
-
-export const usersApi: UsersAPI = {
-  getAll,
-  add: user => http.post(usersDomain, user).mBind(decoded.by(schema.array(UserDecoder))),
-  update: user => http.put(`${usersDomain}/${user.id}`, user).mBind(getAll),
-  delete: user => http.delete(`${usersDomain}/${user.id}`).mBind(getAll)
+  return {
+    getAll,
+    add: user => http.post(usersDomain, user).mBind(decoded.by(schema.array(UserDecoder))),
+    update: user => http.put(`${usersDomain}/${user.id}`, user).mBind(getAll),
+    delete: user => http.delete(`${usersDomain}/${user.id}`).mBind(getAll)
+  };
 };

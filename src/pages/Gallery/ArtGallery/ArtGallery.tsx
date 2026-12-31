@@ -1,11 +1,12 @@
 import {FC, useEffect} from 'react';
 import {Image, pictureSizes} from '@pages/Gallery/Image';
 import {useGallery} from '@pages/Gallery/wall';
+import {galleryCollections} from '@pages/Gallery/galleryCollections';
 import {useGalleryLinks} from '@pages/Gallery/galleryLinks';
 import {empty, maybe} from '@ryandur/sand';
 import {bannerChange, useBannerDispatch} from '@banners';
 import {errorPhrases} from '@transport';
-import {collections, museumReply} from '@components/museums';
+import {museumReply} from '@components/museums';
 import noImageGallery from '../../../assets/icons/missing-wall.svg?url';
 import './ArtGallery.css';
 import '../StandIn.css';
@@ -18,7 +19,7 @@ export const ArtGallery: FC = () => {
   const dispatchBanner = useBannerDispatch();
 
   useEffect(() => museumReply.ask(
-    maybe(museum).map(chosen => () => collections.pageOfWorks({page, size, search, museum: chosen})),
+    maybe(museum).map(chosen => () => galleryCollections.pageOfWorks({page, size, search, museum: chosen})),
     dispatch,
     error => dispatchBanner(bannerChange.raised(errorPhrases.with('the museum')(error)))
   ), [page, search, museum, size, dispatch, dispatchBanner]);
