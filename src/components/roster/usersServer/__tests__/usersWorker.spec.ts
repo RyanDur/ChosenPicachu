@@ -126,13 +126,10 @@ describe('reaching the users server', () => {
     const container = workersContainer();
     const {handlers, outcomes} = heard();
     const stop = usersWorker.reach({workers: some(container.workers), after: clock.after}, handlers);
-    const controlChanged = new Promise<void>(resolve => {
-      container.workers.addEventListener('controllerchange', () => resolve(), {once: true});
-    });
 
     stop();
     container.takeControl();
-    await controlChanged;
+    await container.controlTaken();
     await passes(10_000);
 
     expect(outcomes()).toEqual([]);

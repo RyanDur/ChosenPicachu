@@ -3,6 +3,7 @@ import {Workers} from '@transport';
 export type WatchedWorkers = {
   readonly workers: Workers;
   readonly takeControl: () => void;
+  readonly controlTaken: () => Promise<void>;
   readonly posted: () => readonly string[];
   readonly registered: () => number;
   readonly controlled: () => boolean;
@@ -17,6 +18,9 @@ export const workersContainer = (
   {controlled = false, registering = Promise.resolve({})}: Container = {}
 ): WatchedWorkers => {
   const events = new EventTarget();
+  const taken = new Promise<void>(resolve => {
+    events.addEventListener('controllerchange', () => resolve(), {once: true});
+  });
   const posted: string[] = [];
   let registered = 0;
   let inControl = controlled;
@@ -36,6 +40,7 @@ export const workersContainer = (
       workers.controller = {};
       setTimeout(() => events.dispatchEvent(new Event('controllerchange')));
     },
+    controlTaken: () => taken,
     posted: () => posted,
     registered: () => registered,
     controlled: () => inControl
