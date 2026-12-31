@@ -739,6 +739,20 @@ describe('leaving the players someone follows before Lichess has answered', () =
     expect(first.isDropped()).toBe(true);
   });
 
+  test('should hear about the players on the next page, with nothing said of the question dropped', async () => {
+    followedPlayers.areAt(followedPlayers.manyOf(9));
+    const games = followedPlayers.gamesAreHeld();
+    opensAs(both);
+    await games.next();
+
+    await friends.turnsTo('Next');
+    (await games.next(2)).lets(followedPlayers.linesOf([{id: 'iet0Heir', lastMoveAt: Date.now()}]));
+
+    await waitFor(async () => expect(await friends.lastPlayed('friend_9')).toBe('today'));
+    expect(signIn.saysIfAny('Lichess did not answer, so when you last played may be missing here. ' +
+      'Reload the page in a minute to ask again.')).toBeNull();
+  });
+
   test('should let a move through when a game opens, and ask for the list again after', async () => {
     const held = followedPlayers.areHeld();
     const streams = lichessGame.streamsAt(lichess);
