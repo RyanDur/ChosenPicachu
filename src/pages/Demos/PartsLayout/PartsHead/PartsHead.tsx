@@ -4,7 +4,7 @@ import {classes, useHydration} from '@components';
 import {useControls} from '../../readerSettings/useControls';
 import {PartsCount} from './PartsCount';
 import {partsListId} from '../partsListId';
-import '../../PartsLayout.css';
+import './PartsHead.css';
 
 export const PartsHead: FC<PropsWithChildren> = ({children}) => {
   const {parts, change} = useControls();

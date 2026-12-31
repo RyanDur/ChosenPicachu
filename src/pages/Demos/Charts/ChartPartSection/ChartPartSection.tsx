@@ -7,6 +7,7 @@ import {PartsHead} from '../../PartsLayout/PartsHead';
 import {PartsPanel} from '../../PartsLayout/PartsPanel';
 import '../../PartsLayout.css';
 import '../../PartPage.css';
+import './ChartPartSection.css';
 
 const chartQuestion = 'The chart this tutorial builds';
 

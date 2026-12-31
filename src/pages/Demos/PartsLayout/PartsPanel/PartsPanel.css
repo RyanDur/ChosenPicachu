@@ -1,0 +1,24 @@
+.parts-panel {
+  padding-block: calc(var(--parts-head-reach) + var(--base-x-2)) var(--demo-gap, var(--base-x-3));
+}
+
+@media (--parts-stand-beside) {
+  .parts-panel {
+    position: sticky;
+    inset-block-start: calc(var(--parts-inset) + var(--parts-head-reach) + var(--base-x-2));
+    max-block-size: calc(100svh - var(--parts-inset) - var(--parts-head-reach) - var(--base-x-4));
+    margin-block-start: calc(var(--parts-head-reach) + var(--base-x-2));
+    padding-block: 0;
+    overflow: hidden auto;
+    container-type: inline-size;
+    pointer-events: none;
+    display: grid;
+    grid-template-columns: minmax(0, 13fr) minmax(0, 1fr) minmax(0, 7fr);
+
+    & > * {
+      pointer-events: auto;
+      grid-column: 3;
+      inline-size: calc(100cqi * 7 / 21);
+    }
+  }
+}
