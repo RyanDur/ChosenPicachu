@@ -23,4 +23,3 @@ export {WhatwgFounding} from './WhatwgFounding';
 export {WiredRedesign} from './WiredRedesign';
 export {ZenGarden} from './ZenGarden';
 export {MomentConcernsContext} from './momentConcernsContext';
-export {numberWords} from './numberWords';

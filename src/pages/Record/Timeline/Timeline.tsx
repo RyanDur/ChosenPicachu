@@ -25,12 +25,12 @@ import {
   VendorTags,
   WhatwgFounding,
   WiredRedesign,
-  ZenGarden,
-  numberWords
+  ZenGarden
 } from '../moments';
 import {FullerStory} from '../moments/FullerStory';
 import {MomentKey, calendar, SharedYear} from '../calendar';
 import {concerns} from '../concerns';
+import {numberWords} from '../numberWords';
 import '../Record.css';
 import '../Moments.css';
 import './Timeline.css';
