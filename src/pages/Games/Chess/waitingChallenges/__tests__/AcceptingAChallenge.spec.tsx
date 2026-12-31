@@ -8,6 +8,7 @@ import {waitingChallengeList} from '../WaitingChallengeList/__test_support/waiti
 import {gameMenu} from '../../gameMenu/GameMenu/__test_support/gameMenu';
 import {chessDashboard} from '../../ChessClub/ChessDashboard/__test_support/chessDashboard';
 import {signIn} from '../../seat/__test_support/signIn';
+import {movesCard} from '../../ChessGame/MovesCard/__test_support/movesCard';
 
 const lichess = environment.lichessDomain;
 
@@ -52,7 +53,7 @@ describe('accepting a challenge', () => {
     (await games.live()).sends(lichessGame.full('', {
       side: 'black', opponent: {id: 'marco_egret', name: 'marco_egret'}
     }));
-    expect(await chessDashboard.says(/You play black\.$/)).toBeVisible();
+    expect(await movesCard.says(/You play black\.$/)).toBeVisible();
     expect(accepting.sent).toEqual(['Xe0KZgVJ']);
   });
 

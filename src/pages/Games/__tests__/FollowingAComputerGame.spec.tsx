@@ -17,6 +17,7 @@ import {playersTime} from '../Chess/__test_support/playersTime';
 import {signIn} from '../Chess/seat/__test_support/signIn';
 import {unopenedGameNote} from '../Chess/boards/KeptBoards/__test_support/unopenedGameNote';
 import {KeptGame, keptGames} from '../Chess/keptGames';
+import {movesCard} from '../Chess/ChessGame/MovesCard/__test_support/movesCard';
 
 const {millisecondsInSecond} = timeLengths;
 
@@ -142,7 +143,7 @@ describe('following a game against the computer', () => {
     await passes(millisecondsInSecond);
     (await streams.live()).sends(lichessGame.full('e2e4'));
 
-    await waitFor(() => expect(signIn.saysIfAny(behind)).toBeNull());
+    await waitFor(async () => expect(await movesCard.saysIfAny(behind)).toBeNull());
   });
 
   test('should close, and not be asked for again, when someone else signs in after its player', async () => {
