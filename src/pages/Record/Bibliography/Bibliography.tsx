@@ -1,5 +1,6 @@
 import {FC} from 'react';
-import {presentationSources} from './sources';
+import {presentationSources} from '../sources';
+import './Bibliography.css';
 
 export const Bibliography: FC = () =>
   <section className="bibliography" aria-labelledby="the-research">

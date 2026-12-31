@@ -10,7 +10,6 @@ export {FirstBrowser} from './FirstBrowser';
 export {FirstWebProposal} from './FirstWebProposal';
 export {FluxPattern} from './FluxPattern';
 export {Frameworks} from './Frameworks';
-export {FullerStory} from './FullerStory';
 export {HtmlFive} from './HtmlFive';
 export {HtmlTwo} from './HtmlTwo';
 export {NewsgroupPosts} from './NewsgroupPosts';

@@ -1,0 +1,39 @@
+.research-title {
+  margin: 0;
+  display: inline;
+}
+
+.bibliography .shelves {
+  &::details-content {
+    display: grid;
+  }
+
+  > .fold-bar + * {
+    margin-top: var(--base-x-2_5);
+  }
+
+  .fold-bar {
+    width: fit-content;
+  }
+}
+
+.shelf {
+  display: grid;
+  gap: var(--base-x-1_5);
+}
+
+.shelf-title {
+  margin: 0;
+}
+
+.works {
+  margin: 0;
+  padding-inline-start: var(--base-x-2_5);
+  display: grid;
+  gap: var(--base);
+}
+
+.provenance {
+  overflow-wrap: anywhere;
+  margin-inline-start: var(--base);
+}

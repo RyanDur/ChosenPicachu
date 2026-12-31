@@ -1,4 +1,5 @@
 import {FC, PropsWithChildren} from 'react';
+import './FullerStory.css';
 
 export const FullerStory: FC<PropsWithChildren> = ({children}) =>
   <details className="fuller-story" name="record">

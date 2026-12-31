@@ -13,7 +13,6 @@ import {
   FirstWebProposal,
   FluxPattern,
   Frameworks,
-  FullerStory,
   HtmlFive,
   HtmlTwo,
   MomentConcernsContext,
@@ -28,9 +27,13 @@ import {
   WiredRedesign,
   ZenGarden,
   numberWords
-} from './moments';
-import {MomentKey, calendar, SharedYear} from './calendar';
-import {concerns} from './concerns';
+} from '../moments';
+import {FullerStory} from '../moments/FullerStory';
+import {MomentKey, calendar, SharedYear} from '../calendar';
+import {concerns} from '../concerns';
+import '../Record.css';
+import '../Moments.css';
+import './Timeline.css';
 
 const matchMoment = matchOn([...calendar.inOrder]);
 

@@ -1,0 +1,1 @@
+export {RecordFooter} from './RecordFooter';

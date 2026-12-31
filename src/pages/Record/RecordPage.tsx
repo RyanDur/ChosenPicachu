@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {Timeline} from './Timeline';
-import {ConcernStories} from './stories';
+import {ConcernStories} from './ConcernStories';
 import {Concert} from './Concert';
 import {Bibliography} from './Bibliography';
 import {RecordFooter} from './RecordFooter';

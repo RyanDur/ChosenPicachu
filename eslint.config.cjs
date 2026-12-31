@@ -271,7 +271,7 @@ const dressedWithReason = [
   // knows where MDN's pages are, so a caller names only the page's path
   'src/components/MdnLink.tsx',
   // a scroller the keyboard reaches and scrolls, named by its caption
-  'src/pages/Record/moments/PeriodSample.tsx',
+  'src/pages/Record/moments/PeriodSample/PeriodSample.tsx',
   // a drawing used twice, whose points no class can share
   'src/pages/Demos/tutorial/drawing/Chevron.tsx',
   // a drawing used twice, whose points no class can share
