@@ -30,7 +30,7 @@ const until = (life, awaited, check) => new Promise((resolve, reject) => {
   look();
 });
 
-const feedClient = port => new Promise(resolve => {
+const socketClient = port => new Promise(resolve => {
   const socket = connect(port);
   let heard = '';
   socket.on('data', chunk => {
@@ -164,7 +164,7 @@ describe('the stub stage', () => {
   test('should keep running after a feed client sends a frame it cannot read', async () => {
     const {stage, port, life} = await stageUp();
     try {
-      const client = await feedClient(port);
+      const client = await socketClient(port);
       client.write(handshake);
       await until(life, 'the handshake to be accepted', () => client.heard().includes('101 Switching Protocols'));
       client.write(maskedText('subscribe'));
@@ -200,6 +200,32 @@ describe('the stub stage', () => {
     stage.kill();
 
     expect(answer).toMatch(/^HTTP\/1\.1 501/);
+    expect(next).toMatch(/^HTTP\/1\.1 200/);
+  });
+
+  test('should keep running after a browser leaves before its feedback has all come', async () => {
+    const {stage, port, life} = await stageUp();
+    try {
+      const browser = await socketClient(port);
+      browser.write('POST /feedback-graphql HTTP/1.1\r\nHost: localhost\r\nContent-Length: 99\r\n\r\n{"query":');
+      browser.hangUp();
+      await until(life, 'the stage to complain about the feedback', () => life.complaints.join('').includes('the stage could not answer /feedback-graphql'));
+
+      const next = await answerTo(port, get('/ChosenPicachu/env.js'));
+
+      expect(next).toMatch(/^HTTP\/1\.1 200/);
+    } finally {
+      stage.kill();
+    }
+  });
+
+  test('should keep running after a request for a picture it never recorded', async () => {
+    const {stage, port} = await stageUp();
+
+    await answerTo(port, get('/vam-image/999/full/!800,/0/default.jpg'));
+    const next = await answerTo(port, get('/ChosenPicachu/env.js'));
+    stage.kill();
+
     expect(next).toMatch(/^HTTP\/1\.1 200/);
   });
 });
