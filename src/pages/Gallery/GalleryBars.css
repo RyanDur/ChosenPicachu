@@ -35,6 +35,7 @@
 @media (--narrow-window) {
   #root .filter {
     position: relative;
+    align-items: stretch;
     width: auto;
   }
 

@@ -42,13 +42,9 @@
 }
 
 @media (--narrow-window) {
-  :root {
-    --page-control-block: calc(var(--page-control-row) * 2 + var(--base));
-  }
-
   @media (--past-a-phone) {
     :root:has(.filter .page-control) {
-      --filter-block: var(--page-control-block);
+      --filter-block: calc(var(--page-control-row) + var(--base) + var(--base-x-4));
     }
   }
 
@@ -58,8 +54,7 @@
       '. .' calc(var(--page-control-row) * 0.1)
       'go-to per-page' var(--base-x-4)
       '. .' var(--base)
-      'submit submit' var(--base-x-4)
-      '. .' var(--base-x-4)
+      'submit submit' 1fr
       / minmax(0, 1fr) minmax(0, 1fr);
   }
 }
