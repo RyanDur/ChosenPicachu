@@ -46,9 +46,10 @@ describe('playing a move with nobody signed in', () => {
 describe('opening a tab after the sign-in kept for it has run out', () => {
   test('should have nobody signed in from the start', async () => {
     const browser = freshBrowser();
-    await playersAccess.ranOutSinceLastVisit({browser});
+    const time = steppedClock().clock;
+    await playersAccess.ranOutSinceLastVisit({browser, now: time.now});
 
-    expect(tabPlayerSession(browser.tab()).now()).toEqual({type: 'signedOut'});
+    expect(tabPlayerSession(browser.tab(), time).now()).toEqual({type: 'signedOut'});
   });
 });
 

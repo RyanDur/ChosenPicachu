@@ -2,12 +2,13 @@ import {waitFor} from '@testing-library/react';
 import {millisecondsInSecond} from 'date-fns/constants';
 import {Paths} from '@navigation';
 import {environment} from '@transport';
-import {heldClock} from '@__test_support/heldClock';
 import {FreshBrowser} from '@__test_support/freshBrowser';
+import type {PageTime} from '@page/pageTime';
 import {lichessGame} from '@components/lichess/__test_support';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
 import {chessDashboard} from '../Chess/ChessClub/ChessDashboard/__test_support/chessDashboard';
 import {newGame} from '../Chess/newGame/NewGame/__test_support/newGame';
+import {playersTime} from '../Chess/__test_support/playersTime';
 import {signIn} from '../Chess/seat/__test_support/signIn';
 import {KeptGame, keptGames} from '../Chess/keptGames';
 
@@ -42,7 +43,8 @@ const browserOf = (name: string, ...games: readonly KeptGame[]): FreshBrowser =>
   return browser;
 };
 
-const opensBoardIn = (browser: FreshBrowser) => signIn.gamesAt(board, signIn.asItIs, browser);
+const opensBoardIn = (browser: FreshBrowser, time?: PageTime) =>
+  signIn.gamesAt(board, signIn.asItIs, browser, time);
 
 const keptIn = (browser: FreshBrowser): readonly KeptGame[] =>
   keptGames.readFrom(browser.tab()).map(({games}) => games).orElse([]);
@@ -106,32 +108,30 @@ describe('following a game against the computer', () => {
   });
 
   test('should say the board may be behind because Lichess is busy when it asks for a wait', async () => {
-    heldClock.hold();
-    onTestFinished(() => void vi.useRealTimers());
+    const {time, passes} = playersTime.stepped();
     const streams = lichessGame.streamsAt(lichess);
-    opensBoardIn(browserOf('Ryan_D', kept));
+    opensBoardIn(browserOf('Ryan_D', kept), time);
     const stream = await streams.live();
     stream.sends(lichessGame.full('e2e4'));
     lichessGame.answersWith(lichess, 429);
     stream.breaks();
     await chessGame.resultSaid(behind);
 
-    await heldClock.moves(millisecondsInSecond);
+    await passes(millisecondsInSecond);
 
     expect(await chessGame.resultSaid(busyBehind)).toBeVisible();
   });
 
   test('should say the board is up to date again once Lichess answers', async () => {
-    heldClock.hold();
-    onTestFinished(() => void vi.useRealTimers());
+    const {time, passes} = playersTime.stepped();
     const streams = lichessGame.streamsAt(lichess);
-    opensBoardIn(browserOf('Ryan_D', kept));
+    opensBoardIn(browserOf('Ryan_D', kept), time);
     const stream = await streams.live();
     stream.sends(lichessGame.full('e2e4'));
     stream.breaks();
     expect(await chessGame.resultSaid(behind)).toBeVisible();
 
-    await heldClock.moves(millisecondsInSecond);
+    await passes(millisecondsInSecond);
     (await streams.live()).sends(lichessGame.full('e2e4'));
 
     await waitFor(() => expect(signIn.saysIfAny(behind)).toBeNull());
@@ -166,18 +166,17 @@ describe('following a game against the computer', () => {
 
   describe('when the same player signs in again in another tab', () => {
     const signsInAgainElsewhere = async () => {
-      heldClock.hold();
-      onTestFinished(() => void vi.useRealTimers());
+      const {time, passes} = playersTime.stepped();
       const streams = lichessGame.streamsAt(lichess);
       const browser = browserOf('Ryan_D', kept);
-      const visit = opensBoardIn(browser);
+      const visit = opensBoardIn(browser, time);
       const stream = await streams.live();
       stream.sends(lichessGame.full('e2e4'));
       signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_newer');
       lichessGame.refuses(lichess, 'lio_madeUp');
       stream.breaks();
       await chessGame.resultSaid(behind);
-      await heldClock.moves(millisecondsInSecond);
+      await passes(millisecondsInSecond);
       await waitFor(() => expect(streams.tokens).toEqual(['Bearer lio_madeUp', 'Bearer lio_newer']));
       return {streams, visit};
     };
@@ -229,8 +228,8 @@ describe('following a game against the computer', () => {
 describe('two tabs on the same game', () => {
   const playersMove: KeptGame = {...kept, moves: [{from: 'e2', to: 'e4'}, {from: 'e7', to: 'e5'}]};
 
-  const opensTabIn = (browser: FreshBrowser) =>
-    signIn.gamesAt(board, page => ({...page, navigator: {locks}}), browser);
+  const opensTabIn = (browser: FreshBrowser, time?: PageTime) =>
+    signIn.gamesAt(board, page => ({...page, navigator: {locks}}), browser, time);
 
   const boardTakesMoves = () => waitFor(async () =>
     expect(await chessGame.found()).toHaveAccessibleDescription(/Enter picks up a piece/));
@@ -239,17 +238,18 @@ describe('two tabs on the same game', () => {
     expect(await chessGame.found()).toHaveAccessibleDescription('Arrow keys move between squares.'));
 
   const opensTwoTabs = async (moves = 'e2e4 e7e5') => {
+    const {time, ...steps} = playersTime.stepped();
     const streams = lichessGame.streamsAt(lichess);
     const sending = lichessGame.movesAt(lichess);
     const browser = browserOf('Ryan_D', playersMove);
-    const first = opensTabIn(browser);
+    const first = opensTabIn(browser, time);
     const followed = await streams.live();
     followed.sends(lichessGame.full(moves));
     await boardTakesMoves();
     first.goesToBackground();
-    opensTabIn(browser);
+    opensTabIn(browser, time);
     await boardTakesMoves();
-    return {streams, sending, first, followed};
+    return {streams, sending, first, followed, ...steps};
   };
 
   test('should move in the second while the first follows and does nothing', async () => {
@@ -326,13 +326,12 @@ describe('two tabs on the same game', () => {
   });
 
   test('should go on following in the first while it is only behind', async () => {
-    heldClock.hold();
-    onTestFinished(() => void vi.useRealTimers());
-    const {streams, followed} = await opensTwoTabs();
+    const {streams, followed, passes, waitStarts} = await opensTwoTabs();
     const timesOpened = streams.timesOpened();
 
     followed.breaks();
-    await heldClock.moves(millisecondsInSecond);
+    await waitStarts(millisecondsInSecond);
+    await passes(millisecondsInSecond);
 
     await waitFor(() => expect(streams.timesOpened()).toBe(timesOpened + 1));
     await boardTakesMoves();
@@ -340,6 +339,8 @@ describe('two tabs on the same game', () => {
 });
 
 describe('the address of a game this browser does not keep', () => {
+  const noGameAnswer = 'Lichess did not answer, so this game is not open. Try again in a minute.';
+
   test('should open the game Lichess has there', async () => {
     const streams = lichessGame.streamsAt(lichess);
     opensBoardIn(browserOf('Ryan_D'));
@@ -403,15 +404,16 @@ describe('the address of a game this browser does not keep', () => {
   });
 
   test('should say Lichess did not answer after twenty seconds of silence', async () => {
-    heldClock.hold();
-    onTestFinished(() => void vi.useRealTimers());
+    const {time, passes} = playersTime.stepped();
     const streams = lichessGame.streamsAt(lichess);
-    opensBoardIn(browserOf('Ryan_D'));
+    opensBoardIn(browserOf('Ryan_D'), time);
     await streams.live();
 
-    await heldClock.moves(20 * millisecondsInSecond);
+    await passes(20 * millisecondsInSecond - 1);
+    expect(signIn.saysIfAny(noGameAnswer)).toBeNull();
+    await passes(1);
 
-    expect(await signIn.says('Lichess did not answer, so this game is not open. Try again in a minute.')).toBeVisible();
+    expect(await signIn.says(noGameAnswer)).toBeVisible();
   });
 
   test('should say Lichess is busy when it is asked too often', async () => {

@@ -1,5 +1,5 @@
 import {waitFor} from '@testing-library/react';
-import {heldClock} from '@__test_support/heldClock';
+import {millisecondsInSecond} from 'date-fns/constants';
 import {appAddress} from '@__test_support/appAddress';
 import {Paths} from '@navigation';
 import {environment} from '@transport';
@@ -8,6 +8,7 @@ import {homePage} from '../../Home/__test_support/homePage';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
 import {chessDashboard} from '../Chess/ChessClub/ChessDashboard/__test_support/chessDashboard';
 import {newGame} from '../Chess/newGame/NewGame/__test_support/newGame';
+import {playersTime} from '../Chess/__test_support/playersTime';
 import {signIn} from '../Chess/seat/__test_support/signIn';
 
 const openGame = `${Paths.games}?games-board=kept#chess-game`;
@@ -415,45 +416,49 @@ describe('signing in with Lichess', () => {
   });
 
   describe('when Lichess is slow', () => {
-    afterEach(() => {
-      vi.useRealTimers();
-    });
+    const noAnswer = 'Lichess did not answer, so you are still signed out. Try again in a minute.';
+
+    const comesBackToSilence = async (asked: Promise<void>) => {
+      const left = await signIn.leaves(Paths.games);
+      const {time, passes} = playersTime.stepped();
+      signIn.comesBack(left, {code: 'given'}, signIn.asItIs, time);
+      await asked;
+      return {passes};
+    };
 
     test('should say Lichess did not answer after ten seconds', async () => {
-      signIn.keepsPlayerWaiting();
-      const left = await signIn.leaves(Paths.games);
-      heldClock.hold();
+      const {asked} = signIn.keepsPlayerWaiting();
+      const {passes} = await comesBackToSilence(asked);
 
-      signIn.comesBack(left, {code: 'given'});
-      await heldClock.moves(10_000);
+      await passes(10 * millisecondsInSecond - 1);
+      expect(signIn.saysIfAny(noAnswer)).toBeNull();
+      await passes(1);
 
-      expect(await signIn.says('Lichess did not answer, so you are still signed out. Try again in a minute.'))
-        .toBeVisible();
+      expect(await signIn.says(noAnswer)).toBeVisible();
     });
 
     test('should take back the access when Lichess gives no name after ten seconds', async () => {
       const taken = signIn.accessTaken();
-      signIn.keepsNameBack();
-      const left = await signIn.leaves(Paths.games);
-      heldClock.hold();
+      const {asked} = signIn.keepsNameBack();
+      const {passes} = await comesBackToSilence(asked);
 
-      signIn.comesBack(left, {code: 'given'});
-      await heldClock.moves(10_000);
+      await passes(10 * millisecondsInSecond - 1);
+      expect(taken).toEqual([]);
+      await passes(1);
 
       await waitFor(() => expect(taken).toEqual(['Bearer lio_madeUp']));
     });
 
     test('should say Lichess did not answer when it gives no name after ten seconds', async () => {
       signIn.accessTaken();
-      signIn.keepsNameBack();
-      const left = await signIn.leaves(Paths.games);
-      heldClock.hold();
+      const {asked} = signIn.keepsNameBack();
+      const {passes} = await comesBackToSilence(asked);
 
-      signIn.comesBack(left, {code: 'given'});
-      await heldClock.moves(10_000);
+      await passes(10 * millisecondsInSecond - 1);
+      expect(signIn.saysIfAny(noAnswer)).toBeNull();
+      await passes(1);
 
-      expect(await signIn.says('Lichess did not answer, so you are still signed out. Try again in a minute.'))
-        .toBeVisible();
+      expect(await signIn.says(noAnswer)).toBeVisible();
     });
   });
 
@@ -743,30 +748,29 @@ describe('signing out of Lichess', () => {
   });
 
   describe('when Lichess is slow', () => {
-    afterEach(() => {
-      vi.useRealTimers();
-    });
-
     test('should go on to Lichess after two seconds without an answer', async () => {
       signIn.leavesAccessUnanswered();
-      const {leftFor} = await signIn.signsIn();
+      const {time, passes} = playersTime.stepped();
+      const {leftFor} = await signIn.signsIn(false, time);
       await signIn.opensAccount();
-      heldClock.hold();
 
       await signIn.signsOutOfBoth();
-      await heldClock.moves(2000);
+      await passes(2 * millisecondsInSecond - 1);
+      expect(leftFor()).toEqual([]);
+      await passes(1);
 
       await waitFor(() => expect(leftFor()).toEqual(['https://lichess.test/logout']));
     });
 
     test('should go on to Lichess only once when it has answered', async () => {
       signIn.accessTaken();
-      const {leftFor} = await signIn.signsIn();
+      const {time, passes} = playersTime.stepped();
+      const {leftFor} = await signIn.signsIn(false, time);
       await signIn.opensAccount();
-      heldClock.hold();
 
       await signIn.signsOutOfBoth();
-      await heldClock.moves(3000);
+      await waitFor(() => expect(leftFor()).toHaveLength(1));
+      await passes(3 * millisecondsInSecond);
 
       expect(leftFor()).toEqual(['https://lichess.test/logout']);
     });

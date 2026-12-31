@@ -24,15 +24,22 @@ const openedAt = (address: string) => {
     tokens.push(request.headers.get('authorization'));
     return new HttpResponse(new ReadableStream<Uint8Array>({
       start: body => {
-        const breaks = (): void => body.error(new Error('the line went dead'));
+        const over = new AbortController();
+        const breaks = (): void => {
+          over.abort();
+          body.error(new Error('the line went dead'));
+        };
         // a browser breaks the body off when its request is aborted, and msw does not
         request.signal.addEventListener('abort', breaks);
         opened.push({
-          isLive: () => not(request.signal.aborted),
+          isLive: () => not(over.signal.aborted),
           sends: line => body.enqueue(encoder.encode(written(line))),
           sendsTogether: lines => body.enqueue(encoder.encode(lines.map(written).join(''))),
           staysOpen: () => body.enqueue(encoder.encode('\n')),
-          closes: () => body.close(),
+          closes: () => {
+            over.abort();
+            body.close();
+          },
           breaks
         });
       }

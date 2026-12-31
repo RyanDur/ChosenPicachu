@@ -10,7 +10,11 @@ type ScheduledRun = {
   readonly run: () => void;
 };
 
-type SteppedClock = {readonly clock: Clock; readonly passes: (milliseconds: number) => Promise<void>};
+export type SteppedClock = {
+  readonly clock: Clock;
+  readonly passes: (milliseconds: number) => Promise<void>;
+  readonly waitStarts: (milliseconds: number) => Promise<void>;
+};
 
 const nextOf = (scheduled: ScheduledRun): readonly ScheduledRun[] =>
   scheduled.repeats ? [{...scheduled, dueAt: scheduled.dueAt + scheduled.milliseconds}] : [];
@@ -46,6 +50,8 @@ export const steppedClock = (): SteppedClock => {
   };
   return {
     clock: {now: () => now, after: scheduling(false), every: scheduling(true)},
-    passes: milliseconds => passesTo(now + milliseconds)
+    passes: milliseconds => passesTo(now + milliseconds),
+    waitStarts: milliseconds => waitFor(() =>
+      expect(schedule.map(({dueAt}) => dueAt - now)).toContain(milliseconds))
   };
 };

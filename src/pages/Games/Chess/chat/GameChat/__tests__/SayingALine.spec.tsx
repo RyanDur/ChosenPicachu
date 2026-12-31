@@ -5,9 +5,11 @@ import {Paths} from '@navigation';
 import {environment} from '@transport';
 import {heldClock} from '@__test_support/heldClock';
 import {server} from '@__test_support/server';
+import type {PageTime} from '@page/pageTime';
 import {lichessChat, lichessGame} from '@components/lichess/__test_support';
 import {chessGame} from '../../../ChessGame/__test_support/chessGame';
 import {gameChat} from '../__test_support/gameChat';
+import {playersTime} from '../../../__test_support/playersTime';
 import {signIn} from '../../../seat/__test_support/signIn';
 
 const lichess = environment.lichessDomain;
@@ -22,7 +24,7 @@ const unansweredWords = 'Lichess did not answer, so your message may not have be
 
 const behind = 'Lichess stopped answering, so this board may be behind. Trying again.';
 
-const opensBeforeChatRead = async () => {
+const opensBeforeChatRead = async (time?: PageTime) => {
   const browser = signIn.siteBrowser();
   server.use(http.get(`${lichess}/api/account`, () => HttpResponse.json({username: 'Ryan_D'})));
   signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_madeUp');
@@ -30,7 +32,7 @@ const opensBeforeChatRead = async () => {
   const lines = lichessGame.linesAt(lichess);
   const moves = lichessGame.movesAt(lichess);
   const streams = lichessGame.streamsAt(lichess);
-  const {page} = signIn.gamesAt(board, signIn.asItIs, browser);
+  const {page} = signIn.gamesAt(board, signIn.asItIs, browser, time);
   const stream = await streams.live();
   stream.sends(lichessGame.full('', {opponent: lichessGame.person}));
   await chessGame.gameFound();
@@ -258,14 +260,14 @@ describe('a line sent while earlier lines may be missing', () => {
 });
 
 describe('how long Lichess is given to answer for the earlier lines', () => {
-  const opensOnHeldClock = async () => {
-    holdsClock();
-    const opened = await opensBeforeChatRead();
+  const opensOnSteppedTime = async () => {
+    const {time, passes} = playersTime.stepped();
+    const opened = await opensBeforeChatRead(time);
     await waitFor(() => expect(opened.chat.tokens).toHaveLength(1));
-    return opened;
+    return {...opened, passes};
   };
 
-  const movesToStopAsking = async ({chat, moves}: Awaited<ReturnType<typeof opensOnHeldClock>>): Promise<void> => {
+  const movesToStopAsking = async ({chat, moves}: Awaited<ReturnType<typeof opensOnSteppedTime>>): Promise<void> => {
     await chessGame.whitePlays();
     await moves.sentInAll(1);
     await moves.takes();
@@ -273,48 +275,48 @@ describe('how long Lichess is given to answer for the earlier lines', () => {
   };
 
   test('should be ten seconds', async () => {
-    await opensOnHeldClock();
-    await heldClock.moves(8 * millisecondsInSecond);
+    const {passes} = await opensOnSteppedTime();
+    await passes(10 * millisecondsInSecond - 1);
     expect(await gameChat.saysIfAny(noAnswer)).toBeNull();
 
-    await heldClock.moves(2 * millisecondsInSecond);
+    await passes(1);
 
     expect(await gameChat.says(noAnswer)).toBeVisible();
   });
 
   test('should be ten seconds more when a move stops the asking', async () => {
-    const opened = await opensOnHeldClock();
-    await heldClock.moves(6 * millisecondsInSecond);
+    const opened = await opensOnSteppedTime();
+    await opened.passes(6 * millisecondsInSecond);
     await movesToStopAsking(opened);
-    await heldClock.moves(8 * millisecondsInSecond);
+    await opened.passes(10 * millisecondsInSecond - 1);
     expect(await gameChat.saysIfAny(noAnswer)).toBeNull();
 
-    await heldClock.moves(2 * millisecondsInSecond);
+    await opened.passes(1);
 
     expect(await gameChat.says(noAnswer)).toBeVisible();
   });
 
   test('should be ten seconds more when a line has Lichess asked again', async () => {
-    const {chat, stream} = await opensOnHeldClock();
-    await heldClock.moves(6 * millisecondsInSecond);
+    const {chat, stream, passes} = await opensOnSteppedTime();
+    await passes(6 * millisecondsInSecond);
     stream.sends(lichessChat.said('iris_mori', 'your move'));
     await gameChat.says('your move');
     await chat.answers(1, []);
     await waitFor(() => expect(chat.tokens).toHaveLength(2));
-    await heldClock.moves(8 * millisecondsInSecond);
+    await passes(10 * millisecondsInSecond - 1);
     expect(await gameChat.saysIfAny(noAnswer)).toBeNull();
 
-    await heldClock.moves(2 * millisecondsInSecond);
+    await passes(1);
 
     expect(await gameChat.says(noAnswer)).toBeVisible();
   });
 
   test('should no longer matter once it has answered', async () => {
-    const {chat} = await opensOnHeldClock();
+    const {chat, passes} = await opensOnSteppedTime();
     await chat.answers(1, [lichessChat.line('iris_mori', 'hi')]);
     await gameChat.says('hi');
 
-    await heldClock.moves(11 * millisecondsInSecond);
+    await passes(11 * millisecondsInSecond);
 
     expect(await gameChat.saysIfAny(noAnswer)).toBeNull();
   });

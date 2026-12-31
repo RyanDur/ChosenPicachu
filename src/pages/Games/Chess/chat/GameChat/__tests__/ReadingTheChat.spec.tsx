@@ -2,7 +2,6 @@ import {waitFor} from '@testing-library/react';
 import {http, HttpResponse} from 'msw';
 import {Paths} from '@navigation';
 import {environment} from '@transport';
-import {heldClock} from '@__test_support/heldClock';
 import {heldLocks} from '@__test_support/heldLocks';
 import {server} from '@__test_support/server';
 import {lichessChat, GameFields, lichessGame} from '@components/lichess/__test_support';
@@ -10,6 +9,7 @@ import {chessGame} from '../../../ChessGame/__test_support/chessGame';
 import {gameChat} from '../__test_support/gameChat';
 import {movesCardFold} from '../../../ChessClub/__test_support/movesCardFold';
 import {KeptGame, keptGames} from '../../../keptGames';
+import {playersTime} from '../../../__test_support/playersTime';
 import {signIn} from '../../../seat/__test_support/signIn';
 
 const lichess = environment.lichessDomain;
@@ -19,16 +19,17 @@ const board = `${Paths.games}?games-board=Xe0KZgVJ#chess-game`;
 const opensGame = async (
   seated: GameFields = {}, moves = '', account: () => Response | Promise<Response> = () => HttpResponse.json({username: 'Ryan_D'})
 ) => {
+  const {time, passes} = playersTime.stepped();
   const browser = signIn.siteBrowser();
   server.use(http.get(`${lichess}/api/account`, account));
   signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_madeUp');
   const chat = lichessChat.askedAt(lichess);
   const streams = lichessGame.streamsAt(lichess);
-  signIn.gamesAt(board, signIn.asItIs, browser);
+  signIn.gamesAt(board, signIn.asItIs, browser, time);
   const stream = await streams.live();
   stream.sends(lichessGame.full(moves, {opponent: lichessGame.person, ...seated}));
   await chessGame.gameFound();
-  return {chat, stream};
+  return {chat, stream, passes};
 };
 
 const line = lichessChat.line;
@@ -483,18 +484,16 @@ describe('a game with no chat to read', () => {
   });
 
   test('should have no chat on a child’s account when a move has Lichess asked again whose it is', async () => {
-    heldClock.hold();
-    onTestFinished(() => void vi.useRealTimers());
     const sending = lichessGame.movesAt(lichess);
     const {asked, answers} = heldAccount();
-    const {chat, stream} = await opensGame({}, '', asked);
+    const {chat, stream, passes} = await opensGame({}, '', asked);
     await waitFor(() => expect(answers).toHaveLength(1));
-    await heldClock.moves(6000);
+    await passes(6000);
     await chessGame.whitePlays();
     await sending.sentInAll(1);
     await sending.takes();
     await waitFor(() => expect(answers).toHaveLength(2));
-    await heldClock.moves(8000);
+    await passes(8000);
     answers.forEach(answer => answer(HttpResponse.json({username: 'Ryan_D', kid: true})));
 
     await hearsLineAndMove({stream});

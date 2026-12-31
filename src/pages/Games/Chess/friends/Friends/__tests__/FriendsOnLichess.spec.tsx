@@ -1,4 +1,5 @@
 import {render, waitFor} from '@testing-library/react';
+import {addHours} from 'date-fns';
 import {Paths} from '@navigation';
 import {environment} from '@transport';
 import {appAddress} from '@__test_support/appAddress';
@@ -6,6 +7,7 @@ import {FreshBrowser} from '@__test_support/freshBrowser';
 import {pageTakeover} from '@__test_support/pageTakeover';
 import {PrerenderedPage} from '@__test_support/PrerenderedPage';
 import {TestApp} from '@__test_support/TestApp';
+import type {PageTime} from '@page/pageTime';
 import {readerTime} from '@page/pageTime/__test_support';
 import {banners} from '@banners/Banners/__test_support/banners';
 import {followedPlayers, lichessGame, listedGames} from '@components/lichess/__test_support';
@@ -941,11 +943,11 @@ describe('asking Lichess for leave to read who a player follows', () => {
     expect(await signIn.opener()).toBeVisible();
   });
 
-  const waitsForAnswer = async () => {
+  const waitsForAnswer = async (time?: PageTime) => {
     const {lets} = signIn.holdsItsAnswer();
     const taken = signIn.accessTaken();
     const left = await leavesToApprove();
-    const visit = signIn.comesBack(left, {code: 'given'});
+    const visit = signIn.comesBack(left, {code: 'given'}, signIn.asItIs, time);
     await signIn.says('Asking Lichess who you follow.');
     return {lets, taken, left, visit};
   };
@@ -1001,8 +1003,9 @@ describe('asking Lichess for leave to read who a player follows', () => {
   };
 
   test('should say Lichess is busy when the sign-in ran out while Lichess was answering', async () => {
-    const {lets} = await waitsForAnswer();
-    vi.setSystemTime(Date.now() + 2 * 60 * 60 * 1000);
+    const {time, movesTo} = readerTime.heldIn('UTC', new Date().toISOString());
+    const {lets} = await waitsForAnswer(time);
+    movesTo(addHours(new Date(), 2).toISOString());
 
     lets.beBusy();
 
