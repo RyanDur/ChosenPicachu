@@ -38,6 +38,8 @@ import choicesMessagePath from '../../readerChoices/choicesMessage.ts?path';
 import choicesAppliedPath from '../../readerChoices/choicesAppliedMessage.ts?path';
 import columnsMovedPath from '../../columnOrder/columnsMovedMessage.ts?path';
 import tableFramePath from '../../frame/TableFrame/TableFrame.tsx?path';
+import frameHearingPath from '../../frame/TableFrame/useFrameHearing.ts?path';
+import frameTellingPath from '../../frame/TableFrame/useFrameTelling.ts?path';
 import addressedChoicesPath from '../../frame/useAddressedChoices.ts?path';
 import frameColumnsPath from '../../frame/vanilla/tableBehavior/columns.ts?path';
 import framedColumnsPath from '../../frame/vanilla/framedColumns.ts?path';
@@ -61,9 +63,10 @@ export const workingCode: Record<World, readonly string[]> = {
     reducerPath, arrangedColumnsTablePath, tableBuildPath, keptColumnsPath, columnOrderHookPath, columnOrderPath,
     landedEntryPath, readerArrivalPath, columnTraversalPath, rowPath, headersPath, namedCellsPath, reportPath,
     sortableTableCssPath, tableBuildCssPath, tableRoomCssPath, tickedCellCssPath],
-  vanilla: [...sharedCode, ownSizesPath, namedSizesPath, surveyedTablePath, dragSortablePath, columnGripPath,
-    carryPath, columnMovesPath, cellMotionPath, bootPath, framedColumnsPath, chosenColumnsPath, choicesMessagePath,
-    choicesAppliedPath, columnsMovedPath, tableBuildPath, tableFramePath, columnOrderHookPath, landedEntryPath,
-    columnTraversalPath, addressedChoicesPath, columnOrderPath, frameColumnsPath, reportPath, sortableTableCssPath,
-    tableBuildCssPath, tableRoomCssPath, tickedCellCssPath, frameHtmlPath, surfaceCssPath]
+  vanilla: [...sharedCode, ownSizesPath, namedSizesPath, surveyedTablePath, dragSortablePath, columnGripPath, carryPath,
+    columnMovesPath, cellMotionPath, bootPath, framedColumnsPath, chosenColumnsPath, choicesMessagePath,
+    choicesAppliedPath, columnsMovedPath, tableBuildPath, tableFramePath, frameHearingPath, frameTellingPath,
+    columnOrderHookPath, landedEntryPath, columnTraversalPath, addressedChoicesPath, columnOrderPath, frameColumnsPath,
+    reportPath, sortableTableCssPath, tableBuildCssPath, tableRoomCssPath, tickedCellCssPath, frameHtmlPath,
+    surfaceCssPath]
 };

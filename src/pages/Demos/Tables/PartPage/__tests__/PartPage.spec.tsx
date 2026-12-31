@@ -539,6 +539,8 @@ describe('the tables tab’s parts, each on its own page', () => {
         ['Tables/stillTablePart/ChosenStillTable.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/stillTablePart/ChosenStillTable.tsx'],
         ['Tables/frame/useReaderChoices.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/frame/useReaderChoices.ts'],
         ['TableFrame/TableFrame.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/frame/TableFrame/TableFrame.tsx'],
+        ['TableFrame/useFrameHearing.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/frame/TableFrame/useFrameHearing.ts'],
+        ['TableFrame/useFrameTelling.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/frame/TableFrame/useFrameTelling.ts'],
         ['Tables/readerChoices/choicesMessage.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/readerChoices/choicesMessage.ts'],
         ['Tables/readerChoices/choicesAppliedMessage.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/readerChoices/choicesAppliedMessage.ts'],
         ['Demos/readerSettings/readerSettings.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/readerSettings/readerSettings.ts'],
