@@ -1,6 +1,7 @@
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {is} from '@ryandur/sand';
+import {roleText} from '@__test_support/roleText';
 import {BoardsListed, chessDashboard} from '../../../../ChessClub/ChessDashboard/__test_support/chessDashboard';
 
 const named = {name: 'Remove this game? It cannot be brought back.'};
@@ -45,7 +46,8 @@ const removesFirst = async (): Promise<void> => {
   await removesIt();
 };
 
-const refusalSaid = (): HTMLElement => screen.getByText(refusal);
+const refusalSaid = async (): Promise<HTMLElement> =>
+  within(await roleText.find(await shown(), 'status', refusal)).getByText(refusal);
 
 export const removalQuestion = {
   shown, forComputerGame,

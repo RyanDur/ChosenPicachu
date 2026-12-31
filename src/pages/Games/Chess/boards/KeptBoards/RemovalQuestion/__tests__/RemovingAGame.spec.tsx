@@ -240,12 +240,12 @@ describe('removing a kept game', () => {
   test('should say it again when the browser refuses a second time', async () => {
     openWhereNothingCanBeRemoved();
     await removalQuestion.removesFirst();
-    const first = removalQuestion.refusalSaid();
+    const first = await removalQuestion.refusalSaid();
 
     await removalQuestion.removesIt();
 
     expect(first).not.toBeInTheDocument();
-    expect(removalQuestion.refusalSaid()).toBeVisible();
+    expect(await removalQuestion.refusalSaid()).toBeVisible();
   });
 
   test('should put the focus on the Boards heading when the browser blocks every game instead of removing one', async () => {
