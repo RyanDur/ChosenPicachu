@@ -43,7 +43,6 @@ export const ChartDesk: FC = () => {
   const reportLabel = useId();
   const hydrated = useHydration();
   const [{handOff}, dispatch] = useReducer(nextFocus.reduce, nextFocus.initial);
-  const nameAt = (at: number): string => chartKinds.names[seats[at].kind];
   const takesFocus = ({cause}: ChartHandOff) => (doorway: HTMLAnchorElement | null): void => {
     maybe(doorway).map(drawn => {
       drawn.focus(focusOptions[cause]);
@@ -54,10 +53,10 @@ export const ChartDesk: FC = () => {
     desk.atAfterRemoval(at, seats.length)
       .map(next => dispatch(nextFocus.handedOn({handOff: {kind: seats[next].kind, cause}})));
     remove(at);
-    reported(`${nameAt(at)} removed`, desk.without(at, seats));
+    reported({type: 'removed', kind: seats[at].kind}, desk.without(at, seats));
   };
   const toldMoved = (from: number, to: number): void =>
-    reported(`${nameAt(from)} moved to ${to + 1} of ${seats.length}`, desk.seated(from, to, seats));
+    reported({type: 'moved', kind: seats[from].kind, landedAt: to, outOf: seats.length}, desk.seated(from, to, seats));
   const {arranged, unlessInMotion, isArmed, arm, disarm, dress, lift, travel, release, keys, settled} =
     useChartTravel({
       seats: seats.length,
@@ -74,7 +73,7 @@ export const ChartDesk: FC = () => {
   const added = unlessInMotion((kind: ChartKind): void => {
     if (absentKinds.length === 1) dispatch(nextFocus.handedOn({handOff: {kind, cause: 'press'}}));
     add(kind);
-    reported(`${chartKinds.names[kind]} added`, desk.added(kind, seats));
+    reported({type: 'added', kind}, desk.added(kind, seats));
   });
   const plural = seats.length > 1;
 
