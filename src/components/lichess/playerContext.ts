@@ -1,11 +1,10 @@
 import {createContext, ReactNode} from 'react';
 import {asyncFailure, Maybe, nothing, Result} from '@ryandur/sand';
 import {KeptSignIn, DepartureFailure, FriendsAccess, FriendsPermission} from './signIn';
-import type {GameActs} from './gameActs';
 
 type PlayerIdentity = Pick<KeptSignIn, 'name' | 'kept'>;
 
-export type LichessPlayer = Pick<GameActs, 'playsMove' | 'resignsGame' | 'agreesToDraw' | 'declinesDraw'> & {
+export type LichessPlayer = {
   readonly signedInAs: () => Maybe<string>;
   readonly friendsPermission: (wanted: FriendsAccess) => FriendsPermission;
   readonly onSignedOut: (heard: () => void) => () => void;
@@ -25,10 +24,6 @@ export const PlayerContext = createContext<LichessPlayer>({
   whenSigningIn: () => null,
   whenSignedOut: show => show({justNow: false}),
   leavesForLichess: () => asyncFailure('blocked'),
-  playsMove: () => asyncFailure('signedOut'),
-  resignsGame: () => asyncFailure('signedOut'),
-  agreesToDraw: () => asyncFailure('signedOut'),
-  declinesDraw: () => asyncFailure('signedOut'),
   signsOut: () => undefined,
   signsOutOfBoth: () => undefined
 });

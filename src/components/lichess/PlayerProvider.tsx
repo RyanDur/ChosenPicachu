@@ -51,10 +51,6 @@ export const PlayerProvider: FC<PlayerProviderProps> = ({needs, children}) => {
   useEffect(() => session.readsAgain(), [session]);
 
   const lichessPlayer = useMemo((): LichessPlayer => ({
-    playsMove: session.acts.playsMove,
-    resignsGame: session.acts.resignsGame,
-    agreesToDraw: session.acts.agreesToDraw,
-    declinesDraw: session.acts.declinesDraw,
     signedInAs: () => unions.someCaseOf(session.now(), {signedIn: ({who}): string => who.name}),
     friendsPermission: wanted => friendsPermission.heldIn(session.now(), wanted),
     onSignedOut: session.onSignedOut,
