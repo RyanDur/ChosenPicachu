@@ -17,7 +17,6 @@
 
 .practice {
   display: flow-root;
-  inline-size: 100%;
   /* when a tab is pressed, WebKit sizes the new listings late, and its scroll anchoring moves the page by the difference */
   overflow-anchor: none;
 
