@@ -107,7 +107,7 @@ const asideIn = ({text}: Line, note: string): Line =>
   lines.aside(text.slice(0, text.length - text.trimStart().length) + note);
 
 const elided = (carved: Line[], from: string, until: string, note: string): Line[] => {
-  const first = lines.indexOfLineHolding(carved, from);
+  const first = lines.indexOfAnchor(carved, from);
   const last = carved.findIndex(({text}, at) => at > first && text.includes(until));
   if (last < 0) {
     throw new Error(`no elided run closes before "${until}"`);
@@ -116,12 +116,12 @@ const elided = (carved: Line[], from: string, until: string, note: string): Line
 };
 
 const elidedFrom = (carved: Line[], from: string, note: string): Line[] => {
-  const first = lines.indexOfLineHolding(carved, from);
+  const first = lines.indexOfAnchor(carved, from);
   return [...carved.slice(0, first), asideIn(carved[first], note)];
 };
 
 const notedAfter = (carved: Line[], after: string, note: string): Line[] => {
-  const kept = lines.indexOfLineHolding(carved, after);
+  const kept = lines.indexOfAnchor(carved, after);
   return [...carved.slice(0, kept + 1), asideIn(carved[kept], note), ...carved.slice(kept + 1)];
 };
 
