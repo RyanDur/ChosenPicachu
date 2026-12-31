@@ -42,7 +42,7 @@ export const FriendsProvider: FC<PropsWithChildren> = ({children}) => {
   const found = isSearchShown ? friendBook.notFollowedYet(known, search) : [];
 
   useAskForList({known, tells, mayReadFollows, isTabShown});
-  useSearchLichess({known, tells, isSearchShown, search: written});
+  useSearchLichess({known, tells, isSearchShown, written});
   useAskForStatuses({known, tells, names: [...shown.map(({name}) => name), ...found]});
   useAskForRatings({known, tells, areFriendsShown, found});
   useAskForLastGames({known, tells, shown});
