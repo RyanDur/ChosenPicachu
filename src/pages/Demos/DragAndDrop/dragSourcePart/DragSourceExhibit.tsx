@@ -9,6 +9,7 @@ import {ThreeItemsFigure} from '../threeItems/ThreeItemsFigure';
 import {ThreeItemsProvider} from '../threeItems/threeItemsState';
 import {ThreeItemsBehavior, ThreeItemsBehaviorContext} from '../threeItems/threeItemsBehavior';
 import {ChoiceExplanation} from '../choiceExplanation';
+import {dragSamples} from '../dragSamples';
 import {KeyboardNote} from '../KeyboardNote';
 import sortableItemPath from '../SortableList/items/SortableItem/SortableItem.tsx?path';
 import leftBehindItemPath from '../LeftBehindItem.css?path';
@@ -38,7 +39,7 @@ const choices: Choice<DragSourceFading>[] =
 
 const styles: Record<DragSourceFading, Line[]> = {
   stays: [lines.plain('/* none */')],
-  fades: lines.marked([lines.plain('.left-behind {'), lines.plain('  opacity: 0.1%;'), lines.plain('}')])
+  fades: lines.marked(dragSamples.leftBehindRule)
 };
 
 const scripts: Record<DragSourceFading, Line[]> = {
