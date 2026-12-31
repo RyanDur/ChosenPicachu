@@ -4,7 +4,7 @@ import {mkdirSync, mkdtempSync, rmSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {dirname, join} from 'node:path';
 import {afterAll} from 'vitest';
-import {structure} from '../lint/structure/index.mjs';
+import {ownDirectoryOver, structure} from '../lint/structure/index.mjs';
 
 const checkoutPath = path => join(process.cwd(), path);
 const withIndex = checkoutPath('src/banners/Probe.ts');
@@ -172,6 +172,103 @@ tester.run('directory-earned', structure.rules['directory-earned'], {
     {name: 'should refuse a lone file that no page address is mapped to, though it has a route module\'s name', code: 'export const x = 1;', filename: inDirectories('pages/Unmapped/route.tsx'), errors: 1},
     {name: 'should refuse a file whose only neighbor is a directory of one', code: 'export const x = 1;', filename: inDirectories('pages/Nested/Nested.tsx'), errors: 1},
     {name: 'should refuse both a directory of one and the directory it was to earn', code: 'export const x = 1;', filename: inDirectories('pages/Nested/lone/lone.ts'), errors: 2}
+  ]
+});
+
+const owned = mkdtempSync(join(tmpdir(), 'owned-'));
+const inOwned = path => join(owned, 'src', path);
+const inOwnedBackend = path => join(owned, 'backend', path);
+Object.entries({
+  'demos/ReplayButton.css': '.replay { .arrow { margin: 0; } }',
+  'demos/ReplayButton/ReplayButton.tsx': "import '../ReplayButton.css';",
+  'demos/ReplayButton/ReplayArrow.tsx': '<path className="arrow"/>',
+  'demos/AnnotatedListing.css': '.annotated-listing { .piece { margin: 0; } }',
+  'demos/AnnotatedListing/AnnotatedListing.tsx': "import '../AnnotatedListing.css';",
+  'demos/tables/MarkupListing.tsx': '<li className="piece"/>',
+  'drawing/Diagram.css': '.diagram { .arrow { margin: 0; } }',
+  'drawing/Diagram.tsx': "import './Diagram.css';",
+  'drawing/Arrow.tsx': '<polyline className="arrow drawn"/>',
+  'steps/Story.tsx': "import {useOpening} from './useOpening';\nimport {openings} from './openings';\nimport {marks} from './marks';\nimport {Tally} from './Tally';",
+  'steps/Tally.tsx': "import {useStepCount} from './useStepCount';\nimport {marks} from './marks';",
+  'steps/index.ts': "export {openings} from './openings';",
+  'steps/useStepCount.ts': "import {StepCountContext} from './stepCountContext';",
+  'steps/stepCountContext.ts': '',
+  'steps/useOpening.ts': '',
+  'steps/openings.ts': "import {openingNames} from './openingNames';",
+  'steps/openingNames.ts': '',
+  'steps/marks.ts': '',
+  'steps/__tests__/useOpening.spec.ts': "import {useOpening} from '../useOpening';",
+  'focus/FocusProvider.tsx': "import {places} from './places';",
+  'focus/places.ts': '',
+  'workspacePart/WorkspacePart.tsx': "import {words} from './words';",
+  'workspacePart/BackLine.tsx': '',
+  'workspacePart/words.ts': '',
+  'grids/Table.tsx': "import './Table.css';",
+  'grids/Row.tsx': '',
+  'grids/Table.css': '.table { margin: 0; }',
+  'grids/ServerNote.tsx': "import {serverWords} from './serverWords';",
+  'grids/serverWords.ts': '',
+  'grids/Total.tsx': "import {tradesTotal} from './tradesTotal';",
+  'grids/tradesTotal.ts': "import {TradesContext} from './tradesContext';",
+  'grids/tradesContext.ts': '',
+  'styles/ink.css': '.ink { margin: 0; }',
+  'tabs/TabBar.css': '.tabbed { margin: 0; }',
+  'tabs/TabBar.tsx': "import './TabBar.css';",
+  'tabs/TabLink.tsx': "<NavLink className={({isActive}) => classes.of(isActive && 'ink', 'tabbed')}/>",
+  'clocks/GameClock.css': '.ticking { margin: 0; }',
+  'clocks/GameClock.tsx': "import './GameClock.css';",
+  'clocks/SideClock.tsx': "const sideLook = {running: 'ticking'};",
+  'notes/Note.css': '.note { &.ink { margin: 0; } }',
+  'notes/Note.tsx': "import './Note.css';",
+  'notes/Aside.tsx': '<p className={note ? "ink" : ""}/>',
+  'notes/readNote.ts': "const read = 'note';",
+  'club/route.tsx': "import {ClubPage} from './ClubPage';",
+  'club/ClubPage.tsx': "import './ClubPage.css';\nimport '../ClubBorder.css';\nimport {clubWords} from './clubWords';",
+  'club/ClubPage.css': '',
+  'ClubBorder.css': '',
+  'club/clubWords.ts': '',
+  'club/Door.tsx': "import './Door.css';",
+  'club/Door.css': '',
+  'frame/build.ts': "import table from '../grids/Table.css?frame';"
+}).forEach(([path, text]) => {
+  mkdirSync(dirname(inOwned(path)), {recursive: true});
+  writeFileSync(inOwned(path), text);
+});
+mkdirSync(inOwnedBackend('users'), {recursive: true});
+writeFileSync(inOwnedBackend('users/answer.ts'), "import {serverWords} from '../../src/grids/serverWords';");
+afterAll(() => rmSync(owned, {recursive: true}));
+
+tester.run('own-directory', ownDirectoryOver(join(owned, 'src'), [join(owned, 'backend')]), {
+  valid: [
+    {name: 'should accept a helper in a directory named for its component', code: "import {words} from './words';", filename: inOwned('workspacePart/WorkspacePart.tsx')},
+    {name: 'should accept a helper in a directory that holds no other component', code: "import {places} from './places';", filename: inOwned('focus/FocusProvider.tsx')},
+    {name: 'should accept a helper two components use', code: "import {marks} from './marks';", filename: inOwned('steps/Tally.tsx')},
+    {name: 'should accept a helper the directory’s index hands out', code: "import {openings} from './openings';", filename: inOwned('steps/Story.tsx')},
+    {name: 'should accept a hook beside the context it reads', code: "import {useStepCount} from './useStepCount';", filename: inOwned('steps/Tally.tsx')},
+    {name: 'should accept a style sheet a component beside it wears', code: "import './Diagram.css';", filename: inOwned('drawing/Diagram.tsx')},
+    {name: 'should accept a style sheet a component further down wears', code: "import '../AnnotatedListing.css';", filename: inOwned('demos/AnnotatedListing/AnnotatedListing.tsx')},
+    {name: 'should accept a style sheet a frame wears too', code: "import './Table.css';", filename: inOwned('grids/Table.tsx')},
+    {name: 'should accept a page’s style sheet beside its route', code: "import './ClubPage.css';", filename: inOwned('club/ClubPage.tsx')},
+    {name: 'should accept a style sheet whose class another component chooses in a function', code: "import './TabBar.css';", filename: inOwned('tabs/TabBar.tsx')},
+    {name: 'should accept a style sheet whose class another component holds in a look', code: "import './GameClock.css';", filename: inOwned('clocks/GameClock.tsx')},
+    {name: 'should accept a helper the backend uses too', code: "import {serverWords} from './serverWords';", filename: inOwned('grids/ServerNote.tsx')},
+    {name: 'should leave a component only one other uses to the review', code: "import {Tally} from './Tally';", filename: inOwned('steps/Story.tsx')},
+    {name: 'should leave what a module uses to the review', code: "import {openingNames} from './openingNames';", filename: inOwned('steps/openings.ts')}
+  ],
+  invalid: [
+    {
+      name: 'should refuse a style sheet above the directory of the one component that wears it, though a part of that component does too', code: "import '../ReplayButton.css';", filename: inOwned('demos/ReplayButton/ReplayButton.tsx'),
+      errors: [{message: /^only ReplayButton uses \.\.\/ReplayButton\.css; it belongs beside ReplayButton, in .*src\/demos\/ReplayButton \(\.claude\/rules\/architecture\.md\)$/}]
+    },
+    {
+      name: 'should refuse a hook lying among other components, though a spec reads it', code: "import {useOpening} from './useOpening';", filename: inOwned('steps/Story.tsx'),
+      errors: [{message: /^only Story uses \.\/useOpening; the two belong in a directory of their own, .*/}]
+    },
+    {name: 'should refuse a style sheet beside a route that only another component there wears', code: "import './Door.css';", filename: inOwned('club/Door.tsx'), errors: 1},
+    {name: 'should refuse a page’s style sheet above the page’s directory', code: "import '../ClubBorder.css';", filename: inOwned('club/ClubPage.tsx'), errors: 1},
+    {name: 'should refuse a page’s helper lying among other components', code: "import {clubWords} from './clubWords';", filename: inOwned('club/ClubPage.tsx'), errors: 1},
+    {name: 'should refuse a style sheet that shares only the site’s own words with another component', code: "import './Note.css';", filename: inOwned('notes/Note.tsx'), errors: 1},
+    {name: 'should refuse a helper that reads a context beside it and is no hook', code: "import {tradesTotal} from './tradesTotal';", filename: inOwned('grids/Total.tsx'), errors: 1}
   ]
 });
 

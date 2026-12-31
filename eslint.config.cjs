@@ -675,7 +675,8 @@ module.exports = [
       'structure/one-export': 'error',
       'structure/index-top-level': 'error',
       'structure/by-feature': 'error',
-      'structure/directory-earned': 'error'
+      'structure/directory-earned': 'error',
+      'structure/own-directory': 'error'
     }
   },
   {
