@@ -607,8 +607,8 @@ describe('the chess board', () => {
 
     await chessBoard.pressInTurn('e2', 'e4');
 
-    expect(chessNote.drawClaimIfAny()).not.toBeInTheDocument();
     expect(await gameMenu.offers()).toEqual(['Agree a draw', 'Black resigns', 'Back to the dashboard']);
+    expect(chessNote.drawClaimIfAny()).not.toBeInTheDocument();
   });
 
   test('should say why a press was turned away in the claim’s place until a piece is picked up', async () => {
@@ -690,16 +690,18 @@ describe('the chess board', () => {
 
     await chessBoard.press('e2');
 
+    expect(await chessBoard.nameOf('e2')).toBe('e2, white pawn, picked up');
     expect(chessNote.refusalIfAny()).not.toBeInTheDocument();
   });
 
   test('should clear the reason with Escape', async () => {
     openChessGame();
     await chessBoard.press('e7');
+    await chessNote.refusal();
 
     await chessBoard.escape();
 
-    expect(chessNote.refusalIfAny()).not.toBeInTheDocument();
+    await waitFor(() => expect(chessNote.refusalIfAny()).not.toBeInTheDocument());
   });
 
   test('should say why a press was turned away once the game has ended', async () => {
