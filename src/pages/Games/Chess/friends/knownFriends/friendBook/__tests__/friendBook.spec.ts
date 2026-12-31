@@ -1,6 +1,5 @@
 import {FriendBook, friendBook} from '../friendBook';
 import {FriendsChange, friendsChange} from '../friendsChange';
-import {lastGames} from '../lastGames';
 
 const shown = [{name: 'marco_egret'}, {name: 'iris_mori'}];
 
@@ -8,7 +7,7 @@ const after = (...changes: readonly FriendsChange[]): FriendBook =>
   changes.map(change => friendBook.told(change, 'Ryan_D'))
     .reduce(friendBook.reduce, friendBook.atFirst('Ryan_D'));
 
-const next = (known: FriendBook): string => lastGames.nextToAskAbout(known.lastGames, shown).orElse('nobody');
+const next = (known: FriendBook): string => friendBook.nextWithoutLastGame(known, shown).orElse('nobody');
 
 describe('whom to ask Lichess about next', () => {
   test('should be the first on show', () => {
