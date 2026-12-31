@@ -274,6 +274,8 @@ module.exports = defineConfig(({mode}) => ({
     environment: 'jsdom',
     setupFiles: ['./testSetup.ts'],
     slowTestThreshold: 200,
+    // vitest forgets a mock's calls before each test by default, which hides a call an earlier test left behind
+    clearMocks: false,
     // dates format in the runner's own zone, so every spec reads one zone unless it stubs another
     env: {TZ: 'UTC'},
     execArgv: ['--no-experimental-webstorage']
