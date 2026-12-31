@@ -1,22 +1,26 @@
 import {useLocation} from 'react-router';
-import {maybe, Maybe, nothing} from '@ryandur/sand';
+import {Maybe, maybe, nothing} from '@ryandur/sand';
 import {useHydration} from '@components';
 import * as schema from 'schemawax';
 import {useDecodedSearchParams} from '@navigation/searchParams';
 import {RaisedCard} from '../../readerSettings';
 import {Card, CardLines, pileOrder, Way} from './pileOrder';
+import {pileCode} from './pileCode';
+import {Step} from './pileSteps';
 import {raisedCardChoice} from '../raisedCardChoice';
 
-export type Step = 'block' | 'inline' | 'overlap' | 'z-index';
-
 const movedLine = schema.object({required: {moved: schema.literalUnion('first', 'second', 'third')}});
+
+const places = ['first', 'second', 'third'];
+const landingSentence = (cardLines: CardLines) => (card: Card): string =>
+  `${pileCode.names[card]}’s line is now ${places[cardLines.indexOf(card)]} of three. `;
 
 type Pile = {
   step: Step;
   chosen: RaisedCard;
   raised: RaisedCard;
   cardLines: CardLines;
-  moved: Maybe<Card>;
+  landingSaid: string;
   chooseStep: (next: Step) => void;
   raise: (card: RaisedCard) => void;
   moveLine: (card: Card, way: Way) => void;
@@ -36,12 +40,13 @@ export const usePile = (): Pile => {
   const cardLines = pileOrder.of(written);
   const {state} = useLocation();
   const hydrated = useHydration();
+  const moved: Maybe<Card> = hydrated ? maybe(movedLine.decode(state)).map(({moved: card}) => card) : nothing();
   return {
     step,
     chosen,
     raised: step === 'z-index' ? chosen : 'none',
     cardLines,
-    moved: hydrated ? maybe(movedLine.decode(state)).map(({moved}) => moved) : nothing(),
+    landingSaid: moved.map(landingSentence(cardLines)).orElse(''),
     chooseStep: next => {
       if (next === 'block') without(['demos-pile', 'demos-raised']);
       else if (next === 'z-index') keep({'demos-pile': next});
@@ -50,10 +55,10 @@ export const usePile = (): Pile => {
     raise: card => keep({'demos-pile': 'z-index', 'demos-raised': card}),
     moveLine: (card, way) => {
       const reordered = pileOrder.moved(cardLines, card, way);
-      const moved = {state: {moved: card}};
+      const landing = {state: {moved: card}};
       if (pileOrder.written(reordered) === pileOrder.written(pileOrder.inCode)) {
-        keep({}, {...moved, without: ['demos-lines']});
-      } else keep({'demos-lines': pileOrder.written(reordered)}, moved);
+        keep({}, {...landing, without: ['demos-lines']});
+      } else keep({'demos-lines': pileOrder.written(reordered)}, landing);
     }
   };
 };

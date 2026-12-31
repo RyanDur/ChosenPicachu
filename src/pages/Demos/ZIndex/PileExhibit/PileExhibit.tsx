@@ -5,11 +5,11 @@ import {carve, Line, lines, Snippet} from '@components/samples';
 import {Exhibit} from '../../Exhibit';
 import {exhibitSteps} from '../../exhibitSteps';
 import {settingValues, RaisedCard} from '../../readerSettings';
-import {Card, CardLines} from './pileOrder';
+import {CardLines} from './pileOrder';
 import {pileCode} from './pileCode';
 import {PileLines} from './PileLines';
-import {Step, usePile} from './usePile';
-import {Flow, pileSteps} from './pileSteps';
+import {usePile} from './usePile';
+import {Flow, pileSteps, Step} from './pileSteps';
 import sheet from './PileExhibit.css?sample';
 import '../ZIndex.css';
 import './PileExhibit.css';
@@ -62,14 +62,10 @@ const verdictOf = (step: Step, cardLines: CardLines, raised: RaisedCard): string
     : `${names[raised]} is on top. Its z-index outranks the order in the code.`;
 };
 
-const places = ['first', 'second', 'third'];
-const landedSentence = (cardLines: CardLines) => (card: Card): string =>
-  `${names[card]}’s line is now ${places[cardLines.indexOf(card)]} of three. `;
-
 export const PileExhibit: FC = () => {
-  const {step, chosen, raised, cardLines, moved, chooseStep, raise} = usePile();
+  const {step, chosen, raised, cardLines, landingSaid, chooseStep, raise} = usePile();
   const drawingName = useId();
-  const said = <span className="off-screen">{moved.map(landedSentence(cardLines)).orElse('')}</span>;
+  const said = <span className="off-screen">{landingSaid}</span>;
 
   return <Exhibit name="The pile">
     <figure className="the-pile code-beside-drawing field">
