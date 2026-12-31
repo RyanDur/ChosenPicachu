@@ -1,9 +1,8 @@
 import {Maybe, maybe, not} from '@ryandur/sand';
 import {actions, reducers} from '@components/store';
-import {unions} from '@components/unions';
 import type {DeclineReason, IncomingChallenge, AnswerFailure, ChallengeStreamNews} from '@components/lichess/challenges';
 
-type Standing = 'asking' | 'busy' | 'silent';
+export type Standing = 'asking' | 'busy' | 'silent';
 
 export type Answer = 'accept' | 'decline';
 
@@ -43,8 +42,6 @@ const initial = (player?: string): ChallengeInbox => ({
 
 const about = (held: ChallengeInbox, player?: string): ChallengeInbox =>
   held.player === player ? held : initial(player);
-
-const nameOf = ({challenger}: IncomingChallenge, withoutOne: string): string => maybe(challenger).orElse(withoutOne);
 
 const askedOf = ({asked}: ChallengeInbox, challengeId: string): Maybe<SentAnswer> =>
   maybe(asked.find(({id}) => id === challengeId));
@@ -97,22 +94,6 @@ const isNotAnswered = (
   return stands[why]();
 };
 
-const reasonTold: Readonly<Record<DeclineReason, string>> = {
-  later: '“maybe later”',
-  tooFast: 'the clock is too fast for you',
-  tooSlow: 'the clock is too slow for you'
-};
-
-const declinedSaid = (challenge: IncomingChallenge, reason?: DeclineReason): string => {
-  const told = maybe(reason).map(given => `, and they were told ${reasonTold[given]}`).orElse('');
-  return `You declined ${nameOf(challenge, 'another player')}’s challenge${told}.`;
-};
-
-const outcomeSaid = (outcome: AnswerOutcome): string => unions.caseOf(outcome, {
-  declined: ({challenge, reason}): string => declinedSaid(challenge, reason),
-  gone: ({challenge}): string => `${nameOf(challenge, 'Another player')}’s challenge is no longer there.`
-});
-
 const changed = reducers.from<ChallengeInbox, ChallengeInboxChange>({
   told: (inbox, {news}): ChallengeInbox => hears(inbox, news),
   playerGone: (): ChallengeInbox => initial(),
@@ -130,24 +111,17 @@ const reduce = (held: ChallengeInbox, inboxChange: ChallengeInboxChange): Challe
     ? changed(about(held, inboxChange.player), inboxChange)
     : held;
 
-const sentBy = (challenge: IncomingChallenge): string => `${nameOf(challenge, 'Another player')} challenges you`;
-
-const counted = (count: number): string => count === 1 ? '1 challenge waiting' : `${count} challenges waiting`;
-
 // Lichess closes a stream now and then, and the first try after it mostly opens the next
 const isBehind = ({triesFailed}: ChallengeInbox): boolean => triesFailed > 1;
 
+const standingOf = (inbox: ChallengeInbox, id: string): Maybe<Standing> =>
+  askedOf(inbox, id).map(({standing}) => standing);
+
 const isAsking = (inbox: ChallengeInbox, id: string): boolean =>
-  askedOf(inbox, id).map(({standing}) => standing === 'asking').orElse(false);
+  standingOf(inbox, id).map(standing => standing === 'asking').orElse(false);
 
 const waitsOnAccept = ({asked}: ChallengeInbox): boolean =>
   asked.some(({answer, standing}) => answer === 'accept' && standing === 'asking');
-
-const standingSaid: Readonly<Record<Standing, string>> = {
-  asking: '',
-  busy: 'Lichess is busy. Try again in a minute.',
-  silent: 'Lichess did not answer. Try again.'
-};
 
 const change = actions.creatorsOf<ChallengeInboxChange>();
 
@@ -162,12 +136,8 @@ export const challengeInbox = {
   accepted: change('accepted'),
   declined: change('declined'),
   notAnswered: change('notAnswered'),
-  sentBy,
-  counted,
   isBehind,
   isAsking,
   waitsOnAccept,
-  outcomeSaid: ({outcome}: ChallengeInbox): string => maybe(outcome).map(outcomeSaid).orElse(''),
-  saidOf: (inbox: ChallengeInbox, id: string): string =>
-    askedOf(inbox, id).map(({standing}) => standingSaid[standing]).orElse('')
+  standingOf
 };
