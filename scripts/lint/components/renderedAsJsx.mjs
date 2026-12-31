@@ -1,17 +1,15 @@
-import {empty, maybe, not} from '@ryandur/sand';
+import {empty, maybe, not, nothing} from '@ryandur/sand';
 import {functions, typeWrappers} from '../syntax/index.mjs';
 import {componentNames} from './componentNames.mjs';
 
 /**
  * @param {import('@ryandur/sand').Maybe<any>} resolved the scope variable an identifier resolves to, when it resolves
- * @returns {any}
+ * @returns {import('@ryandur/sand').Maybe<any>} what it was given where it was defined
  */
-const definitionOf = resolved => {
-  const [first] = resolved.mBind(({defs}) => maybe(defs)).orElse([]);
-  if (empty(first) || not(['Variable', 'FunctionName'].includes(first.type))) return undefined;
-  const definition = first.node;
-  return definition.type === 'VariableDeclarator' ? typeWrappers.removed(definition.init) : definition;
-};
+const definitionOf = resolved => resolved.mBind(({defs}) => maybe(defs[0])).mBind(({type, node}) => {
+  if (not(['Variable', 'FunctionName'].includes(type))) return nothing();
+  return maybe(node.type === 'VariableDeclarator' ? typeWrappers.removed(node.init) : node);
+});
 
 const isWritten = ({type}) => type === 'JSXElement' || type === 'JSXFragment';
 
@@ -43,8 +41,8 @@ export const renderedAsJsx = {
     const isJsx = node => {
       const value = typeWrappers.removed(node);
       if (empty(value)) return false;
-      const definition = value.type === 'Identifier' ? [definitionOf(variableOf(value))] : [];
-      return isWritten(value) || [...branchesOf(value), ...definition].some(isJsx);
+      return isWritten(value) || branchesOf(value).some(isJsx)
+        || (value.type === 'Identifier' && definitionOf(variableOf(value)).map(isJsx).orElse(false));
     };
     return {
       'ArrowFunctionExpression[expression=true]': arrow => {
@@ -60,8 +58,8 @@ export const renderedAsJsx = {
           .forEach(argument => callsByName.push({node: argument, identifier: argument}));
       },
       'Program:exit': () => callsByName
-        .filter(({identifier}) =>
-          functionsReturningJsx.has(componentNames.functionIn(definitionOf(variableOf(identifier)))))
+        .filter(({identifier}) => definitionOf(variableOf(identifier)).mBind(componentNames.functionIn)
+          .map(called => functionsReturningJsx.has(called)).orElse(false))
         .forEach(({node, identifier}) => context.report({node, messageId: 'called', data: {name: identifier.name}}))
     };
   }

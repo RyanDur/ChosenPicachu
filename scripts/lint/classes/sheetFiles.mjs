@@ -29,7 +29,7 @@ const namesIn = directory => entriesIn(directory).filter(entry => not(entry.isDi
 const foldersUnder = directory => [directory, ...entriesIn(directory)
   .filter(entry => entry.isDirectory()).flatMap(({name}) => foldersUnder(join(directory, name)))];
 
-const sheetsIn = directories => directories.flatMap(directory => namesIn(directory)
+const foundIn = directories => directories.flatMap(directory => namesIn(directory)
   .filter(name => name.endsWith('.css')).map(name => join(directory, name)));
 
 const textOf = file => unlessGone(() => readFileSync(file, 'utf8'), '');
@@ -37,4 +37,4 @@ const textOf = file => unlessGone(() => readFileSync(file, 'utf8'), '');
 const stampOf = paths => paths.map(path => `${path} ${maybe(statSync(path, {throwIfNoEntry: false}))
   .map(({mtimeMs, ctimeMs, size, ino}) => [mtimeMs, ctimeMs, size, ino].join(' ')).orElse('gone')}`).join('\n');
 
-export const sheetFiles = {namesIn, foldersUnder, sheetsIn, textOf, stampOf};
+export const sheetFiles = {namesIn, foldersUnder, foundIn, textOf, stampOf};

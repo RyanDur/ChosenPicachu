@@ -1,10 +1,9 @@
 import {existsSync, readFileSync, statSync} from 'node:fs';
 import {dirname, join, relative, sep} from 'node:path';
-import {fileURLToPath} from 'node:url';
 import {has, maybe, not, nothing, some} from '@ryandur/sand';
+import {repository} from '../repository.mjs';
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
-const src = join(root, 'src');
+const {root, src} = repository;
 const aliases = {'@components': 'src/components', '@navigation': 'src/navigation', '@banners': 'src/banners', '@feedback': 'src/feedback', '@environment': 'src/environment', '@frame': 'src/frame', '@page': 'src/page', '@pageName': 'src/pageName', '@pages': 'src/pages', '@transport': 'src/transport', '@__test_support': 'src/__test_support'};
 const code = /\.(ts|tsx)$/;
 const styleSheet = /\.css$/;
@@ -29,7 +28,7 @@ const isDirectory = path => existsSync(path) && statSync(path).isDirectory();
  * @param {string} fromFile
  * @return {string} the path it names, or nothing for a package
  */
-const pathNamedBy = (specifier, fromFile) => {
+const namedBy = (specifier, fromFile) => {
   const prefix = Object.keys(aliases).find(alias => specifier === alias || specifier.startsWith(`${alias}/`));
   return has(prefix) ? join(root, aliases[prefix], specifier.slice(prefix.length))
     : specifier.startsWith('.') ? join(dirname(fromFile), specifier) : '';
@@ -41,7 +40,7 @@ const pathNamedBy = (specifier, fromFile) => {
  * @return {{directory?: string, file?: string}}
  */
 const resolved = (specifier, fromFile) => {
-  const base = pathNamedBy(specifier, fromFile);
+  const base = namedBy(specifier, fromFile);
   if (specifier.includes('?') || base === '') return {};
   if (isDirectory(base)) return {directory: base};
   const file = maybe(['.ts', '.tsx'].map(extension => base + extension).find(existsSync))
@@ -57,5 +56,5 @@ const resolved = (specifier, fromFile) => {
 const inside = (directory, file) => not(relative(directory, file).startsWith('..'));
 
 export const sitePaths = {
-  root, src, routeModules, fromRoot, isIndex, isTestPlace, isDirectory, pathNamedBy, resolved, inside
+  root, src, routeModules, fromRoot, isIndex, isTestPlace, isDirectory, namedBy, resolved, inside
 };

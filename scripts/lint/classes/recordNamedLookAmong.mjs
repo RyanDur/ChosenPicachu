@@ -14,7 +14,7 @@ const wordsKept = ({properties}) => {
   return kept.length > 1 && kept.length === properties.length ? kept.flatMap(texts.words) : [];
 };
 
-/** @param {ReturnType<typeof import('./sheetClasses.mjs').sheetClassesOver>} sheetClasses */
+/** @param {ReturnType<typeof import('./sheetClassesOver.mjs').sheetClassesOver>} sheetClasses */
 export const recordNamedLookAmong = sheetClasses => ({
   meta: {type: 'problem', messages: {
     unnamed: 'a record of classes goes in a constant whose name ends in Look, so class-defined reads it (.claude/rules/components.md)'

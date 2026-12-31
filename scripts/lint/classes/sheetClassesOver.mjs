@@ -1,8 +1,9 @@
 import {has, not} from '@ryandur/sand';
 import {relative} from 'node:path';
+import {styleText} from '../syntax/index.mjs';
 import {sheetFiles} from './sheetFiles.mjs';
 
-const selectorsOf = sheet => [...sheetFiles.textOf(sheet).replace(/\/\*[^]*?\*\//g, '').matchAll(/([^{};]+)\{/g)]
+const selectorsOf = sheet => [...styleText.withoutComments(sheetFiles.textOf(sheet)).matchAll(/([^{};]+)\{/g)]
   .map(([, selector]) => selector.trim())
   .filter(selector => not(selector.startsWith('@')))
   .map(selector => selector.replace(/"[^"]*"|'[^']*'/g, ''));
@@ -47,7 +48,7 @@ export const sheetClassesOver = src => {
     const {directories: watched, sheets: read, stamp: stamped} = lastRead;
     if (has(watched) && stampOfBoth(watched, read) === stamped) return lastRead.reading;
     const {directories, stamp} = stampedFolders();
-    const sheets = sheetFiles.sheetsIn(directories);
+    const sheets = sheetFiles.foundIn(directories);
     lastRead = {directories, sheets, stamp: `${stamp}\n${sheetFiles.stampOf(sheets)}`, reading: readingOf(sheets)};
     return lastRead.reading;
   };

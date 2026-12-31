@@ -1,5 +1,5 @@
 import {maybe} from '@ryandur/sand';
-import {functions} from '../syntax/index.mjs';
+import {functions, names} from '../syntax/index.mjs';
 
 /**
  * @param {any} declaration
@@ -18,7 +18,7 @@ const isFunction = ({type, init}) => functions.holds(maybe(init).orElse({type}))
  * @param {any} declared
  * @return {boolean}
  */
-const isComponent = declared => /^[A-Z]/.test(declared.id.name) &&
+const isComponent = declared => names.isPascalCase(declared.id.name) &&
   (isFunction(declared) || declared.id.typeAnnotation?.typeAnnotation.typeName?.name === 'FC');
 
 /**

@@ -1,5 +1,3 @@
-import {join} from 'node:path';
-
 /** @typedef {{name: string, measure: string}} Breakpoint */
 
 const widthNames = ['--no-gutters', '--nav-in-a-row', '--search-under-the-title', '--parts-beside-the-page', '--room-for-a-few-words',
@@ -25,8 +23,3 @@ const heightsInPxIn = namedIn(heightNames, 'px');
 
 export const breakpointNames = {widths: widthNames, heights: heightNames, heightsInLines: heightInLinesNames,
   widthsIn, heightsInPxIn, heightsInLinesIn};
-
-export const breakpointsHeld = {
-  names: [...widthNames, ...heightNames, ...heightInLinesNames],
-  sheet: join(import.meta.dirname, '..', '..', '..', 'src', 'styles', 'spacing.css')
-};

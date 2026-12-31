@@ -1,5 +1,5 @@
 import {empty, has, not} from '@ryandur/sand';
-import {functions} from '../syntax/index.mjs';
+import {functions, names} from '../syntax/index.mjs';
 import {componentNames} from './componentNames.mjs';
 import {propReads} from './propReads.mjs';
 
@@ -67,7 +67,7 @@ export const noForwardedProps = {
         refuse(definition, 'forwarded', source.getText(picked.key));
     };
     return functions.each(declared => {
-      if (not(componentNames.isPascalCase(componentNames.declaredAs(declared)))) return;
+      if (not(names.isPascalCase(componentNames.declaredAs(declared)))) return;
       source.getDeclaredVariables(declared).forEach(variable => {
         const [definition] = variable.identifiers;
         const reads = readsOf(variable);

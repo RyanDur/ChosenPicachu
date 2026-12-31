@@ -3,8 +3,8 @@ import {customMedia} from './customMedia.mjs';
 import {namedBreakpointsMessages} from './namedBreakpointsMessages.mjs';
 import {sheetQueries} from './sheetQueries.mjs';
 
-/** @typedef {import('./readSheets.mjs').ReadSheet} ReadSheet */
-/** @typedef {import('./readSheets.mjs').Finding} Finding */
+/** @typedef {import('./sheetReadings.mjs').ReadSheet} ReadSheet */
+/** @typedef {import('./sheetReadings.mjs').Finding} Finding */
 
 /**
  * @param {ReadSheet} sheet

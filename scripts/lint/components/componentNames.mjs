@@ -1,21 +1,17 @@
-import {empty, has} from '@ryandur/sand';
-import {calls, functions, typeWrappers} from '../syntax/index.mjs';
+import {has, maybe, nothing, some} from '@ryandur/sand';
+import {calls, functions, names, typeWrappers} from '../syntax/index.mjs';
 
 const memoizers = new Set(['useCallback', 'memo']);
 
-/** @type {(name: string) => boolean} */
-const isPascalCase = name => /^[A-Z]/.test(name);
-
 /**
  * @param {any} node
- * @returns {any} the function it is, through useCallback and memo
+ * @returns {import('@ryandur/sand').Maybe<any>} the function it is, through useCallback and memo
  */
-const functionIn = node => {
-  const value = typeWrappers.removed(node);
-  if (empty(value)) return undefined;
-  if (functions.holds(value)) return value;
-  return value.type === 'CallExpression' && memoizers.has(calls.nameOf(value.callee)) ? functionIn(value.arguments[0]) : undefined;
-};
+const functionIn = node => maybe(typeWrappers.removed(node)).mBind(value => {
+  if (functions.holds(value)) return some(value);
+  return value.type === 'CallExpression' && memoizers.has(calls.nameOf(value.callee))
+    ? functionIn(value.arguments[0]) : nothing();
+});
 
 const holderOf = ({parent, id}) => {
   if (parent.type === 'VariableDeclarator') return parent.id;
@@ -38,6 +34,6 @@ const declaredAs = declared => {
  * @param {any} name a JSX tag's name
  * @returns {boolean} whether it names a component, and not an element of the platform's
  */
-const isTag = name => name.type === 'JSXMemberExpression' || (name.type === 'JSXIdentifier' && isPascalCase(name.name));
+const isTag = name => name.type === 'JSXMemberExpression' || (name.type === 'JSXIdentifier' && names.isPascalCase(name.name));
 
-export const componentNames = {isPascalCase, functionIn, declaredAs, isTag};
+export const componentNames = {functionIn, declaredAs, isTag};

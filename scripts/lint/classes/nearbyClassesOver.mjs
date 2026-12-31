@@ -4,7 +4,7 @@ import {sheetFiles} from './sheetFiles.mjs';
 
 /**
  * @param {string} src
- * @param {ReturnType<typeof import('./sheetClasses.mjs').sheetClassesOver>} sheetClasses
+ * @param {ReturnType<typeof import('./sheetClassesOver.mjs').sheetClassesOver>} sheetClasses
  */
 export const nearbyClassesOver = (src, sheetClasses) => {
   /** @param {string} directory */

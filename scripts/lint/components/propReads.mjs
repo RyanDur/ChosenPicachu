@@ -37,7 +37,7 @@ const isReturnedBy = (element, declared) => {
   const {parent} = element;
   if (parent === declared && declared.body === element) return true;
   if (parent.type === 'ReturnStatement') return functions.around(parent) === declared;
-  return (branchTypes.has(parent.type) || typeWrappers.wraps(parent)) && isReturnedBy(parent, declared);
+  return (branchTypes.has(parent.type) || typeWrappers.holds(parent)) && isReturnedBy(parent, declared);
 };
 
 /**

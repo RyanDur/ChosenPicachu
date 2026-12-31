@@ -2,9 +2,9 @@
  * @param {import('postcss').Container} sheetPart
  * @returns {import('postcss').AtRule[]}
  */
-const queriesIn = sheetPart => (sheetPart.nodes ?? []).flatMap(child => child.type === 'atrule'
-  ? [...(/^(media|container|import|custom-media)$/i.test(child.name) ? [child] : []), ...queriesIn(child)]
-  : 'nodes' in child ? queriesIn(child) : []);
+const within = sheetPart => (sheetPart.nodes ?? []).flatMap(child => child.type === 'atrule'
+  ? [...(/^(media|container|import|custom-media)$/i.test(child.name) ? [child] : []), ...within(child)]
+  : 'nodes' in child ? within(child) : []);
 
 /**
  * @param {string} query
@@ -29,4 +29,4 @@ const mediaListOf = ({name, params}) => /^import$/i.test(name)
   ? params.replace(importedSheet, '').replace(importConditions, '').trim()
   : /^custom-media$/i.test(name) ? params.replace(/^\s*--[\w-]+/, '').trim() : params;
 
-export const sheetQueries = {queriesIn, spelledOut, mediaListOf};
+export const sheetQueries = {within, spelledOut, mediaListOf};
