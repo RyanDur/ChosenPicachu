@@ -10,6 +10,7 @@ import {DemoLink} from '@pages/Demos/DemoLink';
 import {dragSortBook} from '../partPages';
 import {ChoiceExplanation} from '../choiceExplanation';
 import sortableItemPath from '../SortableList/items/SortableItem/SortableItem.tsx?path';
+import dragSortPath from '../dragSort/dragSort.ts?path';
 
 const itemKinds = ['plain', 'draggable'] as const;
 
@@ -74,7 +75,7 @@ export const DraggableItemExhibit: FC = () => {
       </figure>
       <Snippet label="HTML" lines={markup(itemKind)}/>
       <Snippet label="TS" lines={script} saysWritten/>
-      <WorkingCode paths={[sortableItemPath]}/>
+      <WorkingCode paths={[sortableItemPath, dragSortPath]}/>
       <output className="paragraph bold" aria-label="what pressing and pulling does">{verdict}</output>
       <output aria-label="how the browser treats the item" className="paragraph">{how}</output>
       {lifts && <>
