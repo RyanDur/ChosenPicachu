@@ -56,6 +56,7 @@ describe('words shown on approach', () => {
 
   test('should show again at once when their button, still focused, is pressed after the mouse has left it', async () => {
     render(<TestApp><Explained autoFocus/></TestApp>);
+    expect(approachPopover.words()).toBeVisible();
     await approachPopover.mouseCrosses();
     expect(approachPopover.words()).not.toBeVisible();
 
@@ -84,14 +85,13 @@ describe('words shown on approach', () => {
     expect(approachPopover.words()).not.toBeVisible();
   });
 
-  test('should go quietly when their button goes before they show', async () => {
+  test('should raise no error when their button goes before they show', async () => {
     const steppedTime = readerTime.stepped();
     const {unmount} = render(<TestApp time={steppedTime.time}><Explained/></TestApp>);
     await approachPopover.mouseRests();
 
     unmount();
-    await steppedTime.passes(mouseRestMilliseconds);
 
-    expect(approachPopover.words()).not.toBeInTheDocument();
+    await expect(steppedTime.passes(mouseRestMilliseconds)).resolves.not.toThrow();
   });
 });

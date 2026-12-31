@@ -48,6 +48,7 @@ describe('a popover in the test page', () => {
   test('should not match popover-open once hidden', () => {
     const popover = aPopover();
     popover.showPopover();
+    expect(popover.matches(':popover-open')).toBe(true);
 
     popover.hidePopover();
 
@@ -114,6 +115,7 @@ describe('a popover in the test page', () => {
   test('should be hidden when toggled to closed', () => {
     const popover = aPopover();
     popover.showPopover();
+    expect(popover.matches(':popover-open')).toBe(true);
 
     popover.togglePopover(false);
 
@@ -145,6 +147,7 @@ describe('a popover in the test page', () => {
   test('should be hidden by a button that commands it to hide', async () => {
     const popover = aPopover();
     popover.showPopover();
+    expect(popover.matches(':popover-open')).toBe(true);
 
     await popoverInvokers.presses(aButtonWith({commandfor: 'the-popover', command: 'hide-popover'}));
 
@@ -200,6 +203,7 @@ describe('a popover in the test page', () => {
     const popover = aPopover();
     const opener = aButtonWith({popovertarget: 'the-popover'});
     await popoverInvokers.presses(opener);
+    expect(popover.matches(':popover-open')).toBe(true);
 
     await popoverInvokers.presses(opener);
 

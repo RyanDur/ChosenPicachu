@@ -13,6 +13,7 @@ describe('the rooms the site opens', () => {
 
     const roomless = named.filter(file => not(`../${file}` in modules) || typeof modules[`../${file}`].Room !== 'function');
 
+    expect(named).not.toHaveLength(0);
     expect(roomless).toEqual([]);
   });
 });

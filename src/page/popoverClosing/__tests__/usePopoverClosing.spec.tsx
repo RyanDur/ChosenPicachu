@@ -8,6 +8,7 @@ describe('a popover that closes on Back and past a phone', () => {
     const page = freshBrowser().tab();
     render(<TestApp page={page}><ClosingPopovers/></TestApp>);
     await closingPopovers.bothOpen();
+    expect(closingPopovers.isKeptOneOpen()).toBe(true);
 
     page.goesThroughHistoryTo('/');
 
@@ -19,6 +20,7 @@ describe('a popover that closes on Back and past a phone', () => {
     render(<TestApp page={page}><ClosingPopovers/></TestApp>);
     const listeningBefore = page.listenersFor('popstate');
     await closingPopovers.oneToTakeOutOpens();
+    expect(page.listenersFor('popstate')).toBeGreaterThan(listeningBefore);
 
     await closingPopovers.oneTakenOut();
 
@@ -31,6 +33,7 @@ describe('a popover that closes on Back and past a phone', () => {
     render(<TestApp page={page}><ClosingPopovers/></TestApp>);
     const listeningBefore = page.listenersFor('change');
     await closingPopovers.oneToTakeOutOpens();
+    expect(page.listenersFor('change')).toBeGreaterThan(listeningBefore);
 
     await closingPopovers.oneTakenOut();
 
@@ -53,6 +56,7 @@ describe('a popover that closes on Back and past a phone', () => {
     render(<TestApp page={page}><ClosingPopovers/></TestApp>);
     await closingPopovers.bothOpen();
     await closingPopovers.insideOpensAndCloses();
+    expect(closingPopovers.isKeptOneOpen()).toBe(true);
 
     page.goesThroughHistoryTo('/');
 
@@ -64,6 +68,7 @@ describe('a popover that closes on Back and past a phone', () => {
     render(<TestApp page={page}><ClosingPopovers/></TestApp>);
     await closingPopovers.bothOpen();
     await closingPopovers.refusedOpens();
+    expect(closingPopovers.isKeptOneOpen()).toBe(true);
 
     page.goesThroughHistoryTo('/');
 
