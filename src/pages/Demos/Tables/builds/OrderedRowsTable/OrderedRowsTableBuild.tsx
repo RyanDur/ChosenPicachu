@@ -1,5 +1,5 @@
 import {Explainer} from '@pages/Demos/Explainer';
-import {FC, PropsWithChildren, useEffect, useMemo} from 'react';
+import {FC, PropsWithChildren, useEffect} from 'react';
 import {useControls} from '../../../readerSettings/useControls';
 import {worldBuild} from '../worldBuild';
 import {OrderedRowsTable} from './OrderedRowsTable';
@@ -14,9 +14,7 @@ import {useColumnSort, useRowOrder} from '../../keptArrangement';
 export const OrderedRowsTableBuild: FC<PropsWithChildren> = ({children}) => {
   const rows = rowOrder.writtenFrom(useRowOrder().order);
   const {written: ordered} = useColumnSort();
-  const addressedChoices = useAddressedChoices();
-  const choices = useMemo(() => addressedChoices.map(chose => ({...chose, rows, ordered})),
-    [addressedChoices, rows, ordered]);
+  const choices = useAddressedChoices({rows, ordered});
   useEffect(() => orderedRowsFrame.prefetch(), []);
   return <>
     {worldBuild.of(useControls().world, {

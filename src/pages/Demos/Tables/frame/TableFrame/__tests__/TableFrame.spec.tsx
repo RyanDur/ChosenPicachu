@@ -3,6 +3,7 @@ import {TestApp} from '@__test_support/TestApp';
 import {freshBrowser} from '@__test_support/freshBrowser';
 import {standInTradeHistory} from '@__test_support/standInTradeHistory';
 import {demosPage, demosAt} from '@pages/Demos/__test_support';
+import {partsHead} from '@pages/Demos/PartsLayout/PartsHead/__test_support/partsHead';
 import {tableFrame} from '../__test_support/tableFrame';
 import {TableFrame} from '..';
 
@@ -25,5 +26,22 @@ describe('a frame on a page the reader moves back through', () => {
     tab.goesThroughHistoryTo(demosAt('tables/menu', '?demos-world=vanilla'));
 
     await waitFor(() => expect(heard.traversals()).toBe(1));
+  });
+});
+
+describe('a frame on a page the reader changes around it', () => {
+  test('is not told their choices again when they show the parts', async () => {
+    standInTradeHistory.keepsQuiet();
+    const tab = freshBrowser().tab();
+    render(<TestApp at={demosAt('tables/menu', '?demos-world=vanilla&demos-parts=hidden')} page={tab}/>);
+    const heard = tableFrame.heardBy(await tableFrame.found());
+    await waitFor(() => expect(heard.choices()).toBe(1));
+
+    await partsHead.pressShow();
+    expect(await partsHead.offersToHide()).toBeInTheDocument();
+    tab.goesThroughHistoryTo(demosAt('tables/menu', '?demos-world=vanilla'));
+    await waitFor(() => expect(heard.traversals()).toBe(1));
+
+    expect(heard.choices()).toBe(1);
   });
 });

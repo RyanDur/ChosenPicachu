@@ -1,4 +1,4 @@
-import {FC, PropsWithChildren, useMemo} from 'react';
+import {FC, PropsWithChildren} from 'react';
 import {useControls} from '../../../readerSettings/useControls';
 import {worldBuild} from '../worldBuild';
 import {ArrangedRowsTable} from './ArrangedRowsTable';
@@ -12,8 +12,7 @@ import {useRowOrder} from '../../keptArrangement';
 
 export const ArrangedRowsTableBuild: FC<PropsWithChildren> = ({children}) => {
   const rows = rowOrder.writtenFrom(useRowOrder().order);
-  const addressedChoices = useAddressedChoices();
-  const choices = useMemo(() => addressedChoices.map(chose => ({...chose, rows})), [addressedChoices, rows]);
+  const choices = useAddressedChoices({rows});
   return worldBuild.of(useControls().world, {
     react: () => <ArrangedRowsTable>{children}</ArrangedRowsTable>,
     vanilla: () => <ReaderChoicesContext value={choices}><FrameSourceContext value={arrangedRowsFrame}>
