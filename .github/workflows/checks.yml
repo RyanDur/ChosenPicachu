@@ -432,7 +432,6 @@ jobs:
       pull-requests: write
       id-token: write
     env:
-      REVIEW_BEFORE: ${{ github.event.pull_request.base.sha }}
       REVIEW_AFTER: ${{ github.event.pull_request.head.sha }}
       REVIEW_PULL: ${{ github.event.pull_request.number }}
     steps:
@@ -460,13 +459,9 @@ jobs:
                 | {resolved: .isResolved, file: .path, line: (.line // .originalLine), finding: .first.nodes[0].body,
                    comments: [.latest.nodes[] | select((.author.__typename == "Bot" or (.authorAssociation | IN("OWNER", "MEMBER", "COLLABORATOR")))) | {author: .author.login, body}]}]' \
             > earlier-findings.json
-      - name: Ask for the review
+      - name: Note when the review began and the shape of its answer
         run: |
           {
-            echo 'REVIEW_ASK<<ASKED'
-            node scripts/review/ask.mjs
-            echo
-            echo 'ASKED'
             echo "REVIEW_BEGAN=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
             echo "REVIEW_SCHEMA=$(node -e "process.stdout.write(JSON.stringify(require('./scripts/review/findings.schema.json')))")"
           } >> "$GITHUB_ENV"
@@ -477,7 +472,9 @@ jobs:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
           use_sticky_comment: true
-          prompt: ${{ env.REVIEW_ASK }}
+          prompt: >-
+            Read REVIEW.md whole, then review as it says: call the Skill tool with skill "code-review"
+            and args "high --comment ${{ github.event.pull_request.number }} --max-findings all".
           claude_args: |
             --model ${{ vars.REVIEW_MODEL || 'claude-fable-5-1' }}
             --max-turns 80
