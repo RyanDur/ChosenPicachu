@@ -1,56 +1,36 @@
-import {FC, ReactNode, ToggleEvent} from 'react';
-import {matchOn, not} from '@ryandur/sand';
+import {FC, ToggleEvent} from 'react';
+import {matchOn} from '@ryandur/sand';
 import {Menu} from '@components/Menu';
 import {unions} from '@components/unions';
 import {CarriedLink} from '@navigation/carriedLink';
-import {game, gameChange} from '@components/chess/game';
-import {pieces} from '@components/chess/pieces';
-import {usePlayer} from '@components/lichess';
-import {useDraw} from '../../game';
-import {useGameReading} from '../../game/gameReading';
-import {playerAction, useOpenGame} from '../../game/openGame';
 import {chessPlaces, useMovesCard} from '../../chessAddress';
-import {gameMenuCloseProps} from './gameMenuCloseProps';
-import {gameMenuId} from './gameMenuId';
+import {useGameReading} from '../../game/gameReading';
+import {useOpenGame} from '../../game/openGame';
 import {gameKind} from '../../gameKind';
-import {MenuPick, menuChoices, useMenuChoice} from '../menuChoice';
-import {useComputerGame} from '../../computerGameStart';
+import {menuChoices, useMenuChoice} from '../menuChoice';
+import {gameMenuId} from './gameMenuId';
+import {LichessGameItems} from './LichessGameItems';
+import {PlayAgainItem} from './PlayAgainItem';
+import {SharedBoardItems} from './SharedBoardItems';
+import {useRunPick} from './useRunPick';
 import './GameMenu.css';
 
 const toggledTo = matchOn(['open', 'closed']);
 
 export const GameMenu: FC = () => {
-  const {kind, played, isResigning, dispatch} = useOpenGame();
+  const {kind} = useOpenGame();
   const reading = useGameReading();
-  const draw = useDraw();
-  const {whenSignedIn} = usePlayer();
   const {shown} = useMovesCard();
-  const playedHere = gameKind.isPlayedHere(kind);
-  const {asksFor} = useComputerGame();
-  const {choice, dispatch: dispatchChoice} = useMenuChoice();
-  const chooses = (chose: MenuPick) => (): void => dispatchChoice(menuChoices.chosen({chose}));
-  const playsAgain = (): void => unions.someCaseOf(kind, {
-    online: ({opponent, side, clock}): void => unions.someCaseOf(opponent, {
-      computer: ({level}): void =>
-        asksFor({level, color: side, clock}, said => dispatch(gameChange.explained({because: said})))
-    }).orElse(undefined)
-  }).orElse(undefined);
-  const runs = (chose: MenuPick): void => unions.caseOf(chose, {
-    claimsDraw: (): void => dispatch(gameChange.drawClaimed()),
-    agreesDraw: (): void => dispatch(gameChange.drawAgreed()),
-    resigns: (): void => dispatch(gameChange.resigned(played)),
-    offersDraw: (): void => draw.offers(),
-    resignsOnline: (): void => dispatch(playerAction.resignationChosen()),
-    playsAgain
-  });
+  const {choice, dispatch} = useMenuChoice();
+  const runPick = useRunPick();
   const runsChoice = ({newState}: ToggleEvent<HTMLMenuElement>): void => {
     toggledTo(newState, {
-      open: (): void => dispatchChoice(menuChoices.ran()),
+      open: (): void => dispatch(menuChoices.ran()),
       closed: (): void => {
         unions.someCaseOf(choice, {
           chosen: ({chose}): void => {
-            dispatchChoice(menuChoices.ran());
-            runs(chose);
+            dispatch(menuChoices.ran());
+            runPick(chose);
           }
         });
       }
@@ -61,38 +41,8 @@ export const GameMenu: FC = () => {
       popoverTarget={gameMenuId}>Game<span className="chess-menu-arrow" aria-hidden="true">▾</span></button>
     <Menu key={shown ? 'shown' : 'hidden'} id={gameMenuId} tabIndex={-1} popover="auto"
       className="raised-card sub-title" aria-label="Game" onToggle={runsChoice}>
-      {playedHere && reading.canClaimDraw() && <li>
-        <button {...gameMenuCloseProps} type="button" className="choosable" onClick={chooses({type: 'claimsDraw'})}>Claim
-          a draw</button>
-      </li>}
-      {playedHere && not(reading.hasEnded()) && <>
-        <li>
-          <button {...gameMenuCloseProps} type="button" className="choosable"
-            onClick={chooses({type: 'agreesDraw'})}>Agree a draw</button>
-        </li>
-        <li>
-          <button {...gameMenuCloseProps} type="button" className="choosable"
-            onClick={chooses({type: 'resigns'})}>{pieces.sideNamed(game.turn(played))} resigns</button>
-        </li>
-      </>}
-      {draw.mayOffer && not(isResigning) && <li>
-        <button {...gameMenuCloseProps} type="button" className="choosable" onClick={chooses({type: 'offersDraw'})}>Offer
-          a draw</button>
-      </li>}
-      {not(playedHere || reading.hasEnded() || isResigning) && <li>
-        <button {...gameMenuCloseProps} type="button" className="choosable" onClick={chooses({type: 'resignsOnline'})}>Resign</button>
-      </li>}
-      {reading.hasEnded() && unions.caseOf(kind, {
-        local: ({clock}): ReactNode => <li>
-          <CarriedLink className="choosable" to={chessPlaces.toNewGame(clock)}
-            leaving={chessPlaces.namesDroppedAtBoard} replace={false}>Play again</CarriedLink>
-        </li>,
-        online: ({opponent}): ReactNode => unions.someCaseOf(opponent, {
-          computer: (): ReactNode => whenSignedIn(() => <li>
-            <button {...gameMenuCloseProps} type="button" className="choosable" onClick={chooses({type: 'playsAgain'})}>Play again</button>
-          </li>)
-        }).orElse('')
-      })}
+      {gameKind.isPlayedHere(kind) ? <SharedBoardItems/> : <LichessGameItems/>}
+      {reading.hasEnded() && <PlayAgainItem/>}
       <li>
         <CarriedLink className="choosable" to={chessPlaces.dashboard}
           leaving={chessPlaces.gameNames}>Back to the dashboard</CarriedLink>
