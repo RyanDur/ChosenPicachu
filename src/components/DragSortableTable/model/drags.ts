@@ -89,9 +89,12 @@ const seatOffset = (
   order: readonly string[],
   standing: readonly string[]
 ): Maybe<Drift> =>
-  maybe(state.drag).map(drag => drag.type === 'column'
-    ? {x: drag.stoodAt - survey.columnLeft(order, drag.survey)(drag.held), y: 0}
-    : {x: 0, y: drag.stoodAt - survey.rowTop(standing, drag.survey)(drag.held)});
+  maybe(state.drag).map(drag => unions.caseOf(drag, {
+    column: ({held, stoodAt, survey: surveyed}): Drift =>
+      ({x: stoodAt - survey.columnLeft(order, surveyed)(held), y: 0}),
+    row: ({held, stoodAt, survey: surveyed}): Drift =>
+      ({x: 0, y: stoodAt - survey.rowTop(standing, surveyed)(held)})
+  }));
 
 const carriedOffset = (state: CurrentDrag, order: readonly string[], standing: readonly string[]): CellOffset =>
   ({
