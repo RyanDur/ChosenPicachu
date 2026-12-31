@@ -1,10 +1,7 @@
-import {Maybe, empty, has, maybe, not, nothing, some} from '@ryandur/sand';
+import {has} from '@ryandur/sand';
 import {Line, Sample} from './sample';
 import {lines} from './lines';
-
-type Closer = '}' | ')' | ']';
-
-const openers: Record<string, Closer> = {'{': '}', '(': ')', '[': ']'};
+import {statement} from './statement';
 
 const lineAt = (source: string, offset: number): number => source.slice(0, offset).split('\n').length;
 
@@ -15,41 +12,6 @@ const dedented = (lines: string[], from: Sample, firstLine: number): Line[] => {
   return lines.map((line, at) => ({text: line.slice(commonIndent), from: {file: from, line: firstLine + at, kind: 'linked'}}));
 };
 
-const closesUnit = (source: string, at: number, closer: Exclude<Closer, ']'>): boolean =>
-  maybe(source.slice(at + 1).match(/\S/)).map(([ahead]) => {
-    if ('.&'.includes(ahead)) {
-      return closer !== ')';
-    }
-    if (ahead === ':') {
-      return closer === '}' && /^:\S/.test(source.slice(at + 1).trimStart());
-    }
-    return not('=:{>~+[|'.includes(ahead));
-  }).orElse(true);
-
-const opensBlock = (line: string, pending: readonly Closer[]): boolean =>
-  pending.length === 1 && pending[0] === '}' && line.trimEnd().endsWith('{');
-
-const stacked = (pending: readonly Closer[], glyph: string): Maybe<readonly Closer[]> => {
-  if (glyph in openers) return some([...pending, openers[glyph]]);
-  if (not('})]'.includes(glyph))) return some(pending);
-  return pending[pending.length - 1] === glyph ? some(pending.slice(0, -1)) : nothing();
-};
-
-const isHalfStatement = (line: string): boolean => line.split('')
-  .reduce<Maybe<readonly Closer[]>>((pending, glyph) => pending.mBind(open => stacked(open, glyph)), some([]))
-  .either(pending => has(pending) && not(opensBlock(line, pending)), () => true);
-
-type Walk = {readonly pending: readonly Closer[]; readonly end: Maybe<number>};
-
-const walkedTo = (source: string, walk: Walk, glyph: string, at: number): Walk => {
-  if (glyph === ';' && empty(walk.pending)) return {...walk, end: some(at)};
-  if (glyph in openers) return {...walk, pending: [...walk.pending, openers[glyph]]};
-  const closer = walk.pending[walk.pending.length - 1];
-  if (glyph !== closer) return walk;
-  const pending = walk.pending.slice(0, -1);
-  return {pending, end: empty(pending) && closer !== ']' && closesUnit(source, at, closer) ? some(at) : nothing()};
-};
-
 const unit = (sample: Sample, anchor: string): Line[] => {
   const source = sample.text;
   const found = source.indexOf(anchor);
@@ -57,11 +19,7 @@ const unit = (sample: Sample, anchor: string): Line[] => {
     throw new Error(`no unit anchored at "${anchor}"`);
   }
   const start = source.lastIndexOf('\n', found) + 1;
-  const stepped = (walk: Walk, glyph: string, offset: number): Walk =>
-    walk.end.either(() => walk, () => walkedTo(source, walk, glyph, found + offset));
-  const at = source.slice(found).split('')
-    .reduce<Walk>(stepped, {pending: [], end: nothing()}).end.orElse(source.length);
-  const close = source.indexOf('\n', at);
+  const close = source.indexOf('\n', statement.endFrom(source, found));
   return dedented(source.slice(start, close < 0 ? source.length : close).split('\n'), sample, lineAt(source, start));
 };
 
@@ -78,7 +36,7 @@ const between = (sample: Sample, from: string, to: string): Line[] => {
   const start = source.lastIndexOf('\n', first) + 1;
   const close = source.indexOf('\n', last);
   const lines = source.slice(start, close < 0 ? source.length : close).split('\n');
-  if (lines.length === 1 && isHalfStatement(lines[0])) {
+  if (lines.length === 1 && statement.isHalf(lines[0])) {
     throw new Error(`the one line at "${from}" is half a statement; carve its whole statement`);
   }
   return dedented(lines, sample, lineAt(source, start));
