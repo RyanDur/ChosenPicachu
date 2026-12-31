@@ -152,6 +152,7 @@ describe('the code of the part Order the rows by a measure', () => {
       ['Tables/frame/useFrameMessages.ts', `${onGitHub}/pages/Demos/Tables/frame/useFrameMessages.ts`],
       ['Tables/keptArrangement/useColumnSort.ts', `${onGitHub}/pages/Demos/Tables/keptArrangement/useColumnSort.ts`],
       ['Tables/keptArrangement/useRowOrder.ts', `${onGitHub}/pages/Demos/Tables/keptArrangement/useRowOrder.ts`],
+      ['Tables/rowOrder/rowOrder.ts', `${onGitHub}/pages/Demos/Tables/rowOrder/rowOrder.ts`],
       ['Tables/keptArrangement/landedEntry.ts', `${onGitHub}/pages/Demos/Tables/keptArrangement/landedEntry.ts`],
       ['Tables/keptArrangement/useSortTraversal.ts', `${onGitHub}/pages/Demos/Tables/keptArrangement/useSortTraversal.ts`],
       ['Tables/frame/useAddressedChoices.ts', `${onGitHub}/pages/Demos/Tables/frame/useAddressedChoices.ts`],
