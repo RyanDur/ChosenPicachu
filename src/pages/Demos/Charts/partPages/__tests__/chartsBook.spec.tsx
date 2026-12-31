@@ -44,7 +44,7 @@ describe('the charts parts list', () => {
     expect(readingOrder.breaks([await chartDesk.size(), panel, await chartDrawingPart.opening()])).toEqual([]);
   });
 
-  test('should count its five parts alone on its tab, with no time', async () => {
+  test('should count its five parts on its tab', async () => {
     const feed = await standInFeed.listens();
     render(<TestApp at={demosAt('charts')} feed={feed}/>);
     await standInFeed.waitsForSubscriber(feed);

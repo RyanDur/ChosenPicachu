@@ -1,5 +1,6 @@
 import {render} from '@testing-library/react';
 import {repository} from '@navigation';
+import {announcements} from '@__test_support/announcements';
 import {TestApp} from '@__test_support/TestApp';
 import {readerTime} from '@page/pageTime/__test_support';
 import {appAddress} from '@__test_support/appAddress';
@@ -105,7 +106,7 @@ describe('the chart, drawn by the feed', () => {
   test('should keep what the drawing stands in for out of what a screen reader announces', async () => {
     render(<TestApp at={bucketsPage} time={steppedTime.time}/>);
 
-    expect(await tradeBucketsPart.inThisDrawing()).not.toHaveRole('status');
+    expect(announcements.include(await tradeBucketsPart.inThisDrawing())).toBe(false);
   });
 
   test('says the trades are made up, and how often one arrives', async () => {

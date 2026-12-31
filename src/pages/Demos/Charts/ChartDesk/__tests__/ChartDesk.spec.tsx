@@ -458,6 +458,7 @@ describe('a list of charts', () => {
     await chartDesk.findNamed('Price line');
     await chartDesk.add('Pie');
     await chartDesk.findNamed('Pie');
+    expect(chartDesk.report()).toHaveTextContent('Pie added');
     await appAddress.back();
     await waitFor(() => expect(chartDesk.report()).toBeEmptyDOMElement());
 

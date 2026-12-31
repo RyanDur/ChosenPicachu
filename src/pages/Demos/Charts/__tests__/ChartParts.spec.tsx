@@ -29,7 +29,7 @@ describe('a chart part’s page', () => {
     expect(partsPanel.currentIn(panel)).toHaveAccessibleName('The workspace');
   });
 
-  test('should count the parts on the part’s page alone, with no time', async () => {
+  test('should count the parts on the part’s page', async () => {
     render(<TestApp at={workspacePage}/>);
 
     expect(await chartDesk.size()).toBeInTheDocument();

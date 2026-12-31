@@ -3,6 +3,7 @@ import {freshBrowser} from '@__test_support/freshBrowser';
 import {appAddress} from '@__test_support/appAddress';
 import {readingOrder} from '@__test_support/readingOrder';
 import {pageTakeover} from '@__test_support/pageTakeover';
+import {announcements} from '@__test_support/announcements';
 import {TestApp} from '@__test_support/TestApp';
 import {repository} from '@navigation';
 import {standInFeed} from '@components/market/__test_support';
@@ -236,8 +237,7 @@ describe('the workspace part', () => {
     test('should tell what the page left out without announcing it, so the desk report stays the one voice', async () => {
       render(<TestApp at={chartPageAt('the-workspace', '?demos-charts=pie,bogus')}/>);
 
-      await workspacePart.lineLabeled('What the page left out:');
-      expect(workspacePart.announcedAs('What the page left out:')).not.toBeInTheDocument();
+      expect(announcements.include(await workspacePart.lineLabeled('What the page left out:'))).toBe(false);
     });
 
     test('where the browser lists its history, should count only the desks Back reaches before another page', async () => {
@@ -487,7 +487,7 @@ describe('the workspace part', () => {
       await workspacePart.lineLabeled('What the page left out:');
 
       await appAddress.back();
-      await workspacePart.lineLabeled('The link to this desk:');
+      await waitFor(() => expect(appAddress.shown()).toBe(here));
 
       expect(await workspacePart.shownCopyOutcome('link copied')).toBeUndefined();
     });
