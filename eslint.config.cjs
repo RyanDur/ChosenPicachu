@@ -278,6 +278,23 @@ const dressedWithReason = [
   'src/pages/Home/plates/motions/TurnHead.tsx'
 ];
 
+const longWithReason = [
+  // the list of works the Record cites
+  'src/pages/Record/Bibliography.tsx',
+  // a tutorial part's prose and its listings
+  'src/pages/Demos/Accordions/measuredHeightPart/MeasuredHeightPart.tsx',
+  // a tutorial part's prose and its listings
+  'src/pages/Demos/Accordions/rememberedFoldPart/RememberedFoldPart.tsx',
+  // a tutorial part's prose and its listings
+  'src/pages/Demos/Charts/chartDrawingPart/ChartDrawingPart.tsx',
+  // the pie's listing, with a note on each piece
+  'src/pages/Demos/Charts/chartDrawingPart/DrawnPie/DrawnPie.tsx',
+  // the live charts' listing, with a note on each piece
+  'src/pages/Demos/Charts/tradeBucketsPart/LiveBuckets/BucketsListing.tsx',
+  // the lines of the reorder listing, in both timings
+  'src/pages/Demos/DragAndDrop/reorderTimingPart/ReorderTimingExhibit.tsx'
+];
+
 const runnerStorage = ['localStorage', 'sessionStorage'].map(name => ({
   name,
   message: `No ${name} of the runner's window in a spec: every spec would share it. Build a page with freshBrowser from ` +
@@ -520,6 +537,15 @@ module.exports = [
       importNames: ['test'],
       message: 'a journey takes test from e2e/__test_support/journey.ts, which fails it on any page error'
     }]}]}
+  },
+  {
+    files: ['**/*.{js,mjs,cjs,ts,tsx}'],
+    rules: {complexity: ['error', 8]}
+  },
+  {
+    files: ['{src,scripts,backend}/**/*.{js,mjs,cjs,ts,tsx}'],
+    ignores: [...specsAndTheirSupport, 'src/pages/Practice/*/*Practice.tsx', ...longWithReason],
+    rules: {'max-lines': ['error', 200]}
   },
   {
     files: ['**/*.{js,mjs,ts,tsx}'],
