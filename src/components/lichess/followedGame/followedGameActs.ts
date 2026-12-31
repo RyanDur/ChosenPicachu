@@ -25,7 +25,7 @@ export type FollowedGameActs = {
 };
 
 type FollowedGameNeeds = Omit<PlayerRequest, 'token'> & {
-  readonly access: Pick<PlayerAccess, 'who' | 'reads' | 'follows'>;
+  readonly access: Pick<PlayerAccess, 'signedIn' | 'reads' | 'follows'>;
   readonly learned: HeldSignIn['learned'];
   readonly rest: Rest;
 };
@@ -84,7 +84,7 @@ export const followedGameActs = (
       isLast,
       tell
     }),
-    readsWaitingChat: ({id, opponent}, tell) => access.who().map(({name}) => {
+    readsWaitingChat: ({id, opponent}, tell) => access.signedIn().map(({name}) => {
       const leaving = new AbortController();
       readsChatOnce({id, tell, leaving: leaving.signal}, {player: name, opponent});
       return () => leaving.abort();

@@ -22,7 +22,7 @@ type QueuedSubscription<News> = Pick<Subscription<News>, 'listens' | 'isLast' | 
 };
 
 export type PlayerAccess = {
-  readonly who: () => Maybe<KeptSignIn>;
+  readonly signedIn: () => Maybe<KeptSignIn>;
   readonly sends: <T, Why>(asks: PlayerAsk<T, Why>) => Result.Async<T, Why | SignInLapse>;
   readonly reads: <T, Why>(asks: PlayerAsk<T, Why>) => Result.Async<T, Why | SignInLapse>;
   readonly follows: <News extends {readonly type: string}>(subscription: QueuedSubscription<News>) => () => void;
@@ -65,7 +65,7 @@ export const playerAccess = ({held, locks}: AccessNeeds): PlayerAccess => {
   );
 
   return {
-    who: signedIn,
+    signedIn,
     sends,
     reads: <T, Why>(asksAs: PlayerAsk<T, Why>) => {
       const readsAs = (who: KeptSignIn): Result.Async<T, Why | SignInLapse> => asksAs(who).or(why => {
