@@ -132,7 +132,7 @@ describe('signing out while a line is on its way', () => {
 describe('a sign-in that runs out while the page is open', () => {
   const timedBrowser = () => {
     const browser = freshBrowser();
-    const {clock, passes} = steppedClock();
+    const {clock, passesBeforeAnyTimer} = steppedClock();
     const opensTab = (tab = browser.tab()) => {
       const session = tabPlayerSession(tab, clock);
       const told: string[] = [];
@@ -140,7 +140,7 @@ describe('a sign-in that runs out while the page is open', () => {
       session.onSignInEnded(() => told.push('ended'));
       return {session, told};
     };
-    return {browser, now: clock.now, opensTab, signInRunsOut: () => passes(millisecondsInHour)};
+    return {browser, now: clock.now, opensTab, signInRunsOut: () => passesBeforeAnyTimer(millisecondsInHour)};
   };
 
   // a tab hears of a write a moment after it, so a tab opened after this one does not
@@ -154,7 +154,7 @@ describe('a sign-in that runs out while the page is open', () => {
   test('should be told once, however often the tab reads what is kept', async () => {
     const {opensTab, signInRunsOut} = await signedInBrowser();
     const {session, told} = opensTab();
-    await signInRunsOut();
+    signInRunsOut();
 
     session.readsAgain();
     session.readsAgain();
@@ -167,7 +167,7 @@ describe('a sign-in that runs out while the page is open', () => {
     const {opensTab, signInRunsOut} = await signedInBrowser();
     const {session, told} = opensTab();
     const another = opensTab();
-    await signInRunsOut();
+    signInRunsOut();
 
     another.session.readsAgain();
 
@@ -183,7 +183,7 @@ describe('a sign-in that runs out while the page is open', () => {
     opensTab().session.signsOut();
 
     await vi.waitFor(() => expect(session.state()).toEqual({type: 'signedOut'}));
-    await signInRunsOut();
+    signInRunsOut();
     session.readsAgain();
     expect(told).toEqual([]);
   });
@@ -200,7 +200,7 @@ describe('a sign-in that runs out while the page is open', () => {
   test('should give way to the one another tab has kept since, and not be told', async () => {
     const timed = await signedInBrowser();
     const {session, told} = timed.opensTab();
-    await timed.signInRunsOut();
+    timed.signInRunsOut();
     playersAccess.keptByAnotherTab(timed, 'Ryan_D', 'lio_new');
 
     session.readsAgain();
@@ -214,7 +214,7 @@ describe('a sign-in that runs out while the page is open', () => {
     const tab = timed.browser.tab();
     playersAccess.keptForOneTab(tab, 'lio_tab', timed.now);
     const {session, told} = timed.opensTab(tab);
-    await timed.signInRunsOut();
+    timed.signInRunsOut();
     playersAccess.keptByAnotherTab(timed, 'Ryan_D', 'lio_new');
 
     session.readsAgain();
@@ -237,10 +237,10 @@ describe('a sign-in that runs out while the page is open', () => {
     expect(told).toEqual(['ended']);
   });
 
-  const comesBackFrom = async (session: PlayerSession, whileAway: () => Promise<void> = () => Promise.resolve()) => {
+  const comesBackFrom = async (session: PlayerSession, whileAway: () => void = () => undefined) => {
     const address = await session.leaves({from: '/games', keep: true}).value;
     const state = address.either(to => new URL(to).searchParams.get('state'), why => why);
-    await whileAway();
+    whileAway();
     const back = await session.comesBack(`?code=given&state=${state}`).map(({signIn}) => signIn.value).orNull();
     return back?.either(({name}) => name, ({why}) => why);
   };
@@ -278,8 +278,8 @@ describe('a sign-in that runs out while the page is open', () => {
     const {opensTab, signInRunsOut} = await signedInBrowser();
     const {session, told} = opensTab();
 
-    await comesBackFrom(session, async () => {
-      await signInRunsOut();
+    await comesBackFrom(session, () => {
+      signInRunsOut();
       session.readsAgain();
     });
 
@@ -290,7 +290,7 @@ describe('a sign-in that runs out while the page is open', () => {
     refusesAccess();
     const {opensTab, signInRunsOut} = await signedInBrowser();
     const {session, told} = opensTab();
-    await signInRunsOut();
+    signInRunsOut();
     session.readsAgain();
 
     expect(await comesBackFrom(session)).toBe('refused');
