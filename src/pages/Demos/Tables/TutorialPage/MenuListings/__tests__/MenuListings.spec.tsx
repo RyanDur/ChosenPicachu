@@ -142,6 +142,7 @@ describe('the code of the part Order the rows by a measure', () => {
       ['TableFrame/TableFrame.tsx', `${onGitHub}/pages/Demos/Tables/frame/TableFrame/TableFrame.tsx`],
       ['TableFrame/useFrameHearing.ts', `${onGitHub}/pages/Demos/Tables/frame/TableFrame/useFrameHearing.ts`],
       ['TableFrame/useFrameTelling.ts', `${onGitHub}/pages/Demos/Tables/frame/TableFrame/useFrameTelling.ts`],
+      ['Tables/frame/useFrameMessages.ts', `${onGitHub}/pages/Demos/Tables/frame/useFrameMessages.ts`],
       ['Tables/keptArrangement/useColumnSort.ts', `${onGitHub}/pages/Demos/Tables/keptArrangement/useColumnSort.ts`],
       ['DragSortableTable/model/report.ts', `${onGitHub}/components/DragSortableTable/model/report.ts`],
       ['DragSortableTable/ColumnHeader.css', `${onGitHub}/components/DragSortableTable/ColumnHeader.css`],

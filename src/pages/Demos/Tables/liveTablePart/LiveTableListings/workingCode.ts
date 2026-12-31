@@ -30,6 +30,9 @@ import tradesFactsPath from '../../tradesFacts/tradesFacts.ts?path';
 import tradesHeldMessagePath from '../../tradesFacts/tradesHeldMessage.ts?path';
 import tradesAskedMessagePath from '../../tradesFacts/tradesAskedMessage.ts?path';
 import tableFramePath from '../../frame/TableFrame/TableFrame.tsx?path';
+import frameHearingPath from '../../frame/TableFrame/useFrameHearing.ts?path';
+import frameTellingPath from '../../frame/TableFrame/useFrameTelling.ts?path';
+import frameMessagesPath from '../../frame/useFrameMessages.ts?path';
 import frameFactsProviderPath from '../../frame/FrameFactsProvider.tsx?path';
 import frameFactsChangePath from '../../frame/frameFactsChange.ts?path';
 import frameFactsPath from '../../frame/frameFacts.ts?path';
@@ -66,9 +69,9 @@ export const workingCode: Record<World, readonly string[]> = {
     liveMarketPath, tradingPath, useExchangePath, marketContextPath, liveSnapshotPath, marketReadPath,
     marketSnapshotPath, ...marketCode, tableBuildCssPath, tableRoomCssPath, tickedCellCssPath, tableFigureCssPath,
     tradePathCssPath, surfaceCssPath],
-  vanilla: [tableBuildPath, frameTradesProviderPath, ...tradesFactsCode, tradesHeldMessagePath,
-    tradesAskedMessagePath, tableFramePath, frameFactsProviderPath, frameFactsChangePath, frameFactsPath,
-    tableFigurePath, ...tradePathCode, tradesHeldCountPath, liveHtmlPath, liveScriptPath, liveFillPath, framesPagePath,
-    numberCellPath, ...marketCode, marketRefusalPath, marketTroublePath, tableBuildCssPath, tableRoomCssPath,
-    tickedCellCssPath, tableFigureCssPath, tradePathCssPath, surfaceCssPath]
+  vanilla: [tableBuildPath, frameTradesProviderPath, ...tradesFactsCode, tradesHeldMessagePath, tradesAskedMessagePath,
+    tableFramePath, frameHearingPath, frameTellingPath, frameMessagesPath, frameFactsProviderPath, frameFactsChangePath,
+    frameFactsPath, tableFigurePath, ...tradePathCode, tradesHeldCountPath, liveHtmlPath, liveScriptPath, liveFillPath,
+    framesPagePath, numberCellPath, ...marketCode, marketRefusalPath, marketTroublePath, tableBuildCssPath,
+    tableRoomCssPath, tickedCellCssPath, tableFigureCssPath, tradePathCssPath, surfaceCssPath]
 };

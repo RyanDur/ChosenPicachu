@@ -121,6 +121,7 @@ describe('the code of the part Widen a column', () => {
       ['TableFrame/TableFrame.tsx', `${onGitHub}/pages/Demos/Tables/frame/TableFrame/TableFrame.tsx`],
       ['TableFrame/useFrameHearing.ts', `${onGitHub}/pages/Demos/Tables/frame/TableFrame/useFrameHearing.ts`],
       ['TableFrame/useFrameTelling.ts', `${onGitHub}/pages/Demos/Tables/frame/TableFrame/useFrameTelling.ts`],
+      ['Tables/frame/useFrameMessages.ts', `${onGitHub}/pages/Demos/Tables/frame/useFrameMessages.ts`],
       ['Tables/keptArrangement/useColumnShares.ts', `${onGitHub}/pages/Demos/Tables/keptArrangement/useColumnShares.ts`],
       ['DragSortableTable/Table.css', `${onGitHub}/components/DragSortableTable/Table.css`],
       ['Tables/builds/TableBuild.css', `${onGitHub}/pages/Demos/Tables/builds/TableBuild.css`],
