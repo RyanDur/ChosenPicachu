@@ -1,6 +1,5 @@
 import {FC, ReactNode} from 'react';
 import {Choice, PillGlider} from '@components/PillGlider';
-import {classes} from '@components';
 import {Tabs} from '@pages/Demos/tab';
 import {TabLink} from '@pages/Demos/TabLink';
 import {carve, Line, lines, Snippet} from '@components/samples';
@@ -9,11 +8,10 @@ import sheet from './PositionExhibit.css?sample';
 import {PartTermLink} from '../../partLinks';
 import {ClearfixTray} from './ClearfixTray';
 import {ParentPosition, Position} from '../../../readerSettings';
+import {PositionWindow} from './PositionWindow';
 import {MeasureOrigin, secondPosition} from './secondPosition';
 import {Exhibit, ResultLine} from '../../../Exhibit';
 import '../../ZIndex.css';
-import '../../../LittleWindow.css';
-import '../../LittlePage.css';
 import './PositionExhibit.css';
 
 type PositionExplanation = {
@@ -106,9 +104,6 @@ const parentPositionChoices: Choice<ParentPosition>[] = [
   {words: 'not positioned', value: 'not-positioned'}
 ];
 
-const sixBoxes = Array.from({length: 6}, (_, at) => at);
-const fourBoxes = Array.from({length: 4}, (_, at) => at);
-
 const pageMarkup = (position: Position, measuredFrom: MeasureOrigin): string[] => [
   '<p>the top of the page</p>',
   measuredFrom === 'parent' ? '<section class="parent positioned">' : '<section class="parent">',
@@ -162,34 +157,7 @@ export const PositionExhibit: FC = () => {
       </dl>
       <Snippet label="HTML" lines={markupShown(chosenPosition, measuredFrom)} saysWritten/>
       <Snippet label="CSS" lines={rulesShown(chosenPosition, measuredFrom)}/>
-      <section className="little-window outlined-card">
-        <p className="little-bar captioned-bar">The window</p>
-        <section className="little-view transformed">
-          {measuredFrom === 'view' && <span className="measured-from alarm-dot" aria-hidden="true"/>}
-          {measuredFrom === 'scroll-edge' && <span className="sticking-edge alarm-backed" aria-hidden="true"/>}
-          <section className="little-page focus-ringed" aria-label="The little page" tabIndex={0}>
-            {measuredFrom === 'little-page' && <span className="measured-from alarm-dot" aria-hidden="true"/>}
-            <p className="page-top little-box muted-dashed-outline rounded-corners caption">the top of the page</p>
-            <section className={classes.of('parent little-parent plan-sand muted-dashed-outline rounded-corners',
-              measuredFrom === 'parent' && 'positioned alarm-ringed')}>
-              {measuredFrom === 'parent' && <span className="measured-from alarm-dot" aria-hidden="true"/>}
-              <p className="little-box plan-blue hairline-outline rounded-corners">First</p>
-              <p className={classes.of('second little-box plan-mint hairline-outline rounded-corners',
-                chosenPosition)}>
-                Second
-                {measuredFrom === 'own-place' &&
-                  <span className="old-place alarm-dashed-outline rounded-corners" aria-hidden="true"/>}
-              </p>
-              <p className="little-box plan-blue hairline-outline rounded-corners">Third</p>
-              {sixBoxes.map(box => <p key={box} className="little-box muted-dashed-outline rounded-corners caption">more
-                inside the parent</p>)}
-            </section>
-            {fourBoxes.map(box => <p key={box} className="little-box muted-dashed-outline rounded-corners caption">more
-              of the page</p>)}
-          </section>
-          {measuredFrom === 'little-page' && <span className="page-ring alarm-ringed" aria-hidden="true"/>}
-        </section>
-      </section>
+      <PositionWindow/>
       <output className="paragraph bold" aria-label="where Second went">{explanation.verdict}</output>
       <ResultLine className="keyed-to-the-dot badge-before alarm-badge-before" label="Measured from:">
         {explanation.measuredFromWords}
