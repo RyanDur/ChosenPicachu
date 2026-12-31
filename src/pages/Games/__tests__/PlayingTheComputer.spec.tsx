@@ -91,7 +91,7 @@ describe('playing a move against the computer', () => {
     stream.sends(lichessGame.state('e2e4 g8f6'));
 
     await shows('f6, black knight');
-    expect(await moveList.move('pawn to e4, e4')).toHaveFocus();
+    expect(await moveList.named('pawn to e4, e4')).toHaveFocus();
   });
 
   test('should show where a picked up piece can go', async () => {
