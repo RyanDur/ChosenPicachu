@@ -54,17 +54,17 @@ describe('the imports read by a process that keeps running', () => {
   test('should let an index export a name once a file outside imports it', () => {
     const wantedExports = wantedExportsOver([src]);
     expect([...wantedExports(at('steps'))]).toEqual(['marks']);
-    writeFileSync(at('Page.tsx'), "import {words} from './steps';");
+    writeFileSync(at('Page.tsx'), "import {marks, words} from './steps';");
 
     aSecondPasses();
 
-    expect([...wantedExports(at('steps'))]).toEqual(['words']);
+    expect([...wantedExports(at('steps'))]).toEqual(['marks', 'words']);
   });
 
   test('should look at the disk once a second at most, since a look before every file slows the lint', () => {
     const wantedExports = wantedExportsOver([src]);
     wantedExports(at('steps'));
-    writeFileSync(at('Page.tsx'), "import {words} from './steps';");
+    writeFileSync(at('Page.tsx'), "import {marks, words} from './steps';");
 
     expect([...wantedExports(at('steps'))]).toEqual(['marks']);
   });
