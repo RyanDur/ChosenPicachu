@@ -60,7 +60,7 @@ export const ReorderTimingExhibit: FC = () => {
       <p className="paragraph">One thing we can’t read during the drag. In Chromium and Safari, <code
         className="monospaced">dragover</code> can’t read the name we wrote at <code
         className="monospaced">dragstart</code>, for the reason <DemoLink
-        to={`${dragSortBook.dropReorderPart.address}?demos-the-drop=moves`} heading="when-we-can-read-it">part
+        to={`${dragSortBook.addressOf('the-order-changes')}?demos-the-drop=moves`} heading="when-we-can-read-it">part
           3</DemoLink> gives. So we keep the lifted item’s name in our own script as well.</p>
       <fieldset>
         <legend className="drawn-legend">The list makes room</legend>

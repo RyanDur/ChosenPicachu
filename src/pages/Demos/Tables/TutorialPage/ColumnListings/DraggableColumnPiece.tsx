@@ -2,7 +2,7 @@ import {FC} from 'react';
 import {carve, lines} from '@components/samples';
 import {InkedLines} from '@components/samples/InkedLines';
 import {PieceNote} from '@pages/Demos/tutorial/AnnotatedListing';
-import {tableTutorials} from '../../partPages';
+import {tablesBook} from '../../partPages';
 import travelSource from '@components/DragSortableTable/model/travel.ts?sample';
 import arrowsSource from '@components/DragSortableTable/model/arrows.ts?sample';
 import arrangedTableSource from '@components/DragSortableTable/sortableTable/useArrangedTable.ts?sample';
@@ -30,7 +30,7 @@ export const DraggableColumnPiece: FC = () => <li className="piece muted-rule-ab
     neighbor gives way, <code className="monospaced">beside</code> records the move and tells the page
     through <code className="monospaced">onColumnMoved</code>. The table keeps the drag in a small store of its
     own, <code className="monospaced">hand</code>, and that is where these dispatches go. It holds only what the
-    trader does to the table, and part {tableTutorials.ordinalOf('resize')} shows its reducer. The trades, and the order
+    trader does to the table, and part {tablesBook.ordinalOf('resize')} shows its reducer. The trades, and the order
     the page shows, stay in the page’s store. Each move takes the pointer’s capture again, and once more just after it,
     because a cell that moves in the page loses the capture it held. A lost capture is read as one more move, so the
     drag ends only when the button is up. The header takes the keyboard’s focus only when it can move, and an arrow key

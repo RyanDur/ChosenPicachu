@@ -55,8 +55,8 @@ export const DraggableItemExhibit: FC = () => {
         be dragged with a mouse we need no script. <code className="monospaced">draggable</code> is an attribute, a
         setting written on the element, and it tells the browser that the element may be lifted. A keyboard can’t lift
         it. The browser’s drag answers only a pointer, so the list this course builds adds its own keys, in <DemoLink
-        to={dragSortBook.keyboardReorderPart.address}>part {
-          dragSortBook.ordinalOf(dragSortBook.keyboardReorderPart)}</DemoLink>.</p>
+        to={dragSortBook.addressOf('the-same-moves-from-the-keyboard')}>part {
+          dragSortBook.ordinalOf('the-same-moves-from-the-keyboard')}</DemoLink>.</p>
       <fieldset>
         <legend className="drawn-legend">Each item is</legend>
         <PillGlider name="each-item" choices={choices} chosen={itemKind} onChosen={choose}/>
@@ -83,8 +83,8 @@ export const DraggableItemExhibit: FC = () => {
         <ResultNote label="What stays the browser’s:">the drag image and the cursor. No property restyles
           them.</ResultNote>
         <ResultNote label="On an iPhone:">Safari drops the item as soon as it is lifted, unless a script has given the
-          drag something to carry. In <DemoLink to={dragSortBook.dropReorderPart.address}>part {
-          dragSortBook.ordinalOf(dragSortBook.dropReorderPart)}</DemoLink> we write the line that does.</ResultNote>
+          drag something to carry. In <DemoLink to={dragSortBook.addressOf('the-order-changes')}>part {
+          dragSortBook.ordinalOf('the-order-changes')}</DemoLink> we write the line that does.</ResultNote>
       </>}
     </figure>
     <p className="paragraph">

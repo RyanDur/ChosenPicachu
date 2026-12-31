@@ -146,8 +146,8 @@ export const DropReorderExhibit: FC = () => {
         data, so a page the pointer passes over cannot read data that was never dropped on it. Chromium and Safari
         keep that seal; Firefox lets the page’s own handlers read it. The site’s own list keeps which item is held
         in state instead, since a hover can’t count on reading the payload. <DemoLink
-        to={dragSortBook.reorderTimingPart.address}>Part {
-          dragSortBook.ordinalOf(dragSortBook.reorderTimingPart)}</DemoLink> shows
+        to={dragSortBook.addressOf('making-room')}>Part {
+          dragSortBook.ordinalOf('making-room')}</DemoLink> shows
         what <code className="monospaced">dragover</code> reads in your browser.</ResultNote>}
       <KeyboardNote/>
     </figure>

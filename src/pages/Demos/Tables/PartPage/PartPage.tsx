@@ -2,9 +2,8 @@ import {FC, ReactElement, ReactNode} from 'react';
 import {matchOn} from '@ryandur/sand';
 import {PartSection, PartBody, CurrentPartContext, PartOpening} from '@pages/Demos/part';
 import {PartFoot} from '@pages/Demos/part/PartFoot';
-import {Tabs, demoTab} from '@pages/Demos/tab';
 import {PartTermLink} from '@pages/Demos/ZIndex/partLinks';
-import {TablePart, tableParts, tablesBook, tablesBookNeighbors} from '../partPages';
+import {TablePart, tableParts, tablesBook} from '../partPages';
 import {StillTablePart} from '../stillTablePart';
 import {LiveTablePart} from '../liveTablePart';
 import {TablesStories} from '../stories';
@@ -13,7 +12,7 @@ import {TraderNeed} from './TraderNeed';
 import '../../PartPage.css';
 import {useShownTablePart} from './useShownTablePart';
 
-const matchPart = matchOn([...tableParts.inOrder]);
+const matchPart = matchOn([...tableParts.all]);
 
 const introductions: Record<TablePart, ReactNode> = {
   'the-need-and-its-clues': 'Before a design and before a story, someone tells us what gets in their way.',
@@ -24,15 +23,11 @@ const introductions: Record<TablePart, ReactNode> = {
   'the-live-table-and-the-store': 'The second story, built all the way through.'
 };
 
-const opensTab = (part: TablePart): boolean => part === tableParts.inOrder[0];
+const opensTab = (part: TablePart): boolean => tablesBook.ordinalOf(part) === 1;
 
 export const PartPage: FC = () => {
   const part = useShownTablePart();
-  const {name, ordinal} = tableParts.overviewOf(part);
-  const {previous, next} = tablesBookNeighbors.of(part);
-  const place = `${demoTab.names[Tabs.tables]} · part ${ordinal} of ${tablesBook.partCount}`;
-  const headingId = tableParts.headingIdOf(part);
-  return <CurrentPartContext value={{heading: name, headingId, place, previous, next}}><PartSection>
+  return <CurrentPartContext value={tablesBook.currentPart(part)}><PartSection>
     {opensTab(part) && <p className="paragraph">This tab is about how a feature gets built. We talk with a trader about
       their day, and they tell us what gets in their way. We find the needs in what they said, write a story from those
       needs, and build the story in pieces. After each piece we put the table in front of the trader again.</p>}

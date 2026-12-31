@@ -1,4 +1,4 @@
-// each is read from its own file, never through the index beside it, for the reason above it
+// each may be read from its own file, and not only through the index beside it, for the reason above it
 const readDirectly = new Set([
   // the plain-script tables read these two, and the components' index would bring React into their frames
   'src/components/modifierKeys.ts',
@@ -20,17 +20,14 @@ const readDirectly = new Set([
   'src/navigation/searchParams/boundedNumber.ts',
   // the rail reads it through Practice on every page, and the Record's index would bring the moments along
   'src/pages/Record/concerns.ts',
-  // the rail reads it through Drag sort's book on every page, and the part's index exports components
+  // the rail reads these through the tabs' books on every page, and the part's index exports components
   'src/pages/Demos/part/neighbors.ts',
-  // the rail reads it through the tabs' books on every page, and the part's index exports components
   'src/pages/Demos/part/partBook.ts',
+  'src/pages/Demos/part/partPages.ts',
   // the plain-script tables read the settings' index, and this hook would bring React into their frames
   'src/pages/Demos/readerSettings/useControls.ts',
   // it holds the site's style sheets as text for the frames, and the pages read the frame's index
   'src/pages/Demos/Tables/frame/siteStyleSheets.ts',
-  // the Demos' route reads these, and the index.ts beside each one loads on every page
-  'src/pages/Demos/DragAndDrop/partPages/dragSortPartsIndex.ts',
-  'src/pages/Demos/Tables/partPages/tablesPartsIndex.ts',
   // the names journey reads these through partListings, and the index.ts beside each one brings paths Playwright's type
   // check doesn't have
   'src/pages/Demos/tab/tabs.ts',

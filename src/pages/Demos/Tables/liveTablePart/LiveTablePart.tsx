@@ -8,12 +8,12 @@ import {LiveExhibit} from './LiveExhibit';
 import {LiveTableBuild} from '../builds/LiveTable/LiveTableBuild';
 import {LiveTableListings} from './LiveTableListings';
 
-const socketPart = chartsBook.tradeSocketPart;
+const socketPart = 'open-a-socket';
 
 const opening = <>
   <p className="paragraph">Part 4 filled the table once, from one call to the exchange for its last thousand trades.
     The store’s first load is that same call. What this part adds is the feed: the trades that keep arriving after it,
-    from the same feed the charts draw. <DemoLink to={chartsBook.address(socketPart)}>Charts
+    from the same feed the charts draw. <DemoLink to={chartsBook.addressOf(socketPart)}>Charts
       part {chartsBook.ordinalOf(socketPart)}</DemoLink> opens the socket and checks each message, so this part
     does not build it again.</p>
   <p className="paragraph">What is new here is where a trade goes once it has passed its checks. State is the values a

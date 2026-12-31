@@ -4,7 +4,7 @@ import {InkedLines} from '@components/samples/InkedLines';
 import {PieceNote} from '@pages/Demos/tutorial/AnnotatedListing';
 import {useControls} from '@pages/Demos/readerSettings/useControls';
 import {World} from '@pages/Demos/readerSettings';
-import {tableTutorials} from '../../partPages';
+import {tablesBook} from '../../partPages';
 import ownSizesSource from '@components/DragSortableTable/measurement/ownSizes.ts?sample';
 import selfMeasuresSource from '@components/DragSortableTable/measurement/selfMeasures.ts?sample';
 import measuringRefSource from '@components/DragSortableTable/sortableTable/useMeasuringRef.ts?sample';
@@ -23,7 +23,7 @@ const sizesTaken: Record<World, ReactNode> = {
       and <code className="monospaced">watched</code> measures the element at once, then gives it
       a <code className="monospaced">ResizeObserver</code>, which the browser calls whenever the element’s size changes.
       Each call sends the new size to the table’s measures store, the store of sizes the survey in
-      part {tableTutorials.ordinalOf('column')} read. It sits beside the one that holds a drag. The ref returns a
+      part {tablesBook.ordinalOf('column')} read. It sits beside the one that holds a drag. The ref returns a
       function, and React calls it when the element leaves the page, so the observer stops. The header, its sort button
       and its handle measure themselves this way, and so do the grip that moves each row and the cell the grip sits in.
       The rows are drawn along with the headers, even while they wait for trades, so every size is in before a link’s

@@ -5,7 +5,7 @@ import {MdnLink} from '@components/MdnLink';
 import {AnnotatedListing, PieceNote, listingHeadings} from '@pages/Demos/tutorial/AnnotatedListing';
 import tableBuildCss from '../../builds/TableBuild.css?sample';
 import tableRoomCss from '../../TableRoom.css?sample';
-import {tableTutorials} from '../../partPages';
+import {tablesBook} from '../../partPages';
 
 export const DealtStyleSheetListing: FC = () => <AnnotatedListing heading={listingHeadings.styleSheet}>
   <li className="piece muted-rule-above">
@@ -23,7 +23,7 @@ export const DealtStyleSheetListing: FC = () => <AnnotatedListing heading={listi
     </code></pre>
     <PieceNote when="Never changes.">The width each column opens at, as a share of the table. The widths are in the
       style sheet because a width is layout, and the HTML holds only the data.
-      Part {tableTutorials.ordinalOf('resize')}’s table opens at widths of its own, sized for headers that carry a menu
+      Part {tablesBook.ordinalOf('resize')}’s table opens at widths of its own, sized for headers that carry a menu
       and a handle.</PieceNote>
   </li>
   <li className="piece muted-rule-above">

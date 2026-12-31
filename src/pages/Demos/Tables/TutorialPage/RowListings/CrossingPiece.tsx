@@ -2,7 +2,7 @@ import {FC} from 'react';
 import {carve, lines} from '@components/samples';
 import {InkedLines} from '@components/samples/InkedLines';
 import {PieceNote} from '@pages/Demos/tutorial/AnnotatedListing';
-import {tableTutorials} from '../../partPages';
+import {tablesBook} from '../../partPages';
 import surveySource from '@components/DragSortableTable/model/survey.ts?sample';
 
 export const CrossingPiece: FC = () => <li className="piece muted-rule-above">
@@ -15,5 +15,5 @@ export const CrossingPiece: FC = () => <li className="piece muted-rule-above">
     className="monospaced">laidFrom</code> lays the rows out from the
     measurements, starting
     at <code className="monospaced">rowsTop</code>. <code className="monospaced">struckPast</code> is the test from
-    part {tableTutorials.ordinalOf('column')} with the same margin, now run against the pointer’s y.</PieceNote>
+    part {tablesBook.ordinalOf('column')} with the same margin, now run against the pointer’s y.</PieceNote>
 </li>;

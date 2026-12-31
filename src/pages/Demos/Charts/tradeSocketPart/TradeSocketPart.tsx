@@ -5,7 +5,7 @@ import {PartFoot} from '@pages/Demos/part/PartFoot';
 import {Exhibit} from '@pages/Demos/Exhibit';
 import {MdnLink} from '@components/MdnLink';
 import {DemoLink} from '@pages/Demos/DemoLink';
-import {chartsBook, chartsBookPlace} from '../partPages';
+import {chartsBook} from '../partPages';
 import {FeedProvider} from './FeedProvider';
 import {ConnectionChoice} from './ConnectionChoice';
 import {ChecksChoice} from './ChecksChoice';
@@ -20,14 +20,14 @@ import '../../PartPage.css';
 import './TradeSocketPart.css';
 
 const exhibitName = 'The messages, as they arrive';
-const chartDrawn = chartsBook.drawingPart;
+const chartDrawn = 'draw-the-chart';
 
 const FeedSection: FC = () =>
   <section className="trade-socket-part">
     <p className="paragraph">A page usually asks and the server answers, once. We open a <MdnLink
       path="Web/API/WebSocket"><code className="monospaced">WebSocket</code></MdnLink> to the exchange, a connection the
       server can keep sending on, which <DemoLink
-      to={chartsBook.address(chartDrawn)}>part {chartsBook.ordinalOf(chartDrawn)}</DemoLink> first names, and ask for
+      to={chartsBook.addressOf(chartDrawn)}>part {chartsBook.ordinalOf(chartDrawn)}</DemoLink> first names, and ask for
       one product’s matches. A match is one trade.</p>
     <p className="paragraph">Each message arrives as JSON, the text format the exchange writes its messages in, and is
       checked three ways before it counts as a trade. We write the checks in a style called railway oriented
@@ -48,9 +48,9 @@ const FeedSection: FC = () =>
 
 export const TradeSocketPart: FC = () =>
   <OpeningMessageCountContext.Provider value={4}>
-    <CurrentPartContext value={chartsBookPlace.partOf(chartsBook.tradeSocketPart)}><PartSection>
+    <CurrentPartContext value={chartsBook.currentPart('open-a-socket')}><PartSection>
       <PartBody>
-        <PartOpening><p className="paragraph">{chartsBook.overviews[chartsBook.tradeSocketPart].says}</p></PartOpening>
+        <PartOpening><p className="paragraph">{chartsBook.saysOf('open-a-socket')}</p></PartOpening>
         <section className="part-demo"><FeedProvider>
           <Exhibit name={exhibitName}>
             <FeedSection/>

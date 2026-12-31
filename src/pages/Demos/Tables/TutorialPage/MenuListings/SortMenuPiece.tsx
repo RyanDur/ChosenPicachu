@@ -5,21 +5,21 @@ import {PartLink} from '@pages/Demos/ZIndex/partLinks';
 import {carve} from '@components/samples';
 import {InkedLines} from '@components/samples/InkedLines';
 import {PieceNote} from '@pages/Demos/tutorial/AnnotatedListing';
-import {tableTutorials} from '../../partPages';
+import {tablesBook} from '../../partPages';
 import sortMenuSource from '@components/DragSortableTable/SortMenu.tsx?sample';
 
-const sharedMenuPart = chartsBook.ordinalOf(chartsBook.workspacePart);
+const sharedMenuPart = chartsBook.ordinalOf('the-workspace');
 
 export const SortMenuPiece: FC = () => <li className="piece muted-rule-above">
   <pre className="snippet listing"><code><InkedLines label="TS" lines={
     carve.between(sortMenuSource, 'export const SortMenu', '</>;\n};')}/></code></pre>
   <PieceNote when="Drawn once for each header. The click runs each time the trader chooses.">The menu, <code
     className="monospaced">SortMenu</code>. <code className="monospaced">Menu</code> is the shared menu
-    from <DemoLink to={chartsBook.address(chartsBook.workspacePart)}>Charts part {sharedMenuPart}</DemoLink>,
+    from <DemoLink to={chartsBook.addressOf('the-workspace')}>Charts part {sharedMenuPart}</DemoLink>,
     and <code className="monospaced">choosable</code> is the class that gives its choices one look. Each
     choice is an li holding a button, and what the button does when pressed is the sort
     menu’s own. The button’s ref measures how wide the button is, so that
-    in <DemoLink to={tableTutorials.addressOf('resize')}>part {tableTutorials.ordinalOf('resize')}</DemoLink>, {tableTutorials.nameOf('resize')},
+    in <DemoLink to={tablesBook.addressOf('resize')}>part {tablesBook.ordinalOf('resize')}</DemoLink>, {tablesBook.nameOf('resize')},
     the trader can’t narrow a column past it. The button names the menu with <code
     className="monospaced">popoverTarget</code> and the menu has <code
     className="monospaced">popover="auto"</code>, so the browser opens it and closes it. The z-index

@@ -2,11 +2,10 @@ import {FC, ReactElement} from 'react';
 import {matchOn} from '@ryandur/sand';
 import {PartSection, PartBody, CurrentPartContext, PartOpening, shownPart} from '@pages/Demos/part';
 import {PartFoot} from '@pages/Demos/part/PartFoot';
-import {Tabs, demoTab} from '@pages/Demos/tab';
 import {ArrangedColumnsTableBuild} from '../builds/ArrangedColumnsTable';
 import {ArrangedRowsTableBuild} from '../builds/ArrangedRowsTable';
 import {OrderedRowsTableBuild} from '../builds/OrderedRowsTable';
-import {Tutorial, tableTutorials, tableParts, tablesBook, tablesBookNeighbors, useShownTutorial} from '../partPages';
+import {Tutorial, tableTutorials, tablesBook, useShownTutorial} from '../partPages';
 import {AcceptanceExamples, PartStory, TraderPreview} from '../stories';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {ColumnListings} from './ColumnListings';
@@ -21,7 +20,7 @@ import {TableNotes, WidenedTableNotes, RowsNotes, MovedRowsNotes} from './tableN
 import {WidenedColumnsTableBuild} from '../builds/WidenedColumnsTable';
 import {TableFigure} from '../TableFigure';
 
-const matchTutorial = matchOn([...tableTutorials.all()]);
+const matchTutorial = matchOn([...tableTutorials.all]);
 
 const introductions: Record<Tutorial, string> = {
   column: 'The third story, built all the way through.',
@@ -48,7 +47,7 @@ const rowsMovedName = 'A row the trader can put on top';
 const ArrangedRowsExhibit: FC = () =>
   <Exhibit name={rowsMovedName}>
     <TableFigure instruction={'Drag a row by its grip, or focus a grip and press the up or down arrow. ' +
-      `The columns still move, as in part ${tableTutorials.ordinalOf('column')}`}>
+      `The columns still move, as in part ${tablesBook.ordinalOf('column')}`}>
       <ArrangedRowsTableBuild><MovedRowsNotes/></ArrangedRowsTableBuild>
     </TableFigure>
     <p className="paragraph"><strong className="bold">{`${rowsMovedName}.`}</strong> The rows’ order lives in the store
@@ -59,7 +58,7 @@ const WidenedColumnsExhibit: FC = () =>
   <Exhibit name={widenedName}>
     <TableFigure instruction={'Drag the handle at the end of a header, or focus the handle and press the left or ' +
       'right arrow. ' +
-      `Parts ${tableTutorials.ordinalOf('column')} to ${tableTutorials.ordinalOf('menu')} still work`}>
+      `Parts ${tablesBook.ordinalOf('column')} to ${tablesBook.ordinalOf('menu')} still work`}>
       <WidenedColumnsTableBuild><WidenedTableNotes/></WidenedColumnsTableBuild>
     </TableFigure>
     <p className="paragraph"><strong className="bold">{`${widenedName}.`}</strong> A width is a share of the table, and
@@ -71,35 +70,26 @@ const orderedName = 'A table that keeps its rows in order';
 const OrderedRowsExhibit: FC = () =>
   <Exhibit name={orderedName}>
     <TableFigure instruction={'Press the button in a header and choose. The rows and the columns still move, as in ' +
-      `parts ${tableTutorials.ordinalOf('column')} and ${tableTutorials.ordinalOf('row')}`}>
+      `parts ${tablesBook.ordinalOf('column')} and ${tablesBook.ordinalOf('row')}`}>
       <OrderedRowsTableBuild><RowsNotes/></OrderedRowsTableBuild>
     </TableFigure>
     <p className="paragraph"><strong className="bold">{`${orderedName}.`}</strong> The ordering is one fact in the
       store, and reset gives the trader’s order back.</p>
   </Exhibit>;
 
-const BuiltStoresNote: FC = () => {
-  const {ordinal, name} = tableParts.overviewOf('the-live-table-and-the-store');
-  return <p className="paragraph">
-    This tutorial starts with two stores already built. Part {ordinal} of the tables tab,
-    “<DemoLink to={tableParts.addressOf('the-live-table-and-the-store')}>{name}</DemoLink>”, builds the page’s store,
-    and part {tableTutorials.ordinalOf('column')},
-    “<DemoLink to={tableTutorials.addressOf('column')}>{tableTutorials.nameOf('column')}</DemoLink>”, builds the
-    table’s own. If either is new to you, read that part first.
-  </p>;
-};
+const livePart = 'the-live-table-and-the-store';
+
+const BuiltStoresNote: FC = () => <p className="paragraph">
+  This tutorial starts with two stores already built. Part {tablesBook.ordinalOf(livePart)} of the tables tab,
+  “<DemoLink to={tablesBook.addressOf(livePart)}>{tablesBook.nameOf(livePart)}</DemoLink>”, builds the page’s store,
+  and part {tablesBook.ordinalOf('column')},
+  “<DemoLink to={tablesBook.addressOf('column')}>{tablesBook.nameOf('column')}</DemoLink>”, builds the
+  table’s own. If either is new to you, read that part first.
+</p>;
 
 export const TutorialPage: FC = () =>
-  shownPart(useShownTutorial()).whenShown(tutorial => {
-    const ordinal = tableTutorials.ordinalOf(tutorial);
-    const place = `${demoTab.names[Tabs.tables]} · part ${ordinal} of ${tablesBook.partCount}`;
-    const part = {
-      heading: tableTutorials.nameOf(tutorial),
-      headingId: `${tutorial}-heading`,
-      place,
-      ...tablesBookNeighbors.of(tutorial)
-    };
-    return <CurrentPartContext value={part}><PartSection>
+  shownPart(useShownTutorial()).whenShown(tutorial =>
+    <CurrentPartContext value={tablesBook.currentPart(tutorial)}><PartSection>
       <PartBody>
         <PartOpening><p className="paragraph">{introductions[tutorial]}</p></PartOpening>
         <PartStory/>
@@ -128,5 +118,4 @@ export const TutorialPage: FC = () =>
         <TraderPreview/>
         <PartFoot/>
       </PartBody>
-    </PartSection></CurrentPartContext>;
-  });
+    </PartSection></CurrentPartContext>);

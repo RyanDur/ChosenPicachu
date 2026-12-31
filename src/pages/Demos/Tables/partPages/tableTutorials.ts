@@ -1,19 +1,15 @@
 import {Maybe, maybe} from '@ryandur/sand';
 import {tableTutorialListings} from './tableTutorialListings';
 import {Tabs, demoTab} from '@pages/Demos/tab';
-import {PartPlace, tableParts} from './tableParts';
+import {partPages} from '@pages/Demos/part/partPages';
 
 export type Tutorial = keyof typeof tableTutorialListings;
 
 type StoryTutorial = Exclude<Tutorial, 'column'>;
 
 type TableTutorials = {
-  all: () => readonly Tutorial[];
-  nameOf: (tutorial: Tutorial) => string;
-  saysOf: (tutorial: Tutorial) => string;
-  addressOf: (tutorial: Tutorial) => string;
-  ordinalOf: (tutorial: Tutorial) => number;
-  placeOf: (tutorial: Tutorial) => PartPlace;
+  all: readonly Tutorial[];
+  entryOf: (tutorial: Tutorial) => {to: string; says: string};
   storyIdOf: (tutorial: Tutorial) => Maybe<string>;
   fragmentKept: (hash: string) => string;
   at: (pathname: string) => Maybe<Tutorial>;
@@ -22,18 +18,7 @@ type TableTutorials = {
   retired: ReadonlyMap<string, readonly Tutorial[]>;
 };
 
-const places: Record<Tutorial, number> = {column: 1, row: 2, menu: 3, resize: 4};
-
-const inOrder: readonly Tutorial[] = Object.keys(places)
-  .filter((key): key is Tutorial => key in places)
-  .sort((one, other) => places[one] - places[other]);
-
-const named: Record<Tutorial, string> = {
-  column: 'Move a column',
-  row: 'Move a row',
-  menu: 'Order the rows by a measure',
-  resize: 'Widen a column'
-};
+const {all, entryOf} = partPages.of(Tabs.tables, tableTutorialListings);
 
 const stories: Record<StoryTutorial, string> = {
   row: 'sort-row-story',
@@ -69,26 +54,17 @@ const heirOf = (slug: string, hash: string, opened: readonly string[]): Maybe<Tu
 const addressOf = (slug: string): string => `${demoTab.address(Tabs.tables)}${slug}/`;
 
 const slugAt = (pathname: string): Maybe<string> =>
-  maybe([...inOrder, ...retired.keys()].find(slug => pathname === addressOf(slug)));
+  maybe([...all, ...retired.keys()].find(slug => pathname === addressOf(slug)));
 
 const called = (name: string, hash: string, opened: readonly string[]): Maybe<Tutorial> =>
-  maybe(inOrder.find(tutorial => tutorial === name)).or(() => heirOf(name, hash, opened));
+  maybe(all.find(tutorial => tutorial === name)).or(() => heirOf(name, hash, opened));
 
 const movedTo = (pathname: string, hash: string): Maybe<Tutorial> =>
   slugAt(pathname).mBind(slug => called(slug, hash, []));
 
-const ordinalOf = (tutorial: Tutorial): number => tableParts.count + inOrder.indexOf(tutorial) + 1;
-
 export const tableTutorials: TableTutorials = {
-  all: () => inOrder,
-  nameOf: tutorial => named[tutorial],
-  saysOf: tutorial => tableTutorialListings[tutorial].description,
-  addressOf,
-  ordinalOf,
-  placeOf: tutorial => ({
-    title: tableParts.numbered(ordinalOf(tutorial), named[tutorial]),
-    to: addressOf(tutorial)
-  }),
+  all,
+  entryOf,
   storyIdOf,
   fragmentKept,
   // the server never sees a fragment, so the page a path shows is chosen without one,

@@ -6,7 +6,7 @@ import {oldChartPages} from './Charts/chosenChart';
 import {chartsBook} from './Charts/partPages';
 import {demoTabListings, Tabs, demoTab} from './tab';
 import {dragSortBook} from './DragAndDrop/partPages';
-import {tableParts, tableTutorials} from './Tables/partPages';
+import {tableParts, tableTutorials, tablesBook} from './Tables/partPages';
 import {zIndexParts} from './ZIndex/partPages';
 import {partListings} from './partListings';
 
@@ -34,14 +34,14 @@ const shownAt = (pathname: string): Maybe<Demo> => tabIn(pathname).mBind(tab => 
   [Tabs.zIndex]: (): Maybe<Demo> => zIndexParts.shownAt(pathname).map(part =>
     demoWithin(Tabs.zIndex, zIndexParts.nameOf(part), partListings[Tabs.zIndex][part])),
   [Tabs.dragAndDrop]: (): Maybe<Demo> => dragSortBook.shownAt(pathname).map(page =>
-    demoWithin(Tabs.dragAndDrop, dragSortBook.pages[page].name, partListings[Tabs.dragAndDrop][page])),
+    demoWithin(Tabs.dragAndDrop, dragSortBook.nameOf(page), partListings[Tabs.dragAndDrop][page])),
   [Tabs.charts]: (): Maybe<Demo> => chartsBook.shownAt(pathname)
-    .map(part => demoWithin(Tabs.charts, chartsBook.names[part], partListings[Tabs.charts][part]))
+    .map(part => demoWithin(Tabs.charts, chartsBook.nameOf(part), partListings[Tabs.charts][part]))
     .or(() => maybe(oldChartPages.all.find(old => old === pathname)).map(() => tabOf(Tabs.charts))),
   [Tabs.tables]: (): Maybe<Demo> => tableTutorials.at(pathname)
-    .map(tutorial => demoWithin(Tabs.tables, tableTutorials.nameOf(tutorial), partListings[Tabs.tables][tutorial]))
+    .map(tutorial => demoWithin(Tabs.tables, tablesBook.nameOf(tutorial), partListings[Tabs.tables][tutorial]))
     .or(() => tableParts.shownAt(pathname)
-      .map(part => demoWithin(Tabs.tables, tableParts.overviewOf(part).name, partListings[Tabs.tables][part])))
+      .map(part => demoWithin(Tabs.tables, tablesBook.nameOf(part), partListings[Tabs.tables][part])))
 }).mBind(shownWithin => shownWithin.or(() => tabDemo(pathname))));
 
 const addressOfPlace = (place: string): Maybe<string> => shownAt(place).map(() => place);

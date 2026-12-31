@@ -1,74 +1,41 @@
-import {maybe, Maybe} from '@ryandur/sand';
+import {Maybe} from '@ryandur/sand';
+import {PartBook, partBook} from '@pages/Demos/part/partBook';
+import {partPages} from '@pages/Demos/part/partPages';
 import {demoTab, Tabs} from '@pages/Demos/tab';
+import {chartPartListings} from './chartPartListings';
 
-const drawingPart = 'draw-the-chart' as const;
-const tradeSocketPart = 'open-a-socket' as const;
-const tradeHistoryPart = 'join-the-past' as const;
-const tradeBucketsPart = 'group-trades-into-buckets' as const;
-const workspacePart = 'the-workspace' as const;
+export type ChartPage = keyof typeof chartPartListings;
 
-export type ChartPage =
-  typeof tradeSocketPart | typeof tradeHistoryPart | typeof tradeBucketsPart | typeof workspacePart;
+type ChartPart = 'draw-the-chart' | ChartPage;
 
-export type ChartPart = typeof drawingPart | ChartPage;
+type ChartsBook = PartBook<ChartPart> & {readonly shownAt: (pathname: string) => Maybe<ChartPage>};
 
-const pages: readonly ChartPage[] = [tradeSocketPart, tradeHistoryPart, tradeBucketsPart, workspacePart];
+const pages = partPages.of(Tabs.charts, chartPartListings);
 
-const all: readonly ChartPart[] = [drawingPart, ...pages];
-
-type PartOverview = {
-  says: string;
+const says: Record<ChartPart, string> = {
+  'draw-the-chart': 'A few closing prices become a line you read at a glance, with no charting library.',
+  'open-a-socket': 'A live chart starts with a connection to the exchange, and nothing it sends is trusted until it ' +
+    'has been checked.',
+  'join-the-past': 'The trader arrives mid-session. The left of the chart happened before they came.',
+  'group-trades-into-buckets':
+    'Raw trades arrive too fast to draw. A chart needs one set of numbers for each bucket of time.',
+  'the-workspace': 'The trader reads several charts of the same trades together, because each one answers a different ' +
+    'question, and comes back to find them as they left them.'
 };
 
-const names: Record<ChartPart, string> = {
-  [drawingPart]: 'Draw the chart',
-  [tradeSocketPart]: 'Open a socket',
-  [tradeHistoryPart]: 'Join the past to the present',
-  [tradeBucketsPart]: 'Group trades into buckets, and let the script set the numbers',
-  [workspacePart]: 'The workspace'
-};
-
-const overviews: Record<ChartPart, PartOverview> = {
-  [drawingPart]: {says: 'A few closing prices become a line you read at a glance, with no charting library.'},
-  [tradeSocketPart]: {
-    says: 'A live chart starts with a connection to the exchange, and nothing it sends is trusted until it has been '
-      + 'checked.'
+const book = partBook.of<ChartPart>({
+  tab: Tabs.charts,
+  parts: {
+    'draw-the-chart': {name: 'Draw the chart'},
+    'open-a-socket': {name: 'Open a socket'},
+    'join-the-past': {name: 'Join the past to the present'},
+    'group-trades-into-buckets': {name: 'Group trades into buckets, and let the script set the numbers'},
+    'the-workspace': {name: 'The workspace'}
   },
-  [tradeHistoryPart]: {
-    says: 'The trader arrives mid-session. The left of the chart happened before they came.'
-  },
-  [tradeBucketsPart]: {
-    says: 'Raw trades arrive too fast to draw. A chart needs one set of numbers for each bucket of time.'
-  },
-  [workspacePart]: {
-    says: 'The trader reads several charts of the same trades together, because each one answers a different '
-      + 'question, and comes back to find them as they left them.'
-  }
-};
+  entryOf: part => ({
+    to: pages.has(part) ? pages.entryOf(part).to : demoTab.address(Tabs.charts),
+    says: says[part]
+  })
+});
 
-const previous = (part: ChartPart): Maybe<ChartPart> => maybe(all[all.indexOf(part) - 1]);
-
-const next = (part: ChartPart): Maybe<ChartPart> => maybe(all[all.indexOf(part) + 1]);
-
-const ordinalOf = (part: ChartPart): number => all.indexOf(part) + 1;
-
-const numbered = (part: ChartPart): string => `${ordinalOf(part)}. ${names[part]}`;
-
-const tabAddress = demoTab.address(Tabs.charts);
-
-const addresses: Record<ChartPart, string> = {
-  [drawingPart]: tabAddress,
-  [tradeSocketPart]: `${tabAddress}${tradeSocketPart}/`,
-  [tradeHistoryPart]: `${tabAddress}${tradeHistoryPart}/`,
-  [tradeBucketsPart]: `${tabAddress}${tradeBucketsPart}/`,
-  [workspacePart]: `${tabAddress}${workspacePart}/`
-};
-
-const address = (part: ChartPart): string => addresses[part];
-
-const shownAt = (pathname: string): Maybe<ChartPage> => maybe(pages.find(page => pathname === address(page)));
-
-export const chartsBook = {
-  drawingPart, tradeSocketPart, tradeHistoryPart, tradeBucketsPart, workspacePart, all, names, overviews,
-  address, shownAt, previous, next, ordinalOf, numbered
-};
+export const chartsBook: ChartsBook = {...book, shownAt: pages.shownAt};

@@ -6,7 +6,7 @@ import {useControls} from '@pages/Demos/readerSettings/useControls';
 import {World} from '@pages/Demos/readerSettings';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {maybeDefinitionAddress} from '@pages/Demos/Charts/partPages';
-import {tableTutorials} from '../../partPages';
+import {tablesBook} from '../../partPages';
 import ownSizesSource from '@components/DragSortableTable/measurement/ownSizes.ts?sample';
 import measuresSource from '@components/DragSortableTable/model/measures.ts?sample';
 import tableSource from '@components/DragSortableTable/Table.tsx?sample';
@@ -30,8 +30,8 @@ const surveyTaken: Record<World, ReactNode> = {
         className="monospaced">getBoundingClientRect</code> asks the browser where a box is and how big it is, which
       makes the browser finish its layout first. Each header measures its own width when it is drawn, and again each
       time its size changes, and sends it to the same store, so <code className="monospaced">columnWidths</code> only
-      gathers the widths, in the order the columns stand. Part {tableTutorials.ordinalOf('resize')} shows how. The rows’
-      heights come in part {tableTutorials.ordinalOf('row')}. The answer is kept with the drag.</PieceNote>
+      gathers the widths, in the order the columns stand. Part {tablesBook.ordinalOf('resize')} shows how. The rows’
+      heights come in part {tablesBook.ordinalOf('row')}. The answer is kept with the drag.</PieceNote>
   </li>,
   vanilla: <li className="piece muted-rule-above">
     <pre className="snippet listing"><code><InkedLines label="TS" lines={[
@@ -49,7 +49,7 @@ const surveyTaken: Record<World, ReactNode> = {
       to. <code className="monospaced">maybe</code> wraps each part in a <DemoLink
         to={maybeDefinitionAddress}>Maybe</DemoLink>, a value that holds one thing or nothing, and <code
         className="monospaced">some</code> makes one that holds the size. A name with no part or no size is left out.
-      Part {tableTutorials.ordinalOf('row')} puts the heights to use. The answer is kept with the drag.</PieceNote>
+      Part {tablesBook.ordinalOf('row')} puts the heights to use. The answer is kept with the drag.</PieceNote>
   </li>
 };
 

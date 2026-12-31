@@ -82,8 +82,8 @@ export const DropAcceptanceExhibit: FC = () => {
       <WorkingCode paths={[dropTargetPath, sortableListPath]}/>
       <output className="paragraph bold" aria-label="what letting go does">{verdict}</output>
       <output aria-label="how the browser treats the drop" className="paragraph">{how}</output>
-      <CarriedLetterNote>In <DemoLink to={dragSortBook.dropReorderPart.address}>part {
-        dragSortBook.ordinalOf(dragSortBook.dropReorderPart)}</DemoLink> we write the line that
+      <CarriedLetterNote>In <DemoLink to={dragSortBook.addressOf('the-order-changes')}>part {
+        dragSortBook.ordinalOf('the-order-changes')}</DemoLink> we write the line that
         does.</CarriedLetterNote>
       {acceptance === 'accept' && <ResultNote label="The drop handler:">it calls preventDefault too. For a dropped
         link or file the browser’s default is to open it as a page. This list accepts whatever is dragged over it, so

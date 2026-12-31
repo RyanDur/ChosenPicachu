@@ -1,6 +1,6 @@
 import {FC, useId} from 'react';
 import {DemoLink} from '@pages/Demos/DemoLink';
-import {TablePart, tableParts, tableTutorials, Tutorial} from '../partPages';
+import {BookPart, tablesBook} from '../partPages';
 import {tableStories, TableStory} from './tableStories';
 import {storyLines} from './storyLines';
 import './TablesStories.css';
@@ -10,11 +10,8 @@ type BuiltStory = TableStory & {
   builtAt: string;
 };
 
-const builtInPart = (part: TablePart): Pick<BuiltStory, 'ordinal' | 'builtAt'> =>
-  ({ordinal: tableParts.overviewOf(part).ordinal, builtAt: tableParts.addressOf(part)});
-
-const builtInTutorial = (tutorial: Tutorial): Pick<BuiltStory, 'ordinal' | 'builtAt'> =>
-  ({ordinal: tableTutorials.ordinalOf(tutorial), builtAt: tableTutorials.addressOf(tutorial)});
+const builtInPart = (part: BookPart): Pick<BuiltStory, 'ordinal' | 'builtAt'> =>
+  ({ordinal: tablesBook.ordinalOf(part), builtAt: tablesBook.addressOf(part)});
 
 const stories: BuiltStory[] = [
   {
@@ -27,19 +24,19 @@ const stories: BuiltStory[] = [
   },
   {
     ...tableStories['column'],
-    ...builtInTutorial('column')
+    ...builtInPart('column')
   },
   {
     ...tableStories['row'],
-    ...builtInTutorial('row')
+    ...builtInPart('row')
   },
   {
     ...tableStories['menu'],
-    ...builtInTutorial('menu')
+    ...builtInPart('menu')
   },
   {
     ...tableStories['resize'],
-    ...builtInTutorial('resize')
+    ...builtInPart('resize')
   }
 ];
 

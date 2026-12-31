@@ -6,7 +6,7 @@ import {dragSortBook} from '../partPages';
 export const DraggableItemPart: FC = () =>
   <PartBody>
     <PartOpening>
-      <p className="paragraph">{dragSortBook.draggableItemPart.says}</p>
+      <p className="paragraph">{dragSortBook.saysOf('a-list-item-that-drags')}</p>
     </PartOpening>
     <DraggableItemExhibit/>
   </PartBody>;

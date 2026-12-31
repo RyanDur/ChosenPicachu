@@ -5,7 +5,7 @@ import {Exhibit} from '@pages/Demos/Exhibit';
 import {MdnLink} from '@components/MdnLink';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {candleDefinitionAddress} from './candleDefinitionAddress';
-import {chartsBook, chartsBookPlace} from '../partPages';
+import {chartsBook} from '../partPages';
 import {useControls} from '../../readerSettings/useControls';
 import {ConnectionChoice, FeedAnnouncement, OpeningMessageCountContext} from '../tradeSocketPart';
 import {FeedProvider} from '../tradeSocketPart/FeedProvider';
@@ -24,7 +24,7 @@ import './TradeHistoryPart.css';
 
 const exhibitName = 'The past, then the live trades';
 
-const socketPart = chartsBook.tradeSocketPart;
+const socketPart = 'open-a-socket';
 
 const PastSection: FC = () =>
   <section className="trade-history-part">
@@ -32,11 +32,11 @@ const PastSection: FC = () =>
       path="Web/API/Fetch_API">HTTP</MdnLink>. Trades are grouped into equal buckets of time, and each bucket becomes
       one <DemoLink
       to={candleDefinitionAddress}>candle</DemoLink>, its open, high, low and close. The chart shows one
-      period, <DemoLink to={chartsBook.address(chartsBook.tradeHistoryPart)}
+      period, <DemoLink to={chartsBook.addressOf('join-the-past')}
       heading={periodListingHeadingId}>the last hour, day or week</DemoLink>, as the trader chooses. We ask the exchange
       for the chosen period’s recent candles when the page’s script starts and each time the reader chooses a period,
       and check them as <DemoLink
-      to={chartsBook.address(socketPart)}>part {chartsBook.ordinalOf(socketPart)}</DemoLink> checks the live
+      to={chartsBook.addressOf(socketPart)}>part {chartsBook.ordinalOf(socketPart)}</DemoLink> checks the live
       messages.</p>
     <p className="paragraph">Then we join the two. The fetched candles run up to where the live ones begin, the live
       ones follow, and we keep only the chart’s period.</p>
@@ -66,9 +66,9 @@ const PastFoot: FC = () => useControls().past === 'fetched'
 
 export const TradeHistoryPart: FC = () =>
   <OpeningMessageCountContext.Provider value={9}>
-    <CurrentPartContext value={chartsBookPlace.partOf(chartsBook.tradeHistoryPart)}><PartSection>
+    <CurrentPartContext value={chartsBook.currentPart('join-the-past')}><PartSection>
       <PartBody>
-        <PartOpening><p className="paragraph">{chartsBook.overviews[chartsBook.tradeHistoryPart].says}</p></PartOpening>
+        <PartOpening><p className="paragraph">{chartsBook.saysOf('join-the-past')}</p></PartOpening>
         <section className="part-demo"><FeedProvider>
           <Exhibit name={exhibitName}>
             <PastSection/>

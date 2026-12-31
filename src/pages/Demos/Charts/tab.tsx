@@ -4,14 +4,14 @@ import {TradeSocketPart} from './tradeSocketPart';
 import {TradeHistoryPart} from './tradeHistoryPart';
 import {TradeBucketsPart} from './tradeBucketsPart';
 import {WorkspacePart} from './workspacePart';
-import {ChartPage, chartsBook} from './partPages';
+import {ChartPage} from './partPages';
 import {useShownPart} from './useShownPart';
 
 const pages: Record<ChartPage, ReactElement> = {
-  [chartsBook.tradeSocketPart]: <TradeSocketPart/>,
-  [chartsBook.tradeHistoryPart]: <TradeHistoryPart/>,
-  [chartsBook.tradeBucketsPart]: <TradeBucketsPart/>,
-  [chartsBook.workspacePart]: <WorkspacePart/>
+  'open-a-socket': <TradeSocketPart/>,
+  'join-the-past': <TradeHistoryPart/>,
+  'group-trades-into-buckets': <TradeBucketsPart/>,
+  'the-workspace': <WorkspacePart/>
 };
 
 export const Room: FC = () => useShownPart().partOrFirst(pages, <ChartDrawingPart/>);

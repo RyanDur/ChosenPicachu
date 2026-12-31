@@ -2,7 +2,7 @@ import {FC} from 'react';
 import {carve, lines} from '@components/samples';
 import {InkedLines} from '@components/samples/InkedLines';
 import {AnnotatedListing, PieceNote, listingHeadings} from '@pages/Demos/tutorial/AnnotatedListing';
-import {tableTutorials} from '../../partPages';
+import {tablesBook} from '../../partPages';
 import columnHeaderCss from '@components/DragSortableTable/ColumnHeader.css?sample';
 import menuCss from '@components/Menu/Menu.css?sample';
 import placementCss from '../../../../../styles/placement.css?sample';
@@ -15,7 +15,7 @@ export const StyleSheetListing: FC = () => <AnnotatedListing heading={listingHea
       ...carve.unit(columnHeaderCss, ".sortable [aria-sort='ascending'] .menu-toggle::before {"), lines.blank,
       ...carve.unit(columnHeaderCss, ".sortable [aria-sort='descending'] .menu-toggle::before {"), lines.blank,
       ...carve.elidedFrom(carve.unit(columnHeaderCss, '@media (pointer: coarse) {'), ':has(.resize-handle)',
-        `/* … beside the resize handle of part ${tableTutorials.ordinalOf('resize')} */`),
+        `/* … beside the resize handle of part ${tablesBook.ordinalOf('resize')} */`),
       lines.plain('}')
     ]}/></code></pre>
     <PieceNote when="The rules never change. The picture changes when aria-sort does.">The menu’s button, and its

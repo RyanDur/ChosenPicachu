@@ -28,7 +28,7 @@ import {DemoLink} from '@pages/Demos/DemoLink';
 import {chartsBook, maybeDefinitionAddress} from '../../partPages';
 import {pieceTimings} from '../../pieceTimings';
 
-const drawingPart = chartsBook.drawingPart;
+const drawingPart = 'draw-the-chart';
 
 const scaling = carve.between(sparklineSource, '  const prices = ',
   'return series.map(timed => ({x: scaleX(timed.at), y: scaleY(timed.price)}));');
@@ -44,7 +44,7 @@ const LinePlaces: FC = () => <>
   <li className="piece muted-rule-above">
     <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(handDrawnLineSource, 'const pointsText = ')}/></code></pre>
     <PieceNote when="Runs each time a trade arrives.">Joins the points into the text the polyline reads. In <DemoLink
-      to={chartsBook.address(drawingPart)}>part {chartsBook.ordinalOf(drawingPart)}</DemoLink> a few
+      to={chartsBook.addressOf(drawingPart)}>part {chartsBook.ordinalOf(drawingPart)}</DemoLink> a few
       lines worked that text out from buckets we made up, each time we added one.</PieceNote>
   </li>
 </>;
@@ -60,7 +60,7 @@ const BarPlaces: FC = () => <li className="piece muted-rule-above">
   <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(shapesSource, 'const placed = ')}/></code></pre>
   <PieceNote when="Runs for every bar, each time a trade arrives.">Turns a bar’s place and size into the four
     properties the CSS reads. In <DemoLink
-    to={chartsBook.address(drawingPart)}>part {chartsBook.ordinalOf(drawingPart)}</DemoLink> those four
+    to={chartsBook.addressOf(drawingPart)}>part {chartsBook.ordinalOf(drawingPart)}</DemoLink> those four
     numbers were worked out from buckets we made up, each time we added one. Each shape is drawn by <code
     className="monospaced">Bar</code>, which the candles and the pressure share. <code
     className="monospaced">Bar</code> is a component, a function that writes a piece of the page, as taught in the
@@ -148,7 +148,7 @@ const PressureCountPieces: FC = () => <>
       trade in a bucket opens it, and each later one is added to it. It looks only at the last bucket it has kept. The
       find may come back empty, so <code className="monospaced">maybe</code> wraps it in a Maybe, a value that holds the
       bucket or nothing, as <DemoLink to={maybeDefinitionAddress}>part {chartsBook
-      .ordinalOf(chartsBook.tradeSocketPart)}</DemoLink> explains: <code className="monospaced">map</code> adds the
+      .ordinalOf('open-a-socket')}</DemoLink> explains: <code className="monospaced">map</code> adds the
       trade to that bucket, and <code className="monospaced">orElse</code> opens a new one with <code
       className="monospaced">openedBy</code>. The chart keeps only its period’s last buckets, with <code
       className="monospaced">periods.lastOf</code>, which at the hour is up to 60 minutes.</PieceNote>
@@ -189,7 +189,7 @@ const PieWedgePieces: FC = () => <>
     <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(pieSource, 'const sweepGates =')}/></code></pre>
     <PieceNote when="Runs each time a trade arrives.">How far each half disc swings, worked out from the wedge’s share
       of the turn. In <DemoLink
-      to={chartsBook.address(drawingPart)}>part {chartsBook.ordinalOf(drawingPart)}</DemoLink> those angles
+      to={chartsBook.addressOf(drawingPart)}>part {chartsBook.ordinalOf(drawingPart)}</DemoLink> those angles
       were worked out from buckets we made up, each time we added one.</PieceNote>
   </li>
 </>;
