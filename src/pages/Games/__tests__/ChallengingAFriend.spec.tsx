@@ -7,7 +7,6 @@ import {playersTime} from '../Chess/__test_support/playersTime';
 import {typingPauseWaitMilliseconds} from '../Chess/__test_support/typingPauseWaitMilliseconds';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
 import {chessDashboard} from '../Chess/ChessClub/ChessDashboard/__test_support/chessDashboard';
-import {clockChoice} from '../Chess/newGame/NewGame/ClockChoice/__test_support/clockChoice';
 import {friends} from '../Chess/friends/Friends/__test_support/friends';
 import {newGame} from '../Chess/newGame/NewGame/__test_support/newGame';
 import {signIn} from '../Chess/seat/__test_support/signIn';
@@ -192,7 +191,7 @@ describe('a friend’s name still being typed', () => {
     signIn.gamesAfter(Paths.games, `${Paths.games}?games-level=5`, browser, time);
     await newGame.forFriend('iris_mori');
 
-    await clockChoice.goesBackWhileTyping();
+    await appAddress.backWhileTyping();
     await waitFor(() => expect(signIn.address()).toBe(Paths.games));
     await passes(typingPauseWaitMilliseconds);
 

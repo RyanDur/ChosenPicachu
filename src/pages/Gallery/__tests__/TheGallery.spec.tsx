@@ -1,4 +1,3 @@
-import {settling} from '@__test_support/settling';
 import {appAddress} from '@__test_support/appAddress';
 import {freshBrowser} from '@__test_support/freshBrowser';
 import {requestLog} from '@__test_support/requestLog';
@@ -13,13 +12,10 @@ import {environment} from '@transport';
 import {limits} from '@pages/Gallery/limits';
 import {openingChoices} from '@pages/Gallery/openingChoices';
 import {artGalleryPage} from '../__test_support';
-import {readerTime} from '@page/pageTime/__test_support';
 import {site} from '@pages/__test_support';
 import {artPiece} from '@pages/Gallery/ArtPiece/__test_support';
 import {search} from '@pages/Gallery/settings/Search/__test_support';
 import {artGallery} from '@pages/Gallery/ArtGallery/__test_support';
-
-const readerPauseWaitMilliseconds = 2000;
 
 const firstPiece = museumResponses.aic.allArt.data[0];
 const secondPiece = museumResponses.aic.allArt.data[1];
@@ -588,16 +584,15 @@ describe('The gallery.', () => {
   });
 
   test('a page typed in the gallery settings waits while the reader stays in the field', async () => {
-    const {time, passes} = readerTime.stepped();
     standInMuseums.aic.answersEveryPage(museumResponses.aic.allArt);
-    render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic`} pageHasFocus={() => true} time={time}/>);
+    render(<TestApp cameFrom={Paths.home} at={`${Paths.artGallery}?gallery-tab=aic`} pageHasFocus={() => true}/>);
     await artGallery.framesAppear();
     await artGalleryPage.opensSettings();
+
     await artGalleryPage.typePageInSettings('2');
 
-    await settling.after(passes)(readerPauseWaitMilliseconds);
-
-    expect(appAddress.search()).not.toHaveTextContent('gallery-page');
+    await appAddress.backWhileTyping();
+    await waitFor(() => expect(appAddress.path()).toHaveTextContent(new RegExp(`^${Paths.home}$`)));
   });
 
   test('a page typed in the gallery settings is not sent digit by digit', async () => {

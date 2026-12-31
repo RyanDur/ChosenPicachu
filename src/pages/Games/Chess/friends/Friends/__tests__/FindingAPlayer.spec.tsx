@@ -218,7 +218,7 @@ describe('searching the players someone follows', () => {
     await friends.turnsTo('Next');
     await friends.keepsTyping('e');
 
-    await friends.goesBackWhileTyping();
+    await appAddress.backWhileTyping();
     await waitFor(() => expect(appAddress.shown()).toBe(searchedFor('fri')));
     await passes(typingPauseWaitMilliseconds);
 

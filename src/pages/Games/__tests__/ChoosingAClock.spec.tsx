@@ -1,6 +1,7 @@
 import {waitFor} from '@testing-library/react';
 import {maybe} from '@ryandur/sand';
 import {Paths} from '@navigation';
+import {appAddress} from '@__test_support/appAddress';
 import {FreshBrowser} from '@__test_support/freshBrowser';
 import {playersTime} from '../Chess/__test_support/playersTime';
 import {typingPauseWaitMilliseconds} from '../Chess/__test_support/typingPauseWaitMilliseconds';
@@ -164,7 +165,7 @@ describe('choosing a clock', () => {
     await clockChoice.startingWith('500');
     await clockChoice.leavesField();
 
-    await clockChoice.goesBackWhileTyping();
+    await appAddress.back();
 
     await waitFor(() => expect(clockChoice.startingWithField()).toHaveValue(30));
     expect(clockChoice.saysIfAny('Lichess takes up to 180 minutes, so this is set to 180.')).not.toBeInTheDocument();
@@ -276,7 +277,7 @@ describe('a time still being typed', () => {
     const {typingPauses} = opensOnSteppedTime(tenMinutes, {cameFrom: thirtyMinutes});
     await clockChoice.startingWith('20');
 
-    await clockChoice.goesBackWhileTyping();
+    await appAddress.backWhileTyping();
     await signIn.reaches(thirtyMinutes);
     await typingPauses();
 
@@ -299,7 +300,7 @@ describe('a time emptied one digit at a time', () => {
   };
 
   const goesBackToThirtyMinutes = async (): Promise<void> => {
-    await clockChoice.goesBackWhileTyping();
+    await appAddress.backWhileTyping();
     await signIn.reaches(thirtyMinutes);
   };
 
