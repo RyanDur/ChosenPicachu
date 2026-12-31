@@ -11,10 +11,10 @@ type ListedFriends = {
 
 export const useListedFriends = (): ListedFriends => {
   const {known} = useContext(FriendsContext);
-  const {friends, isWhole} = friendBook.friends(known);
+  const {friends, isWhole} = friendBook.listed(known);
   return {
     names: friends.map(({name}) => name),
     areAllKnown: isWhole,
-    listedAs: friend => friendBook.friendNamed(known, friend).map(({name}) => name)
+    listedAs: friend => friendBook.named(known, friend).map(({name}) => name)
   };
 };

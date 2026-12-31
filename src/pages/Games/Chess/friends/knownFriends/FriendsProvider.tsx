@@ -37,7 +37,7 @@ export const FriendsProvider: FC<PropsWithChildren> = ({children}) => {
   const page = search === written ? pageAsked : 1;
   const isWritten = search === written;
   const mayAskForThese = mayAsk && isWritten;
-  const shown = mayAskForThese ? friendPages.opened(friendBook.friendsMatching(known, search), page).shown : [];
+  const shown = mayAskForThese ? friendPages.opened(friendBook.matching(known, search), page).shown : [];
   const found = mayAskForThese ? friendBook.notFollowedYet(known, search) : [];
 
   useAskForList({known, tells});

@@ -51,7 +51,7 @@ const foundSaid = (known: FriendBook, search: string): string => {
   if (search.length < lichessPlayers.lettersToSearch) {
     return `Nobody on Lichess is named “${search}”. ${typeLetters} to search by how a name starts.`;
   }
-  return has(friendBook.friendsMatching(known, search).friends)
+  return has(friendBook.matching(known, search).friends)
     ? `Showing your list. Nobody else on Lichess has a name starting with “${search}”.`
     : `Nobody in your list or on Lichess has a name starting with “${search}”.`;
 };
@@ -59,7 +59,7 @@ const foundSaid = (known: FriendBook, search: string): string => {
 type ListSentences = {readonly list: string; readonly typeMore: string};
 
 const listSaid = (known: FriendBook, search: string): ListSentences =>
-  has(friendBook.friendsMatching(known, search).friends)
+  has(friendBook.matching(known, search).friends)
     ? {list: 'Showing your list.', typeMore: `${typeLetters} to search all of Lichess too.`}
     : {list: 'Nobody in your list matches.', typeMore: `${typeLetters} to search all of Lichess.`};
 
