@@ -17,16 +17,15 @@ const ofGame = (milliseconds: number): string => {
 
 const ofDays = (days: number): string => counted.of(days, 'days');
 
-const onClock = (clock: Clock, side: Side, left?: TimeLeft): string => unions.caseOf(clock, {
-  wholeGame: (whole): string => ofGame(maybe(left).orElse(timeLeft.atFirst(whole))[side]),
+const onClock = (clock: Clock, milliseconds: number): string => unions.caseOf(clock, {
+  wholeGame: (): string => ofGame(milliseconds),
   eachMove: ({days}): string => ofDays(days)
 });
 
-const onCard = (clock: Clock, side: Side, left?: TimeLeft): string =>
-  `${onClock(clock, side, left)} ${unions.caseOf(clock, {
-    wholeGame: (): string => 'left',
-    eachMove: (): string => 'for this move'
-  })}`;
+const onCard = (clock: Clock, side: Side, left?: TimeLeft): string => unions.caseOf(clock, {
+  wholeGame: (whole): string => `${onClock(whole, maybe(left).orElse(timeLeft.atFirst(whole))[side])} left`,
+  eachMove: (each): string => `${onClock(each, Infinity)} for this move`
+});
 
 const newMoveAllowanceSeconds = secondsInHour;
 
@@ -42,4 +41,4 @@ const leftFor: Record<PlayersTimeLeft['per'], (seconds: number) => string> = {
 
 const ofPlayer = ({per, seconds}: PlayersTimeLeft): string => leftFor[per](seconds);
 
-export const timeLeftText = {ofGame, ofDays, onCard, ofPlayer};
+export const timeLeftText = {onClock, onCard, ofPlayer};
