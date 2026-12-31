@@ -1,5 +1,6 @@
 import type {ChallengeNews} from '@components/lichess/challenges';
 import {Challenge, challenges} from '../challenges';
+import {challengeWords} from '../challengeWords';
 
 const none = challenges.initial('Ryan_D');
 
@@ -11,54 +12,54 @@ const waiting = after({type: 'waiting', id: 'game0001'});
 
 describe('a challenge to a friend', () => {
   test('should say Lichess is being asked until it answers', () => {
-    expect(challenges.said(asked)).toBe('Asking Lichess to send your challenge.');
+    expect(challengeWords.of(asked)).toBe('Asking Lichess to send your challenge.');
   });
 
   test('should say it waits for them once Lichess has sent it', () => {
-    expect(challenges.said(waiting)).toBe('Sent to iris_mori. Waiting for them.');
+    expect(challengeWords.of(waiting)).toBe('Sent to iris_mori. Waiting for them.');
   });
 
   test('should say they accepted', () => {
-    expect(challenges.said(after({type: 'accepted', id: 'game0001'})))
+    expect(challengeWords.of(after({type: 'accepted', id: 'game0001'})))
       .toBe('Sent to iris_mori. They accepted.');
   });
 
   test('should say they declined', () => {
-    expect(challenges.said(after({type: 'declined'}))).toBe('Sent to iris_mori. They declined.');
+    expect(challengeWords.of(after({type: 'declined'}))).toBe('Sent to iris_mori. They declined.');
   });
 
   test('should say the player canceled it on Lichess', () => {
-    expect(challenges.said(after({type: 'canceled'}))).toBe('Sent to iris_mori. You canceled it on Lichess.');
+    expect(challengeWords.of(after({type: 'canceled'}))).toBe('Sent to iris_mori. You canceled it on Lichess.');
   });
 
   test('should say the challenge ended when the connection to Lichess drops while it waits', () => {
-    expect(challenges.said(after({type: 'lost'}))).toBe(
+    expect(challengeWords.of(after({type: 'lost'}))).toBe(
       'The connection to Lichess dropped, and that ends a challenge. Challenge iris_mori again to send another.'
     );
   });
 
   test('should say the challenge was not sent when Lichess never answers', () => {
-    expect(challenges.said(after({type: 'notSent', why: 'silent'})))
+    expect(challengeWords.of(after({type: 'notSent', why: 'silent'})))
       .toBe('Lichess did not answer, so your challenge to iris_mori was not sent. Try again.');
   });
 
   test('should say Lichess is busy', () => {
-    expect(challenges.said(after({type: 'notSent', why: 'busy'})))
+    expect(challengeWords.of(after({type: 'notSent', why: 'busy'})))
       .toBe('Lichess is busy. Try again in a minute.');
   });
 
   test('should say they are not accepting challenges when Lichess refuses it', () => {
-    expect(challenges.said(after({type: 'notSent', why: 'refused'})))
+    expect(challengeWords.of(after({type: 'notSent', why: 'refused'})))
       .toBe('iris_mori is not accepting challenges.');
   });
 
   test('should say there is no such player', () => {
-    expect(challenges.said(after({type: 'notSent', why: 'noSuchPlayer'})))
+    expect(challengeWords.of(after({type: 'notSent', why: 'noSuchPlayer'})))
       .toBe('Lichess has no player named iris_mori.');
   });
 
   test('should say nothing before one is sent', () => {
-    expect(challenges.said(none)).toBe('');
+    expect(challengeWords.of(none)).toBe('');
   });
 });
 
@@ -66,13 +67,13 @@ describe('challenging a friend while a challenge waits', () => {
   test('should say the challenge to the same friend is still waiting', () => {
     const again = challenges.reduce(waiting, challenges.asked({friend: 'iris_mori'}));
 
-    expect(challenges.said(again)).toBe('Your challenge to iris_mori is still waiting.');
+    expect(challengeWords.of(again)).toBe('Your challenge to iris_mori is still waiting.');
   });
 
   test('should take the same name in other capitals for the same friend', () => {
     const again = challenges.reduce(waiting, challenges.asked({friend: 'Iris_Mori'}));
 
-    expect(challenges.said(again)).toBe('Your challenge to iris_mori is still waiting.');
+    expect(challengeWords.of(again)).toBe('Your challenge to iris_mori is still waiting.');
   });
 
   test('should still hear the same friend accept', () => {
@@ -94,7 +95,7 @@ describe('challenging a friend while a challenge waits', () => {
   test('should follow the challenge to the other friend', () => {
     const toTom = challenges.reduce(waiting, challenges.asked({friend: 'tom_vale'}));
 
-    expect(challenges.said(challenges.reduce(toTom, challenges.heard({news: {type: 'waiting', id: 'game0002'}}))))
+    expect(challengeWords.of(challenges.reduce(toTom, challenges.heard({news: {type: 'waiting', id: 'game0002'}}))))
       .toBe('Sent to tom_vale. Waiting for them.');
   });
 });
@@ -127,16 +128,17 @@ describe('a challenge when the player chooses a friend from their list', () => {
   const chosen = (challenge: Challenge) => challenges.reduce(challenge, challenges.friendChosen());
 
   test('should still say Lichess is being asked', () => {
-    expect(challenges.said(chosen(asked))).toBe('Asking Lichess to send your challenge.');
+    expect(challengeWords.of(chosen(asked))).toBe('Asking Lichess to send your challenge.');
   });
 
   test('should still hear Lichess answer', () => {
-    expect(challenges.said(challenges.reduce(chosen(asked), challenges.heard({news: {type: 'waiting', id: 'game0001'}}))))
-      .toBe('Sent to iris_mori. Waiting for them.');
+    const heard = challenges.reduce(chosen(asked), challenges.heard({news: {type: 'waiting', id: 'game0001'}}));
+
+    expect(challengeWords.of(heard)).toBe('Sent to iris_mori. Waiting for them.');
   });
 
   test('should still wait for them', () => {
-    expect(challenges.said(chosen(waiting))).toBe('Sent to iris_mori. Waiting for them.');
+    expect(challengeWords.of(chosen(waiting))).toBe('Sent to iris_mori. Waiting for them.');
   });
 
   test('should keep the game they accepted', () => {
@@ -145,11 +147,11 @@ describe('a challenge when the player chooses a friend from their list', () => {
   });
 
   test('should say nothing of one that is over', () => {
-    expect(challenges.said(chosen(after({type: 'declined'})))).toBe('');
+    expect(challengeWords.of(chosen(after({type: 'declined'})))).toBe('');
   });
 
   test('should no longer say the player can’t challenge themselves', () => {
-    expect(challenges.said(chosen(challenges.reduce(none, challenges.ownNameChosen())))).toBe('');
+    expect(challengeWords.of(chosen(challenges.reduce(none, challenges.ownNameChosen())))).toBe('');
   });
 });
 
@@ -157,16 +159,16 @@ describe('a challenge to the player’s own name', () => {
   const ownName = challenges.reduce(waiting, challenges.ownNameChosen());
 
   test('should say the player can’t challenge themselves', () => {
-    expect(challenges.said(ownName)).toBe('You can’t challenge yourself.');
+    expect(challengeWords.of(ownName)).toBe('You can’t challenge yourself.');
   });
 
   test('should still follow the one that waits', () => {
-    expect(challenges.said(challenges.reduce(ownName, challenges.heard({news: {type: 'declined'}}))))
+    expect(challengeWords.of(challenges.reduce(ownName, challenges.heard({news: {type: 'declined'}}))))
       .toBe('Sent to iris_mori. They declined.');
   });
 
   test('should go once a friend is chosen', () => {
-    expect(challenges.said(challenges.reduce(ownName, challenges.asked({friend: 'tom_vale'}))))
+    expect(challengeWords.of(challenges.reduce(ownName, challenges.asked({friend: 'tom_vale'}))))
       .toBe('Asking Lichess to send your challenge.');
   });
 });
@@ -177,20 +179,20 @@ describe('a challenge to a name no player can have', () => {
   });
 
   test('should say Lichess has no player by that name', () => {
-    expect(challenges.said(challenges.reduce(none, challenges.impossibleNameChosen({friend: 'open'}))))
+    expect(challengeWords.of(challenges.reduce(none, challenges.impossibleNameChosen({friend: 'open'}))))
       .toBe('Lichess has no player named open.');
   });
 });
 
 describe('a challenge whose player has left', () => {
   test('should say nothing to the next player', () => {
-    expect(challenges.said(challenges.reduce(waiting, challenges.playerChanged({player: 'Grace'})))).toBe('');
+    expect(challengeWords.of(challenges.reduce(waiting, challenges.playerChanged({player: 'Grace'})))).toBe('');
   });
 });
 
 describe('choosing another kind of game', () => {
   const saidAfter = (challenge: Challenge): string =>
-    challenges.said(challenges.reduce(challenge, challenges.otherGameChosen()));
+    challengeWords.of(challenges.reduce(challenge, challenges.otherGameChosen()));
 
   const afterNews = (news: ChallengeNews): string => saidAfter(after(news));
 
