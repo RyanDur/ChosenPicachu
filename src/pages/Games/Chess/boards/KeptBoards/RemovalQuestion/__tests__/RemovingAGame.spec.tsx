@@ -12,6 +12,7 @@ import {removalQuestion} from '../__test_support/removalQuestion';
 import {signIn} from '../../../../seat/__test_support/signIn';
 import {unopenedGameNote} from '../../__test_support/unopenedGameNote';
 import {KeptGame, keptGames} from '../../../../keptGames';
+import {anonymousBoards} from '../../__test_support/anonymousBoards';
 
 const oneMoveGame: KeptGame = {type: 'local', id: 'one', lastPlayed: 1, moves: [{from: 'e2', to: 'e4'}]};
 
@@ -188,7 +189,7 @@ describe('removing a kept game', () => {
 
     await removalQuestion.removesFirst();
 
-    expect(await chessDashboard.says('None yet.')).toBeVisible();
+    expect(await anonymousBoards.says('None yet.')).toBeVisible();
   });
 
   test('should tell a screen reader the game is removed', async () => {
