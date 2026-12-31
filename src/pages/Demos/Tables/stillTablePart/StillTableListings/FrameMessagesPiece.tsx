@@ -10,7 +10,7 @@ export const FrameMessagesPiece: FC = () => <li className="piece muted-rule-abov
   <pre className="snippet listing"><code><InkedLines label="TS" lines={[
     ...carve.unit(framedFillSource, 'const tellWords ='), lines.blank,
     ...carve.unit(framedFillSource, 'const pressing ='), lines.blank,
-    ...carve.unit(frameMessagesSource, 'const hearing ='), lines.blank,
+    ...carve.unit(frameMessagesSource, 'export const useFrameMessages ='), lines.blank,
     ...carve.unit(frameNumberNoteSource, 'useFrameMessages({'), lines.blank,
     ...carve.unit(frameNumberNoteSource, 'const tellFrame =')
   ]}/></code></pre>
