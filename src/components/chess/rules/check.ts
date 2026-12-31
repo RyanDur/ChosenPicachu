@@ -1,4 +1,4 @@
-import {maybe, Maybe} from '@ryandur/sand';
+import {maybe, Maybe, not} from '@ryandur/sand';
 import {Square} from '../squares';
 import {Move} from '../move';
 import {Board, board, pieces, Side} from '../pieces';
@@ -14,7 +14,7 @@ const kingUnderAttack = (placed: Board, side: Side): Maybe<Square> =>
   kingOf(placed, side).mBind(king => maybe(king, square => isReached(placed, square)));
 
 const isOn = (placed: Board, side: Side): boolean =>
-  kingUnderAttack(placed, side).map(() => true).orElse(false);
+  not(kingUnderAttack(placed, side).isNothing);
 
 const isLeftBy = (placed: Board, move: Move, side: Side): boolean => isOn(placement.moved(placed, move), side);
 

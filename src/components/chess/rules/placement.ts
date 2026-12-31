@@ -46,7 +46,7 @@ const takenEnPassant = (placed: Board, {from, to}: Move): Maybe<Square> => {
 };
 
 const takesEnPassant = (placed: Board, move: Move): boolean =>
-  takenEnPassant(placed, move).map(() => true).orElse(false);
+  not(takenEnPassant(placed, move).isNothing);
 
 const takes = (placed: Board, move: Move): boolean =>
   not(board.isEmpty(placed, move.to)) || takesEnPassant(placed, move);

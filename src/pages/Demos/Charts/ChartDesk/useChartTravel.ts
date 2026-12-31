@@ -31,9 +31,7 @@ export const useChartTravel = ({seats, charts, onMovedByKey, onCarried, onPlaced
   }, [placings]);
 
   const {key: visit} = useLocation();
-  const landsMove = useEffectEvent(() => {
-    if (landing.map(() => true).orElse(false)) dispatch(chartTravelChange.landed());
-  });
+  const landsMove = useEffectEvent(() => landing.map(() => dispatch(chartTravelChange.landed())));
   useLayoutEffect(() => {
     landsMove();
   }, [visit]);

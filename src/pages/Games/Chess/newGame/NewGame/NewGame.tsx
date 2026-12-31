@@ -37,8 +37,10 @@ export const NewGame: FC = () => {
   const challengesThem = (): void => {
     if (isTooFast) return;
     const named = friend.trim();
-    const listed = listedAs(named);
-    sends({friend: listed.orElse(named), isListed: listed.map(() => true).orElse(false), color, clock});
+    const challenged = listedAs(named)
+      .map(friendListed => ({friend: friendListed, isListed: true}))
+      .orElse({friend: named, isListed: false});
+    sends({...challenged, color, clock});
   };
 
   const choosing = <Chosen,>(chooses: (chosen: Chosen) => void) => (chosen: Chosen): void => {

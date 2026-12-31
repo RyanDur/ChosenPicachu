@@ -1,4 +1,4 @@
-import {maybe} from '@ryandur/sand';
+import {maybe, not} from '@ryandur/sand';
 import {fen} from '../fen';
 import {pieces} from '../pieces';
 import {placement} from '../rules';
@@ -14,7 +14,7 @@ const alongRank = (rank: Rank, written: string): readonly string[] => fen.readFr
 const movesPlayedIn = (written: string): number | null =>
   fen.readFrom(written).map(({movesPlayed}) => movesPlayed).orNull();
 
-const isRead = (written: string): boolean => fen.readFrom(written).map(() => true).orElse(false);
+const isRead = (written: string): boolean => not(fen.readFrom(written).isNothing);
 
 describe('a position written in Forsyth–Edwards Notation', () => {
   test('should stand each white piece on its square, a to h', () => {

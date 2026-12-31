@@ -1,4 +1,4 @@
-import {maybe, Maybe, nothing, some} from '@ryandur/sand';
+import {maybe, Maybe, not, nothing, some} from '@ryandur/sand';
 import * as schema from 'schemawax';
 import {jsonText} from '@transport';
 import {TimeLeft} from '@components/chess/clock';
@@ -81,7 +81,7 @@ const standing = (
   };
 });
 
-const isFirst = (line: string): boolean => jsonText.readBy(first)(line).map(() => true).orElse(false);
+const isFirst = (line: string): boolean => not(jsonText.readBy(first)(line).isNothing);
 
 const firstIn = (line: string, player: string): Maybe<Pairing & Standing> => jsonText.readBy(full)(line)
   .mBind(game => pairing.sittingIn(game, player).and(standing(game.state)))
@@ -92,7 +92,7 @@ const isNotStandard = (line: string): boolean => jsonText.readBy(setUp)(line)
   .orElse(false);
 
 const isBetweenOthers = (line: string, player: string): boolean => jsonText.readBy(full)(line)
-  .map(game => pairing.sittingIn(game, player).map(() => false).orElse(true))
+  .map(game => pairing.sittingIn(game, player).isNothing)
   .orElse(false);
 
 type UnopenedReason = 'notStandard' | 'notFound' | 'unreadable';

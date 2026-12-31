@@ -1,6 +1,6 @@
 import {FC, ReactNode, useId} from 'react';
 import * as schema from 'schemawax';
-import {maybe} from '@ryandur/sand';
+import {maybe, not} from '@ryandur/sand';
 import {Choice, PillGlider} from '@components/PillGlider';
 import {classes} from '@components';
 import {useDecodedSearchParams} from '@navigation/searchParams';
@@ -71,7 +71,7 @@ export const ClearfixTray: FC = () => {
     'demos-clearfix': schema.literalUnion('in-the-flow', 'float', 'the-clearfix', 'what-we-have-now')
   });
   const shown = maybe(chosen);
-  const isOpen = shown.map(() => true).orElse(false);
+  const isOpen = not(shown.isNothing);
   const step = shown.orElse(firstStep);
   const {story, verdict, rules, parentLooks} = explanations[step];
   const pageLabelId = useId();
