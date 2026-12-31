@@ -85,13 +85,13 @@ describe('words shown on approach', () => {
     expect(approachPopover.words()).not.toBeVisible();
   });
 
-  test('should raise no error when their button goes before they show', async () => {
+  test('should not be asked to show once they are gone, since a browser throws when asked', async () => {
     const steppedTime = readerTime.stepped();
     const {unmount} = render(<TestApp time={steppedTime.time}><Explained/></TestApp>);
     await approachPopover.mouseRests();
 
     unmount();
 
-    await expect(steppedTime.passes(mouseRestMilliseconds)).resolves.not.toThrow();
+    await expect(steppedTime.passes(mouseRestMilliseconds)).resolves.toBeUndefined();
   });
 });
