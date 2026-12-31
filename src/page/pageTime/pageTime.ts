@@ -1,8 +1,8 @@
-import {CalendarDay, calendarDay, timeZones} from '@components/dates';
+import {CalendarDay, calendarDay, TimeZone, timeZones} from '@components/dates';
 import {Clock} from './browserClock';
 
 export type PageTime = Clock & {
-  readonly timeZone: string;
+  readonly timeZone: TimeZone;
   readonly today: () => CalendarDay;
   readonly dayOf: (moment: number) => CalendarDay;
 };

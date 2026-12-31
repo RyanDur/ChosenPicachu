@@ -3,14 +3,15 @@ import {tz} from '@date-fns/tz';
 import {calendarDay} from '../calendarDay';
 import {calendarDistance} from '../calendarDistance';
 import {timeLengths} from '../timeLengths';
+import {TimeZone} from '../timeZones';
 import {zonedTime} from './zonedTime';
 
 export type Stretch = {readonly from: number; readonly to: number};
 
 type ZonedSteps = {
   readonly minutes: (stretch: Stretch) => readonly number[];
-  readonly hours: (stretch: Stretch, timeZone: string) => readonly number[];
-  readonly everyOtherDay: (stretch: Stretch, timeZone: string) => readonly number[];
+  readonly hours: (stretch: Stretch, timeZone: TimeZone) => readonly number[];
+  readonly everyOtherDay: (stretch: Stretch, timeZone: TimeZone) => readonly number[];
 };
 
 const wholeSteps = (length: number, {from, to}: Stretch): readonly number[] => {
@@ -20,7 +21,7 @@ const wholeSteps = (length: number, {from, to}: Stretch): readonly number[] => {
 
 const countedFrom = calendarDay.of(0, 'UTC');
 
-const fallsOnEvenCount = (start: number, timeZone: string): boolean =>
+const fallsOnEvenCount = (start: number, timeZone: TimeZone): boolean =>
   calendarDistance.days(countedFrom, calendarDay.of(start, timeZone)) % 2 === 0;
 
 // every zone stands a whole number of quarter hours from UTC, so an hour starts on one of them everywhere
