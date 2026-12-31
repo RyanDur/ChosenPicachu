@@ -489,6 +489,8 @@ describe('the tables tab’s parts, each on its own page', () => {
         ['NumberNote/spokenWordsContext.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/builds/StillTable/StillTableBuild/NumberNote/spokenWordsContext.ts'],
         ['NumberNote/useSpokenWords.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/builds/StillTable/StillTableBuild/NumberNote/useSpokenWords.ts'],
         ['StillTableBuild/useMarketSnapshot.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/builds/StillTable/StillTableBuild/useMarketSnapshot.ts'],
+        ['StillTable/useTableSnapshot.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/builds/StillTable/useTableSnapshot.ts'],
+        ['StillTable/tableSnapshotContext.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/builds/StillTable/tableSnapshotContext.ts'],
         ['StillTable/marketSnapshot.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/builds/StillTable/marketSnapshot.ts'],
         ['components/market/recentTrades.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/components/market/recentTrades.ts'],
         ['market/lookbacks/tradeTotals.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/components/market/lookbacks/tradeTotals.ts'],

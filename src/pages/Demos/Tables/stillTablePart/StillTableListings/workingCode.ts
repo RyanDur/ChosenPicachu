@@ -41,6 +41,7 @@ import frameHearingPath from '../../frame/TableFrame/useFrameHearing.ts?path';
 import frameTellingPath from '../../frame/TableFrame/useFrameTelling.ts?path';
 import stillTableAssemblyPath from '../../builds/StillTable/vanilla/stillTableAssembly.ts?path';
 import tableSnapshotContextPath from '../../builds/StillTable/tableSnapshotContext.ts?path';
+import useTableSnapshotPath from '../../builds/StillTable/useTableSnapshot.ts?path';
 import snapshotHookPath from '../../builds/StillTable/StillTableBuild/useMarketSnapshot.ts?path';
 import recentTradesPath from '@components/market/recentTrades.ts?path';
 import tradeTotalsPath from '@components/market/lookbacks/tradeTotals.ts?path';
@@ -52,9 +53,10 @@ const numberNoteCode = [numberNotePath, spokenWordsPath, spokenWordsContextPath,
 
 export const workingCode: Record<World, readonly string[]> = {
   react: [stillTablePath, useNumberCellsPath, numberCellsPath, pressedNumberPath, usePressedNumberPath,
-    ...numberNoteCode, snapshotHookPath, ...fetchCode, numberSetsPath, stillTableBuildPath, marketRefusalPath,
-    columnWidthsChoicePath, numbersChoicePath, readerChoicesContextPath, chosenStillTablePath, useReaderChoicesPath,
-    tableBuildCssPath, tableRoomCssPath, tableSizingCssPath, surfaceCssPath],
+    ...numberNoteCode, snapshotHookPath, useTableSnapshotPath, tableSnapshotContextPath, ...fetchCode, numberSetsPath,
+    stillTableBuildPath, marketRefusalPath, columnWidthsChoicePath, numbersChoicePath, readerChoicesContextPath,
+    chosenStillTablePath, useReaderChoicesPath, tableBuildCssPath, tableRoomCssPath, tableSizingCssPath,
+    surfaceCssPath],
   vanilla: [stillHtmlPath, stillScriptPath, stillTableAssemblyPath, marketFillPath, framedFillPath, framesPagePath,
     pressedCellsPath, numberCellsPath, pressedNumberPath, numberPressedMessagePath, numberSaidMessagePath,
     frameMessagesPath, frameNumberNotePath, usePressedNumberPath, ...numberNoteCode, marketRefusalPath,
