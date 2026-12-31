@@ -19,17 +19,17 @@
   gap: var(--base);
 
   @media (--few-words-wide) { grid-template-columns: repeat(2, 1fr); }
+
+  .chess-promotion {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: var(--base-x-0_25);
+    min-block-size: var(--base-x-8);
+  }
 }
 
 .chess-promotions-asked { margin-block-end: var(--base-x-1_5); }
-
-.chess-promotion {
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: var(--base-x-0_25);
-  min-block-size: var(--base-x-8);
-}
 
 .chess-taken-back {
   justify-self: start;
