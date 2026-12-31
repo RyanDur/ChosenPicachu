@@ -87,9 +87,7 @@ export const useFriends = (): FriendsView => {
     said: listingSaid || unansweredSaid(known, friendsQuestions.filter(question => isAnswerShown[question])),
     isListed: friendBook.hasList(known),
     search,
-    opened: friendPages.opened(
-      friendBook.friendsMatching(known, search), page, has(search) ? ' in your list that match' : ''
-    ),
+    opened: friendPages.opened(friendBook.matching(known, search), page, has(search) ? ' in your list that match' : ''),
     found,
     whenRated: (name, {rated, notKnown, unrated}) => maybe(friendBook.ratingOf(known, name).rapid)
       .map(rating => rating === 'notKnown' ? notKnown() : rated(rating)).orElse(unrated()),

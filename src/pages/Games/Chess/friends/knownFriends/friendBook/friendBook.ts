@@ -64,15 +64,15 @@ const eachPartChanged = (known: FriendBook, change: FriendsChange): FriendBook =
 
 const followed = (known: FriendBook, name: string): FriendBook => {
   const friend: Friend = ratings.of(known.ratings, name).orElse({name, rapid: 'notKnown'});
-  const listed: FriendBook = {...known, listing: friendList.withFirst(known.listing, friend)};
+  const withFriend: FriendBook = {...known, listing: friendList.withFirst(known.listing, friend)};
   return unions.someCaseOf(known.following, {
     asking: ({isTypedOver}): FriendBook => ({
-      ...listed,
+      ...withFriend,
       following: {type: 'followed', name},
       ratings: ratings.withoutFailure(known.ratings),
       searchField: isTypedOver ? known.searchField : searchField.clearedByFollow(known.searchField)
     })
-  }).orElse(listed);
+  }).orElse(withFriend);
 };
 
 const changed = (known: FriendBook, change: FriendsChange): FriendBook =>
@@ -83,11 +83,11 @@ const reduce = (held: FriendBook, {player, change}: PlayerChange): FriendBook =>
 
 const hasList = ({listing}: FriendBook): boolean => listing.type === 'listed';
 
-const friends = ({listing}: FriendBook): FriendList => friendList.of(listing);
+const listed = ({listing}: FriendBook): FriendList => friendList.of(listing);
 
-const friendsMatching = ({listing}: FriendBook, search: string): FriendList => friendList.matching(listing, search);
+const matching = ({listing}: FriendBook, search: string): FriendList => friendList.matching(listing, search);
 
-const friendNamed = ({listing}: FriendBook, name: string): Maybe<Friend> => friendList.named(listing, name);
+const named = ({listing}: FriendBook, name: string): Maybe<Friend> => friendList.named(listing, name);
 
 const statusOf = ({presences: {seen, failure}}: FriendBook, name: string): Maybe<FriendStatus> =>
   maybe(seen.get(name)).or(() => failure.map((): FriendStatus => 'notKnown'));
@@ -122,13 +122,13 @@ const isOnlyOwnNameFound = (known: FriendBook, search: string): boolean => {
   return has(names) && names.every(name => isOwnName(known, name));
 };
 
-const isListed = (known: FriendBook, name: string): boolean => not(friendNamed(known, name).isNothing);
+const isListed = (known: FriendBook, name: string): boolean => not(named(known, name).isNothing);
 
 const notFollowedYet = (known: FriendBook, search: string): readonly string[] =>
   namesFound(known, search).filter(name => not(isListed(known, name)) && not(isOwnName(known, name)));
 
 const ratingOf = (known: FriendBook, name: string): Friend => ratings.of(known.ratings, name)
-  .or(() => friendNamed(known, name))
+  .or(() => named(known, name))
   .orElse({name, rapid: 'notKnown'});
 
 const yetToSee = (known: FriendBook, names: readonly string[]): readonly string[] =>
@@ -138,7 +138,7 @@ const nextWithoutLastGame = (known: FriendBook, shown: readonly Friend[]): Maybe
   lastGames.nextToAskAbout(known.lastGames, shown);
 
 const yetToRate = (known: FriendBook, found: readonly string[]): readonly string[] => {
-  const followedUnrated = friends(known).friends.filter(({rapid}) => rapid === 'notKnown');
+  const followedUnrated = listed(known).friends.filter(({rapid}) => rapid === 'notKnown');
   return ratings.yetToRate(known.ratings, [...found, ...followedUnrated.map(({name}) => name)]);
 };
 
@@ -146,7 +146,7 @@ const told = (change: FriendsChange, player?: string): PlayerChange => ({player,
 
 export const friendBook = {
   atFirst, about, told, reduce,
-  hasList, friends, friendsMatching, friendNamed,
+  hasList, listed, matching, named,
   statusOf, lastGameWith, ratingOf,
   searchAnswer, isAnyoneFound, isOwnNameFound, isOnlyOwnNameFound, notFollowedYet,
   missingAnswers,

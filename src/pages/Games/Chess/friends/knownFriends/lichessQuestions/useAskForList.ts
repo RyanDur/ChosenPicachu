@@ -25,7 +25,7 @@ export const useAskForList = ({known, tells}: QuestionNeeds): void => {
   const newGameQuestion = players === '2' ? 'who to play' : '';
   const question = isShown ? 'who they follow' : newGameQuestion;
   useAsking({question: mayAsk ? question : '', tells, asks: (hears, leaving) => {
-    if (friendBook.friends(known).isWhole) return;
+    if (friendBook.listed(known).isWhole) return;
     hears(friendsChange.asked());
     listsFriends(leaving)
       .onSuccess(listed => hears(friendsChange.listed({listed})))
