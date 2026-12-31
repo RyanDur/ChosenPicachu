@@ -298,7 +298,7 @@ const scriptPieces: Record<World, ReactNode> = {
         ...carve.unit(travelSource, 'const pointer = ('), lines.blank,
         ...carve.unit(arrowsSource, 'const column: Arrows')
       ]}/></code></pre>
-      <PieceNote when="Runs once, when the frame loads. Its listeners run on pointerdown, on each move while held, and on an arrow key.">Every
+      <PieceNote when="Runs once, when the frame loads. Its listeners run on pointerdown, on each move while held, on an arrow key and when a slide ends.">Every
         header in the table’s head, each given its listeners when the frame loads: pointerdown, keydown and
         animationend, which tells the table’s store that a slide has ended, and the four the carry adds, which act only
         while a pointer drags it. The anchored first and last lose only their class and
@@ -318,7 +318,7 @@ const scriptPieces: Record<World, ReactNode> = {
       <PieceNote when="Runs on every move of the pointer while a header is held.">Each move of the held
         pointer. It records how far the pointer has drifted, then asks <code
         className="monospaced">survey.columnUnder</code> which column is under it. When a neighbor gives way, <code
-        className="monospaced">columnMoves.moveBeside</code> below moves the column. <DemoLink
+        className="monospaced">columnMoves.beside</code> below moves the column. <DemoLink
         to={chartsBook.address(chartsBook.workspacePart)}><code
           className="monospaced">unions.caseOf</code></DemoLink> reads the drag’s <code
         className="monospaced">type</code> and runs the case named for it, a column or a row.</PieceNote>
@@ -327,20 +327,21 @@ const scriptPieces: Record<World, ReactNode> = {
       <pre className="snippet listing"><code><InkedLines label="TS" lines={[
         ...carve.between(dragSortableSource, 'const hand = tableStore();', 'const hand = tableStore();'), lines.blank,
         ...carve.unit(columnMovesSource, 'const walkTo = ('), lines.blank,
-        ...carve.unit(columnMovesSource, 'const moveBeside = ('), lines.blank,
+        ...carve.unit(columnMovesSource, 'const beside = ('), lines.blank,
         ...carve.elided(carve.unit(carrySource, 'const tellLanding = ('), 'row: (carried)', '});',
           `// … the rows, from part ${rowPart}`), lines.blank,
         ...carve.unit(carrySource, 'const drop = (')
       ]}/></code></pre>
       <PieceNote when={'The store is built once, when the frame loads. The rest runs each time a column changes '
         + 'places, and once more when the pointer is let go.'}>When a neighbor gives
-        way. <code className="monospaced">moveBeside</code> works out the place beside the neighbor and records the
+        way. <code className="monospaced">beside</code> records the
         crossing in the table’s own store, made as <code className="monospaced">hand</code>, which moves the order in
         hand. That store holds only what the trader does to the table, and part {widthPart} shows its reducer. The
         trades, and the order the page shows, stay in the page’s store. The table then sends a <code
-          className="monospaced">column-moved</code> event with the column’s name and its new place. The table’s store
-        also works out which columns were passed and how far each one slides. The script writes that on their cells as
-        classes and custom properties, and the style sheet slides them. When the pointer is let go, the table
+          className="monospaced">column-moved</code> event with the column’s name and its new place.
+        The table’s store also works out which columns were passed and how far each one slides. The script writes that
+        on their cells as classes and custom properties. A custom property is a value set by name on an element and read
+        back in the style sheet, which slides the cells. When the pointer is let go, the table
         raises <code className="monospaced">column-landed</code>, but only when the order differs from the one the drag
         began with. An arrow key’s move always ends in a new place, so it raises one each time. If the page’s order
         changes while the column is held, the table lets it go and raises nothing. While the pointer holds a column, the

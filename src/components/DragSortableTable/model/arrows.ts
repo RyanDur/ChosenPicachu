@@ -8,8 +8,8 @@ type ArrowKey = ModifierKeys & {
 };
 
 type ArrowListener = (event: ArrowKey) => void;
-type ColumnNudge = {from: number; to: number; widths: PixelSizes};
-export type RowNudge = {from: number; to: number; heights: PixelSizes};
+type ColumnNudge = {to: number; widths: PixelSizes};
+type RowNudge = {to: number; heights: PixelSizes};
 
 type Steps = Readonly<Record<string, 1 | -1>>;
 
@@ -40,7 +40,7 @@ const column: Arrows['column'] = (held, order, widths, arrange) => event => {
     }
     const {from, to} = survey.nudgedColumn(columns, held, toward);
     if (to !== from) {
-      arrange({from, to, widths: widths()});
+      arrange({to, widths: widths()});
     }
   });
 };
@@ -50,7 +50,7 @@ const row: Arrows['row'] = (held, standing, heights, arrange) => event => {
     event.preventDefault();
     const {from, to} = survey.nudgedRow(standing(), held, toward);
     if (to !== from) {
-      arrange({from, to, heights: heights()});
+      arrange({to, heights: heights()});
     }
   });
 };

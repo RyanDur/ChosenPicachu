@@ -15,9 +15,9 @@ const move = (mounted: MountedTable, position: PointerPosition): void => {
   store.dispatch(tableActions.drifted(position));
   maybe(store.state.drag).map(drag => unions.caseOf(drag, {
     column: ({held, survey: surveyed}): void => travel.eager(survey.columnUnder(order(), surveyed), held,
-      neighbor => columnMoves.moveBeside(mounted, held, neighbor, surveyed.columnWidths))(position),
+      neighbor => columnMoves.beside(mounted, held, neighbor, surveyed.columnWidths))(position),
     row: ({held, survey: surveyed}): void => travel.eager(survey.rowUnder(standing(), surveyed), held,
-      neighbor => rowMoves.moveBeside(mounted, held, neighbor, surveyed.rowHeights))(position)
+      neighbor => rowMoves.beside(mounted, held, neighbor, surveyed.rowHeights))(position)
   }));
 };
 

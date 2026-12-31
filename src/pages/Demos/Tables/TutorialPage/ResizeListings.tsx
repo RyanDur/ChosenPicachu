@@ -364,8 +364,8 @@ const scriptPieces: Record<World, ReactNode> = {
         a share reaches the page. After the store changes, <code className="monospaced">dress</code> goes through the
         columns. <code className="monospaced">dressColumn</code> gives each header the class <code
         className="monospaced">shared</code>, writes its share as <code className="monospaced">--share</code>, and
-        rewrites the handle’s name. <code className="monospaced">--share</code> is a custom property: a value set by
-        name on an element and read back in the style sheet. The script sets no width. While the store has no
+        rewrites the handle’s name. <code className="monospaced">--share</code> is a custom property, like the ones that
+        slide a column in part {tableTutorials.ordinalOf('column')}. The script sets no width. While the store has no
         shares, <code
         className="monospaced">undressColumn</code> takes all of that off, and the style sheet’s own widths
         stand.</PieceNote>

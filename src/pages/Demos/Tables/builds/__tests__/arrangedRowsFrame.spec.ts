@@ -62,6 +62,15 @@ describe('the arranged rows frame', () => {
     expect(vanillaFrame.columnOrder()).toEqual(['lookback', 'buys', 'trades', 'sells', 'volume', 'vwap', 'change']);
   });
 
+  test('should tell the page no rows when the up arrow is pressed on the first row', async () => {
+    vanillaFrame.standAs(arrangedRowsHtml, arrangedRowsBoot.into);
+
+    await vanillaFrame.moveRowByKey(1, '{ArrowUp}');
+
+    await vanillaFrame.moveRowByKey(3, '{ArrowUp}');
+    await waitFor(() => expect(rowsMoved).toEqual(['minute,fifteen-minutes,five-minutes,hour,session']));
+  });
+
   test('should tell the page no rows when a row is lifted and let go where it was', async () => {
     vanillaFrame.standAs(arrangedRowsHtml, arrangedRowsBoot.into);
 

@@ -1,6 +1,6 @@
 import {maybe} from '@ryandur/sand';
 import {arrows, pointerLift, tableActions} from '@components/DragSortableTable/model';
-import {frameRows, MountedTable, surveyedTable} from '../tableBehavior';
+import {MountedTable, surveyedTable} from '../tableBehavior';
 import {carry} from './carry';
 import {rowMoves} from './rowMoves';
 
@@ -16,10 +16,8 @@ const gripping = (mounted: MountedTable, grip: HTMLElement, held: string): void 
 };
 
 const wire = (mounted: MountedTable): void =>
-  mounted.table.querySelectorAll('button').forEach(button => {
-    if (button.hasAttribute('data-row-grip')) {
-      maybe(button.closest('tr')).map(lane => gripping(mounted, button, frameRows.named(lane)));
-    }
-  });
+  mounted.lanes.forEach((lane, row) =>
+    [...lane.querySelectorAll('button')].filter(button => button.hasAttribute('data-row-grip'))
+      .forEach(grip => gripping(mounted, grip, row)));
 
 export const rowGrip = {wire};
