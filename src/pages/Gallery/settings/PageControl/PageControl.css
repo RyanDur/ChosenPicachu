@@ -1,10 +1,10 @@
 :root {
   --page-control-row: var(--base-x-8);
+  --page-control-field: calc(var(--page-control-row) * 0.6);
 }
 
 .page-control {
   --label-row: calc(var(--page-control-row) * 0.4);
-  --field-row: calc(var(--page-control-row) * 0.6);
 
   position: sticky;
   bottom: 0;
@@ -12,10 +12,10 @@
   column-gap: var(--base);
   grid-template:
     'go-to-label' var(--label-row)
-    'go-to' var(--field-row)
+    'go-to' var(--page-control-field)
     '.' var(--base)
     'per-page-label' var(--label-row)
-    'per-page' var(--field-row)
+    'per-page' var(--page-control-field)
     '.' var(--base)
     'submit' var(--page-control-row)
     / minmax(0, 1fr);
@@ -42,9 +42,13 @@
 }
 
 @media (--narrow-window) {
+  :root {
+    --page-control-field: var(--base-x-4);
+  }
+
   @media (--past-a-phone) {
     :root:has(.filter .page-control) {
-      --filter-block: calc(var(--page-control-row) + var(--base) + var(--base-x-4));
+      --filter-block: calc(var(--page-control-row) * 0.5 + var(--page-control-field) * 2 + var(--base));
     }
   }
 
@@ -52,9 +56,15 @@
     grid-template:
       'go-to-label per-page-label' var(--label-row)
       '. .' calc(var(--page-control-row) * 0.1)
-      'go-to per-page' var(--base-x-4)
+      'go-to per-page' var(--page-control-field)
       '. .' var(--base)
       'submit submit' 1fr
       / minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+@media (pointer: coarse) {
+  :root {
+    --page-control-field: var(--finger-reach);
   }
 }
