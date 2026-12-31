@@ -44,8 +44,11 @@ const opens = (
   const page = browser.tab();
   keptGames.writeTo(page, kept);
   const {time, passes, passesWithinPress, waitStarts} = playersTime.stepped();
-  const opensAt = (at: string) => render(createElement(TestApp, {at, cameFrom: Paths.home, page, time}, ...rooms));
-  const {unmount, container} = opensAt(`${Paths.games}?games-board=${kept.id}${address}`);
+  const drawnPage = document.createElement('div');
+  document.body.append(drawnPage);
+  const opensAt = (at: string) =>
+    render(createElement(TestApp, {at, cameFrom: Paths.home, page, time}, ...rooms), {baseElement: drawnPage});
+  const {unmount} = opensAt(`${Paths.games}?games-board=${kept.id}${address}`);
   return {
     reloads: () => {
       const at = `${Paths.games}${addressNow()}`;
@@ -59,7 +62,7 @@ const opens = (
       await waitStarts(playMilliseconds.betweenMoves);
     },
     holdsStepsStillDuringPressOf: words =>
-      duringPressOf(words, container, () => passesWithinPress(stepPauseWaitMilliseconds))
+      duringPressOf(words, drawnPage, () => passesWithinPress(stepPauseWaitMilliseconds))
   };
 };
 
