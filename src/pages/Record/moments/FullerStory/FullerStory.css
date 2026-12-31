@@ -1,6 +1,9 @@
 .fuller-story {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+
   .fold-bar {
-    width: fit-content;
+    justify-self: start;
   }
 
   .paragraph {
