@@ -1,4 +1,4 @@
-import {FC, ToggleEvent} from 'react';
+import {FC, ReactNode, ToggleEvent} from 'react';
 import {matchOn} from '@ryandur/sand';
 import {Menu} from '@components/Menu';
 import {unions} from '@components/unions';
@@ -6,7 +6,6 @@ import {CarriedLink} from '@navigation/carriedLink';
 import {chessPlaces, useMovesCard} from '../../chessAddress';
 import {useGameReading} from '../../game/gameReading';
 import {useOpenGame} from '../../game/openGame';
-import {gameKind} from '../../gameKind';
 import {menuChoices, useMenuChoice} from '../menuChoice';
 import {gameMenuId} from './gameMenuId';
 import {LichessGameItems} from './LichessGameItems';
@@ -41,7 +40,10 @@ export const GameMenu: FC = () => {
       popoverTarget={gameMenuId}>Game<span className="chess-menu-arrow" aria-hidden="true">▾</span></button>
     <Menu key={shown ? 'shown' : 'hidden'} id={gameMenuId} tabIndex={-1} popover="auto"
       className="raised-card sub-title" aria-label="Game" onToggle={runsChoice}>
-      {gameKind.isPlayedHere(kind) ? <SharedBoardItems/> : <LichessGameItems/>}
+      {unions.caseOf(kind, {
+        local: (): ReactNode => <SharedBoardItems/>,
+        online: (): ReactNode => <LichessGameItems/>
+      })}
       {reading.hasEnded() && <PlayAgainItem/>}
       <li>
         <CarriedLink className="choosable" to={chessPlaces.dashboard}
