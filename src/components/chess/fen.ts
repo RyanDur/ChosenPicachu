@@ -1,5 +1,5 @@
 import {maybe, Maybe} from '@ryandur/sand';
-import {Kind, Piece, Placement, Side} from './pieces';
+import {Piece, pieces, Placement, Side} from './pieces';
 import {Rank, Square, squares} from './squares';
 
 export type Position = {readonly placed: Placement; readonly turn: Side; readonly movesPlayed: number};
@@ -12,15 +12,11 @@ const ranksAsWritten = [8, 7, 6, 5, 4, 3, 2, 1] as const;
 
 const position = /^(?<rows>[1-8pnbrqkPNBRQK/]+) (?<turn>[wb]) \S+ \S+ \d+ (?<moveNumber>\d+)$/;
 
-const kinds: Readonly<Record<string, Kind>> = {
-  k: 'king', q: 'queen', r: 'rook', b: 'bishop', n: 'knight', p: 'pawn'
-};
-
 const emptySquare = ' ';
 
 const pieceWritten = (letter: string): Maybe<Piece> => {
-  const small = letter.toLowerCase();
-  return maybe(kinds[small]).map((kind): Piece => ({side: letter === small ? 'black' : 'white', kind}));
+  const capital = letter.toUpperCase();
+  return pieces.kindLettered(capital).map((kind): Piece => ({side: letter === capital ? 'white' : 'black', kind}));
 };
 
 const squareBySquare = (written: string): string =>

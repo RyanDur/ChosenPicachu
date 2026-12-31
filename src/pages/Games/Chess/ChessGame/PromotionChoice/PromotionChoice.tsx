@@ -2,7 +2,7 @@ import {FC, SyntheticEvent} from 'react';
 import {classes} from '@components';
 import {Modal} from '@components/Modal';
 import {game, gameChange} from '@components/chess/game';
-import {pieces} from '@components/chess/pieces';
+import {pawn, pieces} from '@components/chess/pieces';
 import {useOpenGame} from '../../game/openGame';
 import {pieceLook} from '../../boardLook';
 import './PromotionChoice.css';
@@ -22,7 +22,7 @@ export const PromotionChoice: FC<PromotionChoiceProps> = ({id, onClose}) => {
       <legend className="chess-promotions-asked">
         <h2 className="serif-heading" id={asked}>The pawn becomes a</h2>
       </legend>
-      {pieces.promotions.map(kind =>
+      {pawn.promotions.map(kind =>
         <button type="button" key={kind} commandfor={id} command="close" onClick={() => dispatch(gameChange.became({kind}))}
           className="chess-promotion light-wood pointer-ringed hairline-outline rounded-corners caption ink attentive reachable">
           <span className={piece} aria-hidden="true">{pieces.glyphOf(kind)}</span>
