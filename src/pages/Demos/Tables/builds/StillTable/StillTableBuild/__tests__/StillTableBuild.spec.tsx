@@ -106,6 +106,12 @@ describe('the number a reader presses in the still table', () => {
 });
 
 describe('going Back past a number pressed in the still table', () => {
+  const pressesTheFirstNumber = async (): Promise<void> => {
+    await numbersChoice.showOthers();
+    await stillTable.press('this hour', 'trades');
+    await waitFor(() => expect(screenReaderLine()).toHaveTextContent('A screen reader says: this hour, trades, 755'));
+  };
+
   const pressesAnotherAfterChange = async (): Promise<void> => {
     await waitFor(() => expect(screenReaderLine()).toHaveTextContent('A screen reader says: last 5 minutes, vwap, $97,405.66'));
     await numbersChoice.showOthers();
@@ -141,9 +147,7 @@ describe('going Back past a number pressed in the still table', () => {
 
   test('should ask for a number again when none was pressed before it', async () => {
     render(<TestApp cameFrom="/" at={stillTablePage}/>);
-    await numbersChoice.showOthers();
-    await stillTable.press('this hour', 'trades');
-    await waitFor(() => expect(screenReaderLine()).toHaveTextContent('A screen reader says: this hour, trades, 755'));
+    await pressesTheFirstNumber();
 
     await appAddress.back();
 
@@ -152,9 +156,7 @@ describe('going Back past a number pressed in the still table', () => {
 
   test('should bring Tab to the first number when none was pressed before it', async () => {
     render(<TestApp cameFrom="/" at={stillTablePage}/>);
-    await numbersChoice.showOthers();
-    await stillTable.press('this hour', 'trades');
-    await waitFor(() => expect(screenReaderLine()).toHaveTextContent('A screen reader says: this hour, trades, 755'));
+    await pressesTheFirstNumber();
 
     await appAddress.back();
     await waitFor(() => expect(screenReaderLine()).toHaveTextContent(numberRequest));
