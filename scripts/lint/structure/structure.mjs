@@ -1,3 +1,4 @@
+import {join} from 'node:path';
 import {byFeature} from './byFeature.mjs';
 import {componentName} from './componentName.mjs';
 import {directoryEarned} from './directoryEarned.mjs';
@@ -8,6 +9,8 @@ import {noPageInComponent} from './noPageInComponent.mjs';
 import {noShellInDomain} from './noShellInDomain.mjs';
 import {nounName} from './nounName.mjs';
 import {oneExport} from './oneExport.mjs';
+import {ownDirectoryOver} from './ownDirectory.mjs';
+import {sitePaths} from './sitePaths.mjs';
 import {throughIndex} from './throughIndex.mjs';
 
 export const structure = {
@@ -20,6 +23,7 @@ export const structure = {
     'index-top-level': indexTopLevel,
     'by-feature': byFeature,
     'directory-earned': directoryEarned,
+    'own-directory': ownDirectoryOver(sitePaths.src, [join(sitePaths.root, 'backend')]),
     'component-name': componentName,
     'noun-name': nounName,
     'file-name-case': fileNameCase
