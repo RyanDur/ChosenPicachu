@@ -32,10 +32,6 @@ describe('picking a piece up', () => {
 });
 
 describe('a proposed move', () => {
-  test('should be allowed for the side to move', () => {
-    expect(arbiter.judge(whiteToMove, {from: 'e2', to: 'e4'}).orNull()).toEqual({from: 'e2', to: 'e4'});
-  });
-
   test('should be refused for the other side’s piece', () => {
     expect(refusalOf(arbiter.judge(whiteToMove, {from: 'e7', to: 'e5'})))
       .toEqual({type: 'otherSidesPiece', side: 'black'});

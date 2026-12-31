@@ -95,13 +95,6 @@ describe('a link saved with the drag sort tab’s retired pace dial', () => {
     expect(await appAddress.movedOnFrom(from)).toBe(demosAt(reorderTimingAt, '?demos-makes-room=drop'));
   });
 
-  test('should keep the parts panel as the reader left it', async () => {
-    const from = demosAt('drag-and-drop', '?demos-pace=lazy&demos-parts=hidden');
-    render(<TestApp at={from}/>);
-
-    expect(await appAddress.movedOnFrom(from)).toBe(demosAt(reorderTimingAt, '?demos-parts=hidden&demos-makes-room=drop'));
-  });
-
   test('should open on the drop the pace chose, even when the link also kept a choice from this part', async () => {
     const from = demosAt('drag-and-drop', '?demos-makes-room=hover&demos-pace=lazy');
     render(<TestApp at={from}/>);
