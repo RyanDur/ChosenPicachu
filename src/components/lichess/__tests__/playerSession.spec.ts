@@ -221,7 +221,7 @@ describe('a sign-in that runs out while the page is open', () => {
     expect(told).toEqual([]);
   });
 
-  test('should not be told after the tab has said Lichess no longer takes the one it held', async () => {
+  test('should not be told again after the tab has said Lichess no longer takes the one it held', async () => {
     const browser = freshBrowser();
     await playersAccess.ranOutSinceLastVisit({browser});
     const tab = browser.tab();

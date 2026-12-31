@@ -109,6 +109,32 @@ describe('searching the players someone follows', () => {
     expect(asked).toEqual(['iris']);
   });
 
+  test('should not ask Lichess for the search in the address while the player is on the Games tab', async () => {
+    const asked = lichessSearch.finds({iris_moreau: 1552});
+    opensAs(all, `${Paths.games}?games-friends-search=iris`);
+    await friends.current();
+
+    await friends.opens('Friends');
+
+    expect(await friends.names()).toEqual(['marco_egret', 'Iris_Mori', 'sol_iris']);
+    expect(asked).toEqual([]);
+  });
+
+  test('should not ask Lichess for the search in the address while the list is missing', async () => {
+    const asked = lichessSearch.finds({iris_moreau: 1552});
+    followedPlayers.areRefused(500);
+    opensAs(all, searchedFor('iris'));
+    await signIn.says('Lichess did not answer, so the players you follow are missing here. ' +
+      'Reload the page in a minute to ask again.');
+
+    await friends.opens('Games');
+    followedPlayers.areAt([followedPlayers.someone('marco_egret')]);
+    await friends.opens('Friends');
+
+    expect(await friends.names()).toEqual(['marco_egret']);
+    expect(asked).toEqual([]);
+  });
+
   test('should say nobody matches, with no word of Lichess, for a search Lichess cannot be asked for', async () => {
     opensAs(all);
 
@@ -544,6 +570,20 @@ describe('coming back to a search after leaving the Friends tab', () => {
 });
 
 describe('searching Lichess on a phone', () => {
+  test('should say nothing of the ratings missing from the column a phone leaves off', async () => {
+    const missing = 'Lichess did not answer, so the ratings of the players found may be missing here. ' +
+      'Reload the page in a minute to ask again.';
+    lichessSearch.finds({iris_moreau: 1552});
+    lichessSearch.ratingsAreRefused(500);
+    const {page} = opensAs(all, searchedFor('iris'));
+    await signIn.says(missing);
+
+    page.turnsInto('phone');
+
+    await waitFor(() => expect(signIn.saysIfAny(missing)).toBeNull());
+    expect(await friends.followButton('iris_moreau')).toBeVisible();
+  });
+
   test('should offer the players found, and not ask for ratings it does not show', async () => {
     lichessSearch.finds({iris_moreau: 1552});
     const asked = lichessSearch.ratingsAreAskedFor();
