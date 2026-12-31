@@ -1,9 +1,8 @@
-import {generatePath} from 'react-router';
 import {Maybe, maybe} from '@ryandur/sand';
-import {Paths} from '@navigation';
+import {demoTab, Tabs} from '@pages/Demos/tab';
 import {ChartKind, chartKinds} from '../chartKinds';
 
-const oldPageOf = (slug: string): string => `${generatePath(Paths.chartTutorial, {part: slug})}/`;
+const oldPageOf = (slug: string): string => `${demoTab.address(Tabs.charts)}${slug}/`;
 
 const kindAt = (pathname: string): Maybe<ChartKind> =>
   maybe(chartKinds.all.find(kind => pathname === oldPageOf(kind)));

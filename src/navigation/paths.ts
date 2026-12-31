@@ -3,7 +3,6 @@ export enum Paths {
   demos = '/demos/',
   users = '/users/',
   artGallery = '/gallery/',
-  chartTutorial = '/demos/charts/:part/',
   games = '/games/',
   record = '/record/',
   practice = '/practice/',
