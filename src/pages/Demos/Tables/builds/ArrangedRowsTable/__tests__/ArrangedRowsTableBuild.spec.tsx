@@ -68,6 +68,30 @@ describe('the table part 7 builds', () => {
     expect(aggregations.columns()).toEqual(['lookback', 'buys', 'trades', 'sells', 'volume', 'vwap', 'change']);
   });
 
+  test('should leave the rows as they are for an arrow key pressed on a row being held', async () => {
+    render(<TestApp at={rowAddress}/>);
+    await aggregations.arrived();
+    const mouseButton = aggregations.mouseButtonOnGrip(3);
+    await mouseButton.press();
+
+    await aggregations.moveRowByKey(3, '{ArrowDown}');
+
+    expect(aggregations.lookbacks()).toEqual(tradersRows);
+    await mouseButton.letGo();
+  });
+
+  test('should leave the rows as they are for an arrow key pressed on a row while a column is held', async () => {
+    render(<TestApp at={rowAddress}/>);
+    await aggregations.arrived();
+    const mouseButton = aggregations.mouseButtonOn('trades');
+    await mouseButton.press();
+
+    await aggregations.moveRowByKey(3, '{ArrowDown}');
+
+    expect(aggregations.lookbacks()).toEqual(tradersRows);
+    await mouseButton.letGo();
+  });
+
   test('should give each row a grip and no column a menu or a handle', async () => {
     render(<TestApp at={rowAddress}/>);
 
@@ -131,6 +155,21 @@ describe('the order of the rows, as the address holds it on the part Move a row'
     const mouseButton = aggregations.mouseButtonOnGrip(3);
     await mouseButton.press();
     await mouseButton.letGo();
+
+    await appAddress.back();
+
+    expect(await appAddress.movedOnFrom(addressAfterMove)).toBe(rowAddress);
+  });
+
+  test('should write nothing for an arrow key pressed on a row being held', async () => {
+    render(<TestApp at={rowAddress} cameFrom={tablesAddress}/>);
+    await aggregations.arrived();
+    const mouseButton = aggregations.mouseButtonOnGrip(3);
+    await mouseButton.press();
+    await aggregations.moveRowByKey(3, '{ArrowDown}');
+    await mouseButton.letGo();
+    await aggregations.moveRowByKey(3, '{ArrowUp}');
+    const addressAfterMove = await appAddress.movedOnFrom(rowAddress);
 
     await appAddress.back();
 

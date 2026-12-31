@@ -69,6 +69,7 @@ export const vanillaFrame = {
     await userEvent.pointer({keys: '[MouseLeft>]', target: header(name)});
   },
   mouseButtonOn: (column: string): MouseButton => mouseButton.on(header(column)),
+  mouseButtonOnGrip: (rowNumber: number): MouseButton => mouseButton.on(numberedGrip(rowNumber)),
   pressSortToggle: async (column: string): Promise<void> =>
     mouseButton.on(screen.getByRole('button', {name: `sort ${column}`})).press(),
   pressSortChoice: async (column: string, choice: MenuChoice): Promise<void> =>
