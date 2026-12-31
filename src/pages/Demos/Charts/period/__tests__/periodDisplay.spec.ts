@@ -1,5 +1,4 @@
 import {timeLengths} from '@components/dates';
-import {zonedTime} from '@components/dates/zonedTime';
 import {Period} from '@components/market/candles';
 import {periodDisplay} from '../periodDisplay';
 
@@ -10,7 +9,9 @@ const {millisecondsInHour, millisecondsInMinute} = timeLengths;
 
 const ticksIn = (timeZone: string) => (period: Period, times: readonly number[]): string[] =>
   periodDisplay.ticks[period](times, timeZone)
-    .map(at => `${zonedTime.monthAndDay(at, timeZone)} ${zonedTime.hourAndMinute(at, timeZone)}`);
+    .map(at => new Date(at).toLocaleString('en-US', {
+      timeZone, month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+    }).replace(',', ''));
 
 describe('the hour', () => {
   test('has no ticks in an empty window', () => {

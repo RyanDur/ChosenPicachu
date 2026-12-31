@@ -7,7 +7,6 @@ import {render, waitFor} from '@testing-library/react';
 import {chartDial} from '../../ChartPartSection/ChartDial/__test_support/chartDial';
 import {chartDesk} from '../__test_support/chartDesk';
 import {workspacePart} from '../../workspacePart/__test_support/workspacePart';
-import {zonedTime} from '@components/dates/zonedTime';
 import {standInTradeHistory} from '@__test_support/standInTradeHistory';
 import {blurFocusOnMoves} from '@__test_support/blurFocusOnMoves';
 import {appAddress} from '@__test_support/appAddress';
@@ -648,7 +647,7 @@ describe('live trades', () => {
   test('the chart tells the user its price and time range', async () => {
     const feed = await standInFeed.listens();
     const tenMinutes = 600000;
-    const firstTradedAt = Math.ceil(1700000000000 / tenMinutes) * tenMinutes;
+    const firstTradedAt = Date.parse('2023-11-14T22:20:00Z');
 
     render(<TestApp at={chartPageAt('the-workspace')} feed={feed}/>);
 
@@ -661,7 +660,7 @@ describe('live trades', () => {
     expect(chartDesk.onPriceCard('5 candles · 1m each')).toBeVisible();
     const ticks = chartDesk.priceTicks();
     expect(ticks.map(tick => tick.textContent))
-      .toEqual([0, 1, 2, 3, 4].map(step => zonedTime.hourAndMinute(firstTradedAt + step * tenMinutes, 'UTC')));
+      .toEqual(['22:20', '22:30', '22:40', '22:50', '23:00']);
   });
 
   test('a feed that dies mid-stream tells the user, keeping the last trades', async () => {
