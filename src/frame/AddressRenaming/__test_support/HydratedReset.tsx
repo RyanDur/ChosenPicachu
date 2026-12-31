@@ -1,17 +1,13 @@
-import {FC, useEffect, useState} from 'react';
-import {not} from '@ryandur/sand';
+import {FC, useEffect, useEffectEvent} from 'react';
 import {useHydration} from '@components';
 import {numberParam, useDecodedSearchParams} from '@navigation/searchParams';
 
 export const HydratedReset: FC = () => {
   const {without} = useDecodedSearchParams({'demos-buckets': numberParam});
   const hydrated = useHydration();
-  const [startedAgain, startAgain] = useState(false);
+  const dropsBuckets = useEffectEvent(() => without(['demos-buckets']));
   useEffect(() => {
-    if (hydrated && not(startedAgain)) {
-      startAgain(true);
-      without(['demos-buckets']);
-    }
-  }, [hydrated, startedAgain, without]);
+    if (hydrated) dropsBuckets();
+  }, [hydrated]);
   return null;
 };
