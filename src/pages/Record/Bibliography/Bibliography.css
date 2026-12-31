@@ -1,42 +1,44 @@
-.research-title {
-  margin: 0;
-  display: inline;
-}
+.bibliography {
+  .research-title {
+    margin: 0;
+    display: inline;
+  }
 
-.bibliography .shelves {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-
-  &::details-content {
+  .shelves {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
+
+    &::details-content {
+      display: grid;
+    }
+
+    > .fold-bar + * {
+      margin-top: var(--base-x-2_5);
+    }
+
+    .fold-bar {
+      justify-self: start;
+    }
   }
 
-  > .fold-bar + * {
-    margin-top: var(--base-x-2_5);
+  .shelf {
+    display: grid;
+    gap: var(--base-x-1_5);
   }
 
-  .fold-bar {
-    justify-self: start;
+  .shelf-title {
+    margin: 0;
   }
-}
 
-.shelf {
-  display: grid;
-  gap: var(--base-x-1_5);
-}
+  .works {
+    margin: 0;
+    padding-inline-start: var(--base-x-2_5);
+    display: grid;
+    gap: var(--base);
+  }
 
-.shelf-title {
-  margin: 0;
-}
-
-.works {
-  margin: 0;
-  padding-inline-start: var(--base-x-2_5);
-  display: grid;
-  gap: var(--base);
-}
-
-.provenance {
-  overflow-wrap: anywhere;
-  margin-inline-start: var(--base);
+  .provenance {
+    overflow-wrap: anywhere;
+    margin-inline-start: var(--base);
+  }
 }

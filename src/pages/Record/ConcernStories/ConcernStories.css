@@ -1,22 +1,20 @@
-.record-page {
-  .story {
-    --plate-height: var(--base-x-14);
-    --plate-width: calc(var(--plate-height) * 1.5);
+.concern-story {
+  --plate-height: var(--base-x-14);
+  --plate-width: calc(var(--plate-height) * 1.5);
 
-    display: flow-root;
-    padding-block-start: var(--base-x-3);
+  display: flow-root;
+  padding-block-start: var(--base-x-3);
 
-    > * {
-      margin-block: 0;
-    }
+  > * {
+    margin-block: 0;
+  }
 
-    > :where(:not(.story-plate)) + * {
-      margin-block-start: var(--base-x-1_5);
-    }
+  > :where(:not(.story-plate)) + * {
+    margin-block-start: var(--base-x-1_5);
+  }
 
-    .paragraph {
-      text-wrap: pretty;
-    }
+  .paragraph {
+    text-wrap: pretty;
   }
 
   .story-plate {
