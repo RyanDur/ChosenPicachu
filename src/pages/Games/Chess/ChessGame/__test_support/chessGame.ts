@@ -103,9 +103,6 @@ const saidIfAny = (words: string): HTMLElement | null => screen.queryByText(word
 
 const noMoreRoomSaidIfAny = (): HTMLElement | null => screen.queryByText(/This browser has no more room/, {selector: 'p'});
 
-const reasonIfAny = (): HTMLElement | null =>
-  screen.queryByText(/^(That piece is|The game is over)/, {selector: 'p'});
-
 const pressInTurn = (...names: readonly string[]): Promise<void> =>
   names.reduce((pressed, name) => pressed.then(() => press(name)), Promise.resolve());
 
@@ -119,9 +116,6 @@ const makeRoomToCastle = (): Promise<void> =>
 const bringPositionUpThreeTimes = (): Promise<void> => pressInTurn(
   'g1', 'f3', 'g8', 'f6', 'f3', 'g1', 'f6', 'g8', 'g1', 'f3', 'g8', 'f6', 'f3', 'g1', 'f6', 'g8'
 );
-
-const claimIfAny = (): HTMLElement | null =>
-  screen.queryByText(/^This position has come up three times/, {selector: 'p'});
 
 const saidUnderBoard = async (): Promise<(string | null)[]> => {
   const board = await found();
@@ -137,7 +131,7 @@ const tabBack = (): Promise<void> => userEvent.tab({shift: true});
 
 export const chessGame = {
   found, gameFound, squareNames, turnSaid, whitePlays, givesMateAsBlack, heard, square, holdsFocus, nameOf,
-  nameWhenFirstShown, saidWhenFirstShown, resultSaid, saidIfAny, noMoreRoomSaidIfAny, reasonIfAny, bringPawnToLastRow,
-  makeRoomToCastle, bringPositionUpThreeTimes, claimIfAny, saidUnderBoard, tabInto, focusesHeard, step, stepToEdge,
-  stepHolding, enter, escape, press, pressInTurn, pressAndSlideOff, tabOut, tabBack
+  nameWhenFirstShown, saidWhenFirstShown, resultSaid, saidIfAny, noMoreRoomSaidIfAny, bringPawnToLastRow,
+  makeRoomToCastle, bringPositionUpThreeTimes, saidUnderBoard, tabInto, focusesHeard, step, stepToEdge, stepHolding,
+  enter, escape, press, pressInTurn, pressAndSlideOff, tabOut, tabBack
 };

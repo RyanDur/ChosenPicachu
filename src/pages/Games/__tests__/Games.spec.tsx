@@ -3,6 +3,7 @@ import {TestApp} from '@__test_support/TestApp';
 import {render, waitFor} from '@testing-library/react';
 import {site} from '@pages/__test_support';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
+import {chessNote} from '../Chess/ChessGame/ChessNote/__test_support/chessNote';
 import {chessSides} from '../Chess/ChessGame/ChessSides/__test_support/chessSides';
 import {chessClub} from '../Chess/ChessClub/__test_support/chessClub';
 import {moveList} from '../Chess/ChessGame/MovesCard/MoveList/__test_support/moveList';
@@ -578,7 +579,7 @@ describe('the chess board', () => {
 
     await chessGame.bringPositionUpThreeTimes();
 
-    expect(chessGame.claimIfAny()).toHaveTextContent(
+    expect(chessNote.drawClaimIfAny()).toHaveTextContent(
       'This position has come up three times. Either player can claim a draw from the Game menu.'
     );
     expect(await gameMenu.offers()).toEqual([
@@ -593,7 +594,7 @@ describe('the chess board', () => {
     await gameMenu.choose('Claim a draw');
 
     expect(await chessGame.resultSaid('The same position came up three times, and a draw was claimed.')).toBeVisible();
-    expect(chessGame.claimIfAny()).not.toBeInTheDocument();
+    expect(chessNote.drawClaimIfAny()).not.toBeInTheDocument();
     await chessGame.press('e2');
     expect(await chessGame.nameOf('e2')).toBe('e2, white pawn');
   });
@@ -604,7 +605,7 @@ describe('the chess board', () => {
 
     await chessGame.pressInTurn('e2', 'e4');
 
-    expect(chessGame.claimIfAny()).not.toBeInTheDocument();
+    expect(chessNote.drawClaimIfAny()).not.toBeInTheDocument();
     expect(await gameMenu.offers()).toEqual(['Agree a draw', 'Black resigns', 'Back to the dashboard']);
   });
 
@@ -614,10 +615,10 @@ describe('the chess board', () => {
 
     await chessGame.press('e7');
 
-    expect(chessGame.reasonIfAny()).toHaveTextContent('That piece is Black’s, and it is White’s move.');
-    expect(chessGame.claimIfAny()).not.toBeInTheDocument();
+    expect(chessNote.refusalIfAny()).toHaveTextContent('That piece is Black’s, and it is White’s move.');
+    expect(chessNote.drawClaimIfAny()).not.toBeInTheDocument();
     await chessGame.press('e2');
-    expect(chessGame.claimIfAny()).toBeVisible();
+    expect(chessNote.drawClaimIfAny()).toBeVisible();
   });
 
   test('should let go of a picked piece with Escape', async () => {
@@ -662,7 +663,7 @@ describe('the chess board', () => {
 
     await chessGame.press('e7');
 
-    expect(chessGame.reasonIfAny()).toHaveTextContent('That piece is Black’s, and it is White’s move.');
+    expect(chessNote.refusalIfAny()).toHaveTextContent('That piece is Black’s, and it is White’s move.');
   });
 
   test('should tell a screen reader why a press was turned away', async () => {
@@ -678,7 +679,7 @@ describe('the chess board', () => {
 
     await chessGame.press('e2');
 
-    expect(chessGame.reasonIfAny()).not.toBeInTheDocument();
+    expect(chessNote.refusalIfAny()).not.toBeInTheDocument();
   });
 
   test('should clear the reason with Escape', async () => {
@@ -687,7 +688,7 @@ describe('the chess board', () => {
 
     await chessGame.escape();
 
-    expect(chessGame.reasonIfAny()).not.toBeInTheDocument();
+    expect(chessNote.refusalIfAny()).not.toBeInTheDocument();
   });
 
   test('should say why a press was turned away once the game has ended', async () => {
@@ -696,7 +697,7 @@ describe('the chess board', () => {
 
     await chessGame.press('e2');
 
-    expect(chessGame.reasonIfAny()).toHaveTextContent('The game is over, so no piece can move.');
+    expect(chessNote.refusalIfAny()).toHaveTextContent('The game is over, so no piece can move.');
   });
 
   test('should offer Black’s resigning on Black’s move', async () => {
