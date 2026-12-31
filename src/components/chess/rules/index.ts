@@ -1,7 +1,7 @@
 export {arbiter} from './arbiter';
-export type {BoardEnding, Checkmated, Stalemated} from './arbiter';
 export type {Castle} from './castles';
 export {check} from './check';
+export type {Ending, ToldEnding} from './ending';
 export {material} from './material';
 export {placement} from './placement';
 export type {BoardSquare} from './placement';

@@ -1,9 +1,8 @@
 import {maybe, Maybe, nothing} from '@ryandur/sand';
-import {Ending, ToldEnding} from '../endings';
 import {Position} from '../fen';
 import {Move} from '../move';
 import {Side} from '../pieces';
-import {arbiter, Refusal} from '../rules';
+import {arbiter, Ending, Refusal, ToldEnding} from '../rules';
 import {Square} from '../squares';
 import {playedMoves} from './playedMoves';
 

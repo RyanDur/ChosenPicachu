@@ -1,9 +1,8 @@
 import {not} from '@ryandur/sand';
 import {actions} from '@components/store';
-import {ToldEnding} from '../endings';
 import {Move} from '../move';
 import {pieces, Promoted} from '../pieces';
-import {material, Refusal} from '../rules';
+import {material, Refusal, ToldEnding} from '../rules';
 import {Square} from '../squares';
 import {Game, game, GameRecord} from './game';
 import {playedMoves} from './playedMoves';
