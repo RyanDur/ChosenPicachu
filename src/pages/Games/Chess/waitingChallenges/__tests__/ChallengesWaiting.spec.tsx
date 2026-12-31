@@ -5,6 +5,7 @@ import {environment} from '@transport';
 import {playersAccess, sentChallenges} from '@components/lichess/__test_support';
 import {waitingChallengeList} from '../WaitingChallengeList/__test_support/waitingChallengeList';
 import {waitingChallenge} from '../WaitingChallengeList/WaitingChallenge/__test_support/waitingChallenge';
+import {challengeArrival} from '../__test_support/challengeArrival';
 import {playersTime} from '../../__test_support/playersTime';
 import {signIn} from '../../seat/__test_support/signIn';
 
@@ -145,18 +146,18 @@ describe('hearing that a challenge arrives', () => {
 
     stream.sends(sentChallenges.arriving());
 
-    expect(await waitingChallengeList.arrival('marco_egret challenges you.')).toBeInTheDocument();
+    expect(await challengeArrival.announces('marco_egret challenges you.')).toBeInTheDocument();
   });
 
   test('should be said again when the same player sends another', async () => {
     const {stream} = await opens();
     stream.sends(sentChallenges.arriving());
-    const firstSaid = await waitingChallengeList.arrival('marco_egret challenges you.');
+    const firstSaid = await challengeArrival.announces('marco_egret challenges you.');
 
     stream.sends(sentChallenges.arriving({id: 'bbbbbbbb'}));
 
     expect(await waitingChallengeList.gamesTab('Games, 2 challenges waiting')).toBeVisible();
-    expect(await waitingChallengeList.arrival('marco_egret challenges you.')).not.toBe(firstSaid);
+    expect(await challengeArrival.announces('marco_egret challenges you.')).not.toBe(firstSaid);
   });
 
   test('should not be said of one that was waiting already', async () => {
@@ -165,7 +166,7 @@ describe('hearing that a challenge arrives', () => {
     stream.sends(sentChallenges.waiting());
 
     await waitingChallenge.found();
-    expect(waitingChallengeList.arrivalIfAny('marco_egret challenges you.')).not.toBeInTheDocument();
+    expect(await challengeArrival.saysIfAny('marco_egret challenges you.')).not.toBeInTheDocument();
   });
 });
 
