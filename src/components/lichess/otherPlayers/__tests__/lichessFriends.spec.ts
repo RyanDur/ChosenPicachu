@@ -1,7 +1,7 @@
-import {delay, http, HttpResponse} from 'msw';
-import {asyncSuccess} from '@ryandur/sand';
+import {http, HttpResponse} from 'msw';
 import {heldClock} from '@__test_support/heldClock';
 import {server} from '@__test_support/server';
+import {silentLichess} from '../../__test_support/silentLichess';
 import {FriendList, lichessFriends} from '../lichessFriends';
 import {minuteOfRest, requests} from '../../requestQueue';
 
@@ -71,16 +71,12 @@ describe('the players someone follows on Lichess', () => {
     });
   });
 
-  test('should be given up on when Lichess goes silent', async () => {
-    heldClock.hold();
-    server.use(http.get(following, async () => {
-      await delay('infinite');
-      return new HttpResponse('');
-    }));
+  test('should be given up on after ten seconds without an answer', async () => {
+    const silence = silentLichess.at(following);
+
     const why = listFailure();
 
-    await heldClock.moves(10_000);
-
+    expect(await silence.secondsUntil(why)).toBe(10);
     expect(await why).toBe('silent');
   });
 
@@ -183,20 +179,23 @@ describe('which players are around', () => {
     expect(await around('ana')).toBe('busy');
   });
 
-  test('should be given up on when Lichess goes silent', async () => {
-    heldClock.hold();
-    onTestFinished(() => {
-      vi.useRealTimers();
-    });
-    server.use(http.get(status, async () => {
-      await delay('infinite');
-      return HttpResponse.json([]);
-    }));
+  test('should be given up on after ten seconds without an answer', async () => {
+    const silence = silentLichess.at(status);
+
     const why = around('ana');
 
-    await heldClock.moves(10_000);
-
+    expect(await silence.secondsUntil(why)).toBe(10);
     expect(await why).toBe('silent');
+  });
+
+  test('should not hold up a move once the player leaves', async () => {
+    const silence = silentLichess.at(status);
+    const leaving = new AbortController();
+    const {lichessRequests, ...rest} = asked(leaving);
+
+    lichessFriends.see({lichessRequests, ...rest, names: ['ana']});
+
+    expect(await silence.moveAfterLeaving(lichessRequests, leaving)).toBe('played');
   });
 });
 
@@ -229,19 +228,14 @@ describe('when someone last played a player they follow', () => {
     expect(await lastPlayed()).toBe('unreadable');
   });
 
-  test('should let the next request through once the player leaves', async () => {
-    server.use(http.get(games, async () => {
-      await delay('infinite');
-      return new HttpResponse('');
-    }));
+  test('should not hold up a move once the player leaves', async () => {
+    const silence = silentLichess.at(games);
     const leaving = new AbortController();
     const {lichessRequests, ...rest} = asked(leaving);
+
     lichessFriends.lastPlayedWith({lichessRequests, ...rest, ...withIris});
-    const move = lichessRequests.ask(() => asyncSuccess('played'));
 
-    leaving.abort();
-
-    expect(await move.orNull()).toBe('played');
+    expect(await silence.moveAfterLeaving(lichessRequests, leaving)).toBe('played');
   });
 });
 
@@ -298,5 +292,14 @@ describe('following a player on Lichess', () => {
     isRefused(500);
 
     expect(await follow()).toBe('silent');
+  });
+
+  test('should be given up on after ten seconds without an answer', async () => {
+    const silence = silentLichess.at(follows);
+
+    const why = follow();
+
+    expect(await silence.secondsUntil(why)).toBe(10);
+    expect(await why).toBe('silent');
   });
 });

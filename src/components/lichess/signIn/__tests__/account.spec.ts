@@ -2,6 +2,8 @@ import {delay, http, HttpResponse} from 'msw';
 import {secondsInHour} from 'date-fns/constants';
 import {heldClock} from '@__test_support/heldClock';
 import {server} from '@__test_support/server';
+import {silentLichess} from '../../__test_support/silentLichess';
+import {minuteOfRest, requests} from '../../requestQueue';
 import {account} from '../account';
 
 const lichess = 'https://lichess.test';
@@ -174,6 +176,15 @@ describe('the player’s Lichess account', () => {
   describe('when Lichess never answers', () => {
     afterEach(() => {
       vi.useRealTimers();
+    });
+
+    test('should say after ten seconds that it cannot tell whether the account is a child’s', async () => {
+      const silence = silentLichess.at(`${lichess}/api/account`);
+
+      const answer = account.isChild({lichessRequests: requests(minuteOfRest()), lichess, token: 'lio_madeUp'}).value;
+
+      expect(await silence.secondsUntil(answer)).toBe(10);
+      expect((await answer).either(() => 'known', why => why)).toBe('silent');
     });
 
     const askedInVain = (): string[] => {

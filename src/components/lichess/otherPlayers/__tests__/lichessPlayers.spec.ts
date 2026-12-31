@@ -1,5 +1,6 @@
 import {http, HttpResponse} from 'msw';
 import {server} from '@__test_support/server';
+import {silentLichess} from '../../__test_support/silentLichess';
 import {minuteOfRest, requests} from '../../requestQueue';
 import {lichessPlayers} from '../lichessPlayers';
 
@@ -8,7 +9,8 @@ const search = `${lichess}/api/player/autocomplete`;
 const players = `${lichess}/api/users`;
 const theirPage = `${lichess}/api/user/:name`;
 
-const asked = () => ({lichessRequests: requests(minuteOfRest()), lichess, leaving: new AbortController().signal});
+const asked = (leaving = new AbortController()) =>
+  ({lichessRequests: requests(minuteOfRest()), lichess, leaving: leaving.signal});
 
 const refusesAt = (address: string, status: number): void =>
   server.use(http.all(address, () => new HttpResponse(null, {status})));
@@ -45,6 +47,25 @@ describe('searching Lichess for a player', () => {
 
     expect(await found('iris')).toBe('silent');
   });
+
+  test('should be given up on after ten seconds without an answer', async () => {
+    const silence = silentLichess.at(search);
+
+    const why = found('iris');
+
+    expect(await silence.secondsUntil(why)).toBe(10);
+    expect(await why).toBe('silent');
+  });
+
+  test('should not hold up a move once the player leaves', async () => {
+    const silence = silentLichess.at(search);
+    const leaving = new AbortController();
+    const {lichessRequests, ...rest} = asked(leaving);
+
+    lichessPlayers.find({lichessRequests, ...rest, term: 'iris'});
+
+    expect(await silence.moveAfterLeaving(lichessRequests, leaving)).toBe('played');
+  });
 });
 
 describe('what Lichess can be searched for', () => {
@@ -79,5 +100,24 @@ describe('the rapid ratings of players on Lichess', () => {
     refusesAt(players, 429);
 
     expect(await rated('iris_moreau')).toBe('busy');
+  });
+
+  test('should be given up on after ten seconds without an answer', async () => {
+    const silence = silentLichess.at(players);
+
+    const why = rated('iris_moreau');
+
+    expect(await silence.secondsUntil(why)).toBe(10);
+    expect(await why).toBe('silent');
+  });
+
+  test('should not hold up a move once the player leaves', async () => {
+    const silence = silentLichess.at(players);
+    const leaving = new AbortController();
+    const {lichessRequests, ...rest} = asked(leaving);
+
+    lichessPlayers.rate({lichessRequests, ...rest, names: ['iris_moreau']});
+
+    expect(await silence.moveAfterLeaving(lichessRequests, leaving)).toBe('played');
   });
 });
