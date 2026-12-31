@@ -21,7 +21,7 @@ const reduce = reducers.fromSome<Presences, FriendsChange>({
       [name, maybe<FriendStatus>(now.get(name)).orElse('notKnown')])
   ])}),
   notSeen: (presences, {why}): Presences => ({...presences, failure: some(why)}),
-  tabLeft: (): Presences => atFirst
+  tabClosed: (): Presences => atFirst
 });
 
 export const presences = {atFirst, reduce, yetToSee};

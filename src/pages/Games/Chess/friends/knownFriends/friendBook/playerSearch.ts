@@ -14,7 +14,7 @@ const namesFound = (finding: Maybe<Finding>, search: string): readonly string[] 
 const reduce = reducers.fromSome<Maybe<Finding>, FriendsChange>({
   searchStarted: (): Maybe<Finding> => atFirst,
   searched: (_, {finding}): Maybe<Finding> => some(finding),
-  tabLeft: (): Maybe<Finding> => atFirst
+  tabClosed: (): Maybe<Finding> => atFirst
 });
 
 export const playerSearch = {atFirst, reduce, foundFor, namesFound};

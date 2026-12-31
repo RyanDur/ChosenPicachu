@@ -145,7 +145,7 @@ export const FriendsProvider: FC<PropsWithChildren> = ({children}) => {
     [player, mayAskForList, isShown]
   );
   useEffect(() => mayAsk
-    ? () => dispatch(friendBook.told(friendsChange.tabLeft(), player))
+    ? () => dispatch(friendBook.told(friendsChange.tabClosed(), player))
     : undefined, [player, mayAsk]);
   useEffect(() => has(term) ? stoppableRequest.untilLeaving(asksLichessFor) : undefined, [player, term]);
   useEffect(() => has(namesToSee) ? stoppableRequest.untilLeaving(asksForPresence) : undefined, [player, namesToSee]);
