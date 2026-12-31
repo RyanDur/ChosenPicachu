@@ -10,8 +10,8 @@ import {practiceAddress} from '@pages/Practice';
 import {openingChoices} from '@pages/Gallery';
 import {openingNames} from '@pages/Users';
 import {usePopoverClosing} from '@page/popoverClosing';
+import {useUnknownPage} from '../../useUnknownPage';
 import {siteNav} from './siteNav';
-import {useUnknownPage} from './useUnknownPage';
 import './SideNav.css';
 
 type PathLinkProps = PropsWithChildren<{
