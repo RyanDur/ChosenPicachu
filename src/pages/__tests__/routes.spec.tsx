@@ -593,7 +593,7 @@ describe('the rail says which page the reader is on', () => {
   });
 
   test('should move the mark to the page the reader follows, and keep the reader on it', async () => {
-    site.putsRailOnShow();
+    site.inAWideWindow();
     render(<TestApp at={Paths.home}/>);
     expect(site.railLink('Home')).toHaveAttribute('aria-current', 'page');
 
@@ -605,7 +605,7 @@ describe('the rail says which page the reader is on', () => {
   });
 
   test('should keep the reader on the rail link they follow out of a closed room', async () => {
-    site.putsRailOnShow();
+    site.inAWideWindow();
     const Boom = () => {
       throw new Error('boom');
     };
