@@ -35,7 +35,7 @@ const resizing = (context: ResizableTable, column: string, handle: HTMLElement):
     handle.addEventListener(landing, event =>
       context.store.dispatch(tableActions.handleReleased({column, pointerId: event.pointerId}))));
   handle.addEventListener('keyup', shares.resizeArrowLifted(() => context.store.dispatch(tableActions.arrowLifted({column}))));
-  handle.addEventListener('blur', () => context.store.dispatch(tableActions.handleLeft({column})));
+  handle.addEventListener('blur', () => context.store.dispatch(tableActions.handleBlurred({column})));
   handle.addEventListener('keydown', shares.resizeArrows(delta => {
     awaken(context);
     const neighbor = shares.neighborOf(context.order(), column);

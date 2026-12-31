@@ -23,7 +23,7 @@ export type TableAction =
   | {readonly type: 'drifted'; readonly position: PointerPosition}
   | {readonly type: 'released'}
   | {readonly type: 'arrowLifted'; readonly column: string}
-  | {readonly type: 'handleLeft'; readonly column: string}
+  | {readonly type: 'handleBlurred'; readonly column: string}
   | {readonly type: 'handleReleased'; readonly column: string; readonly pointerId: number}
   | {readonly type: 'dropped'; readonly carry: Carry; readonly from: CellOffset; readonly landing: Landing}
   | {readonly type: 'settled'; readonly carry: Carry}
@@ -50,7 +50,7 @@ const actionTypes: Record<Action['type'], true> = {
   drifted: true,
   released: true,
   arrowLifted: true,
-  handleLeft: true,
+  handleBlurred: true,
   handleReleased: true,
   dropped: true,
   settled: true,
@@ -77,7 +77,7 @@ const lifted = action('lifted');
 const drifted = ({clientX, clientY}: PointerPosition) => action('drifted')({position: {clientX, clientY}});
 const released = action('released');
 const arrowLifted = action('arrowLifted');
-const handleLeft = action('handleLeft');
+const handleBlurred = action('handleBlurred');
 const handleReleased = action('handleReleased');
 const dropped = action('dropped');
 const settled = action('settled');
@@ -101,7 +101,7 @@ export const tableActions = {
   drifted,
   released,
   arrowLifted,
-  handleLeft,
+  handleBlurred,
   handleReleased,
   dropped,
   settled,

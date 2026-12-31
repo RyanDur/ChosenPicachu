@@ -40,7 +40,7 @@ export const NewGameClockProvider: FC<PropsWithChildren> = ({children}) => {
     emptiesTime: () => dispatch(amountsDraft.timeEmptied()),
     typesAddedTime: typed => dispatch(amountsDraft.addedTyped({typed})),
     leavesField: () => {
-      dispatch(amountsDraft.fieldLeft());
+      dispatch(amountsDraft.fieldBlurred());
       writes();
     }
   };

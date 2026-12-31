@@ -7,9 +7,10 @@ type Crossed = {readonly type: 'crossed'; readonly at: number};
 type Stepped = {readonly type: 'stepped'; readonly item: string; readonly step: 1 | -1};
 type Slid = {readonly type: 'slid'; readonly item: string};
 type Gripped = {readonly type: 'gripped'; readonly item: string};
-type LetGo = {readonly type: 'letGo'};
+type GripEnded = {readonly type: 'gripEnded'};
 
-export type DragSortChange = Lifted | PictureTaken | Dropped | Released | Crossed | Stepped | Slid | Gripped | LetGo;
+export type DragSortChange =
+  | Lifted | PictureTaken | Dropped | Released | Crossed | Stepped | Slid | Gripped | GripEnded;
 
 const change = actions.creatorsOf<DragSortChange>();
 
@@ -22,5 +23,5 @@ export const dragSortChange = {
   stepped: change('stepped'),
   slid: change('slid'),
   gripped: change('gripped'),
-  letGo: change('letGo')
+  gripEnded: change('gripEnded')
 };

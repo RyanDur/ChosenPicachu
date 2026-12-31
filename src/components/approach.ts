@@ -8,7 +8,7 @@ type Approach =
 type ApproachChange =
   | {readonly type: 'mouseEntered'}
   | {readonly type: 'focusOrPressArrived'}
-  | {readonly type: 'mouseLeft'}
+  | {readonly type: 'mouseExited'}
   | {readonly type: 'popoverToggled'};
 
 const initial: Approach = {type: 'away'};
@@ -21,11 +21,11 @@ export const approach = {
   reduce: reducers.from<Approach, ApproachChange>({
     mouseEntered: (): Approach => ({type: 'mouseResting'}),
     focusOrPressArrived: (): Approach => ({type: 'focusedOrPressed'}),
-    mouseLeft: (): Approach => initial,
+    mouseExited: (): Approach => initial,
     popoverToggled: (): Approach => initial
   }),
   mouseEntered: change('mouseEntered'),
   focusOrPressArrived: change('focusOrPressArrived'),
-  mouseLeft: change('mouseLeft'),
+  mouseExited: change('mouseExited'),
   popoverToggled: change('popoverToggled')
 };

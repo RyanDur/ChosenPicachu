@@ -24,7 +24,7 @@ type PlayerChallenge = {readonly player?: string; readonly challenge: IncomingCh
 
 export type ChallengeInboxChange =
   | {readonly type: 'told'; readonly player?: string; readonly news: ChallengeStreamNews}
-  | {readonly type: 'playerLeft'; readonly player?: string}
+  | {readonly type: 'playerForgotten'; readonly player?: string}
   | PlayerChallenge & {readonly type: 'asked'; readonly answer: Answer}
   | PlayerChallenge & {readonly type: 'accepted'}
   | PlayerChallenge & {readonly type: 'declined'; readonly reason?: DeclineReason}
@@ -107,7 +107,7 @@ const declinedSaid = (challenge: IncomingChallenge, reason?: DeclineReason): str
 
 const changed = reducers.from<ChallengeInbox, ChallengeInboxChange>({
   told: (inbox, {news}): ChallengeInbox => hears(inbox, news),
-  playerLeft: (): ChallengeInbox => initial(),
+  playerForgotten: (): ChallengeInbox => initial(),
   asked: (inbox, {challenge: {id}, answer}): ChallengeInbox =>
     ({...asks(inbox, {id, answer, standing: 'asking'}), said: ''}),
   accepted: (inbox, {challenge}): ChallengeInbox => opens(inbox, challenge.id),
@@ -149,7 +149,7 @@ export const challengeInbox = {
   about,
   reduce,
   told: change('told'),
-  playerLeft: change('playerLeft'),
+  playerForgotten: change('playerForgotten'),
   asked: change('asked'),
   accepted: change('accepted'),
   declined: change('declined'),

@@ -27,7 +27,7 @@ type AmountsDraft = {
 type AmountsDraftChange =
   | {readonly type: 'timeTyped'; readonly unit: ClockUnit; readonly typed: number; readonly timeShown: number}
   | {readonly type: 'timeEmptied'}
-  | {readonly type: 'fieldLeft'}
+  | {readonly type: 'fieldBlurred'}
   | {readonly type: 'addedTyped'; readonly typed: number}
   | {readonly type: 'addressChanged'; readonly visit: string; readonly shown: ClockChoices; readonly replaced: boolean}
   | {readonly type: 'writeStarted'; readonly sent: Amounts}
@@ -94,7 +94,7 @@ const reduce = reducers.from<AmountsDraft, AmountsDraftChange>({
     unwritten: {...amounts.unwritten, 'games-time': time},
     reachedLimits: {...amounts.reachedLimits, time: noLimits.time}
   })).orElse(amounts),
-  fieldLeft: (amounts): AmountsDraft => ({...amounts, timeBeforeTyping: undefined}),
+  fieldBlurred: (amounts): AmountsDraft => ({...amounts, timeBeforeTyping: undefined}),
   addedTyped: (amounts, {typed}): AmountsDraft => ({
     ...amounts,
     unwritten: {...amounts.unwritten, 'games-added': clockLimits.secondsAddedTaken(typed)},
@@ -111,7 +111,7 @@ const change = actions.creatorsOf<AmountsDraftChange>();
 
 const timeTyped = change('timeTyped');
 const timeEmptied = change('timeEmptied');
-const fieldLeft = change('fieldLeft');
+const fieldBlurred = change('fieldBlurred');
 const addedTyped = change('addedTyped');
 const addressChanged = change('addressChanged');
 const writeStarted = change('writeStarted');
@@ -133,6 +133,6 @@ const limitsSaid = ({reachedLimits: {time, added}}: AmountsDraft): string =>
   [timeSaid(time), addedSaid[added]].filter(said => has(said)).join(' ');
 
 export const amountsDraft = {
-  initial, reduce, timeTyped, timeEmptied, fieldLeft, addedTyped, writeStarted, addressChanged, limitsCleared,
+  initial, reduce, timeTyped, timeEmptied, fieldBlurred, addedTyped, writeStarted, addressChanged, limitsCleared,
   limitsSaid
 };

@@ -8,7 +8,7 @@ export type OnlineGames = {readonly type: 'nobody'} | {readonly player: string} 
   | {readonly type: 'notListed'; readonly why: MissingGamesReason}
 );
 
-export type OnlineGamesChange = {readonly type: 'playerLeft'} | {readonly player: string} & (
+export type OnlineGamesChange = {readonly type: 'playerForgotten'} | {readonly player: string} & (
   | {readonly type: 'asked'}
   | {readonly type: 'listed'; readonly games: GameList; readonly askedAt: number}
   | {readonly type: 'notListed'; readonly why: MissingGamesReason}
@@ -21,7 +21,7 @@ const asking = (player: string): OnlineGames => ({type: 'asking', player});
 const initial = (player?: string): OnlineGames => maybe(player).map(asking).orElse(nobody);
 
 const reduce = reducers.from<OnlineGames, OnlineGamesChange>({
-  playerLeft: (): OnlineGames => nobody,
+  playerForgotten: (): OnlineGames => nobody,
   asked: (_, {player}): OnlineGames => asking(player),
   listed: (_, {player, games, askedAt}): OnlineGames => ({type: 'listed', player, games, askedAt}),
   notListed: (_, {player, why}): OnlineGames => ({type: 'notListed', player, why})
@@ -29,7 +29,7 @@ const reduce = reducers.from<OnlineGames, OnlineGamesChange>({
 
 const change = actions.creatorsOf<OnlineGamesChange>();
 
-const playerLeft = change('playerLeft');
+const playerForgotten = change('playerForgotten');
 const asked = change('asked');
 const listed = change('listed');
 const notListed = change('notListed');
@@ -37,4 +37,4 @@ const notListed = change('notListed');
 const about = (online: OnlineGames, player?: string): OnlineGames =>
   online.type !== 'nobody' && online.player === player ? online : initial(player);
 
-export const onlineGames = {nobody, initial, reduce, playerLeft, asked, listed, notListed, about};
+export const onlineGames = {nobody, initial, reduce, playerForgotten, asked, listed, notListed, about};

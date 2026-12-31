@@ -27,7 +27,7 @@ export const ChallengeInboxProvider: FC<PropsWithChildren> = ({children}) => {
 
   useEffect(() => has(player) ? hears() : undefined, [player]);
 
-  useEffect(() => () => dispatch(challengeInbox.playerLeft({player})), [player]);
+  useEffect(() => () => dispatch(challengeInbox.playerForgotten({player})), [player]);
 
   useEffect(() => {
     if (has(held.opened)) goesToGame(held.opened);

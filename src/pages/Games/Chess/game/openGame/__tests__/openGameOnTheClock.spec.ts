@@ -126,7 +126,7 @@ describe('an open game on the clock', () => {
     const {open, bothMoveOnce, lastKept} = opened();
     bothMoveOnce();
 
-    open.dispatch(openGameChange.pageLeft({at: 7000}));
+    open.dispatch(openGameChange.clockPaused({at: 7000}));
 
     expect(lastKept()).toEqual({moves: 2, timeLeft: {white: 53_000, black: oneMinute}});
   });
@@ -134,7 +134,7 @@ describe('an open game on the clock', () => {
   test('should keep nothing when the page is left before a move', () => {
     const {open, lastKept} = opened();
 
-    open.dispatch(openGameChange.pageLeft({at: 7000}));
+    open.dispatch(openGameChange.clockPaused({at: 7000}));
 
     expect(has(lastKept())).toBe(false);
   });
@@ -165,7 +165,7 @@ describe('an open game on the clock', () => {
     passes(4000);
     open.dispatch(openGameChange.pageHidden({at: 4000}));
 
-    open.dispatch(openGameChange.pageLeft({at: 7000}));
+    open.dispatch(openGameChange.clockPaused({at: 7000}));
 
     expect(lastKept()).toEqual({moves: 2, timeLeft: {white: 53_000, black: oneMinute}});
   });
@@ -181,7 +181,7 @@ describe('an open game on the clock', () => {
   test('should not spend the time the page was away', () => {
     const {open, bothMoveOnce, left} = opened();
     bothMoveOnce();
-    open.dispatch(openGameChange.pageLeft({at: 1000}));
+    open.dispatch(openGameChange.clockPaused({at: 1000}));
 
     open.dispatch(openGameChange.clockResumed({at: 50_000}));
     open.dispatch(openGameChange.timePassed({at: 52_000}));

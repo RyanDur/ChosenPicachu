@@ -152,7 +152,7 @@ export const GallerySettingsPopover: FC<{readonly id: string}> = ({id}) => {
   const [drawn, dispatch] = useReducer(settingsFields.reduce, settingsFields.initial);
   const closing = usePopoverClosing({
     closesPastPhone: true,
-    leavesBehind: () => dispatch(settingsFields.leftBehind())
+    leavesBehind: () => dispatch(settingsFields.sentAway())
   });
   const fillsFromAddress = (event: ToggleEvent<HTMLElement>): void => {
     closing.onBeforeToggle(event);
