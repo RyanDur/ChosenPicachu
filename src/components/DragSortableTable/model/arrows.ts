@@ -31,6 +31,16 @@ const rowSteps: Steps = {ArrowDown: 1, ArrowUp: -1};
 const stepOf = (steps: Steps, event: ArrowKey): Maybe<1 | -1> =>
   modifierKeys.isBrowserShortcut(event) ? nothing() : maybe(steps[event.key]);
 
+const nudgedColumn = (order: readonly string[], held: string, toward: number): {from: number; to: number} => {
+  const from = order.indexOf(held);
+  return {from, to: survey.interior(from + toward, order.length)};
+};
+
+const nudgedRow = (seats: readonly string[], held: string, toward: number): {from: number; to: number} => {
+  const from = seats.indexOf(held);
+  return {from, to: Math.min(Math.max(from + toward, 0), seats.length - 1)};
+};
+
 const column: Arrows['column'] = (held, order, widths, arrange) => event => {
   stepOf(columnSteps, event).map(toward => {
     event.preventDefault();
@@ -38,7 +48,7 @@ const column: Arrows['column'] = (held, order, widths, arrange) => event => {
     if (survey.anchored(columns.indexOf(held), columns.length)) {
       return;
     }
-    const {from, to} = survey.nudgedColumn(columns, held, toward);
+    const {from, to} = nudgedColumn(columns, held, toward);
     if (to !== from) {
       arrange({to, widths: widths()});
     }
@@ -48,7 +58,7 @@ const column: Arrows['column'] = (held, order, widths, arrange) => event => {
 const row: Arrows['row'] = (held, standing, heights, arrange) => event => {
   stepOf(rowSteps, event).map(toward => {
     event.preventDefault();
-    const {from, to} = survey.nudgedRow(standing(), held, toward);
+    const {from, to} = nudgedRow(standing(), held, toward);
     if (to !== from) {
       arrange({to, heights: heights()});
     }
