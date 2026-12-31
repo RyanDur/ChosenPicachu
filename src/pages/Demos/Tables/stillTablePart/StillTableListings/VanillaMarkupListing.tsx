@@ -4,9 +4,9 @@ import {InkedLines} from '@components/samples/InkedLines';
 import {AnnotatedListing, PieceNote, listingHeadings} from '@pages/Demos/tutorial/AnnotatedListing';
 import {ClassGloss} from '@pages/Demos/Accordions';
 import stillHtml from '../../builds/StillTable/vanilla/still-table.html?sample';
-import {tableParts} from '../../partPages';
+import {tablesBook} from '../../partPages';
 
-const livePart = tableParts.overviewOf('the-live-table-and-the-store').ordinal;
+const livePart = tablesBook.ordinalOf('the-live-table-and-the-store');
 const eachMeasureInHtml = '<!-- … one for each measure -->';
 
 export const VanillaMarkupListing: FC = () => <AnnotatedListing heading={listingHeadings.markup}>

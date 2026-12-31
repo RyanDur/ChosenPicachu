@@ -2,7 +2,7 @@ import {FC} from 'react';
 import {carve, lines} from '@components/samples';
 import {InkedLines} from '@components/samples/InkedLines';
 import {PieceNote} from '@pages/Demos/tutorial/AnnotatedListing';
-import {tableTutorials} from '../../partPages';
+import {tablesBook} from '../../partPages';
 import arrangedRowsTableSource from '../../builds/ArrangedRowsTable/ArrangedRowsTable.tsx?sample';
 import keptRowsSource from '../../keptArrangement/useKeptRows.ts?sample';
 
@@ -18,5 +18,5 @@ export const KeptRowsPiece: FC = () => <li className="piece muted-rule-above">
       className="monospaced">Row</code> has its lookback’s key as its React key, so when the order changes React
     moves the rows that are already on the page and makes no new ones. When the table says a row moved, the page
     dispatches the action above to the store that holds the trades. When the move lands, the page writes the new
-    order into the address, as it did for the columns in part {tableTutorials.ordinalOf('column')}.</PieceNote>
+    order into the address, as it did for the columns in part {tablesBook.ordinalOf('column')}.</PieceNote>
 </li>;

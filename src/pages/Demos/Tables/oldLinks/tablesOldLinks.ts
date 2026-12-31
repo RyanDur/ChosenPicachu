@@ -3,8 +3,9 @@ import {empty, Maybe, maybe, nothing, some} from '@ryandur/sand';
 import type {OldLinks} from '../../oldLinks';
 import type {DecodedChoices} from '@navigation/searchParams';
 import {stations} from '../../headings';
+import {demoTab, Tabs} from '../../tab';
 import {RetiredTableChoices, retiredTableChoices} from './retiredTableChoices';
-import {tableTutorials, Tutorial, TablePart, tableParts} from '../partPages';
+import {TablePart, Tutorial, tableParts, tableTutorials, tablesBook} from '../partPages';
 import {retiredStories} from './retiredStories';
 
 const tellers = new Map<string, TablePart>([
@@ -18,12 +19,12 @@ const arrivingAt = (hash: string) => (pathname: string): Path => ({pathname, sea
 type StationPlace = Omit<Path, 'search'>;
 
 const slicesHeading: StationPlace =
-  {pathname: tableParts.addressOf('the-slices'), hash: `#${tableParts.headingIdOf('the-slices')}`};
+  {pathname: tablesBook.addressOf('the-slices'), hash: `#${tablesBook.currentPart('the-slices').headingId}`};
 
 const stationed = new Map<string, StationPlace>([
-  ...tableParts.inOrder.map((part, index): [string, StationPlace] =>
-    [`#${stations.idOf(index + 1)}`, {pathname: tableParts.addressOf(part), hash: ''}]),
-  [`#${stations.idOf(tableParts.count + 1)}`, slicesHeading],
+  ...tableParts.all.map((part): [string, StationPlace] =>
+    [`#${stations.idOf(tablesBook.ordinalOf(part))}`, {pathname: tablesBook.addressOf(part), hash: ''}]),
+  [`#${stations.idOf(tableParts.all.length + 1)}`, slicesHeading],
   ['#features-asked-for', slicesHeading]
 ]);
 
@@ -31,10 +32,10 @@ const pageForNamedTutorial = (asked: RetiredTableChoices, hash: string): Maybe<P
   const kept = stationed.has(hash) ? '' : tableTutorials.fragmentKept(hash);
   return asked.tutorial
     .mBind(name => tableTutorials.called(name, hash, asked.openedStories))
-    .map(tutorial => arrivingAt(kept)(tableTutorials.addressOf(tutorial)));
+    .map(tutorial => arrivingAt(kept)(tablesBook.addressOf(tutorial)));
 };
 
-const pageTelling = (story: string): Maybe<string> => maybe(tellers.get(story)).map(tableParts.addressOf);
+const pageTelling = (story: string): Maybe<string> => maybe(tellers.get(story)).map(tablesBook.addressOf);
 
 const fragmentOf = (story: string): string => `#${retiredStories.titleIdOf(story)}`;
 
@@ -49,7 +50,7 @@ const pageForNamedStory = (asked: RetiredTableChoices, pathname: string, hash: s
     .mBind(first => empty(hash) ? pageTelling(first) : maybe(pathname));
 
 const pathFromTab = (pathname: string, decoded: DecodedChoices, hash: string): Maybe<Path> => {
-  if (pathname !== tableParts.tabAddress) return nothing();
+  if (pathname !== demoTab.address(Tabs.tables)) return nothing();
   const asked = retiredTableChoices.askedIn(decoded);
   return pageForFragment(hash).map(arrivingAt(''))
     .or(() => pageForNamedTutorial(asked, hash))
@@ -59,10 +60,10 @@ const pathFromTab = (pathname: string, decoded: DecodedChoices, hash: string): M
 
 const toItsOwnAddress = (pathname: string, hash: string): Maybe<Path> => {
   const kept = tableTutorials.fragmentKept(hash);
-  const arrived = (tutorial: Tutorial): boolean => pathname === tableTutorials.addressOf(tutorial) && kept === hash;
+  const arrived = (tutorial: Tutorial): boolean => pathname === tablesBook.addressOf(tutorial) && kept === hash;
   return tableTutorials.movedTo(pathname, hash)
     .mBind(tutorial => arrived(tutorial) ? nothing() : some(tutorial))
-    .map(tutorial => arrivingAt(kept)(tableTutorials.addressOf(tutorial)));
+    .map(tutorial => arrivingAt(kept)(tablesBook.addressOf(tutorial)));
 };
 
 const partTopFor = (pathname: string, hash: string): Maybe<Path> =>

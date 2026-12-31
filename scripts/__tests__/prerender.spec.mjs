@@ -1,7 +1,5 @@
 import {Paths} from '@navigation';
 import {demoTab, Tabs} from '@pages/Demos/tab';
-import {chartsBook} from '@pages/Demos/Charts/partPages/chartsBook';
-import {dragSortPartListings} from '@pages/Demos/DragAndDrop/partPages/dragSortPartListings';
 import {practiceAddress} from '@pages/Practice';
 import {concerns} from '@pages/Record/concerns';
 import {not} from '@ryandur/sand';
@@ -25,13 +23,21 @@ describe('the pages drawn into the build', () => {
     `${Paths.demos}z-index/a-modal-with-the-dialog-element/`,
     `${Paths.demos}z-index/why-a-fixed-banner-still-loses/`,
     `${Paths.demos}z-index/lets-build-this-feature/`,
-    ...Object.keys(dragSortPartListings).map(part => `${Paths.demos}drag-and-drop/${part}/`),
+    `${Paths.demos}drag-and-drop/where-it-may-land/`,
+    `${Paths.demos}drag-and-drop/the-order-changes/`,
+    `${Paths.demos}drag-and-drop/making-room/`,
+    `${Paths.demos}drag-and-drop/the-item-left-behind/`,
+    `${Paths.demos}drag-and-drop/sliding-the-neighbors/`,
+    `${Paths.demos}drag-and-drop/the-same-moves-from-the-keyboard/`,
     `${Paths.demos}tables/the-need-and-its-clues/`,
     `${Paths.demos}tables/the-sketch/`,
     `${Paths.demos}tables/the-slices/`,
     `${Paths.demos}tables/the-still-table/`,
     `${Paths.demos}tables/the-live-table-and-the-store/`,
-    ...chartsBook.all.map(chartsBook.address),
+    `${Paths.demos}charts/open-a-socket/`,
+    `${Paths.demos}charts/join-the-past/`,
+    `${Paths.demos}charts/group-trades-into-buckets/`,
+    `${Paths.demos}charts/the-workspace/`,
     `${Paths.demos}charts/draw-the-chart/`,
     `${Paths.demos}charts/price/`,
     `${Paths.demos}charts/candles/`,

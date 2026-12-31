@@ -7,17 +7,17 @@ import {chartsBook} from '@pages/Demos/Charts/partPages';
 import dragSortableSource from '../../frame/vanilla/dragSortable.ts?sample';
 import carrySource from '../../frame/vanilla/tableMoves/carry.ts?sample';
 import columnMovesSource from '../../frame/vanilla/tableMoves/columnMoves.ts?sample';
-import {tableTutorials} from '../../partPages';
+import {tablesBook} from '../../partPages';
 
 export const ColumnCarryPieces: FC = () => <>
   <li className="piece muted-rule-above">
     <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.elided(carve.unit(carrySource, 'const move = ('),
-      'row: ({held, survey: surveyed})', '}));', `// … the rows, from part ${tableTutorials.ordinalOf('row')}`)}/></code></pre>
+      'row: ({held, survey: surveyed})', '}));', `// … the rows, from part ${tablesBook.ordinalOf('row')}`)}/></code></pre>
     <PieceNote when="Runs on every move of the pointer while a header is held.">Each move of the held
       pointer. It records how far the pointer has drifted, then asks <code
       className="monospaced">survey.columnUnder</code> which column is under it. When a neighbor gives way, <code
       className="monospaced">columnMoves.beside</code> below moves the column. <DemoLink
-      to={chartsBook.address(chartsBook.workspacePart)}><code
+      to={chartsBook.addressOf('the-workspace')}><code
         className="monospaced">unions.caseOf</code></DemoLink> reads the drag’s <code
       className="monospaced">type</code> and runs the case named for it, a column or a row.</PieceNote>
   </li>
@@ -27,14 +27,14 @@ export const ColumnCarryPieces: FC = () => <>
       ...carve.unit(columnMovesSource, 'const walkTo = ('), lines.blank,
       ...carve.unit(columnMovesSource, 'const beside = ('), lines.blank,
       ...carve.elided(carve.unit(carrySource, 'const tellLanding = ('), 'row: (carried)', '});',
-        `// … the rows, from part ${tableTutorials.ordinalOf('row')}`), lines.blank,
+        `// … the rows, from part ${tablesBook.ordinalOf('row')}`), lines.blank,
       ...carve.unit(carrySource, 'const drop = (')
     ]}/></code></pre>
     <PieceNote when={'The store is built once, when the frame loads. The rest runs each time a column changes '
       + 'places, and once more when the pointer is let go.'}>When a neighbor gives
       way. <code className="monospaced">beside</code> records the
       crossing in the table’s own store, made as <code className="monospaced">hand</code>, which moves the order in
-      hand. That store holds only what the trader does to the table, and part {tableTutorials.ordinalOf('resize')} shows
+      hand. That store holds only what the trader does to the table, and part {tablesBook.ordinalOf('resize')} shows
       its reducer. The trades, and the order the page shows, stay in the page’s store. The table then sends a <code
         className="monospaced">column-moved</code> event with the column’s name and its new place.
       The table’s store also works out which columns were passed and how far each one slides. The script writes that

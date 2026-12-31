@@ -12,8 +12,8 @@ import {useChosenChart} from '../../chosenChart';
 import {tradeBuckets} from './tradeBuckets';
 import {BucketsListing} from './BucketsListing';
 
-const drawingPart = chartsBook.drawingPart;
-const pastPart = chartsBook.tradeHistoryPart;
+const drawingPart = 'draw-the-chart';
+const pastPart = 'join-the-past';
 
 const FeedDrawingsProvider: FC<PropsWithChildren> = ({children}) => {
   const [{arrived}] = useFeed();
@@ -40,7 +40,7 @@ export const LiveBuckets: FC = () => {
       by rounding its time down to the start of the bucket. The first trade in a bucket opens the candle. Each later
       one raises its high or lowers its low if it has to, becomes its close, and adds to its volume.</p>
     <p className="paragraph"><DemoLink
-      to={chartsBook.address(drawingPart)}>Part {chartsBook.ordinalOf(drawingPart)}</DemoLink> worked out these
+      to={chartsBook.addressOf(drawingPart)}>Part {chartsBook.ordinalOf(drawingPart)}</DemoLink> worked out these
       numbers from buckets we made up, again each time we added one. Now the script works them out from live trades,
       on every trade, and writes them onto the shapes. The CSS still holds the transitions, so each bar, candle and
       wedge, and the line’s dot, slides to its new place by itself. The line itself is redrawn at once.</p>
@@ -63,7 +63,7 @@ export const LiveBuckets: FC = () => {
     })}</ResultLine>
     <ResultNote label="In this drawing:">the trades are made up, and one arrives every second or two while the
       connection is open. The built page draws from Coinbase. The minutes fetched in <DemoLink
-      to={chartsBook.address(pastPart)}>part {chartsBook.ordinalOf(pastPart)}</DemoLink> carry a volume but no
+      to={chartsBook.addressOf(pastPart)}>part {chartsBook.ordinalOf(pastPart)}</DemoLink> carry a volume but no
       sides, so pressure and the pie count only the live trades.</ResultNote>
   </section>;
 };

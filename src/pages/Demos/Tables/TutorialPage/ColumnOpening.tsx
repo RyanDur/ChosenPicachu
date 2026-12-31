@@ -2,7 +2,7 @@ import {FC} from 'react';
 import {Tabs} from '@pages/Demos/tab';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {TabLink} from '@pages/Demos/TabLink';
-import {tableParts} from '../partPages';
+import {tablesBook} from '../partPages';
 import {DeadZoneFigure} from './DeadZoneFigure';
 
 export const ColumnOpening: FC = () => <>
@@ -10,7 +10,7 @@ export const ColumnOpening: FC = () => <>
     arriving. If the order of the columns lived only in the table’s cells, the next set of numbers could write a column
     back where it was.</p>
   <p className="paragraph">So the order goes where the trades went
-    in <DemoLink to={tableParts.addressOf('the-live-table-and-the-store')}>part {tableParts.overviewOf('the-live-table-and-the-store').ordinal}</DemoLink>: into the store. The store
+    in <DemoLink to={tablesBook.addressOf('the-live-table-and-the-store')}>part {tablesBook.ordinalOf('the-live-table-and-the-store')}</DemoLink>: into the store. The store
     holds the arrangement, which is the list of the columns in the trader’s order, apart from the trades. A drag never
     touches the data. It dispatches one action, “a column moved”, and the table asks the store for its columns
     again.</p>

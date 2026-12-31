@@ -11,7 +11,7 @@ import {periodListingHeadingId} from './periodListingHeadingId';
 export const PeriodListing: FC = () => <section aria-labelledby={periodListingHeadingId} className="exhibit-telling">
   <h3 id={periodListingHeadingId} className="sub-title bold">Each period asks for its own candle size</h3>
   <p className="paragraph">A trader watching the last few minutes and one reading the whole week are asking different
-    questions. The trader <DemoLink to={chartsBook.address(chartsBook.workspacePart)}>picks the period</DemoLink>, and
+    questions. The trader <DemoLink to={chartsBook.addressOf('the-workspace')}>picks the period</DemoLink>, and
     everything on the chart follows it.</p>
   <AnnotatedListing heading={listingHeadings.script}>
     <li className="piece muted-rule-above">

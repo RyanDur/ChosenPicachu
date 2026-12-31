@@ -1,8 +1,8 @@
 import {FC} from 'react';
 import {useControls} from '../../readerSettings/useControls';
-import {tableTutorials} from '../partPages';
+import {tablesBook} from '../partPages';
 
-const widenedInPart = tableTutorials.ordinalOf('resize');
+const widenedInPart = tablesBook.ordinalOf('resize');
 
 export const ColumnWidthsNote: FC = () => {
   const {widths} = useControls();

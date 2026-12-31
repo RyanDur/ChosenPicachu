@@ -12,7 +12,7 @@ import {chartsBook} from '@pages/Demos/Charts/partPages';
 import {PartLink} from '../partLinks';
 import '../../Passages.css';
 
-const workspaceAddress = chartsBook.address(chartsBook.workspacePart);
+const workspaceAddress = chartsBook.addressOf('the-workspace');
 
 export const TopLayerPart: FC = () => <>
   <TopLayerExhibit/>

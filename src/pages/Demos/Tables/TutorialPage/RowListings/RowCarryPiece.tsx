@@ -2,7 +2,7 @@ import {FC} from 'react';
 import {carve, lines} from '@components/samples';
 import {InkedLines} from '@components/samples/InkedLines';
 import {PieceNote} from '@pages/Demos/tutorial/AnnotatedListing';
-import {tableTutorials} from '../../partPages';
+import {tablesBook} from '../../partPages';
 import bootSource from '../../builds/ArrangedRowsTable/vanilla/boot.ts?sample';
 import carrySource from '../../frame/vanilla/tableMoves/carry.ts?sample';
 import rowMovesSource from '../../frame/vanilla/tableMoves/rowMoves.ts?sample';
@@ -10,10 +10,10 @@ import rowMovesSource from '../../frame/vanilla/tableMoves/rowMoves.ts?sample';
 export const RowCarryPiece: FC = () => <li className="piece muted-rule-above">
   <pre className="snippet listing"><code><InkedLines label="TS" lines={[
     ...carve.elided(carve.unit(carrySource, 'const move = ('), 'column: ({held, survey: surveyed})',
-      'row: (', `// … the columns, from part ${tableTutorials.ordinalOf('column')}`), lines.blank,
+      'row: (', `// … the columns, from part ${tablesBook.ordinalOf('column')}`), lines.blank,
     ...carve.unit(rowMovesSource, 'const beside = ('), lines.blank,
     ...carve.elided(carve.unit(carrySource, 'const tellLanding = ('), 'column: (carried)', 'row: (carried)',
-      `// … the columns, from part ${tableTutorials.ordinalOf('column')}`), lines.blank,
+      `// … the columns, from part ${tablesBook.ordinalOf('column')}`), lines.blank,
     ...carve.unit(bootSource, "table.addEventListener('row-moved'")
   ]}/></code></pre>
   <PieceNote when={'move runs on every move of the pointer while a grip is held, and beside each time a ' +

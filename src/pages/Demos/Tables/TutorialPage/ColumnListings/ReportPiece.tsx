@@ -9,7 +9,7 @@ import {chartsBook} from '@pages/Demos/Charts/partPages';
 import reportSource from '@components/DragSortableTable/model/report.ts?sample';
 
 const reportRead: Record<World, ReactNode> = {
-  react: <><DemoLink to={chartsBook.address(chartsBook.workspacePart)}><code
+  react: <><DemoLink to={chartsBook.addressOf('the-workspace')}><code
     className="monospaced">unions.caseOf</code></DemoLink> reads the report’s <code
     className="monospaced">type</code> and runs the case named for it.</>,
   vanilla: <><code className="monospaced">unions.caseOf</code> reads the report’s <code

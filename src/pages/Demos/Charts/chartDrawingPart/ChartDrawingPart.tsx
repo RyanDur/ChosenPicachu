@@ -7,7 +7,7 @@ import {WorkingCode} from '../../tutorial';
 import {AnnotatedListing, listingHeadings, PieceNote} from '../../tutorial/AnnotatedListing';
 import {InkedLines} from '@components/samples/InkedLines';
 import {Exhibit, ResultNote} from '../../Exhibit';
-import {chartsBook, chartsBookPlace} from '../partPages';
+import {chartsBook} from '../partPages';
 import {useChosenChart} from '../chosenChart';
 import {ChartPartSection} from '../ChartPartSection';
 import {LineDrawing, handDrawnLine, PrintedPoint, ChartDrawingsContext} from './drawings';
@@ -229,7 +229,7 @@ const LineDrawingSection: FC = () => {
   </section>;
 };
 
-const keyboardReorderAddress = dragSortBook.keyboardReorderPart.address;
+const keyboardReorderAddress = dragSortBook.addressOf('the-same-moves-from-the-keyboard');
 
 const HandDrawingsProvider: FC<PropsWithChildren> = ({children}) => {
   const {line, candles, pressure, pie} = useBuckets();
@@ -255,7 +255,7 @@ const DrawnChartSection: FC<PropsWithChildren> = ({children}) => {
 
 export const ChartDrawingPart: FC = () => {
   const chosenChart = useChosenChart();
-  const part = chartsBookPlace.partOf(chartsBook.drawingPart);
+  const part = chartsBook.currentPart('draw-the-chart');
   return <CurrentPartContext value={part}><ChartPartSection>
     <header className="tab-introduction">
       <p className="paragraph">A chart is a drawing made from numbers. The browser has an element for

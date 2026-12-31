@@ -5,7 +5,7 @@ import {TabLink} from '@pages/Demos/TabLink';
 import {Tabs} from '@pages/Demos/tab';
 import {PartTermLink} from '@pages/Demos/ZIndex/partLinks';
 import {Exhibit} from '@pages/Demos/Exhibit';
-import {chartsBook, chartsBookPlace} from '../partPages';
+import {chartsBook} from '../partPages';
 import {ChartDesk} from '../ChartDesk';
 import {DeskReportProvider} from '../deskReport';
 import {DeskVerdict} from './DeskVerdict';
@@ -27,17 +27,17 @@ import './WorkspacePart.css';
 import {dragSortBook} from '@pages/Demos/DragAndDrop/partPages';
 import {DemoLink} from '@pages/Demos/DemoLink';
 
-const keyboardReorderAddress = dragSortBook.keyboardReorderPart.address;
+const keyboardReorderAddress = dragSortBook.addressOf('the-same-moves-from-the-keyboard');
 
-const bucketsPart = chartsBook.tradeBucketsPart;
+const bucketsPart = 'group-trades-into-buckets';
 
-const pastPart = chartsBook.tradeHistoryPart;
+const pastPart = 'join-the-past';
 
 export const WorkspacePart: FC = () => {
   const deskLink = useDeskLink().whole;
-  return <CurrentPartContext value={chartsBookPlace.partOf(chartsBook.workspacePart)}><PartSection>
+  return <CurrentPartContext value={chartsBook.currentPart('the-workspace')}><PartSection>
     <PartBody>
-      <PartOpening><p className="paragraph">{chartsBook.overviews[chartsBook.workspacePart].says}</p></PartOpening>
+      <PartOpening><p className="paragraph">{chartsBook.saysOf('the-workspace')}</p></PartOpening>
       <section className="part-demo">
         <Exhibit name={deskExhibitWords.name}>
           <p className="paragraph">Each chart answers one question about the same trades. The price line shows where the
@@ -49,9 +49,9 @@ export const WorkspacePart: FC = () => {
             The pressure and the pie draw from the live trades alone. No chart keeps numbers of its own; each works
             them out every time it draws. The price line and the candles group trades with the
             same <code className="monospaced">bucketTrades</code>, from <DemoLink
-            to={chartsBook.address(bucketsPart)}>part {chartsBook.ordinalOf(bucketsPart)}</DemoLink>, and join the
+            to={chartsBook.addressOf(bucketsPart)}>part {chartsBook.ordinalOf(bucketsPart)}</DemoLink>, and join the
             fetched past to the live trades with the same <code className="monospaced">mergeLive</code>, from <DemoLink
-            to={chartsBook.address(pastPart)}>part {chartsBook.ordinalOf(pastPart)}</DemoLink>. Set to the same
+            to={chartsBook.addressOf(pastPart)}>part {chartsBook.ordinalOf(pastPart)}</DemoLink>. Set to the same
             period, they draw from the same candles, so they can’t disagree.</p>
           <p className="paragraph">We build it from parts the earlier tabs have already built, so this part does not go
             through them again. The + button opens a menu, and we built one in

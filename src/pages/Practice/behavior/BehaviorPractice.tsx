@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {repository} from '@navigation';
 import {MomentLink} from '@pages/Record';
-import {tableTutorials} from '@pages/Demos/Tables/partPages';
+import {tablesBook} from '@pages/Demos/Tables/partPages';
 import {
   BuildsCarve,
   CarryCarve,
@@ -178,7 +178,7 @@ export const BehaviorPractice: FC = () =>
       path that state changes come in. Change the framework, or remove it, and only the shell changes.
       The <MomentLink to="frameworks">2010 moment</MomentLink> names four frameworks in six years; the core should
       outlast them.</p>
-    <p className="paragraph">The <CarriedLink className="signpost" to={tableTutorials.addressOf('resize')}>tables
+    <p className="paragraph">The <CarriedLink className="signpost" to={tablesBook.addressOf('resize')}>tables
       demo</CarriedLink> shows the split. Its React build and its plain-script build take the same table store, so the
       same reducer answers both:</p>
     <BuildsCarve/>

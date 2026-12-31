@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {tableParts} from '@pages/Demos/Tables/partPages';
+import {tablesBook} from '@pages/Demos/Tables/partPages';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {carve, lines} from '@components/samples';
 import {InkedLines} from '@components/samples/InkedLines';
@@ -11,7 +11,7 @@ import {pieceTimings} from '../pieceTimings';
 import {heldTradesHeadingId} from './heldTradesHeadingId';
 import {capText} from '@components/market';
 
-const liveTableAt = tableParts.addressOf('the-live-table-and-the-store');
+const liveTableAt = tablesBook.addressOf('the-live-table-and-the-store');
 
 export const HeldTrades: FC = () => <section aria-labelledby={heldTradesHeadingId} className="exhibit-telling">
   <h3 id={heldTradesHeadingId} className="sub-title bold">Hold the trades, and hand them to the store in batches</h3>

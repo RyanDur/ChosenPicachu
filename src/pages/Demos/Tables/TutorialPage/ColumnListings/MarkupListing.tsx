@@ -2,7 +2,7 @@ import {FC} from 'react';
 import {carve, Line, lines} from '@components/samples';
 import {InkedLines} from '@components/samples/InkedLines';
 import {AnnotatedListing, PieceNote, listingHeadings} from '@pages/Demos/tutorial/AnnotatedListing';
-import {tableParts} from '../../partPages';
+import {tablesBook} from '../../partPages';
 import frameHtml from '../../builds/ArrangedColumnsTable/vanilla/arranged-columns-table.html?sample';
 
 const oneLevelIn = (nested: readonly Line[]): Line[] => nested.map(line => ({...line, text: `    ${line.text}`}));
@@ -23,8 +23,8 @@ export const MarkupListing: FC = () => <AnnotatedListing heading={listingHeading
       ]),
       lines.plain('</section>')
     ]}/></code></pre>
-    <PieceNote when="Never changes.">What this story adds to the HTML of part {tableParts.overviewOf('the-still-table')
-      .ordinal}. The table gets <code className="monospaced">sortable</code>, and <code
+    <PieceNote when="Never changes.">What this story adds to the HTML of part {tablesBook.ordinalOf('the-still-table')}.
+      The table gets <code className="monospaced">sortable</code>, and <code
       className="monospaced">data-drag-sortable</code>, which tells the script this table’s columns move. <code
       className="monospaced">hide</code> says the carried column leaves nothing behind in its place, and <code
       className="monospaced">animated</code> says its neighbors slide. Each header gets <code

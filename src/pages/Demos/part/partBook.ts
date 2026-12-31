@@ -1,5 +1,5 @@
 import {Maybe, maybe} from '@ryandur/sand';
-import {Place, placeAddress} from '@navigation/searchParams';
+import {placeAddress} from '@navigation/searchParams';
 import type {Language, PartsEntry, PartsIndex} from '../PartsLayout';
 import {demoTab, Tabs} from '../tab';
 import type {CurrentPart} from './currentPartContext';
@@ -20,7 +20,8 @@ type BookContents<Part extends string> = {
 export type PartBook<Part extends string> = {
   readonly nameOf: (part: Part) => string;
   readonly ordinalOf: (part: Part) => number;
-  readonly placeOf: (part: Part) => Place;
+  readonly addressOf: (part: Part) => string;
+  readonly saysOf: (part: Part) => string;
   readonly currentPart: (part: Part) => CurrentPart;
   readonly index: PartsIndex;
 };
@@ -34,21 +35,19 @@ const of = <Part extends string>({tab, parts, entryOf}: BookContents<Part>): Par
 
   const nameOf = (part: Part): string => parts[part].name;
   const ordinalOf = (part: Part): number => inOrder.indexOf(part) + 1;
-  const placeOf = (part: Part): Place => {
-    const {to, heading} = entryOf(part);
-    return {to, heading};
-  };
+  const addressOf = (part: Part): string => placeAddress.of(entryOf(part));
   const neighborOf = (part: Part, step: number): Maybe<Neighbor> =>
     maybe(inOrder[inOrder.indexOf(part) + step]).map((beside): Neighbor => ({
       type: 'part',
       title: `${ordinalOf(beside)}. ${nameOf(beside)}`,
-      address: placeAddress.of(placeOf(beside))
+      address: addressOf(beside)
     }));
 
   return {
     nameOf,
     ordinalOf,
-    placeOf,
+    addressOf,
+    saysOf: part => entryOf(part).says,
     currentPart: part => ({
       heading: nameOf(part),
       headingId: `${part}-heading`,

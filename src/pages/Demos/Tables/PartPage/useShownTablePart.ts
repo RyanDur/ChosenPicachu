@@ -1,3 +1,5 @@
-import {TablePart, tableParts, useShownPart} from '../partPages';
+import {TablePart, tableParts, tablesBook, useShownPart} from '../partPages';
 
-export const useShownTablePart = (): TablePart => useShownPart().orElse(tableParts.inOrder[0]);
+const [firstPart] = [...tableParts.all].sort((one, other) => tablesBook.ordinalOf(one) - tablesBook.ordinalOf(other));
+
+export const useShownTablePart = (): TablePart => useShownPart().orElse(firstPart);

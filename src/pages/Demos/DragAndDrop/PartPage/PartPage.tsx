@@ -4,21 +4,13 @@ import {PartFoot} from '@pages/Demos/part/PartFoot';
 import {dragSortBook} from '../partPages';
 import {useShownPart} from './useShownPart';
 
-export const PartPage: FC<PropsWithChildren> = ({children}) => useShownPart().whenShown(page => {
-  const part = dragSortBook.pages[page];
-  return <CurrentPartContext value={{
-    heading: part.name,
-    headingId: `${page}-heading`,
-    place: dragSortBook.placeOf(part),
-    previous: dragSortBook.previousOf(part),
-    next: dragSortBook.nextOf(part)
-  }}>
+export const PartPage: FC<PropsWithChildren> = ({children}) => useShownPart().whenShown(page =>
+  <CurrentPartContext value={dragSortBook.currentPart(page)}>
     <PartSection>
       <PartBody>
-        <PartOpening><p className="paragraph">{part.says}</p></PartOpening>
+        <PartOpening><p className="paragraph">{dragSortBook.saysOf(page)}</p></PartOpening>
         <section className="part-demo">{children}</section>
         <PartFoot/>
       </PartBody>
     </PartSection>
-  </CurrentPartContext>;
-});
+  </CurrentPartContext>);

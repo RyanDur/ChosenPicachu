@@ -1,23 +1,25 @@
-import {Maybe, maybe} from '@ryandur/sand';
-import {PartPlace, TablePart, tableParts} from './tableParts';
+import {partBook} from '@pages/Demos/part/partBook';
+import {designHeading, storiesHeading} from '@pages/Demos/headings';
+import {Tabs} from '@pages/Demos/tab';
+import {TablePart, tableParts} from './tableParts';
 import {Tutorial, tableTutorials} from './tableTutorials';
 
 export type BookPart = TablePart | Tutorial;
 
-type PlacedPart = {part: BookPart; place: PartPlace};
+const groups = {askedFor: 'What the trader asked for', built: 'Build it, one story to a part'} as const;
 
-const inOrder: readonly PlacedPart[] = [
-  ...tableParts.inOrder.map(part => ({part, place: tableParts.placeOf(part)})),
-  ...tableTutorials.all().map(tutorial => ({part: tutorial, place: tableTutorials.placeOf(tutorial)}))
-];
-
-const places: PartPlace[] = inOrder.map(({place}) => place);
-
-const besides = (part: BookPart, step: number): Maybe<PartPlace> =>
-  maybe(places[inOrder.findIndex(placed => placed.part === part) + step]);
-
-export const tablesBook = {
-  partCount: places.length,
-  previousOf: (part: BookPart): Maybe<PartPlace> => besides(part, -1),
-  nextOf: (part: BookPart): Maybe<PartPlace> => besides(part, 1)
-};
+export const tablesBook = partBook.of<BookPart>({
+  tab: Tabs.tables,
+  parts: {
+    'the-need-and-its-clues': {name: 'Start with the need', group: groups.askedFor},
+    'the-sketch': {name: designHeading.title, group: groups.askedFor},
+    'the-slices': {name: storiesHeading.title, group: groups.askedFor},
+    'the-still-table': {name: 'Read the market in a table', group: groups.built},
+    'the-live-table-and-the-store': {name: 'Watch the market live', group: groups.built},
+    column: {name: 'Move a column', group: groups.built},
+    row: {name: 'Move a row', group: groups.built},
+    menu: {name: 'Order the rows by a measure', group: groups.built},
+    resize: {name: 'Widen a column', group: groups.built}
+  },
+  entryOf: part => tableParts.has(part) ? tableParts.entryOf(part) : tableTutorials.entryOf(part)
+});

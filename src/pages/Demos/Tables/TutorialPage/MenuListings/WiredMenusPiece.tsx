@@ -2,7 +2,7 @@ import {FC} from 'react';
 import {carve, lines} from '@components/samples';
 import {InkedLines} from '@components/samples/InkedLines';
 import {PieceNote} from '@pages/Demos/tutorial/AnnotatedListing';
-import {tableTutorials} from '../../partPages';
+import {tablesBook} from '../../partPages';
 import frameMenusSource from '../../frame/vanilla/tableBehavior/sortMenus.ts?sample';
 
 export const WiredMenusPiece: FC = () => <li className="piece muted-rule-above">
@@ -17,7 +17,7 @@ export const WiredMenusPiece: FC = () => <li className="piece muted-rule-above">
     each of its three buttons a click listener. <code className="monospaced">choosing</code> reads the button’s
     value, turns it into a choice, and <code className="monospaced">choose</code> sends <code
       className="monospaced">sorted</code> from the table element, a custom event like
-    part {tableTutorials.ordinalOf('row')}’s <code
+    part {tablesBook.ordinalOf('row')}’s <code
       className="monospaced">row-moved</code>, then records the choice in the table’s own store for the report. The
     header is also what the trader drags, so <code className="monospaced">keepsColumnStill</code> stops <code
       className="monospaced">pointerdown</code> on the menu and its button from reaching it. The menu needs no
