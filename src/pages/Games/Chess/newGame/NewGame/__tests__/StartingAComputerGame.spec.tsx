@@ -2,6 +2,7 @@ import {waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
 import {FreshBrowser} from '@__test_support/freshBrowser';
 import {followedPlayers} from '@components/lichess/__test_support';
+import {banners} from '@banners/Banners/__test_support/banners';
 import {newGame} from '../__test_support/newGame';
 import {chessBoard} from '../../../ChessGame/ChessBoard/__test_support/chessBoard';
 import {gameMenu} from '../../../gameMenu/GameMenu/__test_support/gameMenu';
@@ -291,7 +292,7 @@ describe('starting a game against the computer', () => {
 
     await newGame.starts();
 
-    expect(await signIn.says('Your Lichess sign-in has ended. Sign in again.')).toBeVisible();
+    expect(await banners.says('Your Lichess sign-in has ended. Sign in again.')).toBeVisible();
     expect(await newGame.signInToPlay()).toHaveFocus();
   });
 

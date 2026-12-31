@@ -6,6 +6,7 @@ import {appAddress} from '@__test_support/appAddress';
 import {FreshBrowser} from '@__test_support/freshBrowser';
 import type {PageTime} from '@page/pageTime';
 import {lichessGame, listedGames} from '@components/lichess/__test_support';
+import {banners} from '@banners/Banners/__test_support/banners';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
 import {chessDashboard} from '../Chess/ChessClub/ChessDashboard/__test_support/chessDashboard';
 import {newGame} from '../Chess/newGame/NewGame/__test_support/newGame';
@@ -488,7 +489,7 @@ describe('a player’s games on Lichess', () => {
 
     opensDashboard();
 
-    expect(await signIn.says('Your Lichess sign-in has ended. Sign in again.')).toBeVisible();
+    expect(await banners.says('Your Lichess sign-in has ended. Sign in again.')).toBeVisible();
     expect(await signIn.opener()).toBeVisible();
   });
 });

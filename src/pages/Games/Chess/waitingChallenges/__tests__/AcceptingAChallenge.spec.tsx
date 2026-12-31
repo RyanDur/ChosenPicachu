@@ -3,6 +3,7 @@ import {Paths} from '@navigation';
 import {tabKey} from '@__test_support/tabKey';
 import {environment} from '@transport';
 import {lichessGame, sentChallenges} from '@components/lichess/__test_support';
+import {banners} from '@banners/Banners/__test_support/banners';
 import {waitingChallengeList} from '../WaitingChallengeList/__test_support/waitingChallengeList';
 import {gameMenu} from '../../gameMenu/GameMenu/__test_support/gameMenu';
 import {chessDashboard} from '../../ChessClub/ChessDashboard/__test_support/chessDashboard';
@@ -163,7 +164,7 @@ describe('accepting a challenge', () => {
 
     await accepting.refuses(401);
 
-    expect(await signIn.says('Your Lichess sign-in has ended. Sign in again.')).toBeVisible();
+    expect(await banners.says('Your Lichess sign-in has ended. Sign in again.')).toBeVisible();
     expect(waitingChallengeList.areNone()).toBe(true);
   });
 });

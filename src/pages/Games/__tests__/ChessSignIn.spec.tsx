@@ -4,6 +4,7 @@ import {Paths} from '@navigation';
 import {timeLengths} from '@components/dates';
 import {environment} from '@transport';
 import {followedPlayers, lichessGame, lichessSignIn, playersAccess} from '@components/lichess/__test_support';
+import {banners} from '@banners/Banners/__test_support/banners';
 import {homePage} from '../../Home/__test_support/homePage';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
 import {chessBoard} from '../Chess/ChessGame/ChessBoard/__test_support/chessBoard';
@@ -147,7 +148,7 @@ describe('signing in with Lichess', () => {
   test('should say the player declined, and drop the answer from the address', async () => {
     signIn.comesBack(await signIn.leaves(openGame), {error: 'access_denied'});
 
-    expect(await signIn.says('You said no on Lichess, so you are still signed out.')).toBeVisible();
+    expect(await banners.says('You said no on Lichess, so you are still signed out.')).toBeVisible();
     expect(signIn.address()).toBe(openGame);
   });
 
@@ -162,7 +163,8 @@ describe('signing in with Lichess', () => {
 
     signIn.comesBack(await signIn.leaves(Paths.games), {code: 'given'});
 
-    expect(await signIn.says('Lichess did not answer, so you are still signed out. Try again in a minute.')).toBeVisible();
+    expect(await banners.says('Lichess did not answer, so you are still signed out. Try again in a minute.'))
+      .toBeVisible();
     expect(await signIn.opener()).toBeVisible();
   });
 
@@ -171,7 +173,7 @@ describe('signing in with Lichess', () => {
 
     signIn.comesBack(await signIn.leaves(Paths.games), {code: 'given'});
 
-    expect(await signIn.says('Lichess is busy, so you are still signed out. Try again in a minute.')).toBeVisible();
+    expect(await banners.says('Lichess is busy, so you are still signed out. Try again in a minute.')).toBeVisible();
   });
 
   test('should refuse an answer to a question this tab did not ask', async () => {
@@ -179,7 +181,7 @@ describe('signing in with Lichess', () => {
 
     signIn.gamesAt(`${Paths.games}?code=given&state=made-up`);
 
-    expect(await signIn.says('Lichess could not sign you in. Try again.')).toBeVisible();
+    expect(await banners.says('Lichess could not sign you in. Try again.')).toBeVisible();
     expect(signIn.address()).toBe(Paths.games);
   });
 
@@ -203,8 +205,8 @@ describe('signing in with Lichess', () => {
     await signIn.player('Ryan_D');
 
     await waitFor(() => expect(signIn.address()).toBe(Paths.games));
-    expect(signIn.saysIfAny('Lichess could not sign you in. Try again.')).toBeNull();
-    expect(signIn.saysIfAny('Lichess could not approve this. Try again.')).toBeNull();
+    expect(banners.saysIfAny('Lichess could not sign you in. Try again.')).toBeNull();
+    expect(banners.saysIfAny('Lichess could not approve this. Try again.')).toBeNull();
   });
 
   test('should sign in for the tab where the browser keeps only what the tab needs', async () => {
@@ -260,7 +262,7 @@ describe('signing in with Lichess', () => {
 
     signIn.comesBack(left, {code: 'given'});
 
-    expect(await signIn.says(fullSaid)).toBeVisible();
+    expect(await banners.says(fullSaid)).toBeVisible();
   });
 
   test('should stay on the page and keep nothing when the page is not secure', async () => {
@@ -317,7 +319,7 @@ describe('signing in with Lichess', () => {
 
     signIn.comesBack(left, {code: 'given'}, signIn.keepsOnlyForTab);
 
-    expect(await signIn.says(
+    expect(await banners.says(
       'This browser does not let this site keep your sign-in, so it cannot sign you in.')).toBeVisible();
   });
 
@@ -337,7 +339,7 @@ describe('signing in with Lichess', () => {
     const left = await signIn.leaves(Paths.games, true);
     left.browser.fillsUp();
     const {closes, visitsAgain} = signIn.comesBack(left, {code: 'given'});
-    await signIn.says(fullSaid);
+    await banners.says(fullSaid);
     closes();
 
     visitsAgain(Paths.games);
@@ -354,7 +356,7 @@ describe('signing in with Lichess', () => {
 
     signIn.comesBack(left, {code: 'given'});
 
-    expect(await signIn.says(fullSaid)).toBeVisible();
+    expect(await banners.says(fullSaid)).toBeVisible();
     await waitFor(() => expect(taken).toEqual(['Bearer lio_madeUp']));
     expect(await signIn.player('Iris')).toBeVisible();
   });
@@ -378,7 +380,7 @@ describe('signing in with Lichess', () => {
 
     signIn.comesBack(left, {code: 'given'});
 
-    expect(await signIn.says('Lichess did not answer, so it did not sign you in. Try again in a minute.'))
+    expect(await banners.says('Lichess did not answer, so it did not sign you in. Try again in a minute.'))
       .toBeVisible();
     expect(await signIn.player('Iris')).toBeVisible();
   });
@@ -390,7 +392,7 @@ describe('signing in with Lichess', () => {
 
     signIn.comesBack(left, {code: 'given'});
 
-    expect(await signIn.says('Lichess is busy, so it did not sign you in. Try again in a minute.')).toBeVisible();
+    expect(await banners.says('Lichess is busy, so it did not sign you in. Try again in a minute.')).toBeVisible();
     expect(await signIn.player('Iris')).toBeVisible();
   });
 
@@ -401,7 +403,7 @@ describe('signing in with Lichess', () => {
 
     signIn.comesBack(left, {code: 'given'});
 
-    expect(await signIn.says('Lichess could not sign you in. Try again.')).toBeVisible();
+    expect(await banners.says('Lichess could not sign you in. Try again.')).toBeVisible();
     expect(await signIn.player('Iris')).toBeVisible();
   });
 
@@ -413,7 +415,7 @@ describe('signing in with Lichess', () => {
 
     signIn.comesBack(left, {code: 'given'}, signIn.keepsNothingMore);
 
-    expect(await signIn.says('This browser does not let this site keep your sign-in, so it cannot sign you in.'))
+    expect(await banners.says('This browser does not let this site keep your sign-in, so it cannot sign you in.'))
       .toBeVisible();
     expect(await signIn.player('Iris')).toBeVisible();
   });
@@ -434,10 +436,10 @@ describe('signing in with Lichess', () => {
       const {passes} = await comesBackToSilence(asked);
 
       await passes(10 * millisecondsInSecond - 1);
-      expect(signIn.saysIfAny(noAnswer)).toBeNull();
+      expect(banners.saysIfAny(noAnswer)).toBeNull();
       await passes(1);
 
-      expect(await signIn.says(noAnswer)).toBeVisible();
+      expect(await banners.says(noAnswer)).toBeVisible();
     });
 
     test('should take back the access when Lichess gives no name after ten seconds', async () => {
@@ -458,10 +460,10 @@ describe('signing in with Lichess', () => {
       const {passes} = await comesBackToSilence(asked);
 
       await passes(10 * millisecondsInSecond - 1);
-      expect(signIn.saysIfAny(noAnswer)).toBeNull();
+      expect(banners.saysIfAny(noAnswer)).toBeNull();
       await passes(1);
 
-      expect(await signIn.says(noAnswer)).toBeVisible();
+      expect(await banners.says(noAnswer)).toBeVisible();
     });
   });
 
@@ -486,7 +488,7 @@ describe('a sign-in that ran out since the last visit', () => {
 
     signIn.gamesAt(Paths.games, signIn.asItIs, browser);
 
-    expect(await signIn.says(ended)).toBeVisible();
+    expect(await banners.says(ended)).toBeVisible();
     expect(await signIn.opener()).toBeVisible();
   });
 
@@ -494,13 +496,13 @@ describe('a sign-in that ran out since the last visit', () => {
     const browser = signIn.siteBrowser();
     await signIn.ranOutSinceLastVisit({browser});
     const visit = signIn.gamesAt(Paths.games, signIn.asItIs, browser);
-    await signIn.says(ended);
+    await banners.says(ended);
     visit.closes();
 
     visit.visitsInNewTab(Paths.games);
 
     await signIn.opener();
-    expect(signIn.saysIfAny(ended)).toBeNull();
+    expect(banners.saysIfAny(ended)).toBeNull();
   });
 
   test('should not be said to a player back from signing in again', async () => {
@@ -511,7 +513,7 @@ describe('a sign-in that ran out since the last visit', () => {
     signIn.comesBack(trip, {code: 'given'});
 
     expect(await signIn.player('Ryan_D')).toBeVisible();
-    expect(signIn.saysIfAny(ended)).toBeNull();
+    expect(banners.saysIfAny(ended)).toBeNull();
   });
 
   test('should be said beside the player’s no, when they declined to sign in again', async () => {
@@ -520,8 +522,8 @@ describe('a sign-in that ran out since the last visit', () => {
 
     signIn.comesBack(trip, {error: 'access_denied'});
 
-    expect(await signIn.says(ended)).toBeVisible();
-    expect(await signIn.says('You said no on Lichess, so you are still signed out.')).toBeVisible();
+    expect(await banners.says(ended)).toBeVisible();
+    expect(await banners.says('You said no on Lichess, so you are still signed out.')).toBeVisible();
   });
 
   test('should be said beside the reason, when Lichess could not sign the player in again', async () => {
@@ -531,8 +533,8 @@ describe('a sign-in that ran out since the last visit', () => {
 
     signIn.comesBack(trip, {code: 'given'});
 
-    expect(await signIn.says('Lichess is busy, so you are still signed out. Try again in a minute.')).toBeVisible();
-    expect(await signIn.says(ended)).toBeVisible();
+    expect(await banners.says('Lichess is busy, so you are still signed out. Try again in a minute.')).toBeVisible();
+    expect(await banners.says(ended)).toBeVisible();
   });
 });
 
@@ -576,7 +578,7 @@ describe('leaving the Games page before Lichess has answered', () => {
 
     lets.refuse();
 
-    expect(await signIn.says('Lichess could not sign you in. Try again.')).toBeVisible();
+    expect(await banners.says('Lichess could not sign you in. Try again.')).toBeVisible();
     expect(await signIn.opener()).toBeVisible();
   });
 });

@@ -3,6 +3,7 @@ import {Paths} from '@navigation';
 import {environment} from '@transport';
 import {appAddress} from '@__test_support/appAddress';
 import {followedPlayers, lichessChallenge, lichessGame, lichessSearch, playersAccess} from '@components/lichess/__test_support';
+import {banners} from '@banners/Banners/__test_support/banners';
 import {playersTime} from '../Chess/__test_support/playersTime';
 import {typingPauseWaitMilliseconds} from '../Chess/__test_support/typingPauseWaitMilliseconds';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
@@ -429,7 +430,7 @@ describe('challenging a friend from the New game card', () => {
 
     await newGame.challenges();
 
-    expect(await signIn.says('Your Lichess sign-in has ended. Sign in again.')).toBeVisible();
+    expect(await banners.says('Your Lichess sign-in has ended. Sign in again.')).toBeVisible();
     expect(await newGame.says('Playing online needs you signed in.')).toBeVisible();
   });
 

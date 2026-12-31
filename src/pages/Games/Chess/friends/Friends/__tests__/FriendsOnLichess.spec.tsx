@@ -625,7 +625,7 @@ describe('when someone last played a player they follow', () => {
     followedPlayers.areAt([followedPlayers.someone('marco_egret')]);
     followedPlayers.gamesRefused(401);
     const visit = opensAs(both);
-    expect(await signIn.says('Your Lichess sign-in has ended. Sign in again.')).toBeVisible();
+    expect(await banners.says('Your Lichess sign-in has ended. Sign in again.')).toBeVisible();
     followedPlayers.playedAt({marco_egret: Date.now()});
 
     signIn.keptByAnotherTab(visit, 'Ryan_D', 'lio_newer', both);
@@ -829,7 +829,7 @@ describe('asking Lichess for leave to read who a player follows', () => {
 
     expect(await friends.approval()).toBeVisible();
     expect(await signIn.player('Ryan_D')).toBeVisible();
-    expect(signIn.saysIfAny('You said no on Lichess, so you are still signed out.')).toBeNull();
+    expect(banners.saysIfAny('You said no on Lichess, so you are still signed out.')).toBeNull();
   });
 
   test('should say they are signed out when they decline after the sign-in ended', async () => {
@@ -838,7 +838,7 @@ describe('asking Lichess for leave to read who a player follows', () => {
 
     signIn.comesBack(left, {error: 'access_denied'});
 
-    expect(await signIn.says('You said no on Lichess, so you are still signed out.')).toBeVisible();
+    expect(await banners.says('You said no on Lichess, so you are still signed out.')).toBeVisible();
   });
 
   test('should say they are signed out when Lichess is busy after the sign-in ended', async () => {
@@ -848,7 +848,7 @@ describe('asking Lichess for leave to read who a player follows', () => {
 
     signIn.comesBack(left, {code: 'given'});
 
-    expect(await signIn.says('Lichess is busy, so you are still signed out. Try again in a minute.')).toBeVisible();
+    expect(await banners.says('Lichess is busy, so you are still signed out. Try again in a minute.')).toBeVisible();
   });
 
   test('should say the browser does not let this site sign them in when nobody is signed in any more', async () => {
@@ -858,7 +858,7 @@ describe('asking Lichess for leave to read who a player follows', () => {
 
     signIn.comesBack(left, {code: 'given'}, signIn.keepsOnlyForTab);
 
-    expect(await signIn.says('This browser does not let this site keep your sign-in, so it cannot sign you in.'))
+    expect(await banners.says('This browser does not let this site keep your sign-in, so it cannot sign you in.'))
       .toBeVisible();
   });
 
@@ -897,7 +897,8 @@ describe('asking Lichess for leave to read who a player follows', () => {
 
     signIn.comesBack(await leavesToApprove(), {code: 'given'});
 
-    expect(await signIn.says('Lichess is busy, so it has not approved this yet. Try again in a minute.')).toBeVisible();
+    expect(await banners.says('Lichess is busy, so it has not approved this yet. Try again in a minute.'))
+      .toBeVisible();
     expect(await signIn.player('Ryan_D')).toBeVisible();
   });
 
@@ -907,7 +908,7 @@ describe('asking Lichess for leave to read who a player follows', () => {
 
     const {closes, visitsInNewTab} = signIn.comesBack(await leavesToApprove(), {code: 'given'});
 
-    expect(await signIn.says('You approved this on Lichess as another player, so nothing has changed here. ' +
+    expect(await banners.says('You approved this on Lichess as another player, so nothing has changed here. ' +
       'Try again with the account you use here.')).toBeVisible();
     expect(await signIn.player('Ryan_D')).toBeVisible();
     expect(await friends.approval()).toBeVisible();
@@ -1002,7 +1003,7 @@ describe('asking Lichess for leave to read who a player follows', () => {
 
     lets.beBusy();
 
-    expect(await signIn.says('Lichess is busy, so you are still signed out. Try again in a minute.')).toBeVisible();
+    expect(await banners.says('Lichess is busy, so you are still signed out. Try again in a minute.')).toBeVisible();
   });
 
   test('should say nothing when Lichess is busy after the player signed out', async () => {
@@ -1071,7 +1072,7 @@ describe('asking Lichess for leave to read who a player follows', () => {
 
     signIn.comesBack(left, {code: 'given'});
 
-    expect(await signIn.says('This browser has no more room to keep the approval. Remove a game and try again.'))
+    expect(await banners.says('This browser has no more room to keep the approval. Remove a game and try again.'))
       .toBeVisible();
     expect(await signIn.player('Ryan_D')).toBeVisible();
     expect(taken).toEqual(['Bearer lio_madeUp']);
