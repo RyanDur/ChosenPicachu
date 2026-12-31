@@ -2,12 +2,13 @@ import {ComponentProps, FC, ReactNode, useCallback, useId, useRef} from 'react';
 import {maybe} from '@ryandur/sand';
 import {Choice, PillGlider} from '@components/PillGlider';
 import {DemoButton} from '@pages/Demos/DemoButton';
-import {Line, lines, Snippet} from '@components/samples';
+import {Line, Snippet} from '@components/samples';
 import {MdnLink} from '@components/MdnLink';
 import {Exhibit, ResultLine} from '../../../Exhibit';
 import {useExhibitStep} from '../../../exhibitSteps';
 import {PartTermLink} from '../../partLinks';
 import {zIndexParts} from '../../partPages';
+import {dialogSamples} from './dialogSamples';
 import '../../ZIndex.css';
 import '../../../LittleWindow.css';
 import '../../LittlePage.css';
@@ -26,7 +27,7 @@ const ways: Choice<Way>[] = [
 ];
 
 type WayExplanation = {
-  verdict: string; mechanism: ReactNode; commonUse: string; tabOrder: string; closing: string;
+  verdict: string; mechanism: ReactNode; commonUse: string; tabOrder: string; closing: string; markup: Line[];
 };
 
 const explanations: Record<Way, WayExplanation> = {
@@ -40,7 +41,8 @@ const explanations: Record<Way, WayExplanation> = {
       script.</>,
     commonUse: 'A panel that stays open while we keep working, such as a find box.',
     tabOrder: 'the little page, Delete card, then Cancel and Delete, then Open.',
-    closing: 'the form with method="dialog" closes the dialog when we press either of its buttons, with no script.'
+    closing: 'the form with method="dialog" closes the dialog when we press either of its buttons, with no script.',
+    markup: dialogSamples.shownMarkup
   },
   modal: {
     verdict: 'The dialog opens in the middle of the window, over both cards, and the page behind it dims.',
@@ -52,50 +54,14 @@ const explanations: Record<Way, WayExplanation> = {
       browser also makes the rest of the page inert: it takes no clicks, and the Tab key passes over it.</>,
     commonUse: 'A question that needs an answer first: confirm a delete, sign in, discard changes.',
     tabOrder: 'Cancel, then Delete. The buttons on the page get no stop until the dialog closes.',
-    closing: 'a form with method="dialog" inside the dialog closes it, with no script, when we press either of its buttons, and so does Escape. The browser then gives focus back to what had it before the dialog opened: Delete card, when we pressed it from the keyboard.'
+    closing: 'a form with method="dialog" inside the dialog closes it, with no script, when we press either of its buttons, and so does Escape. The browser then gives focus back to what had it before the dialog opened: Delete card, when we pressed it from the keyboard.',
+    markup: dialogSamples.modalMarkup
   }
 };
 
-const questionAndAnswers: Line[] = [
-  lines.plain('    <p id="question">Delete this card?</p>'),
-  lines.plain('    <form method="dialog">'),
-  lines.plain('      <button>Cancel</button>'),
-  lines.plain('      <button>Delete</button>'),
-  lines.plain('    </form>')
-];
-
-const markup: Record<Way, Line[]> = {
-  modal: [
-    lines.plain('<section class="card one">'),
-    lines.plain('  <p>Card one</p>'),
-    ...lines.marked([
-      lines.plain('  <button commandfor="delete-this-card" command="show-modal">Delete card</button>'),
-      lines.plain('  <dialog id="delete-this-card" aria-labelledby="question">'),
-      ...questionAndAnswers,
-      lines.plain('  </dialog>')
-    ]),
-    lines.plain('</section>'),
-    lines.plain('<section class="card two">…</section>')
-  ],
-  show: [
-    lines.plain('<section class="card one">'),
-    lines.plain('  <p>Card one</p>'),
-    lines.plain('  <button>Delete card</button>'),
-    ...lines.marked([
-      lines.plain('  <dialog aria-labelledby="question">'),
-      ...questionAndAnswers,
-      lines.plain('  </dialog>')
-    ]),
-    lines.plain('</section>'),
-    lines.plain('<section class="card two">…</section>')
-  ]
-};
-
-const showScript: Line[] = [lines.plain('// when we press Delete card'), ...lines.marked([lines.plain('dialog.show();')])];
-
 export const ModalDialogExhibit: FC = () => {
   const {step: way, choose} = useExhibitStep('demos-opens-with', ways, 'modal');
-  const {verdict, mechanism, commonUse, tabOrder, closing} = explanations[way];
+  const {verdict, mechanism, commonUse, tabOrder, closing, markup} = explanations[way];
   const dialog = useRef<HTMLDialogElement>(null);
   const dialogId = useId();
   const questionId = useId();
@@ -158,8 +124,8 @@ export const ModalDialogExhibit: FC = () => {
         </section>
       </section>
       <section className="side-by-side">
-        <Snippet label="HTML" lines={markup[way]} saysWritten={way !== 'show'}/>
-        {way === 'show' && <Snippet label="TS" lines={showScript} saysWritten/>}
+        <Snippet label="HTML" lines={markup} saysWritten={way !== 'show'}/>
+        {way === 'show' && <Snippet label="TS" lines={dialogSamples.showScript} saysWritten/>}
       </section>
       <output className="paragraph bold" aria-label="what the dialog did">{verdict}</output>
       <output aria-label="how the way works" className="paragraph">{mechanism}</output>
