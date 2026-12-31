@@ -1,14 +1,8 @@
 import {americanSpelling} from './americanSpelling.mjs';
 import {breaksBetweenWords} from './breaksBetweenWords.mjs';
-import {
-  endsInWord,
-  firstWordOfLine,
-  lastWordOfLine,
-  lineBreakAhead,
-  spaceClosedAtLineEnd,
-  startsWithMarkup
-} from './heldSpaces.mjs';
+import {lineBreakAhead, spaceClosedAtLineEnd} from './heldSpaces.mjs';
 import {indentOfLine} from './indentOfLine.mjs';
+import {endsInWord, firstWordOfLine, lastWordOfLine, startsWithMarkup} from './spaceMove.mjs';
 import {withinLimit} from './withinLimit.mjs';
 import {breakThenWord, wordThenBreak} from './wordsBesideElements.mjs';
 
