@@ -38,8 +38,8 @@
 
 @media (--narrow-window) {
   :root {
-    --search-actions: var(--base-x-5);
-    --search-block: calc(var(--base-x-4) + var(--base-x-5) + var(--search-actions));
+    --search-row: var(--base-x-5);
+    --search-block: calc(var(--base-x-4) + var(--search-row) * 2);
   }
 
   :root:has(.app-header .search) {
@@ -49,7 +49,7 @@
   .search {
     column-gap: unset;
     grid-template-columns: 1fr 1fr;
-    grid-template-rows: var(--base-x-4) var(--base-x-5) var(--search-actions);
+    grid-template-rows: var(--base-x-4) var(--search-row) var(--search-row);
     grid-template-areas:
       'query-label query-label'
       'query query'
@@ -63,6 +63,6 @@
 
 @media (--narrow-window) and (pointer: coarse) {
   :root {
-    --search-actions: var(--finger-reach);
+    --search-row: var(--finger-reach);
   }
 }
