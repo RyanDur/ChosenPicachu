@@ -10,12 +10,12 @@ export const useColumnSort = () => {
   const ordering = useMemo(() => maybe(addressed).mBind(columnSort.of), [addressed]);
   const written = ordering.map(columnSort.writtenFrom).orElse(undefined);
   const kept = useCallback((chosen: Maybe<Sort>, options: {state?: unknown} = {}) => {
-    if (chosen.map(columnSort.writtenFrom).orElse('') === ordering.map(columnSort.writtenFrom).orElse('')) return;
+    if (chosen.map(columnSort.writtenFrom).orElse(undefined) === written) return;
     chosen.either(
       sort => keep({[columnSort.name]: columnSort.writtenFrom(sort)}, options),
       () => keep({}, {...options, without: [columnSort.name]})
     );
-  }, [keep, ordering]);
+  }, [keep, written]);
   const keepChosen = useCallback((chosen: Maybe<Sort>) => kept(chosen, {state: landedEntry.stamp}), [kept]);
   const keepFramedChosen = useCallback((chosen: Maybe<Sort>) => kept(chosen), [kept]);
   return {ordering, written, keepChosen, keepFramedChosen};
