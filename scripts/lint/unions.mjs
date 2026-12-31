@@ -151,7 +151,8 @@ const pastTenseEvents = {
     messages: {
       notPast: '{{name}} does not say that something happened: name the event for what happened, in the past tense, ' +
         'as drawTaken or friendAdded. If one of its words is an irregular past form, add that word to ' +
-        'irregularPastForms in scripts/lint/unions.mjs, or to twoWayWords there if it can be read another way too',
+        'irregularPastForms in scripts/lint/unions.mjs. One that can be read another way too goes in twoWayWords ' +
+        'there, and the event still needs another name',
       readsTwoWays: '{{name}} reads two ways: {{word}} is a past form, and also a present one or a side, so the name ' +
         'may say what to do or where something is. Name the event in words that only say it happened, as pageExited ' +
         'or gripEnded'
