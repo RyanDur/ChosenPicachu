@@ -9,12 +9,14 @@ export const useRunPick = (): (pick: MenuPick) => void => {
   const {kind, played, dispatch} = useOpenGame();
   const draw = useDraw();
   const {asksFor} = useComputerGame();
-  const playsAgain = (): void => unions.someCaseOf(kind, {
-    online: ({opponent, side, clock}): void => unions.someCaseOf(opponent, {
+  const playsAgain = (): void => unions.caseOf(kind, {
+    local: (): void => undefined,
+    online: ({opponent, side, clock}): void => unions.caseOf(opponent, {
       computer: ({level}): void =>
-        asksFor({level, color: side, clock}, said => dispatch(gameChange.explained({because: said})))
-    }).orElse(undefined)
-  }).orElse(undefined);
+        asksFor({level, color: side, clock}, said => dispatch(gameChange.explained({because: said}))),
+      person: (): void => undefined
+    })
+  });
   return pick => unions.caseOf(pick, {
     claimsDraw: (): void => dispatch(gameChange.drawClaimed()),
     agreesDraw: (): void => dispatch(gameChange.drawAgreed()),
