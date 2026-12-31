@@ -65,6 +65,14 @@ describe('the order a carry draws', () => {
       .toEqual(['pie', 'candles', 'price']);
   });
 
+  test('moves the item it lifted when another holds the same value', () => {
+    const lastLifted = chartTravel.reduce(chartTravel.initial,
+      chartTravelChange.lifted({at: 3, pointer: 400, height: 90, charts: deskBeforeDrop}));
+    const carriedToFirst = chartTravel.reduce(lastLifted, chartTravelChange.swapped({held: 3, to: 0, pointer: 100}));
+
+    expect(chartTravel.arranged(['a', 'X', 'b', 'X'], carriedToFirst, deskBeforeDrop)).toEqual(['X', 'a', 'X', 'b']);
+  });
+
   test('is the address\'s order when the desk changed under the carry', () => {
     expect(chartTravel.arranged(['pie', 'candles'], carriedTwoDown, deskChangedUnderCarry))
       .toEqual(['pie', 'candles']);

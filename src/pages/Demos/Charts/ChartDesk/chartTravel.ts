@@ -57,7 +57,8 @@ const inMotion = (travel: ChartTravelState, charts: string): boolean =>
 
 const arranged = <Item>(items: readonly Item[], travel: ChartTravelState, charts: string): readonly Item[] =>
   moveOf(travel, charts).or(() => stillLanding(travel, charts))
-    .map(({from, to}): readonly Item[] => arrays.moveToIndex(to, items[from], items))
+    .map(({from, to}): readonly Item[] =>
+      arrays.insertAt(to, items[from], items.filter((_, at) => at !== from)))
     .orElse(items);
 
 const strayed = (pageY: number, startY: number, strayDistance: number, upward: boolean): boolean =>
