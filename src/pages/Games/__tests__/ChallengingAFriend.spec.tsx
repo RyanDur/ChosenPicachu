@@ -47,8 +47,8 @@ beforeEach(() => followedPlayers.areAt([
 ]));
 
 describe('a game for two players', () => {
-  test('should start a game at this screen while no friend is named', async () => {
-    signIn.gamesAt(Paths.games);
+  test('should start a game at this screen while a signed-in player names no friend', async () => {
+    await signIn.succeeds(true);
 
     expect(await newGame.startHere()).toBeVisible();
   });
