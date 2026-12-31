@@ -2,7 +2,9 @@ import {readFileSync, readdirSync} from 'node:fs';
 import {basename, dirname, join, relative} from 'node:path';
 import {has, maybe, not} from '@ryandur/sand';
 import {sheetClassesOver} from '../classes/index.mjs';
+import {diskFiles} from '../diskFiles.mjs';
 import {importReads} from './importReads.mjs';
+import {importTableOver} from './importTableOver.mjs';
 import {siteImports} from './siteImports.mjs';
 import {sitePaths} from './sitePaths.mjs';
 
@@ -42,21 +44,17 @@ export const ownDirectoryOver = (src, readToo = []) => {
   const readsOf = file => siteImports.readBy(file).map(({specifier}) =>
     ({file, target: sitePaths.resolved(specifier.replace(/\?frame$/, ''), file).file}));
 
-  /** @type {Map<string, {file: string}[]> | undefined} */
-  let reads;
+  const reads = importTableOver([src, ...readToo], files => Map.groupBy(
+    files.filter(file => not(sitePaths.isTestPlace(sitePaths.fromRoot(file)))).flatMap(readsOf), ({target}) => target));
   /** @param {string} target */
-  const readersOf = target => {
-    if (not(has(reads))) reads = Map.groupBy([src, ...readToo].flatMap(siteImports.filesIn)
-      .filter(file => not(sitePaths.isTestPlace(sitePaths.fromRoot(file)))).flatMap(readsOf), read => read.target);
-    return maybe(reads.get(target)).orElse([]).map(({file}) => file);
-  };
+  const readersOf = target => maybe(reads().get(target)).orElse([]).map(({file}) => file);
 
   /** @type {(sheet: string, component: string) => boolean} */
   const isWornByOthers = (sheet, component) => {
     const {shared, bySheet} = sheetClasses();
     const isOther = file => isComponent(file) && file !== component && not(isAtHome(file, component));
-    return isSheet(sheet) && siteImports.filesIn(dirname(sheet)).filter(isOther).flatMap(quotedIn)
-      .some(name => bySheet.get(sheet).has(name) && not(shared.has(name)));
+    return isSheet(sheet) && siteImports.filesIn(diskFiles.foldersUnder(dirname(sheet)))
+      .filter(isOther).flatMap(quotedIn).some(name => bySheet.get(sheet).has(name) && not(shared.has(name)));
   };
 
   /** @type {(file: string, component: string) => boolean} */

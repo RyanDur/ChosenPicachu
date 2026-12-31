@@ -29,12 +29,22 @@ const namesIn = directory => entriesIn(directory).filter(entry => not(entry.isDi
 const foldersUnder = directory => [directory, ...entriesIn(directory)
   .filter(entry => entry.isDirectory()).flatMap(({name}) => foldersUnder(join(directory, name)))];
 
-const foundIn = directories => directories.flatMap(directory => namesIn(directory)
-  .filter(name => name.endsWith('.css')).map(name => join(directory, name)));
-
 const textOf = file => unlessGone(() => readFileSync(file, 'utf8'), '');
 
 const stampOf = paths => paths.map(path => `${path} ${maybe(statSync(path, {throwIfNoEntry: false}))
   .map(({mtimeMs, ctimeMs, size, ino}) => [mtimeMs, ctimeMs, size, ino].join(' ')).orElse('gone')}`).join('\n');
 
-export const sheetFiles = {namesIn, foldersUnder, foundIn, textOf, stampOf};
+/**
+ * A folder made between the listing and the stamp would never be watched, so a listing that changed is made again.
+ * @param {string[]} directories
+ * @param {number} [triesLeft]
+ * @returns {{folders: string[], stamp: string}}
+ */
+const stampedFolders = (directories, triesLeft = 3) => {
+  const folders = directories.flatMap(foldersUnder);
+  const stamp = stampOf(folders);
+  if (directories.flatMap(foldersUnder).join('\n') === folders.join('\n')) return {folders, stamp};
+  return triesLeft === 0 ? {folders, stamp: 'unsettled'} : stampedFolders(directories, triesLeft - 1);
+};
+
+export const diskFiles = {namesIn, foldersUnder, textOf, stampOf, stampedFolders};
