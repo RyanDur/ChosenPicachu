@@ -6,7 +6,7 @@ import {king} from './king';
 import {knight} from './knight';
 import {pawn, Promoted} from './pawn';
 import {Piece, Placement, Side} from './piece';
-import {PieceProfile} from './pieceProfile';
+import {PieceLetter, PieceProfile} from './pieceProfile';
 import {queen} from './queen';
 import {rook} from './rook';
 
@@ -14,7 +14,7 @@ const profiles: Readonly<Record<Kind, PieceProfile>> = {king, queen, rook, bisho
 
 const glyphOf = (kind: Kind): string => profiles[kind].glyph;
 
-const letterOf = (kind: Kind): string => profiles[kind].letter;
+const letterOf = (kind: Kind): PieceLetter => profiles[kind].letter;
 
 const kindLettered = (letter: string): Maybe<Kind> => maybe(kinds.find(kind => letterOf(kind) === letter));
 
