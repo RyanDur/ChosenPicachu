@@ -1,27 +1,3 @@
-diff --git a/node_modules/jsdom/lib/generated/idl/Element.js b/node_modules/jsdom/lib/generated/idl/Element.js
-index d940344..9a906c9 100644
---- a/node_modules/jsdom/lib/generated/idl/Element.js
-+++ b/node_modules/jsdom/lib/generated/idl/Element.js
-@@ -28,6 +28,7 @@ const $enumerablePrototypeMembers = [
-   "setAttributeNodeNS",
-   "removeAttributeNode",
-   "attachShadow",
-+  "checkVisibility",
-   "closest",
-   "matches",
-   "webkitMatchesSelector",
-@@ -640,6 +641,11 @@ exports.install = (globalObject, globalNames) => {
-       return $webidl2js.tryWrapperForImpl($impl.attachShadow(...args));
-     }
- 
-+    checkVisibility() {
-+      const $impl = $requireImpl(this ?? globalObject, globalObject, "checkVisibility");
-+      return $impl.checkVisibility();
-+    }
-+
-     closest(selectors) {
-       const $impl = $requireImpl(this ?? globalObject, globalObject, "closest");
-       if (arguments.length < 1) {
 diff --git a/node_modules/jsdom/lib/generated/idl/HTMLButtonElement.js b/node_modules/jsdom/lib/generated/idl/HTMLButtonElement.js
 index 79a05a8..db78e05 100644
 --- a/node_modules/jsdom/lib/generated/idl/HTMLButtonElement.js
@@ -142,22 +118,6 @@ index c9a31ec..16cd565 100644
        "section",
        "small",
        "strong",
-diff --git a/node_modules/jsdom/lib/jsdom/living/nodes/Element-impl.js b/node_modules/jsdom/lib/jsdom/living/nodes/Element-impl.js
-index 096f462..526a6ff 100644
---- a/node_modules/jsdom/lib/jsdom/living/nodes/Element-impl.js
-+++ b/node_modules/jsdom/lib/jsdom/living/nodes/Element-impl.js
-@@ -380,6 +380,11 @@ class ElementImpl extends NodeImpl {
-     return 0;
-   }
- 
-+  // jsdom lays nothing out, so an element is visible when it is in the document
-+  checkVisibility() {
-+    return this.isConnected;
-+  }
-+
-   // jsdom models one connected mouse with its buttons always up. `dispatchEvent()` does not change device state.
-   // If jsdom gains mouse button input, these methods must share pending and current capture targets with the
-   // input code that chooses where to deliver pointer events.
 diff --git a/node_modules/jsdom/lib/jsdom/living/nodes/HTMLButtonElement-impl.js b/node_modules/jsdom/lib/jsdom/living/nodes/HTMLButtonElement-impl.js
 index 940b5ef..eeed679 100644
 --- a/node_modules/jsdom/lib/jsdom/living/nodes/HTMLButtonElement-impl.js

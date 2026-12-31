@@ -16,8 +16,7 @@ const targetNamedBy = (page: Page, id: string): Maybe<Element> => maybe(page.doc
 
 const measured = (page: Page, target: Element): TargetSighting => ({
   top: target.getBoundingClientRect().top + page.scrollY,
-  pageHeight: page.document.documentElement.scrollHeight,
-  visible: target.checkVisibility()
+  pageHeight: page.document.documentElement.scrollHeight
 });
 
 const landingAround = (target: Element): Element => target.closest('[tabindex="-1"]') ?? target;
