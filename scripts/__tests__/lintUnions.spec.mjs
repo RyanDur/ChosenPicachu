@@ -151,10 +151,14 @@ tester.run('past-tense-events', unions.rules['past-tense-events'], {
   valid: ts([
     {name: 'should accept a creator named in the past tense', code: `${creators}\nconst typed = change('timeTyped');`},
     {name: 'should accept an irregular past form', code: `${creators}\nconst drawTaken = change('drawTaken');`},
+    {
+      name: 'should accept left beside a word that has one reading',
+      code: `${creators}\nconst leftOpened = change('leftOpened');`
+    },
     {name: 'should accept what did not happen', code: `${creators}\nconst notSeen = change('notSeen');`},
     {
       name: 'should accept cases named in the past tense',
-      code: 'const reduce = reducers.from<State, Change>({opened: (): State => open, pageLeft: (): State => shut});'
+      code: 'const reduce = reducers.from<State, Change>({opened: (): State => open, pageExited: (): State => shut});'
     },
     {
       name: 'should accept a state named for how something stands',
@@ -173,6 +177,31 @@ tester.run('past-tense-events', unions.rules['past-tense-events'], {
       name: 'should refuse a creator that does not say something happened',
       code: `${creators}\nconst resigning = change('resigning');`,
       errors: [{messageId: 'notPast', data: {name: 'resigning'}}]
+    },
+    {
+      name: 'should refuse left, which is also a side',
+      code: `${creators}\nconst pageLeft = change('pageLeft');`,
+      errors: [{messageId: 'readsTwoWays', data: {name: 'pageLeft', word: 'left'}}]
+    },
+    {
+      name: 'should refuse let, which is also a present form',
+      code: `${creators}\nconst letGo = change('letGo');`,
+      errors: [{messageId: 'readsTwoWays', data: {name: 'letGo', word: 'let'}}]
+    },
+    {
+      name: 'should refuse put, which is also a present form',
+      code: `${creators}\nconst piecePut = change('piecePut');`,
+      errors: [{messageId: 'readsTwoWays', data: {name: 'piecePut', word: 'put'}}]
+    },
+    {
+      name: 'should refuse reread, which is also a present form',
+      code: `${creators}\nconst reread = change('reread');`,
+      errors: [{messageId: 'readsTwoWays', data: {name: 'reread', word: 'reread'}}]
+    },
+    {
+      name: 'should refuse reset, which is also a present form',
+      code: `${creators}\nconst formReset = change('formReset');`,
+      errors: [{messageId: 'readsTwoWays', data: {name: 'formReset', word: 'reset'}}]
     },
     {
       name: 'should refuse one made where creatorsOf is called',
