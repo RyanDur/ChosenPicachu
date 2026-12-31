@@ -82,6 +82,16 @@ describe('a press once the game has ended', () => {
     expect(gameReading.of(pressedIn(drawn, 'e4')).refusalSaid()).toBe('The game is over, so no piece can move.');
   });
 
+  test('should say that the game is over before it says whose piece it is', () => {
+    expect(gameReading.of(pressedIn(drawn, 'e7')).refusalSaid()).toBe('The game is over, so no piece can move.');
+  });
+
+  test('should pick nothing up and move nothing, however many squares are pressed', () => {
+    const pressed = pressedIn(drawn, 'e2', 'e4');
+
+    expect([pressed.picked, boardOf(pressed)]).toEqual([undefined, placement.starting]);
+  });
+
   test('should be heard as the square alone and then the reason when the square is empty', () => {
     expect(gameReading.of(pressedIn(drawn, 'e4')).heard()).toBe('e4. The game is over, so no piece can move.');
   });
