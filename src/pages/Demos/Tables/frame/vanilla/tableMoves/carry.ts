@@ -37,7 +37,10 @@ const drop = (mounted: MountedTable): void => {
   const {store, order, standing} = mounted;
   maybe(store.state.drag).map(drag => {
     const from = drags.carriedOffset(store.state, order(), standing());
-    const arranged = drag.type === 'column' ? order() : standing();
+    const arranged = unions.caseOf(drag, {
+      column: (): readonly string[] => order(),
+      row: (): readonly string[] => standing()
+    });
     store.dispatch(tableActions.dropped({carry: drag, from, landing: {name: drag.held, order: arranged}}));
     tellLanding(mounted, drag);
   });
