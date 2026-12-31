@@ -117,6 +117,23 @@ describe('listing games when Lichess refuses a sign-in and another tab has signe
   });
 });
 
+describe('listing games when Lichess refuses a sign-in and the newer one another tab kept', () => {
+  test('should tell the player once that their sign-in ended', async () => {
+    const browser = freshBrowser();
+    playersAccess.keptByAnotherTab({browser}, 'Ryan_D', 'lio_old');
+    const session = tabPlayerSession(browser.tab());
+    const told: string[] = [];
+    session.onSignInEnded(() => told.push('ended'));
+    playersAccess.keptByAnotherTab({browser}, 'Ryan_D', 'lio_new');
+    server.use(http.get(`${lichess}/api/account/playing`, () => new HttpResponse(null, {status: 401})));
+
+    const listed = await session.acts.listsGames(new AbortController().signal).value;
+
+    expect(listed.either(() => 'listed', why => why)).toBe('signInEnded');
+    expect(told).toEqual(['ended']);
+  });
+});
+
 const both = ['board:play', 'follow:read'];
 
 const answersNewSignIn = (answer: () => Response) => ({request}: {readonly request: Request}): Response =>
