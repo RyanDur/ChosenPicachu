@@ -1,7 +1,6 @@
 import {FC, KeyboardEvent} from 'react';
-import {not, nothing} from '@ryandur/sand';
+import {not} from '@ryandur/sand';
 import {classes} from '@components';
-import {modifierKeys} from '@components/modifierKeys';
 import {Square, squares} from '@components/chess';
 import {gameChange, Offer} from '@components/chess/game';
 import {pieces, Side} from '@components/chess/pieces';
@@ -38,7 +37,7 @@ export const ChessBoard: FC = () => {
   const placeMoved = (to: Square): void => dispatch(gameChange.placeMoved({to}));
   const keyPressed = (event: KeyboardEvent<HTMLFieldSetElement>): void => {
     if (event.key === 'Escape') dispatch(gameChange.released());
-    (modifierKeys.isBrowserShortcut(event) ? nothing() : arrowSteps.on(event.currentTarget, event.key)).map(step => {
+    arrowSteps.on(event.currentTarget, event).whenStepped(step => {
       event.preventDefault();
       const to = squares.stepped(place, step);
       placeMoved(to);
