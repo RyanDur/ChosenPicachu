@@ -7,12 +7,12 @@ type Started = {readonly type: 'started'};
 type ApprovalStarted = {readonly type: 'approvalStarted'};
 type Settled = {readonly type: 'settled'; readonly signIn: Maybe<KeptSignIn>};
 type SignedOut = {readonly type: 'signedOut'};
-type KeptSignInChecked = {readonly type: 'keptSignInChecked'; readonly signIn: Maybe<KeptSignIn>};
+type KeptOneChecked = {readonly type: 'keptOneChecked'; readonly signIn: Maybe<KeptSignIn>};
 type Ended = {readonly type: 'ended'; readonly signIn: Maybe<KeptSignIn>; readonly refusedToken: string};
 type RanOut = {readonly type: 'ranOut'; readonly signIn: Maybe<KeptSignIn>; readonly token: string};
 
 export type SignInChange =
-  | Answered | Started | ApprovalStarted | Settled | SignedOut | KeptSignInChecked | Ended | RanOut;
+  | Answered | Started | ApprovalStarted | Settled | SignedOut | KeptOneChecked | Ended | RanOut;
 
 const change = actions.creatorsOf<SignInChange>();
 
@@ -22,7 +22,7 @@ export const signInChange = {
   approvalStarted: change('approvalStarted'),
   settled: change('settled'),
   signedOut: change('signedOut'),
-  keptSignInChecked: change('keptSignInChecked'),
+  keptOneChecked: change('keptOneChecked'),
   ended: change('ended'),
   ranOut: change('ranOut')
 };

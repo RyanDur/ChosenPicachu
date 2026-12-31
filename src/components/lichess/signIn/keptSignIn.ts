@@ -33,11 +33,11 @@ const signInOn = (shelf: () => Shelf): Maybe<SignIn> => attempt(() => shelf().ge
 
 const textOf = ({isChildAccount: isAChilds, ...signIn}: SignIn): string => JSON.stringify({...signIn, isAChilds});
 
-const signInsIn = (browser: Shelves): readonly SignIn[] =>
+const allIn = (browser: Shelves): readonly SignIn[] =>
   [signInOn(() => browser.sessionStorage), signInOn(() => browser.localStorage)]
     .flatMap(found => found.map(signIn => [signIn]).orElse([]));
 
-const tokensIn = (browser: Shelves): readonly string[] => signInsIn(browser).map(({token}) => token);
+const tokensIn = (browser: Shelves): readonly string[] => allIn(browser).map(({token}) => token);
 
 const hasRunOut = ({ends}: Pick<SignIn, 'ends'>, now: number): boolean => ends <= now;
 
@@ -63,7 +63,7 @@ const forgetTokenIn = (browser: Shelves, token: string): void => {
 };
 
 const forgetRunOutIn = (browser: Shelves, now: number): void =>
-  signInsIn(browser).filter(signIn => hasRunOut(signIn, now)).forEach(({token}) => forgetTokenIn(browser, token));
+  allIn(browser).filter(signIn => hasRunOut(signIn, now)).forEach(({token}) => forgetTokenIn(browser, token));
 
 const learnIn = (browser: Shelves, {token, isChildAccount}: Pick<SignIn, 'token' | 'isChildAccount'>): void => {
   const learnOn = (shelf: () => Shelf): void => {
@@ -92,6 +92,6 @@ const writeTo = (browser: Shelves, signIn: SignIn, keep: boolean): Result<void, 
 });
 
 export const keptSignIn = {
-  storageKey, readFrom, signInsIn, tokensIn, hasRunOut, hasRoomIn, writeTo, learnIn, forgetIn, forgetTokenIn,
+  storageKey, readFrom, allIn, tokensIn, hasRunOut, hasRoomIn, writeTo, learnIn, forgetIn, forgetTokenIn,
   forgetRunOutIn
 };
