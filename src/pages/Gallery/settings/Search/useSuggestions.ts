@@ -1,8 +1,8 @@
 import {Dispatch, useEffect, useReducer} from 'react';
 import {maybe} from '@ryandur/sand';
-import {SearchOptions} from '@components/museums';
+import {Collections, SearchOptions} from '@components/museums';
 import {Museum} from '@components/museums/museum';
-import {galleryCollections} from '@pages/Gallery/galleryCollections';
+import {useGalleryCollections} from '@pages/Gallery/useGalleryCollections';
 import {limits} from '@pages/Gallery/limits';
 import {actions, reducers} from '@components/store';
 
@@ -23,8 +23,13 @@ const draftChange = {
   cleared: change('cleared')
 };
 
-const suggestionsFor = (typed: string, museum: Museum, dispatch: Dispatch<DraftChange>) =>
-  galleryCollections.suggestions({search: typed.toLowerCase(), count: limits.search, museum})
+const suggestionsFor = (
+  collections: Collections,
+  typed: string,
+  museum: Museum,
+  dispatch: Dispatch<DraftChange>
+) =>
+  collections.suggestions({search: typed.toLowerCase(), count: limits.search, museum})
     .onSuccess(found => dispatch(draftChange.suggested(found)))
     .onFailure(() => dispatch(draftChange.suggested([])));
 
@@ -51,12 +56,15 @@ const afterPause = (ask: () => CancelableCall): () => void => {
 };
 
 export const useSuggestions = (tab?: Museum) => {
+  const collections = useGalleryCollections();
   const [{typed, suggestions}, dispatch] = useReducer(nextDraft, blank);
 
   useEffect(() => {
     if (typed === '') return () => undefined;
-    return maybe(tab).map(museum => afterPause(() => suggestionsFor(typed, museum, dispatch))).orElse(() => undefined);
-  }, [typed, tab]);
+    return maybe(tab)
+      .map(museum => afterPause(() => suggestionsFor(collections, typed, museum, dispatch)))
+      .orElse(() => undefined);
+  }, [collections, typed, tab]);
 
   return {
     suggestions,

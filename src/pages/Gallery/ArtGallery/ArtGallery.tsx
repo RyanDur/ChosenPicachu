@@ -1,7 +1,7 @@
 import {FC, useEffect} from 'react';
 import {Image, pictureSizes} from '@pages/Gallery/Image';
 import {useGallery} from '@pages/Gallery/wall';
-import {galleryCollections} from '@pages/Gallery/galleryCollections';
+import {useGalleryCollections} from '@pages/Gallery/useGalleryCollections';
 import {useGalleryLinks} from '@pages/Gallery/galleryLinks';
 import {empty, maybe} from '@ryandur/sand';
 import {bannerChange, useBannerDispatch} from '@banners';
@@ -16,13 +16,14 @@ export const ArtGallery: FC = () => {
     wall, dispatch, 'gallery-page': page, 'gallery-size': size, 'gallery-search': search, 'gallery-tab': museum
   } = useGallery();
   const {gallery} = useGalleryLinks();
+  const collections = useGalleryCollections();
   const dispatchBanner = useBannerDispatch();
 
   useEffect(() => museumReply.ask(
-    maybe(museum).map(chosen => () => galleryCollections.pageOfWorks({page, size, search, museum: chosen})),
+    maybe(museum).map(chosen => () => collections.pageOfWorks({page, size, search, museum: chosen})),
     dispatch,
     error => dispatchBanner(bannerChange.raised(errorPhrases.with('the museum')(error)))
-  ), [page, search, museum, size, dispatch, dispatchBanner]);
+  ), [collections, page, search, museum, size, dispatch, dispatchBanner]);
 
   return <>
     <ul id="art-gallery">
