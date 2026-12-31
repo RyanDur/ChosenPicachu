@@ -4,6 +4,9 @@
 }
 
 .bibliography .shelves {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+
   &::details-content {
     display: grid;
   }
@@ -13,7 +16,7 @@
   }
 
   .fold-bar {
-    width: fit-content;
+    justify-self: start;
   }
 }
 
