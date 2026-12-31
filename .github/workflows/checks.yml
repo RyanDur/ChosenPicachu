@@ -466,6 +466,7 @@ jobs:
         run: |
           rubrics=$(sed -n 's/^- rubric: `\(.*\)`$/\1/p' REVIEW.md)
           [ -n "$rubrics" ]
+          [ "$(echo "$rubrics" | wc -l)" -eq "$(sed -n '/^## Reviewers$/,$p' REVIEW.md | grep -c '^### ')" ]
           ls $rubrics
       - name: Note when the review began and the shape of its answer
         run: |
