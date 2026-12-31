@@ -1,12 +1,11 @@
 import {useContext} from 'react';
-import {Maybe} from '@ryandur/sand';
 import {friendBook} from './friendBook';
 import {FriendsContext} from './friendsContext';
 
 type ListedFriends = {
   readonly names: readonly string[];
   readonly areAllKnown: boolean;
-  readonly listedAs: (friend: string) => Maybe<string>;
+  readonly friendNamed: (typed: string) => {readonly friend: string; readonly isListed: boolean};
 };
 
 export const useListedFriends = (): ListedFriends => {
@@ -15,6 +14,8 @@ export const useListedFriends = (): ListedFriends => {
   return {
     names: friends.map(({name}) => name),
     areAllKnown: isWhole,
-    listedAs: friend => friendBook.named(known, friend).map(({name}) => name)
+    friendNamed: typed => friendBook.named(known, typed)
+      .map(({name}) => ({friend: name, isListed: true}))
+      .orElse({friend: typed, isListed: false})
   };
 };
