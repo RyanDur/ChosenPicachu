@@ -212,11 +212,11 @@ const noPageInComponent = ruleWith('no component imports from a page', (file, re
 
 const loadedByNode = 'src/pages/Practice/drawings/';
 
-const fileEndingPattern = /^[.@].*\.tsx?$/;
+const scriptEndingPattern = /\.[cm]?[jt]sx?$/;
 
 const noFileEnding = ruleWith('an import names a file without its ending', (file, report) =>
   file.startsWith(loadedByNode) ? {} : importsWhere(file,
-    (_path, specifier) => fileEndingPattern.test(specifier),
+    (path, specifier) => path !== '' && scriptEndingPattern.test(specifier),
     (node, specifier) => report(node,
       `${specifier} names its file's ending, and an import leaves it out; only ${loadedByNode} names one (.claude/rules/modules.md)`)));
 
