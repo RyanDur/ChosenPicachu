@@ -27,7 +27,7 @@ describe('the pressed number, as the address holds it', () => {
   });
 
   test('should write the number it read', () => {
-    expect(pressedNumber.numberIn('hour,trades').map(pressedNumber.writtenFrom).orNull()).toBe('hour,trades');
+    expect(pressedNumber.namedIn('hour,trades').map(pressedNumber.writtenFrom).orNull()).toBe('hour,trades');
   });
 });
 

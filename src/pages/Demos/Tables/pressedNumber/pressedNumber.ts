@@ -8,7 +8,7 @@ const name = 'demos-pressed';
 
 const lookbacks: readonly Lookback[] = tradeTotals.lookbacks.map(({lookback}) => lookback);
 
-const numberIn = (written: string): Maybe<PressedNumber> => {
+const namedIn = (written: string): Maybe<PressedNumber> => {
   const [row, column, ...beyond] = written.split(',');
   return maybe(lookbacks.find(lookback => lookback === row)).mBind(lookback =>
     maybe(cells.numberNames.find(measure => measure === column && not(beyond.length))).map(measure =>
@@ -20,7 +20,7 @@ const refused = (written: string): never => {
 };
 
 const decoder: schema.Decoder<string> = schema.string.andThen(written =>
-  numberIn(written).either(() => written, () => refused(written)));
+  namedIn(written).either(() => written, () => refused(written)));
 
 const writtenFrom = ({lookback, measure}: PressedNumber): string => `${lookback},${measure}`;
 
@@ -65,6 +65,6 @@ const saidOf = ({lookback, measure}: PressedNumber, rows: readonly Measures[]): 
     .map(row => `${row.lookback.display}, ${measure}, ${row[measure].display}`);
 
 export const pressedNumber = {
-  name, decoder, every, numberIn, writtenFrom, placeOf, alike, isPressed, isTabStop, keyed,
+  name, decoder, every, namedIn, writtenFrom, placeOf, alike, isPressed, isTabStop, keyed,
   saidOf
 };

@@ -23,11 +23,11 @@ const sharesFill = (named: readonly WrittenShare[]): boolean =>
   named.every(([, share]) => share > 0) && Math.abs(sumOf(named) - whole) <= roundingRoom;
 
 const namesEachColumnOnce = (named: readonly WrittenShare[]): boolean =>
-  addressedOrder.namesEachOnce(named.map(([column]) => column), columnOrder.columns);
+  addressedOrder.namesEachOnce(named.map(([column]) => column), columnOrder.all);
 
 const refused = (written: string): never => {
   throw new schema.DecoderError(
-    `The address names a share for each of ${columnOrder.columns.join(', ')}, filling the table, not ${written}`);
+    `The address names a share for each of ${columnOrder.all.join(', ')}, filling the table, not ${written}`);
 };
 
 const decoder: schema.Decoder<string> = schema.string.andThen(written => {
@@ -49,6 +49,6 @@ const readFrom = (search: string): Maybe<ColumnWidths> =>
 const roundedToHundredth = (share: number): number => Math.round(share * 100) / 100;
 
 const writtenFrom = (shares: ColumnWidths): string =>
-  columnOrder.columns.map(column => `${column}:${roundedToHundredth(shares[column])}`).join(',');
+  columnOrder.all.map(column => `${column}:${roundedToHundredth(shares[column])}`).join(',');
 
 export const columnShares = {name, decoder, givenFrom, readFrom, writtenFrom};
