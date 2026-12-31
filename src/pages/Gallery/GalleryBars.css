@@ -22,10 +22,6 @@
 }
 
 @media (--window-without-gutters) {
-  #root .filter {
-    width: var(--base-x-16_5);
-  }
-
   #root .app-footer {
     grid-template-columns: 1fr var(--base-x-16_5);
     grid-template-areas: 'pager .';
@@ -36,7 +32,6 @@
   #root .filter {
     position: relative;
     align-items: stretch;
-    width: auto;
   }
 
   #root .app-footer {
