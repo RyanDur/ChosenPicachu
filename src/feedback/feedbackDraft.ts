@@ -32,7 +32,11 @@ const sendingOnOpening = ({sending}: Draft): Sending => unions.someCaseOf(sendin
   sending: (stillSending): Sending => stillSending,
   refused: ({why}): Sending => ({type: 'refusedBefore', why})
 }).orElse({type: 'writing'});
-const readOnOpening = ({sentNote}: Draft): SentNote => sentNote.type === 'unread' ? {type: 'read', url: sentNote.url} : {type: 'none'};
+const readOnOpening = ({sentNote}: Draft): SentNote => unions.caseOf(sentNote, {
+  none: (none): SentNote => none,
+  unread: ({url}): SentNote => ({type: 'read', url}),
+  read: (): SentNote => ({type: 'none'})
+});
 
 const withNoThread = (draft: Draft, key: string): Draft =>
   aboutPage(draft, key) ? {...draft, thread: github.discussions} : draft;
