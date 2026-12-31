@@ -120,6 +120,8 @@ describe('the code of the part Move a column', () => {
       ['DragSortableTable/measurement/ownSizes.ts', `${onGitHub}/components/DragSortableTable/measurement/ownSizes.ts`],
       ['vanilla/tableBehavior/namedSizes.ts', `${onGitHub}/pages/Demos/Tables/frame/vanilla/tableBehavior/namedSizes.ts`],
       ['vanilla/tableBehavior/surveyedTable.ts', `${onGitHub}/pages/Demos/Tables/frame/vanilla/tableBehavior/surveyedTable.ts`],
+      ['DragSortableTable/model/reducer.ts', `${onGitHub}/components/DragSortableTable/model/reducer.ts`],
+      ['DragSortableTable/model/moves.ts', `${onGitHub}/components/DragSortableTable/model/moves.ts`],
       ['frame/vanilla/dragSortable.ts', `${onGitHub}/pages/Demos/Tables/frame/vanilla/dragSortable.ts`],
       ['vanilla/tableMoves/columnGrip.ts', `${onGitHub}/pages/Demos/Tables/frame/vanilla/tableMoves/columnGrip.ts`],
       ['vanilla/tableMoves/carry.ts', `${onGitHub}/pages/Demos/Tables/frame/vanilla/tableMoves/carry.ts`],
