@@ -33,13 +33,6 @@ const picks = (label: string, option: string): Promise<void> =>
 const deletesDigits = (count: number): Promise<void> =>
   onceOpen(() => userEvent.type(startingWithField(), '{Backspace}'.repeat(count)));
 
-// a browser's own Back takes no focus from the field, and a button on the page would
-const goesBackWhileTyping = async (): Promise<void> => {
-  const back = screen.getByRole('button', {name: 'browser back'});
-  back.addEventListener('mousedown', press => press.preventDefault(), {once: true});
-  await userEvent.click(back);
-};
-
 export const clockChoice = {
   opener,
   opens,
@@ -53,7 +46,6 @@ export const clockChoice = {
   deletesDigits,
   typesOn: (typed: string): Promise<void> => onceOpen(() => userEvent.type(startingWithField(), typed)),
   addsNothing: (): Promise<void> => onceOpen(() => userEvent.clear(clockMenuPart('spinbutton', 'Added after each move'))),
-  goesBackWhileTyping,
   leavesField: (): Promise<void> => userEvent.tab(),
   startingWithSeconds: (seconds: string): Promise<void> => picks('Each player starts with', seconds),
   inUnit: (unit: string): Promise<void> => picks('Unit', unit),

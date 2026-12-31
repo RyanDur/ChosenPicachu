@@ -48,12 +48,6 @@ const typesAtCaret = async (letters: string): Promise<void> => {
   await userEvent.keyboard(letters);
 };
 
-const goesBackWhileTyping = async (): Promise<void> => {
-  const back = screen.getByRole('button', {name: 'browser back'});
-  back.addEventListener('mousedown', press => press.preventDefault(), {once: true});
-  await userEvent.click(back);
-};
-
 const leavesSearch = async (): Promise<void> => {
   await field();
   await userEvent.tab();
@@ -79,7 +73,6 @@ export const friends = {
   keepsTyping,
   typesAt,
   typesAtCaret,
-  goesBackWhileTyping,
   leavesSearch,
   followButton,
   offered: (): (string | null)[] =>
