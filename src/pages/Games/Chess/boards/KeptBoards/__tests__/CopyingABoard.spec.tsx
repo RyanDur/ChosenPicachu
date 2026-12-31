@@ -225,6 +225,7 @@ describe('copying an anonymous board', () => {
 
     await removalQuestion.asksAbout(0);
 
+    expect(await removalQuestion.shown()).toBeVisible();
     expect(await goneGameNote.saysIfAny(notKept)).not.toBeInTheDocument();
   });
 
@@ -233,6 +234,7 @@ describe('copying an anonymous board', () => {
 
     await removalQuestion.removesIt();
 
+    expect(await chessDashboard.boardsHeading()).toHaveFocus();
     expect(await goneGameNote.saysIfAny(notKept)).not.toBeInTheDocument();
   });
 
@@ -241,6 +243,7 @@ describe('copying an anonymous board', () => {
 
     await removalQuestion.keepsIt();
 
+    expect(await removalQuestion.asker(0)).toHaveFocus();
     expect(await goneGameNote.saysIfAny(notKept)).not.toBeInTheDocument();
   });
 

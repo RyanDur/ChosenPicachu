@@ -264,12 +264,13 @@ describe('resigning a game against the computer', () => {
   });
 
   test('should leave the result to Lichess when the computer gives checkmate first', async () => {
-    const {stream, resigning} = await opensBoard(movesBeforeComputerMates);
+    const {stream, resigning, passes} = await opensBoard(movesBeforeComputerMates);
     await gameMenu.choose('Resign');
 
     stream.sends(lichessGame.state(`${movesBeforeComputerMates} d8h4`, 'mate', 'black'));
     expect(await chessGame.said('Checkmate. The computer wins.')).toBeVisible();
     await resigning.refuses();
+    await passes(1);
 
     expect(await chessGame.said('Checkmate. The computer wins.')).toBeVisible();
     expect(chessGame.saidIfAny(notTaken)).toBeNull();

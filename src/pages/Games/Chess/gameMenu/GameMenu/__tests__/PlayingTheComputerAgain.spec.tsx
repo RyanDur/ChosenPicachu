@@ -46,8 +46,8 @@ describe('playing the computer again', () => {
     await gameMenu.choose('Play again');
 
     await waitFor(() => expect(signIn.address()).toBe(boardOf('aNewGame')));
-    expect(chessGame.saidIfAny('You resigned. The computer wins.')).toBeNull();
     expect(await chessBoard.nameOf('e2')).toBe('e2, white pawn');
+    expect(chessGame.saidIfAny('You resigned. The computer wins.')).toBeNull();
   });
 
   test('should show the computer’s move in the new game as Lichess sends it', async () => {
