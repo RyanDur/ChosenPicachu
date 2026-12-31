@@ -1,97 +1,35 @@
 import {screen, waitFor, within} from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import {computeAccessibleName} from 'dom-accessibility-api';
 import {maybe, not} from '@ryandur/sand';
-import {onTestFinished} from 'vitest';
-import {tabKey} from '@__test_support/tabKey';
+import {chessBoard} from '../ChessBoard/__test_support/chessBoard';
 import {movesCard} from '../MovesCard/__test_support/movesCard';
 
-const squaresPerEdge = 8;
-
-const found = (): Promise<HTMLElement> => screen.findByRole('group', {name: 'The board'});
-
-const gameFound = (): Promise<HTMLElement> =>
-  screen.findByRole('region', {name: /^A game of chess/});
-
-const squareNames = async (): Promise<string[]> =>
-  within(await found()).getAllByRole('button').map(square => computeAccessibleName(square));
+const found = (): Promise<HTMLElement> => screen.findByRole('region', {name: /^A game of chess/});
 
 const isOutsideChat = (status: HTMLElement): boolean =>
   not(maybe(screen.queryByRole('region', {name: 'Chat'})).map(chat => chat.contains(status)).orElse(false));
 
 const heard = async (): Promise<string | null> =>
-  maybe(within(await gameFound()).getAllByRole('status').find(isOutsideChat)).map(said => said.textContent).orElse(null);
-
-const square = async (name: string): Promise<HTMLElement> =>
-  within(await found()).getByRole('button', {name: new RegExp(`^${name},`)});
-
-const holdsFocus = async (): Promise<boolean> => (await found()).contains(document.activeElement);
-
-const tabInto = async (): Promise<void> => tabKey.into(await found());
-
-const step = async (key: 'ArrowLeft' | 'ArrowRight' | 'ArrowUp' | 'ArrowDown'): Promise<void> => {
-  await userEvent.keyboard(`{${key}}`);
-};
-
-const focusesHeard = (): string[] => {
-  const heard: string[] = [];
-  const focused = ({target}: FocusEvent): void => {
-    if (target instanceof Element) heard.push(computeAccessibleName(target));
-  };
-  document.addEventListener('focusin', focused);
-  onTestFinished(() => document.removeEventListener('focusin', focused));
-  return heard;
-};
-
-const stepToEdge = async (key: 'ArrowLeft' | 'ArrowRight' | 'ArrowUp' | 'ArrowDown'): Promise<void> => {
-  await userEvent.keyboard(`{${key}}`.repeat(squaresPerEdge));
-};
-
-const stepHolding = async (modifier: 'Alt' | 'Control' | 'Meta', key: 'ArrowLeft' | 'ArrowRight'): Promise<void> => {
-  await userEvent.keyboard(`{${modifier}>}{${key}}{/${modifier}}`);
-};
-
-const nameOf = async (name: string): Promise<string> => computeAccessibleName(await square(name));
-
-// `waitFor` asks again the moment the page changes, before an effect can change it further
-const nameWhenFirstShown = (name: string): Promise<string> => waitFor(() => computeAccessibleName(
-  within(screen.getByRole('group', {name: 'The board'})).getByRole('button', {name: new RegExp(`^${name},`)})
-));
+  maybe(within(await found()).getAllByRole('status').find(isOutsideChat)).map(said => said.textContent).orElse(null);
 
 const saidWhenFirstShown = (words: string): Promise<HTMLElement | null> => waitFor(() => {
-  screen.getByRole('group', {name: 'The board'});
+  chessBoard.shown();
   return screen.queryByText(words, {selector: 'p'});
 });
 
-const enter = async (): Promise<void> => {
-  await userEvent.keyboard('{Enter}');
-};
-
-const escape = async (): Promise<void> => {
-  await userEvent.keyboard('{Escape}');
-};
-
-const press = async (name: string): Promise<void> => userEvent.click(await square(name));
-
 const whitePlays = async (): Promise<void> => {
-  await press('e2');
-  await press('e4');
+  await chessBoard.press('e2');
+  await chessBoard.press('e4');
 };
 
 const givesMateAsBlack = async (): Promise<void> => {
-  await press('f2');
-  await press('f3');
-  await press('e7');
-  await press('e5');
-  await press('g2');
-  await press('g4');
-  await press('d8');
-  await press('h4');
-};
-
-const pressAndSlideOff = async (name: string): Promise<void> => {
-  await userEvent.pointer({keys: '[MouseLeft>]', target: await square(name)});
-  await userEvent.pointer({keys: '[/MouseLeft]', target: await found()});
+  await chessBoard.press('f2');
+  await chessBoard.press('f3');
+  await chessBoard.press('e7');
+  await chessBoard.press('e5');
+  await chessBoard.press('g2');
+  await chessBoard.press('g4');
+  await chessBoard.press('d8');
+  await chessBoard.press('h4');
 };
 
 const said = async (words: string): Promise<HTMLElement> => screen.findByText(words, {selector: 'p'});
@@ -100,35 +38,26 @@ const saidIfAny = (words: string): HTMLElement | null => screen.queryByText(word
 
 const noMoreRoomSaidIfAny = (): HTMLElement | null => screen.queryByText(/This browser has no more room/, {selector: 'p'});
 
-const pressInTurn = (...names: readonly string[]): Promise<void> =>
-  names.reduce((pressed, name) => pressed.then(() => press(name)), Promise.resolve());
-
-const bringPawnToLastRow = (): Promise<void> => pressInTurn(
+const bringPawnToLastRow = (): Promise<void> => chessBoard.pressInTurn(
   'a2', 'a4', 'b7', 'b5', 'a4', 'b5', 'a7', 'a6', 'b5', 'a6', 'c8', 'b7', 'a6', 'b7', 'b8', 'c6', 'b7', 'b8'
 );
 
 const makeRoomToCastle = (): Promise<void> =>
-  pressInTurn('e2', 'e4', 'e7', 'e5', 'g1', 'f3', 'b8', 'c6', 'f1', 'c4', 'f8', 'c5');
+  chessBoard.pressInTurn('e2', 'e4', 'e7', 'e5', 'g1', 'f3', 'b8', 'c6', 'f1', 'c4', 'f8', 'c5');
 
-const bringPositionUpThreeTimes = (): Promise<void> => pressInTurn(
+const bringPositionUpThreeTimes = (): Promise<void> => chessBoard.pressInTurn(
   'g1', 'f3', 'g8', 'f6', 'f3', 'g1', 'f6', 'g8', 'g1', 'f3', 'g8', 'f6', 'f3', 'g1', 'f6', 'g8'
 );
 
 const saidUnderBoard = async (): Promise<(string | null)[]> => {
-  const board = await found();
+  const board = await chessBoard.found();
   const card = await movesCard.found();
-  return within(await gameFound()).getAllByRole('paragraph')
+  return within(await found()).getAllByRole('paragraph')
     .filter(said => not(board.contains(said) || card.contains(said)))
     .map(said => said.textContent);
 };
 
-const tabOut = (): Promise<void> => userEvent.tab();
-
-const tabBack = (): Promise<void> => userEvent.tab({shift: true});
-
 export const chessGame = {
-  found, gameFound, squareNames, whitePlays, givesMateAsBlack, heard, square, holdsFocus, nameOf, nameWhenFirstShown,
-  saidWhenFirstShown, said, saidIfAny, noMoreRoomSaidIfAny, bringPawnToLastRow, makeRoomToCastle,
-  bringPositionUpThreeTimes, saidUnderBoard, tabInto, focusesHeard, step, stepToEdge, stepHolding, enter, escape,
-  press, pressInTurn, pressAndSlideOff, tabOut, tabBack
+  found, whitePlays, givesMateAsBlack, heard, saidWhenFirstShown, said, saidIfAny, noMoreRoomSaidIfAny,
+  bringPawnToLastRow, makeRoomToCastle, bringPositionUpThreeTimes, saidUnderBoard
 };

@@ -6,6 +6,7 @@ import {environment} from '@transport';
 import {followedPlayers, lichessGame, lichessSignIn, playersAccess} from '@components/lichess/__test_support';
 import {homePage} from '../../Home/__test_support/homePage';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
+import {chessBoard} from '../Chess/ChessGame/ChessBoard/__test_support/chessBoard';
 import {chessDashboard} from '../Chess/ChessClub/ChessDashboard/__test_support/chessDashboard';
 import {newGame} from '../Chess/newGame/NewGame/__test_support/newGame';
 import {playersTime} from '../Chess/__test_support/playersTime';
@@ -76,7 +77,7 @@ describe('signing in with Lichess', () => {
     signIn.comesBack(trip, {code: 'given'});
     await signIn.player('Ryan_D');
 
-    expect(await chessGame.nameOf('e4')).toBe('e4, white pawn');
+    expect(await chessBoard.nameOf('e4')).toBe('e4, white pawn');
     expect(signIn.address()).not.toContain('games-board=new');
   });
 
@@ -89,7 +90,7 @@ describe('signing in with Lichess', () => {
     signIn.comesBack(trip, {code: 'given'});
     (await streams.live()).sends(lichessGame.full('e2e4', {side: 'black'}));
 
-    await waitFor(async () => expect(await chessGame.nameOf('e4')).toBe('e4, white pawn'));
+    await waitFor(async () => expect(await chessBoard.nameOf('e4')).toBe('e4, white pawn'));
     expect(await chessGame.said('Your move. You play black.')).toBeVisible();
     expect(signIn.address()).toBe(theirGame);
   });

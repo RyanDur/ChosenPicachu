@@ -7,6 +7,7 @@ import {server} from '@__test_support/server';
 import type {PageTime} from '@page/pageTime';
 import {lichessChat, lichessGame} from '@components/lichess/__test_support';
 import {chessGame} from '../../../ChessGame/__test_support/chessGame';
+import {chessBoard} from '../../../ChessGame/ChessBoard/__test_support/chessBoard';
 import {gameChat} from '../__test_support/gameChat';
 import {lichessWaitMilliseconds} from '../../../__test_support/lichessWaitMilliseconds';
 import {playersTime} from '../../../__test_support/playersTime';
@@ -39,7 +40,7 @@ const opensBeforeChatRead = async (time?: PageTime) => {
   const {page} = signIn.gamesAt(board, signIn.asItIs, browser, time);
   const stream = await streams.live();
   stream.sends(lichessGame.full('', {opponent: lichessGame.person}));
-  await chessGame.gameFound();
+  await chessGame.found();
   return {browser, chat, lines, moves, page, stream, streams};
 };
 
@@ -58,8 +59,8 @@ const says = async (words: string, time?: PageTime) => {
 };
 
 const makesMoveAwaitingAnswer = async (): Promise<void> => {
-  await chessGame.press('e2');
-  await chessGame.press('e4');
+  await chessBoard.press('e2');
+  await chessBoard.press('e4');
 };
 
 const isSaidOkTo = async (words: string) => {
@@ -546,12 +547,12 @@ describe('the field when the game ends', () => {
   test('should leave a player who had gone on to the board where they are', async () => {
     const {stream} = await opensChat();
     await gameChat.types('good g');
-    await chessGame.press('e2');
+    await chessBoard.press('e2');
 
     ends(stream);
 
     await fieldGoes();
-    expect(await chessGame.square('e2')).toHaveFocus();
+    expect(await chessBoard.square('e2')).toHaveFocus();
   });
 
   test('should leave a player who had gone on to read the chat where they are', async () => {

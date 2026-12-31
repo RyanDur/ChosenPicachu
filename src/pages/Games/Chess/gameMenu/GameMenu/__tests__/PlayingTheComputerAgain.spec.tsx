@@ -4,6 +4,7 @@ import {environment} from '@transport';
 import {appAddress} from '@__test_support/appAddress';
 import {lichessGame} from '@components/lichess/__test_support';
 import {chessGame} from '../../../ChessGame/__test_support/chessGame';
+import {chessBoard} from '../../../ChessGame/ChessBoard/__test_support/chessBoard';
 import {gameMenu} from '../__test_support/gameMenu';
 import {movesCardFold} from '../../../ChessClub/__test_support/movesCardFold';
 import {newGame} from '../../../newGame/NewGame/__test_support/newGame';
@@ -24,7 +25,7 @@ const opensBoardOf = async (game: KeptGame) => {
   keptGames.writeTo(browser.tab(), game);
   signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_madeUp');
   signIn.gamesAfter(Paths.games, boardOf(game.id), browser);
-  await chessGame.gameFound();
+  await chessGame.found();
   return {browser, streams};
 };
 
@@ -46,7 +47,7 @@ describe('playing the computer again', () => {
 
     await waitFor(() => expect(signIn.address()).toBe(boardOf('aNewGame')));
     expect(chessGame.saidIfAny('You resigned. The computer wins.')).toBeNull();
-    expect(await chessGame.nameOf('e2')).toBe('e2, white pawn');
+    expect(await chessBoard.nameOf('e2')).toBe('e2, white pawn');
   });
 
   test('should show the computer’s move in the new game as Lichess sends it', async () => {
@@ -59,7 +60,7 @@ describe('playing the computer again', () => {
 
     (await streams.live()).sends(lichessGame.full('e2e4', {side: 'black'}));
 
-    await waitFor(async () => expect(await chessGame.nameOf('e4')).toBe('e4, white pawn'));
+    await waitFor(async () => expect(await chessBoard.nameOf('e4')).toBe('e4, white pawn'));
   });
 
   test('should keep the new game beside the finished one', async () => {
@@ -140,7 +141,7 @@ describe('playing the computer again', () => {
     const browser = signIn.siteBrowser();
     keptGames.writeTo(browser.tab(), {...finished, owner: undefined});
     signIn.gamesAt(boardOf(finished.id), signIn.asItIs, browser);
-    await chessGame.gameFound();
+    await chessGame.found();
 
     expect(await gameMenu.offers()).toEqual(['Back to the dashboard']);
   });

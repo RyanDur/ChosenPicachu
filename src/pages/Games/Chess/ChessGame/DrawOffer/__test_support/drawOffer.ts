@@ -11,7 +11,7 @@ const offersOnCard = async (): Promise<HTMLElement[]> => offersIn(await movesCar
 
 const offersUnderBoard = async (): Promise<HTMLElement[]> => {
   const card = await movesCard.found();
-  return offersIn(await chessGame.gameFound()).filter(offer => not(card.contains(offer)));
+  return offersIn(await chessGame.found()).filter(offer => not(card.contains(offer)));
 };
 
 const saidOnCard = async (): Promise<(string | null)[]> =>

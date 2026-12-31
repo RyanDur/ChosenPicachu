@@ -4,6 +4,7 @@ import {appAddress} from '@__test_support/appAddress';
 import {FreshBrowser} from '@__test_support/freshBrowser';
 import {playersAccess} from '@components/lichess/__test_support';
 import {chessGame} from '../../../ChessGame/__test_support/chessGame';
+import {chessBoard} from '../../../ChessGame/ChessBoard/__test_support/chessBoard';
 import {chessDashboard} from '../../../ChessClub/ChessDashboard/__test_support/chessDashboard';
 import {signIn} from '../../../seat/__test_support/signIn';
 import {KeptGame, keptGames} from '../../../keptGames';
@@ -74,7 +75,7 @@ describe('whose a kept chess game is', () => {
   test('should take names that differ only in their capitals for one player', async () => {
     opensAs('Ryan_D', browserHolding({...oneMoveGame, owner: 'ryan_d'}), boardPage);
 
-    expect(await chessGame.nameOf('e4')).toBe('e4, white pawn');
+    expect(await chessBoard.nameOf('e4')).toBe('e4, white pawn');
   });
 
   test('should not list a game to another player', async () => {
@@ -100,27 +101,27 @@ describe('whose a kept chess game is', () => {
   test('should open an anonymous game to a signed-in player', async () => {
     opensAs('Ryan_D', browserHolding(oneMoveGame), boardPage);
 
-    expect(await chessGame.nameOf('e4')).toBe('e4, white pawn');
+    expect(await chessBoard.nameOf('e4')).toBe('e4, white pawn');
   });
 
   test('should leave an anonymous game on the board, still nobody’s, when its player signs in', async () => {
     const browser = browserHolding(oneMoveGame);
     opensSignedOut(browser, boardPage);
-    await chessGame.nameOf('e4');
+    await chessBoard.nameOf('e4');
 
     signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_madeUp');
     await signIn.player('Ryan_D');
-    await chessGame.press('e7');
-    await chessGame.press('e5');
+    await chessBoard.press('e7');
+    await chessBoard.press('e5');
 
-    expect(await chessGame.nameOf('e5')).toBe('e5, black pawn');
+    expect(await chessBoard.nameOf('e5')).toBe('e5, black pawn');
     expect(ownersIn(browser)).toEqual([undefined]);
   });
 
   test('should close a player’s game when they sign out in another tab, and keep its address', async () => {
     const browser = browserHolding({...oneMoveGame, owner: 'Ryan_D'});
     opensAs('Ryan_D', browser, boardPage);
-    await chessGame.nameOf('e4');
+    await chessBoard.nameOf('e4');
 
     signIn.signsOutInAnotherTab({browser});
 
@@ -209,7 +210,7 @@ describe('whose a kept chess game is', () => {
     await signIn.signsOut();
 
     await signIn.opener();
-    expect(await chessGame.nameOf('e4')).toBe('e4, white pawn');
+    expect(await chessBoard.nameOf('e4')).toBe('e4, white pawn');
     expect(signIn.address()).toBe(boardPage);
   });
 
@@ -220,6 +221,6 @@ describe('whose a kept chess game is', () => {
 
     signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_madeUp');
 
-    expect(await chessGame.nameOf('e4')).toBe('e4, white pawn');
+    expect(await chessBoard.nameOf('e4')).toBe('e4, white pawn');
   });
 });

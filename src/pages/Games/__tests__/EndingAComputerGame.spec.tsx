@@ -5,6 +5,7 @@ import {environment} from '@transport';
 import {FreshBrowser} from '@__test_support/freshBrowser';
 import {lichessGame} from '@components/lichess/__test_support';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
+import {chessBoard} from '../Chess/ChessGame/ChessBoard/__test_support/chessBoard';
 import {chessSides} from '../Chess/ChessGame/ChessSides/__test_support/chessSides';
 import {gameMenu} from '../Chess/gameMenu/GameMenu/__test_support/gameMenu';
 import {KeptGame, keptGames} from '../Chess/keptGames';
@@ -54,7 +55,7 @@ const opensBoard = async (moves: string, at = board) => {
   const visit = signIn.gamesAt(at, signIn.asItIs, browser, time);
   const stream = await streams.live();
   stream.sends(lichessGame.full(moves));
-  await chessGame.gameFound();
+  await chessGame.found();
   return {browser, streams, stream, resigning, moving, visit, passes};
 };
 
@@ -70,7 +71,7 @@ describe('how a game against the computer ended', () => {
   test('should be that the player gave checkmate, once Lichess says so', async () => {
     const {stream} = await opensBoard(movesBeforePlayerMates);
     await waitFor(async () => expect(await chessGame.heard()).toBe('Your move.'));
-    await chessGame.pressInTurn('h5', 'f7');
+    await chessBoard.pressInTurn('h5', 'f7');
     expect(await chessGame.said('Check. Computer to move. You play white.')).toBeVisible();
 
     stream.sends(lichessGame.state(`${movesBeforePlayerMates} h5f7`, 'mate', 'white'));
@@ -211,11 +212,11 @@ describe('how a game against the computer ended', () => {
     const {stream} = await opensBoard(oneMoveEach);
     stream.sends(lichessGame.state(oneMoveEach, 'resign', 'black'));
     expect(await chessGame.said('You resigned. The computer wins.')).toBeVisible();
-    expect(await chessGame.square('g1')).toHaveAttribute('aria-disabled', 'true');
+    expect(await chessBoard.square('g1')).toHaveAttribute('aria-disabled', 'true');
 
-    await chessGame.press('g1');
+    await chessBoard.press('g1');
 
-    expect(await chessGame.nameOf('g1')).toBe('g1, white knight');
+    expect(await chessBoard.nameOf('g1')).toBe('g1, white knight');
   });
 
   test('should be for Lichess to say, so the player moves on when only this site’s rules would end it', async () => {
@@ -342,11 +343,11 @@ describe('resigning a game against the computer', () => {
     const {resigning} = await opensBoard(oneMoveEach);
     await waitFor(async () => expect(await chessGame.heard()).toBe('Your move.'));
     await gameMenu.choose('Resign');
-    await chessGame.press('g1');
+    await chessBoard.press('g1');
 
     await resigning.goesSilent();
 
     expect(await chessGame.said(notAnswered)).toBeVisible();
-    expect(await chessGame.nameOf('g1')).toBe('g1, white knight, picked up');
+    expect(await chessBoard.nameOf('g1')).toBe('g1, white knight, picked up');
   });
 });

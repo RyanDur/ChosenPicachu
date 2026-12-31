@@ -8,6 +8,7 @@ import {Move} from '@components/chess';
 import {TimeLeft} from '@components/chess/clock';
 import {lichessGame} from '@components/lichess/__test_support';
 import {chessGame} from '../../__test_support/chessGame';
+import {chessBoard} from '../../ChessBoard/__test_support/chessBoard';
 import {sideClock} from '../SideClock/__test_support/sideClock';
 import {gameMenu} from '../../../gameMenu/GameMenu/__test_support/gameMenu';
 import {chessDashboard} from '../../../ChessClub/ChessDashboard/__test_support/chessDashboard';
@@ -54,7 +55,7 @@ describe('the clocks beside the names', () => {
 
   test('should hold still for the side that waits', async () => {
     const {passes} = opens(tenMinutes);
-    await chessGame.found();
+    await chessBoard.found();
 
     await passes(5 * millisecondsInSecond);
 
@@ -63,10 +64,10 @@ describe('the clocks beside the names', () => {
 
   test('should count down for the other side once a side has moved', async () => {
     const {passes} = opens(tenMinutes);
-    await chessGame.found();
+    await chessBoard.found();
     await passes(5 * millisecondsInSecond);
-    await chessGame.press('g1');
-    await chessGame.press('f3');
+    await chessBoard.press('g1');
+    await chessBoard.press('f3');
 
     await passes(3 * millisecondsInSecond);
 
@@ -76,7 +77,7 @@ describe('the clocks beside the names', () => {
 
   test('should wait until both sides have moved', async () => {
     const {passes} = opens({...tenMinutes, moves: [{from: 'e2', to: 'e4'}]});
-    await chessGame.found();
+    await chessBoard.found();
 
     await passes(5 * millisecondsInSecond);
 
@@ -91,7 +92,7 @@ describe('the clocks beside the names', () => {
 
   test('should not be there in a game without one', async () => {
     opens({...tenMinutes, clock: undefined});
-    await chessGame.found();
+    await chessBoard.found();
 
     expect(sideClock.allIfAny()).toHaveLength(0);
   });
@@ -100,7 +101,7 @@ describe('the clocks beside the names', () => {
     const {passes} = opens({
       ...tenMinutes, moves: [...bothMovedOnce, {from: 'g1', to: 'f3'}], timeLeft: {white: 60_000, black: millisecondsInSecond}
     });
-    await chessGame.found();
+    await chessBoard.found();
 
     await passes(2 * millisecondsInSecond);
 
@@ -109,19 +110,19 @@ describe('the clocks beside the names', () => {
 
   test('should let no piece be picked up once the time has run out', async () => {
     const {passes} = opens({...tenMinutes, timeLeft: {white: millisecondsInSecond, black: 60_000}});
-    await chessGame.found();
+    await chessBoard.found();
     await passes(2 * millisecondsInSecond);
 
-    await chessGame.press('g1');
+    await chessBoard.press('g1');
 
-    expect(await chessGame.nameOf('g1')).toBe('g1, white knight');
+    expect(await chessBoard.nameOf('g1')).toBe('g1, white knight');
   });
 
   test('should end the game as a draw when the other side has only a king', async () => {
     const {passes} = opens({
       ...tenMinutes, moves: movesToLoneBlackKing, timeLeft: {white: millisecondsInSecond, black: 60_000}
     });
-    await chessGame.found();
+    await chessBoard.found();
 
     await passes(2 * millisecondsInSecond);
 
@@ -138,7 +139,7 @@ describe('the clocks beside the names', () => {
   test('should keep the time left when the players go back to the dashboard', async () => {
     const page = freshBrowser().tab();
     const {passes} = opens(tenMinutes, page);
-    await chessGame.found();
+    await chessBoard.found();
     await passes(5 * millisecondsInSecond);
 
     await gameMenu.follow('Back to the dashboard');
@@ -153,7 +154,7 @@ describe('the clocks beside the names', () => {
     const {passesBeforeAnyTimer} = opens(
       {...tenMinutes, timeLeft: {white: 3 * millisecondsInSecond, black: 60_000}}, browser.tab()
     );
-    await chessGame.found();
+    await chessBoard.found();
     passesBeforeAnyTimer(5 * millisecondsInSecond);
 
     keptGames.writeTo(otherTab, {
@@ -168,7 +169,7 @@ describe('the clocks beside the names', () => {
     const browser = freshBrowser();
     const page = browser.tab();
     opens(tenMinutes, page);
-    await chessGame.found();
+    await chessBoard.found();
 
     keptGames.removeFrom(browser.tab(), tenMinutes.id);
 

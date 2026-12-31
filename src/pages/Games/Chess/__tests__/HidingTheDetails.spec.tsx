@@ -4,6 +4,7 @@ import {freshBrowser} from '@__test_support/freshBrowser';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/appAddress';
 import {chessGame} from '../ChessGame/__test_support/chessGame';
+import {chessBoard} from '../ChessGame/ChessBoard/__test_support/chessBoard';
 import {chessSides} from '../ChessGame/ChessSides/__test_support/chessSides';
 import {movesCard} from '../ChessGame/MovesCard/__test_support/movesCard';
 import {gameMenu} from '../gameMenu/GameMenu/__test_support/gameMenu';
@@ -29,7 +30,7 @@ describe('hiding the details of a chess game', () => {
 
     await movesCardFold.tabsOnFromHiding();
 
-    expect(await chessGame.square('e2')).toHaveFocus();
+    expect(await chessBoard.square('e2')).toHaveFocus();
   });
 
   test('should say the button controls what holds the Moves card', async () => {
@@ -82,11 +83,11 @@ describe('hiding the details of a chess game', () => {
 
   test('should keep a piece picked up when the details are hidden before the first move', async () => {
     open('?games-board=new');
-    await chessGame.press('e2');
+    await chessBoard.press('e2');
 
     await movesCardFold.hides();
 
-    expect(await chessGame.nameOf('e2')).toBe('e2, white pawn, picked up');
+    expect(await chessBoard.nameOf('e2')).toBe('e2, white pawn, picked up');
   });
 
   test('should play on in a game the browser does not keep when the details are hidden', async () => {
@@ -96,7 +97,7 @@ describe('hiding the details of a chess game', () => {
 
     await movesCardFold.hides();
 
-    expect(await chessGame.nameOf('e4')).toBe('e4, white pawn');
+    expect(await chessBoard.nameOf('e4')).toBe('e4, white pawn');
   });
 
   test('should leave a game the browser does not keep on the board when Back shows the details again', async () => {
@@ -108,7 +109,7 @@ describe('hiding the details of a chess game', () => {
     await appAddress.back();
 
     expect(await movesCardFold.hideButton()).toBeVisible();
-    expect(await chessGame.nameOf('e4')).toBe('e4, white pawn');
+    expect(await chessBoard.nameOf('e4')).toBe('e4, white pawn');
   });
 
   test('should keep the move the board went back to when the details are hidden at once', async () => {
@@ -181,7 +182,7 @@ describe('the result of a game whose details are hidden', () => {
   test('should stand beside both sides after a draw the board brought', async () => {
     chessReplay.opensBeforeFifthRepetition('&games-details=hidden');
 
-    await chessGame.pressInTurn('f6', 'g8');
+    await chessBoard.pressInTurn('f6', 'g8');
 
     expect(await chessSides.read()).toEqual(['White draw', 'Black draw']);
   });
@@ -241,10 +242,10 @@ describe('what the Moves card says, while the details are hidden', () => {
   test('should tell a screen reader of the claim before the words about keeping, when one move brings both', async () => {
     const browser = freshBrowser();
     open('?games-board=new&games-details=hidden', browser.tab());
-    await chessGame.pressInTurn('g1', 'f3', 'g8', 'f6', 'f3', 'g1', 'f6', 'g8', 'g1', 'f3', 'g8', 'f6', 'f3', 'g1');
+    await chessBoard.pressInTurn('g1', 'f3', 'g8', 'f6', 'f3', 'g1', 'f6', 'g8', 'g1', 'f3', 'g8', 'f6', 'f3', 'g1');
     browser.fillsUp();
 
-    await chessGame.pressInTurn('f6', 'g8');
+    await chessBoard.pressInTurn('f6', 'g8');
 
     expect(await chessGame.heard()).toBe(
       `Black knight, f6 to g8. White to move. ${claim} ` +

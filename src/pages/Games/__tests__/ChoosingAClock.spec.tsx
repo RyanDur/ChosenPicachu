@@ -6,6 +6,7 @@ import {FreshBrowser} from '@__test_support/freshBrowser';
 import {playersTime} from '../Chess/__test_support/playersTime';
 import {typingPauseWaitMilliseconds} from '../Chess/__test_support/typingPauseWaitMilliseconds';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
+import {chessBoard} from '../Chess/ChessGame/ChessBoard/__test_support/chessBoard';
 import {gameMenu} from '../Chess/gameMenu/GameMenu/__test_support/gameMenu';
 import {chessDashboard} from '../Chess/ChessClub/ChessDashboard/__test_support/chessDashboard';
 import {clockChoice} from '../Chess/newGame/NewGame/ClockChoice/__test_support/clockChoice';
@@ -501,7 +502,7 @@ describe('the clock of a game for two players here', () => {
     const browser = signIn.siteBrowser();
     signIn.gamesAt(gamesWith(tenPlusFive), signIn.asItIs, browser);
     await newGame.startsHere();
-    await chessGame.gameFound();
+    await chessGame.found();
 
     await chessGame.whitePlays();
 
@@ -513,12 +514,12 @@ describe('the clock of a game for two players here', () => {
     const browser = signIn.siteBrowser();
     const visit = signIn.gamesAt(gamesWith(tenPlusFive), signIn.asItIs, browser);
     await newGame.startsHere();
-    await chessGame.gameFound();
+    await chessGame.found();
     const address = signIn.address();
     visit.closes();
 
     visit.visitsAgain(address);
-    await chessGame.gameFound();
+    await chessGame.found();
     await chessGame.whitePlays();
 
     await waitFor(() => expect(clocksKeptIn(browser)).toEqual([tenMinutesPlusFive]));
@@ -528,12 +529,12 @@ describe('the clock of a game for two players here', () => {
     const browser = signIn.siteBrowser();
     signIn.gamesAt(gamesWith(tenPlusFive), signIn.asItIs, browser);
     await newGame.startsHere();
-    await chessGame.gameFound();
+    await chessGame.found();
     await chessGame.whitePlays();
     await gameMenu.choose('Black resigns');
 
     await gameMenu.follow('Play again');
-    await waitFor(async () => expect(await chessGame.nameOf('e2')).toBe('e2, white pawn'));
+    await waitFor(async () => expect(await chessBoard.nameOf('e2')).toBe('e2, white pawn'));
     await chessGame.whitePlays();
 
     await waitFor(() => expect(clocksKeptIn(browser)).toEqual([tenMinutesPlusFive, tenMinutesPlusFive]));
@@ -576,7 +577,7 @@ describe('the clock of a game against the computer', () => {
     });
     signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_madeUp');
     signIn.gamesAt(`${gamesWith('games-board=Xe0KZgVJ')}#chess-game`, signIn.asItIs, browser);
-    await chessGame.gameFound();
+    await chessGame.found();
 
     await gameMenu.choose('Play again');
 
