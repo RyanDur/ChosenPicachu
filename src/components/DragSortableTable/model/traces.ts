@@ -1,3 +1,4 @@
+import {unions} from '@components/unions';
 import {CellOffset} from './cellOffset';
 import {Carry} from './drags';
 
@@ -38,15 +39,15 @@ const unsettledTrace = <Shove>(
 ): Readonly<Record<string, Trace<Shove>>> =>
   Object.fromEntries(Object.entries(byKey).filter(([tracedKey]) => tracedKey !== key));
 
-const unsettle = <State extends Traces>(state: State, carry: Carry, from: CellOffset): State =>
-  carry.type === 'column'
-    ? {...state, columnTraces: traced(state.columnTraces, carry.held, {settlingFrom: from})}
-    : {...state, rowTraces: traced(state.rowTraces, carry.held, {settlingFrom: from})};
+const unsettle = <State extends Traces>(state: State, carry: Carry, from: CellOffset): State => unions.caseOf(carry, {
+  column: ({held}): State => ({...state, columnTraces: traced(state.columnTraces, held, {settlingFrom: from})}),
+  row: ({held}): State => ({...state, rowTraces: traced(state.rowTraces, held, {settlingFrom: from})})
+});
 
-const settle = <State extends Traces>(state: State, carry: Carry): State =>
-  carry.type === 'column'
-    ? {...state, columnTraces: unsettledTrace(state.columnTraces, carry.held)}
-    : {...state, rowTraces: unsettledTrace(state.rowTraces, carry.held)};
+const settle = <State extends Traces>(state: State, carry: Carry): State => unions.caseOf(carry, {
+  column: ({held}): State => ({...state, columnTraces: unsettledTrace(state.columnTraces, held)}),
+  row: ({held}): State => ({...state, rowTraces: unsettledTrace(state.rowTraces, held)})
+});
 
 const shoveColumns = <State extends Traces>(state: State, names: readonly string[], shove: ColumnShove): State =>
   ({...state, columnTraces: names.reduce((byKey, name) => traced(byKey, name, {shoved: shove}), state.columnTraces)});

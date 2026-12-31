@@ -152,6 +152,12 @@ describe('a cell that is settling', () => {
     expect(order.filter(name => not(isAtRest(columnMotion(name, settled))))).toEqual(['buys']);
   });
 
+  test('should be at rest once its row has settled, while the row beside it still slides', () => {
+    const settled = after(rowWalked('minute', 1), tableActions.settled({carry: {type: 'row', held: 'minute'}}));
+
+    expect(standing.filter(key => not(isAtRest(rowMotion(key, settled))))).toEqual(['hour']);
+  });
+
   test('should go on settling when another move shoves it', () => {
     const settling = after(columnWalked('trades', 2));
     const from = columnMotion('trades', settling).settlingFrom;
