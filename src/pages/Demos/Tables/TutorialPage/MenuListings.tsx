@@ -1,7 +1,7 @@
 import {FC, ReactNode} from 'react';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {chartsBook, maybeDefinitionAddress} from '@pages/Demos/Charts/partPages';
-import {PartLink} from '@pages/Demos/ZIndex/partLinks';
+import {PartLink, PartTermLink} from '@pages/Demos/ZIndex/partLinks';
 import {carve, lines} from '@components/samples';
 import {InkedLines} from '@components/samples/InkedLines';
 import {WorkingCode} from '../../tutorial';
@@ -81,9 +81,11 @@ const sharedPieces = <>
       ...carve.unit(arrangementsSource, 'const standingOf = ('), lines.blank,
       ...carve.unit(sortingSource, 'const ranked = <')
     ]}/></code></pre>
-    <PieceNote when="Runs each time the state changes.">The order to show. With no ordering it is the trader’s rows.
-      With one, <code className="monospaced">ranked</code> copies the rows and sorts the copy by each row’s key in the
-      chosen column. <code className="monospaced">[...seats]</code> is the copy: <code
+    <PieceNote when="Runs each time the state changes.">The order to show. <PartTermLink
+      part="lets-build-this-feature"><code className="monospaced">has</code></PartTermLink> is sand’s check that a
+      value is there. With no ordering it is the trader’s rows. With
+      one, <code className="monospaced">ranked</code> copies the rows and sorts the copy by each row’s key in the chosen
+      column. <code className="monospaced">[...seats]</code> is the copy: <code
       className="monospaced">sort</code> changes the array it is called on, and the trader’s rows have to stay as they
       are. Numbers are compared by subtraction and words in the order of the alphabet. A row with no number yet counts
       as the lowest. For descending the comparison is turned round. The rows change places at once, with no slide. A

@@ -8,7 +8,7 @@ const walkTo = ({store, standing, table}: MountedTable, row: string, to: number,
   tableEvents.tell(table, 'row-landed', {row, standing: arrangements.movedTo(before, row, to)});
 };
 
-const moveBeside = (
+const beside = (
   {store, standing, table}: MountedTable, row: string, neighbor: string, heights: PixelSizes
 ): void => {
   const before = standing();
@@ -16,4 +16,4 @@ const moveBeside = (
   tableEvents.tell(table, 'row-moved', {row, to: before.indexOf(neighbor), standing: before});
 };
 
-export const rowMoves = {walkTo, moveBeside};
+export const rowMoves = {walkTo, beside};

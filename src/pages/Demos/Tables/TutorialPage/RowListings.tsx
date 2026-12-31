@@ -232,12 +232,13 @@ const scriptPieces: Record<World, ReactNode> = {
         ...carve.unit(frameRowGripSource, 'const gripping = ('), lines.blank,
         ...carve.unit(frameRowGripSource, 'const wire = (')
       ]}/></code></pre>
-      <PieceNote when="Runs once for each grip, when the page’s script starts.">Wires each grip. <code
-        className="monospaced">wire</code> finds the grip’s row with <code
-        className="monospaced">closest('tr')</code>, and <code className="monospaced">frameRows.named</code> reads the
-        row’s name from its header cell. <code className="monospaced">gripping</code> gives the grip its listeners: the
-        lift on pointerdown, the follow while it is held, and the arrow keys. When the row’s slide ends, its header cell
-        tells the table’s store. <code
+      <PieceNote when="wire runs once, when the page’s script starts, and gripping once for each grip.">Wires each
+        grip. <code
+        className="monospaced">wire</code> goes through the rows, each under its name, and finds the grip in
+        each. <code className="monospaced">gripping</code> gives the grip its listeners: the lift on pointerdown, the
+        follow while it is held, and the arrow keys, which move the row one place
+        through <code className="monospaced">rowMoves.walkTo</code>. When the row’s slide ends, its header cell tells
+        the table’s store. <code
         className="monospaced">pointerLift.row</code> and <code className="monospaced">arrows.row</code> are the same
         functions the React build uses, imported from the table’s model. {gripNote}</PieceNote>
     </li>
@@ -245,18 +246,23 @@ const scriptPieces: Record<World, ReactNode> = {
       <pre className="snippet listing"><code><InkedLines label="TS" lines={[
         ...carve.elided(carve.unit(carrySource, 'const move = ('), 'column: ({held, survey: surveyed})',
           'row: (', `// … the columns, from part ${columnPart}`), lines.blank,
-        ...carve.unit(rowMovesSource, 'const moveBeside = ('), lines.blank,
+        ...carve.unit(rowMovesSource, 'const beside = ('), lines.blank,
+        ...carve.elided(carve.unit(carrySource, 'const tellLanding = ('), 'column: (carried)', 'row: (carried)',
+          `// … the columns, from part ${columnPart}`), lines.blank,
         ...carve.unit(bootSource, "table.addEventListener('row-moved'")
       ]}/></code></pre>
-      <PieceNote when={'move runs on every move of the pointer while a grip is held, and moveBeside each time a ' +
-        'neighbor gives way. The listener runs each time the table sends row-moved.'}>The table tells the page with an
+      <PieceNote when={'move runs on every move of the pointer while a grip is held, and beside each time a ' +
+        'neighbor gives way. tellLanding runs when the grip is let go. The listener runs each time the table sends row-moved.'}>The table tells the page with an
         event. <code className="monospaced">move</code> asks the survey which row is under the pointer. When a neighbor
-        gives way, <code className="monospaced">moveBeside</code> records the crossing in the table’s own store, which
+        gives way, <code className="monospaced">beside</code> records the crossing in the table’s own store, which
         works out how far each row it passed slides. Then it sends <code
           className="monospaced">row-moved</code> from the table element. It is a custom event, one the script names
         itself, and it carries the row, its new place and the order the rows stood in. The page listens for the event,
         turns each row’s name on the page into its key in the page’s store, and dispatches the action above. The table’s
-        script never reaches into that store.</PieceNote>
+        script never reaches into that store. When the grip is let
+        go, <code className="monospaced">tellLanding</code> sends <code className="monospaced">row-landed</code> with
+        the new order, or <code className="monospaced">row-carried-home</code> when the row is back where it was
+        lifted.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
       <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(frameRowsSource, 'const reseat = (')}/></code></pre>

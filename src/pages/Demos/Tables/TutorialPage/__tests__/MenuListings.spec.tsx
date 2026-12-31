@@ -29,6 +29,14 @@ describe('the code of the part Order the rows by a measure', () => {
         'wire runs once for each menu, when the page’s script starts. choose runs each time the trader chooses.']);
   });
 
+  test('takes the reader from has to the z-index part that teaches it', async () => {
+    render(<TestApp at={demosAt('tables/menu')}/>);
+
+    await tablesTab.follow('has');
+
+    expect(await demosPage.findTitle('Let’s build this feature')).toBeVisible();
+  });
+
   test('shows the reader who chose the vanilla build its HTML', async () => {
     render(<TestApp at={demosAt('tables/menu', '?demos-world=vanilla')}/>);
 

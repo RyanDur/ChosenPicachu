@@ -67,7 +67,7 @@ const columnBeside = (state: TableState, crossing: ColumnCrossing): TableState =
 const columnWalked = (state: TableState, walk: ColumnWalk): TableState => {
   const {name, to, widths, order} = walk;
   const from = order.indexOf(name);
-  const told = to === from ? state : {...state, report: {type: 'column' as const, name, landedAt: to, outOf: order.length}};
+  const told = {...state, report: {type: 'column' as const, name, landedAt: to, outOf: order.length}};
   const shoved = columnsShoved(told, walk);
   const over = survey.distanceCrossed(order, widths, from, to);
   return traces.unsettle(shoved, {type: 'column', held: name}, cellOffset.withoutDrift({x: to > from ? -over : over, y: 0}));
@@ -79,7 +79,7 @@ const rowBeside = (state: TableState, crossing: RowCrossing): TableState =>
 const rowWalked = (state: TableState, walk: RowWalk): TableState => {
   const {row, label, to, heights, standing} = walk;
   const from = standing.indexOf(row);
-  const told = to === from ? state : {...state, report: {type: 'row' as const, name: label, landedAt: to, outOf: standing.length}};
+  const told = {...state, report: {type: 'row' as const, name: label, landedAt: to, outOf: standing.length}};
   const over = survey.distanceCrossed(standing, heights, from, to);
   return traces.unsettle(rowsShoved(told, walk), {type: 'row', held: row}, cellOffset.withoutDrift({x: 0, y: to > from ? -over : over}));
 };

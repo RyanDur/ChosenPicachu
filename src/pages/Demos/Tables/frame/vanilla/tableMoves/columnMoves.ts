@@ -11,7 +11,7 @@ const walkTo = ({store, order, table}: MountedTable, name: string, to: number, w
   }
 };
 
-const moveBeside = (
+const beside = (
   {store, order, table}: MountedTable, name: string, neighbor: string, widths: PixelSizes
 ): void => {
   const before = order();
@@ -20,4 +20,4 @@ const moveBeside = (
     {column: name, to: survey.interior(before.indexOf(neighbor), before.length)});
 };
 
-export const columnMoves = {walkTo, moveBeside};
+export const columnMoves = {walkTo, beside};

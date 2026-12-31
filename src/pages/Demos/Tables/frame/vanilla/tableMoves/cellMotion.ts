@@ -1,15 +1,11 @@
 import {maybe} from '@ryandur/sand';
 import {looks, tableReads, TableState, TableView} from '@components/DragSortableTable/model';
-import {MountedTable, mountedTable} from '../tableBehavior';
+import {frameColumns, MountedTable, mountedTable} from '../tableBehavior';
 
 type CellLook = {
   readonly states: ReturnType<typeof looks.motionStates>;
   readonly placement: ReturnType<typeof looks.placement>;
 };
-
-const motions = [
-  'paper-in-motion', 'carried', 'settling', 'shoved-start', 'shoved-end', 'shoved-up', 'shoved-down'
-] as const;
 
 const headerLook = (view: TableView, column: string): CellLook => {
   const {settlingFrom, shoved} = tableReads.columnTraces(column)(view);
@@ -42,14 +38,14 @@ const cellLook = (view: TableView, column: string, row: string): CellLook => {
 };
 
 const wear = (cell: HTMLTableCellElement, {states, placement}: CellLook): void => {
-  motions.forEach(motion => cell.classList.toggle(motion, states.includes(motion)));
+  looks.motions.forEach(motion => cell.classList.toggle(motion, states.includes(motion)));
   Object.entries(placement).forEach(([property, length]) =>
     cell.style.setProperty(property, maybe(length).map(String).orElse('')));
 };
 
-const dress = ({table, lanes, columns, order, standing}: MountedTable, state: TableState): void => {
+const dress = ({table, lanes, columns, standing}: MountedTable, state: TableState): void => {
   const view: TableView = {state, columns: columns(), rows: standing().map(key => ({key, values: {}}))};
-  const names = order();
+  const names = frameColumns.shown(table);
   mountedTable.columnHeaders(table).forEach(header =>
     wear(header, headerLook(view, mountedTable.columnOfHeader(header))));
   lanes.forEach((lane, row) =>

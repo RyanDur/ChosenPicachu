@@ -4,6 +4,12 @@ import {CellOffset} from './cellOffset';
 import {ColumnShove, RowShove} from './traces';
 import {Drift} from './travel';
 
+const motions = [
+  'paper-in-motion', 'carried', 'settling', 'shoved-start', 'shoved-end', 'shoved-up', 'shoved-down'
+] as const;
+
+type Motion = typeof motions[number];
+
 const pixels = (length: number): `${number}px` => `${length}px`;
 
 const pixelsAlong = (place: Maybe<Drift>, axis: keyof Drift): Maybe<`${number}px`> =>
@@ -12,7 +18,7 @@ const pixelsAlong = (place: Maybe<Drift>, axis: keyof Drift): Maybe<`${number}px
 const shoveDistance = (shove?: ColumnShove | RowShove): Maybe<`${number}px`> =>
   maybe(shove).map(({by}) => pixels(by));
 
-const shoved = (shove?: ColumnShove | RowShove): string | false =>
+const shoved = (shove?: ColumnShove | RowShove): Motion | false =>
   has(shove) && `shoved-${shove.toward}`;
 
 type Placement = {seat: Maybe<Drift>; drift: Maybe<Drift>; settlingFrom?: CellOffset; shove?: ColumnShove | RowShove};
@@ -43,7 +49,7 @@ const motionStates = (
   carried: boolean,
   settlingFrom?: CellOffset,
   shove?: ColumnShove | RowShove
-): readonly (string | false)[] => [
+): readonly (Motion | false)[] => [
   (carried || has(settlingFrom) || has(shove)) && 'paper-in-motion',
   carried && 'carried',
   has(settlingFrom) && 'settling',
@@ -51,6 +57,7 @@ const motionStates = (
 ];
 
 export const looks = {
+  motions,
   placement,
   headerNeeds,
   motionStates

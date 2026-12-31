@@ -24,7 +24,7 @@ describe('the code of the part Move a row', () => {
     await tablesTab.place();
 
     expect(listings.steps(listings.headed(demosPage.part(rowMoveTitle), listingHeadings.script)))
-      .toContainEqual(['Wires each grip', 'Runs once for each grip, when the page’s script starts.']);
+      .toContainEqual(['Wires each grip', 'wire runs once, when the page’s script starts, and gripping once for each grip.']);
   });
 
   test('shows the reader who chose the vanilla build its HTML', async () => {
