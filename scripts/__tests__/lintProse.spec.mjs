@@ -17,7 +17,7 @@ tester.run('breaks-between-words', prose.rules['breaks-between-words'], {
     {name: 'should accept a word beside a self-closing element, which shows no words of its own', code: 'const said = <label>\n  <input type="checkbox"/>\n  Card one has z-index: 1\n</label>;'},
     {name: 'should accept a word ending the line before a self-closing element', code: 'const header = <th>\n  trades\n  <SortMenu/>\n</th>;'},
     {name: 'should accept punctuation that starts the line after an element', code: 'const said = <p>\n  read the <a href="/">record</a>\n  , then the rest\n</p>;'},
-    {name: 'should accept a quotation mark that ends the line before an element', code: 'const said = <p>\n  read “\n  <a href="/">the record</a>”\n</p>;'},
+    {name: 'should accept an opening quotation mark that ends the line before an element', code: 'const said = <p>\n  read “\n  <a href="/">the record</a>”\n</p>;'},
     {name: 'should accept a space held mid-line', code: 'const said = <p>\n  read the{\' \'}<a href="/">record</a>\n</p>;'},
     {name: 'should accept a line break held at a line\'s end, which a code sample keeps', code: 'const sample = <span>\n  x =&gt;{\'\\n\'}\n</span>;'},
     {name: 'should accept a space after an expression that ends a line', code: 'const said = <p>\n  {count} <b>one</b>\n</p>;'},
@@ -64,6 +64,24 @@ tester.run('breaks-between-words', prose.rules['breaks-between-words'], {
     {
       name: 'should refuse a word that ends the line before an element, since the break drops the space after it',
       code: 'const said = <p>\n  read the\n  <a href="/">record</a> first\n</p>;',
+      output: null,
+      errors: [{messageId: 'joined'}]
+    },
+    {
+      name: 'should refuse a sentence that ends the line before an element, since the break drops the space after its full stop',
+      code: 'const said = <p>\n  read the record.\n  <a href="/">The rest</a> comes later\n</p>;',
+      output: null,
+      errors: [{messageId: 'joined'}]
+    },
+    {
+      name: 'should refuse a mark that follows one element and ends the line before the next',
+      code: 'const said = <p>\n  read the <a href="/">record</a>,\n  <a href="/">the rest</a> comes later\n</p>;',
+      output: null,
+      errors: [{messageId: 'joined'}]
+    },
+    {
+      name: 'should refuse an opening bracket that starts the line after an element, since the break drops the space before it',
+      code: 'const said = <p>\n  read the <a href="/">record</a>\n  (the first one)\n</p>;',
       output: null,
       errors: [{messageId: 'joined'}]
     },
