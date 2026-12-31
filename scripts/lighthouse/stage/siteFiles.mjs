@@ -16,7 +16,7 @@ const compressible = new Set(['.html', '.js', '.css', '.json', '.svg', '.txt', '
 const replyTo = (site, path) => {
   if (path.split('/').includes('..')) return maybe(replies.notFound());
   const file = join(site, path);
-  const kind = extname(file);
+  const kind = extname(path);
   if (existsSync(file) && statSync(file).isFile()) {
     const reply = compressible.has(kind) ? replies.compressed : replies.plain;
     return maybe(reply(200, readFileSync(file), maybe(types[kind]).orElse('application/octet-stream')));
