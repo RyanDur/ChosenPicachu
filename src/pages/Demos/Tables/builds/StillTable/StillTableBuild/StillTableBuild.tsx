@@ -12,7 +12,6 @@ import {useMarketSnapshot} from './useMarketSnapshot';
 import {worldBuild} from '../../worldBuild';
 import {NumberNote, SpokenWordsContext, spokenWords} from './NumberNote';
 import {FrameNumberNote} from './FrameNumberNote';
-import {pressedNumber} from '../../../pressedNumber';
 import {TableFigure} from '../../../TableFigure';
 import {usePressedNumber} from '../usePressedNumber';
 
@@ -25,8 +24,8 @@ const Refusal: FC = () =>
 
 const PressedNumberNote: FC = () => {
   const {rows} = useTableSnapshot();
-  const said = usePressedNumber().pressed.mBind(number => pressedNumber.saidOf(number, rows));
-  return <SpokenWordsContext value={spokenWords.of(said)}><NumberNote/></SpokenWordsContext>;
+  const {saidAmong} = usePressedNumber();
+  return <SpokenWordsContext value={spokenWords.of(saidAmong(rows))}><NumberNote/></SpokenWordsContext>;
 };
 
 const ReactStillTable: FC = () => {
