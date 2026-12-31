@@ -12,6 +12,11 @@ export type Presences = {
 
 const atFirst: Presences = {seen: new Map(), failure: nothing()};
 
+const of = ({seen, failure}: Presences, name: string): Maybe<FriendStatus> =>
+  maybe(seen.get(name)).or(() => failure.map((): FriendStatus => 'notKnown'));
+
+const missingReason = ({failure}: Presences): Maybe<PresenceFailure> => failure;
+
 const yetToSee = ({seen, failure}: Presences, names: readonly string[]): readonly string[] =>
   failure.either(() => [], () => names.filter(name => not(seen.has(name))));
 
@@ -24,4 +29,4 @@ const reduce = reducers.fromSome<Presences, FriendsChange>({
   tabClosed: (): Presences => atFirst
 });
 
-export const presences = {atFirst, reduce, yetToSee};
+export const presences = {atFirst, reduce, of, missingReason, yetToSee};

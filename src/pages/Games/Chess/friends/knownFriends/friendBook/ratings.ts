@@ -12,6 +12,8 @@ const atFirst: Ratings = {rated: new Map(), failure: nothing()};
 
 const of = ({rated}: Ratings, name: string): Maybe<Friend> => maybe(rated.get(name));
 
+const missingReason = ({failure}: Ratings): Maybe<SearchFailure> => failure;
+
 const yetToRate = ({rated, failure}: Ratings, names: readonly string[]): readonly string[] =>
   failure.either(() => [], () => names.filter(name => not(rated.has(name))));
 
@@ -23,4 +25,4 @@ const reduce = reducers.fromSome<Ratings, FriendsChange>({
   tabClosed: (): Ratings => atFirst
 });
 
-export const ratings = {atFirst, reduce, of, yetToRate, withoutFailure};
+export const ratings = {atFirst, reduce, of, missingReason, yetToRate, withoutFailure};
