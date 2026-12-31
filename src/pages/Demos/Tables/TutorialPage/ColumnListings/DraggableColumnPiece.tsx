@@ -6,6 +6,7 @@ import {tablesBook} from '../../partPages';
 import travelSource from '@components/DragSortableTable/model/travel.ts?sample';
 import arrowsSource from '@components/DragSortableTable/model/arrows.ts?sample';
 import arrangedTableSource from '@components/DragSortableTable/sortableTable/useArrangedTable.ts?sample';
+import dragsSource from '@components/DragSortableTable/model/drags.ts?sample';
 import draggableColumnSource from '@components/DragSortableTable/DraggableColumn.tsx?sample';
 
 export const DraggableColumnPiece: FC = () => <li className="piece muted-rule-above">
@@ -18,6 +19,7 @@ export const DraggableColumnPiece: FC = () => <li className="piece muted-rule-ab
     ...carve.unit(draggableColumnSource, 'const walkedTo = (to'),
     ...carve.unit(draggableColumnSource, 'const release = ()'), lines.blank,
     ...carve.between(draggableColumnSource, 'tabIndex={movable', 'walkedTo(to, widths)) : undefined}'), lines.blank,
+    ...carve.unit(dragsSource, 'const anyHeld = '), lines.blank,
     ...carve.unit(travelSource, 'const pointer = ('), lines.blank,
     ...carve.unit(arrowsSource, 'const nudgedColumn = ('), lines.blank,
     ...carve.unit(arrowsSource, 'const column: Arrows')

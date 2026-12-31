@@ -5,6 +5,7 @@ import surveyPath from '@components/DragSortableTable/model/survey.ts?path';
 import measuresPath from '@components/DragSortableTable/model/measures.ts?path';
 import namedSizesPath from '../../frame/vanilla/tableBehavior/namedSizes.ts?path';
 import surveyedTablePath from '../../frame/vanilla/tableBehavior/surveyedTable.ts?path';
+import dragsPath from '@components/DragSortableTable/model/drags.ts?path';
 import gripNamePath from '@components/DragSortableTable/model/grip.ts?path';
 import reportPath from '@components/DragSortableTable/model/report.ts?path';
 import travelPath from '@components/DragSortableTable/model/travel.ts?path';
@@ -54,7 +55,7 @@ import framesPagePath from '../../framesPage.ts?path';
 
 const sharedCode = [
   arrangementsPath, marketReadsPath, arrangedViewPath, pointerLiftPath, surveyPath,
-  travelPath, arrowsPath, gripNamePath
+  travelPath, arrowsPath, gripNamePath, dragsPath
 ];
 
 export const workingCode: Record<World, readonly string[]> = {

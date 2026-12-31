@@ -1,5 +1,5 @@
 import {ComponentProps, FC} from 'react';
-import {maybe} from '@ryandur/sand';
+import {maybe, not} from '@ryandur/sand';
 import {classes, useHydration} from '@components';
 import {
   useHeaderEvents, useTableDispatch, useTableMeasures, useTableNow, useTableRead, useMeasuringRef
@@ -49,7 +49,7 @@ export const DraggableColumn: FC<ComponentProps<'th'> & {column: string}> = ({
     maybe(onColumnLanded).map(tellLanded => tellLanded({column, order: landing}));
   };
   const walkedTo = (to: number, widths: PixelSizes): void => {
-    if (maybe(tableNow().drag).isNothing) {
+    if (not(drags.anyHeld(tableNow()))) {
       dispatch(tableActions.columnWalkedTo({name: column, to, widths, order}));
       maybe(onColumnMoved).map(tellMoved => tellMoved({column, to}));
       landed(arrangements.movedTo(order, column, to));

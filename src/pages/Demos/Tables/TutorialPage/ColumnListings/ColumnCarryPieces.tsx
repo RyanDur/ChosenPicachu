@@ -4,6 +4,7 @@ import {InkedLines} from '@components/samples/InkedLines';
 import {PieceNote} from '@pages/Demos/tutorial/AnnotatedListing';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {chartsBook} from '@pages/Demos/Charts/partPages';
+import dragsSource from '@components/DragSortableTable/model/drags.ts?sample';
 import dragSortableSource from '../../frame/vanilla/dragSortable.ts?sample';
 import carrySource from '../../frame/vanilla/tableMoves/carry.ts?sample';
 import columnMovesSource from '../../frame/vanilla/tableMoves/columnMoves.ts?sample';
@@ -25,6 +26,7 @@ export const ColumnCarryPieces: FC = () => <>
     <pre className="snippet listing"><code><InkedLines label="TS" lines={[
       ...carve.between(dragSortableSource, 'const hand = tableStore();', 'const hand = tableStore();'), lines.blank,
       ...carve.unit(columnMovesSource, 'const walkTo = ('), lines.blank,
+      ...carve.unit(dragsSource, 'const anyHeld = '), lines.blank,
       ...carve.unit(columnMovesSource, 'const beside = ('), lines.blank,
       ...carve.elided(carve.unit(carrySource, 'const tellLanding = ('), 'row: (carried)', '});',
         `// … the rows, from part ${tablesBook.ordinalOf('row')}`), lines.blank,
