@@ -120,6 +120,7 @@ describe('the code of the part Move a column', () => {
       ['vanilla/tableBehavior/surveyedTable.ts', `${onGitHub}/pages/Demos/Tables/frame/vanilla/tableBehavior/surveyedTable.ts`],
       ['frame/vanilla/dragSortable.ts', `${onGitHub}/pages/Demos/Tables/frame/vanilla/dragSortable.ts`],
       ['vanilla/tableBehavior/carry.ts', `${onGitHub}/pages/Demos/Tables/frame/vanilla/tableBehavior/carry.ts`],
+      ['vanilla/tableBehavior/cellMotion.ts', `${onGitHub}/pages/Demos/Tables/frame/vanilla/tableBehavior/cellMotion.ts`],
       ['ArrangedColumnsTable/vanilla/boot.ts', `${onGitHub}/pages/Demos/Tables/builds/ArrangedColumnsTable/vanilla/boot.ts`],
       ['frame/vanilla/framedColumns.ts', `${onGitHub}/pages/Demos/Tables/frame/vanilla/framedColumns.ts`],
       ['Tables/columnOrder/chosenColumns.ts', `${onGitHub}/pages/Demos/Tables/columnOrder/chosenColumns.ts`],

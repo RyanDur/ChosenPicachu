@@ -44,6 +44,7 @@ import frameRowGripSource from '../frame/vanilla/tableBehavior/rowGrip.ts?sample
 import frameRowsSource from '../frame/vanilla/tableBehavior/rows.ts?sample';
 import focusKeeperPath from '../frame/vanilla/tableBehavior/focusKeeper.ts?path';
 import carryPath from '../frame/vanilla/tableBehavior/carry.ts?path';
+import cellMotionPath from '../frame/vanilla/tableBehavior/cellMotion.ts?path';
 import lookbackKeyPath from '../frame/vanilla/lookbackKey.ts?path';
 import framedRowOrderSource from '../frame/vanilla/framedRowOrder.ts?sample';
 
@@ -248,12 +249,12 @@ const scriptPieces: Record<World, ReactNode> = {
       <PieceNote when={'moved runs on every move of the pointer while a grip is held, and rowBeside each time a ' +
         'neighbor gives way. The listener runs each time the table sends row-moved.'}>The table tells the page with an
         event. <code className="monospaced">moved</code> asks the survey which row is under the pointer. When a neighbor
-        gives way, <code className="monospaced">rowBeside</code> sends <code
+        gives way, <code className="monospaced">rowBeside</code> records the crossing in the table’s own store, which
+        works out how far each row it passed slides. Then it sends <code
           className="monospaced">row-moved</code> from the table element. It is a custom event, one the script names
-        itself, and it carries the row, its new place and the order the rows stood in. <code
-          className="monospaced">rowShoving</code> starts the neighbors sliding. The page listens for the event, turns
-        each row’s name on the page into its key in the store, and dispatches the action above. The table’s script never
-        reaches into the store.</PieceNote>
+        itself, and it carries the row, its new place and the order the rows stood in. The page listens for the event,
+        turns each row’s name on the page into its key in the page’s store, and dispatches the action above. The table’s
+        script never reaches into that store.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
       <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(frameRowsSource, 'const reseat = (')}/></code></pre>
@@ -318,7 +319,7 @@ const workingCode: Record<World, readonly string[]> = {
     tableBuildPath, keptRowsSource.path, rowOrderHookPath, rowOrderPath, rowTraversalPath, reportSource.path,
     rowGripCss.path, sortableTableCssPath],
   vanilla: [...sharedCode, ownSizesPath, namedSizesPath, surveyedTableSource.path,
-    frameRowGripSource.path, carryPath, dragSortableSource.path,
+    frameRowGripSource.path, carryPath, cellMotionPath, dragSortableSource.path,
     bootSource.path, lookbackKeyPath,
     frameRowsSource.path, focusKeeperPath, framedRowOrderSource.path, chosenRowsPath, rowsMovedPath, tableBuildPath,
     rowOrderHookPath, rowOrderPath, reportSource.path, rowGripCss.path, sortableTableCssPath, frameHtml.path]

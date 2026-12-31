@@ -97,6 +97,7 @@ describe('the code of the part Move a row', () => {
       ['vanilla/tableBehavior/surveyedTable.ts', `${onGitHub}/pages/Demos/Tables/frame/vanilla/tableBehavior/surveyedTable.ts`],
       ['vanilla/tableBehavior/rowGrip.ts', `${onGitHub}/pages/Demos/Tables/frame/vanilla/tableBehavior/rowGrip.ts`],
       ['vanilla/tableBehavior/carry.ts', `${onGitHub}/pages/Demos/Tables/frame/vanilla/tableBehavior/carry.ts`],
+      ['vanilla/tableBehavior/cellMotion.ts', `${onGitHub}/pages/Demos/Tables/frame/vanilla/tableBehavior/cellMotion.ts`],
       ['frame/vanilla/dragSortable.ts', `${onGitHub}/pages/Demos/Tables/frame/vanilla/dragSortable.ts`],
       ['ArrangedRowsTable/vanilla/boot.ts', `${onGitHub}/pages/Demos/Tables/builds/ArrangedRowsTable/vanilla/boot.ts`],
       ['frame/vanilla/lookbackKey.ts', `${onGitHub}/pages/Demos/Tables/frame/vanilla/lookbackKey.ts`],
