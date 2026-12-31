@@ -18,7 +18,6 @@
     "lint:style": "eslint .",
     "format": "eslint . --fix",
     "lighthouse:record": "node scripts/lighthouse/record.mjs",
-    "media": "playwright test --config=playwright.media.config.cjs",
     "postinstall": "patch-package"
   },
   "dependencies": {
