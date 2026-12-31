@@ -5,7 +5,7 @@ import {useHydration} from '@components';
 import {useEasel} from '@pages/Gallery/ArtPiece/easel';
 import {Image, pictureSizes} from '@pages/Gallery/Image';
 import {useGallery} from '@pages/Gallery/wall';
-import {galleryCollections} from '@pages/Gallery/galleryCollections';
+import {useGalleryCollections} from '@pages/Gallery/useGalleryCollections';
 import {openingChoices} from '@pages/Gallery/openingChoices';
 import {bannerChange, useBannerDispatch} from '@banners';
 import {errorPhrases} from '@transport';
@@ -20,6 +20,7 @@ const artistOf = ({artistInfo}: Art) => ({
 
 export const ArtPiece: FC = () => {
   const {easel, dispatch} = useEasel();
+  const collections = useGalleryCollections();
   const dispatchBanner = useBannerDispatch();
   const {'gallery-tab': museum} = useGallery();
   const {id} = useParams<{id: string}>();
@@ -28,11 +29,11 @@ export const ArtPiece: FC = () => {
   useEffect(() => museumReply.ask(
     hydrated
       ? maybe(id).map(chosen => () =>
-        galleryCollections.work({id: chosen, museum: maybe(museum).orElse(openingChoices.museum)}))
+        collections.work({id: chosen, museum: maybe(museum).orElse(openingChoices.museum)}))
       : nothing(),
     dispatch,
     error => dispatchBanner(bannerChange.raised(errorPhrases.with('the museum')(error)))
-  ), [hydrated, id, museum, dispatch, dispatchBanner]);
+  ), [collections, hydrated, id, museum, dispatch, dispatchBanner]);
 
   return <>
     {museumReply.awaited(easel) && <progress className="loading spinning-dots" aria-label="loading piece"/>}

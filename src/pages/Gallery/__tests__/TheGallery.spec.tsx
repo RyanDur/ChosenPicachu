@@ -6,6 +6,8 @@ import {siteLinks} from '@__test_support/siteLinks';
 import {TestApp} from '@__test_support/TestApp';
 import {museumResponses, museumArt, standInMuseums} from '@components/museums/__test_support';
 import {render, waitFor} from '@testing-library/react';
+import {http, HttpResponse} from 'msw';
+import {server} from '@__test_support/server';
 import {Paths} from '@navigation';
 import {environment} from '@transport';
 import {limits} from '@pages/Gallery/limits';
@@ -54,6 +56,15 @@ describe('The gallery.', () => {
     expect(await artGallery.framesAppear()).toHaveLength(museumResponses.aic.allArt.data.length);
     expect(artGallery.loadingSign()).not.toBeInTheDocument();
     expect(artGalleryPage.emptyWallIfAny()).not.toBeInTheDocument();
+  });
+
+  test('the wall is asked for at the address the page is handed', async () => {
+    const aicDomain = 'https://another-museum.test/artworks';
+    server.use(http.get(`${aicDomain}/search`, () => HttpResponse.json(museumResponses.aic.allArt)));
+
+    render(<TestApp at={Paths.artGallery} environment={{aicDomain}}/>);
+
+    expect(await artGallery.framesAppear()).toHaveLength(museumResponses.aic.allArt.data.length);
   });
 
   describe('when looking at an individual piece', () => {
