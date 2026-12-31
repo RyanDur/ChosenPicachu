@@ -1,4 +1,3 @@
-import {NavigateOptions} from 'react-router';
 import {useGallery} from '@pages/Gallery/wall';
 import {useGalleryLinks} from '@pages/Gallery/galleryLinks';
 
@@ -7,7 +6,8 @@ export const useGalleryAddress = () => {
   const {keep, without} = useGallery();
 
   return {
-    choose: (chosen: Parameters<typeof keep>[0], options?: NavigateOptions) => keep(chosen, {...options, to: gallery}),
-    leaveOut: (names: string[], options?: NavigateOptions) => without(names, {...options, to: gallery})
+    choose: (chosen: Parameters<typeof keep>[0]) => keep(chosen, {to: gallery}),
+    chooseFromTop: (chosen: Parameters<typeof keep>[0]) => keep(chosen, {to: gallery, preventScrollReset: false}),
+    leaveOut: (names: string[]) => without(names, {to: gallery})
   };
 };
