@@ -5,12 +5,12 @@ import {classes, useHydration} from '@components';
 import {Choice, PillGlider} from '@components/PillGlider';
 import {useDecodedSearchParams} from '@navigation/searchParams';
 import {usePopoverClosing} from '@page/popoverClosing';
-import {carve, Line, lines, Snippet} from '@components/samples';
+import {Line, lines, Snippet} from '@components/samples';
 import {Exhibit, ResultLine} from '../../../Exhibit';
 import {useExhibitStep} from '../../../exhibitSteps';
 import {PartTermLink} from '../../partLinks';
 import {popoverDefaultRule} from '../../popoverDefaultRule';
-import sheet from './TopLayerExhibit.css?sample';
+import {topLayerSamples} from './topLayerSamples';
 import '../../ZIndex.css';
 import '../../../LittleWindow.css';
 import '../../LittlePage.css';
@@ -28,23 +28,6 @@ const places: Choice<Place>[] = [
 
 type PlacementExplanation = {verdict: string; placementReason: ReactNode; commonUse: string; rules: Line[]};
 
-const markup = (place: Place): Line[] => [
-  lines.plain('<section class="card one">'),
-  ...lines.marked([
-    lines.plain('  <button popovertarget="sort">'),
-    lines.plain('    Sort by'),
-    lines.plain('  </button>'),
-    lines.plain(`  <ul id="sort" class="${classes.of('sort-list', place !== 'left-alone' && place)}" popover>…</ul>`)
-  ]),
-  lines.plain('</section>'),
-  lines.plain('<section class="card two">…</section>')
-];
-
-const ourRule = (selector: string): Line[] => [
-  lines.plain('/* our rule */'),
-  ...lines.marked(lines.fromExhibit(carve.unit(sheet, selector)))
-];
-
 const anchorNote =
   'To place the list against its button we need an anchor, and the steps further down this page use one.';
 
@@ -55,7 +38,7 @@ const explanations: Record<Place, PlacementExplanation> = {
       site’s reset zeroes a list’s margin and takes that centering away, so the list gets <code
       className="monospaced">margin: auto</code> back.</>,
     commonUse: 'A notice that belongs to the whole page.',
-    rules: lines.marked(lines.fromExhibit(carve.unit(sheet, '.sort-list {')))
+    rules: topLayerSamples.listRule
   },
   'top-corner': {
     verdict: 'The list opens in the window’s top right corner, over the page.',
@@ -64,7 +47,7 @@ const explanations: Record<Place, PlacementExplanation> = {
       auto for the other two. Once an edge is auto, the browser treats the auto margins as zero, so the list is no
       longer centered. {anchorNote}</>,
     commonUse: 'A banner or a notice in the corner of the window.',
-    rules: ourRule('.sort-list.top-corner {')
+    rules: topLayerSamples.topCornerRule
   },
   'bottom-middle': {
     verdict: 'The list opens at the bottom of the window, centered from side to side.',
@@ -73,7 +56,7 @@ const explanations: Record<Place, PlacementExplanation> = {
       className="monospaced">--base-x-2</code>, 16px at the default text size, above the bottom of the window, still
       centered from side to side. {anchorNote}</>,
     commonUse: 'A toast, the short message that rises from the bottom of the window.',
-    rules: ourRule('.sort-list.bottom-middle {')
+    rules: topLayerSamples.bottomMiddleRule
   },
   'bottom-corner': {
     verdict: 'The list opens in the window’s bottom left corner.',
@@ -82,12 +65,9 @@ const explanations: Record<Place, PlacementExplanation> = {
       className="monospaced">--base-x-2</code>, 16px at the default text size, holds the list off the bottom and the
       left. {anchorNote}</>,
     commonUse: 'A help button’s panel, or a cookie notice.',
-    rules: ourRule('.sort-list.bottom-corner {')
+    rules: topLayerSamples.bottomCornerRule
   }
 };
-
-const cardOneRule: Line[] =
-  lines.marked(lines.fromExhibit(carve.unit(sheet, '.one {\n            position: relative')));
 
 const cardOneRises = 'Card one now rises over card two’s edge, and the list stays above both.';
 
@@ -161,9 +141,10 @@ export const TopLayerExhibit: FC = () => {
           className="monospaced">z-index: 9999</code>.</span>
       </label>
       <section className="side-by-side">
-        <Snippet label="HTML" lines={markup(place)} saysWritten/>
-        <Snippet label="CSS" lines={[...(raised ? [...cardOneRule, lines.blank] : []), ...popoverDefaultRule,
-          lines.blank, ...rules]}/>
+        <Snippet label="HTML" saysWritten
+          lines={topLayerSamples.markup(classes.of('sort-list', place !== 'left-alone' && place))}/>
+        <Snippet label="CSS" lines={[...(raised ? [...topLayerSamples.cardOneRule, lines.blank] : []),
+          ...popoverDefaultRule, lines.blank, ...rules]}/>
       </section>
       <output className="paragraph bold" aria-label="what the list did">{raised ? `${verdict} ${cardOneRises}` : verdict}</output>
       <p className="paragraph">{placementReason}</p>
