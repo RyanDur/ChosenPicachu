@@ -1,8 +1,8 @@
 import {has, not} from '@ryandur/sand';
 import {useHydration} from '@components';
 import {usePlayer} from '@components/lichess';
-import {useNewGame} from '../../chessAddress';
-import {useNewGameFriend, useOpponentChoice} from '../newGameFriend';
+import {useNewGame} from '../../../chessAddress';
+import {useNewGameFriend, useOpponentChoice} from '../../newGameFriend';
 
 type FriendEntry = {readonly isOpen: boolean; readonly isSendable: boolean; readonly needsSigningIn: boolean};
 

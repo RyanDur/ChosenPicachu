@@ -1,9 +1,9 @@
 import {FC, SubmitEvent, useEffect, useEffectEvent, useId} from 'react';
 import {has, not} from '@ryandur/sand';
 import {lichessPlayers} from '@components/lichess/otherPlayers';
-import {useChallenge} from '../../friendChallenge';
-import {useListedFriends} from '../../friends/knownFriends';
-import {useOpponentChoice, useNewGameFriend} from '../newGameFriend';
+import {useChallenge} from '../../../friendChallenge';
+import {useListedFriends} from '../../../friends/knownFriends';
+import {useOpponentChoice, useNewGameFriend} from '../../newGameFriend';
 import {useFriendEntry} from './useFriendEntry';
 
 type FriendFieldProps = {readonly form: string; readonly onEntered: () => void};
