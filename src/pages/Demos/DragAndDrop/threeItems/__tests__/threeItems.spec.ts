@@ -161,10 +161,10 @@ describe('the three items', () => {
     expect(dragOverText).toBeUndefined();
   });
 
-  it('should leave the lifted item faded once the picture is taken', () => {
+  it('should leave only the lifted item faded once the picture is taken', () => {
     const {sent} = after(threeItems.started({on: 'A'}), threeItems.pictureTaken);
 
-    expect(sentEvents.isItemPictured(sent, 'A')).toBe(true);
+    expect(['A', 'B', 'C'].filter(letter => sentEvents.isItemPictured(sent, letter))).toEqual(['A']);
   });
 
   it('should fade nothing when the picture comes after the drop', () => {
