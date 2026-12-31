@@ -1,3 +1,4 @@
+import {maybe} from '@ryandur/sand';
 import * as schema from 'schemawax';
 import {useDecodedSearchParams} from '@navigation/searchParams';
 import {addressNumbers} from './addressNumbers';
@@ -16,8 +17,10 @@ const firstShown = {'gallery-page': openingChoices.page, 'gallery-size': opening
 
 export const useGallery = () => {
   const {wall, dispatch} = useWall();
+  const shown = useDecodedSearchParams(address, firstShown);
   return {
-    ...useDecodedSearchParams(address, firstShown),
+    ...shown,
+    searchBoxText: maybe(shown['gallery-search']).orElse(''),
     wall,
     pages: pages.of(museumReply.standingOf(wall).map(({pagination}) => pagination)),
     dispatch
