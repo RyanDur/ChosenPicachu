@@ -1,4 +1,6 @@
 #root .side-nav {
+  flex-direction: column;
+
   &:not(:popover-open) {
     position: static;
     width: auto;
@@ -11,7 +13,6 @@
     }
 
     display: flex;
-    flex-direction: column;
   }
 
   .path {
