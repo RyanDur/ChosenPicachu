@@ -22,7 +22,7 @@ describe('the Presentation practice tab', () => {
 
     expect(practicePage.linksInDefinitionOf('Place')).toEqual([
       ['style sheet lint', `${Paths.repo}/blob/main/stylelint.config.cjs`],
-      ['class lint', `${Paths.repo}/blob/main/scripts/lint/classes.mjs`],
+      ['class lint', `${Paths.repo}/blob/main/scripts/lint/classes/classes.mjs`],
       ['folder per block', 'https://web.archive.org/web/20241224121848/https://en.bem.info/methodology/history/']
     ]);
   });
@@ -41,7 +41,7 @@ describe('the Presentation practice tab', () => {
     await practicePage.arrivedOn('Presentation');
 
     expect(practicePage.linksInDefinitionOf('Name')).toEqual([
-      ['class lint', `${Paths.repo}/blob/main/scripts/lint/classes.mjs`],
+      ['class lint', `${Paths.repo}/blob/main/scripts/lint/classes/classes.mjs`],
       ['essay', 'https://adamwathan.me/css-utility-classes-and-separation-of-concerns/'],
       ['utility-first page', 'https://v3.tailwindcss.com/docs/utility-first']
     ]);
