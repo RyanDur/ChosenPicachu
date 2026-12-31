@@ -7,7 +7,7 @@ import {pieces, Promoted} from '../pieces';
 import {material} from '../rules';
 import {Square} from '../squares';
 import {Game, game, GameRecord} from './game';
-import {LetGo, PlaceMoved, press, PressOutcome} from './press';
+import {Released, PlaceMoved, press, PressOutcome} from './press';
 
 type Pressed = {readonly type: 'pressed'; readonly square: Square};
 type Became = {readonly type: 'became'; readonly kind: Promoted};
@@ -20,7 +20,7 @@ type StandingTold = {readonly type: 'standingTold'};
 type Slid = {readonly type: 'slid'};
 
 export type GameAction =
-  PlaceMoved | Pressed | Became | LetGo | Ended | PlayedElsewhere | PlayedOn | SentBack | Explained | StandingTold
+  PlaceMoved | Pressed | Became | Released | Ended | PlayedElsewhere | PlayedOn | SentBack | Explained | StandingTold
   | Slid;
 
 type Change = Exclude<GameAction, Pressed | Became> | PressOutcome;
@@ -30,7 +30,7 @@ const change = actions.creatorsOf<GameAction>();
 const placeMoved = change('placeMoved');
 const pressed = change('pressed');
 const became = change('became');
-const letGo = change('letGo');
+const released = change('released');
 const playedElsewhere = change('playedElsewhere');
 const playedOn = change('playedOn');
 const ended = change('ended');
@@ -56,7 +56,7 @@ const withNoReason = (played: Game): Game => unions.someCaseOf(played.lastHappen
   explained: (): Game => ({...played, lastHappening: {type: 'reasonCleared'}})
 }).orElse(played);
 
-const placeAfterLettingGo = (played: Game): Square =>
+const placeAfterRelease = (played: Game): Square =>
   maybe(played.promoting).map(({from}) => from).orElse(played.place);
 
 const changed = reducers.from<Game, Change>({
@@ -64,7 +64,7 @@ const changed = reducers.from<Game, Change>({
   slid: (played): Game => ({...played, movedHere: undefined}),
   picked: (played, {square}): Game =>
     ({...played, place: square, picked: square, lastHappening: {type: 'pickedUp', square}}),
-  put: (played, {move}): Game => ({
+  moveMade: (played, {move}): Game => ({
     place: move.to,
     moves: [...played.moves, move],
     movedHere: move,
@@ -72,10 +72,10 @@ const changed = reducers.from<Game, Change>({
     lastHappening: {type: 'moved'}
   }),
   lastRankReached: (played, {move}): Game => ({...played, place: move.to, promoting: move}),
-  letGo: (played): Game => maybe(played.picked)
+  released: (played): Game => maybe(played.picked)
     .map((square): Game =>
-      ({...played, place: placeAfterLettingGo(played), picked: undefined, promoting: undefined,
-        lastHappening: {type: 'letGo', square}}))
+      ({...played, place: placeAfterRelease(played), picked: undefined, promoting: undefined,
+        lastHappening: {type: 'released', square}}))
     .orElse(withNoReason(played)),
   turnedAway: (played, {square, refusal}): Game =>
     ({...played, place: square, lastHappening: {type: 'turnedAway', square, refusal}}),
@@ -105,7 +105,7 @@ const actionChange = (played: Game, action: GameAction): Change => unions.caseOf
   slid: (sliding): Change => sliding,
   pressed: ({square}): Change => press.outcome(played, square),
   became: ({kind}): Change => press.promotion(played, kind),
-  letGo: (escaped): Change => escaped,
+  released: (escaped): Change => escaped,
   ended: (ending): Change => ending,
   playedElsewhere: (elsewhere): Change => elsewhere,
   playedOn: (further): Change => further,
@@ -118,6 +118,6 @@ const reduce = (played: Game, action: GameAction): Game =>
   isClaim(action) && not(game.canClaimDraw(played)) ? played : changed(played, actionChange(played, action));
 
 export const gameChange = {
-  reduce, placeMoved, pressed, became, letGo, slid, resigned, ranOutOfTime, drawAgreed, drawClaimed, ended,
+  reduce, placeMoved, pressed, became, released, slid, resigned, ranOutOfTime, drawAgreed, drawClaimed, ended,
   playedElsewhere, playedOn, sentBack, explained, standingTold
 };

@@ -9,7 +9,7 @@ import {Square} from '../squares';
 type Happening =
   | {readonly type: 'started'}
   | {readonly type: 'pickedUp'; readonly square: Square}
-  | {readonly type: 'letGo'; readonly square: Square}
+  | {readonly type: 'released'; readonly square: Square}
   | {readonly type: 'moved'}
   | {readonly type: 'turnedAway'; readonly square: Square; readonly refusal: Refusal}
   | {readonly type: 'sentBack'; readonly because: string}

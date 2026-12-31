@@ -42,6 +42,7 @@ A word goes here when someone has mistaken it, or when a rename retires it. The 
 | gone back | Chess, Chess club | `replay point`, for the move a game is replayed to. |
 | reached | Chess club | `replay point`, for the move a game is replayed to. |
 | report | Tables | `facts`, for what is known of the vanilla frame and of its trades. A report there is the move report, which a screen reader announces. |
+| let go | Chess | `released`, for a piece picked up and put back where it stood. The page still says “let go” to the reader. |
 | in passing | Chess | `enPassant`, for the capture. The page still says “in passing” to the reader. |
 | last move | Shell | `last history step`, for the last push or pop, which a replace leaves as it was. A last move in Chess is the move last played. |
 | modifiers | Parts | `modifier keys`, for Alt, Control and Meta held with another key. A modifier in Practice is BEM's. |

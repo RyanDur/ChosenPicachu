@@ -25,7 +25,7 @@ export const ChessGame: FC = () => {
   const {kind, played, heard, focusOnBoard, region, dispatch} = useChessGame();
   const takesMoveBack = (): void => {
     maybe(played.promoting).map(({from}) => {
-      dispatch(gameChange.letGo());
+      dispatch(gameChange.released());
       focusOnBoard.sends(from);
     });
   };

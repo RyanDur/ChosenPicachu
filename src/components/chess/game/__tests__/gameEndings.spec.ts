@@ -66,7 +66,7 @@ describe('a game that has ended', () => {
   });
 
   test('should stay ended when the player lets go', () => {
-    expect(gameReading.of(gameChange.reduce(drawn, gameChange.letGo())).hasEnded()).toBe(true);
+    expect(gameReading.of(gameChange.reduce(drawn, gameChange.released())).hasEnded()).toBe(true);
   });
 });
 

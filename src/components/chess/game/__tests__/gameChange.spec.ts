@@ -25,18 +25,18 @@ describe('a game of chess', () => {
 
 describe('letting go', () => {
   test('should drop the pick', () => {
-    expect(gameChange.reduce(pressedIn(game.start, 'e2'), gameChange.letGo()).picked).toBeUndefined();
+    expect(gameChange.reduce(pressedIn(game.start, 'e2'), gameChange.released()).picked).toBeUndefined();
   });
 
   test('should leave the board as it was', () => {
-    expect(game.placement(gameChange.reduce(pressedIn(game.start, 'e2'), gameChange.letGo())))
+    expect(game.placement(gameChange.reduce(pressedIn(game.start, 'e2'), gameChange.released())))
       .toEqual(placement.starting);
   });
 
   test('should give back the very same game when nothing is held', () => {
     const moved = pressedIn(game.start, 'e2', 'e4');
 
-    expect(gameChange.reduce(moved, gameChange.letGo())).toBe(moved);
+    expect(gameChange.reduce(moved, gameChange.released())).toBe(moved);
   });
 });
 

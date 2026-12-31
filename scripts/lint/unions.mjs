@@ -105,8 +105,8 @@ const declaredAnswers = {
 
 const irregularPastForms = [
   'awoken', 'became', 'brought', 'came', 'chose', 'chosen', 'dealt', 'drawn', 'fell', 'forgotten', 'found',
-  'gave', 'given', 'gone', 'grown', 'heard', 'held', 'hidden', 'kept', 'left', 'let', 'put', 'ran', 'reread',
-  'reset', 'said', 'sat', 'seen', 'sent', 'slid', 'stood', 'taken', 'told', 'took', 'unheard', 'went',
+  'gave', 'given', 'gone', 'grown', 'heard', 'held', 'hidden', 'kept', 'left', 'let', 'made', 'put', 'ran',
+  'reread', 'reset', 'said', 'sat', 'seen', 'sent', 'slid', 'stood', 'taken', 'told', 'took', 'unheard', 'went',
   'withdrawn', 'written'
 ];
 

@@ -45,7 +45,7 @@ const bySide = (standing: string): Voice => ({
 const heard = (played: Game, voice: Voice): string => unions.caseOf(played.lastHappening, {
   started: (): string => voice.standing,
   pickedUp: ({square}): string => `${pieceSaid(played, square)}, picked up`,
-  letGo: ({square}): string => `${pieceSaid(played, square)}, let go`,
+  released: ({square}): string => `${pieceSaid(played, square)}, let go`,
   moved: (): string => moveHeard(played, voice),
   turnedAway: ({square, refusal}): string => `${pieceSaid(played, square)}. ${arbiter.reasonFor(refusal)}`,
   sentBack: ({because}): string => because,
