@@ -30,7 +30,7 @@ type RefusalArgument<Action extends TaggedAction, Type> = SoundnessCheck<Action,
 
 type Actions = {
   creatorsOf: <Action extends TaggedAction = never>() =>
-  <Type extends Action['type']>(type: Type, ...refused: RefusalArgument<Action, Type>) => Creator<Action, Type>;
+    <Type extends Action['type']>(type: Type, ...refused: RefusalArgument<Action, Type>) => Creator<Action, Type>;
 };
 
 const creator = <Type extends PropertyKey>(type: Type, ..._refused: never[]) =>
