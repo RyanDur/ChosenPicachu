@@ -5,7 +5,7 @@ import {useHydration} from '@components';
 import {decodedChoices, useCarriedAddress, useDecodedSearchParams} from '@navigation/searchParams';
 import {tabOldLinks} from './tabOldLinks';
 import {allRetiredChoices} from './allRetiredChoices';
-import {movedAddress} from './movedAddress';
+import {readerDestination} from './readerDestination';
 
 export const RetiredAddressRedirect: FC = () => {
   const {pathname, hash, search} = useLocation();
@@ -15,7 +15,7 @@ export const RetiredAddressRedirect: FC = () => {
   const written = useDecodedSearchParams(allRetiredChoices.asWritten);
   const carried = useCarriedAddress().without(allRetiredChoices.names);
   const hydrated = useHydration();
-  const destination = movedAddress(tabOldLinks
+  const destination = readerDestination(tabOldLinks
     .reduce((first: Maybe<string>, oldLinks) =>
       first.or(() => oldLinks.movedFrom(pathname, decoded, hash, namesAsWritten).map(createPath)), nothing())
     .map(place => carried.toward(place).address));
