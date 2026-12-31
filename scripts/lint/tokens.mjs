@@ -3,7 +3,7 @@ import {readdirSync, readFileSync} from 'node:fs';
 import {join, resolve} from 'node:path';
 
 import stylelint from 'stylelint';
-import {breakpointsHeld} from './media.mjs';
+import {breakpointsHeld} from './media/index.mjs';
 
 const name = 'chosen/token-read';
 const sources = /\.(css|ts|tsx|html|svg)$/;

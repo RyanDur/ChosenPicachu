@@ -1,7 +1,7 @@
 import {join} from 'node:path';
 import stylelint from 'stylelint';
 import {describe, expect, it} from 'vitest';
-import {namedBreakpointsPlugin} from '../lint/media.mjs';
+import {namedBreakpointsPlugin} from '../lint/media/index.mjs';
 
 const fixtures = join(import.meta.dirname, 'fixtures', 'media');
 
