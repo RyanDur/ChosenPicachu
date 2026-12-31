@@ -1,14 +1,18 @@
 import {not} from '@ryandur/sand';
 import {Rank, RowAndColumn, Square, squares, Way} from '../squares';
-import {Movement} from './movement';
 import {openSquares} from './openSquares';
 import {Placement, Side} from './piece';
+import {PieceProfile} from './pieceProfile';
 
 const forward: Readonly<Record<Side, Way>> = {white: 'right', black: 'left'};
 
 const startingRanks: Readonly<Record<Side, Rank>> = {white: 2, black: 7};
 
 const lastRanks: Readonly<Record<Side, Rank>> = {white: 8, black: 1};
+
+const promotions = ['queen', 'rook', 'bishop', 'knight'] as const;
+
+export type Promoted = typeof promotions[number];
 
 const startingRank = (side: Side): Rank => startingRanks[side];
 
@@ -29,10 +33,12 @@ const forwardDiagonals = (side: Side): readonly RowAndColumn[] => {
 const squaresToTake = (placed: Placement, from: Square, side: Side): readonly Square[] =>
   openSquares.atDistances(placed, from, side, forwardDiagonals(side)).filter(square => placed.has(square));
 
-const movement: Movement = {
+const profile: PieceProfile = {
+  glyph: '♟\uFE0E',
+  letter: 'P',
   reach: (placed, from, side) => [...squaresAhead(placed, from, side), ...squaresToTake(placed, from, side)],
   rule: 'A pawn moves forward one square, or two from its starting square, when the way is empty.'
     + ' It takes one square forward on a diagonal.'
 };
 
-export const pawn = {...movement, startingRank, promotesOn};
+export const pawn = {...profile, startingRank, promotions, promotesOn};

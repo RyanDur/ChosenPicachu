@@ -1,17 +1,10 @@
 import {maybe, Maybe} from '@ryandur/sand';
-import {Kind} from '../pieces';
+import {Kind, pieces} from '../pieces';
 import {Castle} from '../rules';
 import {MoveReading} from './moveReading';
 import {Threat} from './threats';
 
-const letters: Readonly<Record<Kind, string>> = {
-  king: 'K',
-  queen: 'Q',
-  rook: 'R',
-  bishop: 'B',
-  knight: 'N',
-  pawn: ''
-};
+const letterWritten = (kind: Kind): string => kind === 'pawn' ? '' : pieces.letterOf(kind);
 
 const threatMarks: Readonly<Record<Threat, string>> = {check: '+', checkmate: '#'};
 
@@ -22,11 +15,11 @@ const castlingMarks: Readonly<Record<Castle['wing'], string>> = {king: 'O-O', qu
 const castled = ({wing}: Castle, threat: Maybe<Threat>): string => `${castlingMarks[wing]}${threatMark(threat)}`;
 
 const of = ({kind, cameFrom, taken, to, becomes, threat}: MoveReading): string => [
-  letters[kind],
+  letterWritten(kind),
   cameFrom,
   taken.map(() => 'x').orElse(''),
   to,
-  maybe(becomes).map(promoted => `=${letters[promoted]}`).orElse(''),
+  maybe(becomes).map(promoted => `=${letterWritten(promoted)}`).orElse(''),
   threatMark(threat)
 ].join('');
 
