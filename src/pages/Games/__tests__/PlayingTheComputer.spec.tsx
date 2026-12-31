@@ -3,6 +3,7 @@ import {Paths} from '@navigation';
 import {environment} from '@transport';
 import {FreshBrowser} from '@__test_support/freshBrowser';
 import {lichessGame, playersAccess} from '@components/lichess/__test_support';
+import {banners} from '@banners/Banners/__test_support/banners';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
 import {chessBoard} from '../Chess/ChessGame/ChessBoard/__test_support/chessBoard';
 import {moveList} from '../Chess/ChessGame/MovesCard/MoveList/__test_support/moveList';
@@ -297,7 +298,7 @@ describe('a move Lichess does not take', () => {
     await waitFor(() => expect(signIn.isKeptIn(browser)).toBe(false));
     await signIn.goesTo('Games');
     await signIn.opener();
-    expect(signIn.saysIfAny('Your Lichess sign-in has ended. Sign in again.')).toBeNull();
+    expect(banners.saysIfAny('Your Lichess sign-in has ended. Sign in again.')).toBeNull();
   });
 
   test('should not say the sign-in has ended when the player signed out before Lichess refused the move', async () => {
@@ -313,7 +314,7 @@ describe('a move Lichess does not take', () => {
     await signIn.goesTo('Home');
     await signIn.goesTo('Games');
     await signIn.opener();
-    expect(signIn.saysIfAny('Your Lichess sign-in has ended. Sign in again.')).toBeNull();
+    expect(banners.saysIfAny('Your Lichess sign-in has ended. Sign in again.')).toBeNull();
   });
 
   test('should say the sign-in has ended when Lichess no longer takes it', async () => {
@@ -322,7 +323,7 @@ describe('a move Lichess does not take', () => {
 
     await sending.refuses(401);
 
-    await waitFor(() => expect(signIn.saysIfAny('Your Lichess sign-in has ended. Sign in again.')).toBeVisible());
+    expect(await banners.says('Your Lichess sign-in has ended. Sign in again.')).toBeVisible();
   });
 
   test('should not say the sign-in changed when it has ended', async () => {

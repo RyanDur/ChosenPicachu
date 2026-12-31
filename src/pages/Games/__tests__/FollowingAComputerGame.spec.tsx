@@ -5,6 +5,7 @@ import {environment} from '@transport';
 import {FreshBrowser} from '@__test_support/freshBrowser';
 import type {PageTime} from '@page/pageTime';
 import {lichessGame, playersAccess} from '@components/lichess/__test_support';
+import {banners} from '@banners/Banners/__test_support/banners';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
 import {chessBoard} from '../Chess/ChessGame/ChessBoard/__test_support/chessBoard';
 import {chessSides} from '../Chess/ChessGame/ChessSides/__test_support/chessSides';
@@ -202,7 +203,7 @@ describe('following a game against the computer', () => {
       (await streams.live()).sends(lichessGame.full('e2e4 e7e5'));
 
       await waitFor(async () => expect(await chessGame.heard()).toBe('The computer, pawn, e7 to e5. Your move.'));
-      expect(signIn.saysIfAny(signInEnded)).toBeNull();
+      expect(banners.saysIfAny(signInEnded)).toBeNull();
     });
 
     test('should stop following when the player leaves', async () => {
@@ -554,7 +555,7 @@ describe('the address of a game this browser does not keep', () => {
 
     opensBoardIn(browserOf('Ryan_D', kept));
 
-    expect(await signIn.says(signInEnded)).toBeVisible();
+    expect(await banners.says(signInEnded)).toBeVisible();
     expect(await unopenedGameNote.says(anothersSaid)).toBeVisible();
   });
 });

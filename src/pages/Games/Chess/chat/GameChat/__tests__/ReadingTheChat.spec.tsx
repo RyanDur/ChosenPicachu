@@ -5,6 +5,7 @@ import {environment} from '@transport';
 import {heldLocks} from '@__test_support/heldLocks';
 import {server} from '@__test_support/server';
 import {lichessChat, GameFields, lichessGame} from '@components/lichess/__test_support';
+import {banners} from '@banners/Banners/__test_support/banners';
 import {chessGame} from '../../../ChessGame/__test_support/chessGame';
 import {chessBoard} from '../../../ChessGame/ChessBoard/__test_support/chessBoard';
 import {chessClub} from '../../../ChessClub/__test_support/chessClub';
@@ -189,7 +190,7 @@ describe('reading what is said in a game', () => {
 
     await chat.refuses(1, 401);
 
-    expect(await signIn.says('Your Lichess sign-in has ended. Sign in again.')).toBeVisible();
+    expect(await banners.says('Your Lichess sign-in has ended. Sign in again.')).toBeVisible();
     expect(gameChat.cardIfAny()).toBeNull();
   });
 
@@ -202,7 +203,7 @@ describe('reading what is said in a game', () => {
 
     (await streams.live()).sends(lichessGame.full('', {opponent: lichessGame.person}));
 
-    expect(await signIn.says('Your Lichess sign-in has ended. Sign in again.')).toBeVisible();
+    expect(await banners.says('Your Lichess sign-in has ended. Sign in again.')).toBeVisible();
   });
 
   test('should send a move while Lichess has not yet answered for the chat, then show what was said', async () => {
@@ -302,7 +303,7 @@ describe('reading the chat in a second tab', () => {
 
     await chat.refuses(1, 401);
 
-    expect(await signIn.says('Your Lichess sign-in has ended. Sign in again.')).toBeVisible();
+    expect(await banners.says('Your Lichess sign-in has ended. Sign in again.')).toBeVisible();
     expect(gameChat.cardIfAny()).toBeNull();
   });
 
@@ -398,7 +399,7 @@ describe('reading the chat in a second tab', () => {
 
     await opened.chat.refuses(2, 401);
 
-    expect(await signIn.says('Your Lichess sign-in has ended. Sign in again.')).toBeVisible();
+    expect(await banners.says('Your Lichess sign-in has ended. Sign in again.')).toBeVisible();
     expect(gameChat.cardIfAny()).toBeNull();
   });
 
