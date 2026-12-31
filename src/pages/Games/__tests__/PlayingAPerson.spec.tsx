@@ -3,6 +3,7 @@ import {Paths} from '@navigation';
 import {environment} from '@transport';
 import {GameFields, lichessGame, listedGames} from '@components/lichess/__test_support';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
+import {chessSides} from '../Chess/ChessGame/ChessSides/__test_support/chessSides';
 import {chessClub} from '../Chess/ChessClub/__test_support/chessClub';
 import {gameMenu} from '../Chess/gameMenu/GameMenu/__test_support/gameMenu';
 import {chessDashboard} from '../Chess/ChessClub/ChessDashboard/__test_support/chessDashboard';
@@ -38,7 +39,7 @@ describe('a game against a person', () => {
   test('should name the person at their side of the board', async () => {
     await opensBoard('', {side: 'black'});
 
-    expect(await chessGame.sidesRead()).toEqual(['iris_mori white to move', 'Ryan_D black']);
+    expect(await chessSides.read()).toEqual(['iris_mori white to move', 'Ryan_D black']);
   });
 
   test('should say it is the person’s move', async () => {

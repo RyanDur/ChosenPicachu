@@ -5,6 +5,7 @@ import {environment} from '@transport';
 import {FreshBrowser} from '@__test_support/freshBrowser';
 import {lichessGame} from '@components/lichess/__test_support';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
+import {chessSides} from '../Chess/ChessGame/ChessSides/__test_support/chessSides';
 import {gameMenu} from '../Chess/gameMenu/GameMenu/__test_support/gameMenu';
 import {KeptGame, keptGames} from '../Chess/keptGames';
 import {playersTime} from '../Chess/__test_support/playersTime';
@@ -133,7 +134,7 @@ describe('how a game against the computer ended', () => {
 
     stream.sends(lichessGame.state('', 'aborted'));
 
-    await waitFor(async () => expect(await chessGame.sidesRead()).toEqual(['Computer black', 'Ryan_D white']));
+    await waitFor(async () => expect(await chessSides.read()).toEqual(['Computer black', 'Ryan_D white']));
   });
 
   test('should mark both names with a draw when Lichess reports one', async () => {
@@ -141,7 +142,7 @@ describe('how a game against the computer ended', () => {
 
     stream.sends(lichessGame.state(oneMoveEach, 'draw'));
 
-    await waitFor(async () => expect(await chessGame.sidesRead())
+    await waitFor(async () => expect(await chessSides.read())
       .toEqual(['Computer black draw', 'Ryan_D white draw']));
   });
 

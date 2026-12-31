@@ -4,6 +4,7 @@ import {environment} from '@transport';
 import {appAddress} from '@__test_support/appAddress';
 import {lichessGame} from '@components/lichess/__test_support';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
+import {chessSides} from '../Chess/ChessGame/ChessSides/__test_support/chessSides';
 import {gameMenu} from '../Chess/gameMenu/GameMenu/__test_support/gameMenu';
 import {chessDashboard} from '../Chess/ChessClub/ChessDashboard/__test_support/chessDashboard';
 import {removalQuestion} from '../Chess/boards/KeptBoards/RemovalQuestion/__test_support/removalQuestion';
@@ -162,7 +163,7 @@ describe('the board of a game against the computer', () => {
   test('should name the computer, then the player, each with their color', async () => {
     opensBoardWith(asWhite);
 
-    expect(await chessGame.sidesRead()).toEqual(['Computer black', 'Ryan_D white to move']);
+    expect(await chessSides.read()).toEqual(['Computer black', 'Ryan_D white to move']);
   });
 
   test('should say it is the player’s move, and the color they play', async () => {

@@ -8,6 +8,7 @@ import {Move} from '@components/chess';
 import {TimeLeft} from '@components/chess/clock';
 import {lichessGame} from '@components/lichess/__test_support';
 import {chessGame} from '../../__test_support/chessGame';
+import {sideClock} from '../SideClock/__test_support/sideClock';
 import {gameMenu} from '../../../gameMenu/GameMenu/__test_support/gameMenu';
 import {chessDashboard} from '../../../ChessClub/ChessDashboard/__test_support/chessDashboard';
 import {openKeptGame} from '../../../__test_support/openKeptGame';
@@ -44,11 +45,11 @@ describe('the clocks beside the names', () => {
 
   test('should count down for the side to move', async () => {
     const {passes} = opens(tenMinutes);
-    expect(await chessGame.clock('White’s clock')).toHaveTextContent('10:00');
+    expect(await sideClock.named('White’s clock')).toHaveTextContent('10:00');
 
     await passes(5 * millisecondsInSecond);
 
-    expect(await chessGame.clock('White’s clock')).toHaveTextContent('09:55');
+    expect(await sideClock.named('White’s clock')).toHaveTextContent('09:55');
   });
 
   test('should hold still for the side that waits', async () => {
@@ -57,7 +58,7 @@ describe('the clocks beside the names', () => {
 
     await passes(5 * millisecondsInSecond);
 
-    expect(await chessGame.clock('Black’s clock')).toHaveTextContent('10:00');
+    expect(await sideClock.named('Black’s clock')).toHaveTextContent('10:00');
   });
 
   test('should count down for the other side once a side has moved', async () => {
@@ -69,8 +70,8 @@ describe('the clocks beside the names', () => {
 
     await passes(3 * millisecondsInSecond);
 
-    expect(await chessGame.clock('White’s clock')).toHaveTextContent('09:55');
-    expect(await chessGame.clock('Black’s clock')).toHaveTextContent('09:57');
+    expect(await sideClock.named('White’s clock')).toHaveTextContent('09:55');
+    expect(await sideClock.named('Black’s clock')).toHaveTextContent('09:57');
   });
 
   test('should wait until both sides have moved', async () => {
@@ -79,20 +80,20 @@ describe('the clocks beside the names', () => {
 
     await passes(5 * millisecondsInSecond);
 
-    expect(await chessGame.clock('Black’s clock')).toHaveTextContent('10:00');
+    expect(await sideClock.named('Black’s clock')).toHaveTextContent('10:00');
   });
 
   test('should say the days for a move, which do not count down', async () => {
     opens({...tenMinutes, clock: {type: 'eachMove', days: 2}});
 
-    expect(await chessGame.clock('White’s clock')).toHaveTextContent('2 days');
+    expect(await sideClock.named('White’s clock')).toHaveTextContent('2 days');
   });
 
   test('should not be there in a game without one', async () => {
     opens({...tenMinutes, clock: undefined});
     await chessGame.found();
 
-    expect(chessGame.clocksIfAny()).toHaveLength(0);
+    expect(sideClock.allIfAny()).toHaveLength(0);
   });
 
   test('should end the game for the side that runs out', async () => {
@@ -131,7 +132,7 @@ describe('the clocks beside the names', () => {
   test('should show the time that was left when the game is opened again', async () => {
     opens({...tenMinutes, timeLeft: {white: 60_000, black: 42_000}});
 
-    expect(await chessGame.clock('Black’s clock')).toHaveTextContent('00:42');
+    expect(await sideClock.named('Black’s clock')).toHaveTextContent('00:42');
   });
 
   test('should keep the time left when the players go back to the dashboard', async () => {
@@ -159,7 +160,7 @@ describe('the clocks beside the names', () => {
       ...tenMinutes, moves: [...bothMovedOnce, {from: 'g1', to: 'f3'}], timeLeft: {white: 30_000, black: 60_000}
     });
 
-    await waitFor(async () => expect(await chessGame.clock('White’s clock')).toHaveTextContent('00:30'));
+    await waitFor(async () => expect(await sideClock.named('White’s clock')).toHaveTextContent('00:30'));
     expect(keptGames.readFrom(otherTab).map(({games}) => games[0].ending).orElse(undefined)).toBeUndefined();
   });
 
@@ -214,7 +215,7 @@ describe('the clocks of a game against the computer', () => {
   test('should show the time Lichess sends', async () => {
     await lichessSends({white: 500_000, black: 42_000});
 
-    await waitFor(async () => expect(await chessGame.clock('Computer’s clock')).toHaveTextContent('00:42'));
+    await waitFor(async () => expect(await sideClock.named('Computer’s clock')).toHaveTextContent('00:42'));
   });
 
   test('should be the computer’s time on the dashboard while it is the computer’s move', async () => {
@@ -228,12 +229,12 @@ describe('the clocks of a game against the computer', () => {
 
   test('should wait for Lichess to end the game when the player has no time left', async () => {
     const {passes, waitStarts} = await lichessSends({white: millisecondsInSecond, black: 42_000});
-    await waitFor(async () => expect(await chessGame.clock('Computer’s clock')).toHaveTextContent('00:42'));
+    await waitFor(async () => expect(await sideClock.named('Computer’s clock')).toHaveTextContent('00:42'));
     await waitStarts(millisecondsInSecond);
 
     await passes(3 * millisecondsInSecond);
 
-    expect(await chessGame.clock('Your clock')).toHaveTextContent('00:00');
+    expect(await sideClock.named('Your clock')).toHaveTextContent('00:00');
     expect(await chessGame.heard()).toBe('Your move.');
   });
 });

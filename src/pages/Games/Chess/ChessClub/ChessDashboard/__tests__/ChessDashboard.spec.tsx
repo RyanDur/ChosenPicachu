@@ -3,6 +3,7 @@ import {Paths} from '@navigation';
 import {freshBrowser, Tab} from '@__test_support/freshBrowser';
 import {TestApp} from '@__test_support/TestApp';
 import {chessGame} from '../../../ChessGame/__test_support/chessGame';
+import {chessSides} from '../../../ChessGame/ChessSides/__test_support/chessSides';
 import {chessDashboard} from '../__test_support/chessDashboard';
 import {openWithStorageBlocked} from '../../../__test_support/openWithStorageBlocked';
 import {KeptGame, keptGames} from '../../../keptGames';
@@ -35,7 +36,7 @@ describe('the chess dashboard', () => {
 
     await chessDashboard.starts();
 
-    expect(await chessGame.sidesNamed()).toEqual(['White', 'Black']);
+    expect(await chessSides.inOrder()).toEqual(['White', 'Black']);
   });
 
   test('should say before a game that it is kept as an anonymous board while signed out', async () => {

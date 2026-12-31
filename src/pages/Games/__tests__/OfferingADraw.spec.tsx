@@ -6,6 +6,7 @@ import {outdatedTab} from '@__test_support/outdatedTab';
 import type {PageTime} from '@page/pageTime';
 import {GameFields, lichessGame} from '@components/lichess/__test_support';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
+import {sideClock} from '../Chess/ChessGame/ChessSides/SideClock/__test_support/sideClock';
 import {moveList} from '../Chess/ChessGame/MovesCard/MoveList/__test_support/moveList';
 import {gameMenu} from '../Chess/gameMenu/GameMenu/__test_support/gameMenu';
 import {drawOffer} from '../Chess/ChessGame/DrawOffer/__test_support/drawOffer';
@@ -349,7 +350,7 @@ describe('the other player’s answer to a draw', () => {
 
     stream.sends({...lichessGame.state(oneMoveEach), ...lichessGame.timesSent({white: 500_000, black: 42_000})});
 
-    await waitFor(async () => expect(await chessGame.clock('iris_mori’s clock')).toHaveTextContent('00:42'));
+    await waitFor(async () => expect(await sideClock.named('iris_mori’s clock')).toHaveTextContent('00:42'));
     expect(await chessGame.heard()).toBe('White knight, g1, picked up');
   });
 
