@@ -1,8 +1,5 @@
 import {screen} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import {heldClock} from '@__test_support/heldClock';
-
-const mouseRestWaitMilliseconds = 200;
 
 const opener = (): HTMLElement => screen.getByRole('button', {name: 'Nf3'});
 
@@ -25,6 +22,5 @@ export const approachPopover = {
   mouseCrosses,
   presses: async (): Promise<void> => userEvent.click(opener()),
   reachedByKeyboard,
-  pressesTab: async (): Promise<void> => userEvent.tab(),
-  untilItWouldHaveShown: (): Promise<void> => heldClock.moves(mouseRestWaitMilliseconds)
+  pressesTab: async (): Promise<void> => userEvent.tab()
 };
