@@ -134,8 +134,8 @@ describe('what the table tells under it on the part Order the rows by a measure'
   test('before any choice, holds the columns and the trader’s rows, ordered by no measure', async () => {
     await opensOrderedPart();
 
-    expect(aggregations.told(orderedRows, arrangementLine)).toMatch(
-      /^columns: lookback, trades, buys, sells, volume, vwap, change\. Rows: .+\. Ordered by: no measure\.$/);
+    expect(aggregations.told(orderedRows, arrangementLine)).toBe('columns: lookback, trades, buys, sells, volume, vwap, change. ' +
+      'Rows: this minute, last 5 minutes, last 15 minutes, this hour, session. Ordered by: no measure.');
   });
 
   test('before any choice, hands the table the trader’s rows', async () => {
