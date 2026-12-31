@@ -66,7 +66,7 @@ const ruleLocation = ((): Drawing<'wide' | 'stacked'> => {
   const ownSheets = ['Table.css', 'ColumnHeader.css'] as const;
 
   type Column = {readonly x: number; readonly y: number; readonly width: number; readonly kind: Box['kind']};
-  type Arrow = {readonly points: readonly Point[]; readonly word: Point};
+  type Arrow = {readonly strokes: readonly (readonly Point[])[]; readonly word: Point};
 
   const row = (label: string, {x, y, width, kind}: Column, at: number): Box =>
     ({label, kind, x, y: y + at * 24, width, height: 18});
@@ -75,63 +75,69 @@ const ruleLocation = ((): Drawing<'wide' | 'stacked'> => {
   const rowOf = <Label extends string>(labels: readonly Label[], label: Label, placed: Column): Box =>
     row(label, placed, labels.indexOf(label));
 
-  const tree = (x: number, y: number): {boxes: Box[]; surface: Box} => {
+  const tree = (x: number, y: number): {boxes: Box[]; folder: Box; surface: Box} => {
+    const folder: Box = {label: 'src/styles', kind: 'outline', x, y, width: 210, height: 432};
     const words: Column = {x: x + 18, y: y + 162, width: 174, kind: 'outline'};
     return {
       boxes: [
-        {label: 'src/styles', kind: 'outline', x, y, width: 210, height: 432},
+        folder,
         {label: 'the reset and the tokens', kind: 'outline', x: x + 9, y: y + 24, width: 192, height: 114},
         ...column(tokens, {x: x + 18, y: y + 42, width: 174, kind: 'outline'}),
         {label: 'the vocabulary, by concern', kind: 'outline', x: x + 9, y: y + 144, width: 192, height: 282},
         ...column(vocabulary, words)
       ],
+      folder,
       surface: rowOf(vocabulary, 'surface', words)
     };
   };
 
-  const component = (x: number, y: number, besideEachOther: boolean): {boxes: Box[]; sortMenu: Box} => {
+  type Component = {readonly boxes: Box[]; readonly folder: Box; readonly sortMenu: Box; readonly ownSheet: Box};
+  const component = (x: number, y: number, besideEachOther: boolean): Component => {
+    const folder: Box = {
+      label: 'DragSortableTable', kind: 'outline', x, y, width: besideEachOther ? 288 : 222, height: besideEachOther ? 138 : 432
+    };
     const files: Column = {x: x + 12, y: y + 24, width: 126, kind: 'outline'};
     const sheets: Column = besideEachOther
       ? {x: x + 150, y: y + 24, width: 126, kind: 'sheet'}
       : {x: x + 12, y: y + 138, width: 126, kind: 'sheet'};
     return {
       boxes: [
-        {label: 'DragSortableTable', kind: 'outline', x, y, width: besideEachOther ? 288 : 222, height: besideEachOther ? 138 : 432},
+        folder,
         ...column(parts, files),
         ...column(ownSheets, sheets)
       ],
-      sortMenu: rowOf(parts, 'SortMenu.tsx', files)
+      folder,
+      sortMenu: rowOf(parts, 'SortMenu.tsx', files),
+      ownSheet: rowOf(ownSheets, 'Table.css', sheets)
     };
   };
 
   const wordIn = (surface: Box): Point => ({x: surface.x + surface.width - 66, y: surface.y + inset});
   const rightMiddle = ({x, y, width, height}: Box): Point => ({x: x + width, y: y + height / 2});
+  const halfway = (from: number, to: number): number => (from + to) / 2;
   const leftMiddle = ({x, y, height}: Box): Point => ({x, y: y + height / 2});
 
   const styles = tree(6, 6);
   const wideComponent = component(252, 6, false);
   const wide: Box[] = [...styles.boxes, ...wideComponent.boxes];
   const wideArrow: Arrow = {
-    points: [rightMiddle(styles.surface), leftMiddle(wideComponent.sortMenu)],
+    strokes: [[rightMiddle(styles.surface), leftMiddle(wideComponent.sortMenu)]],
     word: {x: 218, y: 204}
   };
   const stackedComponent = component(6, 450, true);
   const stacked: Box[] = [...styles.boxes, ...stackedComponent.boxes];
-  const besideTheStyles = 226;
-  const betweenTheBoxes = 444;
-  const betweenTheColumns = 150;
   const surfaceEdge = rightMiddle(styles.surface);
   const sortMenuEdge = rightMiddle(stackedComponent.sortMenu);
+  const besideTheStyles = styles.folder.x + styles.folder.width + 10;
+  const betweenTheFolders = halfway(styles.folder.y + styles.folder.height, stackedComponent.folder.y);
+  const betweenTheColumns = halfway(sortMenuEdge.x, stackedComponent.ownSheet.x);
+  const corner: Point = {x: besideTheStyles, y: betweenTheFolders};
   const stackedArrow: Arrow = {
-    points: [
-      surfaceEdge,
-      {x: besideTheStyles, y: surfaceEdge.y},
-      {x: besideTheStyles, y: betweenTheBoxes},
-      {x: betweenTheColumns, y: betweenTheBoxes},
-      {x: betweenTheColumns, y: sortMenuEdge.y},
-      sortMenuEdge
+    strokes: [
+      [surfaceEdge, {x: besideTheStyles, y: surfaceEdge.y}, corner],
+      [sortMenuEdge, {x: betweenTheColumns, y: sortMenuEdge.y}, {x: betweenTheColumns, y: betweenTheFolders}, corner]
     ],
-    word: {x: 232, y: 340}
+    word: {x: besideTheStyles + inset, y: 340}
   };
 
   const drawnBox = (box: Box): string =>
@@ -139,9 +145,10 @@ const ruleLocation = ((): Drawing<'wide' | 'stacked'> => {
     caption(box.label, {x: box.x + inset, y: box.y + inset}) +
     (box.label === styles.surface.label ? caption('raised-card', wordIn(box)) : '');
 
-  const frame = (boxes: Box[], {points, word}: Arrow, siteStyle: string): string => framed('rule-location', sizeAround(boxes), siteStyle,
+  const frame = (boxes: Box[], {strokes, word}: Arrow, siteStyle: string): string => framed('rule-location', sizeAround(boxes), siteStyle,
     boxes.map(drawnBox).join('') +
-    `<polyline class="drawn drawn-line hollow dashed-drawn" points="${points.map(({x, y}) => `${x},${y}`).join(' ')}"/>` +
+    strokes.map(points =>
+      `<polyline class="drawn drawn-line hollow dashed-drawn" points="${points.map(({x, y}) => `${x},${y}`).join(' ')}"/>`).join('') +
     caption('wears', word));
 
   return {
