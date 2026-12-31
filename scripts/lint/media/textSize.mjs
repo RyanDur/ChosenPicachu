@@ -2,11 +2,8 @@ import {maybe} from '@ryandur/sand';
 
 // a media query's em is the text size the reader set in the browser, which is 16px until they change it
 const pxPerEm = 16;
-
 const lengthInPx = /([\d.]+)px\b/g;
-
 const lengthInEm = /([\d.]+)em\b/g;
-
 const lengthInTextSize = /[\d.]+(em|ch)\b/;
 
 /**

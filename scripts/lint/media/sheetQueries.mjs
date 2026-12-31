@@ -19,7 +19,6 @@ const spelledOut = query => query
   .replace(/ ?, ?/g, ', ');
 
 const importedSheet = /^\s*(?:url\([^)]*\)|"[^"]*"|'[^']*')/i;
-
 const importConditions = /(?:layer|supports)\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)|\blayer\b/gi;
 
 /**

@@ -12,9 +12,7 @@ const parenthesizedGroupsIn = query => query.split('').reduce(({open, groups}, c
     : {open, groups}, {open: [], groups: []}).groups;
 
 const sizeWord = String.raw`(?:width|height|inline-size|block-size)\b`;
-
 const sizeNamePattern = new RegExp(String.raw`^(?:min-|max-)?(?:device-)?${sizeWord}`);
-
 const sizeComparisonPattern = new RegExp(String.raw`[<>=]=? ?${sizeWord}`);
 
 /**

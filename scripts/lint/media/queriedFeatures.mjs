@@ -3,19 +3,12 @@ import {textSize} from './textSize.mjs';
 
 /** @typedef {import('./breakpointNames.mjs').Breakpoint} Breakpoint */
 
-//g;
 const length = String.raw`([\d.]+(?:px|rem|ch|em))`;
-
 const lengthInEm = /[\d.]+em\b/g;
-
 const breakpointSource = String.raw`\((?:width|height) [<>]=? ${length}\)|\(${length} [<>]=? (?:width|height)(?: [<>]=? ${length})?\)`;
-
 const queriedBreakpoint = new RegExp(breakpointSource, 'g');
-
 const breakpointPattern = new RegExp(String.raw`^(?:${breakpointSource})$`);
-
 const summedBreakpoint = /^\((?:width|height) [<>]=? calc\(([\d.]+)px \+ ([\d.]+)rem\)\)$/;
-
 const summedMediaWidth = /^\(width [<>]=? calc\(([\d.]+)px \+ ([\d.]+)em\)\)$/;
 
 /**
