@@ -73,7 +73,7 @@ export const playerAccess = ({held, locks}: AccessNeeds): PlayerAccess => {
         held.refused(who.token);
         return signedInAgain(who).map(readsAs).orElse(asyncFailure<Why | SignInLapse, T>(why));
       });
-      return sends<T, Why>(readsAs);
+      return signedIn().either(readsAs, () => asyncFailure<Why | SignInLapse, T>('signedOut'));
     },
     follows: ({turnOf, inTab, ...subscription}) => signedIn()
       .map(who => streamTab.follows({locks, name: turnOf(who)}, {
