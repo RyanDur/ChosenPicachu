@@ -2,6 +2,7 @@ import {FC, PropsWithChildren, useCallback, useEffect, useEffectEvent, useLayout
 import {has, is, Maybe, maybe, not} from '@ryandur/sand';
 import {classes} from '@components';
 import {useEnvironment} from '@environment';
+import {usePageTime} from '@page/pageTime';
 import {usePage} from '@page/pageWindow';
 import {bannerChange, useBannerDispatch} from '@banners';
 import {tableFrameState} from './tableFrameState';
@@ -44,6 +45,7 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
   const {title, assembled, movesColumns, movesRows, ordersRows, resizesColumns} = useFrameSource();
   const {tradeFeed, tradeHistory, tradeProduct} = useEnvironment();
   const dispatchBanner = useBannerDispatch();
+  const {after} = usePageTime();
   const [{frameMarkup, frame, body, height, waitingForFrame}, dispatch] =
     useReducer(tableFrameState.reduce, tableFrameState.initial);
 
@@ -59,11 +61,9 @@ export const TableFrame: FC<PropsWithChildren> = ({children}) => {
     return () => watcher.disconnect();
   })).orElse(() => undefined), [frame, body]);
 
-  useEffect(() => maybe(body).map(waitedOn => {
-    const giveUp = setTimeout(() => dispatch(tableFrameChange.gaveUpWaiting({body: waitedOn})),
-      choicesWaitMilliseconds);
-    return () => clearTimeout(giveUp);
-  }).orElse(() => undefined), [body]);
+  useEffect(() => maybe(body)
+    .map(waitedOn => after(choicesWaitMilliseconds, () => dispatch(tableFrameChange.gaveUpWaiting({body: waitedOn}))))
+    .orElse(() => undefined), [body, after]);
 
   const page = usePage();
   const {keepFramedLanding} = useColumnOrder();

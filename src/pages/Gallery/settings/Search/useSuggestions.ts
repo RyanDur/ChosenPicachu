@@ -3,10 +3,11 @@ import {maybe} from '@ryandur/sand';
 import {Collections, SearchOptions} from '@components/museums';
 import {Museum} from '@components/museums/museum';
 import {useGalleryCollections} from '@pages/Gallery/useGalleryCollections';
+import {PageTime, usePageTime} from '@page/pageTime';
 import {limits} from '@pages/Gallery/limits';
 import {actions, reducers} from '@components/store';
 
-const suggestionPause = 300;
+const suggestionPauseMilliseconds = 300;
 
 type Draft = {typed: string; suggestions: SearchOptions};
 
@@ -43,28 +44,29 @@ const nextDraft = reducers.from<Draft, DraftChange>({
 
 type CancelableCall = {cancel: () => void};
 
-const afterPause = (ask: () => CancelableCall): () => void => {
+const afterPause = (after: PageTime['after'], ask: () => CancelableCall): () => void => {
   const movedOn = new AbortController();
-  const pause = setTimeout(() => {
+  const stopWaiting = after(suggestionPauseMilliseconds, () => {
     const call = ask();
     movedOn.signal.addEventListener('abort', () => call.cancel());
-  }, suggestionPause);
+  });
   return () => {
-    clearTimeout(pause);
+    stopWaiting();
     movedOn.abort();
   };
 };
 
 export const useSuggestions = (tab?: Museum) => {
   const collections = useGalleryCollections();
+  const {after} = usePageTime();
   const [{typed, suggestions}, dispatch] = useReducer(nextDraft, blank);
 
   useEffect(() => {
     if (typed === '') return () => undefined;
     return maybe(tab)
-      .map(museum => afterPause(() => suggestionsFor(collections, typed, museum, dispatch)))
+      .map(museum => afterPause(after, () => suggestionsFor(collections, typed, museum, dispatch)))
       .orElse(() => undefined);
-  }, [collections, typed, tab]);
+  }, [collections, after, typed, tab]);
 
   return {
     suggestions,
