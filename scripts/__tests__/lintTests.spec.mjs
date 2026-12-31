@@ -77,6 +77,7 @@ tester.run('tags-name-a-run', tests.rules['tags-name-a-run'], {
     {name: 'should refuse an unknown device among known ones', code: "test.describe('x', {tag: ['@desktop', '@tablet']}, () => {});", errors: [{messageId: 'unknown'}]},
     {name: 'should refuse the engine every journey runs in', code: "test('x', {tag: '@chromium'}, () => {});", errors: [{messageId: 'unknown'}]},
     {name: 'should refuse an engine no project runs', code: "test('x', {tag: '@safari'}, () => {});", errors: [{messageId: 'unknown'}]},
+    {name: 'should refuse a list of tags with a hole in it', code: "test('x', {tag: [, '@firefox']}, () => {});", errors: [{messageId: 'unread'}]},
     {name: 'should refuse a tag held in a variable', code: "test('x', {tag: onAPhone}, () => {});", errors: [{messageId: 'unread'}]},
     {name: 'should refuse options held in a variable, which may hold a tag', code: "test('x', onAPhone, () => {});", errors: [{messageId: 'unread'}]},
     {name: 'should refuse options spread in, which may hold a tag', code: "test('x', {...onAPhone}, () => {});", errors: [{messageId: 'unread'}]},

@@ -76,7 +76,7 @@ export const tagsNameRun = {
       options.properties.filter(({type}) => type === 'SpreadElement')
         .forEach(spread => context.report({node: spread, messageId: 'unread'}));
       tagsIn(options).forEach(tag => {
-        if (not(texts.holds(tag))) context.report({node: maybe(tag).orElse(options), messageId: 'unread'});
+        if (not(is(tag) && texts.holds(tag))) context.report({node: maybe(tag).orElse(options), messageId: 'unread'});
         else if (not(runTags.has(tag.value))) context.report({node: tag, messageId: 'unknown'});
       });
     }
