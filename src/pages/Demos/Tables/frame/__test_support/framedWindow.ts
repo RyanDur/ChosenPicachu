@@ -1,7 +1,9 @@
-import {maybe} from '@ryandur/sand';
 import {titledFrame} from './titledFrame';
 
-const titled = async (title: string): Promise<Window> =>
-  maybe((await titledFrame.found(title)).contentWindow).orElse(window);
+const titled = async (title: string): Promise<Window> => {
+  const {contentWindow} = await titledFrame.found(title);
+  if (contentWindow) return contentWindow;
+  throw new Error(`the frame titled ${title} has no window`);
+};
 
 export const framedWindow = {titled};

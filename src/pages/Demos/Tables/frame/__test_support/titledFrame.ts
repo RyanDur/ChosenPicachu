@@ -3,7 +3,8 @@ import {tabMountPatience} from '@pages/Demos/__test_support/tabMountPatience';
 
 const found = async (title: string): Promise<HTMLIFrameElement> => {
   const frame = await screen.findByTitle(title, {}, tabMountPatience);
-  return frame instanceof HTMLIFrameElement ? frame : document.createElement('iframe');
+  if (frame instanceof HTMLIFrameElement) return frame;
+  throw new Error(`what is titled ${title} is no frame`);
 };
 
 export const titledFrame = {found};
