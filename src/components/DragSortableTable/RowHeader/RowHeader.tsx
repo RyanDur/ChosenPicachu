@@ -1,5 +1,5 @@
 import {ComponentProps, FC, useMemo} from 'react';
-import {maybe} from '@ryandur/sand';
+import {maybe, not} from '@ryandur/sand';
 import {classes} from '@components';
 import {
   useBodyEvents, useTableDispatch, useTableMeasures, useTableNow, useTableRead, useMeasuringRef
@@ -33,7 +33,7 @@ export const RowHeader: FC<ComponentProps<'th'> & {column: string; row: string; 
     maybe(onRowCarriedHome).map(tellCarriedHome => tellCarriedHome({row, standing}));
   };
   const walkedTo = (to: number, heights: PixelSizes): void => {
-    if (maybe(tableNow().drag).isNothing) {
+    if (not(drags.anyHeld(tableNow()))) {
       dispatch(tableActions.rowWalkedTo({row, label, to, heights, standing}));
       maybe(onRowMoved).map(tellMoved => tellMoved({row, to, standing}));
       landed(arrangements.movedTo(standing, row, to));

@@ -1,9 +1,9 @@
-import {maybe} from '@ryandur/sand';
-import {arrangements, PixelSizes, survey, tableActions} from '@components/DragSortableTable/model';
+import {not} from '@ryandur/sand';
+import {arrangements, drags, PixelSizes, survey, tableActions} from '@components/DragSortableTable/model';
 import {MountedTable, tableEvents} from '../tableBehavior';
 
 const walkTo = ({store, order, table}: MountedTable, name: string, to: number, widths: PixelSizes): void => {
-  if (maybe(store.state.drag).isNothing) {
+  if (not(drags.anyHeld(store.state))) {
     const before = order();
     tableEvents.tell(table, 'column-moved', {column: name, to});
     store.dispatch(tableActions.columnWalkedTo({name, to, widths, order: before}));

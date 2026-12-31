@@ -1,4 +1,4 @@
-import {has, maybe, Maybe, nothing, some} from '@ryandur/sand';
+import {has, maybe, Maybe, not, nothing, some} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {arrangements} from './arrangements';
 import {CellOffset} from './cellOffset';
@@ -56,6 +56,8 @@ const orderAtLift = (drag: Drag): readonly string[] => unions.caseOf(drag, {
 
 type Destination = (orderInHand: readonly string[]) => number;
 
+const anyHeld = (state: CurrentDrag): boolean => not(maybe(state.drag).isNothing);
+
 const ofColumn = (state: CurrentDrag, name: string): Maybe<ColumnDrag> =>
   maybe(state.drag).mBind(drag => drag.type === 'column' && drag.held === name ? some(drag) : nothing());
 
@@ -106,6 +108,7 @@ export const drags = {
   fromGrab,
   drift,
   orderAtLift,
+  anyHeld,
   ofColumn,
   ofRow,
   placeInHand,

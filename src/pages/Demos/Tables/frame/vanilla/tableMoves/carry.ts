@@ -1,4 +1,4 @@
-import {maybe, not} from '@ryandur/sand';
+import {maybe} from '@ryandur/sand';
 import {
   arrangements, Carry, Drag, drags, Grab, PointerPosition, survey, tableActions, travel
 } from '@components/DragSortableTable/model';
@@ -47,7 +47,7 @@ const drop = (mounted: MountedTable): void => {
 };
 
 const follow = (holder: HTMLElement, mounted: MountedTable): void => {
-  const isHeld = (): boolean => not(maybe(mounted.store.state.drag).isNothing);
+  const isHeld = (): boolean => drags.anyHeld(mounted.store.state);
   (['pointermove', 'lostpointercapture'] as const).forEach(traveling => holder.addEventListener(traveling, event =>
     isHeld() ? travel.pointer(position => move(mounted, position), () => drop(mounted))(event) : undefined));
   (['pointerup', 'pointercancel'] as const).forEach(ending => holder.addEventListener(ending, () => drop(mounted)));

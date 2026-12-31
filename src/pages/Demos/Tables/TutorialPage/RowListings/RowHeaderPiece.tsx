@@ -4,6 +4,7 @@ import {InkedLines} from '@components/samples/InkedLines';
 import {PieceNote} from '@pages/Demos/tutorial/AnnotatedListing';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {tablesBook} from '../../partPages';
+import dragsSource from '@components/DragSortableTable/model/drags.ts?sample';
 import rowHeaderSource from '@components/DragSortableTable/RowHeader/RowHeader.tsx?sample';
 import {gripNote} from './gripNote';
 
@@ -12,6 +13,7 @@ export const RowHeaderPiece: FC = () => <li className="piece muted-rule-above">
     ...carve.unit(rowHeaderSource, 'const landed = (landing'), lines.blank,
     ...carve.unit(rowHeaderSource, 'const carriedHome = ()'), lines.blank,
     ...carve.unit(rowHeaderSource, 'const walkedTo = (to'), lines.blank,
+    ...carve.unit(dragsSource, 'const anyHeld = '), lines.blank,
     ...carve.unit(rowHeaderSource, 'const beside = (neighbor'), lines.blank,
     ...carve.unit(rowHeaderSource, 'const lift = (grab'), lines.blank,
     ...carve.unit(rowHeaderSource, 'const moved = (held'), lines.blank,
