@@ -1,6 +1,7 @@
 import {Address, NewUser, User} from '@components/roster';
 import {Maybe, maybe, some} from '@ryandur/sand';
 import {reducers} from '@components/store';
+import {unions} from '@components/unions';
 import {Opening} from '../../openings';
 import {AddressName, DraftAction} from './draftActions';
 
@@ -41,7 +42,11 @@ const of = ({work, ...user}: NewUser | User): Draft => ({
 const newUser = (avatar: string): NewUser =>
   ({person: {firstName: '', lastName: '', email: ''}, friends: [], homeAddress: unwritten, avatar});
 
-const shown = (open: Opening): Maybe<User> => open.type === 'adding' ? maybe(open.copying) : some(open.user);
+const shown = (open: Opening): Maybe<User> => unions.caseOf(open, {
+  adding: ({copying}): Maybe<User> => maybe(copying),
+  viewing: ({user}): Maybe<User> => some(user),
+  editing: ({user}): Maybe<User> => some(user)
+});
 
 const edited = (draft: Draft, user: Draft['user']): Draft => ({...draft, user});
 
