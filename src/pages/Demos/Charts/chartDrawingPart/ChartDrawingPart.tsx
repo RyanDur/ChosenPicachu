@@ -260,7 +260,7 @@ export const ChartDrawingPart: FC = () => {
     <header className="tab-introduction">
       <p className="paragraph">A chart is a drawing made from numbers. The browser has an element for
         drawings, <code className="monospaced">{'<svg>'}</code>, and the arithmetic that turns a number into a place
-        on the page is short. This tab draws five charts that way, with no charting library.</p>
+        on the page is short. This tab draws four charts that way, with no charting library.</p>
       <p className="paragraph">This tab assumes what three earlier tabs teach.
         The <TabLink to={Tabs.accordions}>accordions tab</TabLink> defines a class.
         The <TabLink to={Tabs.zIndex}>z-index tab</TabLink> explains a popover, a component and its state.

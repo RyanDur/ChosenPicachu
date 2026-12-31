@@ -4,9 +4,10 @@ I'm just screwing around working on stuff that might be useful
 
 [The Site](https://ryandur.github.io/ChosenPicachu/)
 
-The gallery pulls from three museum APIs: [The Art Institute of Chicago](https://api.artic.edu/docs/),
-[Harvard Art Museums](https://harvardartmuseums.org/collections/api), and
-[The Victoria and Albert Museum](https://developers.vam.ac.uk/).
+The gallery pulls from four museum APIs: [The Art Institute of Chicago](https://api.artic.edu/docs/),
+[Harvard Art Museums](https://harvardartmuseums.org/collections/api),
+[The Victoria and Albert Museum](https://developers.vam.ac.uk/) and
+[The Cleveland Museum of Art](https://openaccess-api.clevelandart.org/).
 
 ## Running it
 
