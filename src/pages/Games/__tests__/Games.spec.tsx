@@ -668,6 +668,15 @@ describe('the chess board', () => {
     expect(await chessNote.refusal()).toHaveTextContent('That piece is Black’s, and it is White’s move.');
   });
 
+  test('should say why a move the piece cannot make was turned away', async () => {
+    openChessGame();
+
+    await chessBoard.pressInTurn('e2', 'e5');
+
+    expect(await chessNote.refusal()).toHaveTextContent('That move was turned away. ' +
+      'A pawn moves forward one square, or two from its starting square, when the way is empty.');
+  });
+
   test('should tell a screen reader why a press was turned away', async () => {
     openChessGame();
 
