@@ -131,7 +131,8 @@ describe('a player’s games on Lichess', () => {
 
     await chessDashboard.replaysFirst('Your boards');
 
-    expect(await unopenedGameNote.says('That game is too fast to open here. You can open it on Lichess.')).toBeVisible();
+    expect(await unopenedGameNote.announces('That game is too fast to open here. You can open it on Lichess.'))
+      .toBeVisible();
   });
 
   test('should be drawn as Lichess has it when this browser keeps it too', async () => {

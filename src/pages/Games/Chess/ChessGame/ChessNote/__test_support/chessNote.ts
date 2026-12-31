@@ -1,9 +1,10 @@
-import {screen} from '@testing-library/react';
+import {roleText} from '@__test_support/roleText';
 
-const refusalIfAny = (): HTMLElement | null =>
-  screen.queryByText(/^(That piece is|That move was turned away|The game is over, )/, {selector: 'p'});
+const refusals = /^(That piece is|That move was turned away|The game is over, )/;
 
-const drawClaimIfAny = (): HTMLElement | null =>
-  screen.queryByText(/^This position has come up three times/, {selector: 'p'});
+const drawClaims = /^This position has come up three times/;
 
-export const chessNote = {refusalIfAny, drawClaimIfAny};
+export const chessNote = {
+  refusalIfAny: (): HTMLElement | null => roleText.ifAny(document.body, 'paragraph', refusals),
+  drawClaimIfAny: (): HTMLElement | null => roleText.ifAny(document.body, 'paragraph', drawClaims)
+};
