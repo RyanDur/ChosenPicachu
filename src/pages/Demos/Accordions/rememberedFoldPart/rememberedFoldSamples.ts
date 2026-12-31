@@ -18,12 +18,12 @@ const foldOf = (input: 'checkbox' | 'radio', typed: string): Line[] => [
   lines.plain('</li>')
 ];
 
-const plainFolds: Record<FoldType, Line[]> = {
+const markup: Record<FoldType, Line[]> = {
   inclusive: foldOf('checkbox', 'type="checkbox"'),
   exclusive: foldOf('radio', 'type="radio" name="group"')
 };
 
-const reactFolds: Record<FoldType, Line[]> = {
+const reactMarkup: Record<FoldType, Line[]> = {
   inclusive: lines.fromExhibit(carve.between(inclusiveAccordionSource, '<li key={heading} className="fold">', '</li>')),
   exclusive: lines.fromExhibit(carve.between(exclusiveAccordionSource, '<li className="fold" key={heading}>', '</li>'))
 };
@@ -68,11 +68,11 @@ const section: Line[] = [
 
 const focusRing: Line[] = carve.unit(surfaceCss, '.focus-ringed {');
 
-const closeFold: Line[] = lines.fromExhibit(carve.between(exclusiveAccordionSource, '<li className="fold close">', '</li>'));
+const closeMarkup: Line[] = lines.fromExhibit(carve.between(exclusiveAccordionSource, '<li className="fold close">', '</li>'));
 
-const closeBar: Line[] = lines.fromExhibit(carve.unit(accordionsCss, '&.close {'));
+const closeRule: Line[] = lines.fromExhibit(carve.unit(accordionsCss, '&.close {'));
 
 export const rememberedFoldSamples = {
-  plainFolds, reactFolds, collapsedRule, offScreen, barLayout, barLook, arrow, cornerBorders,
-  approachedBar, panel, section, focusRing, closeFold, closeBar
+  markup, reactMarkup, collapsedRule, offScreen, barLayout, barLook, arrow, cornerBorders,
+  approachedBar, panel, section, focusRing, closeMarkup, closeRule
 };

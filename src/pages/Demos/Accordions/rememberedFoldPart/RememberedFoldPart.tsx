@@ -75,7 +75,7 @@ export const RememberedFoldPart: FC = () => {
             makes a press anywhere on the label press the radio. Each id includes the fold’s place in the list, so no
             two radios share one.</p>
         }).orNull()}
-        <Snippet label="HTML" lines={rememberedFoldSamples.plainFolds[foldType]} saysWritten/>
+        <Snippet label="HTML" lines={rememberedFoldSamples.markup[foldType]} saysWritten/>
       </li>
       <li className="passage">
         <p className="paragraph">Now a rule has to match on whether the {input} is checked. A class is a name an
@@ -108,7 +108,7 @@ export const RememberedFoldPart: FC = () => {
                 this site’s script is written in, which writes class
                 as <code className="monospaced">className</code> and for
                 as <code className="monospaced">htmlFor</code>.</p>
-              <Snippet label="TS" lines={rememberedFoldSamples.reactFolds[foldType]}/>
+              <Snippet label="TS" lines={rememberedFoldSamples.reactMarkup[foldType]}/>
             </li>
             <li className="passage">
               <p className="paragraph">You want the reader to see a bar, not a {input}, so you hide the {input}.
@@ -203,7 +203,7 @@ export const RememberedFoldPart: FC = () => {
               <p className="paragraph">A checked radio stays checked when you press it again, so a fold cannot close
                 itself. So the list starts with a Close radio, checked at first, and choosing it unchecks
                 whichever fold was open.</p>
-              <Snippet label="HTML" lines={rememberedFoldSamples.closeFold}/>
+              <Snippet label="HTML" lines={rememberedFoldSamples.closeMarkup}/>
             </li>}
             {foldType === 'exclusive' && <li className="passage">
               <p className="paragraph">The Close bar is shorter than the others and has no text beneath it, so it
@@ -214,7 +214,7 @@ export const RememberedFoldPart: FC = () => {
                 its <code className="monospaced">reachable</code> class makes it at least 44px tall, and the bar grows
                 with it. Its label wears the same dark look as the other bars, without their arrow, so it answers a
                 press the same way.</p>
-              <Snippet label="CSS" lines={rememberedFoldSamples.closeBar}/>
+              <Snippet label="CSS" lines={rememberedFoldSamples.closeRule}/>
             </li>}
             <li className="passage">
               <p className="paragraph">A screen reader announces each fold as what its markup says it is:
