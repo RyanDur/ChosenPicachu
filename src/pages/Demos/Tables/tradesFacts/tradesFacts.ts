@@ -1,3 +1,4 @@
+import {maybe} from '@ryandur/sand';
 import {counts, Delivery, MarketState, marketReads, type Trade} from '@components/market';
 import {cells} from '@components/market/lookbacks';
 
@@ -23,14 +24,20 @@ const of = (state: MarketState): TradesFacts => ({
   ...marketReads.lastDelivery(state).map(delivery => ({delivered: deliveredFrom(delivery)})).orElse({})
 });
 
-const sameDelivery = (delivered?: DeliveryFacts, otherDelivered?: DeliveryFacts): boolean =>
-  delivered?.tradeCount === otherDelivered?.tradeCount
-  && delivered?.newest.takerSide === otherDelivered?.newest.takerSide
-  && delivered?.newest.size === otherDelivered?.newest.size;
+const sameDelivery = (delivery: DeliveryFacts, otherDelivery: DeliveryFacts): boolean =>
+  delivery.tradeCount === otherDelivery.tradeCount
+  && delivery.newest.takerSide === otherDelivery.newest.takerSide
+  && delivery.newest.size === otherDelivery.newest.size;
+
+const deliveredAlike = ({delivered}: TradesFacts, {delivered: otherDelivered}: TradesFacts): boolean =>
+  maybe(delivered).and(maybe(otherDelivered)).either(
+    ([delivery, otherDelivery]) => sameDelivery(delivery, otherDelivery),
+    () => delivered === otherDelivered
+  );
 
 const alike = (trades: TradesFacts, otherTrades: TradesFacts): boolean =>
   trades.held === otherTrades.held && trades.cellsChanged === otherTrades.cellsChanged
-  && sameDelivery(trades.delivered, otherTrades.delivered);
+  && deliveredAlike(trades, otherTrades);
 
 const heldSaid = (held: number): string => `${counts.grouped(held)} ${held === 1 ? 'trade' : 'trades'} held.`;
 
