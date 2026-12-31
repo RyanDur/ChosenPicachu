@@ -6,6 +6,8 @@ const partingGap = 4;
 const halfDisc = `M 0 0 L 0 ${-radius} A ${radius} ${radius} 0 0 1 0 ${radius} Z`;
 
 const dressings = ['wall', 'face'] as const;
-const lowering = {wall: depth, face: 0};
+export type Dressing = typeof dressings[number];
+
+const lowering: Readonly<Record<Dressing, number>> = {wall: depth, face: 0};
 
 export const pieMeasures = {size, radius, depth, partingGap, halfDisc, dressings, lowering};
