@@ -26,7 +26,14 @@ const someone = (username: string, rating?: number): LichessJson => ({
 const manyOf = (count: number): readonly LichessJson[] =>
   Array.from({length: count}, (_, at) => someone(`friend_${at + 1}`, 1500));
 
-const areAt = (followed: readonly LichessJson[]): void => server.use(http.get(following, () => linesOf(followed)));
+const areAt = (followed: readonly LichessJson[]): readonly string[] => {
+  const tokens: string[] = [];
+  server.use(http.get(following, ({request}) => {
+    tokens.push(String(request.headers.get('authorization')));
+    return linesOf(followed);
+  }));
+  return tokens;
+};
 
 const areRefused = (status: number): void =>
   server.use(http.get(following, () => new HttpResponse(null, {status})));
@@ -64,7 +71,7 @@ const areSeenUnreadably = (): void =>
   server.use(http.get(status, () => HttpResponse.json({online: 'marco_egret'})));
 
 const areSeenAsPage = (): void =>
-  server.use(http.get(status, () => HttpResponse.html('<html><body>Down for maintenance</body></html>')));
+  server.use(http.get(status, () => HttpResponse.html('<html lang="en"><body>Down for maintenance</body></html>')));
 
 const friendAsked = (request: Request): string => maybe(new URL(request.url).searchParams.get('vs')).orElse('');
 

@@ -50,12 +50,13 @@ describe('the players someone follows on Lichess', () => {
     followedPlayers.areAt([followedPlayers.someone('marco_egret')]);
     signIn.gamesAt(friends.address, signIn.asItIs, browser);
     await friends.row('marco_egret');
-    followedPlayers.areAt([followedPlayers.someone('iris_mori')]);
+    const tokens = followedPlayers.areAt([followedPlayers.someone('iris_mori')]);
 
     signIn.keptByAnotherTab({browser}, 'Grace', 'lio_another', both);
     await signIn.player('Grace');
 
     await waitFor(async () => expect(await friends.names()).toEqual(['iris_mori']));
+    expect(tokens).toEqual(['Bearer lio_another']);
   });
 
   describe('when someone else signs in after the player signs out', () => {
