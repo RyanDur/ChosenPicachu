@@ -5,18 +5,18 @@ import {availability} from './availability';
 import {MuseumsAvailabilityContext} from './museumsAvailabilityContext';
 
 type Props = PropsWithChildren<{
-  readonly availabilityOf: Collections['availabilityOf'];
+  readonly collections: Collections;
   readonly wallWorkCount: number;
 }>;
 
-export const MuseumsAvailabilityProvider: FC<Props> = ({availabilityOf, wallWorkCount, children}) => {
+export const MuseumsAvailabilityProvider: FC<Props> = ({collections, wallWorkCount, children}) => {
   const [known, dispatch] = useReducer(availability.reduce, availability.initial);
 
   useEffect(() => {
-    const asked = museums.all.map(({museum}) => availabilityOf({museum, wallWorkCount})
+    const asked = museums.all.map(({museum}) => collections.availabilityOf({museum, wallWorkCount})
       .onComplete(answer => dispatch(availability.answered({museum, availability: answer.orElse('closed')}))));
     return () => asked.forEach(asked => asked.cancel());
-  }, [availabilityOf, wallWorkCount]);
+  }, [collections, wallWorkCount]);
 
   return <MuseumsAvailabilityContext.Provider value={known}>{children}</MuseumsAvailabilityContext.Provider>;
 };

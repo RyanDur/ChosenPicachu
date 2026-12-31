@@ -9,7 +9,7 @@ import {openingChoices} from './openingChoices';
 
 export const GalleryError: FC = () =>
   <GalleryProviders gallery={Paths.artGallery}>
-    <MuseumsAvailabilityProvider availabilityOf={galleryCollections.availabilityOf} wallWorkCount={openingChoices.size}>
+    <MuseumsAvailabilityProvider collections={galleryCollections} wallWorkCount={openingChoices.size}>
       <GalleryHeader/>
       <main className="app-main field in-view"><PageError/></main>
     </MuseumsAvailabilityProvider>
