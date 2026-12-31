@@ -1,7 +1,9 @@
 import {FC} from 'react';
-import {calendar} from './calendar';
-import {concertParagraphs} from './concertParagraphs';
+import {calendar} from '../calendar';
+import {concertParagraphs} from '../concertParagraphs';
 import {CarriedLink} from '@navigation/carriedLink';
+import '../Record.css';
+import './Concert.css';
 
 export const Concert: FC = () =>
   <section className="concert trim-rule-above" aria-labelledby="the-concert">

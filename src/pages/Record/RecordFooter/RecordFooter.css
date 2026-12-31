@@ -1,0 +1,9 @@
+.record-footer {
+  display: grid;
+  gap: var(--base-x-1_5);
+
+  .sub-title {
+    margin: 0;
+    text-wrap: pretty;
+  }
+}

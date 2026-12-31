@@ -1,5 +1,6 @@
 import {FC, PropsWithChildren} from 'react';
 import {YearHeading} from '../calendar';
+import '../Moments.css';
 
 export const YearMoment: FC<PropsWithChildren<{heading: YearHeading}>> = ({heading: {date, title, id}, children}) =>
   <li className="moment trim-rail-along" id={id} tabIndex={-1}>

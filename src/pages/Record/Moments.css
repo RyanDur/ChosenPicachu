@@ -1,0 +1,121 @@
+.moment {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--base-x-8) minmax(0, 1fr);
+  column-gap: var(--base-x-2);
+  row-gap: var(--base-x-1_5);
+  padding-block: var(--base-x-3);
+}
+
+.moment > * {
+  grid-column: 2;
+  padding-inline-start: var(--base-x-2);
+}
+
+.moment-title::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: calc(var(--base-x-8) + var(--base-x-2) / 2 - var(--base-x-0_5));
+  margin-block-start: calc((1lh - var(--base)) / 2);
+  width: var(--base);
+  height: var(--base);
+  z-index: 1;
+}
+
+.moment::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc(var(--base-x-8) + var(--base-x-2) / 2 - var(--hairline));
+  width: var(--hairline-x-2);
+}
+
+.moment:first-child::after {
+  inset-block-start: var(--base-x-2);
+}
+
+.moment:last-child::after {
+  inset-block-end: auto;
+  height: var(--base-x-2);
+}
+
+.year,
+.month {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: end;
+  align-self: baseline;
+  padding-inline-start: 0;
+}
+
+.moment-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--base-x-1_5);
+  margin: 0;
+}
+
+.concerns {
+  margin: 0;
+}
+
+@media (--phone-width) {
+  .moments-of-a-year .moment {
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 0;
+  }
+
+  .moments-of-a-year .moment > * {
+    grid-column: 1;
+    grid-row: auto;
+    padding-inline-start: 0;
+  }
+
+  .moments-of-a-year .month {
+    justify-self: start;
+  }
+
+  .moments-of-a-year .moment-heading {
+    flex-direction: column;
+    align-items: start;
+  }
+
+  .moments-of-a-year .moment-title::before,
+  .moments-of-a-year .moment::after {
+    content: none;
+  }
+}
+
+@media (--few-words-wide) {
+  .moment {
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 0;
+  }
+
+  .moment > * {
+    grid-column: 1;
+    grid-row: auto;
+    padding-inline-start: 0;
+  }
+
+  .year,
+  .month {
+    justify-self: start;
+  }
+
+  .moment-title::before,
+  .moment::after {
+    content: none;
+  }
+}
+
+.moment-title {
+  align-self: baseline;
+  margin: 0;
+  text-wrap: balance;
+}
+
+.moment-summary {
+  margin: 0;
+}

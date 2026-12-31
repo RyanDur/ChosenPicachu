@@ -1,0 +1,63 @@
+.record-page {
+  .story {
+    --plate-height: var(--base-x-14);
+    --plate-width: calc(var(--plate-height) * 1.5);
+
+    display: flow-root;
+    padding-block-start: var(--base-x-3);
+
+    > * {
+      margin-block: 0;
+    }
+
+    > :where(:not(.story-plate)) + * {
+      margin-block-start: var(--base-x-1_5);
+    }
+
+    .paragraph {
+      text-wrap: pretty;
+    }
+  }
+
+  .story-plate {
+    float: inline-end;
+    inline-size: var(--plate-width);
+    block-size: var(--plate-height);
+    margin-block-start: calc(-1 * var(--base-x-3));
+    margin-inline-start: var(--base-x-1_5);
+  }
+
+  @media (--phone-width-or-height) {
+    .story-plate {
+      float: none;
+      margin-block: 0 var(--base-x-1_5);
+      margin-inline-start: auto;
+    }
+  }
+
+  .story-moments {
+    display: grid;
+    row-gap: var(--base-x-1_5);
+  }
+
+  .story-moment {
+    display: grid;
+    grid-template-columns: var(--base-x-8) minmax(0, 1fr);
+    column-gap: var(--base-x-2);
+    align-items: baseline;
+  }
+
+  .story-moment-year {
+    justify-self: end;
+  }
+
+  @media (--few-words-wide) {
+    .story-moment {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .story-moment-year {
+      justify-self: start;
+    }
+  }
+}

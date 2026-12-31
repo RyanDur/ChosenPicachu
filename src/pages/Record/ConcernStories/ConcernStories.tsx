@@ -8,6 +8,8 @@ import {StructureStory} from './StructureStory';
 import {PresentationStory} from './PresentationStory';
 import {BehaviorStory} from './BehaviorStory';
 import {CarriedLink} from '@navigation/carriedLink';
+import '../Record.css';
+import './ConcernStories.css';
 
 const matchConcern = matchOn([...concerns.inOrder]);
 

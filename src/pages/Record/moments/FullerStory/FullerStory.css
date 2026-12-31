@@ -1,0 +1,10 @@
+.fuller-story {
+  .fold-bar {
+    width: fit-content;
+  }
+
+  .paragraph {
+    margin: 0;
+    margin-block-start: var(--base-x-1_5);
+  }
+}

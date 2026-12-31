@@ -1,6 +1,7 @@
 import {FC, PropsWithChildren} from 'react';
 import {calendar, MonthHeading} from '../calendar';
 import {useMomentConcerns} from './useMomentConcerns';
+import '../Moments.css';
 
 export const MonthMoment: FC<PropsWithChildren<{heading: MonthHeading}>> = ({heading: {date, title, id}, children}) => {
   const momentConcerns = useMomentConcerns();
