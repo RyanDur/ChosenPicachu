@@ -170,13 +170,13 @@ describe('the board of a game against the computer', () => {
   test('should say it is the player’s move, and the color they play', async () => {
     opensBoardWith(asWhite);
 
-    expect(await chessGame.resultSaid('Your move. You play white.')).toBeVisible();
+    expect(await chessGame.said('Your move. You play white.')).toBeVisible();
   });
 
   test('should say it is the computer’s move', async () => {
     opensBoardWith({...asWhite, side: 'black'});
 
-    expect(await chessGame.resultSaid('Computer to move. You play black.')).toBeVisible();
+    expect(await chessGame.said('Computer to move. You play black.')).toBeVisible();
   });
 
   test('should say the player is in check', async () => {
@@ -184,22 +184,22 @@ describe('the board of a game against the computer', () => {
       {from: 'f2', to: 'f3'}, {from: 'e7', to: 'e5'}, {from: 'a2', to: 'a3'}, {from: 'd8', to: 'h4'}
     ]});
 
-    expect(await chessGame.resultSaid('Check. Your move. You play white.')).toBeVisible();
+    expect(await chessGame.said('Check. Your move. You play white.')).toBeVisible();
   });
 
   test('should say who won before Lichess answers when it ended in checkmate and no ending was kept', async () => {
     opensBoardWith(matedWithNoEndingKept);
 
-    expect(await chessGame.resultSaid('Checkmate. The computer wins.')).toBeVisible();
+    expect(await chessGame.said('Checkmate. The computer wins.')).toBeVisible();
   });
 
   test('should go on until Lichess says it is a draw when only this site’s rules would end it', async () => {
     const streams = opensBoardWith(samePositionFiveTimes);
-    expect(await chessGame.resultSaid('Your move. You play white.')).toBeVisible();
+    expect(await chessGame.said('Your move. You play white.')).toBeVisible();
 
     (await streams.live()).sends(lichessGame.full(samePositionFiveTimesOnLichess, {status: 'draw'}));
 
-    expect(await chessGame.resultSaid('The game is a draw.')).toBeVisible();
+    expect(await chessGame.said('The game is a draw.')).toBeVisible();
   });
 
   test('should let the player move when Lichess says it goes on and only this site’s rules would end it', async () => {
@@ -216,10 +216,10 @@ describe('the board of a game against the computer', () => {
   test('should go on when its board ended in checkmate and Lichess sends other moves and says it goes on', async () => {
     const sending = lichessGame.movesAt(environment.lichessDomain);
     const streams = opensBoardWith(matedWithNoEndingKept);
-    expect(await chessGame.resultSaid('Checkmate. The computer wins.')).toBeVisible();
+    expect(await chessGame.said('Checkmate. The computer wins.')).toBeVisible();
 
     (await streams.live()).sends(lichessGame.full(samePositionFiveTimesOnLichess));
-    expect(await chessGame.resultSaid('Your move. You play white.')).toBeVisible();
+    expect(await chessGame.said('Your move. You play white.')).toBeVisible();
     await chessGame.whitePlays();
 
     expect(await sending.sentInAll(1)).toEqual(['e2e4']);

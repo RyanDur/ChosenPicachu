@@ -64,18 +64,18 @@ describe('how a game against the computer ended', () => {
 
     stream.sends(lichessGame.state(`${movesBeforeComputerMates} d8h4`, 'mate', 'black'));
 
-    expect(await chessGame.resultSaid('Checkmate. The computer wins.')).toBeVisible();
+    expect(await chessGame.said('Checkmate. The computer wins.')).toBeVisible();
   });
 
   test('should be that the player gave checkmate, once Lichess says so', async () => {
     const {stream} = await opensBoard(movesBeforePlayerMates);
     await waitFor(async () => expect(await chessGame.heard()).toBe('Your move.'));
     await chessGame.pressInTurn('h5', 'f7');
-    expect(await chessGame.resultSaid('Check. Computer to move. You play white.')).toBeVisible();
+    expect(await chessGame.said('Check. Computer to move. You play white.')).toBeVisible();
 
     stream.sends(lichessGame.state(`${movesBeforePlayerMates} h5f7`, 'mate', 'white'));
 
-    expect(await chessGame.resultSaid('Checkmate. You win.')).toBeVisible();
+    expect(await chessGame.said('Checkmate. You win.')).toBeVisible();
   });
 
   test('should be a stalemate', async () => {
@@ -83,7 +83,7 @@ describe('how a game against the computer ended', () => {
 
     stream.sends(lichessGame.state(oneMoveEach, 'stalemate'));
 
-    expect(await chessGame.resultSaid('Stalemate. The game is a draw.')).toBeVisible();
+    expect(await chessGame.said('Stalemate. The game is a draw.')).toBeVisible();
   });
 
   test('should be that the player ran out of time', async () => {
@@ -91,7 +91,7 @@ describe('how a game against the computer ended', () => {
 
     stream.sends(lichessGame.state(oneMoveEach, 'outoftime', 'black'));
 
-    expect(await chessGame.resultSaid('You ran out of time. The computer wins.')).toBeVisible();
+    expect(await chessGame.said('You ran out of time. The computer wins.')).toBeVisible();
   });
 
   test('should be a draw when the computer runs out of time and the player cannot give checkmate', async () => {
@@ -99,7 +99,7 @@ describe('how a game against the computer ended', () => {
 
     stream.sends(lichessGame.state('e2e4', 'outoftime'));
 
-    expect(await chessGame.resultSaid('The computer ran out of time, and you cannot give checkmate. The game is a draw.'))
+    expect(await chessGame.said('The computer ran out of time, and you cannot give checkmate. The game is a draw.'))
       .toBeVisible();
   });
 
@@ -108,7 +108,7 @@ describe('how a game against the computer ended', () => {
 
     stream.sends(lichessGame.state(oneMoveEach, 'outoftime'));
 
-    expect(await chessGame.resultSaid('You ran out of time, and the computer cannot give checkmate. The game is a draw.'))
+    expect(await chessGame.said('You ran out of time, and the computer cannot give checkmate. The game is a draw.'))
       .toBeVisible();
   });
 
@@ -117,7 +117,7 @@ describe('how a game against the computer ended', () => {
 
     stream.sends(lichessGame.state(oneMoveEach, 'draw'));
 
-    expect(await chessGame.resultSaid('The game is a draw.')).toBeVisible();
+    expect(await chessGame.said('The game is a draw.')).toBeVisible();
   });
 
   test('should be that the game was called off', async () => {
@@ -125,7 +125,7 @@ describe('how a game against the computer ended', () => {
 
     stream.sends(lichessGame.state('', 'aborted'));
 
-    expect(await chessGame.resultSaid('The game was called off. Nobody wins.'))
+    expect(await chessGame.said('The game was called off. Nobody wins.'))
       .toBeVisible();
   });
 
@@ -151,7 +151,7 @@ describe('how a game against the computer ended', () => {
 
     stream.sends(lichessGame.state(oneMoveEach, 'somethingNew', 'white'));
 
-    expect(await chessGame.resultSaid('The game is over. You win.')).toBeVisible();
+    expect(await chessGame.said('The game is over. You win.')).toBeVisible();
   });
 
   test('should be that nobody won when Lichess ends it in a way this site does not know, with no winner', async () => {
@@ -159,7 +159,7 @@ describe('how a game against the computer ended', () => {
 
     stream.sends(lichessGame.state(oneMoveEach, 'somethingNew'));
 
-    expect(await chessGame.resultSaid('The game is over. Nobody wins.')).toBeVisible();
+    expect(await chessGame.said('The game is over. Nobody wins.')).toBeVisible();
   });
 
   test('should be heard after the computer’s last move', async () => {
@@ -174,23 +174,23 @@ describe('how a game against the computer ended', () => {
   test('should be said when the game ended while the connection was down', async () => {
     const {streams, stream, passes} = await opensBoard(oneMoveEach);
     stream.breaks();
-    await chessGame.resultSaid(behind);
+    await chessGame.said(behind);
 
     await passes(millisecondsInSecond);
     (await streams.live()).sends(lichessGame.full(oneMoveEach, {status: 'resign', winner: 'black'}));
 
-    expect(await chessGame.resultSaid('You resigned. The computer wins.')).toBeVisible();
+    expect(await chessGame.said('You resigned. The computer wins.')).toBeVisible();
   });
 
   test('should still be said when the player comes back and Lichess does not answer', async () => {
     const {stream, visit} = await opensBoard(oneMoveEach);
     stream.sends(lichessGame.state(oneMoveEach, 'resign', 'black'));
-    expect(await chessGame.resultSaid('You resigned. The computer wins.')).toBeVisible();
+    expect(await chessGame.said('You resigned. The computer wins.')).toBeVisible();
     visit.closes();
 
     visit.visitsAgain(board);
 
-    expect(await chessGame.resultSaid('You resigned. The computer wins.')).toBeVisible();
+    expect(await chessGame.said('You resigned. The computer wins.')).toBeVisible();
   });
 
   test('should leave nothing to warn of when Lichess cannot be reached afterwards', async () => {
@@ -203,14 +203,14 @@ describe('how a game against the computer ended', () => {
     await passes(millisecondsInSecond);
     await streams.live();
 
-    expect(await chessGame.resultSaid('You resigned. The computer wins.')).toBeVisible();
+    expect(await chessGame.said('You resigned. The computer wins.')).toBeVisible();
     expect(chessGame.saidIfAny(behind)).toBeNull();
   });
 
   test('should leave no piece to pick up', async () => {
     const {stream} = await opensBoard(oneMoveEach);
     stream.sends(lichessGame.state(oneMoveEach, 'resign', 'black'));
-    expect(await chessGame.resultSaid('You resigned. The computer wins.')).toBeVisible();
+    expect(await chessGame.said('You resigned. The computer wins.')).toBeVisible();
     expect(await chessGame.square('g1')).toHaveAttribute('aria-disabled', 'true');
 
     await chessGame.press('g1');
@@ -235,10 +235,10 @@ describe('resigning a game against the computer', () => {
 
     await gameMenu.choose('Resign');
     await resigning.takes();
-    expect(await chessGame.resultSaid('Your move. You play white.')).toBeVisible();
+    expect(await chessGame.said('Your move. You play white.')).toBeVisible();
     stream.sends(lichessGame.state(oneMoveEach, 'resign', 'black'));
 
-    expect(await chessGame.resultSaid('You resigned. The computer wins.')).toBeVisible();
+    expect(await chessGame.said('You resigned. The computer wins.')).toBeVisible();
     expect(resigning.sent).toEqual(['Xe0KZgVJ']);
   });
 
@@ -257,7 +257,7 @@ describe('resigning a game against the computer', () => {
     const {stream} = await opensBoard(oneMoveEach);
 
     stream.sends(lichessGame.state(oneMoveEach, 'resign', 'black'));
-    expect(await chessGame.resultSaid('You resigned. The computer wins.')).toBeVisible();
+    expect(await chessGame.said('You resigned. The computer wins.')).toBeVisible();
 
     expect(await gameMenu.offers()).not.toContain('Resign');
   });
@@ -267,10 +267,10 @@ describe('resigning a game against the computer', () => {
     await gameMenu.choose('Resign');
 
     stream.sends(lichessGame.state(`${movesBeforeComputerMates} d8h4`, 'mate', 'black'));
-    expect(await chessGame.resultSaid('Checkmate. The computer wins.')).toBeVisible();
+    expect(await chessGame.said('Checkmate. The computer wins.')).toBeVisible();
     await resigning.refuses();
 
-    expect(await chessGame.resultSaid('Checkmate. The computer wins.')).toBeVisible();
+    expect(await chessGame.said('Checkmate. The computer wins.')).toBeVisible();
     expect(chessGame.saidIfAny(notTaken)).toBeNull();
   });
 
@@ -278,11 +278,11 @@ describe('resigning a game against the computer', () => {
     const {stream, resigning} = await opensBoard(movesBeforeComputerMates);
     await gameMenu.choose('Resign');
     await resigning.refuses();
-    expect(await chessGame.resultSaid(notTaken)).toBeVisible();
+    expect(await chessGame.said(notTaken)).toBeVisible();
 
     stream.sends(lichessGame.state(`${movesBeforeComputerMates} d8h4`, 'mate', 'black'));
 
-    expect(await chessGame.resultSaid('Checkmate. The computer wins.')).toBeVisible();
+    expect(await chessGame.said('Checkmate. The computer wins.')).toBeVisible();
     expect(chessGame.saidIfAny(notTaken)).toBeNull();
     expect(await gameMenu.offers()).not.toContain('Resign');
   });
@@ -293,7 +293,7 @@ describe('resigning a game against the computer', () => {
 
     await resigning.goesSilent();
 
-    expect(await chessGame.resultSaid(notAnswered)).toBeVisible();
+    expect(await chessGame.said(notAnswered)).toBeVisible();
     expect(await chessGame.heard()).toBe(notAnswered);
   });
 
@@ -303,7 +303,7 @@ describe('resigning a game against the computer', () => {
 
     await resigning.refuses();
 
-    expect(await chessGame.resultSaid(notTaken)).toBeVisible();
+    expect(await chessGame.said(notTaken)).toBeVisible();
   });
 
   test('should say Lichess is busy when it asks for a wait', async () => {
@@ -312,7 +312,7 @@ describe('resigning a game against the computer', () => {
 
     await resigning.refuses(429);
 
-    expect(await chessGame.resultSaid('Lichess is busy. Try again in a minute.')).toBeVisible();
+    expect(await chessGame.said('Lichess is busy. Try again in a minute.')).toBeVisible();
   });
 
   test('should say the sign-in changed when the player has signed in again since', async () => {
@@ -323,7 +323,7 @@ describe('resigning a game against the computer', () => {
 
     await resigning.refuses(401);
 
-    expect(await chessGame.resultSaid('Your sign-in changed before Lichess took your resignation. Resign again.'))
+    expect(await chessGame.said('Your sign-in changed before Lichess took your resignation. Resign again.'))
       .toBeVisible();
   });
 
@@ -331,7 +331,7 @@ describe('resigning a game against the computer', () => {
     const {resigning} = await opensBoard(oneMoveEach);
     await gameMenu.choose('Resign');
     await resigning.goesSilent();
-    expect(await chessGame.resultSaid(notAnswered)).toBeVisible();
+    expect(await chessGame.said(notAnswered)).toBeVisible();
 
     await gameMenu.choose('Resign');
 
@@ -346,7 +346,7 @@ describe('resigning a game against the computer', () => {
 
     await resigning.goesSilent();
 
-    expect(await chessGame.resultSaid(notAnswered)).toBeVisible();
+    expect(await chessGame.said(notAnswered)).toBeVisible();
     expect(await chessGame.nameOf('g1')).toBe('g1, white knight, picked up');
   });
 });

@@ -45,7 +45,7 @@ describe('a game against a person', () => {
   test('should say it is the person’s move', async () => {
     await opensBoard('e2e4');
 
-    expect(await chessGame.resultSaid('iris_mori to move. You play white.')).toBeVisible();
+    expect(await chessGame.said('iris_mori to move. You play white.')).toBeVisible();
   });
 
   test('should send the player’s move to Lichess', async () => {
@@ -87,7 +87,7 @@ describe('a game against a person', () => {
 
     stream.sends(lichessGame.state('f2f3 e7e5 g2g4 d8h4', 'mate', 'black'));
 
-    expect(await chessGame.resultSaid('Checkmate. iris_mori wins.')).toBeVisible();
+    expect(await chessGame.said('Checkmate. iris_mori wins.')).toBeVisible();
   });
 
   test('should send the player’s resignation to Lichess', async () => {
@@ -101,7 +101,7 @@ describe('a game against a person', () => {
   test('should offer no new game once it has ended', async () => {
     await opensBoard(oneMoveEach, {status: 'resign', winner: 'white'});
 
-    expect(await chessGame.resultSaid('iris_mori resigned. You win.')).toBeVisible();
+    expect(await chessGame.said('iris_mori resigned. You win.')).toBeVisible();
     expect(await gameMenu.offers()).toEqual(['Back to the dashboard']);
   });
 
@@ -109,7 +109,7 @@ describe('a game against a person', () => {
     listedGames.areAt(lichess, {});
     const {stream} = await opensBoard(oneMoveEach);
     stream.sends(lichessGame.state(oneMoveEach, 'resign', 'black'));
-    await chessGame.resultSaid('You resigned. iris_mori wins.');
+    await chessGame.said('You resigned. iris_mori wins.');
 
     await gameMenu.follow('Back to the dashboard');
 
@@ -146,7 +146,7 @@ describe('a game against a person without an account', () => {
   test('should call them the player’s opponent at the start of a sentence', async () => {
     await opensBoard('e2e4', nobodyNamed);
 
-    expect(await chessGame.resultSaid('Your opponent to move. You play white.')).toBeVisible();
+    expect(await chessGame.said('Your opponent to move. You play white.')).toBeVisible();
   });
 
   test('should call them the player’s opponent within a sentence', async () => {
@@ -154,7 +154,7 @@ describe('a game against a person without an account', () => {
 
     stream.sends(lichessGame.state(oneMoveEach, 'outoftime'));
 
-    expect(await chessGame.resultSaid(
+    expect(await chessGame.said(
       'You ran out of time, and your opponent cannot give checkmate. The game is a draw.')).toBeVisible();
   });
 });

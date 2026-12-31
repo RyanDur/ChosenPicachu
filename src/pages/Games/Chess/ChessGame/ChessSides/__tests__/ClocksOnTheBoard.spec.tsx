@@ -104,7 +104,7 @@ describe('the clocks beside the names', () => {
 
     await passes(2 * millisecondsInSecond);
 
-    expect(await chessGame.resultSaid('Black ran out of time. White wins.')).toBeVisible();
+    expect(await chessGame.said('Black ran out of time. White wins.')).toBeVisible();
   });
 
   test('should let no piece be picked up once the time has run out', async () => {
@@ -125,7 +125,7 @@ describe('the clocks beside the names', () => {
 
     await passes(2 * millisecondsInSecond);
 
-    expect(await chessGame.resultSaid(
+    expect(await chessGame.said(
       'White ran out of time, and Black cannot give checkmate. The game is a draw.')).toBeVisible();
   });
 

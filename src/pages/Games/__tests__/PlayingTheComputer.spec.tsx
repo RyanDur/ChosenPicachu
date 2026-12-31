@@ -107,7 +107,7 @@ describe('playing a move against the computer', () => {
 
     await chessGame.press('e7');
 
-    expect(await chessGame.resultSaid('That piece is Black’s, and it is White’s move.')).toBeVisible();
+    expect(await chessGame.said('That piece is Black’s, and it is White’s move.')).toBeVisible();
     await chessGame.whitePlays();
     expect(await sending.sentInAll(1)).toEqual(['e2e4']);
   });
@@ -183,7 +183,7 @@ describe('a pawn that reaches the last row against the computer', () => {
 
     await sending.refuses();
 
-    expect(await chessGame.resultSaid(notAllowed)).toBeVisible();
+    expect(await chessGame.said(notAllowed)).toBeVisible();
     expect(await chessGame.nameOf('b7')).toBe('b7, white pawn');
   });
 
@@ -260,7 +260,7 @@ describe('a move Lichess does not take', () => {
 
     await sending.refuses();
 
-    expect(await chessGame.resultSaid(notAllowed)).toBeVisible();
+    expect(await chessGame.said(notAllowed)).toBeVisible();
     expect(await chessGame.nameOf('e2')).toBe('e2, white pawn');
     expect(await chessGame.heard()).toBe(notAllowed);
   });
@@ -271,7 +271,7 @@ describe('a move Lichess does not take', () => {
 
     await sending.goesSilent();
 
-    expect(await chessGame.resultSaid(notAnswered)).toBeVisible();
+    expect(await chessGame.said(notAnswered)).toBeVisible();
     expect(await chessGame.nameOf('e2')).toBe('e2, white pawn');
   });
 
@@ -281,7 +281,7 @@ describe('a move Lichess does not take', () => {
 
     await sending.refuses(429);
 
-    expect(await chessGame.resultSaid('Lichess is busy. Try again in a minute.')).toBeVisible();
+    expect(await chessGame.said('Lichess is busy. Try again in a minute.')).toBeVisible();
   });
 
   test('should not say the sign-in has ended when it ends after the player left the page', async () => {
@@ -329,7 +329,7 @@ describe('a move Lichess does not take', () => {
 
     await sending.refuses(401);
 
-    expect(await chessGame.resultSaid('That game is kept for the player who played it. ' +
+    expect(await chessGame.said('That game is kept for the player who played it. ' +
       'Sign in as that player to open it.')).toBeVisible();
     expect(chessGame.saidIfAny(signInChanged)).toBeNull();
   });
@@ -342,14 +342,14 @@ describe('a move Lichess does not take', () => {
 
     await sending.refuses(401);
 
-    expect(await chessGame.resultSaid(signInChanged)).toBeVisible();
+    expect(await chessGame.said(signInChanged)).toBeVisible();
   });
 
   test('should let the player move again', async () => {
     const {sending} = await opensBoard();
     await chessGame.whitePlays();
     await sending.refuses();
-    await chessGame.resultSaid(notAllowed);
+    await chessGame.said(notAllowed);
 
     await chessGame.pressInTurn('d2', 'd4');
 

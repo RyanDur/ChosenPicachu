@@ -507,7 +507,7 @@ describe('the chess board', () => {
     await chessGame.pressInTurn('e5', 'd6');
 
     expect(await chessGame.nameOf('d6')).toBe('d6, empty');
-    expect(await chessGame.resultSaid('That move was turned away. A pawn moves forward one square, or two '
+    expect(await chessGame.said('That move was turned away. A pawn moves forward one square, or two '
       + 'from its starting square, when the way is empty. It takes one square forward on a diagonal.')).toBeVisible();
   });
 
@@ -529,7 +529,7 @@ describe('the chess board', () => {
     await chessGame.pressInTurn('e1', 'g1');
 
     expect(await chessGame.nameOf('e1')).toBe('e1, white king, picked up');
-    expect(await chessGame.resultSaid('That move was turned away. To castle, the king and that rook '
+    expect(await chessGame.said('That move was turned away. To castle, the king and that rook '
       + 'must not have moved, the squares between them must be empty, and the king must not be in check '
       + 'or cross an attacked square.')).toBeVisible();
   });
@@ -555,7 +555,7 @@ describe('the chess board', () => {
 
     await chessGame.press('h5');
 
-    expect(await chessGame.resultSaid('Check. Black to move')).toBeVisible();
+    expect(await chessGame.said('Check. Black to move')).toBeVisible();
     expect(await chessGame.nameOf('e8')).toBe('e8, black king, in check');
   });
 
@@ -571,7 +571,7 @@ describe('the chess board', () => {
 
     await chessGame.press('h4');
 
-    expect(await chessGame.resultSaid('Checkmate. Black wins.')).toBeVisible();
+    expect(await chessGame.said('Checkmate. Black wins.')).toBeVisible();
     expect(await gameMenu.offers()).toEqual(['Play again', 'Back to the dashboard']);
   });
 
@@ -594,7 +594,7 @@ describe('the chess board', () => {
 
     await gameMenu.choose('Claim a draw');
 
-    expect(await chessGame.resultSaid('The same position came up three times, and a draw was claimed.')).toBeVisible();
+    expect(await chessGame.said('The same position came up three times, and a draw was claimed.')).toBeVisible();
     expect(chessNote.drawClaimIfAny()).not.toBeInTheDocument();
     await chessGame.press('e2');
     expect(await chessGame.nameOf('e2')).toBe('e2, white pawn');
@@ -716,7 +716,7 @@ describe('the chess board', () => {
 
     await gameMenu.choose('Black resigns');
 
-    expect(await chessGame.resultSaid('Black resigned. White wins.')).toBeVisible();
+    expect(await chessGame.said('Black resigned. White wins.')).toBeVisible();
   });
 
   test('should say that the players agreed a draw', async () => {
@@ -724,7 +724,7 @@ describe('the chess board', () => {
 
     await gameMenu.choose('Agree a draw');
 
-    expect(await chessGame.resultSaid('The players agreed a draw.')).toBeVisible();
+    expect(await chessGame.said('The players agreed a draw.')).toBeVisible();
   });
 
   test('should tell a screen reader the result alone', async () => {

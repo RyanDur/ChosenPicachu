@@ -87,7 +87,7 @@ describe('a draw the other player offers', () => {
     stream.sends(lichessGame.declinesDraw('white'));
 
     await noOfferIsShown();
-    expect(await chessGame.resultSaid('You declined the draw. Your move. You play white.')).toBeVisible();
+    expect(await chessGame.said('You declined the draw. Your move. You play white.')).toBeVisible();
   });
 
   test('should be gone once the game has ended', async () => {
@@ -95,7 +95,7 @@ describe('a draw the other player offers', () => {
 
     stream.sends({...lichessGame.offersDraw(oneMoveEach, 'black', 'resign'), winner: 'white'});
 
-    expect(await chessGame.resultSaid('iris_mori resigned. You win.')).toBeVisible();
+    expect(await chessGame.said('iris_mori resigned. You win.')).toBeVisible();
     expect(await drawOffer.saidOnCard()).toEqual([]);
   });
 });
@@ -140,7 +140,7 @@ describe('accepting a draw', () => {
 
     stream.sends(lichessGame.offersDraw(oneMoveEach, 'black', 'draw'));
 
-    expect(await chessGame.resultSaid('Draw agreed.')).toBeVisible();
+    expect(await chessGame.said('Draw agreed.')).toBeVisible();
     await waitFor(async () => expect(await chessGame.heard()).toBe('Draw agreed.'));
   });
 
@@ -148,7 +148,7 @@ describe('accepting a draw', () => {
     const {stream} = await receivesDrawOffer();
     await drawOffer.accepts();
     stream.sends(lichessGame.offersDraw(oneMoveEach, 'black', 'draw'));
-    await chessGame.resultSaid('Draw agreed.');
+    await chessGame.said('Draw agreed.');
 
     await chessGame.press('g1');
 
@@ -161,7 +161,7 @@ describe('accepting a draw', () => {
 
     await answering.refuses();
 
-    expect(await chessGame.resultSaid(
+    expect(await chessGame.said(
       'Lichess did not take your answer on the draw. The board will show how the game stands.')).toBeVisible();
     expect(await drawOffer.saidOnCard()).toEqual(['iris_mori offers a draw.']);
   });
@@ -172,7 +172,7 @@ describe('accepting a draw', () => {
 
     await answering.goesSilent();
 
-    expect(await chessGame.resultSaid('Lichess did not answer, so your answer may not have been sent.')).toBeVisible();
+    expect(await chessGame.said('Lichess did not answer, so your answer may not have been sent.')).toBeVisible();
   });
 
   test('should say Lichess is busy when it asks for a wait', async () => {
@@ -181,7 +181,7 @@ describe('accepting a draw', () => {
 
     await answering.refuses(429);
 
-    expect(await chessGame.resultSaid('Lichess is busy. Try again in a minute.')).toBeVisible();
+    expect(await chessGame.said('Lichess is busy. Try again in a minute.')).toBeVisible();
   });
 });
 
@@ -210,14 +210,14 @@ describe('an accepted draw that Lichess took and has not ended the game for', ()
 
     await passes(lichessWaitMilliseconds);
 
-    expect(await chessGame.resultSaid(notTaken)).toBeVisible();
+    expect(await chessGame.said(notTaken)).toBeVisible();
     expect(await drawOffer.saidOnCard()).toEqual(['iris_mori offers a draw.']);
   });
 
   test('should take the answer when the player accepts again', async () => {
     const {answering, passes} = await isAccepted();
     await passes(lichessWaitMilliseconds);
-    await chessGame.resultSaid(notTaken);
+    await chessGame.said(notTaken);
 
     await drawOffer.accepts();
 
@@ -228,11 +228,11 @@ describe('an accepted draw that Lichess took and has not ended the game for', ()
     const {stream, passes} = await isAccepted();
     await passes(3 * millisecondsInSecond);
     stream.sends(lichessGame.offersDraw(oneMoveEach, 'black', 'draw'));
-    await chessGame.resultSaid('Draw agreed.');
+    await chessGame.said('Draw agreed.');
 
     await passes(6 * millisecondsInSecond);
 
-    expect(await chessGame.resultSaid('Draw agreed.')).toBeVisible();
+    expect(await chessGame.said('Draw agreed.')).toBeVisible();
     expect(chessGame.saidIfAny(notTaken)).not.toBeInTheDocument();
     expect(await drawOffer.saidOnCard()).toEqual([]);
   });
@@ -261,7 +261,7 @@ describe('an accepted draw that Lichess took and has not ended the game for', ()
   test('should say nothing of it while the connection is down', async () => {
     const {stream, passes} = await isAccepted();
     stream.breaks();
-    await chessGame.resultSaid(behind);
+    await chessGame.said(behind);
 
     await passes(6 * millisecondsInSecond);
 
@@ -281,7 +281,7 @@ describe('an accepted draw on a board that has been open a while', () => {
 
     await passes(lichessWaitMilliseconds);
 
-    expect(await chessGame.resultSaid('Lichess may not have taken your answer on the draw. Answer again.'))
+    expect(await chessGame.said('Lichess may not have taken your answer on the draw. Answer again.'))
       .toBeVisible();
     expect(await drawOffer.saidOnCard()).toEqual(['iris_mori offers a draw.']);
   });
@@ -312,7 +312,7 @@ describe('declining a draw', () => {
 
     await answering.takes();
 
-    expect(await chessGame.resultSaid('You declined the draw. Your move. You play white.')).toBeVisible();
+    expect(await chessGame.said('You declined the draw. Your move. You play white.')).toBeVisible();
     expect(await drawOffer.saidOnCard()).toEqual([]);
   });
 
@@ -331,18 +331,18 @@ describe('declining a draw', () => {
 
     stream.sends(lichessGame.declinesDraw('white'));
 
-    expect(await chessGame.resultSaid('You declined the draw. Your move. You play white.')).toBeVisible();
+    expect(await chessGame.said('You declined the draw. Your move. You play white.')).toBeVisible();
   });
 
   test('should say so when Lichess tells of it after it did not answer', async () => {
     const {stream, answering} = await receivesDrawOffer();
     await drawOffer.declines();
     await answering.goesSilent();
-    await chessGame.resultSaid(notSent);
+    await chessGame.said(notSent);
 
     stream.sends(lichessGame.declinesDraw('white'));
 
-    expect(await chessGame.resultSaid('You declined the draw. Your move. You play white.')).toBeVisible();
+    expect(await chessGame.said('You declined the draw. Your move. You play white.')).toBeVisible();
     expect(chessGame.saidIfAny(notSent)).not.toBeInTheDocument();
   });
 
@@ -350,11 +350,11 @@ describe('declining a draw', () => {
     const {answering} = await receivesDrawOffer();
     await drawOffer.declines();
     await answering.takes();
-    await chessGame.resultSaid('You declined the draw. Your move. You play white.');
+    await chessGame.said('You declined the draw. Your move. You play white.');
 
     await chessGame.pressInTurn('g1', 'f3');
 
-    expect(await chessGame.resultSaid('iris_mori to move. You play white.')).toBeVisible();
+    expect(await chessGame.said('iris_mori to move. You play white.')).toBeVisible();
   });
 });
 
@@ -384,7 +384,7 @@ describe('moving instead of answering a draw', () => {
     const {streams, stream} = await receivesDrawOffer({}, board, time);
     await chessGame.pressInTurn('g1', 'f3');
     stream.breaks();
-    await chessGame.resultSaid('Lichess stopped answering, so this board may be behind. Trying again.');
+    await chessGame.said('Lichess stopped answering, so this board may be behind. Trying again.');
 
     await passes(millisecondsInSecond);
     (await streams.live()).sends(
@@ -412,17 +412,17 @@ describe('a draw that nobody agreed', () => {
 
     stream.sends(lichessGame.offersDraw(movesAfterKnight, 'black', 'draw'));
 
-    expect(await chessGame.resultSaid('The game is a draw.')).toBeVisible();
+    expect(await chessGame.said('The game is a draw.')).toBeVisible();
   });
 
   test('should not be said to be agreed when the move of the player who offered brought it', async () => {
     const {stream} = await opensBoard();
     stream.sends(lichessGame.offersDraw(oneMoveEach, 'white'));
-    await chessGame.resultSaid('You offered a draw. Waiting for them. Your move. You play white.');
+    await chessGame.said('You offered a draw. Waiting for them. Your move. You play white.');
 
     stream.sends(lichessGame.offersDraw(movesAfterKnight, 'white', 'draw'));
 
-    expect(await chessGame.resultSaid('The game is a draw.')).toBeVisible();
+    expect(await chessGame.said('The game is a draw.')).toBeVisible();
   });
 
   test('should not be said to be agreed when no offer stood', async () => {
@@ -430,6 +430,6 @@ describe('a draw that nobody agreed', () => {
 
     stream.sends(lichessGame.state(oneMoveEach, 'draw'));
 
-    expect(await chessGame.resultSaid('The game is a draw.')).toBeVisible();
+    expect(await chessGame.said('The game is a draw.')).toBeVisible();
   });
 });

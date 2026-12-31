@@ -104,7 +104,7 @@ describe('going back through a finished game', () => {
 
     await chessReplay.presses('Back one move');
 
-    expect(await chessGame.resultSaid('White resigned. Black wins.')).toBeVisible();
+    expect(await chessGame.said('White resigned. Black wins.')).toBeVisible();
   });
 
   test('should show the pieces unmoved at the start, and say so', async () => {

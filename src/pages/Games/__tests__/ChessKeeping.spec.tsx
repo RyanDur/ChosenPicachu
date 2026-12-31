@@ -201,7 +201,7 @@ describe('keeping a chess game', () => {
 
     await chessGame.whitePlays();
 
-    expect(await chessGame.resultSaid(
+    expect(await chessGame.said(
       'This browser does not let this site keep games, so this one is gone when you leave it.'
     )).toBeVisible();
   });
@@ -214,7 +214,7 @@ describe('keeping a chess game', () => {
     await chessGame.whitePlays();
     await blackAnswers();
 
-    expect(await chessGame.resultSaid(
+    expect(await chessGame.said(
       'This browser has no more room, so this game is not kept. You can play on.'
     )).toBeVisible();
   });
@@ -227,7 +227,7 @@ describe('keeping a chess game', () => {
 
     await blackAnswers();
 
-    expect(await chessGame.resultSaid(
+    expect(await chessGame.said(
       'This browser has no more room, so moves from here on are not kept. You can play on.'
     )).toBeVisible();
   });
@@ -291,7 +291,7 @@ describe('a chess game the players come back to with Back', () => {
   test('should show how it ended in another tab', async () => {
     await returnsToResignedGame();
 
-    expect(await chessGame.resultSaid(resigned)).toBeVisible();
+    expect(await chessGame.said(resigned)).toBeVisible();
   });
 
   test('should keep the result when a player tries another move', async () => {
@@ -300,7 +300,7 @@ describe('a chess game the players come back to with Back', () => {
     await chessGame.press('d2');
     await chessGame.press('d4');
 
-    expect(await chessGame.resultSaid(resigned)).toBeVisible();
+    expect(await chessGame.said(resigned)).toBeVisible();
     expect(keptIn(page).map(({moves, ending}) => ({moves: moves.length, ending})))
       .toEqual([{moves: 2, ending: {type: 'resigned', side: 'white'}}]);
   });
@@ -394,7 +394,7 @@ describe('a chess game changed in another tab', () => {
 
     secondTab.changesGame(browser, game => ({...game, ending: {type: 'resigned', side: 'white'}}));
 
-    expect(await chessGame.resultSaid('White resigned. Black wins.')).toBeVisible();
+    expect(await chessGame.said('White resigned. Black wins.')).toBeVisible();
     expect(promotionChoice.ifAny()).toBeNull();
   });
 });
