@@ -47,7 +47,7 @@
   --base-x-40: calc(32 * var(--root-font-size));
   --base-x-60: calc(48 * var(--root-font-size));
 
-  --edge-room: var(--base-x-2) var(--base-x-3);
+  --edge-room: var(--base-x-2) var(--edge-inset, var(--base-x-3));
 
   --hairline: 1px;
   --hairline-x-2: 2px;
@@ -68,8 +68,6 @@
   --foot-reach: 0px;
   --tab-bar-reach: var(--base-x-10);
   --tab-bar-stuck-reach: var(--tab-bar-reach);
-
-  --page-inset: var(--base-x-3);
 
   /* var() cannot appear inside @media */
   --no-gutters: 96.6875em;

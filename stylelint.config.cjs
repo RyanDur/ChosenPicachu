@@ -70,7 +70,16 @@ const motionWithReason = ['src/pages/Demos/Accordions/HandBuiltFoldMotion.css'];
 const sharedTokens = ['colors', 'spacing', 'timing', 'typography', 'chess']
   .map(sheet => join(__dirname, 'src', 'styles', `${sheet}.css`));
 const measureReaders = {
-  'src/BasePage.css': ['src/pages/Gallery/GalleryBars.css'],
+  'src/BasePage.css': [
+    'src/page/Header/Header.css',
+    'src/pages/Demos/DemosPage.css',
+    'src/pages/Gallery/GalleryBars.css',
+    'src/pages/Gallery/settings/GallerySettings/GallerySettings.css',
+    'src/pages/Games/Chess/seat/PlayerSeat/PlayerSeat.css',
+    'src/pages/Home/Home.css',
+    'src/pages/Practice/Practice.css',
+    'src/pages/Record/Record.css'
+  ],
   'src/pages/Demos/PartsLayout.css': [
     'src/pages/Demos/PartsLayout/PartsHead/PartsHead.css',
     'src/pages/Demos/PartsLayout/PartsPanel/PartsPanel.css'
