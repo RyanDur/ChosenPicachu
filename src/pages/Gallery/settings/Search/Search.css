@@ -61,7 +61,7 @@
   }
 }
 
-@media (--narrow-window) and (pointer: coarse) {
+@media (pointer: coarse) {
   :root {
     --search-row: var(--finger-reach);
   }
