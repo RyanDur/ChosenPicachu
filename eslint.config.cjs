@@ -495,7 +495,7 @@ module.exports = [
   },
   {
     files: ['e2e/**/*.ts'],
-    ignores: ['e2e/looks/**', 'e2e/media/**'],
+    ignores: ['e2e/looks/**'],
     plugins: {playwright},
     rules: {
       ...journeys,
@@ -509,7 +509,7 @@ module.exports = [
   },
   {
     files: ['e2e/**/*.ts'],
-    ignores: ['e2e/looks/**', 'e2e/media/**', ...readsWithReason],
+    ignores: ['e2e/looks/**', ...readsWithReason],
     rules: {
       'no-restricted-properties': ['error', ...looksRefused,
         ...['evaluate', 'evaluateAll', 'evaluateHandle', 'waitForFunction', '$eval', '$$eval']
@@ -518,7 +518,7 @@ module.exports = [
   },
   {
     files: ['e2e/**/*.ts'],
-    ignores: ['e2e/looks/**', 'e2e/media/**'],
+    ignores: ['e2e/looks/**'],
     rules: {'no-restricted-syntax': [...modulesOnly.presence['no-restricted-syntax'], {
       selector: "CallExpression[callee.property.name='toHaveAttribute'][arguments.0.value='href']"
         + ':not([arguments.1.value=/^https:\\/\\/(?!ryandur\\.github\\.io\\/chosenpicachu(\\/|$))/i])',
@@ -527,7 +527,7 @@ module.exports = [
   },
   {
     files: ['e2e/**/*.ts'],
-    ignores: ['e2e/looks/**', 'e2e/media/**', 'e2e/__test_support/journey.ts'],
+    ignores: ['e2e/looks/**', 'e2e/__test_support/journey.ts'],
     rules: {'no-restricted-imports': ['error', {paths: [{
       name: '@playwright/test',
       importNames: ['test'],
@@ -615,13 +615,13 @@ module.exports = [
   },
   {
     files: ['e2e/**/*.e2e.ts'],
-    ignores: ['e2e/looks/**', 'e2e/media/**'],
+    ignores: ['e2e/looks/**'],
     plugins: {tests},
     rules: {'tests/through-page-objects': 'error'}
   },
   {
     files: ['e2e/**/*.ts'],
-    ignores: ['e2e/looks/**', 'e2e/media/**'],
+    ignores: ['e2e/looks/**'],
     plugins: {tests},
     rules: {'tests/no-skips': 'error'}
   },

@@ -16,7 +16,7 @@
   },
   "include": [
     "e2e/**/*.ts",
-    "playwright.config.cjs", "playwright.smoke.config.cjs", "playwright.looks.config.cjs", "playwright.media.config.cjs", "vite.config.cjs",
+    "playwright.config.cjs", "playwright.smoke.config.cjs", "playwright.looks.config.cjs", "vite.config.cjs",
     "src/components/roster/usersServer/usersServer.ts", "src/pages/Practice/drawings/*.ts", "scripts/cssForSiteBrowsers.cjs", "scripts/customMedia.mjs",
     "scripts/lighthouse/stageEnvironment.mjs", "src/transport/emptyEnvironment.ts",
     "src/pages/**/*?Listing.ts", "src/pages/**/*?Listings.ts", "src/pages/Demos/tab/tabs.ts", "src/pages/Demos/DragAndDrop/itemSlide/slideLook.ts",
