@@ -104,15 +104,21 @@ const declaredAnswers = {
 };
 
 const irregularPastForms = [
-  'awoken', 'became', 'brought', 'came', 'chose', 'chosen', 'dealt', 'drawn', 'fell', 'forgotten', 'found',
-  'gave', 'given', 'gone', 'grown', 'heard', 'held', 'hidden', 'kept', 'left', 'let', 'made', 'put', 'ran',
-  'reread', 'reset', 'said', 'sat', 'seen', 'sent', 'slid', 'stood', 'taken', 'told', 'took', 'unheard', 'went',
-  'withdrawn', 'written'
+  'awoken', 'became', 'brought', 'came', 'chose', 'chosen', 'dealt', 'drawn', 'fell', 'forgotten', 'found', 'gave',
+  'given', 'gone', 'grown', 'heard', 'held', 'hidden', 'kept', 'made', 'ran', 'said', 'sat', 'seen', 'sent', 'slid',
+  'stood', 'taken', 'told', 'took', 'unheard', 'went', 'withdrawn', 'written'
 ];
 
+const twoWayWords = ['left', 'let', 'put', 'reread', 'reset'];
+
 /** @param {string} name */
-const hasPastForm = name => name.split(/(?=[A-Z])/).map(word => word.toLowerCase()).some(word =>
-  irregularPastForms.includes(word) || word.endsWith('ed'));
+const wordsOf = name => name.split(/(?=[A-Z])/).map(word => word.toLowerCase());
+
+/** @param {string} name */
+const hasPastForm = name => wordsOf(name).some(word => irregularPastForms.includes(word) || word.endsWith('ed'));
+
+/** @param {string} name */
+const twoWayWordIn = name => maybe(wordsOf(name).find(word => twoWayWords.includes(word)));
 
 const isCreatorsOf = (context, node) => node.type === 'CallExpression' && propertyNamed(node.callee, 'creatorsOf') &&
   named(context, node.callee.object, 'actions');
@@ -145,13 +151,21 @@ const pastTenseEvents = {
     messages: {
       notPast: '{{name}} does not say that something happened: name the event for what happened, in the past tense, ' +
         'as drawTaken or friendAdded. If one of its words is an irregular past form, add that word to ' +
-        'irregularPastForms in scripts/lint/unions.mjs'
+        'irregularPastForms in scripts/lint/unions.mjs, or to twoWayWords there if it can be read another way too',
+      readsTwoWays: '{{name}} reads two ways: {{word}} is a past form, and also a present one or a side, so the name ' +
+        'may say what to do or where something is. Name the event in words that only say it happened, as pageExited ' +
+        'or gripEnded'
     }
   },
   create(context) {
     return {CallExpression: call => eventsNamedIn(context, call)
       .filter(node => not(hasPastForm(nameIn(node))))
-      .forEach(node => context.report({node, messageId: 'notPast', data: {name: nameIn(node)}}))};
+      .forEach(node => {
+        const name = nameIn(node);
+        context.report({node, ...twoWayWordIn(name)
+          .map(word => ({messageId: 'readsTwoWays', data: {name, word}}))
+          .orElse({messageId: 'notPast', data: {name}})});
+      })};
   }
 };
 
