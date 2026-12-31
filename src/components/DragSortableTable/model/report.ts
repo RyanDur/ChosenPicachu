@@ -28,10 +28,7 @@ const landing = (axis: 'column' | 'row', orderAtLift: readonly string[], held: s
   if (to === from || to < 0) {
     return nothing();
   }
-  const report: Report = axis === 'column'
-    ? {type: 'column', name, landedAt: to, outOf: order.length}
-    : {type: 'row', name, landedAt: to, outOf: order.length};
-  return some(report);
+  return some<Report>({type: axis, name, landedAt: to, outOf: order.length});
 };
 
 const spoken = (report: Maybe<Report>): string => report.map(move).orElse('');
