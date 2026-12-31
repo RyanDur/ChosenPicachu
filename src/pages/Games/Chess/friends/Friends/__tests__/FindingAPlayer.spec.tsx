@@ -4,7 +4,7 @@ import {environment} from '@transport';
 import {appAddress} from '@__test_support/appAddress';
 import {FreshBrowser} from '@__test_support/freshBrowser';
 import type {PageTime} from '@page/pageTime';
-import {followedPlayers, lichessSearch, listedGames} from '@components/lichess/__test_support';
+import {followedPlayers, lichessSearch, lichessSignIn, listedGames, playersAccess} from '@components/lichess/__test_support';
 import {playersTime} from '../../../__test_support/playersTime';
 import {typingPauseWaitMilliseconds} from '../../../__test_support/typingPauseWaitMilliseconds';
 import {newGame} from '../../../newGame/NewGame/__test_support/newGame';
@@ -932,8 +932,8 @@ describe('asking Lichess for leave to follow players', () => {
 
   test('should bring the player back to their search, to press Follow again', async () => {
     const asked = lichessSearch.letsPlayerFollow();
-    signIn.answers();
-    signIn.accessTaken();
+    lichessSignIn.answers();
+    playersAccess.taken();
     const {leftFor, closes, browser, page} = opensAs(twoPermissions, searchedFor('iris'));
     await friends.follows('iris_moreau');
     await friends.asksLichess();

@@ -2,7 +2,7 @@ import {waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
 import {environment} from '@transport';
 import {appAddress} from '@__test_support/appAddress';
-import {followedPlayers, lichessChallenge, lichessGame, lichessSearch} from '@components/lichess/__test_support';
+import {followedPlayers, lichessChallenge, lichessGame, lichessSearch, playersAccess} from '@components/lichess/__test_support';
 import {playersTime} from '../Chess/__test_support/playersTime';
 import {typingPauseWaitMilliseconds} from '../Chess/__test_support/typingPauseWaitMilliseconds';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
@@ -706,7 +706,7 @@ describe('a challenge that waits for a friend', () => {
 
   test('should leave nothing on the card when the player signs out', async () => {
     const {body} = await isWaitingFor();
-    signIn.accessTaken();
+    playersAccess.taken();
     await signIn.opensAccount();
 
     await signIn.signsOut();

@@ -1,17 +1,14 @@
 import {createElement} from 'react';
 import {render, screen, waitFor, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import {delay, http, HttpResponse} from 'msw';
 import {has, maybe, not} from '@ryandur/sand';
 import {Paths} from '@navigation';
 import type {PageTime} from '@page/pageTime';
-import {environment} from '@transport';
 import {freshBrowser, FreshBrowser, Tab} from '@__test_support/freshBrowser';
-import {server} from '@__test_support/server';
 import {blockedStorage} from '@__test_support/blockedStorage';
 import {TestApp} from '@__test_support/TestApp';
 import {site} from '@pages/__test_support';
-import {playersAccess} from '@components/lichess/__test_support';
+import {lichessSignIn, playersAccess} from '@components/lichess/__test_support';
 
 type Trip = {readonly address: URL; readonly browser: FreshBrowser; readonly page: Tab};
 
@@ -86,57 +83,6 @@ const gamesAfter = (cameFrom: string, at: string, browser: FreshBrowser, time?: 
 
 const player = (name: string): Promise<HTMLElement> => screen.findByRole('button', {name: `Account, ${name}`});
 
-const accessGiven = () => HttpResponse.json({token_type: 'Bearer', access_token: 'lio_madeUp', expires_in: 3600});
-
-const answers = (name = 'Ryan_D'): void => server.use(
-  http.post(`${environment.lichessDomain}/api/token`, accessGiven),
-  http.get(`${environment.lichessDomain}/api/account`, () => HttpResponse.json({username: name}))
-);
-
-const accessAskedFor = (): Record<string, string>[] => {
-  const asked: Record<string, string>[] = [];
-  server.use(http.post(`${environment.lichessDomain}/api/token`, async ({request}) => {
-    asked.push(Object.fromEntries(new URLSearchParams(await request.text())));
-    return accessGiven();
-  }));
-  return asked;
-};
-
-const answersWith = (status: number): void =>
-  server.use(http.post(`${environment.lichessDomain}/api/token`, () => new HttpResponse(null, {status})));
-
-const staysSilentAt = (method: 'get' | 'post', path: string): Promise<void> => new Promise(hearsRequest => {
-  server.use(http[method](`${environment.lichessDomain}${path}`, async () => {
-    hearsRequest();
-    await delay('infinite');
-    return new HttpResponse(null);
-  }));
-});
-
-const keepsPlayerWaiting = () => ({asked: staysSilentAt('post', '/api/token')});
-
-const holdsItsAnswer = (name = 'Ryan_D') => {
-  const heard: ((answer: () => Response) => void)[] = [];
-  const held = new Promise<() => Response>(resolve => heard.push(resolve));
-  const lets = (answer: () => Response): void => heard.forEach(hear => hear(answer));
-  answers(name);
-  server.use(http.post(`${environment.lichessDomain}/api/token`, async () => (await held)()));
-  return {lets: {
-    answer: (): void => lets(accessGiven),
-    refuse: (): void => lets(() => new Response(null, {status: 400})),
-    beBusy: (): void => lets(() => new Response(null, {status: 429})),
-    beOutOfReach: (): void => lets(() => Response.error())
-  }};
-};
-
-const keepsNameBack = () => {
-  answers();
-  return {asked: staysSilentAt('get', '/api/account')};
-};
-
-const isOutOfReach = (): void =>
-  server.use(http.post(`${environment.lichessDomain}/api/token`, () => HttpResponse.error()));
-
 const opener = (): Promise<HTMLElement> => screen.findByRole('button', {name: 'Sign in'});
 
 const openerIfAny = (): HTMLElement | null => screen.queryByRole('button', {name: 'Sign in'});
@@ -202,20 +148,11 @@ const comesBackAfter = (cameFrom: string, {address, browser, page}: Trip, answer
 const goesTo = (page: 'Home' | 'Games'): Promise<void> => site.followRail(page);
 
 const succeeds = async (keep = false, time?: PageTime) => {
-  answers();
+  lichessSignIn.answers();
   const visit = comesBack(await leaves(Paths.games, keep), {code: 'given'}, asItIs, time);
   await player('Ryan_D');
   return visit;
 };
-
-const keepsAccess = (): void =>
-  server.use(http.delete(`${environment.lichessDomain}/api/token`, () => HttpResponse.error()));
-
-const leavesAccessUnanswered = (): void =>
-  server.use(http.delete(`${environment.lichessDomain}/api/token`, async () => {
-    await delay('infinite');
-    return new HttpResponse(null);
-  }));
 
 const isKeptIn = (browser: FreshBrowser): boolean => has(browser.tab().localStorage.getItem('lichess-sign-in'));
 
@@ -238,11 +175,9 @@ export const signIn = {
   keepsNothing: blockedStorage.altogether,
   keepsOnlyForTab: blockedStorage.localOnly, keepsNothingMore: blockedStorage.whenWriting,
   forgetsNothing: blockedStorage.whenRemoving,
-  answers, accessAskedFor, answersWith, keepsPlayerWaiting, keepsNameBack,
-  isOutOfReach, opener, openerIfAny, opens, dialog, keptBox, goesOn, leaves, leftBeforePublish,
-  comesBack, comesBackAfter, goesTo, holdsItsAnswer,
-  asksToBeKept, asksNotToBeKept, cancels, accessNote,
-  succeeds, accessTaken: playersAccess.taken, keepsAccess, leavesAccessUnanswered,
+  opener, openerIfAny, opens, dialog, keptBox, goesOn, leaves, leftBeforePublish,
+  comesBack, comesBackAfter, goesTo,
+  asksToBeKept, asksNotToBeKept, cancels, accessNote, succeeds,
   keptByAnotherTab: playersAccess.keptByAnotherTab,
   ranOutSinceLastVisit: playersAccess.ranOutSinceLastVisit, signsOutInAnotherTab, isKeptIn,
   opensAccount,

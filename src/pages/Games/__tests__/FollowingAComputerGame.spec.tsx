@@ -4,7 +4,7 @@ import {timeLengths} from '@components/dates';
 import {environment} from '@transport';
 import {FreshBrowser} from '@__test_support/freshBrowser';
 import type {PageTime} from '@page/pageTime';
-import {lichessGame} from '@components/lichess/__test_support';
+import {lichessGame, playersAccess} from '@components/lichess/__test_support';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
 import {chessDashboard} from '../Chess/ChessClub/ChessDashboard/__test_support/chessDashboard';
 import {newGame} from '../Chess/newGame/NewGame/__test_support/newGame';
@@ -533,7 +533,7 @@ describe('the address of a game this browser does not keep', () => {
     opensBoardIn(browserOf('Ryan_D', kept));
     (await streams.live()).sends(lichessGame.full('e2e4 e7e5'));
     await waitFor(async () => expect(await chessGame.heard()).toBe('Your move.'));
-    signIn.accessTaken();
+    playersAccess.taken();
     await signIn.opensAccount();
 
     await signIn.signsOut();

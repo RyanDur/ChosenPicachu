@@ -10,7 +10,7 @@ import {TestApp} from '@__test_support/TestApp';
 import type {PageTime} from '@page/pageTime';
 import {readerTime} from '@page/pageTime/__test_support';
 import {banners} from '@banners/Banners/__test_support/banners';
-import {followedPlayers, lichessGame, listedGames} from '@components/lichess/__test_support';
+import {followedPlayers, lichessGame, lichessSignIn, listedGames, playersAccess} from '@components/lichess/__test_support';
 import {Room} from '../../../../route';
 import {chessGame} from '../../../ChessGame/__test_support/chessGame';
 import {chessDashboard} from '../../../ChessClub/ChessDashboard/__test_support/chessDashboard';
@@ -810,8 +810,8 @@ describe('asking Lichess for leave to read who a player follows', () => {
   });
 
   test('should come back to the list, still kept on this computer', async () => {
-    signIn.answers();
-    signIn.accessTaken();
+    lichessSignIn.answers();
+    playersAccess.taken();
     followedPlayers.areAt([followedPlayers.someone('marco_egret')]);
 
     const {closes, visitsInNewTab} = signIn.comesBack(await leavesToApprove(), {code: 'given'});
@@ -841,7 +841,7 @@ describe('asking Lichess for leave to read who a player follows', () => {
   });
 
   test('should say they are signed out when Lichess is busy after the sign-in ended', async () => {
-    signIn.answersWith(429);
+    lichessSignIn.answersWith(429);
     const left = await leavesToApprove();
     signIn.signsOutInAnotherTab(left);
 
@@ -851,8 +851,8 @@ describe('asking Lichess for leave to read who a player follows', () => {
   });
 
   test('should say the browser does not let this site sign them in when nobody is signed in any more', async () => {
-    signIn.answers();
-    signIn.accessTaken();
+    lichessSignIn.answers();
+    playersAccess.taken();
     const left = await leavesToApprove();
 
     signIn.comesBack(left, {code: 'given'}, signIn.keepsOnlyForTab);
@@ -862,8 +862,8 @@ describe('asking Lichess for leave to read who a player follows', () => {
   });
 
   test('should not ask again while Lichess is being told yes', async () => {
-    const {lets} = signIn.holdsItsAnswer();
-    signIn.accessTaken();
+    const {lets} = lichessSignIn.holdsItsAnswer();
+    playersAccess.taken();
     followedPlayers.areAt([followedPlayers.someone('marco_egret')]);
     signIn.comesBack(await leavesToApprove(), {code: 'given'});
 
@@ -874,8 +874,8 @@ describe('asking Lichess for leave to read who a player follows', () => {
   });
 
   test('should not ask again when another tab keeps a game while Lichess is being told yes', async () => {
-    const {lets} = signIn.holdsItsAnswer();
-    signIn.accessTaken();
+    const {lets} = lichessSignIn.holdsItsAnswer();
+    playersAccess.taken();
     followedPlayers.areAt([followedPlayers.someone('marco_egret')]);
     const left = await leavesToApprove();
     signIn.comesBack(left, {code: 'given'});
@@ -892,7 +892,7 @@ describe('asking Lichess for leave to read who a player follows', () => {
   });
 
   test('should say the approval did not come, and leave the player signed in', async () => {
-    signIn.answersWith(429);
+    lichessSignIn.answersWith(429);
 
     signIn.comesBack(await leavesToApprove(), {code: 'given'});
 
@@ -901,8 +901,8 @@ describe('asking Lichess for leave to read who a player follows', () => {
   });
 
   test('should not be given by another player, who is signed out again', async () => {
-    const taken = signIn.accessTaken();
-    signIn.answers('Grace');
+    const taken = playersAccess.taken();
+    lichessSignIn.answers('Grace');
 
     const {closes, visitsInNewTab} = signIn.comesBack(await leavesToApprove(), {code: 'given'});
 
@@ -917,8 +917,8 @@ describe('asking Lichess for leave to read who a player follows', () => {
   });
 
   test('should keep nothing of the answer when the player signs out before it comes', async () => {
-    const {lets} = signIn.holdsItsAnswer();
-    const taken = signIn.accessTaken();
+    const {lets} = lichessSignIn.holdsItsAnswer();
+    const taken = playersAccess.taken();
     const left = await leavesToApprove();
     const {closes, visitsAgain} = signIn.comesBack(left, {code: 'given'});
     await signIn.says('Asking Lichess who you follow.');
@@ -936,8 +936,8 @@ describe('asking Lichess for leave to read who a player follows', () => {
   });
 
   const waitsForAnswer = async (time?: PageTime) => {
-    const {lets} = signIn.holdsItsAnswer();
-    const taken = signIn.accessTaken();
+    const {lets} = lichessSignIn.holdsItsAnswer();
+    const taken = playersAccess.taken();
     const left = await leavesToApprove();
     const visit = signIn.comesBack(left, {code: 'given'}, signIn.asItIs, time);
     await signIn.says('Asking Lichess who you follow.');
@@ -1052,7 +1052,7 @@ describe('asking Lichess for leave to read who a player follows', () => {
   });
 
   test('should sign in whoever approved when another tab signed out during the trip', async () => {
-    signIn.answers('Grace');
+    lichessSignIn.answers('Grace');
     followedPlayers.areAt([followedPlayers.someone('marco_egret')]);
     const left = await leavesToApprove();
     signIn.signsOutInAnotherTab(left);
@@ -1063,8 +1063,8 @@ describe('asking Lichess for leave to read who a player follows', () => {
   });
 
   test('should say the browser has no room for the approval, and keep the sign-in before it', async () => {
-    const taken = signIn.accessTaken();
-    signIn.answers();
+    const taken = playersAccess.taken();
+    lichessSignIn.answers();
     const left = await leavesToApprove();
     left.browser.fillsUp();
 

@@ -4,7 +4,7 @@ import {environment} from '@transport';
 import {FreshBrowser, freshBrowser, Tab} from '@__test_support/freshBrowser';
 import {blockedStorage} from '@__test_support/blockedStorage';
 import {TestApp} from '@__test_support/TestApp';
-import {listedGames} from '@components/lichess/__test_support';
+import {listedGames, playersAccess} from '@components/lichess/__test_support';
 import {chessDashboard} from '../../../../ChessClub/ChessDashboard/__test_support/chessDashboard';
 import {chessReplay} from '../../../../ChessGame/MovesCard/__test_support/chessReplay';
 import {newGame} from '../../../../newGame/NewGame/__test_support/newGame';
@@ -143,7 +143,7 @@ describe('removing a kept game', () => {
 
   test('should not go on asking about a player’s game once they have signed out and in again', async () => {
     const browser = openAsRyan({...oneMoveGame, owner: 'Ryan_D'});
-    signIn.accessTaken();
+    playersAccess.taken();
     await removalQuestion.asksAbout(0, 'Your boards');
     await signIn.opensAccount();
     await signIn.signsOut();

@@ -3,7 +3,7 @@ import {appAddress} from '@__test_support/appAddress';
 import {Paths} from '@navigation';
 import {timeLengths} from '@components/dates';
 import {environment} from '@transport';
-import {followedPlayers, lichessGame} from '@components/lichess/__test_support';
+import {followedPlayers, lichessGame, lichessSignIn, playersAccess} from '@components/lichess/__test_support';
 import {homePage} from '../../Home/__test_support/homePage';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
 import {chessDashboard} from '../Chess/ChessClub/ChessDashboard/__test_support/chessDashboard';
@@ -42,7 +42,7 @@ describe('signing in with Lichess', () => {
   });
 
   test('should show the name Lichess gives once the player is back', async () => {
-    signIn.answers('Ryan_D');
+    lichessSignIn.answers('Ryan_D');
 
     signIn.comesBack(await signIn.leaves(Paths.games), {code: 'given'});
 
@@ -50,7 +50,7 @@ describe('signing in with Lichess', () => {
   });
 
   test('should say it is signing in until Lichess answers', async () => {
-    signIn.keepsPlayerWaiting();
+    lichessSignIn.keepsPlayerWaiting();
 
     signIn.comesBack(await signIn.leaves(Paths.games), {code: 'given'});
 
@@ -58,7 +58,7 @@ describe('signing in with Lichess', () => {
   });
 
   test('should come back to the game the player left, with nothing of Lichess’s in the address', async () => {
-    signIn.answers();
+    lichessSignIn.answers();
 
     signIn.comesBack(await signIn.leaves(openGame), {code: 'given'});
     await signIn.player('Ryan_D');
@@ -67,7 +67,7 @@ describe('signing in with Lichess', () => {
   });
 
   test('should come back to the move the player made before they left', async () => {
-    signIn.answers('Ryan_D');
+    lichessSignIn.answers('Ryan_D');
     const trip = await signIn.leaves(`${Paths.games}?games-board=new`, false, signIn.siteBrowser(), async () => {
       await chessGame.whitePlays();
       await signIn.opens();
@@ -83,7 +83,7 @@ describe('signing in with Lichess', () => {
   test('should open the board of a game whose address asked the player to sign in', async () => {
     const theirGame = `${Paths.games}?games-board=Xe0KZgVJ#chess-game`;
     const streams = lichessGame.streamsAt(environment.lichessDomain);
-    signIn.answers('Ryan_D');
+    lichessSignIn.answers('Ryan_D');
     const trip = await signIn.leaves(theirGame, false, signIn.siteBrowser(), chessDashboard.asksToSignIn);
 
     signIn.comesBack(trip, {code: 'given'});
@@ -95,7 +95,7 @@ describe('signing in with Lichess', () => {
   });
 
   test('should sign in a player who was at Lichess when the site was published, back where they left', async () => {
-    signIn.answers();
+    lichessSignIn.answers();
 
     signIn.comesBack(signIn.leftBeforePublish(openGame), {code: 'given'});
     await signIn.player('Ryan_D');
@@ -104,8 +104,8 @@ describe('signing in with Lichess', () => {
   });
 
   test('should ask Lichess for access with the secret from before, and the address Lichess was to send the player to', async () => {
-    signIn.answers();
-    const asked = signIn.accessAskedFor();
+    lichessSignIn.answers();
+    const asked = lichessSignIn.accessAskedFor();
 
     signIn.comesBack(signIn.leftBeforePublish(openGame), {code: 'given'});
     await signIn.player('Ryan_D');
@@ -116,7 +116,7 @@ describe('signing in with Lichess', () => {
   });
 
   test('should leave Lichess’s answer out of the tab’s history', async () => {
-    signIn.answers();
+    lichessSignIn.answers();
     signIn.comesBackAfter(Paths.home, await signIn.leaves(Paths.games), {code: 'given'});
     await signIn.player('Ryan_D');
 
@@ -157,7 +157,7 @@ describe('signing in with Lichess', () => {
   });
 
   test('should say Lichess did not answer', async () => {
-    signIn.isOutOfReach();
+    lichessSignIn.isOutOfReach();
 
     signIn.comesBack(await signIn.leaves(Paths.games), {code: 'given'});
 
@@ -166,7 +166,7 @@ describe('signing in with Lichess', () => {
   });
 
   test('should say Lichess is busy', async () => {
-    signIn.answersWith(429);
+    lichessSignIn.answersWith(429);
 
     signIn.comesBack(await signIn.leaves(Paths.games), {code: 'given'});
 
@@ -174,7 +174,7 @@ describe('signing in with Lichess', () => {
   });
 
   test('should refuse an answer to a question this tab did not ask', async () => {
-    signIn.answers();
+    lichessSignIn.answers();
 
     signIn.gamesAt(`${Paths.games}?code=given&state=made-up`);
 
@@ -183,8 +183,8 @@ describe('signing in with Lichess', () => {
   });
 
   test('should take back the access of a sign-in it replaces', async () => {
-    const taken = signIn.accessTaken();
-    signIn.answers();
+    const taken = playersAccess.taken();
+    lichessSignIn.answers();
     const left = await signIn.leaves(Paths.games, true);
     signIn.keptByAnotherTab(left, 'Grace', 'lio_another');
 
@@ -207,7 +207,7 @@ describe('signing in with Lichess', () => {
   });
 
   test('should sign in for the tab where the browser keeps only what the tab needs', async () => {
-    signIn.answers();
+    lichessSignIn.answers();
 
     signIn.comesBack(await signIn.leaves(Paths.games), {code: 'given'}, signIn.keepsOnlyForTab);
 
@@ -252,8 +252,8 @@ describe('signing in with Lichess', () => {
   });
 
   test('should say the browser is full when it filled up while the player was at Lichess', async () => {
-    signIn.answers();
-    signIn.accessTaken();
+    lichessSignIn.answers();
+    playersAccess.taken();
     const left = await signIn.leaves(Paths.games, true);
     left.browser.fillsUp();
 
@@ -310,8 +310,8 @@ describe('signing in with Lichess', () => {
   });
 
   test('should say the browser will not keep the sign-in when it refuses after Lichess has answered', async () => {
-    signIn.accessTaken();
-    signIn.answers();
+    playersAccess.taken();
+    lichessSignIn.answers();
     const left = await signIn.leaves(Paths.games, true);
 
     signIn.comesBack(left, {code: 'given'}, signIn.keepsOnlyForTab);
@@ -321,8 +321,8 @@ describe('signing in with Lichess', () => {
   });
 
   test('should take back the new access when the browser will not keep the sign-in', async () => {
-    const taken = signIn.accessTaken();
-    signIn.answers();
+    const taken = playersAccess.taken();
+    lichessSignIn.answers();
     const left = await signIn.leaves(Paths.games, true);
 
     signIn.comesBack(left, {code: 'given'}, signIn.keepsOnlyForTab);
@@ -331,8 +331,8 @@ describe('signing in with Lichess', () => {
   });
 
   test('should keep nothing of a first sign-in the browser has no room for', async () => {
-    signIn.accessTaken();
-    signIn.answers();
+    playersAccess.taken();
+    lichessSignIn.answers();
     const left = await signIn.leaves(Paths.games, true);
     left.browser.fillsUp();
     const {closes, visitsAgain} = signIn.comesBack(left, {code: 'given'});
@@ -345,8 +345,8 @@ describe('signing in with Lichess', () => {
   });
 
   test('should leave the player before signed in when the browser has no room for the next', async () => {
-    const taken = signIn.accessTaken();
-    signIn.answers('Ryan_D');
+    const taken = playersAccess.taken();
+    lichessSignIn.answers('Ryan_D');
     const left = await signIn.leaves(Paths.games, true);
     signIn.keptByAnotherTab(left, 'Iris', 'lio_iris');
     left.browser.fillsUp();
@@ -359,8 +359,8 @@ describe('signing in with Lichess', () => {
   });
 
   test('should sign in as the one Lichess names when another tab signed someone in meanwhile', async () => {
-    const taken = signIn.accessTaken();
-    signIn.answers('Ryan_D');
+    const taken = playersAccess.taken();
+    lichessSignIn.answers('Ryan_D');
     const left = await signIn.leaves(Paths.games, true);
     signIn.keptByAnotherTab(left, 'Iris', 'lio_iris');
 
@@ -371,7 +371,7 @@ describe('signing in with Lichess', () => {
   });
 
   test('should say Lichess did not answer when another tab signed someone in meanwhile', async () => {
-    signIn.isOutOfReach();
+    lichessSignIn.isOutOfReach();
     const left = await signIn.leaves(Paths.games, true);
     signIn.keptByAnotherTab(left, 'Iris', 'lio_iris');
 
@@ -383,7 +383,7 @@ describe('signing in with Lichess', () => {
   });
 
   test('should say Lichess is busy when another tab signed someone in meanwhile', async () => {
-    signIn.answersWith(429);
+    lichessSignIn.answersWith(429);
     const left = await signIn.leaves(Paths.games, true);
     signIn.keptByAnotherTab(left, 'Iris', 'lio_iris');
 
@@ -394,7 +394,7 @@ describe('signing in with Lichess', () => {
   });
 
   test('should say Lichess refused when another tab signed someone in meanwhile', async () => {
-    signIn.answersWith(400);
+    lichessSignIn.answersWith(400);
     const left = await signIn.leaves(Paths.games, true);
     signIn.keptByAnotherTab(left, 'Iris', 'lio_iris');
 
@@ -405,8 +405,8 @@ describe('signing in with Lichess', () => {
   });
 
   test('should say the browser will not keep the sign-in when another tab signed someone in meanwhile', async () => {
-    signIn.accessTaken();
-    signIn.answers();
+    playersAccess.taken();
+    lichessSignIn.answers();
     const left = await signIn.leaves(Paths.games, true);
     signIn.keptByAnotherTab(left, 'Iris', 'lio_iris');
 
@@ -429,7 +429,7 @@ describe('signing in with Lichess', () => {
     };
 
     test('should say Lichess did not answer after ten seconds', async () => {
-      const {asked} = signIn.keepsPlayerWaiting();
+      const {asked} = lichessSignIn.keepsPlayerWaiting();
       const {passes} = await comesBackToSilence(asked);
 
       await passes(10 * millisecondsInSecond - 1);
@@ -440,8 +440,8 @@ describe('signing in with Lichess', () => {
     });
 
     test('should take back the access when Lichess gives no name after ten seconds', async () => {
-      const taken = signIn.accessTaken();
-      const {asked} = signIn.keepsNameBack();
+      const taken = playersAccess.taken();
+      const {asked} = lichessSignIn.keepsNameBack();
       const {passes} = await comesBackToSilence(asked);
 
       await passes(10 * millisecondsInSecond - 1);
@@ -452,8 +452,8 @@ describe('signing in with Lichess', () => {
     });
 
     test('should say Lichess did not answer when it gives no name after ten seconds', async () => {
-      signIn.accessTaken();
-      const {asked} = signIn.keepsNameBack();
+      playersAccess.taken();
+      const {asked} = lichessSignIn.keepsNameBack();
       const {passes} = await comesBackToSilence(asked);
 
       await passes(10 * millisecondsInSecond - 1);
@@ -503,7 +503,7 @@ describe('a sign-in that ran out since the last visit', () => {
   });
 
   test('should not be said to a player back from signing in again', async () => {
-    signIn.answers();
+    lichessSignIn.answers();
     const trip = await signIn.leaves(Paths.games, true);
     await signIn.ranOutSinceLastVisit(trip);
 
@@ -525,7 +525,7 @@ describe('a sign-in that ran out since the last visit', () => {
 
   test('should be said beside the reason, when Lichess could not sign the player in again', async () => {
     const trip = await signIn.leaves(Paths.games, true);
-    signIn.answersWith(429);
+    lichessSignIn.answersWith(429);
     await signIn.ranOutSinceLastVisit(trip);
 
     signIn.comesBack(trip, {code: 'given'});
@@ -553,7 +553,7 @@ describe('leaving the Games page', () => {
 
 describe('leaving the Games page before Lichess has answered', () => {
   const backBeforeAnswer = async () => {
-    const {lets} = signIn.holdsItsAnswer();
+    const {lets} = lichessSignIn.holdsItsAnswer();
     signIn.comesBack(await signIn.leaves(Paths.games), {code: 'given'});
     await signIn.says('Signing in…');
     await signIn.goesTo('Home');
@@ -598,7 +598,7 @@ describe('signing out of Lichess', () => {
   });
 
   test('should offer to sign in again, where the keyboard already is', async () => {
-    signIn.accessTaken();
+    playersAccess.taken();
     await signIn.succeeds();
     await signIn.opensAccount();
 
@@ -608,7 +608,7 @@ describe('signing out of Lichess', () => {
   });
 
   test('should leave the player where they were when another tab signs in and out', async () => {
-    signIn.accessTaken();
+    playersAccess.taken();
     const browser = signIn.siteBrowser();
     signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_madeUp');
     signIn.gamesAt(Paths.games, signIn.asItIs, browser);
@@ -638,7 +638,7 @@ describe('signing out of Lichess', () => {
   });
 
   test('should take this site’s access to the account away', async () => {
-    const taken = signIn.accessTaken();
+    const taken = playersAccess.taken();
     await signIn.succeeds();
     await signIn.opensAccount();
 
@@ -648,7 +648,7 @@ describe('signing out of Lichess', () => {
   });
 
   test('should sign out a player another tab kept on this computer too, and take their access away', async () => {
-    const taken = signIn.accessTaken();
+    const taken = playersAccess.taken();
     signIn.keptByAnotherTab(await signIn.succeeds(), 'Grace', 'lio_another');
     await signIn.opensAccount();
 
@@ -659,7 +659,7 @@ describe('signing out of Lichess', () => {
   });
 
   test('should take both accesses away from a player signed in twice', async () => {
-    const taken = signIn.accessTaken();
+    const taken = playersAccess.taken();
     signIn.keptByAnotherTab(await signIn.succeeds(), 'Ryan_D', 'lio_second');
     await signIn.opensAccount();
 
@@ -669,7 +669,7 @@ describe('signing out of Lichess', () => {
   });
 
   test('should still be signed out on the next visit after signing out a player signed in twice', async () => {
-    signIn.accessTaken();
+    playersAccess.taken();
     const visit = await signIn.succeeds();
     signIn.keptByAnotherTab(visit, 'Ryan_D', 'lio_second');
     await signIn.opensAccount();
@@ -682,7 +682,7 @@ describe('signing out of Lichess', () => {
   });
 
   test('should still be signed out on the next visit', async () => {
-    signIn.accessTaken();
+    playersAccess.taken();
     const {closes, visitsAgain} = await signIn.succeeds(true);
     await signIn.opensAccount();
     await signIn.signsOut();
@@ -694,7 +694,7 @@ describe('signing out of Lichess', () => {
   });
 
   test('should sign out here even when Lichess does not answer', async () => {
-    signIn.keepsAccess();
+    lichessSignIn.keepsAccess();
     await signIn.succeeds();
     await signIn.opensAccount();
 
@@ -704,8 +704,8 @@ describe('signing out of Lichess', () => {
   });
 
   test('should sign out here even when the browser will not forget the sign-in', async () => {
-    signIn.accessTaken();
-    signIn.answers();
+    playersAccess.taken();
+    lichessSignIn.answers();
     signIn.comesBack(await signIn.leaves(Paths.games, true), {code: 'given'}, signIn.forgetsNothing);
     await signIn.opensAccount();
 
@@ -715,7 +715,7 @@ describe('signing out of Lichess', () => {
   });
 
   test('should still be signed out on the next visit after going on to Lichess to sign out there', async () => {
-    signIn.accessTaken();
+    playersAccess.taken();
     const {closes, visitsAgain, leftFor} = await signIn.succeeds(true);
     await signIn.opensAccount();
     await signIn.signsOutOfBoth();
@@ -728,7 +728,7 @@ describe('signing out of Lichess', () => {
   });
 
   test('should go on to Lichess’s sign-out page, signed out here', async () => {
-    const taken = signIn.accessTaken();
+    const taken = playersAccess.taken();
     const {leftFor} = await signIn.succeeds();
     await signIn.opensAccount();
 
@@ -740,7 +740,7 @@ describe('signing out of Lichess', () => {
   });
 
   test('should go on to Lichess even when it kept this site’s access', async () => {
-    signIn.keepsAccess();
+    lichessSignIn.keepsAccess();
     const {leftFor} = await signIn.succeeds();
     await signIn.opensAccount();
 
@@ -751,7 +751,7 @@ describe('signing out of Lichess', () => {
 
   describe('when Lichess is slow', () => {
     test('should go on to Lichess after two seconds without an answer', async () => {
-      signIn.leavesAccessUnanswered();
+      lichessSignIn.leavesAccessUnanswered();
       const {time, passes} = playersTime.stepped();
       const {leftFor} = await signIn.succeeds(false, time);
       await signIn.opensAccount();
@@ -765,7 +765,7 @@ describe('signing out of Lichess', () => {
     });
 
     test('should go on to Lichess only once when it has answered', async () => {
-      signIn.accessTaken();
+      playersAccess.taken();
       const {time, passes} = playersTime.stepped();
       const {leftFor} = await signIn.succeeds(false, time);
       await signIn.opensAccount();

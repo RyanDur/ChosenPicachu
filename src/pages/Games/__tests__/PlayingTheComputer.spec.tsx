@@ -2,7 +2,7 @@ import {waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
 import {environment} from '@transport';
 import {FreshBrowser} from '@__test_support/freshBrowser';
-import {lichessGame} from '@components/lichess/__test_support';
+import {lichessGame, playersAccess} from '@components/lichess/__test_support';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
 import {KeptGame, keptGames} from '../Chess/keptGames';
 import {signIn} from '../Chess/seat/__test_support/signIn';
@@ -298,7 +298,7 @@ describe('a move Lichess does not take', () => {
 
   test('should not say the sign-in has ended when the player signed out before Lichess refused the move', async () => {
     const {sending} = await opensBoard();
-    signIn.accessTaken();
+    playersAccess.taken();
     await chessGame.whitePlays();
     await sending.sentInAll(1);
     await signIn.opensAccount();
