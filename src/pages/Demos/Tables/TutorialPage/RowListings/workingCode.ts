@@ -28,7 +28,10 @@ import tableBuildPath from '../../builds/ArrangedRowsTable/ArrangedRowsTableBuil
 import keptRowsPath from '../../keptArrangement/useKeptRows.ts?path';
 import rowTraversalPath from '../../keptArrangement/useRowTraversal.ts?path';
 import rowOrderHookPath from '../../keptArrangement/useRowOrder.ts?path';
+import landedEntryPath from '../../keptArrangement/landedEntry.ts?path';
+import addressedChoicesPath from '../../frame/useAddressedChoices.ts?path';
 import rowOrderPath from '../../rowOrder/rowOrder.ts?path';
+import readerArrivalPath from '../../keptArrangement/useReaderArrival.ts?path';
 import chosenRowsPath from '../../rowOrder/chosenRows.ts?path';
 import rowsMovedPath from '../../rowOrder/rowsMovedMessage.ts?path';
 import dragSortablePath from '../../frame/vanilla/dragSortable.ts?path';
@@ -40,6 +43,7 @@ import frameRowsPath from '../../frame/vanilla/tableBehavior/rows.ts?path';
 import focusKeeperPath from '../../frame/vanilla/tableBehavior/focusKeeper.ts?path';
 import lookbackKeyPath from '../../frame/vanilla/lookbackKey.ts?path';
 import framedRowOrderPath from '../../frame/vanilla/framedRowOrder.ts?path';
+import framedRowsPath from '../../frame/vanilla/framedRows.ts?path';
 import tableFramePath from '../../frame/TableFrame/TableFrame.tsx?path';
 import frameHearingPath from '../../frame/TableFrame/useFrameHearing.ts?path';
 import frameTellingPath from '../../frame/TableFrame/useFrameTelling.ts?path';
@@ -54,9 +58,11 @@ const sharedCode = [
 export const workingCode: Record<World, readonly string[]> = {
   react: [...sharedCode, rowGripPath, rowHeaderPath, measuringRefPath, tableMeasuresPath, selfMeasuresPath,
     ownSizesPath, measuresPath, tablePath, bodyPath, arrangedRowsTablePath, tableBuildPath, keptRowsPath,
-    rowOrderHookPath, rowOrderPath, rowTraversalPath, reportPath, rowGripCssPath, sortableTableCssPath],
+    rowOrderHookPath, rowOrderPath, landedEntryPath, readerArrivalPath, rowTraversalPath, reportPath, rowGripCssPath,
+    sortableTableCssPath],
   vanilla: [...sharedCode, ownSizesPath, namedSizesPath, surveyedTablePath, frameRowGripPath, carryPath, rowMovesPath,
     cellMotionPath, dragSortablePath, bootPath, lookbackKeyPath, frameRowsPath, focusKeeperPath, framedRowOrderPath,
-    framesPagePath, chosenRowsPath, rowsMovedPath, tableBuildPath, tableFramePath, frameHearingPath, frameTellingPath,
-    frameMessagesPath, rowOrderHookPath, rowOrderPath, reportPath, rowGripCssPath, sortableTableCssPath, frameHtmlPath]
+    framedRowsPath, framesPagePath, chosenRowsPath, rowsMovedPath, tableBuildPath, tableFramePath, frameHearingPath,
+    frameTellingPath, frameMessagesPath, rowOrderHookPath, landedEntryPath, rowTraversalPath, addressedChoicesPath,
+    rowOrderPath, reportPath, rowGripCssPath, sortableTableCssPath, frameHtmlPath]
 };

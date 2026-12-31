@@ -79,6 +79,8 @@ describe('the code of the part Widen a column', () => {
       ['ResizeHandle/useResizeDispatch.ts', `${onGitHub}/components/DragSortableTable/ResizeHandle/useResizeDispatch.ts`],
       ['WidenedColumnsTable/useKeptShares.ts', `${onGitHub}/pages/Demos/Tables/builds/WidenedColumnsTable/useKeptShares.ts`],
       ['Tables/keptArrangement/useColumnShares.ts', `${onGitHub}/pages/Demos/Tables/keptArrangement/useColumnShares.ts`],
+      ['Tables/keptArrangement/landedEntry.ts', `${onGitHub}/pages/Demos/Tables/keptArrangement/landedEntry.ts`],
+      ['Tables/keptArrangement/useReaderArrival.ts', `${onGitHub}/pages/Demos/Tables/keptArrangement/useReaderArrival.ts`],
       ['Tables/keptArrangement/useShareTraversal.ts', `${onGitHub}/pages/Demos/Tables/keptArrangement/useShareTraversal.ts`],
       ['Tables/columnShares/columnShares.ts', `${onGitHub}/pages/Demos/Tables/columnShares/columnShares.ts`],
       ['WidenedColumnsTable/WidenedColumnsTable.tsx', `${onGitHub}/pages/Demos/Tables/builds/WidenedColumnsTable/WidenedColumnsTable.tsx`],
@@ -124,6 +126,9 @@ describe('the code of the part Widen a column', () => {
       ['TableFrame/useFrameTelling.ts', `${onGitHub}/pages/Demos/Tables/frame/TableFrame/useFrameTelling.ts`],
       ['Tables/frame/useFrameMessages.ts', `${onGitHub}/pages/Demos/Tables/frame/useFrameMessages.ts`],
       ['Tables/keptArrangement/useColumnShares.ts', `${onGitHub}/pages/Demos/Tables/keptArrangement/useColumnShares.ts`],
+      ['Tables/keptArrangement/landedEntry.ts', `${onGitHub}/pages/Demos/Tables/keptArrangement/landedEntry.ts`],
+      ['Tables/keptArrangement/useShareTraversal.ts', `${onGitHub}/pages/Demos/Tables/keptArrangement/useShareTraversal.ts`],
+      ['Tables/frame/useAddressedChoices.ts', `${onGitHub}/pages/Demos/Tables/frame/useAddressedChoices.ts`],
       ['DragSortableTable/Table.css', `${onGitHub}/components/DragSortableTable/Table.css`],
       ['Tables/builds/TableBuild.css', `${onGitHub}/pages/Demos/Tables/builds/TableBuild.css`],
       ['WidenedColumnsTable/vanilla/widened-columns-table.html', `${onGitHub}/pages/Demos/Tables/builds/WidenedColumnsTable/vanilla/widened-columns-table.html`]

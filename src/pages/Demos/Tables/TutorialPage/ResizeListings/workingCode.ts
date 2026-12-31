@@ -24,6 +24,9 @@ import useResizeDispatchPath from '@components/DragSortableTable/ResizeHandle/us
 import draggableColumnPath from '@components/DragSortableTable/DraggableColumn.tsx?path';
 import keptSharesPath from '../../builds/WidenedColumnsTable/useKeptShares.ts?path';
 import columnSharesHookPath from '../../keptArrangement/useColumnShares.ts?path';
+import readerArrivalPath from '../../keptArrangement/useReaderArrival.ts?path';
+import landedEntryPath from '../../keptArrangement/landedEntry.ts?path';
+import addressedChoicesPath from '../../frame/useAddressedChoices.ts?path';
 import shareTraversalPath from '../../keptArrangement/useShareTraversal.ts?path';
 import columnSharesPath from '../../columnShares/columnShares.ts?path';
 import chosenSharesPath from '../../columnShares/chosenShares.ts?path';
@@ -51,11 +54,12 @@ const sharedCode = [
 
 export const workingCode: Record<World, readonly string[]> = {
   react: [...sharedCode, handlePath, selfMeasuresPath, measuringRefPath, tableMeasuresPath, arrangedTablePath,
-    sortMenuPath, resizeDispatchPath, useResizeDispatchPath, keptSharesPath, columnSharesHookPath, shareTraversalPath,
-    columnSharesPath, widenedColumnsTablePath, tableBuildPath, draggableColumnPath, columnPath, looksPath, tableCssPath,
-    tableBuildCssPath],
+    sortMenuPath, resizeDispatchPath, useResizeDispatchPath, keptSharesPath, columnSharesHookPath, landedEntryPath,
+    readerArrivalPath, shareTraversalPath, columnSharesPath, widenedColumnsTablePath, tableBuildPath,
+    draggableColumnPath, columnPath, looksPath, tableCssPath, tableBuildCssPath],
   vanilla: [...sharedCode, frameResizeHandlePath, namedSizesPath, measuredTablePath, frameHeaderSharesPath,
     wirePartsPath, dragSortablePath, framedSharesPath, framesPagePath, chosenSharesPath, columnsResizedMessagePath,
     sharesForgottenMessagePath, columnSharesPath, tableBuildPath, tableFramePath, frameHearingPath, frameTellingPath,
-    frameMessagesPath, columnSharesHookPath, tableCssPath, tableBuildCssPath, frameHtmlPath]
+    frameMessagesPath, columnSharesHookPath, landedEntryPath, shareTraversalPath, addressedChoicesPath, tableCssPath,
+    tableBuildCssPath, frameHtmlPath]
 };

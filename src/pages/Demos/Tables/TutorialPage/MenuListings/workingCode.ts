@@ -18,16 +18,22 @@ import frameHtmlPath from '../../builds/OrderedRowsTable/vanilla/ordered-rows-ta
 import tableBuildPath from '../../builds/OrderedRowsTable/OrderedRowsTableBuild.tsx?path';
 import keptSortPath from '../../keptArrangement/useKeptSort.ts?path';
 import columnSortHookPath from '../../keptArrangement/useColumnSort.ts?path';
+import rowOrderHookPath from '../../keptArrangement/useRowOrder.ts?path';
+import landedEntryPath from '../../keptArrangement/landedEntry.ts?path';
+import addressedChoicesPath from '../../frame/useAddressedChoices.ts?path';
 import columnSortPath from '../../ordering/columnSort.ts?path';
 import sortTraversalPath from '../../keptArrangement/useSortTraversal.ts?path';
 import columnSortMessagePath from '../../ordering/columnSortMessage.ts?path';
 import framedMenusPath from '../../frame/vanilla/framedMenus.ts?path';
+import framedRowsPath from '../../frame/vanilla/framedRows.ts?path';
 import historyTraversedMessagePath from '../../frame/historyTraversedMessage.ts?path';
 import frameMenusPath from '../../frame/vanilla/tableBehavior/sortMenus.ts?path';
 import frameRowsPath from '../../frame/vanilla/tableBehavior/rows.ts?path';
 import dragSortablePath from '../../frame/vanilla/dragSortable.ts?path';
 import orderingBootPath from '../../frame/vanilla/ordering/orderingBoot.ts?path';
 import framedOrderingPath from '../../frame/vanilla/ordering/framedOrdering.ts?path';
+import choicesMessagePath from '../../readerChoices/choicesMessage.ts?path';
+import rowsMovedPath from '../../rowOrder/rowsMovedMessage.ts?path';
 import tableFramePath from '../../frame/TableFrame/TableFrame.tsx?path';
 import frameHearingPath from '../../frame/TableFrame/useFrameHearing.ts?path';
 import frameTellingPath from '../../frame/TableFrame/useFrameTelling.ts?path';
@@ -39,10 +45,11 @@ const sharedCode = [sortingPath, arrangementsPath, cellsPath, arrangedViewPath,
 
 export const workingCode: Record<World, readonly string[]> = {
   react: [...sharedCode, sortMenuPath, measuringRefPath, selfMeasuresPath, menuPath, orderedRowsTablePath,
-    tableBuildPath, keptSortPath, columnSortHookPath, columnSortPath, sortTraversalPath, draggableColumnPath,
-    reportPath, columnHeaderCssPath, menuCssPath, placementCssPath],
+    tableBuildPath, keptSortPath, columnSortHookPath, columnSortPath, landedEntryPath, sortTraversalPath,
+    draggableColumnPath, reportPath, columnHeaderCssPath, menuCssPath, placementCssPath],
   vanilla: [...sharedCode, frameMenusPath, orderingBootPath, dragSortablePath, frameRowsPath, framedOrderingPath,
-    columnSortMessagePath, framedMenusPath, framesPagePath, historyTraversedMessagePath, columnSortPath, tableBuildPath,
-    tableFramePath, frameHearingPath, frameTellingPath, frameMessagesPath, columnSortHookPath, reportPath,
-    columnHeaderCssPath, menuCssPath, placementCssPath, frameHtmlPath]
+    choicesMessagePath, rowsMovedPath, columnSortMessagePath, framedMenusPath, framedRowsPath, framesPagePath,
+    historyTraversedMessagePath, columnSortPath, tableBuildPath, tableFramePath, frameHearingPath, frameTellingPath,
+    frameMessagesPath, columnSortHookPath, rowOrderHookPath, landedEntryPath, sortTraversalPath, addressedChoicesPath,
+    reportPath, columnHeaderCssPath, menuCssPath, placementCssPath, frameHtmlPath]
 };
