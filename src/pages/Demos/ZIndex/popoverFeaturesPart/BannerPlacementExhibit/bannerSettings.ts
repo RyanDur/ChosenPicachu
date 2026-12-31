@@ -1,6 +1,6 @@
 import {maybe} from '@ryandur/sand';
 import * as schema from 'schemawax';
-import {edgeBanners, Travel} from './edgeBanners';
+import {Travel, travels} from './travels';
 
 const sides = ['top', 'right', 'bottom', 'left'] as const;
 
@@ -32,7 +32,7 @@ export type RoomTiming = typeof timings[number];
 
 const decoders = {
   'demos-banner-from': schema.literalUnion(...sides),
-  'demos-banner-goes': schema.literalUnion(...edgeBanners.travels),
+  'demos-banner-goes': schema.literalUnion(...travels.all),
   'demos-banner-lands': schema.literalUnion(...landings),
   'demos-banner-room': schema.literalUnion(...timings)
 };

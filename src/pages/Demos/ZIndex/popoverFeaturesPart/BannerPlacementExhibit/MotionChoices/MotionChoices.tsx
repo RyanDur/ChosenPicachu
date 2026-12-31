@@ -1,7 +1,7 @@
 import {FC} from 'react';
 import {bannerSettings, RoomTiming} from '../bannerSettings';
-import {edgeBanners} from '../edgeBanners';
 import {SettingButton} from './SettingButton';
+import {travels} from '../travels';
 import {travelWords} from '../travelWords';
 
 const timingNames: Record<RoomTiming, string> = {before: 'before the slide', with: 'with the slide'};
@@ -13,7 +13,7 @@ export const MotionChoices: FC = () => <>
   </fieldset>
   <fieldset className="choices borderless">
     <legend className="choices-label caption uppercase">A new banner goes</legend>
-    {edgeBanners.travels.map(travel =>
+    {travels.all.map(travel =>
       <SettingButton key={travel} name="demos-banner-goes" value={travel}>{travelWords.names[travel]}</SettingButton>)}
   </fieldset>
   <fieldset className="choices borderless">

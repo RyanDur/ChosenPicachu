@@ -1,5 +1,6 @@
 import {actions} from '@components/store';
-import type {EdgeBanner, Travel} from './edgeBanners';
+import type {Travel} from '../../travels';
+import type {EdgeBanner} from './edgeBanners';
 
 type OpenedNext = {readonly type: 'openedNext'; readonly travel: Travel};
 type Closed = {readonly type: 'closed'; readonly banner: EdgeBanner};

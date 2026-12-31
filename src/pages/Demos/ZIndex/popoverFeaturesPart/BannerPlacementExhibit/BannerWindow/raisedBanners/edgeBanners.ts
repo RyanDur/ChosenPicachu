@@ -1,11 +1,8 @@
 import {Maybe, maybe, not} from '@ryandur/sand';
 import {reducers} from '@components/store';
 import {unions} from '@components/unions';
+import {Travel, travels} from '../../travels';
 import type {EdgeBannerChange} from './edgeBannerChange';
-
-const travels = ['down', 'up', 'left', 'right'] as const;
-
-export type Travel = typeof travels[number];
 
 const news = ['Saved.', 'Copied.', 'Sent.', 'Synced.'] as const;
 
@@ -28,17 +25,13 @@ const nextToOpen = (banners: readonly EdgeBanner[]): Maybe<News> => {
   return maybe(closed.find(item => news.indexOf(item) > last)).or(() => maybe(closed[0]));
 };
 
-const newestFirst = (travel: Travel): boolean => travel === 'up' || travel === 'left';
-
-const isSideways = (travel: Travel): boolean => travel === 'left' || travel === 'right';
-
 const nextArrival = (banners: readonly EdgeBanner[]): number =>
   Math.max(-1, ...banners.map(banner => banner.arrival)) + 1;
 
 const bannersWithNewest = (
   travel: Travel, banners: readonly EdgeBanner[], opening: EdgeBanner
 ): readonly EdgeBanner[] =>
-  newestFirst(travel) ? [opening, ...banners] : [...banners, opening];
+  travels.newestFirst(travel) ? [opening, ...banners] : [...banners, opening];
 
 const bannersWithNext = (banners: readonly EdgeBanner[], travel: Travel): readonly EdgeBanner[] =>
   nextToOpen(banners)
@@ -76,4 +69,4 @@ const dismissalIsNext = ({nextFocus}: RaisedBanners, banner: EdgeBanner): boolea
   .mBind(next => unions.someCaseOf(next, {dismissal: ({arrival}): boolean => arrival === banner.arrival}))
   .orElse(false);
 
-export const edgeBanners = {travels, initial, reduce, newestFirst, isSideways, saveIsNext, dismissalIsNext};
+export const edgeBanners = {initial, reduce, saveIsNext, dismissalIsNext};

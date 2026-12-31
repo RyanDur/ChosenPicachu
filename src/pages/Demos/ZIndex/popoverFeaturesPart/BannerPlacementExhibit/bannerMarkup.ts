@@ -3,7 +3,7 @@ import {classes} from '@components';
 import {Line, lines} from '@components/samples';
 import {bannerClasses} from './bannerClasses';
 import {BannerSettings} from './bannerSettings';
-import {edgeBanners, Travel} from './edgeBanners';
+import {Travel, travels} from './travels';
 
 const bannerTagLines = (settings: BannerSettings): Line[] => {
   const opening = lines.plain(`<p id="saved" class="${bannerClasses.single(settings)}" popover="manual">`);
@@ -11,7 +11,7 @@ const bannerTagLines = (settings: BannerSettings): Line[] => {
 };
 
 const asWritten = (travel: Travel, first: Line[], later: Line[]): Line[] =>
-  edgeBanners.newestFirst(travel) ? [...later, ...first] : [...first, ...later];
+  travels.newestFirst(travel) ? [...later, ...first] : [...first, ...later];
 
 const bannerListLines = (settings: BannerSettings, travel: Travel): Line[] => lines.marked([
   lines.plain('<button popovertarget="banners" popovertargetaction="show">'),

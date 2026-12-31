@@ -2,7 +2,7 @@ import {has, maybe, not} from '@ryandur/sand';
 import {carve, Line, lines} from '@components/samples';
 import {popoverDefaultRule} from '../../popoverDefaultRule';
 import {BannerSettings, Landing, RoomTiming, Side} from './bannerSettings';
-import {edgeBanners, Travel} from './edgeBanners';
+import {Travel, travels} from './travels';
 import sheet from './BannerPlacementExhibit.css?sample';
 import surfaceSheet from '../../../../../styles/surface.css?sample';
 import timingCss from '../../../../../styles/timing.css?sample';
@@ -26,7 +26,7 @@ const slideRules = (sliding: string) => (from: Side): Line[] => [
 const rightLandings: ReadonlySet<Landing> = new Set(['right', 'top-right', 'bottom-right']);
 
 const wrapsInward = (travel: Travel, lands?: Landing): boolean =>
-  not(edgeBanners.isSideways(travel)) && maybe(lands).either(landing => rightLandings.has(landing), () => false);
+  not(travels.isSideways(travel)) && maybe(lands).either(landing => rightLandings.has(landing), () => false);
 
 const bannerListRules = (lands?: Landing) => (travel: Travel): Line[] => [
   lines.blank,
@@ -45,11 +45,11 @@ const roomRules = (travel: Travel, from?: Side) => (room: RoomTiming): Line[] =>
   lines.blank,
   ...lines.marked(lines.fromExhibit([
     ...carve.unit(sheet, ':where(.room-before, .room-with) {'),
-    ...carve.unit(sheet, edgeBanners.isSideways(travel)
+    ...carve.unit(sheet, travels.isSideways(travel)
       ? ':where(.room-before, .room-with):where(.goes-right'
       : ':where(.room-before, .room-with):where(.goes-down'),
     ...carve.unit(sheet, ':where(.room-before, .room-with) .banner-item {'),
-    ...edgeBanners.isSideways(travel) ? carve.unit(sheet, ':where(.room-before, .room-with):is(.goes-right') : [],
+    ...travels.isSideways(travel) ? carve.unit(sheet, ':where(.room-before, .room-with):is(.goes-right') : [],
     ...has(from) ? carve.unit(sheet, `.room-${room} .sliding-item {`) : [],
     ...carve.unit(sheet, '@media (prefers-reduced-motion')
   ])),

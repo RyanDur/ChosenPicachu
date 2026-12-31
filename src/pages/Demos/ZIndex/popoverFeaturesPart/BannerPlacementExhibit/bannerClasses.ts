@@ -1,7 +1,7 @@
 import {has} from '@ryandur/sand';
 import {classes} from '@components';
 import {BannerSettings, Landing, RoomTiming, Side} from './bannerSettings';
-import {Travel} from './edgeBanners';
+import {Travel} from './travels';
 
 const placed = (lands?: Landing): string => classes.of('saved', has(lands) && `lands-${lands}`);
 
