@@ -10,7 +10,7 @@ const {page} = require('./scripts/lint/page.mjs');
 const {modules} = require('./scripts/lint/modules.mjs');
 const {components} = require('./scripts/lint/components/index.mjs');
 const {prose} = require('./scripts/lint/prose/index.mjs');
-const {elements} = require('./scripts/lint/elements.mjs');
+const {elements} = require('./scripts/lint/elements/index.mjs');
 const {tests} = require('./scripts/lint/tests.mjs');
 const {unions} = require('./scripts/lint/unions.mjs');
 
