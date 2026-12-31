@@ -2,7 +2,7 @@ import {maybe, Maybe} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {Move} from '../move';
 import {Board, board, Piece, pieces, Side} from '../pieces';
-import {arbiter, Castle, placement} from '../rules';
+import {Castle, placement, refusals} from '../rules';
 import {Square} from '../squares';
 import {Game} from './game';
 import {playedMoves} from './playedMoves';
@@ -48,7 +48,7 @@ const heard = (played: Game, voice: Voice): string => unions.caseOf(played.lastH
   pickedUp: ({square}): string => `${pieceSaid(played, square)}, picked up`,
   released: ({square}): string => `${pieceSaid(played, square)}, let go`,
   moved: (): string => moveHeard(played, voice),
-  turnedAway: ({square, refusal}): string => `${pieceSaid(played, square)}. ${arbiter.reasonFor(refusal)}`,
+  turnedAway: ({square, refusal}): string => `${pieceSaid(played, square)}. ${refusals.reasonFor(refusal)}`,
   sentBack: ({because}): string => because,
   explained: ({because}): string => because,
   reasonCleared: (): string => '',
@@ -57,7 +57,7 @@ const heard = (played: Game, voice: Voice): string => unions.caseOf(played.lastH
 });
 
 const refusalSaid = ({lastHappening}: Game): string => unions.someCaseOf(lastHappening, {
-  turnedAway: ({refusal}): string => arbiter.reasonFor(refusal),
+  turnedAway: ({refusal}): string => refusals.reasonFor(refusal),
   sentBack: ({because}): string => because,
   explained: ({because}): string => because
 }).orElse('');

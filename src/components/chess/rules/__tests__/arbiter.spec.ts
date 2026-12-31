@@ -1,5 +1,6 @@
 import {Result} from '@ryandur/sand';
-import {arbiter, Refusal} from '../arbiter';
+import {arbiter} from '../arbiter';
+import {Refusal, refusals} from '../refusals';
 import {GameStanding, Standing} from '../standing';
 import {Piece, Board, OccupiedSquare} from '../../pieces';
 import {Move} from '../../move';
@@ -46,22 +47,6 @@ describe('a proposed move', () => {
   });
 });
 
-describe('the reason for a refusal', () => {
-  test('should say that a piece is White’s on Black’s move', () => {
-    expect(arbiter.reasonFor({type: 'otherSidesPiece', side: 'white'}))
-      .toBe('That piece is White’s, and it is Black’s move.');
-  });
-
-  test('should say that a piece is Black’s on White’s move', () => {
-    expect(arbiter.reasonFor({type: 'otherSidesPiece', side: 'black'}))
-      .toBe('That piece is Black’s, and it is White’s move.');
-  });
-
-  test('should say that no piece can move once the game is over', () => {
-    expect(arbiter.reasonFor({type: 'gameOver'})).toBe('The game is over, so no piece can move.');
-  });
-});
-
 describe('a rook’s move', () => {
   const whiteToMoveOn = (placed: Board): GameStanding => ({placed, moves: [], turn: 'white', over: false});
   const alone = whiteToMoveOn(new Map([['a1', {side: 'white', kind: 'rook'}]]));
@@ -84,7 +69,7 @@ describe('a rook’s move', () => {
   });
 
   test('should be refused with how a rook moves', () => {
-    expect(arbiter.reasonFor({type: 'outOfReach', kind: 'rook'})).toBe(
+    expect(refusals.reasonFor({type: 'outOfReach', kind: 'rook'})).toBe(
       'That move was turned away. A rook moves along its row or its column, and stops at the first piece in its way.'
     );
   });
@@ -113,7 +98,7 @@ describe('a bishop’s move', () => {
   });
 
   test('should be refused with how a bishop moves', () => {
-    expect(arbiter.reasonFor({type: 'outOfReach', kind: 'bishop'})).toBe(
+    expect(refusals.reasonFor({type: 'outOfReach', kind: 'bishop'})).toBe(
       'That move was turned away. A bishop moves along a diagonal, and stops at the first piece in its way.'
     );
   });
@@ -144,7 +129,7 @@ describe('a queen’s move', () => {
   });
 
   test('should be refused with how a queen moves', () => {
-    expect(arbiter.reasonFor({type: 'outOfReach', kind: 'queen'})).toBe('That move was turned away. '
+    expect(refusals.reasonFor({type: 'outOfReach', kind: 'queen'})).toBe('That move was turned away. '
       + 'A queen moves along a row, a column or a diagonal, and stops at the first piece in its way.');
   });
 });
@@ -159,7 +144,7 @@ describe('a knight’s move', () => {
   });
 
   test('should be refused with how a knight moves', () => {
-    expect(arbiter.reasonFor({type: 'outOfReach', kind: 'knight'})).toBe(
+    expect(refusals.reasonFor({type: 'outOfReach', kind: 'knight'})).toBe(
       'That move was turned away. A knight moves two squares one way and one square to the side.'
     );
   });
@@ -182,7 +167,7 @@ describe('a king’s move', () => {
   });
 
   test('should be refused with how a king moves', () => {
-    expect(arbiter.reasonFor({type: 'outOfReach', kind: 'king'})).toBe(
+    expect(refusals.reasonFor({type: 'outOfReach', kind: 'king'})).toBe(
       'That move was turned away. A king moves one square in any direction.'
     );
   });
@@ -310,7 +295,7 @@ describe('castling', () => {
   });
 
   test('should be refused with what castling needs', () => {
-    expect(arbiter.reasonFor({type: 'cannotCastle'})).toBe('That move was turned away. '
+    expect(refusals.reasonFor({type: 'cannotCastle'})).toBe('That move was turned away. '
       + 'To castle, the king and that rook must not have moved, the squares between them must be empty, '
       + 'and the king must not be in check or cross an attacked square.');
   });
@@ -350,7 +335,7 @@ describe('a pawn’s move', () => {
   });
 
   test('should be refused with how a pawn moves', () => {
-    expect(arbiter.reasonFor({type: 'outOfReach', kind: 'pawn'})).toBe('That move was turned away. '
+    expect(refusals.reasonFor({type: 'outOfReach', kind: 'pawn'})).toBe('That move was turned away. '
       + 'A pawn moves forward one square, or two from its starting square, when the way is empty. '
       + 'It takes one square forward on a diagonal.');
   });
@@ -497,7 +482,7 @@ describe('a move while the king is in check', () => {
   });
 
   test('should be refused with what it fails to do', () => {
-    expect(arbiter.reasonFor({type: 'staysInCheck'}))
+    expect(refusals.reasonFor({type: 'staysInCheck'}))
       .toBe('That move was turned away. Your king is in check, and that move does not end the check.');
   });
 });
@@ -543,7 +528,7 @@ describe('a move that would leave its own king attacked', () => {
   });
 
   test('should be refused with what it would do', () => {
-    expect(arbiter.reasonFor({type: 'exposesKing'}))
+    expect(refusals.reasonFor({type: 'exposesKing'}))
       .toBe('That move was turned away. It would leave your own king attacked.');
   });
 
