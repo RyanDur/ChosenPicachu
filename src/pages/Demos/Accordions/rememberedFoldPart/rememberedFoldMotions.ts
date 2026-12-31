@@ -6,14 +6,17 @@ import timingCss from '../../../../styles/timing.css?sample';
 
 type MotionPassage = {readonly words: string; readonly rules: Line[]};
 
+type ArrowPassage = MotionPassage & {readonly namesItsTime: boolean};
+
 type RememberedFoldMotion = {
-  readonly arrow: MotionPassage;
+  readonly arrow: ArrowPassage;
   readonly panel: MotionPassage;
   readonly section: MotionPassage;
   readonly hiding: MotionPassage;
 };
 
-const arrowTurns: MotionPassage = {
+const arrowTurns: ArrowPassage = {
+  namesItsTime: true,
   words: ' With reveal and the drawer, a transition sits on every bar, not on one state, so opening and closing both turn the arrow over 500 milliseconds with ease, a timing that starts slowly, speeds up, and slows again at the end.',
   rules: [
     lines.blank,
@@ -60,6 +63,7 @@ export const rememberedFoldMotions: Record<FoldMotion, RememberedFoldMotion> = {
   },
   static: {
     arrow: {
+      namesItsTime: false,
       words: ' With static the turn has no transition, so the corner turns at once.',
       rules: []
     },

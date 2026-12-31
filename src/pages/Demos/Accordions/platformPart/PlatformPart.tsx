@@ -18,7 +18,7 @@ import '../PartDepth.css';
 export const PlatformPart: FC = () => {
   const {foldType, foldMotion} = useControls();
   const input = foldInput.of(foldType);
-  const {words, rules} = platformMotions[foldMotion];
+  const {namesItsTime, words, rules} = platformMotions[foldMotion];
   return <>
     <PlatformExhibit folds={dealtFolds.platform}/>
     <ol className="passages raised-card padded">
@@ -84,7 +84,7 @@ export const PlatformPart: FC = () => {
                 growing, which a transition can move. The row always ends at the text’s own height, so nothing is
                 guessed, measured or fixed. The site’s reset gives every details’ hidden part a height of 0 while it
                 is closed, so this one sets its height back to auto and leaves the closing to the row.
-              {words}{foldMotion !== 'static' && <> The time is
+              {words}{namesItsTime && <> The time is
                 a <DemoLink to={customPropertiesDefinitionAddress}>custom property</DemoLink>, a value named once and
                 read back by name: <code className="monospaced">--fold-duration</code> is named in the site’s
                 timing.css, and <code
