@@ -3,6 +3,7 @@ import {TestApp} from '@__test_support/TestApp';
 import {render, waitFor} from '@testing-library/react';
 import {site} from '@pages/__test_support';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
+import {chessSides} from '../Chess/ChessGame/ChessSides/__test_support/chessSides';
 import {chessClub} from '../Chess/ChessClub/__test_support/chessClub';
 import {moveList} from '../Chess/ChessGame/MovesCard/MoveList/__test_support/moveList';
 import {promotionChoice} from '../Chess/ChessGame/PromotionChoice/__test_support/promotionChoice';
@@ -37,7 +38,7 @@ describe('Games', () => {
   test('the game names its two sides, White first and Black after', async () => {
     openChessGame();
 
-    expect(await chessGame.sidesNamed()).toEqual(['White', 'Black']);
+    expect(await chessSides.inOrder()).toEqual(['White', 'Black']);
   });
 
   test('should say White is to move when a game starts', async () => {
@@ -58,7 +59,7 @@ describe('Games', () => {
   test('should mark White as the side to move when a game starts', async () => {
     openChessGame();
 
-    expect(await chessGame.sidesMarkedToMove()).toEqual(['White']);
+    expect(await chessSides.markedToMove()).toEqual(['White']);
   });
 
   test('should mark Black as the side to move once White has moved', async () => {
@@ -67,7 +68,7 @@ describe('Games', () => {
 
     await chessGame.press('e4');
 
-    expect(await chessGame.sidesMarkedToMove()).toEqual(['Black']);
+    expect(await chessSides.markedToMove()).toEqual(['Black']);
   });
 
   test('should read Black’s name before the words that it is to move', async () => {
@@ -76,7 +77,7 @@ describe('Games', () => {
 
     await chessGame.press('e4');
 
-    expect(await chessGame.sidesRead()).toEqual(['White', 'Black to move']);
+    expect(await chessSides.read()).toEqual(['White', 'Black to move']);
   });
 
   test('should tell a screen reader the move and then the turn', async () => {
@@ -739,7 +740,7 @@ describe('the chess board', () => {
 
     await gameMenu.choose('White resigns');
 
-    expect(await chessGame.sidesMarkedToMove()).toEqual([]);
+    expect(await chessSides.markedToMove()).toEqual([]);
   });
 
   test('should pick nothing up once the game has ended', async () => {

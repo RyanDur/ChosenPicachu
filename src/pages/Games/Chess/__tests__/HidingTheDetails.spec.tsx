@@ -4,6 +4,7 @@ import {freshBrowser} from '@__test_support/freshBrowser';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/appAddress';
 import {chessGame} from '../ChessGame/__test_support/chessGame';
+import {chessSides} from '../ChessGame/ChessSides/__test_support/chessSides';
 import {movesCard} from '../ChessGame/MovesCard/__test_support/movesCard';
 import {gameMenu} from '../gameMenu/GameMenu/__test_support/gameMenu';
 import {chessDashboard} from '../ChessClub/ChessDashboard/__test_support/chessDashboard';
@@ -145,7 +146,7 @@ describe('the result of a game whose details are hidden', () => {
 
     await chessGame.givesMateAsBlack();
 
-    expect(await chessGame.sidesRead()).toEqual(['White', 'Black wins']);
+    expect(await chessSides.read()).toEqual(['White', 'Black wins']);
   });
 
   test('should stand beside the side that did not resign', async () => {
@@ -155,7 +156,7 @@ describe('the result of a game whose details are hidden', () => {
 
     await movesCardFold.hides();
 
-    expect(await chessGame.sidesRead()).toEqual(['White wins', 'Black']);
+    expect(await chessSides.read()).toEqual(['White wins', 'Black']);
   });
 
   test('should stand beside both sides after a draw the players agreed', async () => {
@@ -164,7 +165,7 @@ describe('the result of a game whose details are hidden', () => {
 
     await movesCardFold.hides();
 
-    expect(await chessGame.sidesRead()).toEqual(['White draw', 'Black draw']);
+    expect(await chessSides.read()).toEqual(['White draw', 'Black draw']);
   });
 
   test('should stand beside both sides after a draw a player claimed', async () => {
@@ -174,7 +175,7 @@ describe('the result of a game whose details are hidden', () => {
 
     await movesCardFold.hides();
 
-    expect(await chessGame.sidesRead()).toEqual(['White draw', 'Black draw']);
+    expect(await chessSides.read()).toEqual(['White draw', 'Black draw']);
   });
 
   test('should stand beside both sides after a draw the board brought', async () => {
@@ -182,7 +183,7 @@ describe('the result of a game whose details are hidden', () => {
 
     await chessGame.pressInTurn('f6', 'g8');
 
-    expect(await chessGame.sidesRead()).toEqual(['White draw', 'Black draw']);
+    expect(await chessSides.read()).toEqual(['White draw', 'Black draw']);
   });
 
   test('should leave the names alone while the card says it', async () => {
@@ -190,7 +191,7 @@ describe('the result of a game whose details are hidden', () => {
 
     await gameMenu.choose('Agree a draw');
 
-    expect(await chessGame.sidesRead()).toEqual(['White', 'Black']);
+    expect(await chessSides.read()).toEqual(['White', 'Black']);
   });
 
   test('should leave the names once the details are shown again', async () => {
@@ -199,13 +200,13 @@ describe('the result of a game whose details are hidden', () => {
 
     await movesCardFold.shows();
 
-    expect(await chessGame.sidesRead()).toEqual(['White', 'Black']);
+    expect(await chessSides.read()).toEqual(['White', 'Black']);
   });
 
   test('should stand while the board shows an earlier move', async () => {
     chessReplay.opensFinished('&games-move=1&games-details=hidden');
 
-    expect(await chessGame.sidesRead()).toEqual(['White', 'Black wins']);
+    expect(await chessSides.read()).toEqual(['White', 'Black wins']);
   });
 
   test('should not be there while the game goes on', async () => {
@@ -213,7 +214,7 @@ describe('the result of a game whose details are hidden', () => {
 
     await chessGame.whitePlays();
 
-    expect(await chessGame.sidesRead()).toEqual(['White', 'Black to move']);
+    expect(await chessSides.read()).toEqual(['White', 'Black to move']);
   });
 
   test('should be told to a screen reader with the move that ended the game', async () => {

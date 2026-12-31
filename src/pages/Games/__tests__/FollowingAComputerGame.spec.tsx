@@ -6,6 +6,7 @@ import {FreshBrowser} from '@__test_support/freshBrowser';
 import type {PageTime} from '@page/pageTime';
 import {lichessGame, playersAccess} from '@components/lichess/__test_support';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
+import {chessSides} from '../Chess/ChessGame/ChessSides/__test_support/chessSides';
 import {promotionChoice} from '../Chess/ChessGame/PromotionChoice/__test_support/promotionChoice';
 import {gameMenu} from '../Chess/gameMenu/GameMenu/__test_support/gameMenu';
 import {chessDashboard} from '../Chess/ChessClub/ChessDashboard/__test_support/chessDashboard';
@@ -351,7 +352,7 @@ describe('the address of a game this browser does not keep', () => {
 
     (await streams.live()).sends(lichessGame.full('e2e4', {side: 'black'}));
 
-    expect(await chessGame.sidesRead()).toEqual(['Computer white', 'Ryan_D black to move']);
+    expect(await chessSides.read()).toEqual(['Computer white', 'Ryan_D black to move']);
   });
 
   test('should show the game as Lichess has it from the first board on', async () => {

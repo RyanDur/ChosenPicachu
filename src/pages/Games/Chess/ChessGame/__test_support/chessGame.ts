@@ -1,7 +1,7 @@
 import {screen, waitFor, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {computeAccessibleName} from 'dom-accessibility-api';
-import {is, maybe, not} from '@ryandur/sand';
+import {maybe, not} from '@ryandur/sand';
 import {onTestFinished} from 'vitest';
 import {tabKey} from '@__test_support/tabKey';
 import {movesCard} from '../MovesCard/__test_support/movesCard';
@@ -16,28 +16,8 @@ const gameFound = (): Promise<HTMLElement> =>
 const squareNames = async (): Promise<string[]> =>
   within(await found()).getAllByRole('button').map(square => computeAccessibleName(square));
 
-const sides = async (): Promise<HTMLElement[]> =>
-  within(within(await gameFound()).getByRole('list', {name: 'The two sides'})).getAllByRole('listitem');
-
-const sideNamed = (side: HTMLElement): string | undefined => side.textContent?.match(/White|Black/)?.[0];
-
-const sidesNamed = async (): Promise<(string | undefined)[]> => (await sides()).map(sideNamed);
-
 const turnSaid = async (): Promise<string | null> =>
   (await screen.findByText(/^(White|Black) to move$/, {selector: 'p'})).textContent;
-
-const sidesMarkedToMove = async (): Promise<(string | undefined)[]> =>
-  (await sides()).filter(side => is(within(side).queryAllByText('to move').length)).map(sideNamed);
-
-const withoutItsClock = (side: HTMLElement): string => within(side).queryAllByRole('timer')
-  .reduce((read, clock) => read.replace(maybe(clock.textContent).orElse(''), ''), maybe(side.textContent).orElse(''))
-  .trim();
-
-const sidesRead = async (): Promise<string[]> => (await sides()).map(withoutItsClock);
-
-const clock = async (name: string): Promise<HTMLElement> => within(await gameFound()).getByRole('timer', {name});
-
-const clocksIfAny = (): HTMLElement[] => screen.queryAllByRole('timer');
 
 const isOutsideChat = (status: HTMLElement): boolean =>
   not(maybe(screen.queryByRole('region', {name: 'Chat'})).map(chat => chat.contains(status)).orElse(false));
@@ -156,9 +136,8 @@ const tabOut = (): Promise<void> => userEvent.tab();
 const tabBack = (): Promise<void> => userEvent.tab({shift: true});
 
 export const chessGame = {
-  found, gameFound, squareNames, sidesNamed, turnSaid, sidesMarkedToMove, sidesRead,
-  clock, clocksIfAny, whitePlays, givesMateAsBlack, heard, square, holdsFocus, nameOf, nameWhenFirstShown,
-  saidWhenFirstShown, resultSaid, saidIfAny, noMoreRoomSaidIfAny, reasonIfAny, bringPawnToLastRow, makeRoomToCastle,
-  bringPositionUpThreeTimes, claimIfAny, saidUnderBoard, tabInto, focusesHeard, step, stepToEdge, stepHolding, enter,
-  escape, press, pressInTurn, pressAndSlideOff, tabOut, tabBack
+  found, gameFound, squareNames, turnSaid, whitePlays, givesMateAsBlack, heard, square, holdsFocus, nameOf,
+  nameWhenFirstShown, saidWhenFirstShown, resultSaid, saidIfAny, noMoreRoomSaidIfAny, reasonIfAny, bringPawnToLastRow,
+  makeRoomToCastle, bringPositionUpThreeTimes, claimIfAny, saidUnderBoard, tabInto, focusesHeard, step, stepToEdge,
+  stepHolding, enter, escape, press, pressInTurn, pressAndSlideOff, tabOut, tabBack
 };
