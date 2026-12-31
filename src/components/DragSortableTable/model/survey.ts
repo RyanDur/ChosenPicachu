@@ -98,16 +98,6 @@ const distanceCrossed = <Seat extends string | number>(
 const anchored = (position: number, count: number): boolean =>
   position === 0 || position === count - 1;
 
-const nudgedColumn = (order: readonly string[], held: string, toward: number): {from: number; to: number} => {
-  const from = order.indexOf(held);
-  return {from, to: interior(from + toward, order.length)};
-};
-
-const nudgedRow = (seats: readonly string[], held: string, toward: number): {from: number; to: number} => {
-  const from = seats.indexOf(held);
-  return {from, to: Math.min(Math.max(from + toward, 0), seats.length - 1)};
-};
-
 const struckAway = <Seat>(held: Seat, struck: Seat): Maybe<Seat> =>
   struck === held ? nothing() : some(struck);
 
@@ -123,8 +113,6 @@ export const survey = {
   displacedBetween,
   distanceCrossed,
   anchored,
-  nudgedColumn,
-  nudgedRow,
   struckAway,
   interior
 };
