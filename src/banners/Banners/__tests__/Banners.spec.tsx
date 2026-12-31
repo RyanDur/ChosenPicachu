@@ -46,11 +46,11 @@ describe('the banners', () => {
     expect(banners.panel()).not.toBeInTheDocument();
   });
 
-  test('should degrade quietly when raising without a provider', async () => {
+  test('should not crash when a banner is raised on a page with no banners', async () => {
     render(<Trouble message="into the void"/>);
 
     await banners.raise();
 
-    expect(banners.panel()).not.toBeInTheDocument();
+    expect(banners.raisers()).toHaveLength(1);
   });
 });

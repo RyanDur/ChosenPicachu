@@ -171,6 +171,7 @@ describe('page error boundaries', () => {
       {onCaughtError: () => undefined}
     );
     await site.roomSays('This room is closed.');
+    expect(site.announcedIfAny('This room is closed.')).toBeInTheDocument();
 
     await site.followRail('Home');
 
@@ -231,6 +232,7 @@ describe('page error boundaries', () => {
   test('takes the missing room\'s banner down once the reader leaves the room by the rail', async () => {
     render(<TestApp at="/nowhere/"/>);
     await site.roomSays('There is no room at this address.');
+    expect(site.announcedIfAny('There is no room at this address.')).toBeInTheDocument();
 
     await site.followRail('Home');
 
@@ -422,6 +424,7 @@ describe('the rail opens each section where the reader left it', () => {
     render(<TestApp at={practicePage.address('behavior')}/>);
     await site.followRail('Record');
     await site.arrivedAt('Record');
+    expect(appAddress.search()).toHaveTextContent('practice-place');
 
     await site.followRail('Practice');
 
@@ -591,6 +594,7 @@ describe('the rail says which page the reader is on', () => {
 
   test('should move the mark to the page the reader follows, and keep the reader on it', async () => {
     render(<TestApp at={Paths.home}/>);
+    expect(site.railLink('Home')).toHaveAttribute('aria-current', 'page');
 
     await site.followRail('Demos');
 

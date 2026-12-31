@@ -220,7 +220,11 @@ describe('Feedback while a note is on its way', () => {
     await feedback.write('two');
 
     expect(feedback.note()).toHaveValue('one\ntwo');
-    expect(github.notes).toHaveLength(0);
+    await feedback.send();
+    github.answers();
+    expect(await feedback.dialogGitHubLink()).toBeInTheDocument();
+    expect(github.notes).toHaveLength(1);
+    expect(github.notes[0]).toContain('two');
   });
 
   test('should send nothing while the note is empty, and then only the note the reader writes', async () => {
@@ -282,7 +286,10 @@ describe('Feedback while a note is on its way', () => {
     await feedback.open();
     expect(feedback.note()).toHaveValue('The sort menu hides.');
     expect(feedback.status()).toBeEmptyDOMElement();
-    expect(github.notes).toHaveLength(0);
+    await feedback.send();
+    github.answers();
+    expect(await feedback.dialogGitHubLink()).toBeInTheDocument();
+    expect(github.notes).toHaveLength(1);
   });
 });
 
@@ -407,6 +414,7 @@ describe('Feedback when GitHub refuses a note after taking one', () => {
     await feedback.write('The sort menu hides.');
     await feedback.send();
     expect(await feedback.closeControl()).toBeInTheDocument();
+    expect(await feedback.dialogGitHubLink()).toBeInTheDocument();
     await feedback.write('It also flickers.');
 
     await feedback.send();
