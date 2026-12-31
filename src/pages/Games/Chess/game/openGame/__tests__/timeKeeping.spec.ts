@@ -71,6 +71,7 @@ describe('the time kept with a game on Lichess’s clock', () => {
         moves: [{from: 'e2', to: 'e4'}, {from: 'e7', to: 'e5'}], judge: 'server'
       }),
       isKept: true,
+      now: () => 0,
       keep: kept.keep,
       clock: {secondsAdded: 0, left: {white: 10_000, black: 10_000}}
     });

@@ -16,6 +16,7 @@ describe('a draw the player offers on Lichess', () => {
     const open = openGameStore({
       opened: game.start,
       isKept: true,
+      now: () => 0,
       keep: () => success(undefined),
       plays: () => asyncSuccess(undefined),
       asksAboutDraw: asked => {
@@ -55,6 +56,7 @@ describe('a decline Lichess did not answer', () => {
     const open = openGameStore({
       opened: game.start,
       isKept: false,
+      now: () => 0,
       keep: () => success(undefined),
       plays: () => asyncSuccess(undefined)
     });

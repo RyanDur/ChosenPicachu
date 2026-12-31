@@ -1,5 +1,6 @@
 import {useEffect} from 'react';
 import {maybe} from '@ryandur/sand';
+import {usePageTime} from '@page/pageTime';
 import {usePage} from '@page/pageWindow';
 import {gameClock} from './gameClock';
 import {OpenGame} from './openGame';
@@ -8,20 +9,18 @@ import {OpenGameStore} from './openGameStore';
 
 export const useRunningClock = (store: OpenGameStore, {clock, played}: OpenGame): void => {
   const page = usePage();
+  const time = usePageTime();
+
+  useEffect(() => maybe(clock)
+    .mBind(running => gameClock.nextSecondMilliseconds(running, played))
+    .map(milliseconds => time.after(milliseconds, () => store.dispatch(openGameChange.timePassed({at: time.now()}))))
+    .orElse(() => undefined), [clock, played, store, time]);
 
   useEffect(() => {
-    const next = maybe(clock)
-      .mBind(running => gameClock.nextSecondMilliseconds(running, played))
-      .map(milliseconds => setTimeout(() => store.dispatch(openGameChange.timePassed({at: Date.now()})), milliseconds))
-      .orElse(undefined);
-    return () => clearTimeout(next);
-  }, [clock, played, store]);
-
-  useEffect(() => {
-    const enters = (): void => store.dispatch(openGameChange.entered({at: Date.now()}));
-    const exits = (): void => store.dispatch(openGameChange.exited({at: Date.now()}));
+    const enters = (): void => store.dispatch(openGameChange.entered({at: time.now()}));
+    const exits = (): void => store.dispatch(openGameChange.exited({at: time.now()}));
     const hides = (): void => {
-      if (page.document.visibilityState === 'hidden') store.dispatch(openGameChange.pageHidden({at: Date.now()}));
+      if (page.document.visibilityState === 'hidden') store.dispatch(openGameChange.pageHidden({at: time.now()}));
     };
     enters();
     page.addEventListener('pageshow', enters);
@@ -33,5 +32,5 @@ export const useRunningClock = (store: OpenGameStore, {clock, played}: OpenGame)
       page.removeEventListener('visibilitychange', hides);
       exits();
     };
-  }, [page, store]);
+  }, [page, store, time]);
 };

@@ -1,5 +1,6 @@
 import {render, waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
+import {readerTime} from '@page/pageTime/__test_support';
 import {timeLengths} from '@components/dates';
 import {environment} from '@transport';
 import {freshBrowser} from '@__test_support/freshBrowser';
@@ -35,45 +36,60 @@ const movesToLoneBlackKing: readonly Move[] = [
 ];
 
 describe('the clocks beside the names', () => {
-  beforeEach(() => heldClock.holdWithDate());
+  let steppedTime = readerTime.stepped();
 
-  afterEach(() => vi.useRealTimers());
+  beforeEach(() => {
+    steppedTime = readerTime.stepped();
+  });
 
   test('should count down for the side to move', async () => {
-    openKeptGame(tenMinutes);
+    openKeptGame(tenMinutes, steppedTime.time);
     expect(await chessGame.clock('White’s clock')).toHaveTextContent('10:00');
 
-    await heldClock.moves(5 * millisecondsInSecond);
+    await steppedTime.passes(5 * millisecondsInSecond);
 
-    expect(await chessGame.clock('White’s clock')).toHaveTextContent(/^09:5\d$/);
+    expect(await chessGame.clock('White’s clock')).toHaveTextContent('09:55');
   });
 
   test('should hold still for the side that waits', async () => {
-    openKeptGame(tenMinutes);
+    openKeptGame(tenMinutes, steppedTime.time);
     await chessGame.found();
 
-    await heldClock.moves(5 * millisecondsInSecond);
+    await steppedTime.passes(5 * millisecondsInSecond);
 
     expect(await chessGame.clock('Black’s clock')).toHaveTextContent('10:00');
   });
 
+  test('should count down for the other side once a side has moved', async () => {
+    openKeptGame(tenMinutes, steppedTime.time);
+    await chessGame.found();
+    await steppedTime.passes(5 * millisecondsInSecond);
+    await chessGame.press('g1');
+    await chessGame.press('f3');
+
+    await steppedTime.passes(3 * millisecondsInSecond);
+
+    expect(await chessGame.clock('White’s clock')).toHaveTextContent('09:55');
+    expect(await chessGame.clock('Black’s clock')).toHaveTextContent('09:57');
+  });
+
   test('should wait until both sides have moved', async () => {
-    openKeptGame({...tenMinutes, moves: [{from: 'e2', to: 'e4'}]});
+    openKeptGame({...tenMinutes, moves: [{from: 'e2', to: 'e4'}]}, steppedTime.time);
     await chessGame.found();
 
-    await heldClock.moves(5 * millisecondsInSecond);
+    await steppedTime.passes(5 * millisecondsInSecond);
 
     expect(await chessGame.clock('Black’s clock')).toHaveTextContent('10:00');
   });
 
   test('should say the days for a move, which do not count down', async () => {
-    openKeptGame({...tenMinutes, clock: {type: 'eachMove', days: 2}});
+    openKeptGame({...tenMinutes, clock: {type: 'eachMove', days: 2}}, steppedTime.time);
 
     expect(await chessGame.clock('White’s clock')).toHaveTextContent('2 days');
   });
 
   test('should not be there in a game without one', async () => {
-    openKeptGame({...tenMinutes, clock: undefined});
+    openKeptGame({...tenMinutes, clock: undefined}, steppedTime.time);
     await chessGame.found();
 
     expect(chessGame.clocksIfAny()).toHaveLength(0);
@@ -82,18 +98,18 @@ describe('the clocks beside the names', () => {
   test('should end the game for the side that runs out', async () => {
     openKeptGame({
       ...tenMinutes, moves: [...bothMovedOnce, {from: 'g1', to: 'f3'}], timeLeft: {white: 60_000, black: millisecondsInSecond}
-    });
+    }, steppedTime.time);
     await chessGame.found();
 
-    await heldClock.moves(2 * millisecondsInSecond);
+    await steppedTime.passes(2 * millisecondsInSecond);
 
     expect(await chessGame.resultSaid('Black ran out of time. White wins.')).toBeVisible();
   });
 
   test('should let no piece be picked up once the time has run out', async () => {
-    openKeptGame({...tenMinutes, timeLeft: {white: millisecondsInSecond, black: 60_000}});
+    openKeptGame({...tenMinutes, timeLeft: {white: millisecondsInSecond, black: 60_000}}, steppedTime.time);
     await chessGame.found();
-    await heldClock.moves(2 * millisecondsInSecond);
+    await steppedTime.passes(2 * millisecondsInSecond);
 
     await chessGame.press('g1');
 
@@ -101,39 +117,42 @@ describe('the clocks beside the names', () => {
   });
 
   test('should end the game as a draw when the other side has only a king', async () => {
-    openKeptGame({...tenMinutes, moves: movesToLoneBlackKing, timeLeft: {white: millisecondsInSecond, black: 60_000}});
+    openKeptGame({
+      ...tenMinutes, moves: movesToLoneBlackKing, timeLeft: {white: millisecondsInSecond, black: 60_000}
+    }, steppedTime.time);
     await chessGame.found();
 
-    await heldClock.moves(2 * millisecondsInSecond);
+    await steppedTime.passes(2 * millisecondsInSecond);
 
     expect(await chessGame.resultSaid(
       'White ran out of time, and Black cannot give checkmate. The game is a draw.')).toBeVisible();
   });
 
   test('should show the time that was left when the game is opened again', async () => {
-    openKeptGame({...tenMinutes, timeLeft: {white: 60_000, black: 42_000}});
+    openKeptGame({...tenMinutes, timeLeft: {white: 60_000, black: 42_000}}, steppedTime.time);
 
     expect(await chessGame.clock('Black’s clock')).toHaveTextContent('00:42');
   });
 
   test('should keep the time left when the players go back to the dashboard', async () => {
     const page = freshBrowser().tab();
-    openKeptGame(tenMinutes, page);
+    openKeptGame(tenMinutes, steppedTime.time, page);
     await chessGame.found();
-    await heldClock.moves(5 * millisecondsInSecond);
+    await steppedTime.passes(5 * millisecondsInSecond);
 
     await chessGame.followFromMenu('Back to the dashboard');
 
     await waitFor(() => expect(keptGames.readFrom(page).map(({games}) => games[0].timeLeft?.white).orElse(0))
-      .toBeLessThan(596_000));
+      .toBe(595_000));
   });
 
   test('should leave the game as another tab kept it when their own had run lower', async () => {
     const browser = freshBrowser();
     const otherTab = browser.tab();
-    openKeptGame({...tenMinutes, timeLeft: {white: 3 * millisecondsInSecond, black: 60_000}}, browser.tab());
+    const {time, movesTo} = readerTime.heldIn('UTC', '2026-12-20T12:00:00Z');
+    openKeptGame({...tenMinutes, timeLeft: {white: 3 * millisecondsInSecond, black: 60_000}}, time, browser.tab());
     await chessGame.found();
-    heldClock.passesBeforeAnyTimer(5 * millisecondsInSecond);
+    movesTo('2026-12-20T12:00:05Z');
 
     keptGames.writeTo(otherTab, {
       ...tenMinutes, moves: [...bothMovedOnce, {from: 'g1', to: 'f3'}], timeLeft: {white: 30_000, black: 60_000}
@@ -146,7 +165,7 @@ describe('the clocks beside the names', () => {
   test('should go to the dashboard, and stay there, when another tab removes the game', async () => {
     const browser = freshBrowser();
     const page = browser.tab();
-    openKeptGame(tenMinutes, page);
+    openKeptGame(tenMinutes, steppedTime.time, page);
     await chessGame.found();
 
     keptGames.removeFrom(browser.tab(), tenMinutes.id);

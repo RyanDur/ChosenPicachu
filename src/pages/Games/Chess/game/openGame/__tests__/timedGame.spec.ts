@@ -145,6 +145,7 @@ describe('an open game on Lichess’s clock', () => {
         moves: [{from: 'e2', to: 'e4'}, {from: 'e7', to: 'e5'}], judge: 'server'
       }),
       isKept: true,
+      now: () => 0,
       keep: () => success(undefined),
       clock: {secondsAdded: 0, left: {white: 1000, black: 1000}}
     });

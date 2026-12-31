@@ -17,7 +17,7 @@ type OpenGameOptions = {
   readonly isKept: boolean;
   readonly keep: GameKeeper;
   readonly clock?: GameClock;
-  readonly now?: () => number;
+  readonly now: () => number;
   readonly plays?: MoveSender;
   readonly resigns?: ResignationSender;
   readonly asksAboutDraw?: DrawSender;
@@ -68,7 +68,7 @@ const reducedHere = reducedWith(timedGame.after, playedInAnotherTab);
 const reducedOnLichess = reducedWith(gameOnLichess.after, (open, {record}) => gameOnLichess.broughtUpTo(open, record));
 
 export const openGameStore = (
-  {opened, isKept, keep, plays, resigns, asksAboutDraw, clock, now = Date.now}: OpenGameOptions
+  {opened, isKept, keep, plays, resigns, asksAboutDraw, clock, now}: OpenGameOptions
 ): OpenGameStore => {
   const held = store<OpenGame, OpenGameAction>({
     slice: {

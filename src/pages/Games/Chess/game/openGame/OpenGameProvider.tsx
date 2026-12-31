@@ -1,6 +1,7 @@
 import {FC, PropsWithChildren, useEffect, useEffectEvent, useState, useSyncExternalStore} from 'react';
 import {has, maybe} from '@ryandur/sand';
 import {useDecodedSearchParams} from '@navigation/searchParams';
+import {usePageTime} from '@page/pageTime';
 import {gameChange, GameRecord} from '@components/chess/game';
 import {useGameActs} from '@components/lichess';
 import {addressClock, chessPlaces, useClockSetting} from '../../chessAddress';
@@ -23,16 +24,18 @@ export const OpenGameProvider: FC<PropsWithChildren<{id: string}>> = ({id, child
   const {playsMove, resignsGame, agreesToDraw, declinesDraw} = useGameActs();
   const {'games-board': asked, keep: keepInAddress} = useDecodedSearchParams(chessPlaces.boardParam);
   const {clock} = useClockSetting();
+  const time = usePageTime();
   const [kind] = useState(() => kindOr({type: 'local', clock}));
   const [store] = useState(() => openGameStore({
     opened: recordedGame.of(kind, gameOn(id)
       .map((kept): GameRecord => kept)
       .or(() => maybe(position))),
     isKept: isKept(id),
+    now: time.now,
     clock: gameClock.from(kind.clock, gameOn(id).mBind(kept => maybe(kept.timeLeft))
       .or(() => maybe(position).mBind(sent => maybe(sent.timeLeft))).orElse(undefined)).orElse(undefined),
     keep: ({moves, ending, timeLeft, everKept}) =>
-      keep({...kind, id, lastPlayed: Date.now(), moves, ending, timeLeft}, {everKept}),
+      keep({...kind, id, lastPlayed: time.now(), moves, ending, timeLeft}, {everKept}),
     plays: gameKind.isPlayedHere(kind) ? undefined : move => playsMove({id, move}),
     resigns: () => resignsGame(id),
     asksAboutDraw: asked => ({offering: agreesToDraw, accepting: agreesToDraw, declining: declinesDraw})[asked](id)
@@ -46,18 +49,18 @@ export const OpenGameProvider: FC<PropsWithChildren<{id: string}>> = ({id, child
   useEffect(() => store.onKept(() => nameGame()), [store]);
 
   useEffect(() => onPlayedElsewhere(id, kept => {
-    maybe(kept.timeLeft).map(left => store.dispatch(openGameChange.timeTold({left, at: Date.now()})));
+    maybe(kept.timeLeft).map(left => store.dispatch(openGameChange.timeTold({left, at: time.now()})));
     store.dispatch(gameChange.playedElsewhere({record: kept}));
   }),
-  [id, onPlayedElsewhere, store]);
+  [id, onPlayedElsewhere, store, time]);
 
   useEffect(() => {
     maybe(position).map(({moves, ending, timeLeft, side, drawOfferedBy}) => {
-      maybe(timeLeft).map(left => store.dispatch(openGameChange.timeTold({left, at: Date.now()})));
+      maybe(timeLeft).map(left => store.dispatch(openGameChange.timeTold({left, at: time.now()})));
       store.dispatch(openGameChange.followed({record: {moves, ending}, offered: maybe(drawOfferedBy)
         .map(by => ({by, isPlayers: by === side})).orElse(undefined)}));
     });
-  }, [position, store]);
+  }, [position, store, time]);
 
   useRunningClock(store, open);
   useUnheardDraw(store, open, has(behind));
