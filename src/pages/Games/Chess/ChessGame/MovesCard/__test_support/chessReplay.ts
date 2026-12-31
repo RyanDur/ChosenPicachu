@@ -4,14 +4,22 @@ import {createElement, ReactNode} from 'react';
 import {Paths} from '@navigation';
 import {freshBrowser} from '@__test_support/freshBrowser';
 import {TestApp} from '@__test_support/TestApp';
+import {playersTime} from '../../../__test_support/playersTime';
 import {keptGames, KeptGame} from '../../../keptGames';
+import {playMilliseconds} from './playMilliseconds';
 import {stepPauseWaitMilliseconds} from './stepPauseWaitMilliseconds';
 
 type PlayThrough = 'Play it through from here' | 'Play it through from the start' | 'Stop';
 
 type Arrow = 'To the start of the game' | 'Back one move' | 'Forward one move' | 'To the end of the game';
 
-type OpenedReplay = {readonly reloads: () => void};
+type OpenedReplay = {
+  readonly reloads: () => void;
+  readonly passes: (milliseconds: number) => Promise<void>;
+  readonly waitStarts: (milliseconds: number) => Promise<void>;
+  readonly firstMovePlays: () => Promise<void>;
+  readonly holdsStepsStillDuringPressOf: (words: string) => void;
+};
 
 const addressNow = (): string | null => screen.getByLabelText('url search').textContent;
 
@@ -22,19 +30,36 @@ const fourMoves: KeptGame = {
   ending: {type: 'resigned', side: 'white'}
 };
 
+// a press moves the router at once and React draws it later, so the steps become still in between
+const duringPressOf = (words: string, happens: () => void): void => {
+  const pressed = ({target}: MouseEvent): void => {
+    if (target instanceof Element && target.textContent === words) happens();
+  };
+  window.addEventListener('click', pressed);
+  onTestFinished(() => window.removeEventListener('click', pressed));
+};
+
 const opens = (
   address: string, kept: KeptGame, browser = freshBrowser(), ...rooms: readonly ReactNode[]
 ): OpenedReplay => {
   const page = browser.tab();
   keptGames.writeTo(page, kept);
-  const opensAt = (at: string) => render(createElement(TestApp, {at, cameFrom: Paths.home, page}, ...rooms));
+  const {time, passes, passesWithinPress, waitStarts} = playersTime.stepped();
+  const opensAt = (at: string) => render(createElement(TestApp, {at, cameFrom: Paths.home, page, time}, ...rooms));
   const {unmount} = opensAt(`${Paths.games}?games-board=${kept.id}${address}`);
   return {
     reloads: () => {
       const at = `${Paths.games}${addressNow()}`;
       unmount();
       opensAt(at);
-    }
+    },
+    passes,
+    waitStarts,
+    firstMovePlays: async () => {
+      await passes(playMilliseconds.untilFirstMove);
+      await waitStarts(playMilliseconds.betweenMoves);
+    },
+    holdsStepsStillDuringPressOf: words => duringPressOf(words, () => passesWithinPress(stepPauseWaitMilliseconds))
   };
 };
 
@@ -84,17 +109,6 @@ const slider = async (): Promise<HTMLElement> => within(await card()).findByRole
 
 const controlsIfAny = (): HTMLElement | null => screen.queryByRole('group', {name: 'Go back through the game'});
 
-// a press moves the router at once and React draws it later, so the steps become still in between
-const holdsStepsStillDuringPressOf = (words: string): void => {
-  const pressed = ({target}: MouseEvent): void => {
-    if (target instanceof Element && target.textContent === words) {
-      vi.advanceTimersByTime(stepPauseWaitMilliseconds);
-    }
-  };
-  window.addEventListener('click', pressed);
-  onTestFinished(() => window.removeEventListener('click', pressed));
-};
-
 const replacesAddressInPlace = async (): Promise<void> =>
   userEvent.click(screen.getByRole('button', {name: 'replace the address'}));
 
@@ -106,7 +120,7 @@ const followsLinkToBoard = async (): Promise<void> =>
 
 export const chessReplay = {
   opensFinished, opensFinishedAmong, opensUnfinished, opensEndedBeforeAnyMove, opensBeforeFifthRepetition,
-  holdsStepsStillDuringPressOf, replacesAddressInPlace, followsLinkToFirstMove, followsLinkToBoard,
+  replacesAddressInPlace, followsLinkToFirstMove, followsLinkToBoard,
   heading, arrow, presses, pressesMove, playThrough, playThroughIfAny, pressesPlayThrough, marked, says, slider,
   controlsIfAny, address: addressNow
 };

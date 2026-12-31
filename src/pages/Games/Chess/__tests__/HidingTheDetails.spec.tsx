@@ -1,4 +1,4 @@
-import {render, waitFor} from '@testing-library/react';
+import {render} from '@testing-library/react';
 import {Paths} from '@navigation';
 import {freshBrowser} from '@__test_support/freshBrowser';
 import {TestApp} from '@__test_support/TestApp';
@@ -7,6 +7,7 @@ import {chessGame} from '../ChessGame/__test_support/chessGame';
 import {chessDashboard} from '../ChessClub/ChessDashboard/__test_support/chessDashboard';
 import {movesCardFold} from '../ChessClub/__test_support/movesCardFold';
 import {chessReplay} from '../ChessGame/MovesCard/__test_support/chessReplay';
+import {stepPauseWaitMilliseconds} from '../ChessGame/MovesCard/__test_support/stepPauseWaitMilliseconds';
 import {openWithStorageBlocked} from '../__test_support/openWithStorageBlocked';
 
 const open = (query: string, page = freshBrowser().tab()): void => {
@@ -108,13 +109,14 @@ describe('hiding the details of a chess game', () => {
   });
 
   test('should keep the move the board went back to when the details are hidden at once', async () => {
-    chessReplay.opensFinished();
+    const {passes} = chessReplay.opensFinished();
     await chessReplay.presses('Back one move');
 
     await movesCardFold.hides();
+    await passes(stepPauseWaitMilliseconds);
 
     expect(await chessReplay.heading()).toBe('Moves 3 of 4');
-    await waitFor(() => expect(chessReplay.address()).toContain('games-move=3'));
+    expect(chessReplay.address()).toContain('games-move=3');
   });
 
   test('should not offer to hide anything on the dashboard', async () => {
