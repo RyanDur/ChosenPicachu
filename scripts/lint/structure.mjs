@@ -218,7 +218,7 @@ const noFileEnding = ruleWith('an import names a file without its ending', (file
   file.startsWith(loadedByNode) ? {} : importsWhere(file,
     (_path, specifier) => fileEndingPattern.test(specifier),
     (node, specifier) => report(node,
-      `${specifier} is imported without its ending; only ${loadedByNode}, which Vite's config reads, names one (.claude/rules/modules.md)`)));
+      `${specifier} names its file's ending, and an import leaves it out; only ${loadedByNode} names one (.claude/rules/modules.md)`)));
 
 const domainPathPattern = /^src\/components\/[a-z][^/]*\//;
 

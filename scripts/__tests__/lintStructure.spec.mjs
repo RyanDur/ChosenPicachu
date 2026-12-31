@@ -264,7 +264,7 @@ tester.run('no-file-ending', structure.rules['no-file-ending'], {
     {name: 'should accept an ending in the drawings, which the config of Vite reads', code: "import {drawing} from './drawing.ts';", filename: checkoutPath('src/pages/Practice/drawings/probe.ts')}
   ],
   invalid: [
-    {name: 'should refuse a .ts ending', code: "import {header} from './header.ts';", filename: home, errors: 1},
+    {name: 'should refuse a .ts ending', code: "import {header} from './header.ts';", filename: home, errors: [{message: './header.ts names its file\'s ending, and an import leaves it out; only src/pages/Practice/drawings/ names one (.claude/rules/modules.md)'}]},
     {name: 'should refuse a .tsx ending', code: "import {Header} from './Header.tsx';", filename: home, errors: 1},
     {name: 'should refuse an ending on an alias', code: "import {arrays} from '@components/arrays.ts';", filename: home, errors: 1},
     {name: 'should refuse an ending on an export from another file', code: "export {header} from './header.ts';", filename: home, errors: 1}
