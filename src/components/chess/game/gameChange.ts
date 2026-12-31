@@ -4,6 +4,7 @@ import {unions} from '@components/unions';
 import {Square} from '../squares';
 import {Game, game, GameRecord} from './game';
 import {GameAction, gameActions, PressOutcome} from './gameActions';
+import {gameReading} from './gameReading';
 import {press} from './press';
 
 type Change = Exclude<GameAction, {readonly type: 'pressed' | 'became'}> | PressOutcome;
@@ -75,7 +76,9 @@ const actionChange = (played: Game, action: GameAction): Change => unions.caseOf
 });
 
 const reduce = (played: Game, action: GameAction): Game =>
-  isClaim(action) && not(game.canClaimDraw(played)) ? played : changed(played, actionChange(played, action));
+  isClaim(action) && not(gameReading.of(played).canClaimDraw())
+    ? played
+    : changed(played, actionChange(played, action));
 
 export const gameChange = {
   reduce,

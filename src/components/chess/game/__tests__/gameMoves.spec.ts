@@ -1,6 +1,7 @@
 import {Move} from '../../move';
 import {placement} from '../../rules';
 import {squares} from '../../squares';
+import {placementOf} from '../__test_support/placementOf';
 import {pressedIn} from '../__test_support/pressedIn';
 import {readyToCastle} from '../__test_support/readyToCastle';
 import {standingOn} from '../__test_support/standingOn';
@@ -82,7 +83,7 @@ describe('taking a piece', () => {
   });
 
   test('should leave one piece fewer on the board', () => {
-    expect(game.placement(taken).size).toBe(placement.starting.size - 1);
+    expect(placementOf(taken).size).toBe(placement.starting.size - 1);
   });
 
   test('should let go of the piece that took', () => {
@@ -146,7 +147,7 @@ describe('a pawn that reaches the last row', () => {
   });
 
   test('should stay where it was when the move is taken back', () => {
-    expect(game.placement(gameChange.reduce(reached, gameChange.released()))).toEqual(game.placement(oneStepAway));
+    expect(placementOf(gameChange.reduce(reached, gameChange.released()))).toEqual(placementOf(oneStepAway));
   });
 
   test('should be let go when the move is taken back', () => {

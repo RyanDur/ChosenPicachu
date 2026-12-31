@@ -4,7 +4,8 @@ import {Move} from '../move';
 import {Piece, pieces, Placement, Side} from '../pieces';
 import {arbiter, Castle, placement} from '../rules';
 import {Square} from '../squares';
-import {Game, game} from './game';
+import {Game} from './game';
+import {playedMoves} from './playedMoves';
 
 export type Voice = {
   readonly mover: (piece: Piece) => string;
@@ -27,12 +28,12 @@ const moveSaid = (before: Placement, move: Move, voice: Voice): Maybe<string> =>
     `${voice.mover(piece)}, ${move.from} to ${move.to}`, takingSaid(before, move), becomingSaid(move)
   ].join('')));
 
-const pieceSaid = (played: Game, square: Square): string => placement.pieceOn(game.placement(played), square)
+const pieceSaid = ({moves}: Game, square: Square): string => placement.pieceOn(playedMoves.placement(moves), square)
   .map(({side, kind}) => `${pieces.sideNamed(side)} ${kind}, ${square}`)
   .orElse(square);
 
-const moveHeard = (played: Game, voice: Voice): string => game.lastMove(played)
-  .mBind(move => moveSaid(game.placementBeforeLastMove(played), move, voice))
+const moveHeard = (played: Game, voice: Voice): string => playedMoves.last(played.moves)
+  .mBind(move => moveSaid(playedMoves.placementBeforeLast(played.moves), move, voice))
   .map(saidMove => `${saidMove}. ${voice.standing}`)
   .orElse(voice.standing);
 
@@ -55,7 +56,7 @@ const heard = (played: Game, voice: Voice): string => unions.caseOf(played.lastH
   ended: (): string => voice.standing
 });
 
-const reason = ({lastHappening}: Game): string => unions.someCaseOf(lastHappening, {
+const refusalSaid = ({lastHappening}: Game): string => unions.someCaseOf(lastHappening, {
   turnedAway: ({refusal}): string => arbiter.reasonFor(refusal),
   sentBack: ({because}): string => because,
   explained: ({because}): string => because
@@ -65,4 +66,4 @@ const turnSaid = (side: Side, isCheck: boolean): string => `${isCheck ? 'Check. 
 
 const drawClaimSaid = 'This position has come up three times. Either player can claim a draw from the Game menu.';
 
-export const spokenGame = {heard, bySide, turnSaid, drawClaimSaid, reason};
+export const spokenGame = {heard, bySide, turnSaid, drawClaimSaid, refusalSaid};

@@ -1,10 +1,10 @@
 import {placement} from '../../rules';
+import {placementOf} from '../__test_support/placementOf';
 import {pressedIn} from '../__test_support/pressedIn';
 import {standingOn} from '../__test_support/standingOn';
 import {game} from '../game';
 import {gameChange} from '../gameChange';
 import {gameReading} from '../gameReading';
-import {spokenGame} from '../spokenGame';
 
 describe('a press on the board', () => {
   test('should pick up the piece on the pressed square when nothing is picked', () => {
@@ -75,11 +75,11 @@ describe('a press once the game has ended', () => {
   const drawn = gameChange.reduce(game.start, gameChange.drawAgreed());
 
   test('should be turned away on a piece because the game is over', () => {
-    expect(spokenGame.reason(pressedIn(drawn, 'e2'))).toBe('The game is over, so no piece can move.');
+    expect(gameReading.of(pressedIn(drawn, 'e2')).refusalSaid()).toBe('The game is over, so no piece can move.');
   });
 
   test('should be turned away on an empty square too', () => {
-    expect(spokenGame.reason(pressedIn(drawn, 'e4'))).toBe('The game is over, so no piece can move.');
+    expect(gameReading.of(pressedIn(drawn, 'e4')).refusalSaid()).toBe('The game is over, so no piece can move.');
   });
 
   test('should be heard as the square alone and then the reason when the square is empty', () => {
@@ -95,7 +95,7 @@ describe('a move that is turned away', () => {
   const turnedAway = pressedIn(game.start, 'a1', 'a3');
 
   test('should leave the board as it was', () => {
-    expect(game.placement(turnedAway)).toEqual(placement.starting);
+    expect(placementOf(turnedAway)).toEqual(placement.starting);
   });
 
   test('should keep the piece picked', () => {
@@ -103,7 +103,7 @@ describe('a move that is turned away', () => {
   });
 
   test('should give how the piece moves as its reason', () => {
-    expect(spokenGame.reason(turnedAway)).toBe(
+    expect(gameReading.of(turnedAway).refusalSaid()).toBe(
       'That move was turned away. A rook moves along its row or its column, and stops at the first piece in its way.'
     );
   });

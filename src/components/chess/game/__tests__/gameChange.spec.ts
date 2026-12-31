@@ -1,5 +1,6 @@
 import {Move} from '../../move';
 import {placement} from '../../rules';
+import {placementOf} from '../__test_support/placementOf';
 import {pressedIn} from '../__test_support/pressedIn';
 import {Game, game} from '../game';
 import {gameChange} from '../gameChange';
@@ -15,7 +16,7 @@ describe('a game of chess', () => {
   });
 
   test('should stand the pieces in their starting places before any move', () => {
-    expect(game.placement(game.start)).toEqual(placement.starting);
+    expect(placementOf(game.start)).toEqual(placement.starting);
   });
 
   test('should start with nothing picked', () => {
@@ -29,7 +30,7 @@ describe('letting go', () => {
   });
 
   test('should leave the board as it was', () => {
-    expect(game.placement(gameChange.reduce(pressedIn(game.start, 'e2'), gameChange.released())))
+    expect(placementOf(gameChange.reduce(pressedIn(game.start, 'e2'), gameChange.released())))
       .toEqual(placement.starting);
   });
 

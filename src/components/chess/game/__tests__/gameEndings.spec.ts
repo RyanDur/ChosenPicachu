@@ -1,9 +1,9 @@
 import {squares} from '../../squares';
+import {placementOf} from '../__test_support/placementOf';
 import {pressedIn} from '../__test_support/pressedIn';
 import {game} from '../game';
 import {gameChange} from '../gameChange';
 import {gameReading} from '../gameReading';
-import {spokenGame} from '../spokenGame';
 
 describe('resigning', () => {
   const whitePawnOut = pressedIn(game.start, 'e2', 'e4');
@@ -32,7 +32,7 @@ describe('resigning', () => {
   });
 
   test('should leave the pieces where they stood', () => {
-    expect(game.placement(blackResigned)).toEqual(game.placement(whitePawnOut));
+    expect(placementOf(blackResigned)).toEqual(placementOf(whitePawnOut));
   });
 
   test('should let go of a picked piece', () => {
@@ -97,7 +97,7 @@ describe('a check', () => {
   test('should keep the piece in hand when a move does not end it', () => {
     const turnedAway = pressedIn(inCheck, 'a7', 'a6');
 
-    expect([turnedAway.picked, spokenGame.reason(turnedAway)]).toEqual(['a7', reason]);
+    expect([turnedAway.picked, gameReading.of(turnedAway).refusalSaid()]).toEqual(['a7', reason]);
   });
 
   test('should be over once a piece is put in the way', () => {
@@ -137,7 +137,7 @@ describe('a checkmate', () => {
   });
 
   test('should turn away a press on a piece, because the game is over', () => {
-    expect(spokenGame.reason(pressedIn(blackWon, 'a2'))).toBe('The game is over, so no piece can move.');
+    expect(gameReading.of(pressedIn(blackWon, 'a2')).refusalSaid()).toBe('The game is over, so no piece can move.');
   });
 
   test('should keep the king named as in check', () => {
@@ -161,7 +161,7 @@ describe('a stalemate', () => {
   });
 
   test('should turn away a press on a piece, because the game is over', () => {
-    expect(spokenGame.reason(pressedIn(drawn, 'g6'))).toBe('The game is over, so no piece can move.');
+    expect(gameReading.of(pressedIn(drawn, 'g6')).refusalSaid()).toBe('The game is over, so no piece can move.');
   });
 
   test('should name no king as in check', () => {

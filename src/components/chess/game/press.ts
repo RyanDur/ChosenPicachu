@@ -4,6 +4,7 @@ import {arbiter, GameStanding, placement} from '../rules';
 import {Square} from '../squares';
 import {Game, game} from './game';
 import {gameActions, PressOutcome} from './gameActions';
+import {playedMoves} from './playedMoves';
 
 const sideOn = (placed: Placement, square: Square): Maybe<Side> =>
   placement.pieceOn(placed, square).map(piece => piece.side);
@@ -31,7 +32,7 @@ const outcomeEmptyHanded = (standing: GameStanding, square: Square): PressOutcom
   );
 
 const outcome = (played: Game, square: Square): PressOutcome => {
-  const standing: GameStanding = {...game.standing(played), over: game.hasEnded(played)};
+  const standing: GameStanding = {...playedMoves.standing(played.moves), over: game.hasEnded(played)};
   return maybe(played.picked).either(
     from => outcomeHolding(standing, from, square),
     () => outcomeEmptyHanded(standing, square)
