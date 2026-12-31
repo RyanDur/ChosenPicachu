@@ -17,7 +17,7 @@ const after = (open: OpenGame, action: GameAction): OpenGame => {
 const readAt = (open: OpenGame, at: number): OpenGame => maybe(open.clock).map((held): OpenGame => {
   const clock = gameClock.readAgain(held, open.played, at);
   const timed = {...open, clock};
-  const endsHere = open.played.judge !== 'server' && gameClock.hasRunOut(clock, open.played);
+  const endsHere = open.played.decider !== 'server' && gameClock.hasRunOut(clock, open.played);
   return endsHere ? openGame.after(timed, gameChange.ranOutOfTime(open.played)) : timed;
 }).orElse(open);
 

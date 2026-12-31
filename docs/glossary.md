@@ -46,6 +46,7 @@ A word goes here when someone has mistaken it, or when a rename retires it. The 
 | still | Shell | `stopped`, for a time that never passes. |
 | let go | Chess | `released`, for a piece picked up and put back where it stood. The page still says “let go” to the reader. |
 | placement | Chess | `board`, for what stands where. The `placement` module keeps the word, for what stands where at the start and after a move. |
+| judge | Chess, Chess club | `decider`, for the server that says when a game has ended. The arbiter still judges a move. |
 | in passing | Chess | `enPassant`, for the capture. The page still says “in passing” to the reader. |
 | last move | Shell | `last history step`, for the last push or pop, which a replace leaves as it was. A last move in Chess is the move last played. |
 | modifiers | Parts | `modifier keys`, for Alt, Control and Meta held with another key. A modifier in Practice is BEM's. |
