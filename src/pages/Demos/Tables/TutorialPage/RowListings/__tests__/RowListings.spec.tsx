@@ -108,6 +108,8 @@ describe('the code of the part Move a row', () => {
       ['vanilla/tableBehavior/focusKeeper.ts', `${onGitHub}/pages/Demos/Tables/frame/vanilla/tableBehavior/focusKeeper.ts`],
       ['frame/vanilla/framedRowOrder.ts', `${onGitHub}/pages/Demos/Tables/frame/vanilla/framedRowOrder.ts`],
       ['frame/vanilla/framedRows.ts', `${onGitHub}/pages/Demos/Tables/frame/vanilla/framedRows.ts`],
+      ['Tables/tableFacts/rowsFacts.ts', `${onGitHub}/pages/Demos/Tables/tableFacts/rowsFacts.ts`],
+      ['Tables/tableFacts/rowsFactsMessage.ts', `${onGitHub}/pages/Demos/Tables/tableFacts/rowsFactsMessage.ts`],
       ['Tables/framesPage.ts', `${onGitHub}/pages/Demos/Tables/framesPage.ts`],
       ['Tables/rowOrder/chosenRows.ts', `${onGitHub}/pages/Demos/Tables/rowOrder/chosenRows.ts`],
       ['Tables/rowOrder/rowsMovedMessage.ts', `${onGitHub}/pages/Demos/Tables/rowOrder/rowsMovedMessage.ts`],

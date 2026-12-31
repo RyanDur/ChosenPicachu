@@ -140,6 +140,8 @@ describe('the code of the part Order the rows by a measure', () => {
       ['Tables/ordering/columnSortMessage.ts', `${onGitHub}/pages/Demos/Tables/ordering/columnSortMessage.ts`],
       ['frame/vanilla/framedMenus.ts', `${onGitHub}/pages/Demos/Tables/frame/vanilla/framedMenus.ts`],
       ['frame/vanilla/framedRows.ts', `${onGitHub}/pages/Demos/Tables/frame/vanilla/framedRows.ts`],
+      ['Tables/tableFacts/rowsFacts.ts', `${onGitHub}/pages/Demos/Tables/tableFacts/rowsFacts.ts`],
+      ['Tables/tableFacts/rowsFactsMessage.ts', `${onGitHub}/pages/Demos/Tables/tableFacts/rowsFactsMessage.ts`],
       ['Tables/framesPage.ts', `${onGitHub}/pages/Demos/Tables/framesPage.ts`],
       ['Tables/frame/historyTraversedMessage.ts', `${onGitHub}/pages/Demos/Tables/frame/historyTraversedMessage.ts`],
       ['Tables/ordering/columnSort.ts', `${onGitHub}/pages/Demos/Tables/ordering/columnSort.ts`],

@@ -26,6 +26,8 @@ import sortTraversalPath from '../../keptArrangement/useSortTraversal.ts?path';
 import columnSortMessagePath from '../../ordering/columnSortMessage.ts?path';
 import framedMenusPath from '../../frame/vanilla/framedMenus.ts?path';
 import framedRowsPath from '../../frame/vanilla/framedRows.ts?path';
+import rowsFactsPath from '../../tableFacts/rowsFacts.ts?path';
+import rowsFactsMessagePath from '../../tableFacts/rowsFactsMessage.ts?path';
 import historyTraversedMessagePath from '../../frame/historyTraversedMessage.ts?path';
 import frameMenusPath from '../../frame/vanilla/tableBehavior/sortMenus.ts?path';
 import frameRowsPath from '../../frame/vanilla/tableBehavior/rows.ts?path';
@@ -48,8 +50,9 @@ export const workingCode: Record<World, readonly string[]> = {
     tableBuildPath, keptSortPath, columnSortHookPath, columnSortPath, landedEntryPath, sortTraversalPath,
     draggableColumnPath, reportPath, columnHeaderCssPath, menuCssPath, placementCssPath],
   vanilla: [...sharedCode, frameMenusPath, orderingBootPath, dragSortablePath, frameRowsPath, framedOrderingPath,
-    choicesMessagePath, rowsMovedPath, columnSortMessagePath, framedMenusPath, framedRowsPath, framesPagePath,
-    historyTraversedMessagePath, columnSortPath, tableBuildPath, tableFramePath, frameHearingPath, frameTellingPath,
-    frameMessagesPath, columnSortHookPath, rowOrderHookPath, landedEntryPath, sortTraversalPath, addressedChoicesPath,
-    reportPath, columnHeaderCssPath, menuCssPath, placementCssPath, frameHtmlPath]
+    choicesMessagePath, rowsMovedPath, columnSortMessagePath, framedMenusPath, framedRowsPath, rowsFactsPath,
+    rowsFactsMessagePath, framesPagePath, historyTraversedMessagePath, columnSortPath, tableBuildPath, tableFramePath,
+    frameHearingPath, frameTellingPath, frameMessagesPath, columnSortHookPath, rowOrderHookPath, landedEntryPath,
+    sortTraversalPath, addressedChoicesPath, reportPath, columnHeaderCssPath, menuCssPath, placementCssPath,
+    frameHtmlPath]
 };
