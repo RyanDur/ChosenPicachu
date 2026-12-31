@@ -46,7 +46,8 @@ const friendsAskedBeforeTom = async (asked: readonly {friend: string}[]): Promis
   await newGame.forFriend('tom_vale');
   await newGame.challenges();
   await waitFor(() => expect(asked.map(({friend}) => friend)).toContain('tom_vale'));
-  return asked.map(({friend}) => friend).slice(0, -1);
+  const friends = asked.map(({friend}) => friend);
+  return friends.slice(0, friends.indexOf('tom_vale'));
 };
 
 beforeEach(() => followedPlayers.areAt([
