@@ -11,9 +11,11 @@ type CalendarDays = {
   readonly of: (moment: number, timeZone: string) => CalendarDay;
 };
 
+const writtenDay = /^\d{4}-\d{2}-\d{2}$/;
+
 const isCalendarDay = (text: string): text is CalendarDay => {
   const midnight = new Date(`${text}T00:00:00Z`);
-  return isValid(midnight) && midnight.toISOString().startsWith(`${text}T`);
+  return writtenDay.test(text) && isValid(midnight) && midnight.toISOString().startsWith(`${text}T`);
 };
 
 const of = (moment: number, timeZone: string): CalendarDay => {

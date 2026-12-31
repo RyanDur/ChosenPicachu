@@ -14,6 +14,10 @@ describe('a calendar day', () => {
     expect(calendarDay.read('1984-06-02T05:00:00.000Z').isNothing).toBe(true);
   });
 
+  test('should not be read from a year of more than four digits', () => {
+    expect(calendarDay.read('+010000-01-01').isNothing).toBe(true);
+  });
+
   test('should be read from a year, a month and a date', () => {
     expect(calendarDay.read('1984-06-02').orNull()).toBe('1984-06-02');
   });
