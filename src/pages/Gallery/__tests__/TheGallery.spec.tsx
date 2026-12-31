@@ -591,6 +591,7 @@ describe('The gallery.', () => {
 
     await artGalleryPage.typePageInSettings('2');
 
+    expect(appAddress.search()).not.toHaveTextContent('gallery-page');
     await appAddress.backWhileTyping();
     await waitFor(() => expect(appAddress.path()).toHaveTextContent(new RegExp(`^${Paths.home}$`)));
   });
