@@ -22,10 +22,8 @@
   },
   "dependencies": {
     "@date-fns/tz": "1.5.0",
-    "@react-router/node": "7.18.8",
     "@ryandur/sand": "^10.0.0",
     "date-fns": "4.1.0",
-    "isbot": "5.2.2",
     "random-avatar-generator": "^2.0.0",
     "react": "~19.2.7",
     "react-dom": "~19.2.7",
@@ -77,11 +75,5 @@
     "vitest": "^4.1.12",
     "ws": "^8.23.4",
     "yaml": "2.9.1"
-  },
-  "overrides": {
-    "@react-router/node": {
-      "typescript": "$typescript"
-    },
-    "react-server-dom-webpack": "19.2.7"
   }
 }
