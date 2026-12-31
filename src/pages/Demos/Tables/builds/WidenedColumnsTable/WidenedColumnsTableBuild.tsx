@@ -1,5 +1,5 @@
 import {Explainer} from '@pages/Demos/Explainer';
-import {FC, PropsWithChildren, useEffect, useMemo} from 'react';
+import {FC, PropsWithChildren, useEffect} from 'react';
 import {useControls} from '../../../readerSettings/useControls';
 import {worldBuild} from '../worldBuild';
 import {WidenedColumnsTable} from './WidenedColumnsTable';
@@ -15,9 +15,7 @@ export const WidenedColumnsTableBuild: FC<PropsWithChildren> = ({children}) => {
   const rows = rowOrder.writtenFrom(useRowOrder().order);
   const {written: ordered} = useColumnSort();
   const {written: shares} = useColumnShares();
-  const addressedChoices = useAddressedChoices();
-  const choices = useMemo(() => addressedChoices.map(chose => ({...chose, rows, ordered, shares})),
-    [addressedChoices, rows, ordered, shares]);
+  const choices = useAddressedChoices({rows, ordered, shares});
   useEffect(() => widenedColumnsFrame.prefetch(), []);
   return <>
     {worldBuild.of(useControls().world, {

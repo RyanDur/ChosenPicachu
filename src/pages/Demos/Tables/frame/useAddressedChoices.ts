@@ -5,8 +5,11 @@ import {ReaderChoices} from '../readerChoices';
 import {columnOrder} from '../columnOrder';
 import {useColumnOrder} from '../keptArrangement';
 
-export const useAddressedChoices = (): Maybe<ReaderChoices> => {
+type BuildChoices = Pick<ReaderChoices, 'rows' | 'ordered' | 'shares'>;
+
+export const useAddressedChoices = ({rows, ordered, shares}: BuildChoices = {}): Maybe<ReaderChoices> => {
   const {widths, numbers} = useControls();
   const columns = columnOrder.writtenFrom(useColumnOrder().order);
-  return useMemo(() => some({widths, numbers, columns}), [widths, numbers, columns]);
+  return useMemo(() => some({widths, numbers, columns, rows, ordered, shares}),
+    [widths, numbers, columns, rows, ordered, shares]);
 };
