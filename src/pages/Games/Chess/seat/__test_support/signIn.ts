@@ -201,7 +201,7 @@ const comesBackAfter = (cameFrom: string, {address, browser, page}: Trip, answer
 
 const goesTo = (page: 'Home' | 'Games'): Promise<void> => site.followRail(page);
 
-const signsIn = async (keep = false, time?: PageTime) => {
+const succeeds = async (keep = false, time?: PageTime) => {
   answers();
   const visit = comesBack(await leaves(Paths.games, keep), {code: 'given'}, asItIs, time);
   await player('Ryan_D');
@@ -242,7 +242,7 @@ export const signIn = {
   isOutOfReach, opener, openerIfAny, opens, dialog, keptBox, goesOn, leaves, leftBeforePublish,
   comesBack, comesBackAfter, goesTo, holdsItsAnswer,
   asksToBeKept, asksNotToBeKept, cancels, accessNote,
-  signsIn, accessTaken: playersAccess.taken, keepsAccess, leavesAccessUnanswered,
+  succeeds, accessTaken: playersAccess.taken, keepsAccess, leavesAccessUnanswered,
   keptByAnotherTab: playersAccess.keptByAnotherTab,
   ranOutSinceLastVisit: playersAccess.ranOutSinceLastVisit, signsOutInAnotherTab, isKeptIn,
   opensAccount,
