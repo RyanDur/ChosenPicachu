@@ -5,6 +5,7 @@ import {appAddress} from '@__test_support/appAddress';
 import {chartPageAt, demosPage, demosAt, dials} from '@pages/Demos/__test_support';
 import {standInFeed, tradeHistoryRows, feedFrames} from '@components/market/__test_support';
 import {stillTable} from '../../builds/StillTable/__test_support/stillTable';
+import {liveFrame} from '../../builds/LiveTable/LiveTableBuild/__test_support/liveFrame';
 import {tradePath} from '../../builds/LiveTable/LiveTableBuild/TradePath/__test_support/tradePath';
 import {tickedCell} from '../../__test_support/tickedCell';
 import {tablesTab} from '@pages/Demos/Tables/__test_support';
@@ -62,7 +63,7 @@ describe('the live table on its part', () => {
 
     expect(await stillTable.findFigure(
       'The table · a number the newest trade raised is green, and one it lowered is orange'))
-      .toContainElement(await stillTable.found());
+      .toContainElement(await liveFrame.found());
   });
 
   test('should show the vanilla path of a trade before the table’s window, waiting for the first trade', async () => {
