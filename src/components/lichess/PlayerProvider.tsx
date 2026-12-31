@@ -3,6 +3,7 @@ import {Maybe, not} from '@ryandur/sand';
 import {useHydration} from '@components';
 import {unions} from '@components/unions';
 import type {LichessBrowser} from './lichessBrowser';
+import type {LichessTime} from './lichessTime';
 import {playerSession} from './playerSession';
 import {friendsPermission, type SignInState, type TripFailure} from './signIn';
 import {PlayerActsContext} from './playerActsContext';
@@ -11,6 +12,7 @@ import {LichessPlayer, PlayerContext} from './playerContext';
 type LichessNeeds = {
   readonly browser: LichessBrowser;
   readonly hearsOfStorage: (tell: () => void) => () => void;
+  readonly time: LichessTime;
   readonly lichess: string;
   readonly returnTo: string;
   readonly from: string;
@@ -27,9 +29,9 @@ const settledSignedIn = (signInState: SignInState): Maybe<boolean> => unions.som
 });
 
 export const PlayerProvider: FC<PlayerProviderProps> = ({needs, children}) => {
-  const {browser, lichess, returnTo, from, search} = needs;
+  const {browser, hearsOfStorage, time, lichess, returnTo, from, search} = needs;
   const hydrated = useHydration();
-  const [session] = useState(() => playerSession(browser, needs.hearsOfStorage, {lichess, returnTo}));
+  const [session] = useState(() => playerSession({browser, hearsOfStorage, time, lichess, returnTo}));
   const signInState = useSyncExternalStore(session.subscribe, session.now, session.now);
   const signInEnded = useEffectEvent(() => needs.onSignInEnded());
 

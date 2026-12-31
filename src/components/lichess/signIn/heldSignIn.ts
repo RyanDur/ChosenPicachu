@@ -92,25 +92,30 @@ export type HeldSignIn = {
   readonly signsOutToLeave: () => Result.Async<void, never>;
 };
 
-export const heldSignIn = (
-  browser: LichessBrowser, hearsOfStorage: (tell: () => void) => () => void, lichess: string
-): HeldSignIn => {
-  const read = (): Maybe<KeptSignIn> => keptSignIn.readFrom(browser, Date.now());
+type HeldSignInNeeds = {
+  readonly browser: LichessBrowser;
+  readonly hearsOfStorage: (tell: () => void) => () => void;
+  readonly now: () => number;
+  readonly lichess: string;
+};
+
+export const heldSignIn = ({browser, hearsOfStorage, now, lichess}: HeldSignInNeeds): HeldSignIn => {
+  const read = (): Maybe<KeptSignIn> => keptSignIn.readFrom(browser, now());
   const player = store<Player, SignInChange>({slice: {
     initial: {signInState: signInStateFrom(read(), signedOut)}, reduce: playerAfter
   }});
 
-  const runOutAt = (now: number): Maybe<SignIn> => {
+  const runOutAt = (moment: number): Maybe<SignIn> => {
     const known = unions.someCaseOf(player.state.signInState, {signedIn: ({who}): readonly SignIn[] => [who]})
       .orElse(keptSignIn.signInsIn(browser));
-    return maybe(known.find(signIn => keptSignIn.hasRunOut(signIn, now)));
+    return maybe(known.find(signIn => keptSignIn.hasRunOut(signIn, moment)));
   };
 
   const readsAgain = (): void => {
-    const now = Date.now();
-    const runOut = runOutAt(now);
-    keptSignIn.forgetRunOutIn(browser, now);
-    const signIn = keptSignIn.readFrom(browser, now);
+    const moment = now();
+    const runOut = runOutAt(moment);
+    keptSignIn.forgetRunOutIn(browser, moment);
+    const signIn = keptSignIn.readFrom(browser, moment);
     player.dispatch(runOut.map(({token}): SignInChange => signInChange.ranOut({signIn, token}))
       .orElse(signInChange.keptSignInChecked({signIn})));
   };
@@ -146,7 +151,7 @@ export const heldSignIn = (
     readsAgain,
     refused: token => {
       keptSignIn.forgetTokenIn(browser, token);
-      keptSignIn.forgetRunOutIn(browser, Date.now());
+      keptSignIn.forgetRunOutIn(browser, now());
       player.dispatch(signInChange.ended({signIn: read(), refusedToken: token}));
     },
     learned: known => {

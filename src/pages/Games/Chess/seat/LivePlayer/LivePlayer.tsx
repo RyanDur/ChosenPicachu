@@ -4,12 +4,14 @@ import {maybe} from '@ryandur/sand';
 import {bannerChange, useBannerDispatch} from '@banners';
 import {useEnvironment} from '@environment';
 import {Paths} from '@navigation';
+import {usePageTime} from '@page/pageTime';
 import {storageNews, usePage} from '@page/pageWindow';
 import {PlayerProvider} from '@components/lichess';
 import {failedTrip} from './failedTrip';
 
 export const LivePlayer: FC<PropsWithChildren> = ({children}) => {
   const page = usePage();
+  const time = usePageTime();
   const {lichessDomain} = useEnvironment();
   const returnTo = `${page.origin}${useHref(Paths.games)}`;
   const {pathname, search, hash} = useLocation();
@@ -20,6 +22,7 @@ export const LivePlayer: FC<PropsWithChildren> = ({children}) => {
   return <PlayerProvider needs={{
     browser: page,
     hearsOfStorage: tell => storageNews.heardOn(page, tell),
+    time,
     lichess: lichessDomain,
     returnTo,
     from: `${pathname}${search}${hash}`,
