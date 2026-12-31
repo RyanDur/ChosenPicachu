@@ -3,6 +3,7 @@ import {TestApp} from '@__test_support/TestApp';
 import {render, waitFor} from '@testing-library/react';
 import {site} from '@pages/__test_support';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
+import {movesCard} from '../Chess/ChessGame/MovesCard/__test_support/movesCard';
 import {chessNote} from '../Chess/ChessGame/ChessNote/__test_support/chessNote';
 import {chessSides} from '../Chess/ChessGame/ChessSides/__test_support/chessSides';
 import {chessClub} from '../Chess/ChessClub/__test_support/chessClub';
@@ -45,7 +46,7 @@ describe('Games', () => {
   test('should say White is to move when a game starts', async () => {
     openChessGame();
 
-    expect(await chessGame.turnSaid()).toBe('White to move');
+    expect(await movesCard.turnSaid()).toBe('White to move');
   });
 
   test('should say Black is to move once White has moved', async () => {
@@ -54,7 +55,7 @@ describe('Games', () => {
 
     await chessGame.press('e4');
 
-    expect(await chessGame.turnSaid()).toBe('Black to move');
+    expect(await movesCard.turnSaid()).toBe('Black to move');
   });
 
   test('should mark White as the side to move when a game starts', async () => {

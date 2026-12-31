@@ -3,6 +3,7 @@ import {Paths} from '@navigation';
 import {freshBrowser, Tab} from '@__test_support/freshBrowser';
 import {TestApp} from '@__test_support/TestApp';
 import {chessGame} from '../../../ChessGame/__test_support/chessGame';
+import {movesCard} from '../../../ChessGame/MovesCard/__test_support/movesCard';
 import {chessSides} from '../../../ChessGame/ChessSides/__test_support/chessSides';
 import {chessDashboard} from '../__test_support/chessDashboard';
 import {openWithStorageBlocked} from '../../../__test_support/openWithStorageBlocked';
@@ -161,7 +162,7 @@ describe('the chess dashboard', () => {
     await chessDashboard.continuesFirst();
 
     expect(await chessGame.squareNames()).toContain('e4, white pawn');
-    expect(await chessGame.turnSaid()).toBe('Black to move');
+    expect(await movesCard.turnSaid()).toBe('Black to move');
   });
 
   test('should say a game is not kept here when its link comes from elsewhere', async () => {

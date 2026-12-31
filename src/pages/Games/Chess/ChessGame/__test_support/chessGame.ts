@@ -16,9 +16,6 @@ const gameFound = (): Promise<HTMLElement> =>
 const squareNames = async (): Promise<string[]> =>
   within(await found()).getAllByRole('button').map(square => computeAccessibleName(square));
 
-const turnSaid = async (): Promise<string | null> =>
-  (await screen.findByText(/^(White|Black) to move$/, {selector: 'p'})).textContent;
-
 const isOutsideChat = (status: HTMLElement): boolean =>
   not(maybe(screen.queryByRole('region', {name: 'Chat'})).map(chat => chat.contains(status)).orElse(false));
 
@@ -130,8 +127,8 @@ const tabOut = (): Promise<void> => userEvent.tab();
 const tabBack = (): Promise<void> => userEvent.tab({shift: true});
 
 export const chessGame = {
-  found, gameFound, squareNames, turnSaid, whitePlays, givesMateAsBlack, heard, square, holdsFocus, nameOf,
-  nameWhenFirstShown, saidWhenFirstShown, resultSaid, saidIfAny, noMoreRoomSaidIfAny, bringPawnToLastRow,
-  makeRoomToCastle, bringPositionUpThreeTimes, saidUnderBoard, tabInto, focusesHeard, step, stepToEdge, stepHolding,
-  enter, escape, press, pressInTurn, pressAndSlideOff, tabOut, tabBack
+  found, gameFound, squareNames, whitePlays, givesMateAsBlack, heard, square, holdsFocus, nameOf, nameWhenFirstShown,
+  saidWhenFirstShown, resultSaid, saidIfAny, noMoreRoomSaidIfAny, bringPawnToLastRow, makeRoomToCastle,
+  bringPositionUpThreeTimes, saidUnderBoard, tabInto, focusesHeard, step, stepToEdge, stepHolding, enter, escape,
+  press, pressInTurn, pressAndSlideOff, tabOut, tabBack
 };
