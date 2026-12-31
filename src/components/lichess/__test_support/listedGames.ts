@@ -39,14 +39,19 @@ const hiddenBoard = '8/8/8/8/8/8/8/8';
 
 const player = {user: {name: 'Ryan_D', id: 'ryan_d'}, rating: 1500};
 
-const going = ({
-  id = 'Qw8FX7qv', level = 3, side = 'white', fen = oneMoveFen, speed = 'correspondence', secondsLeft
-}: OngoingGameFields = {}): LichessJson => ({
-  gameId: id, fullId: `${id}eVKJ`, color: side, fen, hasMoved: true, isMyTurn: side === 'black', lastMove: 'e2e4',
-  opponent: {ai: level, id: null, username: `Stockfish level ${level}`},
-  perf: speed, rated: false, rating: 1500, source: 'ai', speed, secondsLeft,
-  status: {id: 20, name: 'started'}, variant: {key: 'standard', name: 'Standard'}
-});
+const usualGoing = {
+  id: 'Qw8FX7qv', level: 3, side: 'white', fen: oneMoveFen, speed: 'correspondence'
+} satisfies OngoingGameFields;
+
+const going = (fields: OngoingGameFields = {}): LichessJson => {
+  const {id, level, side, fen, speed, secondsLeft} = {...usualGoing, ...fields};
+  return {
+    gameId: id, fullId: `${id}eVKJ`, color: side, fen, hasMoved: true, isMyTurn: side === 'black', lastMove: 'e2e4',
+    opponent: {ai: level, id: null, username: `Stockfish level ${level}`},
+    perf: speed, rated: false, rating: 1500, source: 'ai', speed, secondsLeft,
+    status: {id: 20, name: 'started'}, variant: {key: 'standard', name: 'Standard'}
+  };
+};
 
 const goingAgainstPerson = (asked: OngoingGameFields = {}): LichessJson => ({
   ...going({id: 'aPerson1', ...asked}),
@@ -60,15 +65,19 @@ const goingAgainstTitledPerson = (): LichessJson =>
 const goingAgainstSomeoneWithoutAccount = (): LichessJson =>
   ({...goingAgainstPerson(), opponent: {id: null, username: 'Anon.'}});
 
-const finished = ({
-  id = 'iet0Heir', level = 3, side = 'white', status = 'mate', winner = side, lastMoveAt = 1,
-  lastFen = oneMoveFen, moves = 'e4', timed
-}: FinishedGameFields = {}): LichessJson => ({
-  ...timed,
-  id, rated: false, variant: 'standard', speed: 'correspondence', perf: 'correspondence', createdAt: 1, lastMoveAt,
-  status, source: 'ai', winner, moves, lastFen, lastMove: 'e2e4',
-  players: side === 'white' ? {white: player, black: {aiLevel: level}} : {white: {aiLevel: level}, black: player}
-});
+const usualFinished = {
+  id: 'iet0Heir', level: 3, side: 'white', status: 'mate', lastMoveAt: 1, lastFen: oneMoveFen, moves: 'e4'
+} satisfies FinishedGameFields;
+
+const finished = (fields: FinishedGameFields = {}): LichessJson => {
+  const {id, level, side, status, winner = side, lastMoveAt, lastFen, moves, timed} = {...usualFinished, ...fields};
+  return {
+    ...timed,
+    id, rated: false, variant: 'standard', speed: 'correspondence', perf: 'correspondence', createdAt: 1, lastMoveAt,
+    status, source: 'ai', winner, moves, lastFen, lastMove: 'e2e4',
+    players: side === 'white' ? {white: player, black: {aiLevel: level}} : {white: {aiLevel: level}, black: player}
+  };
+};
 
 const finishedAgainstPerson = (source = 'friend'): LichessJson => ({
   ...finished({id: 'aPerson2'}),
