@@ -15,7 +15,7 @@ import {quietMoves} from './quietMoves';
 import {Refusal} from './refusals';
 import {Standing} from './standing';
 
-export type OutsideRuling = {readonly ending?: ToldEnding; readonly judge?: 'server'};
+export type OutsideRuling = {readonly ending?: ToldEnding; readonly decider?: 'server'};
 
 const pickUp = ({placed, turn}: Standing, square: Square): Result<Square, Refusal> =>
   board.pieceOn(placed, square)
@@ -72,7 +72,7 @@ const endingOf = (standing: Standing): Maybe<BoardEnding> => {
 
 const offers = (standing: Standing, move: Move): boolean => judge(standing, move).isSuccess;
 
-const stateOf = (standing: Standing, {ending, judge: decider}: OutsideRuling): GameState => maybe<Ending>(ending)
+const stateOf = (standing: Standing, {ending, decider}: OutsideRuling): GameState => maybe<Ending>(ending)
   .or(() => decider === 'server' ? nothing() : endingOf(standing))
   .map((decided): GameState => ({type: 'ended', ending: decided}))
   .orElse({type: 'inPlay', canClaimDraw: () => positions.timesSeen(standing.moves) >= 3});

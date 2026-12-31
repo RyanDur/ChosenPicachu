@@ -31,13 +31,11 @@ export type StillBoard = {readonly position: Position; readonly ended: Maybe<End
 
 export type GameRecord = Pick<Game, 'moves' | 'ending'>;
 
-type JudgedRecord = GameRecord & Pick<Game, 'judge'>;
-
 const start: Game = {place: 'e2', moves: [], lastHappening: {type: 'started'}};
 
-const comeBackTo = ({moves, ending, judge}: JudgedRecord): Game => {
+const comeBackTo = ({moves, ending, decider}: GameRecord & OutsideRuling): Game => {
   const place = playedMoves.last(moves).map(({to}) => to).orElse(start.place);
-  return {...start, place, moves, ending, judge};
+  return {...start, place, moves, ending, decider};
 };
 
 const isSameMove = (one: Move, other: Move): boolean =>

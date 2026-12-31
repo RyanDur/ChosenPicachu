@@ -142,7 +142,7 @@ describe('an open game on Lichess’s clock', () => {
   test('should wait for Lichess to end the game when the time is gone', () => {
     const open = openGameStore({
       opened: game.comeBackTo({
-        moves: [{from: 'e2', to: 'e4'}, {from: 'e7', to: 'e5'}], judge: 'server'
+        moves: [{from: 'e2', to: 'e4'}, {from: 'e7', to: 'e5'}], decider: 'server'
       }),
       isKept: true,
       now: () => 0,

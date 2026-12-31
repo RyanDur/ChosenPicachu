@@ -40,11 +40,11 @@ describe('how a game stands', () => {
   });
 
   test('should be in play on a board in checkmate until the server that decides has ended the game', () => {
-    expect(arbiter.stateOf(checkmate, {judge: 'server'}).type).toBe('inPlay');
+    expect(arbiter.stateOf(checkmate, {decider: 'server'}).type).toBe('inPlay');
   });
 
   test('should have ended once the server says so', () => {
-    expect(endingOf(start, {judge: 'server', ending: {type: 'calledOff'}})).toEqual({type: 'calledOff'});
+    expect(endingOf(start, {decider: 'server', ending: {type: 'calledOff'}})).toEqual({type: 'calledOff'});
   });
 });
 

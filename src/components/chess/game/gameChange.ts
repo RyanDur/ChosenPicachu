@@ -9,7 +9,8 @@ import {press} from './press';
 
 type Change = Exclude<GameAction, {readonly type: 'pressed' | 'became'}> | PressOutcome;
 
-const broughtTo = ({place, judge}: Game, record: GameRecord): Game => ({...game.comeBackTo({...record, judge}), place});
+const broughtTo = ({place, decider}: Game, record: GameRecord): Game =>
+  ({...game.comeBackTo({...record, decider}), place});
 
 const withNoReason = (played: Game): Game => unions.someCaseOf(played.lastHappening, {
   turnedAway: (): Game => ({...played, lastHappening: {type: 'reasonCleared'}}),
@@ -29,7 +30,7 @@ const changed = reducers.from<Game, Change>({
     place: move.to,
     moves: [...played.moves, move],
     movedHere: move,
-    judge: played.judge,
+    decider: played.decider,
     lastHappening: {type: 'moved'}
   }),
   lastRankReached: (played, {move}): Game => ({...played, place: move.to, promoting: move}),

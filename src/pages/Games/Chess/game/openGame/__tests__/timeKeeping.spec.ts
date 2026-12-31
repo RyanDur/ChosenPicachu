@@ -68,7 +68,7 @@ describe('the time kept with a game on Lichess’s clock', () => {
     const kept = keptRecords();
     const open = openGameStore({
       opened: game.comeBackTo({
-        moves: [{from: 'e2', to: 'e4'}, {from: 'e7', to: 'e5'}], judge: 'server'
+        moves: [{from: 'e2', to: 'e4'}, {from: 'e7', to: 'e5'}], decider: 'server'
       }),
       isKept: true,
       now: () => 0,

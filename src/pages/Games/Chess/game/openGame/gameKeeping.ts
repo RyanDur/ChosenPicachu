@@ -24,7 +24,7 @@ const succeeded = (action: OpenGameAction): boolean => unions.someCaseOf(action,
 }).orElse(false);
 
 const isTimedHere = ({clock, played}: OpenGame): boolean =>
-  has(clock) && played.judge !== 'server' && gameClock.isRunning(played);
+  has(clock) && played.decider !== 'server' && gameClock.isRunning(played);
 
 const worthKeeping = (before: OpenGame, after: OpenGame, action: OpenGameAction): boolean => {
   const settled = openGame.settledMoves(after);

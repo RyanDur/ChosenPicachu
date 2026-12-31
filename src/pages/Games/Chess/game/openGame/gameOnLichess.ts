@@ -32,16 +32,16 @@ const broughtUpTo = (open: OpenGame, record: GameRecord): OpenGame => {
 };
 
 const openedAt = (open: OpenGame, record: GameRecord): OpenGame => {
-  const {place, judge} = open.played;
-  return {...open, played: {...game.comeBackTo({...record, judge}), place}};
+  const {place, decider} = open.played;
+  return {...open, played: {...game.comeBackTo({...record, decider}), place}};
 };
 
-const judgedByLichess = (open: OpenGame): OpenGame => open.played.judge === 'server'
+const decidedByLichess = (open: OpenGame): OpenGame => open.played.decider === 'server'
   ? open
-  : {...open, played: {...open.played, judge: 'server'}};
+  : {...open, played: {...open.played, decider: 'server'}};
 
 const caughtUpWith = (found: OpenGame, record: GameRecord): OpenGame => {
-  const open = judgedByLichess(found);
+  const open = decidedByLichess(found);
   const isFirst = not(open.hasHeardFromLichess) && open.played.lastHappening.type === 'started';
   const changes = not(game.areSameMoves(open.played.moves, record.moves));
   return {...(isFirst && changes ? openedAt(open, record) : broughtUpTo(open, record)), hasHeardFromLichess: true};
