@@ -18,7 +18,7 @@ const entriesIn = ({localStorage}: Browser): readonly Entry[] =>
     .filter(key => key.startsWith(prefix))
     .map(key => {
       const id = key.slice(prefix.length);
-      return {id, game: keptGame.readFrom(id, maybe(localStorage.getItem(key)).orElse(''))};
+      return {id, game: keptGame.fromText(id, maybe(localStorage.getItem(key)).orElse(''))};
     });
 
 const shelved = (entries: readonly Entry[]): Shelf => ({
@@ -37,7 +37,7 @@ const holds = (browser: Browser, id: string): Result<boolean, StorageRefusal> =>
   keptText(browser, id).map(text => not(text.isNothing));
 
 const oneFrom = (browser: Browser, id: string): Result<Maybe<KeptGame>, StorageRefusal> =>
-  keptText(browser, id).map(kept => kept.mBind(text => keptGame.readFrom(id, text)));
+  keptText(browser, id).map(kept => kept.mBind(text => keptGame.fromText(id, text)));
 
 const writeTo = (browser: Browser, game: KeptGame): Result<void, StorageRefusal> =>
   tryCatch(() => browser.localStorage.setItem(keyOf(game.id), keptGame.textOf(game)), storageRefusal.from);
