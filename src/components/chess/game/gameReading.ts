@@ -54,7 +54,7 @@ const offerFor = (standing: GameStanding, move: Move): Offer => {
 };
 
 const piecesMovedHere = (played: Game): readonly Move[] => maybe(played.movedHere)
-  .map(move => placement.everyPieceMoved(playedMoves.placementBeforeLast(played.moves), move))
+  .map(move => placement.everyPieceMoved(playedMoves.boardBeforeLast(played.moves), move))
   .orElse([]);
 
 const asItStood = (played: Game, {upTo, steppedForward}: ReplayPoint): Game => {

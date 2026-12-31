@@ -37,7 +37,7 @@ const ended = happened('ended');
 const resigned = (played: Game): Ended => ended({ending: {type: 'resigned', side: game.turn(played)}});
 const ranOutOfTime = (played: Game): Ended => {
   const side = game.turn(played);
-  const isDrawn = not(material.canGiveCheckmate(playedMoves.placement(played.moves), pieces.otherSide(side)));
+  const isDrawn = not(material.canGiveCheckmate(playedMoves.board(played.moves), pieces.otherSide(side)));
   return ended({ending: {type: 'ranOutOfTime', side, isDrawn}});
 };
 const drawAgreed = (): Ended => ended({ending: {type: 'drawn'}});

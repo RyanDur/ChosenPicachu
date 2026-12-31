@@ -1,5 +1,5 @@
 import {placement} from '../../rules';
-import {placementOf} from '../__test_support/placementOf';
+import {boardOf} from '../__test_support/boardOf';
 import {pressedIn} from '../__test_support/pressedIn';
 import {standingOn} from '../__test_support/standingOn';
 import {game} from '../game';
@@ -95,7 +95,7 @@ describe('a move that is turned away', () => {
   const turnedAway = pressedIn(game.start, 'a1', 'a3');
 
   test('should leave the board as it was', () => {
-    expect(placementOf(turnedAway)).toEqual(placement.starting);
+    expect(boardOf(turnedAway)).toEqual(placement.starting);
   });
 
   test('should keep the piece picked', () => {

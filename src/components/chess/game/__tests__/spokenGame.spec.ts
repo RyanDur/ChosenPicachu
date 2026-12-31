@@ -1,5 +1,5 @@
 import {placement} from '../../rules';
-import {placementOf} from '../__test_support/placementOf';
+import {boardOf} from '../__test_support/boardOf';
 import {pressedIn} from '../__test_support/pressedIn';
 import {game} from '../game';
 import {gameChange} from '../gameChange';
@@ -81,7 +81,7 @@ describe('a press that is turned away', () => {
   });
 
   test('should leave the board as it was', () => {
-    expect(placementOf(turnedAway)).toEqual(placement.starting);
+    expect(boardOf(turnedAway)).toEqual(placement.starting);
   });
 
   test('should keep its reason while the reader moves about', () => {
