@@ -2,8 +2,8 @@ import {waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
 import {environment} from '@transport';
 import {appAddress} from '@__test_support/appAddress';
-import {heldClock} from '@__test_support/heldClock';
 import {followedPlayers, lichessChallenge, lichessGame, lichessSearch} from '@components/lichess/__test_support';
+import {playersTime} from '../Chess/__test_support/playersTime';
 import {typingPauseWaitMilliseconds} from '../Chess/__test_support/typingPauseWaitMilliseconds';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
 import {chessDashboard} from '../Chess/ChessClub/ChessDashboard/__test_support/chessDashboard';
@@ -168,12 +168,8 @@ describe('choosing a game against a friend', () => {
 });
 
 describe('a friend’s name still being typed', () => {
-  beforeEach(() => heldClock.hold());
-
-  afterEach(() => vi.useRealTimers());
-
   test('should stay out of the address until the player stops typing', async () => {
-    await signIn.signsIn(true);
+    await signIn.signsIn(true, playersTime.stepped().time);
 
     await newGame.forFriend('iris_mori');
 
@@ -181,7 +177,7 @@ describe('a friend’s name still being typed', () => {
   });
 
   test('should be in the address as soon as the player leaves the field', async () => {
-    await signIn.signsIn(true);
+    await signIn.signsIn(true, playersTime.stepped().time);
     await newGame.forFriend('iris_mori');
 
     await newGame.leavesFriendField();
@@ -190,14 +186,15 @@ describe('a friend’s name still being typed', () => {
   });
 
   test('should be dropped when the player goes back', async () => {
+    const {time, passes} = playersTime.stepped();
     const {browser, closes} = await signIn.signsIn(true);
     closes();
-    signIn.gamesAfter(Paths.games, `${Paths.games}?games-level=5`, browser);
+    signIn.gamesAfter(Paths.games, `${Paths.games}?games-level=5`, browser, time);
     await newGame.forFriend('iris_mori');
 
     await clockChoice.goesBackWhileTyping();
     await waitFor(() => expect(signIn.address()).toBe(Paths.games));
-    await heldClock.moves(typingPauseWaitMilliseconds);
+    await passes(typingPauseWaitMilliseconds);
 
     expect(signIn.address()).toBe(Paths.games);
   });

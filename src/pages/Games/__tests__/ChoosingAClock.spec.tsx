@@ -1,7 +1,8 @@
 import {waitFor} from '@testing-library/react';
+import {maybe} from '@ryandur/sand';
 import {Paths} from '@navigation';
 import {FreshBrowser} from '@__test_support/freshBrowser';
-import {heldClock} from '@__test_support/heldClock';
+import {playersTime} from '../Chess/__test_support/playersTime';
 import {typingPauseWaitMilliseconds} from '../Chess/__test_support/typingPauseWaitMilliseconds';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
 import {chessDashboard} from '../Chess/ChessClub/ChessDashboard/__test_support/chessDashboard';
@@ -29,6 +30,15 @@ const signedInWith = async (choices: string): Promise<FreshBrowser> => {
   signIn.gamesAt(gamesWith(choices), signIn.asItIs, browser);
   await signIn.player('Ryan_D');
   return browser;
+};
+
+const opensOnSteppedTime = (at: string, {cameFrom}: {readonly cameFrom?: string} = {}) => {
+  const {time, passes} = playersTime.stepped();
+  maybe(cameFrom).either(
+    before => signIn.gamesAfter(before, at, signIn.siteBrowser(), time),
+    () => signIn.gamesAt(at, signIn.asItIs, signIn.siteBrowser(), time)
+  );
+  return {typingPauses: () => passes(typingPauseWaitMilliseconds)};
 };
 
 describe('choosing a clock', () => {
@@ -222,12 +232,8 @@ describe('a time still being typed', () => {
   const tenMinutes = gamesWith('games-clock=whole&games-time=10');
   const thirtyMinutes = gamesWith('games-clock=whole&games-time=30');
 
-  beforeEach(() => heldClock.hold());
-
-  afterEach(() => vi.useRealTimers());
-
   test('should be said on the card before it is in the address', async () => {
-    signIn.gamesAt(tenMinutes);
+    opensOnSteppedTime(tenMinutes);
 
     await clockChoice.startingWith('20');
 
@@ -236,7 +242,7 @@ describe('a time still being typed', () => {
   });
 
   test('should be in the address as soon as the player leaves the field', async () => {
-    signIn.gamesAt(tenMinutes);
+    opensOnSteppedTime(tenMinutes);
     await clockChoice.startingWith('20');
 
     await clockChoice.leavesField();
@@ -245,7 +251,7 @@ describe('a time still being typed', () => {
   });
 
   test('should keep both numbers when one is typed straight after the other', async () => {
-    signIn.gamesAt(tenMinutes);
+    opensOnSteppedTime(tenMinutes);
 
     await clockChoice.startingWith('20');
     await clockChoice.adding('5');
@@ -254,12 +260,12 @@ describe('a time still being typed', () => {
   });
 
   test('should be dropped when the player goes back', async () => {
-    signIn.gamesAfter(thirtyMinutes, tenMinutes, signIn.siteBrowser());
+    const {typingPauses} = opensOnSteppedTime(tenMinutes, {cameFrom: thirtyMinutes});
     await clockChoice.startingWith('20');
 
     await clockChoice.goesBackWhileTyping();
     await signIn.reaches(thirtyMinutes);
-    await heldClock.moves(typingPauseWaitMilliseconds);
+    await typingPauses();
 
     expect(signIn.address()).toBe(thirtyMinutes);
     expect(await clockChoice.opener()).toHaveTextContent('30 minutes each');
@@ -271,12 +277,12 @@ describe('a time emptied one digit at a time', () => {
   const oneMinute = gamesWith('games-time=1');
   const thirtyMinutes = gamesWith('games-time=30');
 
-  const emptiesPausingAtOneMinute = async (): Promise<void> => {
+  const emptiesPausingAtOneMinute = async (typingPauses: () => Promise<void>): Promise<void> => {
     await clockChoice.deletesDigit();
-    await heldClock.moves(typingPauseWaitMilliseconds);
+    await typingPauses();
     await signIn.reaches(oneMinute);
     await clockChoice.deletesDigit();
-    await heldClock.moves(typingPauseWaitMilliseconds);
+    await typingPauses();
   };
 
   const goesBackToThirtyMinutes = async (): Promise<void> => {
@@ -284,12 +290,8 @@ describe('a time emptied one digit at a time', () => {
     await signIn.reaches(thirtyMinutes);
   };
 
-  beforeEach(() => heldClock.hold());
-
-  afterEach(() => vi.useRealTimers());
-
   test('should be the time it was before, once the player leaves the field', async () => {
-    signIn.gamesAt(gamesWith('games-time=120'));
+    opensOnSteppedTime(gamesWith('games-time=120'));
     await clockChoice.deletesDigits(3);
 
     await clockChoice.leavesField();
@@ -298,7 +300,7 @@ describe('a time emptied one digit at a time', () => {
   });
 
   test('should be the time it was before on the card, while the field is still empty', async () => {
-    signIn.gamesAt(tenMinutes);
+    opensOnSteppedTime(tenMinutes);
 
     await clockChoice.deletesDigits(2);
 
@@ -307,17 +309,17 @@ describe('a time emptied one digit at a time', () => {
   });
 
   test('should be the time it was before, when the digit left was already in the address', async () => {
-    signIn.gamesAt(tenMinutes);
+    const {typingPauses} = opensOnSteppedTime(tenMinutes);
 
-    await emptiesPausingAtOneMinute();
+    await emptiesPausingAtOneMinute(typingPauses);
 
     expect(signIn.address()).toBe(tenMinutes);
     expect(await clockChoice.opener()).toHaveAccessibleName('The clock: 10 minutes each. Change it.');
   });
 
   test('should be back in the field once the player leaves it, when the digit left was already in the address', async () => {
-    signIn.gamesAt(tenMinutes);
-    await emptiesPausingAtOneMinute();
+    const {typingPauses} = opensOnSteppedTime(tenMinutes);
+    await emptiesPausingAtOneMinute(typingPauses);
 
     await clockChoice.leavesField();
 
@@ -325,7 +327,7 @@ describe('a time emptied one digit at a time', () => {
   });
 
   test('should be the time typed next, when the player types another', async () => {
-    signIn.gamesAt(tenMinutes);
+    opensOnSteppedTime(tenMinutes);
     await clockChoice.deletesDigits(2);
 
     await clockChoice.typesOn('25');
@@ -336,7 +338,7 @@ describe('a time emptied one digit at a time', () => {
   });
 
   test('should be the time the player set last, when they come back to the field to empty it', async () => {
-    signIn.gamesAt(tenMinutes);
+    opensOnSteppedTime(tenMinutes);
     await clockChoice.startingWith('25');
     await clockChoice.leavesField();
 
@@ -347,21 +349,21 @@ describe('a time emptied one digit at a time', () => {
   });
 
   test('should be the time in the address the player goes back to', async () => {
-    signIn.gamesAfter(thirtyMinutes, tenMinutes, signIn.siteBrowser());
+    const {typingPauses} = opensOnSteppedTime(tenMinutes, {cameFrom: thirtyMinutes});
     await clockChoice.deletesDigits(2);
 
     await goesBackToThirtyMinutes();
-    await heldClock.moves(typingPauseWaitMilliseconds);
+    await typingPauses();
 
     expect(signIn.address()).toBe(thirtyMinutes);
     expect(await clockChoice.opener()).toHaveAccessibleName('The clock: 30 minutes each. Change it.');
   });
 
   test('should be the time gone back to, in the field once the player leaves it', async () => {
-    signIn.gamesAfter(thirtyMinutes, tenMinutes, signIn.siteBrowser());
+    const {typingPauses} = opensOnSteppedTime(tenMinutes, {cameFrom: thirtyMinutes});
     await clockChoice.deletesDigits(2);
     await goesBackToThirtyMinutes();
-    await heldClock.moves(typingPauseWaitMilliseconds);
+    await typingPauses();
 
     await clockChoice.leavesField();
 
@@ -369,7 +371,7 @@ describe('a time emptied one digit at a time', () => {
   });
 
   test('should be the time gone back to, when the player types over that one and empties it too', async () => {
-    signIn.gamesAfter(thirtyMinutes, tenMinutes, signIn.siteBrowser());
+    opensOnSteppedTime(tenMinutes, {cameFrom: thirtyMinutes});
     await clockChoice.deletesDigits(2);
     await goesBackToThirtyMinutes();
 

@@ -1,5 +1,6 @@
 import {render, waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
+import {readerTime} from '@page/pageTime/__test_support';
 import type {Page} from '@page/pageWindow';
 import {appAddress} from '@__test_support/appAddress';
 import {FreshBrowser, freshBrowser} from '@__test_support/freshBrowser';
@@ -36,8 +37,6 @@ const goBackInUnkeptGame = async (): Promise<void> => {
 };
 
 describe('keeping a chess game', () => {
-  afterEach(() => vi.useRealTimers());
-
   test('should keep a game from its first move', async () => {
     const page = freshBrowser().tab();
     openChessGame(page);
@@ -121,12 +120,12 @@ describe('keeping a chess game', () => {
 
   test('should keep a finished game when the players play again', async () => {
     const page = freshBrowser().tab();
-    vi.setSystemTime(new Date('2026-12-19T12:00:00.000Z'));
-    openChessGame(page);
+    const {time, movesTo} = readerTime.heldIn('UTC', '2026-12-19T12:00:00Z');
+    openChessGame(page, time);
     await chessGame.whitePlays();
     await chessGame.chooseFromMenu('Black resigns');
 
-    vi.setSystemTime(new Date('2026-12-19T12:01:00.000Z'));
+    movesTo('2026-12-19T12:01:00Z');
     await chessGame.followFromMenu('Play again');
     await chessGame.whitePlays();
 
