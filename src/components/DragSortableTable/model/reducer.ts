@@ -86,10 +86,7 @@ const rowWalked = (state: TableState, walk: RowWalk): TableState => {
 const motion = reducers.fromSome<TableState, TableAction>({
   dropped: (state, {carry, from, landing}): TableState =>
     traces.unsettle(landed(state, carry, landing), carry, from),
-  unsettled: (state, {carry, from}): TableState => traces.unsettle(state, carry, from),
   settled: (state, {carry}): TableState => traces.settle(state, carry),
-  shovedColumns: (state, {names, shove}): TableState => traces.shoveColumns(state, names, shove),
-  shovedRows: (state, {keys, shove}): TableState => traces.shoveRows(state, keys, shove),
   columnMovedBeside: (state, crossing): TableState => columnBeside(state, crossing),
   columnWalkedTo: (state, walk): TableState => columnWalked(state, walk),
   rowMovedBeside: (state, crossing): TableState => rowBeside(state, crossing),

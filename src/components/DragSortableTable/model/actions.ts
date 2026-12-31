@@ -8,7 +8,6 @@ import {PointerPosition} from './travel';
 import {PixelSizes} from './survey';
 import {Grab} from './pointerLift';
 import {Landing} from './report';
-import {ColumnShove, RowShove} from './traces';
 
 export type TableAction =
   | {readonly type: 'measured'; readonly widths: ColumnWidths; readonly floors: ColumnWidths}
@@ -26,10 +25,7 @@ export type TableAction =
   | {readonly type: 'handleLeft'; readonly column: string}
   | {readonly type: 'handleReleased'; readonly column: string; readonly pointerId: number}
   | {readonly type: 'dropped'; readonly carry: Carry; readonly from: CellOffset; readonly landing: Landing}
-  | {readonly type: 'unsettled'; readonly carry: Carry; readonly from: CellOffset}
   | {readonly type: 'settled'; readonly carry: Carry}
-  | {readonly type: 'shovedColumns'; readonly names: readonly string[]; readonly shove: ColumnShove}
-  | {readonly type: 'shovedRows'; readonly keys: readonly string[]; readonly shove: RowShove}
   | {readonly type: 'columnMovedBeside'; readonly name: string; readonly neighbor: string; readonly widths: PixelSizes; readonly order: readonly string[]}
   | {readonly type: 'columnWalkedTo'; readonly name: string; readonly to: number; readonly widths: PixelSizes; readonly order: readonly string[]}
   | {readonly type: 'rowMovedBeside'; readonly row: string; readonly label: string; readonly neighbor: string; readonly heights: PixelSizes; readonly standing: readonly string[]}
@@ -56,10 +52,7 @@ const actionTypes: Record<Action['type'], true> = {
   handleLeft: true,
   handleReleased: true,
   dropped: true,
-  unsettled: true,
   settled: true,
-  shovedColumns: true,
-  shovedRows: true,
   columnMovedBeside: true,
   columnWalkedTo: true,
   rowMovedBeside: true,
@@ -86,10 +79,7 @@ const arrowLifted = action('arrowLifted');
 const handleLeft = action('handleLeft');
 const handleReleased = action('handleReleased');
 const dropped = action('dropped');
-const unsettled = action('unsettled');
 const settled = action('settled');
-const shovedColumns = action('shovedColumns');
-const shovedRows = action('shovedRows');
 const columnMovedBeside = action('columnMovedBeside');
 const columnWalkedTo = action('columnWalkedTo');
 const rowMovedBeside = action('rowMovedBeside');
@@ -113,10 +103,7 @@ export const tableActions = {
   handleLeft,
   handleReleased,
   dropped,
-  unsettled,
   settled,
-  shovedColumns,
-  shovedRows,
   columnMovedBeside,
   columnWalkedTo,
   rowMovedBeside,
