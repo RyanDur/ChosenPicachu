@@ -4,7 +4,7 @@ import {game, gameChange} from '@components/chess/game';
 import {DrawRequest, draws} from '../../draws';
 import {openGameStore} from '../openGameStore';
 import {openGameChange} from '../openGameChange';
-import {playerChoice} from '../playerChoice';
+import {playerAction} from '../playerAction';
 
 describe('a draw the player offers on Lichess', () => {
   const moves = [{from: 'e2', to: 'e4'}, {from: 'e7', to: 'e5'}] as const;
@@ -24,7 +24,7 @@ describe('a draw the player offers on Lichess', () => {
       }
     });
     open.dispatch(openGameChange.followed({record: {moves}}));
-    open.dispatch(playerChoice.drawAsked({asked: 'offering'}));
+    open.dispatch(playerAction.drawAsked({asked: 'offering'}));
     return {open, sent: () => sent.state};
   };
 
@@ -59,7 +59,7 @@ describe('a decline Lichess did not answer', () => {
       plays: () => asyncSuccess(undefined)
     });
     open.dispatch(openGameChange.followed({record: {moves: [kingsPawn]}, offered}));
-    open.dispatch(playerChoice.drawAsked({asked: 'declining'}));
+    open.dispatch(playerAction.drawAsked({asked: 'declining'}));
     open.dispatch(openGameChange.drawNotTaken({asked: 'declining', why: 'silent'}));
     return open;
   };
@@ -92,7 +92,7 @@ describe('a decline Lichess did not answer', () => {
 
   test('should not be said beside their next offer when a move is taken back', () => {
     const open = declinedInSilence();
-    open.dispatch(playerChoice.drawAsked({asked: 'declining'}));
+    open.dispatch(playerAction.drawAsked({asked: 'declining'}));
     open.dispatch(openGameChange.drawTaken({asked: 'declining'}));
     open.dispatch(openGameChange.followed({record: {moves: [kingsPawn, knight]}}));
     open.dispatch(openGameChange.followed({record: {moves: [kingsPawn, knight]}, offered}));
@@ -105,7 +105,7 @@ describe('a decline Lichess did not answer', () => {
 
   test('should still be said when Lichess sends the offer once more after taking the decline', () => {
     const open = declinedInSilence();
-    open.dispatch(playerChoice.drawAsked({asked: 'declining'}));
+    open.dispatch(playerAction.drawAsked({asked: 'declining'}));
     open.dispatch(openGameChange.drawTaken({asked: 'declining'}));
 
     open.dispatch(openGameChange.followed({record: {moves: [kingsPawn]}, offered}));

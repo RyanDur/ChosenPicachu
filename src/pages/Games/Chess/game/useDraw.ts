@@ -3,7 +3,7 @@ import {gameKind} from '../gameKind';
 import {gameWords} from '../gameWords';
 import {draws} from './draws';
 import {useGameReading} from './gameReading';
-import {playerChoice, useOpenGame} from './openGame';
+import {playerAction, useOpenGame} from './openGame';
 
 type Draw = {
   readonly isOffered: boolean;
@@ -22,8 +22,8 @@ export const useDraw = (): Draw => {
     isOffered: goesOn && draws.isOffered(open.draws, moves),
     mayOffer: gameKind.isAgainstPerson(kind) && hasHeardFromLichess && goesOn && draws.mayOffer(open.draws, moves),
     said: draws.said(open.draws, moves, gameWords.opponentNamed(kind)),
-    offers: () => dispatch(playerChoice.drawAsked({asked: 'offering'})),
-    accepts: () => dispatch(playerChoice.drawAsked({asked: 'accepting'})),
-    declines: () => dispatch(playerChoice.drawAsked({asked: 'declining'}))
+    offers: () => dispatch(playerAction.drawAsked({asked: 'offering'})),
+    accepts: () => dispatch(playerAction.drawAsked({asked: 'accepting'})),
+    declines: () => dispatch(playerAction.drawAsked({asked: 'declining'}))
   };
 };

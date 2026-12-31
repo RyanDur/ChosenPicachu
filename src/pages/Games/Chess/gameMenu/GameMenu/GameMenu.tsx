@@ -8,7 +8,7 @@ import {pieces} from '@components/chess/pieces';
 import {usePlayer} from '@components/lichess';
 import {useDraw} from '../../game';
 import {useGameReading} from '../../game/gameReading';
-import {playerChoice, useOpenGame} from '../../game/openGame';
+import {playerAction, useOpenGame} from '../../game/openGame';
 import {chessPlaces, useMovesCard} from '../../chessAddress';
 import {gameMenuCloseProps} from './gameMenuCloseProps';
 import {gameMenuId} from './gameMenuId';
@@ -40,7 +40,7 @@ export const GameMenu: FC = () => {
     agreesDraw: (): void => dispatch(gameChange.drawAgreed()),
     resigns: (): void => dispatch(gameChange.resigned(played)),
     offersDraw: (): void => draw.offers(),
-    resignsOnline: (): void => dispatch(playerChoice.resignationChosen()),
+    resignsOnline: (): void => dispatch(playerAction.resignationChosen()),
     playsAgain
   });
   const runsChoice = ({newState}: ToggleEvent<HTMLMenuElement>): void => {

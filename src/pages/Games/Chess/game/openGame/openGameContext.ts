@@ -2,9 +2,9 @@ import {createContext, Dispatch} from 'react';
 import {GameAction} from '@components/chess/game';
 import {GameKind} from '../../gameKind';
 import {OpenGame, openGame} from './openGame';
-import {PlayerChoice} from './playerChoice';
+import {PlayerAction} from './playerAction';
 
-type PageAction = PlayerChoice | Extract<
+type PageAction = PlayerAction | Extract<
   GameAction,
   {readonly type: 'placeMoved' | 'pressed' | 'became' | 'released' | 'ended' | 'explained' | 'slid'}
 >;

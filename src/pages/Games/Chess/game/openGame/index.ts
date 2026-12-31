@@ -1,5 +1,5 @@
 export {OpenGameProvider} from './OpenGameProvider';
-export {playerChoice} from './playerChoice';
+export {playerAction} from './playerAction';
 export {useHasClockStarted} from './useHasClockStarted';
 export {useKeepFailureWords} from './useKeepFailureWords';
 export {useMillisecondsLeft} from './useMillisecondsLeft';
