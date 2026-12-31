@@ -5,20 +5,23 @@ import {canStart} from './canStart';
 import {endOf} from './endOf';
 import {opened} from './opened';
 
-const codeEndBefore = ({text, lineComments}: ScanProgress, at: number): number => {
+const codeEndBefore = ({text, lineCommentStartsByEnd}: ScanProgress, at: number): number => {
   const endBefore = (place: number): number => {
     const trimmed = text.slice(0, place).trimEnd().length;
     const walkedBack = Array.from({length: place - trimmed + 1}, (_, back) => place - back);
-    return maybe(walkedBack.find(end => lineComments.has(end))).mBind(end => maybe(lineComments.get(end)))
+    return maybe(walkedBack.find(end => lineCommentStartsByEnd.has(end)))
+      .mBind(end => maybe(lineCommentStartsByEnd.get(end)))
       .either(endBefore, () => trimmed);
   };
   return endBefore(at);
 };
 
 const pastLineComment = (scanning: ScanProgress): ScanProgress => {
-  const {text, at, lineComments} = scanning;
+  const {text, at, lineCommentStartsByEnd} = scanning;
   const end = endOf.line(text, at);
-  return scanProgress.recorded({...scanning, lineComments: new Map([...lineComments, [end, at]])}, at, end, 'comment');
+  return scanProgress.recorded({
+    ...scanning, lineCommentStartsByEnd: new Map([...lineCommentStartsByEnd, [end, at]])
+  }, at, end, 'comment');
 };
 
 const pastComment = (scanning: ScanProgress): Maybe<ScanProgress> => {
