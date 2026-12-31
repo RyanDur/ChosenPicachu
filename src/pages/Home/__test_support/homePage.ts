@@ -22,9 +22,9 @@ export const homePage = {
   letteringHeard: (words: string[]): string[] =>
     words.filter(word => not(isInaccessible(within(drawing()).getByText(word)))),
   arrived: (): Promise<HTMLElement> => screen.findByRole('heading', {level: 1, name: 'The three languages'}),
-  pageLinks: (): (string | null)[][] => articleLinkElements()
+  links: (): (string | null)[][] => articleLinkElements()
     .map(link => [link.textContent, link.getAttribute('href')]),
-  followPageLink: (name: string): Promise<void> => {
+  follow: (name: string): Promise<void> => {
     const named = articleLinkElements().filter(link => link.textContent === name);
     if (named.length !== 1) throw new Error(`${named.length} links on the page named ${name}, not one`);
     return userEvent.click(named[0]);
