@@ -1,7 +1,7 @@
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {is, maybe} from '@ryandur/sand';
-import {roleText} from '@__test_support/roleText';
+import {onlyOne} from '@__test_support/onlyOne';
 
 const holdsList = (alert: HTMLElement): boolean => is(within(alert).queryAllByRole('list', {hidden: true}).length);
 
@@ -18,7 +18,7 @@ export const banners = {
   raise: async (trouble = screen.getByRole('button', {name: 'trouble'})): Promise<void> => userEvent.click(trouble),
   raisers: (): HTMLElement[] => screen.getAllByRole('button', {name: 'trouble'}),
   saying,
-  says: (message: string): Promise<HTMLElement> => roleText.one(`banners say ${message}`, () => saying(message)),
+  says: (message: string): Promise<HTMLElement> => onlyOne.found(`banners say ${message}`, () => saying(message)),
   saysIfAny,
   panel
 };
