@@ -1,5 +1,5 @@
 import {FC} from 'react';
-import {asyncTryCatch, maybe} from '@ryandur/sand';
+import {asyncTryCatch, maybe, not} from '@ryandur/sand';
 import {usePage} from '@page/pageWindow';
 import {DemoButton} from '@pages/Demos/DemoButton';
 import {DeskCopy, deskCopy, useDeskCopy} from './deskCopy';
@@ -12,7 +12,7 @@ const outcomesSaid: Record<DeskCopy['outcome'], string> =
 
 export const DeskLinkCopyButton: FC = () => {
   const {clipboard} = usePage().navigator;
-  const deskLink = useDeskLink().whole;
+  const deskLink = useDeskLink();
   const [{outcome, press}, dispatch] = useDeskCopy();
   const copies = (link: string): void => {
     const pressed = press + 1;
@@ -27,8 +27,8 @@ export const DeskLinkCopyButton: FC = () => {
   };
   return <>
     <DemoButton type="button" className="button primary reachable"
-      disabled={deskLink.isNothing}
-      onClick={() => deskLink.map(copies)}>{offer}</DemoButton>
+      disabled={not(deskLink.isWhole())}
+      onClick={() => deskLink.whenWhole(copies)}>{offer}</DemoButton>
     <output>{outcomesSaid[outcome]}</output>
   </>;
 };
