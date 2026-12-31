@@ -12,6 +12,7 @@ import {chessDashboard} from '../Chess/ChessClub/ChessDashboard/__test_support/c
 import {newGame} from '../Chess/newGame/NewGame/__test_support/newGame';
 import {playersTime} from '../Chess/__test_support/playersTime';
 import {signIn} from '../Chess/seat/__test_support/signIn';
+import {playerSeat} from '../Chess/seat/PlayerSeat/__test_support/playerSeat';
 
 const {millisecondsInSecond} = timeLengths;
 
@@ -56,7 +57,7 @@ describe('signing in with Lichess', () => {
 
     signIn.comesBack(await signIn.leaves(Paths.games), {code: 'given'});
 
-    expect(await signIn.says('Signing in…')).toBeVisible();
+    expect(await playerSeat.announces('Signing in…')).toBeVisible();
   });
 
   test('should come back to the game the player left, with nothing of Lichess’s in the address', async () => {
@@ -558,7 +559,7 @@ describe('leaving the Games page before Lichess has answered', () => {
   const backBeforeAnswer = async () => {
     const {lets} = lichessSignIn.holdsItsAnswer();
     signIn.comesBack(await signIn.leaves(Paths.games), {code: 'given'});
-    await signIn.says('Signing in…');
+    await playerSeat.announces('Signing in…');
     await signIn.goesTo('Home');
     await signIn.goesTo('Games');
     await signIn.opener();
