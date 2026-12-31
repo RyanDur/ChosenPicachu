@@ -29,8 +29,6 @@
     --chat-share: minmax(66svh, auto);
 
     &:not(:has(> .game-chat)) { --moves-share: minmax(0, 1fr); }
-
-    .moves-card { overflow-y: auto; }
   }
 }
 
@@ -54,14 +52,7 @@
 
   .game-details { grid-column: moves; }
 
-  .chess-board { inline-size: 100%; }
-
   .chess-sides { grid-row: 1; }
-
-  > .card-stand-in {
-    display: grid;
-    gap: var(--base);
-  }
 
   .moves-card-away & :is(.game-details, .game-stepper) { visibility: hidden; }
 
@@ -159,8 +150,6 @@
       [board-start] minmax(var(--narrowest-board), var(--board-room)) [board-end moves-start]
       var(--moves-room) [moves-end]
       minmax(var(--words-room), var(--flank));
-
-    .chess-note:empty { display: none; }
 
     .game-details {
       contain: size;

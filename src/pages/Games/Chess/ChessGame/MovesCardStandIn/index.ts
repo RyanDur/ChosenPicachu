@@ -1,0 +1,1 @@
+export {MovesCardStandIn} from './MovesCardStandIn';

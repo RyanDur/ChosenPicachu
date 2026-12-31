@@ -22,6 +22,7 @@
   position: relative;
   isolation: isolate;
   anchor-name: --chess-board;
+  inline-size: 100%;
   min-inline-size: 0;
   display: grid;
   grid-template: repeat(8, var(--whole-pixel-square)) / repeat(8, var(--whole-pixel-square));
