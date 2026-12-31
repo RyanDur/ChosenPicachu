@@ -117,10 +117,21 @@ const ruleLocation = ((): Drawing<'wide' | 'stacked'> => {
   };
   const stackedComponent = component(6, 450, true);
   const stacked: Box[] = [...styles.boxes, ...stackedComponent.boxes];
-  const betweenTheColumns: Point = {x: 150, y: 474};
+  const besideTheStyles = 226;
+  const betweenTheBoxes = 444;
+  const betweenTheColumns = 150;
+  const surfaceEdge = rightMiddle(styles.surface);
+  const sortMenuEdge = rightMiddle(stackedComponent.sortMenu);
   const stackedArrow: Arrow = {
-    points: [rightMiddle(styles.surface), betweenTheColumns, rightMiddle(stackedComponent.sortMenu)],
-    word: {x: 168, y: 439}
+    points: [
+      surfaceEdge,
+      {x: besideTheStyles, y: surfaceEdge.y},
+      {x: besideTheStyles, y: betweenTheBoxes},
+      {x: betweenTheColumns, y: betweenTheBoxes},
+      {x: betweenTheColumns, y: sortMenuEdge.y},
+      sortMenuEdge
+    ],
+    word: {x: 232, y: 340}
   };
 
   const drawnBox = (box: Box): string =>
