@@ -1,5 +1,5 @@
 import {describe, expect, it} from 'vitest';
-import {prose} from '../lint/prose.mjs';
+import {prose} from '../lint/prose/index.mjs';
 
 describe('the prose rule\'s patterns', () => {
   describe('spaceClosedAtLineEnd', () => {

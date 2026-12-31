@@ -9,7 +9,7 @@ const {wrap} = require('./scripts/lint/wrap.mjs');
 const {page} = require('./scripts/lint/page.mjs');
 const {modules} = require('./scripts/lint/modules.mjs');
 const {components} = require('./scripts/lint/components.mjs');
-const {prose} = require('./scripts/lint/prose.mjs');
+const {prose} = require('./scripts/lint/prose/index.mjs');
 const {elements} = require('./scripts/lint/elements.mjs');
 const {tests} = require('./scripts/lint/tests.mjs');
 const {unions} = require('./scripts/lint/unions.mjs');
@@ -374,7 +374,7 @@ module.exports = [
   },
   {
     files: ['**/*.{js,mjs,cjs,ts,tsx}'],
-    ignores: ['**/*.d.ts', 'scripts/lint/prose.mjs'],
+    ignores: ['**/*.d.ts', 'scripts/lint/prose/americanSpelling.mjs'],
     plugins: {prose},
     rules: {'prose/american-spelling': 'error'}
   },

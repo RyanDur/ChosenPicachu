@@ -1,6 +1,6 @@
 import {RuleTester} from 'eslint';
 import parser from '@babel/eslint-parser';
-import {prose} from '../lint/prose.mjs';
+import {prose} from '../lint/prose/index.mjs';
 
 const tester = new RuleTester({languageOptions: {
   parser,
