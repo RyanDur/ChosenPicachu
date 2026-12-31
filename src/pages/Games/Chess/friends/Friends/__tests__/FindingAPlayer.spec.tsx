@@ -6,6 +6,7 @@ import {FreshBrowser} from '@__test_support/freshBrowser';
 import {heldClock} from '@__test_support/heldClock';
 import {followedPlayers, lichessSearch, listedGames} from '@components/lichess/__test_support';
 import {typingPauseWaitMilliseconds} from '../../../__test_support/typingPauseWaitMilliseconds';
+import {newGame} from '../../../newGame/NewGame/__test_support/newGame';
 import {friends} from '../__test_support/friends';
 import {signIn} from '../../../seat/__test_support/signIn';
 
@@ -112,7 +113,7 @@ describe('searching the players someone follows', () => {
   test('should not ask Lichess for the search in the address while the player is on the Games tab', async () => {
     const asked = lichessSearch.finds({iris_moreau: 1552});
     opensAs(all, `${Paths.games}?games-friends-search=iris`);
-    await friends.current();
+    await waitFor(async () => expect(await newGame.suggested()).toContain('marco_egret'));
 
     await friends.opens('Friends');
 
