@@ -3,6 +3,7 @@ import {Paths} from '@navigation';
 import {environment} from '@transport';
 import {sentChallenges} from '@components/lichess/__test_support';
 import {waitingChallengeList} from '../WaitingChallengeList/__test_support/waitingChallengeList';
+import {waitingChallenge} from '../WaitingChallengeList/WaitingChallenge/__test_support/waitingChallenge';
 import {chessDashboard} from '../../ChessClub/ChessDashboard/__test_support/chessDashboard';
 import {signIn} from '../../seat/__test_support/signIn';
 
@@ -23,7 +24,7 @@ const isChallenged = async (line = sentChallenges.waiting()) => {
 
 const declines = async () => {
   const challenged = await isChallenged();
-  await waitingChallengeList.presses('Decline');
+  await waitingChallenge.presses('Decline');
   await challenged.declining.sentInAll(1);
   return challenged;
 };
@@ -60,8 +61,8 @@ describe('declining a challenge', () => {
   test('should hold both answers while Lichess answers', async () => {
     await declines();
 
-    expect(await waitingChallengeList.button('Accept')).toHaveAttribute('aria-disabled', 'true');
-    expect(await waitingChallengeList.button('Decline')).toHaveAttribute('aria-disabled', 'true');
+    expect(await waitingChallenge.button('Accept')).toHaveAttribute('aria-disabled', 'true');
+    expect(await waitingChallenge.button('Decline')).toHaveAttribute('aria-disabled', 'true');
   });
 
   test('should stay on the dashboard when the game starts somewhere else meanwhile', async () => {
@@ -77,8 +78,8 @@ describe('declining a challenge', () => {
 
     await declining.goesSilent();
 
-    expect(await waitingChallengeList.announces('Lichess did not answer. Try again.')).toBeVisible();
-    expect(await waitingChallengeList.button('Decline')).not.toHaveAttribute('aria-disabled', 'true');
+    expect(await waitingChallenge.announces('Lichess did not answer. Try again.')).toBeVisible();
+    expect(await waitingChallenge.button('Decline')).not.toHaveAttribute('aria-disabled', 'true');
   });
 
   test('should say the challenge is gone when Lichess no longer has it', async () => {
@@ -92,7 +93,7 @@ describe('declining a challenge', () => {
 
   test('should name a player without an account as another player', async () => {
     const {declining} = await isChallenged(sentChallenges.anonymous());
-    await waitingChallengeList.presses('Decline', 'Another player');
+    await waitingChallenge.presses('Decline', 'Another player');
 
     await declining.takes();
 
@@ -101,7 +102,7 @@ describe('declining a challenge', () => {
 
   test('should be offered for a game this site can’t play', async () => {
     const {declining} = await isChallenged(sentChallenges.waiting({speed: 'bullet'}));
-    await waitingChallengeList.presses('Decline');
+    await waitingChallenge.presses('Decline');
 
     await declining.takes();
 
@@ -119,11 +120,11 @@ describe('an answer from Lichess for a player who has left', () => {
     const stream = await streams.opens(2);
     stream.sends(sentChallenges.waiting({id: 'bbbbbbbb', from: 'iris_mori', to: 'Grace'}));
     stream.sends(sentChallenges.waiting({id: 'cccccccc', from: 'tom_vale', to: 'Grace'}));
-    await waitingChallengeList.card('tom_vale');
+    await waitingChallenge.found('tom_vale');
 
     await declining.takes();
 
-    await waitingChallengeList.presses('Decline', 'iris_mori');
+    await waitingChallenge.presses('Decline', 'iris_mori');
     await declining.sentInAll(2);
     await declining.takes();
     expect(await waitingChallengeList.announces('You declined iris_mori’s challenge.')).toBeVisible();
@@ -134,7 +135,7 @@ describe('an answer from Lichess for a player who has left', () => {
 describe('declining a challenge with a reason', () => {
   const declinesSaying = async (reason: string) => {
     const challenged = await isChallenged();
-    await waitingChallengeList.declinesSaying(reason);
+    await waitingChallenge.declinesSaying(reason);
     await challenged.declining.sentInAll(1);
     return challenged.declining;
   };
@@ -172,7 +173,7 @@ describe('declining a challenge with a reason', () => {
   test('should be held while Lichess answers', async () => {
     await declines();
 
-    expect(await waitingChallengeList.button('Decline with a reason')).toHaveAttribute('aria-disabled', 'true');
+    expect(await waitingChallenge.button('Decline with a reason')).toHaveAttribute('aria-disabled', 'true');
   });
 });
 
@@ -180,53 +181,53 @@ describe('the focus after declining', () => {
   test('should go to Decline on the next challenge when that game can’t be played here', async () => {
     const {stream, declining} = await declines();
     stream.sends(sentChallenges.waiting({id: 'bbbbbbbb', from: 'iris_mori', speed: 'bullet'}));
-    await waitingChallengeList.card('iris_mori');
+    await waitingChallenge.found('iris_mori');
 
     await declining.takes();
 
-    await waitFor(async () => expect(await waitingChallengeList.button('Decline', 'iris_mori')).toHaveFocus());
+    await waitFor(async () => expect(await waitingChallenge.button('Decline', 'iris_mori')).toHaveFocus());
   });
 
   const threeWait = async () => {
     const challenged = await isChallenged();
     challenged.stream.sends(sentChallenges.waiting({id: 'bbbbbbbb', from: 'iris_mori'}));
     challenged.stream.sends(sentChallenges.waiting({id: 'cccccccc', from: 'tom_vale'}));
-    await waitingChallengeList.card('tom_vale');
+    await waitingChallenge.found('tom_vale');
     return challenged;
   };
 
   test('should go on to the third challenge from the second', async () => {
     const {declining} = await threeWait();
-    await waitingChallengeList.presses('Decline', 'iris_mori');
+    await waitingChallenge.presses('Decline', 'iris_mori');
     await declining.sentInAll(1);
 
     await declining.takes();
 
-    await waitFor(async () => expect(await waitingChallengeList.button('Accept', 'tom_vale')).toHaveFocus());
+    await waitFor(async () => expect(await waitingChallenge.button('Accept', 'tom_vale')).toHaveFocus());
   });
 
   test('should go back to the second challenge from the third', async () => {
     const {declining} = await threeWait();
-    await waitingChallengeList.presses('Decline', 'tom_vale');
+    await waitingChallenge.presses('Decline', 'tom_vale');
     await declining.sentInAll(1);
 
     await declining.takes();
 
-    await waitFor(async () => expect(await waitingChallengeList.button('Accept', 'iris_mori')).toHaveFocus());
+    await waitFor(async () => expect(await waitingChallenge.button('Accept', 'iris_mori')).toHaveFocus());
   });
 
   test('should go on to the next challenge after an earlier one is canceled', async () => {
     const {stream, declining} = await threeWait();
     stream.sends(sentChallenges.waiting({id: 'dddddddd', from: 'ana_lima'}));
-    await waitingChallengeList.card('ana_lima');
-    await waitingChallengeList.presses('Decline', 'iris_mori');
+    await waitingChallenge.found('ana_lima');
+    await waitingChallenge.presses('Decline', 'iris_mori');
     await declining.sentInAll(1);
     stream.sends(sentChallenges.canceled());
     await waitFor(async () => expect(await waitingChallengeList.names()).toHaveLength(3));
 
     await declining.takes();
 
-    await waitFor(async () => expect(await waitingChallengeList.button('Accept', 'tom_vale')).toHaveFocus());
+    await waitFor(async () => expect(await waitingChallenge.button('Accept', 'tom_vale')).toHaveFocus());
   });
 
   test('should go to the Play heading when there is no other', async () => {

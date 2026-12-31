@@ -4,6 +4,7 @@ import {timeLengths} from '@components/dates';
 import {environment} from '@transport';
 import {playersAccess, sentChallenges} from '@components/lichess/__test_support';
 import {waitingChallengeList} from '../WaitingChallengeList/__test_support/waitingChallengeList';
+import {waitingChallenge} from '../WaitingChallengeList/WaitingChallenge/__test_support/waitingChallenge';
 import {playersTime} from '../../__test_support/playersTime';
 import {signIn} from '../../seat/__test_support/signIn';
 
@@ -38,9 +39,9 @@ describe('a challenge waiting for the player', () => {
 
     stream.sends(sentChallenges.waiting());
 
-    expect(await waitingChallengeList.tags('marco_egret'))
+    expect(await waitingChallenge.tags('marco_egret'))
       .toEqual(['online', 'you play black', '10 minutes each, plus 5 seconds a move']);
-    expect(await waitingChallengeList.board()).toBe('A board set up for a new game, with your color at the bottom');
+    expect(await waitingChallenge.board()).toBe('A board set up for a new game, with your color at the bottom');
   });
 
   test('should be counted on the Games tab', async () => {
@@ -66,7 +67,7 @@ describe('a challenge waiting for the player', () => {
 
     stream.sends(sentChallenges.waiting({isRated: true}));
 
-    expect(await waitingChallengeList.tags()).toContain('rated');
+    expect(await waitingChallenge.tags()).toContain('rated');
   });
 
   test('should not give away the color Lichess drew', async () => {
@@ -74,8 +75,8 @@ describe('a challenge waiting for the player', () => {
 
     stream.sends(sentChallenges.waiting({isDrawn: true}));
 
-    expect(await waitingChallengeList.tags()).toContain('you play either');
-    expect(await waitingChallengeList.board()).toBe('A board set up for a new game');
+    expect(await waitingChallenge.tags()).toContain('you play either');
+    expect(await waitingChallenge.board()).toBe('A board set up for a new game');
   });
 
   test('should be from another player when they have no account', async () => {
@@ -89,7 +90,7 @@ describe('a challenge waiting for the player', () => {
   test('should leave when the other player cancels it', async () => {
     const {stream} = await opens();
     stream.sends(sentChallenges.waiting());
-    await waitingChallengeList.card();
+    await waitingChallenge.found();
 
     stream.sends(sentChallenges.canceled());
 
@@ -100,7 +101,7 @@ describe('a challenge waiting for the player', () => {
   test('should leave when the player signs out', async () => {
     const {stream} = await opens();
     stream.sends(sentChallenges.waiting());
-    await waitingChallengeList.card();
+    await waitingChallenge.found();
     playersAccess.taken();
 
     await signIn.opensAccount();
@@ -112,7 +113,7 @@ describe('a challenge waiting for the player', () => {
   test('should be the new player’s when someone else takes the seat', async () => {
     const {streams, stream, visit} = await opens();
     stream.sends(sentChallenges.waiting());
-    await waitingChallengeList.card();
+    await waitingChallenge.found();
 
     signIn.keptByAnotherTab(visit, 'Grace', 'lio_another');
     await signIn.player('Grace');
@@ -125,7 +126,7 @@ describe('a challenge waiting for the player', () => {
   test('should not be shown to the next player who signs in, whose challenges are listened for once', async () => {
     const {stream, streams, visit} = await opens();
     stream.sends(sentChallenges.waiting());
-    await waitingChallengeList.card();
+    await waitingChallenge.found();
     signIn.signsOutInAnotherTab(visit);
     await signIn.opener();
 
@@ -163,7 +164,7 @@ describe('hearing that a challenge arrives', () => {
 
     stream.sends(sentChallenges.waiting());
 
-    await waitingChallengeList.card();
+    await waitingChallenge.found();
     expect(waitingChallengeList.arrivalIfAny('marco_egret challenges you.')).not.toBeInTheDocument();
   });
 });
@@ -172,7 +173,7 @@ describe('challenges when Lichess stops answering', () => {
   const losesStreamTwice = async () => {
     const opened = await opens();
     opened.stream.sends(sentChallenges.waiting());
-    await waitingChallengeList.card();
+    await waitingChallenge.found();
     opened.stream.breaks();
     const second = await openedAgain(opened, millisecondsInSecond);
     expect(await waitingChallengeList.saysIfAny(behind)).not.toBeInTheDocument();
@@ -184,7 +185,7 @@ describe('challenges when Lichess stops answering', () => {
   test('should stay, and the page say some may be missing, once a second try fails', async () => {
     await losesStreamTwice();
 
-    expect(await waitingChallengeList.card()).toBeVisible();
+    expect(await waitingChallenge.found()).toBeVisible();
   });
 
   test('should no longer say so once Lichess answers', async () => {
