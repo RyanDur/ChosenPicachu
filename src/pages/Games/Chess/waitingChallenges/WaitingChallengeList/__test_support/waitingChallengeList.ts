@@ -1,7 +1,9 @@
 import {screen, waitFor, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import {roleText} from '@__test_support/roleText';
 import {not} from '@ryandur/sand';
 import {sentChallenges} from '@components/lichess/__test_support';
+import {chessClub} from '../../../ChessClub/__test_support/chessClub';
 
 const card = async (who = 'marco_egret'): Promise<HTMLElement> => {
   const cards = await within(await screen.findByRole('region', {name: 'Waiting for you'})).findAllByRole('listitem');
@@ -26,7 +28,14 @@ const areNone = (): boolean => not(screen.queryByRole('region', {name: 'Waiting 
 const gamesTab = (name: string): Promise<HTMLElement> =>
   within(screen.getByRole('navigation', {name: 'Chess club'})).findByRole('link', {name});
 
-const said = (words: string): Promise<HTMLElement> => screen.findByText(words, {selector: 'output'});
+const announces = async (words: string): Promise<HTMLElement> =>
+  roleText.find(await chessClub.found(), 'status', words);
+
+const says = async (words: string): Promise<HTMLElement> =>
+  roleText.find(await chessClub.found(), 'paragraph', words);
+
+const saysIfAny = async (words: string): Promise<HTMLElement | null> =>
+  roleText.ifAny(await chessClub.found(), words);
 
 const arrival = (words: string): Promise<HTMLElement> => screen.findByText(words);
 
@@ -55,6 +64,6 @@ const startsBeforeNextArrival = async (stream: Stream): Promise<void> => {
 };
 
 export const waitingChallengeList = {
-  card, names, tags, board, areNone, gamesTab, said, arrival, arrivalIfAny, button, buttonNames, presses,
-  declinesSaying, startsBeforeNextArrival
+  card, names, tags, board, areNone, gamesTab, says, saysIfAny, announces, arrival, arrivalIfAny,
+  button, buttonNames, presses, declinesSaying, startsBeforeNextArrival
 };

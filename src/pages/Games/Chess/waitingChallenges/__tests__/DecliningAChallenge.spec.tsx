@@ -34,7 +34,7 @@ describe('declining a challenge', () => {
 
     await declining.takes();
 
-    expect(await waitingChallengeList.said(declined)).toBeVisible();
+    expect(await waitingChallengeList.announces(declined)).toBeVisible();
     expect(waitingChallengeList.areNone()).toBe(true);
     expect(declining.sent).toEqual(['Xe0KZgVJ']);
   });
@@ -54,7 +54,7 @@ describe('declining a challenge', () => {
     await waitFor(() => expect(waitingChallengeList.areNone()).toBe(true));
     await declining.takes();
 
-    expect(await waitingChallengeList.said(declined)).toBeVisible();
+    expect(await waitingChallengeList.announces(declined)).toBeVisible();
   });
 
   test('should hold both answers while Lichess answers', async () => {
@@ -77,7 +77,7 @@ describe('declining a challenge', () => {
 
     await declining.goesSilent();
 
-    expect(await waitingChallengeList.said('Lichess did not answer. Try again.')).toBeVisible();
+    expect(await waitingChallengeList.announces('Lichess did not answer. Try again.')).toBeVisible();
     expect(await waitingChallengeList.button('Decline')).not.toHaveAttribute('aria-disabled', 'true');
   });
 
@@ -86,7 +86,7 @@ describe('declining a challenge', () => {
 
     await declining.refuses(404);
 
-    expect(await waitingChallengeList.said('marco_egret’s challenge is no longer there.')).toBeVisible();
+    expect(await waitingChallengeList.announces('marco_egret’s challenge is no longer there.')).toBeVisible();
     expect(waitingChallengeList.areNone()).toBe(true);
   });
 
@@ -96,7 +96,7 @@ describe('declining a challenge', () => {
 
     await declining.takes();
 
-    expect(await waitingChallengeList.said('You declined another player’s challenge.')).toBeVisible();
+    expect(await waitingChallengeList.announces('You declined another player’s challenge.')).toBeVisible();
   });
 
   test('should be offered for a game this site can’t play', async () => {
@@ -105,7 +105,7 @@ describe('declining a challenge', () => {
 
     await declining.takes();
 
-    expect(await waitingChallengeList.said(declined)).toBeVisible();
+    expect(await waitingChallengeList.announces(declined)).toBeVisible();
   });
 });
 
@@ -126,7 +126,7 @@ describe('an answer from Lichess for a player who has left', () => {
     await waitingChallengeList.presses('Decline', 'iris_mori');
     await declining.sentInAll(2);
     await declining.takes();
-    expect(await waitingChallengeList.said('You declined iris_mori’s challenge.')).toBeVisible();
+    expect(await waitingChallengeList.announces('You declined iris_mori’s challenge.')).toBeVisible();
     expect(await waitingChallengeList.names()).toEqual(['tom_vale challenges you']);
   });
 });
@@ -144,7 +144,7 @@ describe('declining a challenge with a reason', () => {
 
     await declining.takes();
 
-    expect(await waitingChallengeList.said(
+    expect(await waitingChallengeList.announces(
       'You declined marco_egret’s challenge, and they were told “maybe later”.')).toBeVisible();
     expect(declining.forms).toEqual(['reason=later']);
   });
@@ -154,7 +154,7 @@ describe('declining a challenge with a reason', () => {
 
     await declining.takes();
 
-    expect(await waitingChallengeList.said(
+    expect(await waitingChallengeList.announces(
       'You declined marco_egret’s challenge, and they were told the clock is too fast for you.')).toBeVisible();
     expect(declining.forms).toEqual(['reason=tooFast']);
   });
@@ -164,7 +164,7 @@ describe('declining a challenge with a reason', () => {
 
     await declining.takes();
 
-    expect(await waitingChallengeList.said(
+    expect(await waitingChallengeList.announces(
       'You declined marco_egret’s challenge, and they were told the clock is too slow for you.')).toBeVisible();
     expect(declining.forms).toEqual(['reason=tooSlow']);
   });

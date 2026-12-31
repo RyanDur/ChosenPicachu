@@ -4,7 +4,6 @@ import {timeLengths} from '@components/dates';
 import {environment} from '@transport';
 import {playersAccess, sentChallenges} from '@components/lichess/__test_support';
 import {waitingChallengeList} from '../WaitingChallengeList/__test_support/waitingChallengeList';
-import {chessDashboard} from '../../ChessClub/ChessDashboard/__test_support/chessDashboard';
 import {playersTime} from '../../__test_support/playersTime';
 import {signIn} from '../../seat/__test_support/signIn';
 
@@ -176,9 +175,9 @@ describe('challenges when Lichess stops answering', () => {
     await waitingChallengeList.card();
     opened.stream.breaks();
     const second = await openedAgain(opened, millisecondsInSecond);
-    expect(chessDashboard.saysIfAny(behind)).not.toBeInTheDocument();
+    expect(await waitingChallengeList.saysIfAny(behind)).not.toBeInTheDocument();
     second.breaks();
-    await chessDashboard.says(behind);
+    await waitingChallengeList.says(behind);
     return opened;
   };
 
@@ -193,6 +192,6 @@ describe('challenges when Lichess stops answering', () => {
 
     (await openedAgain(opened, 2 * millisecondsInSecond)).staysOpen();
 
-    await waitFor(() => expect(chessDashboard.saysIfAny(behind)).not.toBeInTheDocument());
+    await waitFor(async () => expect(await waitingChallengeList.saysIfAny(behind)).not.toBeInTheDocument());
   });
 });

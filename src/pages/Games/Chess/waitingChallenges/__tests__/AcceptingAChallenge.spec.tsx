@@ -5,6 +5,7 @@ import {environment} from '@transport';
 import {lichessGame, sentChallenges} from '@components/lichess/__test_support';
 import {banners} from '@banners/Banners/__test_support/banners';
 import {waitingChallengeList} from '../WaitingChallengeList/__test_support/waitingChallengeList';
+import {waitingChallenge} from '../WaitingChallengeList/WaitingChallenge/__test_support/waitingChallenge';
 import {gameMenu} from '../../gameMenu/GameMenu/__test_support/gameMenu';
 import {chessDashboard} from '../../ChessClub/ChessDashboard/__test_support/chessDashboard';
 import {signIn} from '../../seat/__test_support/signIn';
@@ -137,7 +138,7 @@ describe('accepting a challenge', () => {
 
     await accepting.refuses(404);
 
-    expect(await waitingChallengeList.said(gone)).toBeVisible();
+    expect(await waitingChallengeList.announces(gone)).toBeVisible();
     expect(waitingChallengeList.areNone()).toBe(true);
   });
 
@@ -146,14 +147,14 @@ describe('accepting a challenge', () => {
 
     await accepting.refuses(429);
 
-    expect(await waitingChallengeList.said('Lichess is busy. Try again in a minute.')).toBeVisible();
+    expect(await waitingChallengeList.announces('Lichess is busy. Try again in a minute.')).toBeVisible();
     expect(await waitingChallengeList.button('Accept')).not.toHaveAttribute('aria-disabled', 'true');
   });
 
   test('should open the game that starts though Lichess did not answer', async () => {
     const {stream, accepting} = await accepts();
     await accepting.goesSilent();
-    expect(await waitingChallengeList.said('Lichess did not answer. Try again.')).toBeVisible();
+    expect(await waitingChallengeList.announces('Lichess did not answer. Try again.')).toBeVisible();
 
     stream.sends(sentChallenges.gameStarts('Xe0KZgVJ'));
 
@@ -174,7 +175,7 @@ describe('a challenge this site can’t play', () => {
   test('should say a game too fast for this site can be accepted on Lichess', async () => {
     await isChallenged({speed: 'bullet'});
 
-    expect(await chessDashboard.says('This game is too fast to play here. You can accept it on Lichess.'))
+    expect(await waitingChallenge.says('This game is too fast to play here. You can accept it on Lichess.'))
       .toBeVisible();
     expect(await waitingChallengeList.buttonNames()).not.toContain('Accept');
   });
@@ -182,7 +183,8 @@ describe('a challenge this site can’t play', () => {
   test('should say a game that is not standard chess can’t be played here', async () => {
     await isChallenged({variant: 'chess960'});
 
-    expect(await chessDashboard.says('This game is not standard chess, so it can’t be played here.')).toBeVisible();
+    expect(await waitingChallenge.says('This game is not standard chess, so it can’t be played here.'))
+      .toBeVisible();
     expect(await waitingChallengeList.buttonNames()).not.toContain('Accept');
   });
 });
