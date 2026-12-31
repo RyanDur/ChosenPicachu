@@ -1,6 +1,6 @@
+import {settling} from '@__test_support/settling';
 import {appAddress} from '@__test_support/appAddress';
 import {freshBrowser} from '@__test_support/freshBrowser';
-import {heldClock} from '@__test_support/heldClock';
 import {requestLog} from '@__test_support/requestLog';
 import {siteLinks} from '@__test_support/siteLinks';
 import {TestApp} from '@__test_support/TestApp';
@@ -13,6 +13,7 @@ import {environment} from '@transport';
 import {limits} from '@pages/Gallery/limits';
 import {openingChoices} from '@pages/Gallery/openingChoices';
 import {artGalleryPage} from '../__test_support';
+import {readerTime} from '@page/pageTime/__test_support';
 import {site} from '@pages/__test_support';
 import {artPiece} from '@pages/Gallery/ArtPiece/__test_support';
 import {search} from '@pages/Gallery/settings/Search/__test_support';
@@ -587,15 +588,14 @@ describe('The gallery.', () => {
   });
 
   test('a page typed in the gallery settings waits while the reader stays in the field', async () => {
-    heldClock.hold();
-    onTestFinished(() => void vi.useRealTimers());
+    const {time, passes} = readerTime.stepped();
     standInMuseums.aic.answersEveryPage(museumResponses.aic.allArt);
-    render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic`} pageHasFocus={() => true}/>);
+    render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic`} pageHasFocus={() => true} time={time}/>);
     await artGallery.framesAppear();
     await artGalleryPage.opensSettings();
     await artGalleryPage.typePageInSettings('2');
 
-    await heldClock.moves(readerPauseWaitMilliseconds);
+    await settling.after(passes)(readerPauseWaitMilliseconds);
 
     expect(appAddress.search()).not.toHaveTextContent('gallery-page');
   });

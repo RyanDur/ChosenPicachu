@@ -1,5 +1,5 @@
 import {steppedClock} from '@__test_support/steppedClock';
-import {settling} from './settling';
+import {settling} from '@__test_support/settling';
 import {minuteOfRest, requests, requestTimeouts} from '../requestQueue';
 
 const lichess = 'https://lichess.test';
