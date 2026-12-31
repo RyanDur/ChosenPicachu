@@ -2,8 +2,8 @@ import {ReactNode} from 'react';
 import {maybe, not} from '@ryandur/sand';
 import {timeLeftText} from '@components/chess/clock';
 import {Side} from '@components/chess/pieces';
-import {useGameReading} from '../../game/gameReading';
-import {useHasClockStarted, useOpenGame, useTimeLeft} from '../../game/openGame';
+import {useGameReading} from '../../../game/gameReading';
+import {useHasClockStarted, useOpenGame, useTimeLeft} from '../../../game/openGame';
 
 export type Standing = 'waiting' | 'running' | 'low' | 'out';
 
