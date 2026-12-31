@@ -21,7 +21,7 @@
   /* when a tab is pressed, WebKit sizes the new listings late, and its scroll anchoring moves the page by the difference */
   overflow-anchor: none;
 
-  > * + * {
+  > :not(:first-child) {
     margin-block-start: var(--base-x-1_5);
   }
 

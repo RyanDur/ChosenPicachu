@@ -34,7 +34,7 @@
     width: max(100%, 76.8rem);
   }
 
-  .last-column {
+  .cell.last-column {
     position: relative;
     padding-inline-end: var(--base-x-4);
 
@@ -63,7 +63,7 @@
     .cell.works-from-home { width: 22.5%; }
   }
 
-  .user-candidates .last-column {
+  .user-candidates .cell.last-column {
     padding-inline-end: calc(var(--finger-reach) + var(--base));
   }
 }
