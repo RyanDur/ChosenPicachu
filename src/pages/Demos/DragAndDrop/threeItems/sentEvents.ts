@@ -57,11 +57,11 @@ const liftUnderWay = ({started, ended: isEnded}: SentEvents): Maybe<Lift> =>
 
 const itemHeld = (sent: SentEvents): Maybe<string> => liftUnderWay(sent).map(({on}) => on);
 
-const itemPictured = (sent: SentEvents): Maybe<string> =>
-  liftUnderWay(sent).mBind(({on, pictureTaken: taken}) => taken ? some(on) : nothing());
+const isItemPictured = (sent: SentEvents, item: string): boolean =>
+  liftUnderWay(sent).map(({on, pictureTaken: taken}) => taken && on === item).orElse(false);
 
 const isItemHeld = (sent: SentEvents): boolean => not(itemHeld(sent).isNothing);
 
 export const sentEvents = {
-  none, startedOn, overOn, droppedOn, ended, listExited, pictureTaken, itemHeld, itemPictured, isItemHeld, toldOf
+  none, startedOn, overOn, droppedOn, ended, listExited, pictureTaken, itemHeld, isItemPictured, isItemHeld, toldOf
 };

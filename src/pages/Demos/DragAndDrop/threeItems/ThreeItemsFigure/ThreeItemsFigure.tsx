@@ -24,8 +24,6 @@ export const ThreeItemsFigure: FC = () => {
   const allowsDrop = (event: DragEvent<HTMLElement>): void => {
     if (behaviorTraits[behavior].makesRoom) event.preventDefault();
   };
-  const isLeftBehind = (letter: string): boolean =>
-    sentEvents.itemPictured(sent).map(pictured => pictured === letter).orElse(false);
 
   return <figure className="little-window outlined-card">
     <figcaption className="little-bar captioned-bar">
@@ -46,7 +44,7 @@ export const ThreeItemsFigure: FC = () => {
           const slide = itemSlide(slideStarts, letter);
           return <li className={classes.of('item-tile claim plan-blue hairline-outline rounded-corners',
             behaviorTraits[behavior].marksQuarters && 'quarter-marked',
-            behaviorTraits[behavior].fadesLiftedItem && isLeftBehind(letter) && 'left-behind',
+            behaviorTraits[behavior].fadesLiftedItem && sentEvents.isItemPictured(sent, letter) && 'left-behind',
             slide.className())}
           style={slide.startingPlace()}
           onAnimationEnd={() => dispatch(threeItems.slid({on: letter}))}
