@@ -1,6 +1,7 @@
 import {render, screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {createElement, ReactNode} from 'react';
+import {onTestFinished} from 'vitest';
 import {Paths} from '@navigation';
 import {freshBrowser} from '@__test_support/freshBrowser';
 import {TestApp} from '@__test_support/TestApp';
@@ -46,6 +47,7 @@ const opens = (
   const {time, passes, passesWithinPress, waitStarts} = playersTime.stepped();
   const drawnPage = document.createElement('div');
   document.body.append(drawnPage);
+  onTestFinished(() => drawnPage.remove());
   const opensAt = (at: string) =>
     render(createElement(TestApp, {at, cameFrom: Paths.home, page, time}, ...rooms), {baseElement: drawnPage});
   const {unmount} = opensAt(`${Paths.games}?games-board=${kept.id}${address}`);
