@@ -149,7 +149,7 @@ export const RememberedFoldPart: FC = () => {
                 combinator picks the label after it, and the corner turns to 135 degrees and points down. The turn
                 is a transition, and a transform: a transform moves pixels the browser has already painted without
                 laying the page out again, so it is cheap.
-              {arrow.words}{foldMotion !== 'static' && <> The time is
+              {arrow.words}{arrow.namesItsTime && <> The time is
                 a <DemoLink to={customPropertiesDefinitionAddress}>custom property</DemoLink>, a value named once and
                 read back by name: <code className="monospaced">--accordion-arrow-turn-duration</code> is named in the
                 site’s timing.css, and <code className="monospaced">var()</code> reads it here.</>}</p>
