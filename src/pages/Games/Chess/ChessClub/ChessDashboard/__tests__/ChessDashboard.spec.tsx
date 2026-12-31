@@ -10,6 +10,7 @@ import {openWithStorageBlocked} from '../../../__test_support/openWithStorageBlo
 import {unopenedGameNote} from '../../../boards/KeptBoards/__test_support/unopenedGameNote';
 import {KeptGame, keptGames} from '../../../keptGames';
 import {keptBoards} from '../../../boards/KeptBoards/__test_support/keptBoards';
+import {anonymousBoards} from '../../../boards/KeptBoards/__test_support/anonymousBoards';
 
 const oneMoveGame: KeptGame = {type: 'local', id: 'one', lastPlayed: 1, moves: [{from: 'e2', to: 'e4'}]};
 
@@ -59,14 +60,14 @@ describe('the chess dashboard', () => {
   test('should say when no games are kept', async () => {
     open(tabHolding());
 
-    expect(await chessDashboard.says('None yet.')).toBeVisible();
+    expect(await anonymousBoards.says('None yet.')).toBeVisible();
     expect(chessDashboard.hasNoBoards()).toBe(true);
   });
 
   test('should say who can see the anonymous games', async () => {
     open(tabHolding(oneMoveGame));
 
-    expect(await chessDashboard.says('Games played at this screen while signed out. ' +
+    expect(await anonymousBoards.says('Games played at this screen while signed out. ' +
       'Everyone who uses this browser can see them, play them back and remove them.')).toBeVisible();
   });
 
@@ -189,7 +190,7 @@ describe('the chess dashboard', () => {
     open(tabWithUnreadable(['torn', '{"moves":']));
 
     await chessDashboard.boardsHeading();
-    expect(chessDashboard.saysIfAny('None yet.')).toBeNull();
+    expect(await anonymousBoards.saysIfAny('None yet.')).toBeNull();
   });
 
   test('should count the kept games it cannot read', async () => {
