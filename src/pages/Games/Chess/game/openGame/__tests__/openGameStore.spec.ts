@@ -8,6 +8,7 @@ describe('an open game', () => {
     const open = openGameStore({
       opened: game.start,
       isKept: false,
+      now: () => 0,
       keep: kept.keep
     });
     return {open, written: kept.moves};

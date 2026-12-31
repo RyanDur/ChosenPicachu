@@ -8,7 +8,7 @@ import {openGameChange} from '../openGameChange';
 
 describe('a game this browser has no room for', () => {
   const notKept = () => {
-    const open = openGameStore({opened: game.start, isKept: false, keep: () => failure('full')});
+    const open = openGameStore({opened: game.start, isKept: false, now: () => 0, keep: () => failure('full')});
     open.dispatch(gameChange.pressed({square: 'e2'}));
     open.dispatch(gameChange.pressed({square: 'e4'}));
     return open;

@@ -11,6 +11,7 @@ const answer = {from: 'e7', to: 'e5'} as const;
 const onLichess = () => openGameStore({
   opened: game.start,
   isKept: true,
+  now: () => 0,
   keep: () => success(undefined),
   plays: () => asyncSuccess(undefined)
 });
@@ -68,6 +69,7 @@ describe('an open game on Lichess', () => {
     const open = openGameStore({
       opened: game.start,
       isKept: true,
+      now: () => 0,
       keep: kept.keep,
       plays
     });
@@ -140,6 +142,7 @@ describe('a pawn on the last row of an open game on Lichess', () => {
     const open = openGameStore({
       opened: game.comeBackTo({moves: before}),
       isKept: true,
+      now: () => 0,
       keep: () => success(undefined),
       plays: () => asyncSuccess(undefined)
     });

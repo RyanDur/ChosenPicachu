@@ -1,4 +1,5 @@
 import {ComputerGameTerms, useGameActs, usePlayer} from '@components/lichess';
+import {usePageTime} from '@page/pageTime';
 import {useKeptGames} from '../keptGames';
 import {Start, starts} from './starts';
 import {useStart} from './useStart';
@@ -13,6 +14,7 @@ export const useComputerGame = (): ComputerGame => {
   const {startsComputerGame} = useGameActs();
   const {keep} = useKeptGames();
   const {start, dispatch} = useStart();
+  const time = usePageTime();
 
   const asksFor = (terms: ComputerGameTerms, explains?: (said: string) => void): void => {
     if (starts.isAsking(start)) return;
@@ -24,7 +26,7 @@ export const useComputerGame = (): ComputerGame => {
         if (isStillSignedIn) {
           keep({
             type: 'online', opponent: {type: 'computer', level: terms.level}, side, clock: terms.clock,
-            id, lastPlayed: Date.now(), moves: []
+            id, lastPlayed: time.now(), moves: []
           });
         }
         dispatch(starts.opened({id}));
