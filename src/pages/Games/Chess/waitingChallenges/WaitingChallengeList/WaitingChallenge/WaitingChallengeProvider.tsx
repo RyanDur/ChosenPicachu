@@ -6,6 +6,6 @@ import {challengeInbox} from '../../challengeInbox';
 
 export const WaitingChallengeProvider: FC<PropsWithChildren<{readonly id: string}>> = ({id, children}) => {
   const challenge = maybe(useChallengeInbox().held.challenges.find(heard => heard.id === id))
-    .orElse(challengeInbox.noChallenge);
+    .orElse(challengeInbox.none);
   return <WaitingChallengeContext.Provider value={challenge}>{children}</WaitingChallengeContext.Provider>;
 };

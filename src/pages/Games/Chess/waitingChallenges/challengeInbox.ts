@@ -30,7 +30,7 @@ export type ChallengeInboxChange =
   | PlayerChallenge & {readonly type: 'declined'; readonly reason?: DeclineReason}
   | PlayerChallenge & {readonly type: 'notAnswered'; readonly why: AnswerFailure};
 
-const noChallenge: IncomingChallenge = {id: '', color: 'either', isRated: false};
+const none: IncomingChallenge = {id: '', color: 'either', isRated: false};
 
 const initial = (player?: string): ChallengeInbox => ({
   player, isHeardInAnotherTab: false, challenges: [], triesFailed: 0, asked: [], answered: [], opened: '', said: ''
@@ -144,7 +144,7 @@ const standingSaid: Readonly<Record<Standing, string>> = {
 const change = actions.creatorsOf<ChallengeInboxChange>();
 
 export const challengeInbox = {
-  noChallenge,
+  none,
   initial,
   about,
   reduce,
