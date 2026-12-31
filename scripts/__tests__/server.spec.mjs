@@ -148,17 +148,41 @@ describe('the stub stage', () => {
     expect(answer).toMatch(/^HTTP\/1\.1 200/);
   });
 
-  test('should answer a picture of every museum it recorded, so a page on it asks no museum for one', async () => {
+  test('should answer a picture of the V&A it recorded, so a page on it asks the museum for none', async () => {
     const {stage, port} = await stageUp();
 
-    const answers = await Promise.all([
-      '/vam-image/2/full/!2000,2000/0/default.jpg',
-      '/harvard-image/urn-3:HUAM:75720_dynmc',
-      '/cleveland-image/1915.534/1915.534_web.jpg'
-    ].map(picture => answerTo(port, get(picture))));
+    const answer = await answerTo(port, get('/vam-image/2/full/!2000,2000/0/default.jpg'));
     stage.kill();
 
-    expect(answers).toEqual(Array(3).fill(expect.stringMatching(/^HTTP\/1\.1 200[^]*content-type: image\/jpeg/i)));
+    expect(answer).toMatch(/^HTTP\/1\.1 200[^]*content-type: image\/jpeg/i);
+  });
+
+  test('should answer a picture of Harvard’s, so a page on it asks the museum for none', async () => {
+    const {stage, port} = await stageUp();
+
+    const answer = await answerTo(port, get('/harvard-image/urn-3:HUAM:75720_dynmc'));
+    stage.kill();
+
+    expect(answer).toMatch(/^HTTP\/1\.1 200[^]*content-type: image\/jpeg/i);
+  });
+
+  test('should answer a picture of Cleveland’s, so a page on it asks the museum for none', async () => {
+    const {stage, port} = await stageUp();
+
+    const answer = await answerTo(port, get('/cleveland-image/1915.534/1915.534_web.jpg'));
+    stage.kill();
+
+    expect(answer).toMatch(/^HTTP\/1\.1 200[^]*content-type: image\/jpeg/i);
+  });
+
+  test('should send its answer gzipped to a browser that takes gzip', async () => {
+    const {stage, port} = await stageUp();
+
+    const answer = await answerTo(port, 'GET /ChosenPicachu/env.js HTTP/1.1\r\nHost: localhost\r\nAccept-Encoding: gzip\r\nConnection: close\r\n\r\n');
+    stage.kill();
+
+    expect(answer).toMatch(/\r\ncontent-encoding: gzip\r\n/i);
+    expect(answer).not.toContain('window.__environment');
   });
 
   test('should keep running after a feed client sends a frame it cannot read', async () => {
@@ -219,14 +243,22 @@ describe('the stub stage', () => {
     }
   });
 
-  test('should keep running after a request for a picture it never recorded', async () => {
+  test('should answer that a picture it never recorded is not found', async () => {
     const {stage, port} = await stageUp();
 
-    await answerTo(port, get('/vam-image/999/full/!800,/0/default.jpg'));
-    const next = await answerTo(port, get('/ChosenPicachu/env.js'));
+    const answer = await answerTo(port, get('/vam-image/999/full/!800,/0/default.jpg'));
     stage.kill();
 
-    expect(next).toMatch(/^HTTP\/1\.1 200/);
+    expect(answer).toMatch(/^HTTP\/1\.1 404/);
+  });
+
+  test('should refuse a feedback search that is not text', async () => {
+    const {stage, port} = await stageUp();
+
+    const answer = await answerTo(port, asked('query($search: String!) { search(query: $search) { nodes { id } } }', {search: 42}));
+    stage.kill();
+
+    expect(answer).toMatch(/^HTTP\/1\.1 501/);
   });
 });
 

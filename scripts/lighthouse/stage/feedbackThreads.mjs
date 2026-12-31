@@ -8,7 +8,8 @@ const threads = recordings.read('threads.json');
 /** @type {(asked: string) => import('@ryandur/sand').Maybe<string>} */
 const searchIn = asked => {
   try {
-    return maybe(JSON.parse(asked)?.variables?.search);
+    const search = JSON.parse(asked)?.variables?.search;
+    return typeof search === 'string' ? maybe(search) : maybe();
   } catch {
     return maybe();
   }
