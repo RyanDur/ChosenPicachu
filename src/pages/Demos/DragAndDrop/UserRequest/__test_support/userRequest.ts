@@ -11,6 +11,6 @@ export const userRequest = {
   quotedBy: async (by: string): Promise<HTMLElement> => within(await find()).getByRole('figure', {name: by}),
   clues: async (): Promise<string[]> =>
     within(await find()).getAllByRole('term').map(({textContent}) => textContent ?? ''),
-  timesSaid: (phrase: string): number => screen.queryAllByText(phrase).length,
+  timesSaid: (phrase: string): number => screen.queryAllByText(words => words.includes(phrase)).length,
   quotes: (): HTMLElement[] => screen.getAllByText(/^These priorities are mine/)
 };

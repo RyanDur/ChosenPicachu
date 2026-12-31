@@ -147,8 +147,8 @@ describe('the neighbor that slides', () => {
   test('should keep the lifted item and less motion lines out of what a screen reader announces', async () => {
     render(<TestApp at={demosAt(reorderAnimationAt, '?demos-makes-room=drop')}/>);
 
-    expect(await reorderAnimationExhibit.resultLine('The item we lifted:')).not.toHaveRole('status');
-    expect(await reorderAnimationExhibit.resultLine('For a reader who asks for less motion:')).not.toHaveRole('status');
+    expect(await reorderAnimationExhibit.announcesLine('The item we lifted:')).toBe(false);
+    expect(await reorderAnimationExhibit.announcesLine('For a reader who asks for less motion:')).toBe(false);
   });
 
   test('should say what a reader who asks for less motion sees, when the list slides on the drop', async () => {

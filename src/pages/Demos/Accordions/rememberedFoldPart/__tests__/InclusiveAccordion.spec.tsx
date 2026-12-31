@@ -33,6 +33,7 @@ describe('the accordion using checkboxes', () => {
   test('should uncheck a fold’s box when a reader presses its bar again', async () => {
     render(<InclusiveAccordion folds={folds}/>);
     await accordion.press('Alpha');
+    expect(accordion.control('Alpha')).toBeChecked();
 
     await accordion.press('Alpha');
 

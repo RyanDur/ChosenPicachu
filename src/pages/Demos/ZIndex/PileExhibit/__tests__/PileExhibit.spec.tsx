@@ -142,6 +142,7 @@ describe('the lines of the tab’s pile', () => {
   test('should go back to where they were on Back, and no longer say where one landed', async () => {
     render(<TestApp cameFrom="/" at="/?demos-pile=overlap"><PileExhibit/></TestApp>);
     await pileExhibit.movesLineOf('Third', 'up');
+    expect(await pileExhibit.verdict()).toContain('Third’s line is now second of three.');
 
     await appAddress.back();
 
@@ -194,6 +195,7 @@ describe('a card given a z-index in the tab’s pile', () => {
   test('should end what the page said about a moved line', async () => {
     render(<TestApp at="/?demos-pile=z-index"><PileExhibit/></TestApp>);
     await pileExhibit.movesLineOf('Third', 'up');
+    expect(await pileExhibit.verdict()).toContain('Third’s line is now second of three.');
 
     await pileExhibit.givesZIndexTo('First');
 

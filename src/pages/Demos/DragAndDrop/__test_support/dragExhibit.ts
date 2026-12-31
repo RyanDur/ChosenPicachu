@@ -1,5 +1,6 @@
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import {announcements} from '@__test_support/announcements';
 import {listings} from '@pages/Demos/tutorial/__test_support';
 import {exhibitSamples, labeledLines} from '@pages/Demos/__test_support';
 
@@ -26,6 +27,8 @@ export const dragExhibit = <Choice extends string, ResultLabel extends string>(
     chosen: async (): Promise<HTMLElement> => within(await exhibitRegion()).getByRole('radio', {checked: true}),
     verdict: async (): Promise<HTMLElement> => within(await exhibitRegion()).getByRole('status', {name: verdict}),
     how: async (): Promise<HTMLElement> => within(await exhibitRegion()).getByRole('status', {name: how}),
+    announcesLine: async (label: ResultLabel): Promise<boolean> =>
+      announcements.include(labeledLines.shown(await exhibitRegion(), label)),
     resultLine: async (label: ResultLabel): Promise<HTMLElement | null> =>
       labeledLines.ifShown(await exhibitRegion(), label),
     eventsSent: (): Promise<HTMLElement> => paragraphStarting('Events the browser sent'),

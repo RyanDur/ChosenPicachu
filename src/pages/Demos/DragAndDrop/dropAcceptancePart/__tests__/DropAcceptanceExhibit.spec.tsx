@@ -112,7 +112,7 @@ describe('the list that takes a drop', () => {
 
     await dropAcceptanceExhibit.verdict();
 
-    expect(await dropAcceptanceExhibit.handlerResult()).not.toHaveRole('status');
+    expect(await dropAcceptanceExhibit.announcesHandlerResult()).toBe(false);
   });
 
   test('should say what the drop handler does when the items accept the drop', async () => {

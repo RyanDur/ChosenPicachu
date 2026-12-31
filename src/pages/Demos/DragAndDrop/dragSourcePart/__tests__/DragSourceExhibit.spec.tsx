@@ -91,7 +91,7 @@ describe('the item we lifted', () => {
   test('should keep why the item fades out of what a screen reader announces', async () => {
     render(<TestApp at={demosAt(dragSourceAt)}/>);
 
-    expect(await dragSourceExhibit.resultLine('Why it fades and does not go:')).not.toHaveRole('status');
+    expect(await dragSourceExhibit.announcesLine('Why it fades and does not go:')).toBe(false);
   });
 
   test('should say why the item fades and does not go, when it fades', async () => {

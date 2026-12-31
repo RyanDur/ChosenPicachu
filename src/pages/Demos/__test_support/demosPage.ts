@@ -10,9 +10,14 @@ const hrefOf = (link: HTMLElement): string => maybe(link.getAttribute('href')).o
 
 const addressOf = (link: HTMLElement): URL => new URL(hrefOf(link), 'https://site');
 
+const pageAndPlaceOf = (link: HTMLElement): string => {
+  const {pathname, hash} = addressOf(link);
+  return `${pathname}${hash}`;
+};
+
 const toTabs = (links: HTMLElement[]): string[][] => links
-  .map(link => [link.textContent, hrefOf(link)])
-  .filter(([, address]) => tabAddresses.includes(address));
+  .filter(link => tabAddresses.includes(pageAndPlaceOf(link)))
+  .map(link => [link.textContent, hrefOf(link)]);
 
 const openingIfAny = (): HTMLElement | undefined => {
   const tabs = screen.getByRole('navigation', {name: 'demos'});
@@ -26,11 +31,6 @@ const linksInWordsOf = (holder: HTMLElement): HTMLElement[] => {
 };
 
 const linksToTabsIn = (holder: HTMLElement): string[][] => toTabs(linksInWordsOf(holder));
-
-const pageAndPlaceOf = (link: HTMLElement): string => {
-  const {pathname, hash} = addressOf(link);
-  return `${pathname}${hash}`;
-};
 
 const linksTo = (holder: HTMLElement, address: string): string[][] => within(holder).getAllByRole('link')
   .map(link => [link.textContent, pageAndPlaceOf(link)])

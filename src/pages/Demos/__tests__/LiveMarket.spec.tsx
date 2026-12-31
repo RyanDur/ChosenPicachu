@@ -24,10 +24,7 @@ describe('the lookbacks hydrate from history', () => {
 
     render(<TestApp at={demosAt('tables/resize')}/>);
 
-    await aggregations.arrived();
-    const sessionRow = await aggregations.findRow('session');
-    expect(sessionRow).toBeVisible();
-    expect(sessionRow).toHaveTextContent('0');
     expect(await demosPage.alertSaying('the trade history could not be reached')).toBeInTheDocument();
+    expect(dragSortableTable.texts(aggregations.row('session'))).toEqual(['session', '0', '0', '0', '0.00', '—', '—']);
   });
 });

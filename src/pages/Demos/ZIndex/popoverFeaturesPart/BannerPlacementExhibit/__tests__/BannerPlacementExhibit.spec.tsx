@@ -2,6 +2,7 @@ import {render, waitFor} from '@testing-library/react';
 import {appAddress} from '@__test_support/appAddress';
 import {pageTakeover} from '@__test_support/pageTakeover';
 import {PrerenderedPage} from '@__test_support/PrerenderedPage';
+import {announcements} from '@__test_support/announcements';
 import {TestApp} from '@__test_support/TestApp';
 import {demosAt} from '@pages/Demos/__test_support';
 import {BannerPlacementExhibit} from '@pages/Demos/ZIndex/popoverFeaturesPart/BannerPlacementExhibit';
@@ -100,10 +101,10 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
   test('should keep the lines whose words never change out of what a screen reader announces', async () => {
     render(<TestApp at={demosAt(popoverFeaturesPath, '?demos-banner-lands=bottom-right&demos-banner-goes=down')}/>);
 
-    expect(await bannerPlacementExhibit.resultLine('Where it lands:')).not.toHaveRole('status');
-    expect(await bannerPlacementExhibit.resultLine('More than one:')).not.toHaveRole('status');
-    expect(await bannerPlacementExhibit.resultLine('For a screen reader:')).not.toHaveRole('status');
-    expect(await bannerPlacementExhibit.resultLine('Compared with:')).not.toHaveRole('status');
+    expect(announcements.include(await bannerPlacementExhibit.resultLine('Where it lands:'))).toBe(false);
+    expect(announcements.include(await bannerPlacementExhibit.resultLine('More than one:'))).toBe(false);
+    expect(announcements.include(await bannerPlacementExhibit.resultLine('For a screen reader:'))).toBe(false);
+    expect(announcements.include(await bannerPlacementExhibit.resultLine('Compared with:'))).toBe(false);
   });
 
   test('should tell where the banner lands once a place other than the middle is chosen', async () => {
@@ -318,6 +319,7 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
     render(<TestApp at={demosAt(popoverFeaturesPath)}/>);
 
     await bannerPlacementExhibit.choosesSide('bottom');
+    expect(await bannerPlacementExhibit.pressedSides()).toEqual(['bottom']);
     await bannerPlacementExhibit.choosesSide('bottom');
 
     expect(await bannerPlacementExhibit.pressedSides()).toEqual([]);
@@ -492,6 +494,7 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
     render(<TestApp at={demosAt(popoverFeaturesPath, '?demos-banner-goes=down')}/>);
     await bannerPlacementExhibit.saves();
     await bannerPlacementExhibit.saves();
+    expect(await bannerPlacementExhibit.newsUp()).toHaveLength(2);
 
     await bannerPlacementExhibit.newOneGoes('below');
 

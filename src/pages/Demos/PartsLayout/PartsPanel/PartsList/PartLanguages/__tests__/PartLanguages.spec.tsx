@@ -74,7 +74,8 @@ describe('the languages each part uses, in the parts list', () => {
 
     expect([
       partsPanel.sayingIfAny(panel, /^Uses (HTML|CSS|JavaScript)/),
+      partsPanel.sayingIfAny(panel, /^(HTML|CSS|JS)$/),
       partsPanel.sayingIfAny(panel, filledMarkMeans)
-    ]).toEqual([null, null]);
+    ]).toEqual([null, null, null]);
   });
 });

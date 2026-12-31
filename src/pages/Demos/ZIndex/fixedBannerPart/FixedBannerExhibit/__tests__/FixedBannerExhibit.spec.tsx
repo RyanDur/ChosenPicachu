@@ -139,6 +139,7 @@ describe('the banner exhibit, in why a fixed banner still loses', () => {
 
   test('should take the help button away when the reader steps back from the bigger number', async () => {
     render(<TestApp at={demosAt(fixedBanner, '?demos-banner=a-bigger-number-arrives')}/>);
+    expect(await fixedBannerExhibit.helpIfAny()).toBeVisible();
 
     await fixedBannerExhibit.stepTo('2 · Moved to the page');
 
