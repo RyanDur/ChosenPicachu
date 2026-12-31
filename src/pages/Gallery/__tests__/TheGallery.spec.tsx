@@ -1,6 +1,7 @@
 import {appAddress} from '@__test_support/appAddress';
 import {freshBrowser} from '@__test_support/freshBrowser';
 import {requestLog} from '@__test_support/requestLog';
+import {settling} from '@__test_support/settling';
 import {siteLinks} from '@__test_support/siteLinks';
 import {TestApp} from '@__test_support/TestApp';
 import {museumResponses, museumArt, standInMuseums} from '@components/museums/__test_support';
@@ -8,6 +9,7 @@ import {render, waitFor} from '@testing-library/react';
 import {http, HttpResponse} from 'msw';
 import {server} from '@__test_support/server';
 import {Paths} from '@navigation';
+import {readerTime} from '@page/pageTime/__test_support';
 import {environment} from '@transport';
 import {limits} from '@pages/Gallery/limits';
 import {openingChoices} from '@pages/Gallery/openingChoices';
@@ -21,6 +23,8 @@ const firstPiece = museumResponses.aic.allArt.data[0];
 const secondPiece = museumResponses.aic.allArt.data[1];
 
 const aicArtPieceResponse = museumResponses.aic.pieceAnswer(firstPiece);
+
+const readerPauseWaitMilliseconds = 2000;
 
 type LoadingSigns = {whileAsked: number; onceHung: number; onceOtherMuseumAnswers: number};
 
@@ -585,11 +589,14 @@ describe('The gallery.', () => {
 
   test('a page typed in the gallery settings waits while the reader stays in the field', async () => {
     standInMuseums.aic.answersEveryPage(museumResponses.aic.allArt);
-    render(<TestApp cameFrom={Paths.home} at={`${Paths.artGallery}?gallery-tab=aic`} pageHasFocus={() => true}/>);
+    const {time, passes} = readerTime.stepped();
+    render(<TestApp cameFrom={Paths.home} at={`${Paths.artGallery}?gallery-tab=aic`} pageHasFocus={() => true}
+      time={time}/>);
     await artGallery.framesAppear();
     await artGalleryPage.opensSettings();
 
     await artGalleryPage.typePageInSettings('2');
+    await settling.after(passes)(readerPauseWaitMilliseconds);
 
     expect(appAddress.search()).not.toHaveTextContent('gallery-page');
     await appAddress.backWhileTyping();
