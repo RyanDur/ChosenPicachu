@@ -22,15 +22,15 @@ export type DrawNotTaken = {
 type DrawUnheard = {readonly type: 'drawUnheard'};
 
 type TimePassed = {readonly type: 'timePassed'; readonly at: number};
-type GameExited = {readonly type: 'gameExited'; readonly at: number};
+type Exited = {readonly type: 'exited'; readonly at: number};
 type PageHidden = {readonly type: 'pageHidden'; readonly at: number};
-type GameEntered = {readonly type: 'gameEntered'; readonly at: number};
+type Entered = {readonly type: 'entered'; readonly at: number};
 type TimeTold = {readonly type: 'timeTold'; readonly left: TimeLeft; readonly at: number};
 
 export type OpenGameChange =
   | KeepingTold | Followed | NotPlayed | ResignationChosen | NotResigned
   | DrawAsked | DrawTaken | DrawNotTaken | DrawUnheard
-  | TimePassed | GameExited | PageHidden | GameEntered | TimeTold;
+  | TimePassed | Exited | PageHidden | Entered | TimeTold;
 
 const change = actions.creatorsOf<OpenGameChange>();
 
@@ -45,8 +45,8 @@ export const openGameChange = {
   drawNotTaken: change('drawNotTaken'),
   drawUnheard: change('drawUnheard'),
   timePassed: change('timePassed'),
-  gameExited: change('gameExited'),
+  exited: change('exited'),
   pageHidden: change('pageHidden'),
-  gameEntered: change('gameEntered'),
+  entered: change('entered'),
   timeTold: change('timeTold')
 };
