@@ -16,7 +16,6 @@ const pages = partPages.of(Tabs.accordions, accordionPartListings);
 
 const htmlAlone = {
   to: demoTab.address(Tabs.accordions),
-  heading: 'html-alone-heading',
   says: 'The browser shows and hides a details element’s text and remembers whether it is open, with no CSS and no script.'
 };
 
@@ -36,7 +35,7 @@ const book = partBook.of<BookPart>({
     },
     'how-a-sliding-fold-moves': {name: 'How a sliding fold moves', group: groups.platform, languages: ['CSS']}
   },
-  entryOf: part => pages.has(part) ? pages.entryOf(part) : htmlAlone
+  entryOf: (part, headingId) => pages.has(part) ? pages.entryOf(part) : {...htmlAlone, heading: headingId}
 });
 
 export const accordionParts: AccordionParts = {...book, shownAt: pages.shownAt};

@@ -14,13 +14,14 @@ type PartFacts = {
 type BookContents<Part extends string> = {
   readonly tab: Tabs;
   readonly parts: Readonly<Record<Part, PartFacts>>;
-  readonly entryOf: (part: Part) => Pick<PartsEntry, 'to' | 'heading' | 'says'>;
+  readonly entryOf: (part: Part, headingId: string) => Pick<PartsEntry, 'to' | 'heading' | 'says'>;
 };
 
 export type PartBook<Part extends string> = {
   readonly nameOf: (part: Part) => string;
   readonly ordinalOf: (part: Part) => number;
   readonly addressOf: (part: Part) => string;
+  readonly headingIdOf: (part: Part) => string;
   readonly saysOf: (part: Part) => string;
   readonly currentPart: (part: Part) => CurrentPart;
   readonly index: PartsIndex;
@@ -35,7 +36,9 @@ const of = <Part extends string>({tab, parts, entryOf}: BookContents<Part>): Par
 
   const nameOf = (part: Part): string => parts[part].name;
   const ordinalOf = (part: Part): number => inOrder.indexOf(part) + 1;
-  const addressOf = (part: Part): string => placeAddress.of(entryOf(part));
+  const headingIdOf = (part: Part): string => `${part}-heading`;
+  const placeOf = (part: Part) => entryOf(part, headingIdOf(part));
+  const addressOf = (part: Part): string => placeAddress.of(placeOf(part));
   const neighborOf = (part: Part, step: number): Maybe<Neighbor> =>
     maybe(inOrder[inOrder.indexOf(part) + step]).map((beside): Neighbor => ({
       type: 'part',
@@ -47,10 +50,11 @@ const of = <Part extends string>({tab, parts, entryOf}: BookContents<Part>): Par
     nameOf,
     ordinalOf,
     addressOf,
-    saysOf: part => entryOf(part).says,
+    headingIdOf,
+    saysOf: part => placeOf(part).says,
     currentPart: part => ({
       heading: nameOf(part),
-      headingId: `${part}-heading`,
+      headingId: headingIdOf(part),
       place: `${demoTab.names[tab]} · part ${ordinalOf(part)} of ${inOrder.length}`,
       previous: neighbors.before(tab, neighborOf(part, -1)),
       next: neighbors.after(tab, neighborOf(part, 1))
@@ -59,7 +63,7 @@ const of = <Part extends string>({tab, parts, entryOf}: BookContents<Part>): Par
       label,
       entries: held.map(part => {
         const {name, languages = []} = parts[part];
-        return {...entryOf(part), name, languages};
+        return {...placeOf(part), name, languages};
       })
     }))
   };
