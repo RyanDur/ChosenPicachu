@@ -25,7 +25,7 @@ describe('the home page', () => {
   });
 
   test('should link only the book the opener names and the page each introduction is for', () => {
-    expect(homePage.pageLinks()).toEqual([
+    expect(homePage.links()).toEqual([
       ['Resilient Web Design', 'https://resilientwebdesign.com/'],
       ['Read the Record', Paths.record],
       ['Read the Practice', Paths.practice],
@@ -34,19 +34,19 @@ describe('the home page', () => {
   });
 
   test('should open the Record from its introduction', async () => {
-    await homePage.followPageLink('Read the Record');
+    await homePage.follow('Read the Record');
 
     expect(appAddress.shown()).toBe(Paths.record);
   });
 
   test('should open Practice from its introduction', async () => {
-    await homePage.followPageLink('Read the Practice');
+    await homePage.follow('Read the Practice');
 
     expect(appAddress.shown()).toContain(Paths.practice);
   });
 
   test('should open the Demos from its introduction', async () => {
-    await homePage.followPageLink('Open the Demos');
+    await homePage.follow('Open the Demos');
 
     expect(appAddress.shown()).toContain(Paths.demos);
   });
@@ -65,7 +65,7 @@ describe('the home page, with the reader’s choices in its address', () => {
     render(<TestApp at={`${Paths.home}?demos-world=vanilla`}/>);
     await homePage.arrived();
 
-    expect(homePage.pageLinks().slice(1)).toEqual([
+    expect(homePage.links().slice(1)).toEqual([
       ['Read the Record', `${Paths.record}?demos-world=vanilla`],
       ['Read the Practice', `${Paths.practice}?demos-world=vanilla`],
       ['Open the Demos', `${Paths.demos}?demos-world=vanilla`]

@@ -489,7 +489,7 @@ describe('the rail opens each section where the reader left it', () => {
     await site.followRail('Home');
     await site.arrivedAt('Home');
 
-    await homePage.followPageLink('Open the Demos');
+    await homePage.follow('Open the Demos');
 
     await waitFor(() => expect(appAddress.path()).toHaveTextContent(demosAt('tables/menu')));
   });
@@ -499,7 +499,7 @@ describe('the rail opens each section where the reader left it', () => {
     await site.followRail('Home');
     await site.arrivedAt('Home');
 
-    await homePage.followPageLink('Read the Practice');
+    await homePage.follow('Read the Practice');
 
     await waitFor(() => expect(appAddress.path()).toHaveTextContent(practicePage.address('behavior')));
   });
@@ -522,7 +522,7 @@ describe('the rail opens each section where the reader left it', () => {
   test('should open the Demos from the home page’s link on their first tab when the place names no demo', async () => {
     render(<TestApp at={`${Paths.home}?demos-place=tables%2Fno-such-part`}/>);
 
-    await homePage.followPageLink('Open the Demos');
+    await homePage.follow('Open the Demos');
 
     await waitFor(() => expect(appAddress.path()).toHaveTextContent(demosAt('accordions')));
   });
@@ -619,7 +619,7 @@ describe('the rail says which page the reader is on', () => {
     render(<TestApp at={Paths.home}/>);
     await homePage.arrived();
 
-    await homePage.followPageLink('Read the Record');
+    await homePage.follow('Read the Record');
 
     await waitFor(() => expect(site.railLink('Record')).toHaveAttribute('aria-current', 'page'));
     expect(site.railLink('Record')).not.toHaveFocus();
