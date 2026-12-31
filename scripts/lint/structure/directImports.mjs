@@ -21,7 +21,6 @@ const readDirectly = new Set([
   // the rail reads it through Practice on every page, and the Record's index would bring the moments along
   'src/pages/Record/concerns.ts',
   // the rail reads these through the tabs' books on every page, and the part's index exports components
-  'src/pages/Demos/part/neighbors.ts',
   'src/pages/Demos/part/partBook.ts',
   'src/pages/Demos/part/partPages.ts',
   // the plain-script tables read the settings' index, and this hook would bring React into their frames
