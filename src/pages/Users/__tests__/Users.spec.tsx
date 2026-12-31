@@ -469,7 +469,7 @@ describe('the users page', () => {
     });
 
     it('viewing a user offers a door to add another', () => {
-      expect(usersTable.addNewUser()).toBeInTheDocument();
+      expect(usersTable.addLink()).toBeInTheDocument();
     });
 
     it('viewing a user offers a door to edit them', () => {
@@ -492,7 +492,7 @@ describe('the users page', () => {
     });
 
     test('editing a user offers no door to add another', () => {
-      expect(usersTable.addNewUserIfAny()).not.toBeInTheDocument();
+      expect(usersTable.addLinkIfAny()).not.toBeInTheDocument();
     });
 
     test('the date of birth is picked from a date field', () => {
