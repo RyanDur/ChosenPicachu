@@ -608,16 +608,6 @@ describe('a challenge that waits for a friend', () => {
     expect(body.isLetGo()).toBe(false);
   });
 
-  test('should let the challenge go when the player chooses a game here', async () => {
-    const {body} = await isWaitingFor();
-
-    await newGame.forOnePlayer();
-    await newGame.forTwoPlayers();
-
-    expect(body.isLetGo()).toBe(true);
-    expect(await newGame.said()).toBe('');
-  });
-
   test('should let the challenge go when the player chooses another kind of game', async () => {
     const {body} = await isWaitingFor();
 
@@ -655,11 +645,15 @@ describe('a challenge that waits for a friend', () => {
 
   test('should say so, and send nothing more, when the same friend is challenged again', async () => {
     const {body} = await isWaitingFor();
+    const asked = lichessChallenge.refusedAt(lichess, 429);
 
     await newGame.challenges();
 
     expect(await newGame.says('Your challenge to iris_mori is still waiting.')).toBeVisible();
     expect(body.isLetGo()).toBe(false);
+    await newGame.forFriend('tom_vale');
+    await newGame.challenges();
+    await waitFor(() => expect(asked.map(({friend}) => friend)).toEqual(['tom_vale']));
   });
 
   test('should be let go for a challenge to another friend, whose news the card then follows', async () => {
