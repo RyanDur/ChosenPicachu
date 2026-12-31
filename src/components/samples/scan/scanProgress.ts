@@ -19,13 +19,13 @@ export type ScanProgress = {
   readonly runs: readonly Run[];
   readonly code: readonly Stretch[];
   readonly stretch: Stretch;
-  readonly lineComments: ReadonlyMap<number, number>;
+  readonly lineCommentStartsByEnd: ReadonlyMap<number, number>;
   readonly elementEndedAt: number;
 };
 
 const from = (text: string, first: ScanState): ScanProgress => ({
   text, at: 0, stack: [first], runs: [], code: [], stretch: {start: 0, end: 0},
-  lineComments: new Map(), elementEndedAt: -1
+  lineCommentStartsByEnd: new Map(), elementEndedAt: -1
 });
 
 const innermost = ({stack}: ScanProgress): ScanState => stack[stack.length - 1];
