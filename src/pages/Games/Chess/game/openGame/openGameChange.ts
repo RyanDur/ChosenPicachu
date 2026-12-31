@@ -5,6 +5,7 @@ import {GameRecord} from '@components/chess/game';
 import {GameActionFailure} from '@components/lichess';
 import {KeepFailure} from '../../keptGames';
 import {DrawRequest, DrawReport} from '../draws';
+import {PlayerChoice} from './playerChoice';
 
 export type KeepingTold = {readonly type: 'keepingTold'; readonly notKept?: KeepFailure};
 export type Followed = {
@@ -12,9 +13,7 @@ export type Followed = {
 };
 export type OutMove = {readonly move: Move; readonly after: readonly Move[]};
 type NotPlayed = {readonly type: 'notPlayed'; readonly out: OutMove; readonly why: GameActionFailure};
-type ResignationChosen = {readonly type: 'resignationChosen'};
 type NotResigned = {readonly type: 'notResigned'; readonly why: GameActionFailure};
-type DrawAsked = {readonly type: 'drawAsked'; readonly asked: DrawRequest};
 type DrawTaken = {readonly type: 'drawTaken'; readonly asked: DrawRequest};
 export type DrawNotTaken = {
   readonly type: 'drawNotTaken'; readonly asked: DrawRequest; readonly why: GameActionFailure;
@@ -27,8 +26,6 @@ type PageHidden = {readonly type: 'pageHidden'; readonly at: number};
 type Entered = {readonly type: 'entered'; readonly at: number};
 type TimeTold = {readonly type: 'timeTold'; readonly left: TimeLeft; readonly at: number};
 
-export type PlayerChoice = ResignationChosen | DrawAsked;
-
 export type OpenGameChange =
   | PlayerChoice | KeepingTold | Followed | NotPlayed | NotResigned
   | DrawTaken | DrawNotTaken | DrawUnheard
@@ -40,9 +37,7 @@ export const openGameChange = {
   keepingTold: change('keepingTold'),
   followed: change('followed'),
   notPlayed: change('notPlayed'),
-  resignationChosen: change('resignationChosen'),
   notResigned: change('notResigned'),
-  drawAsked: change('drawAsked'),
   drawTaken: change('drawTaken'),
   drawNotTaken: change('drawNotTaken'),
   drawUnheard: change('drawUnheard'),

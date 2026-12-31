@@ -1,4 +1,4 @@
 import {useContext} from 'react';
-import {OpenGameContext} from './openGameContext';
+import {GameInPlay, OpenGameContext} from './openGameContext';
 
-export const useOpenGame = () => useContext(OpenGameContext);
+export const useOpenGame = (): GameInPlay => useContext(OpenGameContext);

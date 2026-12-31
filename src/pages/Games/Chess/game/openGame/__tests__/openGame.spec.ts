@@ -4,6 +4,7 @@ import {game, gameChange, gameReading, Game} from '@components/chess/game';
 import {draws} from '../../draws';
 import {openGame} from '../openGame';
 import {openGameChange} from '../openGameChange';
+import {playerChoice} from '../playerChoice';
 
 type GameMoves = Game['moves'];
 
@@ -184,7 +185,7 @@ describe('a decline Lichess did not answer', () => {
       plays: () => asyncSuccess(undefined)
     });
     open.dispatch(openGameChange.followed({record: {moves: [kingsPawn]}, offered}));
-    open.dispatch(openGameChange.drawAsked({asked: 'declining'}));
+    open.dispatch(playerChoice.drawAsked({asked: 'declining'}));
     open.dispatch(openGameChange.drawNotTaken({asked: 'declining', why: 'silent'}));
     return open;
   };
@@ -217,7 +218,7 @@ describe('a decline Lichess did not answer', () => {
 
   test('should not be said beside their next offer when a move is taken back', () => {
     const open = declinedInSilence();
-    open.dispatch(openGameChange.drawAsked({asked: 'declining'}));
+    open.dispatch(playerChoice.drawAsked({asked: 'declining'}));
     open.dispatch(openGameChange.drawTaken({asked: 'declining'}));
     open.dispatch(openGameChange.followed({record: {moves: [kingsPawn, knight]}}));
     open.dispatch(openGameChange.followed({record: {moves: [kingsPawn, knight]}, offered}));
@@ -230,7 +231,7 @@ describe('a decline Lichess did not answer', () => {
 
   test('should still be said when Lichess sends the offer once more after taking the decline', () => {
     const open = declinedInSilence();
-    open.dispatch(openGameChange.drawAsked({asked: 'declining'}));
+    open.dispatch(playerChoice.drawAsked({asked: 'declining'}));
     open.dispatch(openGameChange.drawTaken({asked: 'declining'}));
 
     open.dispatch(openGameChange.followed({record: {moves: [kingsPawn]}, offered}));

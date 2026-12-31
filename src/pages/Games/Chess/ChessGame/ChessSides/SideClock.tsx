@@ -5,9 +5,8 @@ import {unions} from '@components/unions';
 import {Clock, TimeLeft, timeLeftText} from '@components/chess/clock';
 import {Side} from '@components/chess/pieces';
 import {useGameReading} from '../../game/gameReading';
-import {gameClock, useOpenGame} from '../../game/openGame';
+import {useHasClockStarted, useOpenGame, useTimeLeft} from '../../game/openGame';
 import {gameWords} from '../../gameWords';
-import {useTimeLeft} from './useTimeLeft';
 
 type Standing = 'waiting' | 'running' | 'low' | 'out';
 
@@ -24,13 +23,14 @@ const millisecondsOn = (clock: Clock, side: Side, timeLeft?: TimeLeft): number =
   maybe(timeLeft).mBind(left => unions.someCaseOf(clock, {wholeGame: (): number => left[side]})).orElse(Infinity);
 
 export const SideClock: FC<{side: Side}> = ({side}) => {
-  const {kind, played} = useOpenGame();
+  const {kind} = useOpenGame();
+  const hasClockStarted = useHasClockStarted();
   const reading = useGameReading();
   const {clock} = kind;
   const timeLeft = useTimeLeft().orElse(undefined);
   const standing = (milliseconds: number): Standing => {
     if (reading.hasEnded()) return milliseconds === 0 ? 'out' : 'waiting';
-    if (not(reading.isToMove(side) && gameClock.isRunning(played))) return 'waiting';
+    if (not(reading.isToMove(side) && hasClockStarted)) return 'waiting';
     return milliseconds <= lowInMilliseconds ? 'low' : 'running';
   };
   return has(clock) && <span role="timer" aria-label={gameWords.clockNamed(kind, side)}
