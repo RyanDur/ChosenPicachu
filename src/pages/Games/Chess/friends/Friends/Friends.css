@@ -1,5 +1,6 @@
 .chess-friends {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   padding: var(--base-x-2) var(--base-x-3) var(--base);
 
   .friends-card {

@@ -1,12 +1,14 @@
 .whole-story,
 .story-card,
 .story-title {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: var(--base-x-0_5);
 }
 
 .story-cards {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: var(--base);
 }
 

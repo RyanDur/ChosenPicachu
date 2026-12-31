@@ -1,5 +1,6 @@
 .menu-beside-its-button {
-    display: grid;
+    display: flex;
+    flex-direction: column;
     row-gap: var(--base-x-2);
 
     .little-page {

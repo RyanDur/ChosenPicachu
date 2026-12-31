@@ -1,10 +1,12 @@
 .parts-index {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: var(--base);
 }
 
 .parts-index-list {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   padding-inline-start: var(--base-x-4);
 }
 

@@ -75,7 +75,8 @@
 
 .feedback-heading {
   grid-area: heading;
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: var(--base);
   padding: var(--base-x-2);
 }

@@ -8,7 +8,8 @@
   padding: var(--base-x-2);
 
   &[open] {
-    display: grid;
+    display: flex;
+    flex-direction: column;
     gap: var(--base-x-1_5);
   }
 }
@@ -21,9 +22,10 @@
   @media (--few-words-wide) { grid-template-columns: repeat(2, 1fr); }
 
   .chess-promotion {
-    display: grid;
-    place-content: center;
-    justify-items: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
     gap: var(--base-x-0_25);
     min-block-size: var(--base-x-8);
   }
@@ -32,7 +34,7 @@
 .chess-promotions-asked { margin-block-end: var(--base-x-1_5); }
 
 .chess-taken-back {
-  justify-self: start;
+  align-self: start;
   margin-inline-start: calc(var(--base-x-0_75) * -1);
   padding-inline: var(--base-x-0_75);
 }

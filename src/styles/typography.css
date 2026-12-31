@@ -245,7 +245,8 @@
 }
 
 .prose {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: var(--base-x-2);
   padding: var(--base-x-3);
   text-wrap: pretty;

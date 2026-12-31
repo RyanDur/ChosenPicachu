@@ -1,6 +1,7 @@
 .what-the-trader-told-us,
 .what-this-tab-builds-on {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: var(--base);
 }
 

@@ -1,7 +1,8 @@
 .tutorial-figure {
   --drawn-growth: tan(atan2(var(--root-font-size), 10px));
 
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: var(--base);
   container-type: inline-size;
 

@@ -11,9 +11,9 @@
   .trade-path-step {
     min-inline-size: 0;
     padding: var(--base) var(--base-x-1_5);
-    display: grid;
+    display: flex;
+    flex-direction: column;
     gap: var(--base-x-0_25);
-    align-content: start;
   }
 
   .trade-path-says {

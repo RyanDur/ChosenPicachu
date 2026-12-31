@@ -1,5 +1,6 @@
 .menu-in-the-top-layer {
-    display: grid;
+    display: flex;
+    flex-direction: column;
     gap: var(--base-x-2);
 
     .little-card {
@@ -46,6 +47,6 @@
         display: flex;
         align-items: center;
         gap: var(--base);
-        justify-self: start;
+        align-self: start;
     }
 }

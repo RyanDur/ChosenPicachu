@@ -1,11 +1,13 @@
 .walked-through {
   padding: var(--base-x-2);
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: var(--base);
 }
 
 .confirmation {
   padding-inline-start: var(--base-x-2_5);
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: var(--base-x-0_5);
 }

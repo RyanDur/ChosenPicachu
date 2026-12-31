@@ -69,19 +69,22 @@
 
     > .beside {
         grid-column: auto;
-        display: grid;
+        display: flex;
+        flex-direction: column;
         gap: var(--base-x-1_5);
         align-self: start;
     }
 }
 
 .where-we-meet-it {
-    display: grid;
+    display: flex;
+    flex-direction: column;
     gap: var(--base-x-0_5);
 }
 
 .sort-list:popover-open {
-    display: grid;
+    display: flex;
+    flex-direction: column;
     gap: var(--base-x-0_5);
     padding: var(--base-x-0_75);
 }

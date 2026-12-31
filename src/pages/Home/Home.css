@@ -34,19 +34,20 @@
 
   .page-introductions {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--base-x-5);
     margin: var(--base-x-3) 0 0;
     padding: var(--base-x-4) 0 var(--base-x-2);
   }
 
   .page-introduction {
-    display: grid;
+    display: flex;
+    flex-direction: column;
     gap: var(--base-x-1_5);
-    align-content: start;
   }
 
   .way-on {
-    justify-self: start;
+    align-self: start;
   }
 }
 
@@ -95,15 +96,13 @@
       }
 
       .page-introductions {
-        grid-template-columns: none;
+        grid-template-columns: minmax(0, 1fr);
       }
     }
   }
 
   @container home (width >= 68.8rem) {
     .home .page-plates-drawing {
-      display: flex;
-      flex-direction: column;
       margin: 0;
       container-type: normal;
       max-inline-size: var(--drawn-width);
