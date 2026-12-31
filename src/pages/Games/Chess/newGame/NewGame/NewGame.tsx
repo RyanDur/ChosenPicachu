@@ -1,4 +1,4 @@
-import {FC, useId} from 'react';
+import {FC, ReactElement, useId} from 'react';
 import {Choice, PillGlider} from '@components/PillGlider';
 import {ColorChoice} from '@components/lichess';
 import {CarriedLink} from '@navigation/carriedLink';
@@ -9,12 +9,10 @@ import {ChallengeButton} from './ChallengeButton';
 import {ClockChoice} from './ClockChoice';
 import {FriendField} from './FriendField';
 import {useListedFriends} from '../../friends/knownFriends';
-import {StorageNote} from './StorageNote';
+import {NewGameNote} from './NewGameNote';
 import {useNewGameClock} from '../newGameClock';
-import {useOpponentChoice, useNewGameFriend} from '../newGameFriend';
-import {SignInGate} from './SignInGate';
+import {matchOpponent, useOpponentChoice, useNewGameFriend} from '../newGameFriend';
 import {ComputerGameButton} from './ComputerGameButton';
-import {starts, useStart} from '../../computerGameStart';
 import {useSpeedWarning} from './useSpeedWarning';
 import './NewGame.css';
 
@@ -26,14 +24,11 @@ const colors: readonly Choice<ColorChoice>[] = [
   {words: 'white', value: 'white'}, {words: 'either', value: 'either'}, {words: 'black', value: 'black'}
 ];
 
-const tooFastSaid = 'The clock is too fast for an online game. Open Clock to change it.';
-
 export const NewGame: FC = () => {
   const {players, level, color, forPlayers, atLevel, playing} = useNewGame();
   const against = useOpponentChoice();
   const {friend} = useNewGameFriend();
-  const {start} = useStart();
-  const {said, sends, choosesAnotherGame, whenAccepted} = useChallenge();
+  const {sends, choosesAnotherGame} = useChallenge();
   const {clock} = useNewGameClock();
   const {listedAs} = useListedFriends();
   const {isTooFast} = useSpeedWarning();
@@ -72,22 +67,13 @@ export const NewGame: FC = () => {
     </fieldset>
     <ClockChoice/>
     <FriendField form={friendForm} onEntered={challengesThem}/>
-    <p className="new-game-said paragraph muted-ink">
-      <output>
-        {against === 'computer' && <SignInGate signInFirst="Lichess’s computer needs you signed in.">
-          {isTooFast ? tooFastSaid : starts.said(start)}
-        </SignInGate>}
-        {against === 'friend' && <SignInGate signInFirst="Playing online needs you signed in.">
-          {isTooFast ? tooFastSaid : said}
-        </SignInGate>}
-        {against === 'friend' && whenAccepted(id => <> <CarriedLink className="club-linked reachable"
-          to={chessPlaces.toGame(id)} leaving={chessPlaces.namesDroppedAtBoard}>Go to the game.</CarriedLink></>)}
-        {against === 'someoneHere' && <StorageNote/>}
-      </output>
-    </p>
-    {against === 'computer' && <ComputerGameButton/>}
-    {against === 'friend' && <ChallengeButton form={friendForm}/>}
-    {against === 'someoneHere' && <CarriedLink className="new-game-go club-pressable smoked-while-disabled" to={chessPlaces.toGame(chessPlaces.newGame)}
-      leaving={chessPlaces.namesDroppedBeforeMoves}>Start a game</CarriedLink>}
+    <NewGameNote/>
+    {matchOpponent(against, {
+      computer: (): ReactElement => <ComputerGameButton/>,
+      friend: (): ReactElement => <ChallengeButton form={friendForm}/>,
+      someoneHere: (): ReactElement => <CarriedLink className="new-game-go club-pressable smoked-while-disabled"
+        to={chessPlaces.toGame(chessPlaces.newGame)}
+        leaving={chessPlaces.namesDroppedBeforeMoves}>Start a game</CarriedLink>
+    }).orNull()}
   </section>;
 };
