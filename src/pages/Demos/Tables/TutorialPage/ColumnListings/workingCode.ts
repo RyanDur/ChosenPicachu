@@ -66,10 +66,10 @@ export const workingCode: Record<World, readonly string[]> = {
     reducerPath, movesPath, arrangedColumnsTablePath, tableBuildPath, keptColumnsPath, columnOrderHookPath,
     columnOrderPath, landedEntryPath, readerArrivalPath, columnTraversalPath, rowPath, headersPath, namedCellsPath,
     reportPath, sortableTableCssPath, tableBuildCssPath, tableRoomCssPath, tickedCellCssPath],
-  vanilla: [...sharedCode, ownSizesPath, namedSizesPath, surveyedTablePath, reducerPath, movesPath, dragSortablePath,
-    columnGripPath, carryPath, columnMovesPath, cellMotionPath, bootPath, framedColumnsPath, framesPagePath,
-    chosenColumnsPath, choicesMessagePath, choicesAppliedPath, columnsMovedPath, tableBuildPath, tableFramePath,
-    frameHearingPath, frameTellingPath, frameMessagesPath, columnOrderHookPath, landedEntryPath, columnTraversalPath,
-    addressedChoicesPath, columnOrderPath, frameColumnsPath, reportPath, sortableTableCssPath, tableBuildCssPath,
-    tableRoomCssPath, tickedCellCssPath, frameHtmlPath, surfaceCssPath]
+  vanilla: [...sharedCode, ownSizesPath, namedSizesPath, surveyedTablePath, reducerPath, movesPath, dragsPath,
+    tracesPath, tableStatePath, dragSortablePath, columnGripPath, carryPath, columnMovesPath, cellMotionPath, bootPath,
+    framedColumnsPath, framesPagePath, chosenColumnsPath, choicesMessagePath, choicesAppliedPath, columnsMovedPath,
+    tableBuildPath, tableFramePath, frameHearingPath, frameTellingPath, frameMessagesPath, columnOrderHookPath,
+    landedEntryPath, columnTraversalPath, addressedChoicesPath, columnOrderPath, frameColumnsPath, reportPath,
+    sortableTableCssPath, tableBuildCssPath, tableRoomCssPath, tickedCellCssPath, frameHtmlPath, surfaceCssPath]
 };
