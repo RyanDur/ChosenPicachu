@@ -17,16 +17,20 @@ describe('the moves Lichess sends and takes', () => {
     expect(uciMoves.readFrom('e7e8n').orNull()).toEqual([{from: 'e7', to: 'e8', becomes: 'knight'}]);
   });
 
-  test('should not let a pawn become a king', () => {
-    expect(uciMoves.readFrom('e7e8k').orNull()).toEqual([{from: 'e7', to: 'e8'}]);
+  test('should not be read when a pawn becomes a king', () => {
+    expect(uciMoves.readFrom('e7e8k').orNull()).toBeNull();
   });
 
-  test('should not let a pawn stay a pawn', () => {
-    expect(uciMoves.readFrom('e7e8p').orNull()).toEqual([{from: 'e7', to: 'e8'}]);
+  test('should not be read when a pawn becomes a pawn', () => {
+    expect(uciMoves.readFrom('e7e8p').orNull()).toBeNull();
   });
 
-  test('should say what a pawn becomes in small letters only', () => {
-    expect(uciMoves.readFrom('e7e8Q').orNull()).toEqual([{from: 'e7', to: 'e8'}]);
+  test('should not be read when what a pawn becomes is a capital letter', () => {
+    expect(uciMoves.readFrom('e7e8Q').orNull()).toBeNull();
+  });
+
+  test('should not be read when more follows what a pawn becomes', () => {
+    expect(uciMoves.readFrom('e7e8qq').orNull()).toBeNull();
   });
 
   test('should be written as the two squares', () => {

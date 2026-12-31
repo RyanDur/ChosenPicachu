@@ -1,4 +1,4 @@
-import {failure, has, maybe, Maybe, Result, success} from '@ryandur/sand';
+import {failure, has, maybe, Maybe, Result, some, success} from '@ryandur/sand';
 import {Move, Square, squares} from '@components/chess';
 import {pawn, pieces, Promoted} from '@components/chess/pieces';
 
@@ -11,11 +11,12 @@ const promotionLettered = (letter: string): Maybe<Promoted> =>
 
 const squareNamed = (name: string): Maybe<Square> => maybe(squares.inOrder.find(square => square === name));
 
+const promotionIn = (letter: string): Maybe<Pick<Move, 'becomes'>> =>
+  has(letter) ? promotionLettered(letter).map(becomes => ({becomes})) : some({});
+
 const moveIn = (written: string): Result<Move, MoveReadFailure> =>
-  squareNamed(written.slice(0, 2)).and(squareNamed(written.slice(2, 4))).either(
-    ([from, to]): Result<Move, MoveReadFailure> => success(
-      promotionLettered(written.slice(4)).map((becomes): Move => ({from, to, becomes})).orElse({from, to})
-    ),
+  squareNamed(written.slice(0, 2)).and(squareNamed(written.slice(2, 4))).and(promotionIn(written.slice(4))).either(
+    ([[from, to], promotion]): Result<Move, MoveReadFailure> => success({from, to, ...promotion}),
     () => failure('unreadable')
   );
 
