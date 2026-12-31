@@ -22,7 +22,7 @@ export const tradeBucketsPart = {
     return paragraphs.reading(paragraph);
   },
   result: async (): Promise<HTMLElement> => within(await exhibitRegion()).getByText(/^\d+ trades? so far, in /),
-  liveRegionsCounting: async (): Promise<HTMLElement[]> => within(await exhibitRegion()).queryAllByRole('status')
+  liveRegionsCounting: async (): Promise<HTMLElement[]> => within(await part()).queryAllByRole('status', {hidden: true})
     .filter(region => /trades? so far/.test(region.textContent ?? '')),
   feedAnnouncement: async (): Promise<HTMLElement> =>
     within(await part()).getByRole('status', {name: 'what the feed kept'}),

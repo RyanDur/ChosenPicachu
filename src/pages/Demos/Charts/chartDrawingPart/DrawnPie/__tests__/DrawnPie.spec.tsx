@@ -1,4 +1,5 @@
 import {render} from '@testing-library/react';
+import {announcements} from '@__test_support/announcements';
 import {TestApp} from '@__test_support/TestApp';
 import {demosAt} from '@pages/Demos/__test_support';
 import {drawnPie} from '../__test_support/drawnPie';
@@ -10,7 +11,7 @@ describe('drawing the pie', () => {
   test('should keep what the script does out of what a screen reader announces', async () => {
     render(<TestApp at={piePage}/>);
 
-    expect(await drawnPie.script()).not.toHaveRole('status');
+    expect(announcements.include(await drawnPie.script())).toBe(false);
   });
 
   test('should open the part with the need the pie answers', async () => {

@@ -1,4 +1,5 @@
 import {render} from '@testing-library/react';
+import {announcements} from '@__test_support/announcements';
 import {TestApp} from '@__test_support/TestApp';
 import {demosAt} from '@pages/Demos/__test_support';
 import {drawnCandles} from '../__test_support/drawnCandles';
@@ -10,7 +11,7 @@ describe('drawing the candles', () => {
   test('should keep what the script does out of what a screen reader announces', async () => {
     render(<TestApp at={candlesPage}/>);
 
-    expect(await drawnCandles.script()).not.toHaveRole('status');
+    expect(announcements.include(await drawnCandles.script())).toBe(false);
   });
 
   test('should open the part with the need the candles answer', async () => {

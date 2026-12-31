@@ -1,4 +1,5 @@
 import {render} from '@testing-library/react';
+import {announcements} from '@__test_support/announcements';
 import {TestApp} from '@__test_support/TestApp';
 import {readerTime} from '@page/pageTime/__test_support';
 import {appAddress} from '@__test_support/appAddress';
@@ -152,13 +153,13 @@ describe('what a screen reader hears', () => {
   test('nothing of how many messages we keep', async () => {
     render(<TestApp at={socketPage} time={steppedTime.time}/>);
 
-    expect(await tradeSocketPart.keepCount()).not.toHaveRole('status');
+    expect(announcements.include(await tradeSocketPart.keepCount())).toBe(false);
   });
 
   test('nothing of what the drawing stands in for', async () => {
     render(<TestApp at={socketPage} time={steppedTime.time}/>);
 
-    expect(await tradeSocketPart.inThisDrawing()).not.toHaveRole('status');
+    expect(announcements.include(await tradeSocketPart.inThisDrawing())).toBe(false);
   });
 
   test('nothing while the feed ticks by itself', async () => {

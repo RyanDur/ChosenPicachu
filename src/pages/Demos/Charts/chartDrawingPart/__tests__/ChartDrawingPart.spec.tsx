@@ -1,4 +1,5 @@
 import {render, waitFor} from '@testing-library/react';
+import {announcements} from '@__test_support/announcements';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/appAddress';
 import {standInFeed} from '@components/market/__test_support';
@@ -19,7 +20,7 @@ describe('drawing the chart', () => {
   test('should keep what the script does out of what a screen reader announces', async () => {
     render(<TestApp at={chartDrawingPage}/>);
 
-    expect(await chartDrawingPart.script()).not.toHaveRole('status');
+    expect(announcements.include(await chartDrawingPart.script())).toBe(false);
   });
 
   test('should list the four made-up buckets’ closing prices beside the buttons', async () => {
