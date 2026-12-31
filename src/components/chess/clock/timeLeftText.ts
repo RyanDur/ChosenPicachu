@@ -1,5 +1,5 @@
 import {maybe} from '@ryandur/sand';
-import {secondsInDay, secondsInHour} from 'date-fns/constants';
+import {timeLengths} from '@components/dates';
 import {unions} from '@components/unions';
 import {Side} from '../pieces';
 import {Clock} from './clocks';
@@ -28,9 +28,10 @@ const onCard = (clock: Clock, side: Side, left?: TimeLeft): string =>
     eachMove: (): string => 'for this move'
   })}`;
 
-const newMoveAllowanceSeconds = secondsInHour;
+const newMoveAllowanceSeconds = timeLengths.secondsInHour;
 
-const wholeDays = (seconds: number): number => Math.floor((seconds + newMoveAllowanceSeconds) / secondsInDay);
+const wholeDays = (seconds: number): number =>
+  Math.floor((seconds + newMoveAllowanceSeconds) / timeLengths.secondsInDay);
 
 const ofMove = (seconds: number): string =>
   wholeDays(seconds) < 1 ? ofGame(seconds * 1000) : ofDays(wholeDays(seconds));

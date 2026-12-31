@@ -1,6 +1,6 @@
 import {render, waitFor} from '@testing-library/react';
-import {addHours} from 'date-fns';
 import {Paths} from '@navigation';
+import {timeLengths} from '@components/dates';
 import {environment} from '@transport';
 import {appAddress} from '@__test_support/appAddress';
 import {FreshBrowser} from '@__test_support/freshBrowser';
@@ -1005,7 +1005,7 @@ describe('asking Lichess for leave to read who a player follows', () => {
   test('should say Lichess is busy when the sign-in ran out while Lichess was answering', async () => {
     const {time, movesTo} = readerTime.heldIn('UTC', new Date().toISOString());
     const {lets} = await waitsForAnswer(time);
-    movesTo(addHours(new Date(), 2).toISOString());
+    movesTo(new Date(Date.now() + 2 * timeLengths.millisecondsInHour).toISOString());
 
     lets.beBusy();
 

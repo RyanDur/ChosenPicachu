@@ -1,7 +1,7 @@
 import {waitFor} from '@testing-library/react';
-import {millisecondsInSecond} from 'date-fns/constants';
 import {appAddress} from '@__test_support/appAddress';
 import {Paths} from '@navigation';
+import {timeLengths} from '@components/dates';
 import {environment} from '@transport';
 import {followedPlayers, lichessGame} from '@components/lichess/__test_support';
 import {homePage} from '../../Home/__test_support/homePage';
@@ -10,6 +10,8 @@ import {chessDashboard} from '../Chess/ChessClub/ChessDashboard/__test_support/c
 import {newGame} from '../Chess/newGame/NewGame/__test_support/newGame';
 import {playersTime} from '../Chess/__test_support/playersTime';
 import {signIn} from '../Chess/seat/__test_support/signIn';
+
+const {millisecondsInSecond} = timeLengths;
 
 const openGame = `${Paths.games}?games-board=kept#chess-game`;
 

@@ -1,8 +1,10 @@
 import {delay, http, HttpResponse} from 'msw';
 import {asyncSuccess} from '@ryandur/sand';
-import {millisecondsInSecond} from 'date-fns/constants';
+import {timeLengths} from '@components/dates';
 import {server} from '@__test_support/server';
 import {steppedLichess} from './steppedLichess';
+
+const {millisecondsInSecond} = timeLengths;
 
 const longestWatchInSeconds = 30;
 

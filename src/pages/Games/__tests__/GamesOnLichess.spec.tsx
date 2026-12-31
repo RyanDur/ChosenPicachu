@@ -1,6 +1,6 @@
 import {waitFor} from '@testing-library/react';
-import {millisecondsInSecond, secondsInHour} from 'date-fns/constants';
 import {Paths} from '@navigation';
+import {timeLengths} from '@components/dates';
 import {environment} from '@transport';
 import {appAddress} from '@__test_support/appAddress';
 import {FreshBrowser} from '@__test_support/freshBrowser';
@@ -12,6 +12,8 @@ import {newGame} from '../Chess/newGame/NewGame/__test_support/newGame';
 import {playersTime} from '../Chess/__test_support/playersTime';
 import {signIn} from '../Chess/seat/__test_support/signIn';
 import {KeptGame, keptGames} from '../Chess/keptGames';
+
+const {millisecondsInSecond, secondsInHour} = timeLengths;
 
 const lichess = environment.lichessDomain;
 

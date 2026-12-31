@@ -1,7 +1,9 @@
 import {asyncFailure, asyncResult, asyncSuccess, Result} from '@ryandur/sand';
-import {millisecondsInMinute} from 'date-fns/constants';
+import {timeLengths} from '@components/dates';
 import {HTTPError} from '@transport';
 import {steppedLichess} from '../../__test_support/steppedLichess';
+
+const {millisecondsInMinute} = timeLengths;
 
 const outcomeOf = async (asked: Result.Async<string, HTTPError>): Promise<string> =>
   (await asked.value).either(answer => answer, error => error);

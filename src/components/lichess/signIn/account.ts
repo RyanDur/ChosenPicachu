@@ -1,7 +1,7 @@
 import {asyncFailure, asyncSuccess, maybe, Result} from '@ryandur/sand';
 import * as schema from 'schemawax';
-import {millisecondsInSecond} from 'date-fns/constants';
 import {decoded, http, HTTPError} from '@transport';
+import {timeLengths} from '@components/dates';
 import {tokenHeader} from '../tokenHeader';
 import {clientId} from './clientId';
 import {PlayerRequest} from '../playerRequest';
@@ -95,7 +95,7 @@ const signIn = (
     .mBind(decoded.by(tokenGiven))
     .mBind(({access_token: token, expires_in: seconds}) => nameOf({lichess, timeouts}, token, signal)
       .map((holder): SignIn => ({
-        token, ...holder, ends: now + seconds * millisecondsInSecond, permissions
+        token, ...holder, ends: now + seconds * timeLengths.millisecondsInSecond, permissions
       })))
     .or(error => asyncFailure(accountFailure(error)));
 };

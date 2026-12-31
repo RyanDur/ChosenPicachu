@@ -1,6 +1,6 @@
 import {render, waitFor} from '@testing-library/react';
-import {millisecondsInSecond} from 'date-fns/constants';
 import {Paths} from '@navigation';
+import {timeLengths} from '@components/dates';
 import {environment} from '@transport';
 import {freshBrowser} from '@__test_support/freshBrowser';
 import {heldClock} from '@__test_support/heldClock';
@@ -13,6 +13,8 @@ import {chessDashboard} from '../../../ChessClub/ChessDashboard/__test_support/c
 import {openKeptGame} from '../../../__test_support/openKeptGame';
 import {KeptGame, keptGames} from '../../../keptGames';
 import {signIn} from '../../../seat/__test_support/signIn';
+
+const {millisecondsInSecond} = timeLengths;
 
 const bothMovedOnce: readonly Move[] = [{from: 'e2', to: 'e4'}, {from: 'e7', to: 'e5'}];
 

@@ -1,5 +1,5 @@
 import {http, HttpResponse} from 'msw';
-import {millisecondsInHour} from 'date-fns/constants';
+import {timeLengths} from '@components/dates';
 import {freshBrowser} from '@__test_support/freshBrowser';
 import {heldLocks} from '@__test_support/heldLocks';
 import {server} from '@__test_support/server';
@@ -140,7 +140,10 @@ describe('a sign-in that runs out while the page is open', () => {
       session.onSignInEnded(() => told.push('ended'));
       return {session, told};
     };
-    return {browser, now: clock.now, opensTab, signInRunsOut: () => passesBeforeAnyTimer(millisecondsInHour)};
+    return {
+      browser, now: clock.now, opensTab,
+      signInRunsOut: () => passesBeforeAnyTimer(timeLengths.millisecondsInHour)
+    };
   };
 
   // a tab hears of a write a moment after it, so a tab opened after this one does not

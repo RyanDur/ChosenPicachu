@@ -1,9 +1,11 @@
 import {http, HttpResponse} from 'msw';
-import {millisecondsInSecond} from 'date-fns/constants';
+import {timeLengths} from '@components/dates';
 import {server} from '@__test_support/server';
 import {sentChallenges} from '../../__test_support';
 import {ChallengeListNews, incomingChallenges} from '../incomingChallenges';
 import {steppedLichess} from '../../__test_support/steppedLichess';
+
+const {millisecondsInSecond} = timeLengths;
 
 const lichess = 'https://lichess.test';
 
