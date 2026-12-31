@@ -1,6 +1,6 @@
 export {bodyLines} from './bodyLines';
 export {decoded} from './decoded';
-export type {SessionEntries, Environment, SessionEntry, Workers} from './environment';
+export type {Environment} from './environment';
 export {environment} from './environment';
 export {http} from './http';
 export {HTTPError} from './httpError';
@@ -10,3 +10,4 @@ export {errorsByStatus} from './errorsByStatus';
 export {storageRefusal, type StorageRefusal} from './storageRefusal';
 export {errorPhrases} from './errorPhrases';
 export {emptyEnvironment} from './emptyEnvironment';
+export type {Workers} from './workers';

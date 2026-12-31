@@ -1,4 +1,5 @@
 import {render, waitFor} from '@testing-library/react';
+import {freshBrowser} from '@__test_support/freshBrowser';
 import {appAddress} from '@__test_support/appAddress';
 import {readingOrder} from '@__test_support/readingOrder';
 import {pageTakeover} from '@__test_support/pageTakeover';
@@ -8,6 +9,7 @@ import {standInFeed} from '@components/market/__test_support';
 import {chartPageAt, demosPage, demosAt} from '@pages/Demos/__test_support';
 import {partFoot} from '@pages/Demos/part/PartFoot/__test_support/partFoot';
 import {chartDesk} from '../../ChartDesk/__test_support/chartDesk';
+import {readersTab} from '../__test_support/readersTab';
 import {standInClipboard} from '../__test_support/standInClipboard';
 import {workspacePart} from '../__test_support/workspacePart';
 import {PrerenderedWorkspace} from '../__test_support/PrerenderedWorkspace';
@@ -160,7 +162,7 @@ describe('the workspace part', () => {
 
   test('should announce only what answers a press, the copy outcome and the desk report, apart from the feed lamp', async () => {
     render(<TestApp at={chartPageAt('the-workspace', '?demos-charts=pie,bogus')}
-      environment={{origin: 'https://reader.example', clipboard: standInClipboard.accepting()}}/>);
+      page={readersTab({clipboard: standInClipboard.accepting()})}/>);
     await workspacePart.lineLabeled('What the page left out:');
     await workspacePart.copiesLink();
 
@@ -242,7 +244,7 @@ describe('the workspace part', () => {
       const desk = 'https://reader.example/demos/charts/the-workspace/';
       const navigation = workspacePart.sessionEntries(
         [`${desk}?demos-charts=candles`, 'https://reader.example/demos/charts/', desk, `${desk}?demos-charts=pie`], 3);
-      render(<TestApp at={workspacePage} environment={{navigation}}/>);
+      render(<TestApp at={workspacePage} page={freshBrowser({navigation}).tab()}/>);
 
       expect(await workspacePart.lineLabeled('Back:')).toHaveTextContent(new RegExp('^Back: 1 earlier desk to go '
         + 'back to\\. An add, a removal, a move with the arrow keys and a chosen period each leave one\\. A drag leaves '
@@ -252,7 +254,7 @@ describe('the workspace part', () => {
     test('where the browser lists an earlier address with the same desk, should not count it for Back', async () => {
       const desk = 'https://reader.example/demos/charts/the-workspace/?demos-charts=pie';
       const navigation = workspacePart.sessionEntries([desk, `${desk}&demos-world=vanilla`], 1);
-      render(<TestApp at={workspacePage} environment={{navigation}}/>);
+      render(<TestApp at={workspacePage} page={freshBrowser({navigation}).tab()}/>);
 
       expect(await workspacePart.lineLabeled('Back:'))
         .toHaveTextContent(/^Back: no earlier desk yet\. Change the desk, then press Back\.$/);
@@ -261,7 +263,7 @@ describe('the workspace part', () => {
     test('where the browser lists two earlier desks, should count both for Back', async () => {
       const desk = 'https://reader.example/demos/charts/the-workspace/';
       const navigation = workspacePart.sessionEntries([desk, `${desk}?demos-charts=price,pie`, `${desk}?demos-charts=pie`], 2);
-      render(<TestApp at={workspacePage} environment={{navigation}}/>);
+      render(<TestApp at={workspacePage} page={freshBrowser({navigation}).tab()}/>);
 
       expect(await workspacePart.lineLabeled('Back:')).toHaveTextContent(/^Back: 2 earlier desks to go back to\. /);
     });
@@ -269,7 +271,7 @@ describe('the workspace part', () => {
     test('where the browser lists one earlier address on this desk, should count it alone for Back', async () => {
       const desk = 'https://reader.example/demos/charts/the-workspace/';
       const navigation = workspacePart.sessionEntries([desk, `${desk}?demos-charts=pie`], 1);
-      render(<TestApp at={workspacePage} environment={{navigation}}/>);
+      render(<TestApp at={workspacePage} page={freshBrowser({navigation}).tab()}/>);
 
       expect(await workspacePart.lineLabeled('Back:')).toHaveTextContent(/^Back: 1 earlier desk to go back to\. /);
     });
@@ -277,7 +279,7 @@ describe('the workspace part', () => {
     test('where the browser lists no earlier address on this desk, should ask for a change first', async () => {
       const desk = 'https://reader.example/demos/charts/the-workspace/';
       const navigation = workspacePart.sessionEntries(['https://reader.example/demos/charts/', desk], 1);
-      render(<TestApp at={workspacePage} environment={{navigation}}/>);
+      render(<TestApp at={workspacePage} page={freshBrowser({navigation}).tab()}/>);
 
       expect(await workspacePart.lineLabeled('Back:'))
         .toHaveTextContent(/^Back: no earlier desk yet\. Change the desk, then press Back\.$/);
@@ -292,7 +294,7 @@ describe('the workspace part', () => {
 
     test('should give the link to this desk, which opens these charts in this order', async () => {
       const here = chartPageAt('the-workspace', '?demos-charts=candles,price');
-      render(<TestApp at={here} environment={{origin: 'https://reader.example'}}/>);
+      render(<TestApp at={here} page={readersTab()}/>);
 
       const link = await workspacePart.lineLabeled('The link to this desk:');
 
@@ -304,7 +306,7 @@ describe('the workspace part', () => {
 
     test('should leave the Practice tab the reader came from out of the link to this desk', async () => {
       const here = chartPageAt('the-workspace', '?demos-charts=candles,price');
-      render(<TestApp at={`${here}&practice-place=behavior`} environment={{origin: 'https://reader.example'}}/>);
+      render(<TestApp at={`${here}&practice-place=behavior`} page={readersTab()}/>);
 
       const shown = await workspacePart.followDeskLink();
 
@@ -314,7 +316,7 @@ describe('the workspace part', () => {
 
     test('should take the reader to the address the link to this desk shows', async () => {
       const here = chartPageAt('the-workspace', '?demos-charts=candles,price');
-      render(<TestApp at={`${here}&practice-place=behavior`} environment={{origin: 'https://reader.example'}}/>);
+      render(<TestApp at={`${here}&practice-place=behavior`} page={readersTab()}/>);
 
       const shown = await workspacePart.followDeskLink();
 
@@ -323,7 +325,7 @@ describe('the workspace part', () => {
 
     test('should take a reader on a site with no known origin to the address the link to this desk shows', async () => {
       const here = chartPageAt('the-workspace', '?demos-charts=candles,price');
-      render(<TestApp at={`${here}&practice-place=behavior`} environment={{origin: undefined}}/>);
+      render(<TestApp at={`${here}&practice-place=behavior`} page={freshBrowser({origin: ''}).tab()}/>);
 
       const shown = await workspacePart.followDeskLink();
 
@@ -332,7 +334,7 @@ describe('the workspace part', () => {
 
     test('should show the link to this desk as it opens, without the Demos place the address held', async () => {
       const here = chartPageAt('the-workspace', '?demos-charts=candles,price');
-      render(<TestApp at={`${here}&demos-place=tables/menu`} environment={{origin: 'https://reader.example'}}/>);
+      render(<TestApp at={`${here}&demos-place=tables/menu`} page={readersTab()}/>);
 
       const shown = await workspacePart.followDeskLink();
 
@@ -341,7 +343,7 @@ describe('the workspace part', () => {
     });
 
     test('should show the link to a desk saved with the old name for its charts by the new name', async () => {
-      render(<TestApp at={chartPageAt('the-workspace', '?charts=candles,price')} environment={{origin: 'https://reader.example'}}/>);
+      render(<TestApp at={chartPageAt('the-workspace', '?charts=candles,price')} page={readersTab()}/>);
 
       const shown = await workspacePart.followDeskLink();
 
@@ -381,7 +383,7 @@ describe('the workspace part', () => {
   });
 
   test('should say its controls\' tab stop outright, so a browser that tabs only to fields still reaches them', async () => {
-    render(<TestApp at={workspacePage} environment={{origin: 'https://reader.example'}}/>);
+    render(<TestApp at={workspacePage} page={readersTab()}/>);
 
     expect(await workspacePart.addButton()).toHaveAttribute('tabindex', '0');
     expect(await workspacePart.copyButton()).toHaveAttribute('tabindex', '0');
@@ -411,7 +413,7 @@ describe('the workspace part', () => {
 
     test('should copy this desk\'s link and say so beside the button', async () => {
       const clipboard = standInClipboard.accepting();
-      render(<TestApp at={here} environment={{origin: 'https://reader.example', clipboard}}/>);
+      render(<TestApp at={here} page={readersTab({clipboard})}/>);
 
       await workspacePart.copiesLink();
 
@@ -420,7 +422,7 @@ describe('the workspace part', () => {
     });
 
     test('should say when the browser refuses the copy', async () => {
-      render(<TestApp at={here} environment={{origin: 'https://reader.example', clipboard: standInClipboard.refusing}}/>);
+      render(<TestApp at={here} page={readersTab({clipboard: standInClipboard.refusing})}/>);
 
       await workspacePart.copiesLink();
 
@@ -428,15 +430,21 @@ describe('the workspace part', () => {
     });
 
     test('should say the browser refused the copy when it offers no clipboard', async () => {
-      render(<TestApp at={here} environment={{origin: 'https://reader.example', clipboard: undefined}}/>);
+      render(<TestApp at={here} page={readersTab()}/>);
 
       await workspacePart.copiesLink();
 
       expect(await workspacePart.copyOutcome('the browser refused the copy')).toBeVisible();
     });
 
+    test('should offer no copy on a site with no known origin', async () => {
+      render(<TestApp at={here} page={freshBrowser({origin: ''}).tab()}/>);
+
+      expect(await workspacePart.copyButton()).toBeDisabled();
+    });
+
     test('should keep offering the copy by name once it has refused', async () => {
-      render(<TestApp at={here} environment={{origin: 'https://reader.example', clipboard: standInClipboard.refusing}}/>);
+      render(<TestApp at={here} page={readersTab({clipboard: standInClipboard.refusing})}/>);
       await workspacePart.copiesLink();
       await workspacePart.copyOutcome('the browser refused the copy');
 
@@ -445,7 +453,7 @@ describe('the workspace part', () => {
 
     test('should empty the outcome while a second copy is asked, so its answer is said anew', async () => {
       const clipboard = standInClipboard.answeringWhenTold();
-      render(<TestApp at={here} environment={{origin: 'https://reader.example', clipboard}}/>);
+      render(<TestApp at={here} page={readersTab({clipboard})}/>);
       await workspacePart.copiesLink();
       clipboard.copies(0);
       await workspacePart.copyOutcome('link copied');
@@ -459,7 +467,7 @@ describe('the workspace part', () => {
 
     test('should say the latest press\'s answer when an earlier one lands after it', async () => {
       const clipboard = standInClipboard.answeringWhenTold();
-      render(<TestApp at={here} environment={{origin: 'https://reader.example', clipboard}}/>);
+      render(<TestApp at={here} page={readersTab({clipboard})}/>);
       await workspacePart.copiesLink();
       await workspacePart.copiesLink();
 
@@ -472,7 +480,7 @@ describe('the workspace part', () => {
     });
 
     test('should not say an earlier copy again when the reader comes back to that desk', async () => {
-      render(<TestApp cameFrom="/" at={here} environment={{origin: 'https://reader.example', clipboard: standInClipboard.accepting()}}/>);
+      render(<TestApp cameFrom="/" at={here} page={readersTab({clipboard: standInClipboard.accepting()})}/>);
       await workspacePart.copiesLink();
       await workspacePart.copyOutcome('link copied');
       await workspacePart.triesMessyDesk();
@@ -485,7 +493,7 @@ describe('the workspace part', () => {
     });
 
     test('should clear a refusal once the desk has changed', async () => {
-      render(<TestApp at={here} environment={{origin: 'https://reader.example', clipboard: standInClipboard.refusing}}/>);
+      render(<TestApp at={here} page={readersTab({clipboard: standInClipboard.refusing})}/>);
       await workspacePart.copiesLink();
       await workspacePart.copyOutcome('the browser refused the copy');
 
@@ -496,7 +504,7 @@ describe('the workspace part', () => {
     });
 
     test('should clear a copy once the desk has changed', async () => {
-      render(<TestApp at={here} environment={{origin: 'https://reader.example', clipboard: standInClipboard.accepting()}}/>);
+      render(<TestApp at={here} page={readersTab({clipboard: standInClipboard.accepting()})}/>);
       await workspacePart.copiesLink();
       await workspacePart.copyOutcome('link copied');
 

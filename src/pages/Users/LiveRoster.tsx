@@ -4,13 +4,15 @@ import {bannerChange, useBannerDispatch} from '@banners';
 import {useEnvironment} from '@environment';
 import {Paths} from '@navigation';
 import {useCarriedAddress} from '@navigation/searchParams';
+import {usePage} from '@page/pageWindow';
 import {openingNames} from './openingNames';
 import {Notice, UsersProvider} from '@components/roster';
 
 export const LiveRoster: FC<PropsWithChildren> = ({children}) => {
   const navigate = useNavigate();
   const dispatchBanner = useBannerDispatch();
-  const {workers, usersDomain} = useEnvironment();
+  const {usersDomain} = useEnvironment();
+  const {serviceWorker} = usePage().navigator;
   const adding = useCarriedAddress().without(openingNames).toward(Paths.users);
   const onSaved = (): void => void navigate(adding.address);
   const noticeOf = (sentence: string): Notice => {
@@ -22,5 +24,5 @@ export const LiveRoster: FC<PropsWithChildren> = ({children}) => {
     };
   };
 
-  return <UsersProvider needs={{usersDomain, workers, onSaved, noticeOf}}>{children}</UsersProvider>;
+  return <UsersProvider needs={{usersDomain, workers: serviceWorker, onSaved, noticeOf}}>{children}</UsersProvider>;
 };
