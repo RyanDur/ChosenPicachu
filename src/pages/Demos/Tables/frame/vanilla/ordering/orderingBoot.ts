@@ -1,5 +1,6 @@
 import {emptyEnvironment} from '@transport';
 import {arrangements} from '@components/DragSortableTable/model';
+import {browserClock} from '@page/pageTime/browserClock';
 import {exchange, marketActions, marketReads, marketStore} from '@components/market';
 import {dragSortable} from '../dragSortable';
 import {framedColumns} from '../framedColumns';
@@ -11,7 +12,12 @@ import {lookbackKey} from '../lookbackKey';
 import {framedOrdering} from './framedOrdering';
 
 const fed = (table: HTMLTableElement): void => {
-  const market = marketStore(exchange({...emptyEnvironment, ...window.__environment}, window, () => undefined));
+  const market = marketStore(exchange({
+    feed: {...emptyEnvironment, ...window.__environment},
+    paints: window,
+    now: browserClock.now,
+    onTrouble: () => undefined
+  }));
   const reconcile = dragSortable(table, {
     columns: () => marketReads.columns(market.state),
     rows: () => marketReads.rows(market.state)

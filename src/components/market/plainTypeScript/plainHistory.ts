@@ -47,11 +47,13 @@ const periodCandles = (
 type Dispatch = (action: MarketAction) => void;
 type Trouble = (trouble: FeedTrouble) => void;
 
-type History = {base: string; product: string};
+type History = {base: string; product: string; now: () => number};
 
-const candlesFor = ({base, product}: History, period: Period, dispatch: Dispatch, onTrouble: Trouble): () => void => {
+const candlesFor = (
+  {base, product, now}: History, period: Period, dispatch: Dispatch, onTrouble: Trouble
+): () => void => {
   const stopper = new AbortController();
-  void periodCandles(base, product, coinbaseHistory.periodQuery(period, new Date()), stopper.signal).then(fetched => {
+  void periodCandles(base, product, coinbaseHistory.periodQuery(period, now()), stopper.signal).then(fetched => {
     if (stopper.signal.aborted) {
       return;
     }

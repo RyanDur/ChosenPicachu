@@ -19,14 +19,22 @@ export type FeedSettings = {
 
 type Closer = () => void;
 
+export type ExchangeNeeds = {
+  readonly feed: FeedSettings;
+  readonly paints: Paints;
+  readonly now: () => number;
+  readonly onTrouble: Trouble;
+};
+
 type MarketSource = {
   feed: Maybe<string>;
   history: Maybe<string>;
   product: string;
+  now: () => number;
 };
 
-const sourceFrom = ({tradeFeed, tradeHistory, tradeProduct}: FeedSettings): MarketSource =>
-  ({feed: maybe(tradeFeed, has), history: maybe(tradeHistory, has), product: tradeProduct});
+const sourceFrom = ({feed: {tradeFeed, tradeHistory, tradeProduct}, now}: ExchangeNeeds): MarketSource =>
+  ({feed: maybe(tradeFeed, has), history: maybe(tradeHistory, has), product: tradeProduct, now});
 
 export type FeedTrouble =
   | {type: 'handshakeRefused'}
@@ -48,13 +56,13 @@ const historyOf = (base: string, product: string, dispatch: Dispatch, onTrouble:
 };
 
 const candlesFor = (
-  {history, product}: MarketSource,
+  {history, product, now}: MarketSource,
   period: Period,
   dispatch: Dispatch,
   onTrouble: Trouble
 ): Closer => history.either(
   base => {
-    const fetching = coinbaseHistory.periodCandles(base, product, coinbaseHistory.periodQuery(period, new Date()))
+    const fetching = coinbaseHistory.periodCandles(base, product, coinbaseHistory.periodQuery(period, now()))
       .onSuccess(candles => dispatch(marketActions.candlesArrived({period, candles})))
       .onFailure(cause => {
         dispatch(marketActions.candlesRefused({period}));
@@ -131,8 +139,9 @@ const reduce = reducers.from<OpenFeeds, FeedChange>({
   released: (): OpenFeeds => noFeeds
 });
 
-export const exchange = (feedSettings: FeedSettings, paints: Paints, onTrouble: Trouble): MarketMiddleware => api => {
-  const market = sourceFrom(feedSettings);
+export const exchange = (needs: ExchangeNeeds): MarketMiddleware => api => {
+  const {paints, onTrouble} = needs;
+  const market = sourceFrom(needs);
   const feeds = store<OpenFeeds, FeedChange>({slice: {initial: noFeeds, reduce}});
   return next => action => {
     next(action);

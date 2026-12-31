@@ -23,7 +23,8 @@ export const AsyncResultPastListing: FC = () => <AnnotatedListing heading={listi
     <PieceNote when="Runs when the page’s script starts, and again each time the reader chooses a period.">Ask.
       Builds the question. <code className="monospaced">granularity</code> is the size of one candle in seconds. <code
       className="monospaced">start</code> and <code className="monospaced">end</code> are the stretch of time the chart
-      covers, ending now. The last line sends the question down the chain, and keeps the answer to come in <code
+      covers, ending now. <code className="monospaced">now()</code> gives the time on the reader’s clock, in
+      milliseconds. The last line sends the question down the chain, and keeps the answer to come in <code
       className="monospaced">fetching</code>.</PieceNote>
   </li>
   <li className="piece muted-rule-above">

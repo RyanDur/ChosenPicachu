@@ -208,9 +208,9 @@ const scriptPieces: Record<World, ReactNode> = {
         the exchange as its middleware. The page hands <code className="monospaced">Trading</code> its <code
         className="monospaced">needs</code>, and <code className="monospaced">Trading</code> hands them on to the hook:
         the addresses of the live feed and of the past trades, the product to follow, the browser’s calls for the next
-        paint, and a function that tells the reader about trouble. The hook asks for the feed once React has
-        taken over the page that was built ahead of time. A trade that arrived any sooner would make React
-        start that first draw again. <code
+        paint, a function that gives the time on the reader’s clock, and a function that tells the reader about trouble.
+        The hook asks for the feed once React has taken over the page that was built ahead of time. A trade that
+        arrived any sooner would make React start that first draw again. <code
         className="monospaced">useSyncExternalStore</code> is React’s own hook for
         reading a store kept outside React. It subscribes to the store, and draws <code
         className="monospaced">Trading</code> again each time the state changes. Its last argument is the state React
@@ -247,10 +247,10 @@ const scriptPieces: Record<World, ReactNode> = {
       ]}/></code></pre>
       <PieceNote when="Runs once, when the frame loads. What it subscribes runs each time the state changes.">The frame
         builds a store of its own over a socket of its own, with the same code that builds the React build’s store. Only
-        what subscribes to it differs. Each time the state changes, it writes the rows. When
-        what it holds changes, it tells its page, for the path above the window and the line under the table, and it
-        answers its page’s ask once the frame has loaded. It says under the table when the feed stopped or the market
-        refused the recent past.</PieceNote>
+        what subscribes to it differs. <code className="monospaced">browserClock.now</code> gives the time on the
+        reader’s clock. Each time the state changes, it writes the rows. When what it holds changes, it tells its page,
+        for the path above the window and the line under the table, and it answers its page’s ask once the frame has
+        loaded. It says under the table when the feed stopped or the market refused the recent past.</PieceNote>
     </li>
   </AnnotatedListing>
 };

@@ -7,6 +7,7 @@ import {Trading} from '../Trading';
 const needsOf = ({url}: Feed) => ({
   feed: {tradeFeed: url, tradeHistory: '', tradeProduct: 'BTC-USD'},
   paints: instantPaints,
+  now: () => 0,
   onTrouble: () => undefined
 });
 

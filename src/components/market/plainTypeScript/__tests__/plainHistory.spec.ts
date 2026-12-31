@@ -17,7 +17,8 @@ const hourRequest = () => {
   const dispatched: MarketAction[] = [];
   const told: FeedTrouble[] = [];
   const stop = plainHistory.candlesFor(
-    {base: standInAddresses.history, product: 'BTC-USD'}, Period.hour, action => dispatched.push(action), trouble => told.push(trouble));
+    {base: standInAddresses.history, product: 'BTC-USD', now: () => Date.parse('2026-12-30T12:00:00Z')},
+    Period.hour, action => dispatched.push(action), trouble => told.push(trouble));
   return {dispatched, told, stop};
 };
 const aCandle = (openedAt: number): Candle => ({openedAt, low: 1, high: 3, open: 2, close: 2.5, volume: 1});
@@ -83,6 +84,19 @@ describe('the history, with TypeScript alone', () => {
     const live = [aCandle(60_000), aCandle(120_000)];
 
     expect(plainHistory.mergeLive(fetched, live, Period.hour)).toEqual([fetched[0], ...live]);
+  });
+
+  test('asks for the hour that ends at the time it is handed', async () => {
+    const asked: string[] = [];
+    server.use(http.get(candlesAt, ({request}) => {
+      const {searchParams} = new URL(request.url);
+      asked.push(`${searchParams.get('start')} to ${searchParams.get('end')}`);
+      return HttpResponse.json([]);
+    }));
+
+    hourRequest();
+
+    await vi.waitFor(() => expect(asked).toEqual(['2026-12-30T11:00:00.000Z to 2026-12-30T12:00:00.000Z']));
   });
 
   test('hands the candles that arrive to the store', async () => {

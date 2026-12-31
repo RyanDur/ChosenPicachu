@@ -1,4 +1,5 @@
 import {maybe, Maybe, not} from '@ryandur/sand';
+import {browserClock} from '@page/pageTime/browserClock';
 import {
   exchange, FeedSettings, marketActions, marketReads, MarketState, MarketStore, marketStore
 } from '@components/market';
@@ -28,7 +29,9 @@ const tableIn = (document: Document): Maybe<HTMLTableElement> =>
   maybe(document.querySelector('table'));
 
 const fill = (table: HTMLTableElement, status: Element, environment: FeedSettings): void => {
-  const market = marketStore(exchange(environment, window, () => undefined));
+  const market = marketStore(exchange({
+    feed: environment, paints: window, now: browserClock.now, onTrouble: () => undefined
+  }));
   market.subscribe(previous => {
     tellPageOfChange(previous, market.state);
     const trouble = marketTrouble.said(market.state);
