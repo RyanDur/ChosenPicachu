@@ -1,79 +1,38 @@
 import {Maybe, maybe} from '@ryandur/sand';
-import {zIndexPartListings} from './zIndexPartListings';
+import {PartBook, partBook} from '@pages/Demos/part/partBook';
 import {Tabs, demoTab} from '@pages/Demos/tab';
+import {zIndexPartListings} from './zIndexPartListings';
 
 export type ZIndexPart = keyof typeof zIndexPartListings;
 
-const labels = [
-  'The order HTML gives', 'How we used to raise things', 'What the platform gives now', 'Apply it'
-] as const;
-
-type GroupLabel = typeof labels[number];
-
-type Part = {title: string; group: GroupLabel};
-
-const book = {
-  'why-third-is-on-top': {title: 'Why Third is on top', group: 'The order HTML gives'},
-  'how-position-places-a-box': {title: 'How position places a box', group: 'The order HTML gives'},
-  'why-9999-still-loses': {title: 'Why 9999 still loses', group: 'The order HTML gives'},
-  'what-else-forms-a-stacking-context': {
-    title: 'What else forms a stacking context', group: 'The order HTML gives'
-  },
-  'why-a-fixed-banner-still-loses': {
-    title: 'Why a fixed banner still loses', group: 'How we used to raise things'
-  },
-  'why-the-popover-wins': {title: 'Why the popover wins', group: 'What the platform gives now'},
-  'a-modal-with-the-dialog-element': {
-    title: 'A modal with the dialog element', group: 'What the platform gives now'
-  },
-  'lets-build-this-feature': {title: 'Let’s build this feature', group: 'Apply it'}
-} satisfies Record<ZIndexPart, Part>;
-
-type Group = {label: GroupLabel; parts: readonly ZIndexPart[]};
-
-type PartOverview = {name: string; ordinal: number; says: string};
-
-type ZIndexParts = {
-  overviewOf: (part: ZIndexPart) => PartOverview;
-  addressOf: (part: ZIndexPart) => string;
-  shownAt: (pathname: string) => Maybe<ZIndexPart>;
-  numbered: (part: ZIndexPart) => string;
-  previousOf: (part: ZIndexPart) => Maybe<ZIndexPart>;
-  nextOf: (part: ZIndexPart) => Maybe<ZIndexPart>;
-  count: number;
-  groups: readonly Group[];
+type ZIndexParts = PartBook<ZIndexPart> & {
+  readonly addressOf: (part: ZIndexPart) => string;
+  readonly shownAt: (pathname: string) => Maybe<ZIndexPart>;
 };
 
-const isPart = (name: string): name is ZIndexPart => Object.keys(book).includes(name);
+const addressOf = (part: ZIndexPart): string => `${demoTab.address(Tabs.zIndex)}${part}/`;
 
-const groups: readonly Group[] = labels.map(label =>
-  ({label, parts: Object.keys(book).filter(isPart).filter(part => book[part].group === label)}));
+const isPart = (name: string): name is ZIndexPart => name in zIndexPartListings;
 
-const bookOrder: readonly ZIndexPart[] = groups.flatMap(({parts}) => parts);
-
-const tabAddress = demoTab.address(Tabs.zIndex);
-
-const addressOf = (part: ZIndexPart): string => `${tabAddress}${part}/`;
-
-const indexOf = (part: ZIndexPart): number => bookOrder.indexOf(part);
-
-const neighborOf = (part: ZIndexPart, step: number): Maybe<ZIndexPart> => maybe(bookOrder[indexOf(part) + step]);
-
-const partAt = (pathname: string): Maybe<ZIndexPart> => {
-  const named = pathname.slice(tabAddress.length, -1);
-  return maybe(isPart(named) && pathname === addressOf(named) ? named : undefined);
-};
+const book = partBook.of<ZIndexPart>({
+  tab: Tabs.zIndex,
+  parts: {
+    'why-third-is-on-top': {name: 'Why Third is on top', group: 'The order HTML gives'},
+    'how-position-places-a-box': {name: 'How position places a box', group: 'The order HTML gives'},
+    'why-9999-still-loses': {name: 'Why 9999 still loses', group: 'The order HTML gives'},
+    'what-else-forms-a-stacking-context': {name: 'What else forms a stacking context', group: 'The order HTML gives'},
+    'why-a-fixed-banner-still-loses': {name: 'Why a fixed banner still loses', group: 'How we used to raise things'},
+    'why-the-popover-wins': {name: 'Why the popover wins', group: 'What the platform gives now'},
+    'a-modal-with-the-dialog-element': {
+      name: 'A modal with the dialog element', group: 'What the platform gives now'
+    },
+    'lets-build-this-feature': {name: 'Let’s build this feature', group: 'Apply it'}
+  },
+  entryOf: part => ({to: addressOf(part), says: zIndexPartListings[part].description})
+});
 
 export const zIndexParts: ZIndexParts = {
-  overviewOf: part => {
-    const {title} = book[part];
-    return {name: title, ordinal: indexOf(part) + 1, says: zIndexPartListings[part].description};
-  },
+  ...book,
   addressOf,
-  shownAt: partAt,
-  numbered: part => `${indexOf(part) + 1}. ${book[part].title}`,
-  previousOf: part => neighborOf(part, -1),
-  nextOf: part => neighborOf(part, 1),
-  count: bookOrder.length,
-  groups
+  shownAt: pathname => maybe(Object.keys(zIndexPartListings).filter(isPart).find(part => addressOf(part) === pathname))
 };

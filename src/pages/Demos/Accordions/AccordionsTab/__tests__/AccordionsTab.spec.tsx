@@ -1,6 +1,5 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
-import {accordionParts} from '@pages/Demos/Accordions/partPages';
 import {accordionPartListings} from '@pages/Demos/Accordions/partPages/accordionPartListings';
 import {appAddress} from '@__test_support/appAddress';
 import {demosPage, demosAt} from '@pages/Demos/__test_support';
@@ -119,7 +118,8 @@ describe('the parts panel', () => {
 
     const entry = accordionsTab.entryOf(await accordionsTab.partsPanel(), htmlAlone);
 
-    expect(explanation.saying(entry, accordionParts.entryOf('html-alone-heading').says)).toBeInTheDocument();
+    expect(explanation.saying(entry, 'The browser shows and hides a details element’s text and remembers whether it is open, ' +
+      'with no CSS and no script.')).toBeInTheDocument();
   });
 
   test('should open the page of “A box remembers the fold, and a rule reads it” when a reader follows it, with the fold choices carried', async () => {

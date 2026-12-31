@@ -1,8 +1,6 @@
 import {FC, ReactNode} from 'react';
 import {PartSection, PartBody, CurrentPartContext, PartOpening} from '@pages/Demos/part';
 import {PartFoot} from '@pages/Demos/part/PartFoot';
-import {Neighbor, neighbors} from '@pages/Demos/part/neighbors';
-import {demoTab, Tabs} from '@pages/Demos/tab';
 import {useShownPart} from './useShownPart';
 import {ZIndexPart, zIndexParts} from './partPages';
 import {PaintOrderIntroduction, PaintOrderPart} from './paintOrderPart';
@@ -57,14 +55,8 @@ const partWritings: Record<ZIndexPart, PartWriting> = {
   }
 };
 
-export const PartPage: FC = () => useShownPart().whenShown(part => {
-  const asNeighbor = (neighbor: ZIndexPart): Neighbor =>
-    ({type: 'part', title: zIndexParts.numbered(neighbor), address: zIndexParts.addressOf(neighbor)});
-  const before = neighbors.before(Tabs.zIndex, zIndexParts.previousOf(part).map(asNeighbor));
-  const after = neighbors.after(Tabs.zIndex, zIndexParts.nextOf(part).map(asNeighbor));
-  const {name, ordinal} = zIndexParts.overviewOf(part);
-  const place = `${demoTab.names[Tabs.zIndex]} · part ${ordinal} of ${zIndexParts.count}`;
-  return <CurrentPartContext value={{heading: name, headingId: `${part}-heading`, place, previous: before, next: after}}>
+export const PartPage: FC = () => useShownPart().whenShown(part =>
+  <CurrentPartContext value={zIndexParts.currentPart(part)}>
     <PartSection>
       <PartBody>
         <PartOpening>{partWritings[part].introduction}</PartOpening>
@@ -72,5 +64,4 @@ export const PartPage: FC = () => useShownPart().whenShown(part => {
         <PartFoot/>
       </PartBody>
     </PartSection>
-  </CurrentPartContext>;
-});
+  </CurrentPartContext>);

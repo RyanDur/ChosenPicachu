@@ -1,112 +1,57 @@
 import {Maybe, maybe} from '@ryandur/sand';
-import {accordionPartListings} from './accordionPartListings';
+import {PartBook, partBook} from '@pages/Demos/part/partBook';
 import {Tabs, demoTab} from '@pages/Demos/tab';
-import type {Place} from '@navigation/searchParams';
-import type {Language, PartsEntry} from '@pages/Demos/PartsLayout';
+import {accordionPartListings} from './accordionPartListings';
 
 export type AccordionPart = keyof typeof accordionPartListings;
 
-const bookParts = [
-  'html-alone-heading',
-  'remembers-heading',
-  'max-height-guess-heading',
-  'measured-heading',
-  'platform-way-heading',
-  'motion-heading'
-] as const;
+export type BookPart = 'html-alone' | AccordionPart;
 
-export type BookPart = typeof bookParts[number];
-
-const titles: Record<BookPart, string> = {
-  'html-alone-heading': 'An accordion in HTML alone',
-  'remembers-heading': 'A box remembers the fold, and a rule reads it',
-  'max-height-guess-heading': 'The max-height guess',
-  'measured-heading': 'The measured height',
-  'platform-way-heading': 'What the platform gives now',
-  'motion-heading': 'How a sliding fold moves'
-};
-
-type HeadedPart = {heading: BookPart; languages: readonly Language[]};
-
-type PartOverview = {heading: BookPart; name: string; ordinal: number; says: string};
-
-type AccordionParts = {
-  overviewOf: (part: AccordionPart) => PartOverview;
-  addressOf: (part: AccordionPart) => string;
-  shownAt: (pathname: string) => Maybe<AccordionPart>;
-  placeOf: (heading: BookPart) => Place;
-  entryOf: (heading: BookPart) => PartsEntry;
-  titleOf: (heading: BookPart) => string;
-  numbered: (heading: BookPart) => string;
-  previousOf: (part: AccordionPart) => Maybe<BookPart>;
-  nextOf: (part: AccordionPart) => Maybe<BookPart>;
-  count: number;
-};
-
-const headedParts: Record<AccordionPart, HeadedPart> = {
-  'a-box-remembers-the-fold': {heading: 'remembers-heading', languages: ['HTML', 'CSS']},
-  'the-max-height-guess': {heading: 'max-height-guess-heading', languages: ['HTML', 'CSS']},
-  'the-measured-height': {heading: 'measured-heading', languages: ['HTML', 'CSS', 'JavaScript']},
-  'what-the-platform-gives-now': {heading: 'platform-way-heading', languages: ['HTML', 'CSS']},
-  'how-a-sliding-fold-moves': {heading: 'motion-heading', languages: ['CSS']}
-};
-
-const htmlAlone: Pick<PartsEntry, 'says' | 'languages'> = {
-  says: 'The browser shows and hides a details element’s text and remembers whether it is open, with no CSS and no script.',
-  languages: ['HTML']
+type AccordionParts = PartBook<BookPart> & {
+  readonly addressOf: (part: AccordionPart) => string;
+  readonly shownAt: (pathname: string) => Maybe<AccordionPart>;
 };
 
 const tabAddress = demoTab.address(Tabs.accordions);
 
 const addressOf = (part: AccordionPart): string => `${tabAddress}${part}/`;
 
-const indexOf = (heading: BookPart): number => bookParts.indexOf(heading);
+const isPart = (name: string): name is AccordionPart => name in accordionPartListings;
 
-const neighborOf = (part: AccordionPart, step: number): Maybe<BookPart> =>
-  maybe(bookParts[indexOf(headedParts[part].heading) + step]);
-
-const isPart = (name: string): name is AccordionPart => Object.keys(headedParts).includes(name);
-
-const parts = Object.keys(headedParts).filter(isPart);
-
-const partWith = (heading: BookPart): Maybe<AccordionPart> =>
-  maybe(parts.find(part => headedParts[part].heading === heading));
-
-const placeOf = (heading: BookPart): Place =>
-  partWith(heading).either(
-    part => ({to: addressOf(part)}),
-    () => ({to: tabAddress, heading}));
-
-const entryOf = (heading: BookPart): PartsEntry => ({
-  ...placeOf(heading),
-  name: titles[heading],
-  ...partWith(heading).either(
-    part => ({says: accordionPartListings[part].description, languages: headedParts[part].languages}),
-    () => htmlAlone)
-});
-
-const partAt = (pathname: string): Maybe<AccordionPart> => {
-  const named = pathname.slice(tabAddress.length, -1);
-  return maybe(isPart(named) && pathname === addressOf(named) ? named : undefined);
+const htmlAlone = {
+  to: tabAddress,
+  heading: 'html-alone-heading',
+  says: 'The browser shows and hides a details element’s text and remembers whether it is open, with no CSS and no script.'
 };
 
-export const accordionParts: AccordionParts = {
-  overviewOf: part => {
-    const {heading} = headedParts[part];
-    return {
-      heading,
-      name: titles[heading],
-      ordinal: indexOf(heading) + 1,
-      says: accordionPartListings[part].description
-    };
+const book = partBook.of<BookPart>({
+  tab: Tabs.accordions,
+  parts: {
+    'html-alone': {name: 'An accordion in HTML alone', languages: ['HTML']},
+    'a-box-remembers-the-fold': {
+      name: 'A box remembers the fold, and a rule reads it',
+      group: 'How we used to build a fold',
+      languages: ['HTML', 'CSS']
+    },
+    'the-max-height-guess': {
+      name: 'The max-height guess', group: 'How we used to build a fold', languages: ['HTML', 'CSS']
+    },
+    'the-measured-height': {
+      name: 'The measured height', group: 'How we used to build a fold', languages: ['HTML', 'CSS', 'JavaScript']
+    },
+    'what-the-platform-gives-now': {
+      name: 'What the platform gives now', group: 'What the platform gives now', languages: ['HTML', 'CSS']
+    },
+    'how-a-sliding-fold-moves': {
+      name: 'How a sliding fold moves', group: 'What the platform gives now', languages: ['CSS']
+    }
   },
+  entryOf: part => isPart(part) ? {to: addressOf(part), says: accordionPartListings[part].description} : htmlAlone
+});
+
+export const accordionParts: AccordionParts = {
+  ...book,
   addressOf,
-  shownAt: partAt,
-  placeOf,
-  entryOf,
-  titleOf: heading => titles[heading],
-  numbered: heading => `${indexOf(heading) + 1}. ${titles[heading]}`,
-  previousOf: part => neighborOf(part, -1),
-  nextOf: part => neighborOf(part, 1),
-  count: bookParts.length
+  shownAt: pathname =>
+    maybe(Object.keys(accordionPartListings).filter(isPart).find(part => addressOf(part) === pathname))
 };

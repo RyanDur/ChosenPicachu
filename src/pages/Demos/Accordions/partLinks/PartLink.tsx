@@ -1,6 +1,6 @@
 import {FC} from 'react';
 import {DemoLink} from '@pages/Demos/DemoLink';
-import {AccordionPart, accordionParts} from '../partPages';
+import {accordionParts, BookPart} from '../partPages';
 
-export const PartLink: FC<{part: AccordionPart}> = ({part}) =>
-  <DemoLink to={accordionParts.addressOf(part)}>{accordionParts.overviewOf(part).name}</DemoLink>;
+export const PartLink: FC<{part: BookPart}> = ({part}) =>
+  <DemoLink {...accordionParts.placeOf(part)}>{accordionParts.nameOf(part)}</DemoLink>;

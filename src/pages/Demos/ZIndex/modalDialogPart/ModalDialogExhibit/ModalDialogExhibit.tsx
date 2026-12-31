@@ -16,9 +16,9 @@ import '@pages/Demos/LittleButton.css';
 
 type Way = 'modal' | 'show';
 
-const popoverPart = zIndexParts.overviewOf('why-the-popover-wins').ordinal;
-const firstStackingPart = zIndexParts.overviewOf('why-third-is-on-top').ordinal;
-const lastStackingPart = zIndexParts.overviewOf('what-else-forms-a-stacking-context').ordinal;
+const popoverPart = zIndexParts.ordinalOf('why-the-popover-wins');
+const firstStackingPart = zIndexParts.ordinalOf('why-third-is-on-top');
+const lastStackingPart = zIndexParts.ordinalOf('what-else-forms-a-stacking-context');
 
 const ways: Choice<Way>[] = [
   {words: 'show-modal', value: 'modal'},
