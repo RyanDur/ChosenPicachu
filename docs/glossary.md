@@ -51,3 +51,7 @@ A word goes here when someone has mistaken it, or when a rename retires it. The 
 | trouble | Transport | `error phrase`, for what a page says of a request that failed. |
 | sitting | Chess club | `new game id`, for the id the next new game takes, and `visit`, for the reader's arrival that gave it. |
 | set up | Chess club | `gameKind`, for the facts of a game, and `gameWords`, for what the club says of it. The page still tells the reader how a game was set up. |
+| left | Shell, Parts, Tables, Gallery, Chess club | In an action's name, what happened: `exited` for a page, a game or the mouse, `blurred` for a control that lost the focus, `gone` for a player, and `sent away` for a popover. Left is also a side. |
+| let | Drag and drop | `gripEnded`, for a press on a grip that ends or is canceled. Let is also a present form, so `letGo` could be an order. |
+| reset | Users | `restarted`, for a draft started again from a user. Reset is also a present form, so `formReset` could be an order. |
+| reread | Lichess | `keptSignInChecked`, for the kept sign-in read again. Reread is also a present form. |
