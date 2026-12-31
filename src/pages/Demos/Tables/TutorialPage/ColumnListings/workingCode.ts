@@ -15,6 +15,7 @@ import arrowsPath from '@components/DragSortableTable/model/arrows.ts?path';
 import dragsPath from '@components/DragSortableTable/model/drags.ts?path';
 import tracesPath from '@components/DragSortableTable/model/traces.ts?path';
 import tableStatePath from '@components/DragSortableTable/model/tableState.ts?path';
+import movesPath from '@components/DragSortableTable/model/moves.ts?path';
 import reducerPath from '@components/DragSortableTable/model/reducer.ts?path';
 import tableNowPath from '@components/DragSortableTable/sortableTable/useTableNow.ts?path';
 import arrangedTablePath from '@components/DragSortableTable/sortableTable/useArrangedTable.ts?path';
@@ -62,9 +63,9 @@ const sharedCode = [arrangementsPath, marketReadsPath, pointerLiftPath, surveyPa
 export const workingCode: Record<World, readonly string[]> = {
   react: [...sharedCode, tablePath, ownSizesPath, measuresPath, draggableColumnPath, selfMeasuresPath,
     measuringRefPath, tableMeasuresPath, tableNowPath, arrangedTablePath, dragsPath, tracesPath, tableStatePath,
-    reducerPath, arrangedColumnsTablePath, tableBuildPath, keptColumnsPath, columnOrderHookPath, columnOrderPath,
-    landedEntryPath, readerArrivalPath, columnTraversalPath, rowPath, headersPath, namedCellsPath, reportPath,
-    sortableTableCssPath, tableBuildCssPath, tableRoomCssPath, tickedCellCssPath],
+    reducerPath, movesPath, arrangedColumnsTablePath, tableBuildPath, keptColumnsPath, columnOrderHookPath,
+    columnOrderPath, landedEntryPath, readerArrivalPath, columnTraversalPath, rowPath, headersPath, namedCellsPath,
+    reportPath, sortableTableCssPath, tableBuildCssPath, tableRoomCssPath, tickedCellCssPath],
   vanilla: [...sharedCode, ownSizesPath, namedSizesPath, surveyedTablePath, dragSortablePath, columnGripPath, carryPath,
     columnMovesPath, cellMotionPath, bootPath, framedColumnsPath, framesPagePath, chosenColumnsPath, choicesMessagePath,
     choicesAppliedPath, columnsMovedPath, tableBuildPath, tableFramePath, frameHearingPath, frameTellingPath,

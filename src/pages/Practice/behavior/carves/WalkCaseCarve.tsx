@@ -1,10 +1,10 @@
 import {FC} from 'react';
-import reducerSource from '@components/DragSortableTable/model/reducer.ts?sample';
+import movesSource from '@components/DragSortableTable/model/moves.ts?sample';
 import {Snippet, carve, lines} from '@components/samples';
 
 export const WalkCaseCarve: FC = () =>
   <Snippet label="TS" lines={[
-    ...carve.unit(reducerSource, 'const columnsShoved = (state'), lines.blank,
-    ...carve.unit(reducerSource, 'const columnBeside = (state'), lines.blank,
-    ...carve.between(reducerSource, 'const columnWalked = (state', 'const shoved = columnsShoved(')
+    ...carve.unit(movesSource, 'const columnsShoved = (state'), lines.blank,
+    ...carve.unit(movesSource, 'const columnBeside = (state'), lines.blank,
+    ...carve.between(movesSource, 'const columnWalked = (state', 'const shoved = columnsShoved(')
   ]}/>;
