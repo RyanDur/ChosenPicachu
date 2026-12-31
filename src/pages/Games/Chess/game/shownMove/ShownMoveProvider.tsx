@@ -3,6 +3,7 @@ import {NavigationType, useLocation, useNavigation, useNavigationType} from 'rea
 import {maybe, not} from '@ryandur/sand';
 import {useSettledCheck} from '@navigation/settledCheck';
 import {useDecodedSearchParams} from '@navigation/searchParams';
+import {usePageTime} from '@page/pageTime';
 import {game, gameChange} from '@components/chess/game';
 import {chessPlaces} from '../../chessAddress';
 import {stillnessMilliseconds} from '../../stillnessMilliseconds';
@@ -15,6 +16,7 @@ const replacing = {replace: true};
 export const ShownMoveProvider: FC<PropsWithChildren> = ({children}) => {
   const {played, dispatch: dispatchGame} = useOpenGame();
   const {moves, lastHappening} = played;
+  const time = usePageTime();
   const ended = useMemo(() => game.hasEnded(played), [played]);
   const {'games-move': asked, keep, without} = useDecodedSearchParams(chessPlaces.moveParam);
   const location = useLocation();
@@ -46,12 +48,9 @@ export const ShownMoveProvider: FC<PropsWithChildren> = ({children}) => {
 
   const playOn = useEffectEvent(() => dispatch(visits.playedOn({moves, during: lastHappening})));
 
-  useEffect(() => {
-    const next = maybe(idle ? nextMoveMilliseconds : undefined)
-      .map(milliseconds => setTimeout(() => playOn(), milliseconds))
-      .orElse(undefined);
-    return () => clearTimeout(next);
-  }, [at, nextMoveMilliseconds, idle]);
+  useEffect(() => maybe(idle ? nextMoveMilliseconds : undefined)
+    .map(milliseconds => time.after(milliseconds, () => playOn()))
+    .orElse(() => undefined), [at, nextMoveMilliseconds, idle, time]);
 
   const writeMove = useEffectEvent(() => {
     if (not(settledAt(location))) return;
@@ -61,10 +60,10 @@ export const ShownMoveProvider: FC<PropsWithChildren> = ({children}) => {
     );
   });
 
-  useEffect(() => {
-    const still = unwritten && idle ? setTimeout(() => writeMove(), stillnessMilliseconds) : undefined;
-    return () => clearTimeout(still);
-  }, [at, unwritten, idle, key]);
+  useEffect(
+    () => unwritten && idle ? time.after(stillnessMilliseconds, () => writeMove()) : undefined,
+    [at, unwritten, idle, key, time]
+  );
 
   const playersGoTo = (move: number, saidBySlider: boolean): void => {
     if (not(ended && isMove(move))) return;
