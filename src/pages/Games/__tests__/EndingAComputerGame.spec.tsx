@@ -3,10 +3,10 @@ import {millisecondsInSecond} from 'date-fns/constants';
 import {Paths} from '@navigation';
 import {environment} from '@transport';
 import {FreshBrowser} from '@__test_support/freshBrowser';
-import {heldClock} from '@__test_support/heldClock';
 import {lichessGame} from '@components/lichess/__test_support';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
 import {KeptGame, keptGames} from '../Chess/keptGames';
+import {playersTime} from '../Chess/__test_support/playersTime';
 import {signIn} from '../Chess/seat/__test_support/signIn';
 
 const lichess = environment.lichessDomain;
@@ -42,15 +42,16 @@ const browserOfPlayer = (game = kept): FreshBrowser => {
 };
 
 const opensBoard = async (moves: string, at = board) => {
+  const {time, passes} = playersTime.stepped();
   const browser = browserOfPlayer();
   const streams = lichessGame.streamsAt(lichess);
   const resigning = lichessGame.resignationsAt(lichess);
   const moving = lichessGame.movesAt(lichess);
-  const visit = signIn.gamesAt(at, signIn.asItIs, browser);
+  const visit = signIn.gamesAt(at, signIn.asItIs, browser, time);
   const stream = await streams.live();
   stream.sends(lichessGame.full(moves));
   await chessGame.gameFound();
-  return {browser, streams, stream, resigning, moving, visit};
+  return {browser, streams, stream, resigning, moving, visit, passes};
 };
 
 describe('how a game against the computer ended', () => {
@@ -167,13 +168,11 @@ describe('how a game against the computer ended', () => {
   });
 
   test('should be said when the game ended while the connection was down', async () => {
-    heldClock.hold();
-    onTestFinished(() => void vi.useRealTimers());
-    const {streams, stream} = await opensBoard(oneMoveEach);
+    const {streams, stream, passes} = await opensBoard(oneMoveEach);
     stream.breaks();
     await chessGame.resultSaid(behind);
 
-    await heldClock.moves(millisecondsInSecond);
+    await passes(millisecondsInSecond);
     (await streams.live()).sends(lichessGame.full(oneMoveEach, {status: 'resign', winner: 'black'}));
 
     expect(await chessGame.resultSaid('You resigned. The computer wins.')).toBeVisible();
@@ -191,13 +190,13 @@ describe('how a game against the computer ended', () => {
   });
 
   test('should leave nothing to warn of when Lichess cannot be reached afterwards', async () => {
-    heldClock.hold();
-    onTestFinished(() => void vi.useRealTimers());
+    const {time, passes, waitStarts} = playersTime.stepped();
     const streams = lichessGame.streamsAt(lichess);
-    signIn.gamesAt(board, signIn.asItIs, browserOfPlayer({...kept, ending: {type: 'resigned', side: 'white'}}));
+    signIn.gamesAt(board, signIn.asItIs, browserOfPlayer({...kept, ending: {type: 'resigned', side: 'white'}}), time);
 
     (await streams.live()).breaks();
-    await heldClock.moves(millisecondsInSecond);
+    await waitStarts(millisecondsInSecond);
+    await passes(millisecondsInSecond);
     await streams.live();
 
     expect(await chessGame.resultSaid('You resigned. The computer wins.')).toBeVisible();

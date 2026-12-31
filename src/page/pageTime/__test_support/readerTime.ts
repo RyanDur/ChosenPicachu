@@ -1,4 +1,4 @@
-import {steppedClock} from '@__test_support/steppedClock';
+import {steppedClock, SteppedClock} from '@__test_support/steppedClock';
 import {zoneNamed} from '@components/dates/__test_support';
 import {browserClock} from '../browserClock';
 import {PageTime, pageTime} from '../pageTime';
@@ -15,11 +15,11 @@ const heldIn = (timeZone: string, opened: string): HeldTime => {
   };
 };
 
-type SteppedTime = {readonly time: PageTime; readonly passes: (milliseconds: number) => Promise<void>};
+type SteppedTime = Omit<SteppedClock, 'clock'> & {readonly time: PageTime};
 
 const stepped = (): SteppedTime => {
-  const {clock, passes} = steppedClock();
-  return {time: pageTime.from({clock, timeZone: 'UTC'}), passes};
+  const {clock, ...steps} = steppedClock();
+  return {time: pageTime.from({clock, timeZone: 'UTC'}), ...steps};
 };
 
 export const readerTime = {

@@ -30,9 +30,15 @@ const listed = (request?: SteppedRequest): Promise<FriendList | null> =>
 
 const listComing = async () => {
   const streams = lichessStreams.openedAt(following);
-  const {request, passes} = steppedLichess();
+  const {request, passes, waitStarts} = steppedLichess();
   const list = listed(request);
-  return {list, passes, stream: await streams.opens(1)};
+  const stream = await streams.opens(1);
+  const names = async (name: string): Promise<void> => {
+    await passes(1);
+    stream.sends(someone(name));
+    await waitStarts(10_000);
+  };
+  return {list, passes, names, stream};
 };
 
 const listFailure = async (request?: SteppedRequest): Promise<string> =>
@@ -44,10 +50,10 @@ const lastPlayed = async (): Promise<number | string> =>
 
 describe('the players someone follows on Lichess', () => {
   test('should all come when a long list takes longer than one answer may', async () => {
-    const {list, passes, stream} = await listComing();
+    const {list, passes, names, stream} = await listComing();
 
     for (const name of ['ana', 'bjorn', 'chidi', 'dara']) {
-      stream.sends(someone(name));
+      await names(name);
       await passes(6000);
     }
     stream.closes();
@@ -95,9 +101,8 @@ describe('the players someone follows on Lichess', () => {
   });
 
   test('should not be the whole list when the line drops partway', async () => {
-    const {list, passes, stream} = await listComing();
-    stream.sends(someone('ana'));
-    await passes(1000);
+    const {list, names, stream} = await listComing();
+    await names('ana');
 
     stream.breaks();
 
@@ -105,8 +110,8 @@ describe('the players someone follows on Lichess', () => {
   });
 
   test('should not be the whole list when Lichess goes silent partway', async () => {
-    const {list, passes, stream} = await listComing();
-    stream.sends(someone('ana'));
+    const {list, passes, names} = await listComing();
+    await names('ana');
 
     await passes(10_000);
 

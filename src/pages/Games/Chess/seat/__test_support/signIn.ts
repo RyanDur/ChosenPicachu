@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event';
 import {delay, http, HttpResponse} from 'msw';
 import {has, maybe, not} from '@ryandur/sand';
 import {Paths} from '@navigation';
+import type {PageTime} from '@page/pageTime';
 import {environment} from '@transport';
 import {freshBrowser, FreshBrowser, Tab} from '@__test_support/freshBrowser';
 import {server} from '@__test_support/server';
@@ -23,6 +24,8 @@ type Visit = {
   readonly visitsAgain: (at: string) => Visit;
   readonly visitsInNewTab: (at: string) => Visit;
 };
+
+type Visitor = {readonly cameFrom?: string; readonly time?: PageTime};
 
 type TabVariant = (page: Tab) => Tab;
 
@@ -58,11 +61,11 @@ const drawsBlack = () => {
 
 const siteBrowser = (): FreshBrowser => freshBrowser({origin: 'https://site.test'});
 
-const visits = (at: string, browser: FreshBrowser, page: Tab, cameFrom?: string): Visit => {
+const visits = (at: string, browser: FreshBrowser, page: Tab, {cameFrom, time}: Visitor = {}): Visit => {
   const leftBefore = page.wentTo().length;
   const shown = document.createElement('div');
   document.body.append(shown);
-  const {unmount} = render(createElement(TestApp, {at, page, cameFrom}), {container: shown});
+  const {unmount} = render(createElement(TestApp, {at, page, cameFrom, time}), {container: shown});
   return {
     browser,
     page,
@@ -70,16 +73,16 @@ const visits = (at: string, browser: FreshBrowser, page: Tab, cameFrom?: string)
     closes: unmount,
     // each tab has a document of its own, and a spec has one for them all
     goesToBackground: () => shown.remove(),
-    visitsAgain: next => visits(next, browser, page),
-    visitsInNewTab: next => visits(next, browser, browser.tab())
+    visitsAgain: next => visits(next, browser, page, {time}),
+    visitsInNewTab: next => visits(next, browser, browser.tab(), {time})
   };
 };
 
-const gamesAt = (at: string, varied = asItIs, browser = siteBrowser()): Visit =>
-  visits(at, browser, varied(browser.tab()));
+const gamesAt = (at: string, varied = asItIs, browser = siteBrowser(), time?: PageTime): Visit =>
+  visits(at, browser, varied(browser.tab()), {time});
 
 const gamesAfter = (cameFrom: string, at: string, browser: FreshBrowser): Visit =>
-  visits(at, browser, browser.tab(), cameFrom);
+  visits(at, browser, browser.tab(), {cameFrom});
 
 const player = (name: string): Promise<HTMLElement> => screen.findByRole('button', {name: `Account, ${name}`});
 
@@ -102,11 +105,15 @@ const accessAskedFor = (): Record<string, string>[] => {
 const answersWith = (status: number): void =>
   server.use(http.post(`${environment.lichessDomain}/api/token`, () => new HttpResponse(null, {status})));
 
-const keepsPlayerWaiting = (): void =>
-  server.use(http.post(`${environment.lichessDomain}/api/token`, async () => {
+const staysSilentAt = (method: 'get' | 'post', path: string): Promise<void> => new Promise(hearsRequest => {
+  server.use(http[method](`${environment.lichessDomain}${path}`, async () => {
+    hearsRequest();
     await delay('infinite');
     return new HttpResponse(null);
   }));
+});
+
+const keepsPlayerWaiting = () => ({asked: staysSilentAt('post', '/api/token')});
 
 const holdsItsAnswer = (name = 'Ryan_D') => {
   const heard: ((answer: () => Response) => void)[] = [];
@@ -122,12 +129,9 @@ const holdsItsAnswer = (name = 'Ryan_D') => {
   }};
 };
 
-const keepsNameBack = (): void => {
+const keepsNameBack = () => {
   answers();
-  server.use(http.get(`${environment.lichessDomain}/api/account`, async () => {
-    await delay('infinite');
-    return new HttpResponse(null);
-  }));
+  return {asked: staysSilentAt('get', '/api/account')};
 };
 
 const isOutOfReach = (): void =>
@@ -188,17 +192,18 @@ const answeredAddress = (from: URL, answer: Record<string, string>): string => {
   return `${Paths.games}?${new URLSearchParams({state, ...answer}).toString()}`;
 };
 
-const comesBack = ({address, browser, page}: Trip, answer: Record<string, string>, varied = asItIs): Visit =>
-  visits(answeredAddress(address, answer), browser, varied(page));
+const comesBack = (
+  {address, browser, page}: Trip, answer: Record<string, string>, varied = asItIs, time?: PageTime
+): Visit => visits(answeredAddress(address, answer), browser, varied(page), {time});
 
 const comesBackAfter = (cameFrom: string, {address, browser, page}: Trip, answer: Record<string, string>): Visit =>
-  visits(answeredAddress(address, answer), browser, page, cameFrom);
+  visits(answeredAddress(address, answer), browser, page, {cameFrom});
 
 const goesTo = (page: 'Home' | 'Games'): Promise<void> => site.followRail(page);
 
-const signsIn = async (keep = false) => {
+const signsIn = async (keep = false, time?: PageTime) => {
   answers();
-  const visit = comesBack(await leaves(Paths.games, keep), {code: 'given'});
+  const visit = comesBack(await leaves(Paths.games, keep), {code: 'given'}, asItIs, time);
   await player('Ryan_D');
   return visit;
 };

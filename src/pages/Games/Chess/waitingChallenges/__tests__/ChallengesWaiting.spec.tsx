@@ -2,27 +2,32 @@ import {waitFor} from '@testing-library/react';
 import {millisecondsInSecond} from 'date-fns/constants';
 import {Paths} from '@navigation';
 import {environment} from '@transport';
-import {heldClock} from '@__test_support/heldClock';
 import {sentChallenges} from '@components/lichess/__test_support';
 import {waitingChallengeList} from '../WaitingChallengeList/__test_support/waitingChallengeList';
 import {chessDashboard} from '../../ChessClub/ChessDashboard/__test_support/chessDashboard';
+import {playersTime} from '../../__test_support/playersTime';
 import {signIn} from '../../seat/__test_support/signIn';
 
 const behind = 'Lichess did not answer, so challenges may be missing here. This page keeps asking.';
 
 const opens = async (at: string = Paths.games) => {
+  const {time, ...steps} = playersTime.stepped();
   const streams = sentChallenges.streamsAt(environment.lichessDomain);
   const browser = signIn.siteBrowser();
   signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_madeUp');
-  const visit = signIn.gamesAt(at, signIn.asItIs, browser);
-  return {streams, stream: await streams.live(), visit};
+  const visit = signIn.gamesAt(at, signIn.asItIs, browser, time);
+  return {streams, stream: await streams.live(), visit, ...steps};
 };
 
-const openedAgain = async (
-  streams: ReturnType<typeof sentChallenges.streamsAt>, time: number, after: number
-) => {
-  await heldClock.moves(after);
-  await waitFor(() => expect(streams.timesOpened()).toBe(time), {timeout: after * 2});
+type Opened = Awaited<ReturnType<typeof opens>>;
+
+const openedAgain = async ({streams, passes, waitStarts}: Opened, after: number) => {
+  const timesOpened = streams.timesOpened();
+  await waitStarts(after);
+  await passes(after - 1);
+  expect(streams.timesOpened()).toBe(timesOpened);
+  await passes(1);
+  await waitFor(() => expect(streams.timesOpened()).toBe(timesOpened + 1));
   return streams.live();
 };
 
@@ -164,13 +169,11 @@ describe('hearing that a challenge arrives', () => {
 
 describe('challenges when Lichess stops answering', () => {
   const losesStreamTwice = async () => {
-    heldClock.hold();
-    onTestFinished(() => void vi.useRealTimers());
     const opened = await opens();
     opened.stream.sends(sentChallenges.waiting());
     await waitingChallengeList.card();
     opened.stream.breaks();
-    const second = await openedAgain(opened.streams, 2, millisecondsInSecond);
+    const second = await openedAgain(opened, millisecondsInSecond);
     expect(chessDashboard.saysIfAny(behind)).not.toBeInTheDocument();
     second.breaks();
     await chessDashboard.says(behind);
@@ -184,9 +187,9 @@ describe('challenges when Lichess stops answering', () => {
   });
 
   test('should no longer say so once Lichess answers', async () => {
-    const {streams} = await losesStreamTwice();
+    const opened = await losesStreamTwice();
 
-    (await openedAgain(streams, 3, 2 * millisecondsInSecond)).staysOpen();
+    (await openedAgain(opened, 2 * millisecondsInSecond)).staysOpen();
 
     await waitFor(() => expect(chessDashboard.saysIfAny(behind)).not.toBeInTheDocument());
   });

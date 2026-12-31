@@ -7,3 +7,4 @@ export {lichessSearch} from './lichessSearch';
 export {listedGames} from './listedGames';
 export {playersAccess} from './playersAccess';
 export {sentChallenges} from './sentChallenges';
+export {settling} from './settling';

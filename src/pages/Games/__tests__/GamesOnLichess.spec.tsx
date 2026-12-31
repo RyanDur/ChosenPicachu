@@ -1,14 +1,15 @@
 import {waitFor} from '@testing-library/react';
-import {secondsInHour} from 'date-fns/constants';
+import {millisecondsInSecond, secondsInHour} from 'date-fns/constants';
 import {Paths} from '@navigation';
 import {environment} from '@transport';
 import {appAddress} from '@__test_support/appAddress';
-import {heldClock} from '@__test_support/heldClock';
 import {FreshBrowser} from '@__test_support/freshBrowser';
+import type {PageTime} from '@page/pageTime';
 import {lichessGame, listedGames} from '@components/lichess/__test_support';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
 import {chessDashboard} from '../Chess/ChessClub/ChessDashboard/__test_support/chessDashboard';
 import {newGame} from '../Chess/newGame/NewGame/__test_support/newGame';
+import {playersTime} from '../Chess/__test_support/playersTime';
 import {signIn} from '../Chess/seat/__test_support/signIn';
 import {KeptGame, keptGames} from '../Chess/keptGames';
 
@@ -38,9 +39,9 @@ const browserHolding = (...games: readonly KeptGame[]): FreshBrowser => {
   return browser;
 };
 
-const opensDashboard = (browser = signIn.siteBrowser(), player = 'Ryan_D') => {
+const opensDashboard = (browser = signIn.siteBrowser(), player = 'Ryan_D', time?: PageTime) => {
   signIn.keptByAnotherTab({browser}, player, 'lio_madeUp');
-  return signIn.gamesAt(Paths.games, signIn.asItIs, browser);
+  return signIn.gamesAt(Paths.games, signIn.asItIs, browser, time);
 };
 
 const asksForRefusedGame = async (): Promise<void> => {
@@ -757,21 +758,18 @@ describe('starting a game against the computer', () => {
 });
 
 describe('starting a game while Lichess is asked for the others', () => {
-  afterEach(() => {
-    vi.useRealTimers();
-  });
-
   test('should start it once Lichess has left the list unanswered for ten seconds', async () => {
-    heldClock.hold();
+    const {time, passes} = playersTime.stepped();
     const list = listedGames.areHeldAt(lichess, {});
     const asked = newGame.lichessStarts('Xe0KZgVJ');
-    opensDashboard();
+    opensDashboard(signIn.siteBrowser(), 'Ryan_D', time);
     await newGame.forOnePlayer();
     await waitFor(() => expect(list.sent).toHaveLength(1));
     await newGame.starts();
+    await passes(10 * millisecondsInSecond - 1);
     expect(asked).toEqual([]);
 
-    await heldClock.moves(10_000);
+    await passes(1);
 
     await waitFor(() => expect(signIn.address()).toContain('games-board=Xe0KZgVJ'));
     expect(asked).toHaveLength(1);

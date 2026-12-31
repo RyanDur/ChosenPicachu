@@ -25,12 +25,12 @@ const challenges = (request = steppedLichess().request, {friend = 'iris_mori', i
 
 const isWaiting = async () => {
   const answer = lichessChallenge.answersAt(lichess);
-  const {request, passes} = steppedLichess();
+  const {request, passes, waitStarts} = steppedLichess();
   const challenged = challenges(request);
   const body = await answer();
   body.sends(lichessChallenge.sent);
   await challenged.told(1);
-  return {...challenged, body, passes};
+  return {...challenged, body, passes, waitStarts};
 };
 
 describe('challenging a friend on Lichess', () => {
@@ -142,9 +142,10 @@ describe('challenging a friend on Lichess', () => {
   });
 
   test('should go on waiting while Lichess sends empty lines', async () => {
-    const {told, body, passes} = await isWaiting();
+    const {told, body, passes, waitStarts} = await isWaiting();
     await passes(15 * millisecondsInSecond);
     body.staysOpen();
+    await waitStarts(75 * millisecondsInSecond);
     await passes(15 * millisecondsInSecond);
 
     body.sends({done: 'accepted'});
@@ -153,9 +154,10 @@ describe('challenging a friend on Lichess', () => {
   });
 
   test('should go on waiting past 75 seconds while Lichess sends an empty line every 50', async () => {
-    const {told, body, passes} = await isWaiting();
+    const {told, body, passes, waitStarts} = await isWaiting();
     await passes(50 * millisecondsInSecond);
     body.staysOpen();
+    await waitStarts(75 * millisecondsInSecond);
     await passes(50 * millisecondsInSecond);
 
     body.sends({done: 'accepted'});

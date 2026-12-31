@@ -18,12 +18,12 @@ const withheld: ChatReader = () => asyncFailure('withheld');
 const notYetAnswered: ChatReader = () =>
   asyncResult(new Promise<readonly NamedLine[]>(() => undefined)).or(() => withheld());
 
-const follows = ({request, passes} = steppedLichess(), readsChat = notYetAnswered) => {
+const follows = ({request, passes, waitStarts} = steppedLichess(), readsChat = notYetAnswered) => {
   const news: GameNews[] = [];
   const asked = {...request, token: 'lio_madeUp', player: 'Ryan_D', id: 'Xe0KZgVJ', readsChat, shown: () => []};
   const stops = gameStream.listen(asked, told => void news.push(told));
   onTestFinished(stops);
-  return {news, stops, passes};
+  return {news, stops, passes, waitStarts};
 };
 
 const moves = [{from: 'e2', to: 'e4'}];
@@ -255,12 +255,13 @@ describe('following a game on Lichess', () => {
 
   test('should take an empty line for a stream that is still there', async () => {
     const streams = lichessGame.streamsAt(lichess);
-    const {news, passes} = follows();
+    const {news, passes, waitStarts} = follows();
     const stream = await streams.opens(1);
     stream.sends(lichessGame.full(''));
     await vi.waitFor(() => expect(news).toHaveLength(1));
     await passes(15 * millisecondsInSecond);
     stream.staysOpen();
+    await waitStarts(20 * millisecondsInSecond);
 
     await passes(15 * millisecondsInSecond);
 
