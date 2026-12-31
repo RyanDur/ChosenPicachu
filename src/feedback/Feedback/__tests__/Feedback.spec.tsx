@@ -442,7 +442,7 @@ describe('Feedback once GitHub has its note', () => {
     await feedback.send();
     await feedback.cancel();
     github.answers();
-    await feedback.noteOnGitHubBesideFeedback();
+    await feedback.noteOnGitHub();
 
     await feedback.open();
 
@@ -458,7 +458,7 @@ describe('Feedback once GitHub has its note', () => {
     await feedback.send();
     await appAddress.back();
     github.answers();
-    await feedback.noteOnGitHubBesideFeedback();
+    await feedback.noteOnGitHub();
 
     await feedback.open();
 

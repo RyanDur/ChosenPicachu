@@ -59,7 +59,7 @@ export const feedback = {
   answeredWhileClosed: (): Promise<void> => waitFor(() => {
     if (screen.getByRole('button', {name: 'Send', hidden: true}).hasAttribute('disabled')) throw new Error('GitHub has not answered');
   }),
-  noteOnGitHubBesideFeedback: (): Promise<HTMLElement> => screen.findByRole('link', {name: 'Read it on GitHub'}),
+  noteOnGitHub: (): Promise<HTMLElement> => screen.findByRole('link', {name: 'Read it on GitHub'}),
   noteOnGitHubIfAny: (): HTMLElement | null => screen.queryByRole('link', {name: 'Read it on GitHub'}),
   dialogGitHubLink: (): Promise<HTMLElement> =>
     within(status()).findByRole('link', {name: 'Read it on GitHub'})

@@ -71,6 +71,6 @@ export const closingPopovers = {
   },
   refusedOpens: (): Promise<void> => userEvent.click(screen.getByRole('button', {name: 'Open the popover refused'})),
   refusedCount: (): HTMLElement => screen.getByRole('status', {name: 'closings of the popover refused'}),
-  isKeptPopoverOpen: (): boolean =>
+  isKeptOneOpen: (): boolean =>
     screen.getByText('Said in the popover kept').matches(':popover-open')
 };
