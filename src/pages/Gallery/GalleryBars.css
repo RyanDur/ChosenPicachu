@@ -1,13 +1,11 @@
 #root .app-header .header-settings {
   grid-area: search;
-  justify-self: flex-end;
 }
 
 #root .filter {
   grid-area: filter;
   display: flex;
   align-items: flex-end;
-  width: var(--base-x-16_5);
 }
 
 #root .app-footer {
@@ -23,44 +21,26 @@
 }
 
 @media (--window-without-gutters) {
+  #root .filter {
+    width: var(--base-x-16_5);
+  }
+
   #root .app-footer {
-    grid-area: footer;
-    display: grid;
-    justify-items: center;
     grid-template-columns: 1fr var(--base-x-16_5);
     grid-template-areas: 'pager .';
-
-    .pagination {
-      grid-area: pager;
-    }
   }
 }
 
 @media (--narrow-window) {
-  #root .app-header .header-settings {
-    width: 100%;
-    height: inherit;
-  }
-
   #root .filter {
-    bottom: unset;
-    top: unset;
-    right: unset;
     position: relative;
-    width: 100%;
-    margin: 0;
-    height: fit-content;
-    min-height: var(--base-x-14);
+    width: auto;
   }
 
   #root .app-footer {
     height: var(--base-x-10);
     grid-template-columns: 1fr;
     grid-template-areas: 'pager';
-
-    .pagination {
-      grid-area: pager;
-    }
   }
 }
 
@@ -95,7 +75,7 @@
   }
 }
 
-.stick-to-bottom {
+.app-footer.stick-to-bottom {
   position: sticky;
   bottom: 0;
 
