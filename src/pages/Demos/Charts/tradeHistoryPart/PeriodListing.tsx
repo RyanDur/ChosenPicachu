@@ -32,11 +32,12 @@ export const PeriodListing: FC = () => <section aria-labelledby={periodListingHe
         ...carve.unit(periodSource, 'const bucketMilliseconds')
       ]}/></code></pre>
       <PieceNote when={pieceTimings.once}>Each period has a length of time and a bucket length
-        for a candle. The hour has candles of a minute, the day candles of an hour, and the week candles of six hours.
-        Choosing a period fetches the past again at that period’s candle size. <code
-        className="monospaced">perPeriod</code> makes one list from the table for each thing the rest of the code asks:
-        the bucket in seconds for the exchange, the bucket in milliseconds for the charts, and the period’s length for
-        both.</PieceNote>
+        for a candle. The hour has candles of a minute, the day candles of an hour, and the week candles of
+        six hours. <code className="monospaced">timeLengths</code> is the site’s own list of how long a second, a
+        minute, an hour, a day and a week are. Choosing a period fetches the past again at that period’s candle
+        size. <code className="monospaced">perPeriod</code> makes one list from the table for each thing the rest of the
+        code asks: the bucket in seconds for the exchange, the bucket in milliseconds for the charts, and the period’s
+        length for both.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
       <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.unit(periodSource, 'const lastOf')}/></code></pre>
