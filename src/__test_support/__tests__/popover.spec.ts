@@ -1,9 +1,9 @@
 import {popoverInvokers} from '../popoverInvokers';
 
-const aPopover = (): HTMLElement => {
+const aPopover = (id = 'the-popover'): HTMLElement => {
   const popover = document.createElement('section');
   popover.setAttribute('popover', 'manual');
-  popover.id = 'the-popover';
+  popover.id = id;
   document.body.append(popover);
   return popover;
 };
@@ -25,7 +25,7 @@ const togglesHeard = (popover: HTMLElement): string[] => {
 };
 
 const togglesSoFarAreSent = async (): Promise<void> => {
-  const later = aPopover();
+  const later = aPopover('the-later-popover');
   const sent = new Promise(resolve => later.addEventListener('toggle', resolve));
   later.showPopover();
   await sent;

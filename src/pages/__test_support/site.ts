@@ -3,6 +3,7 @@ import {screen, within} from '@testing-library/react';
 import {computeAccessibleName} from 'dom-accessibility-api';
 import {onTestFinished} from 'vitest';
 import userEvent from '@testing-library/user-event';
+import {siteNav as rail} from '../../frame/Rail/SideNav/siteNav';
 
 const room = (): HTMLElement => screen.getByRole('main');
 
@@ -14,9 +15,9 @@ const siteNav = (): Promise<HTMLElement> => screen.findByRole('navigation', name
 export const site = {
   room,
   // a wide window's style sheet shows the rail, and no style sheet of ours reaches a spec
-  putsRailOnShow: (): void => {
+  inAWideWindow: (): void => {
     const sheet = document.createElement('style');
-    sheet.textContent = '#side-nav { display: flex; }';
+    sheet.textContent = `#${rail.id} { display: flex; }`;
     document.head.append(sheet);
     onTestFinished(() => sheet.remove());
   },
