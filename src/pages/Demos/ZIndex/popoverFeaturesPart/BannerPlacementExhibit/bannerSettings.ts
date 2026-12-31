@@ -39,12 +39,18 @@ const decoders = {
 
 export type SettingName = keyof typeof decoders;
 
-const filledWith: Readonly<Partial<Record<SettingName, readonly (readonly [SettingName, string])[]>>> = {
+const filledWith: Readonly<Record<SettingName, readonly (readonly [SettingName, string])[]>> = {
+  'demos-banner-from': [],
+  'demos-banner-goes': [],
+  'demos-banner-lands': [],
   'demos-banner-room': [['demos-banner-from', 'top'], ['demos-banner-goes', 'down']]
 };
 
-const emptiedWith: Readonly<Partial<Record<SettingName, readonly SettingName[]>>> = {
-  'demos-banner-goes': ['demos-banner-room']
+const emptiedWith: Readonly<Record<SettingName, readonly SettingName[]>> = {
+  'demos-banner-from': [],
+  'demos-banner-goes': ['demos-banner-room'],
+  'demos-banner-lands': [],
+  'demos-banner-room': []
 };
 
 export type BannerSettings = {lands?: Landing; from?: Side; goes?: Travel; room?: RoomTiming};
