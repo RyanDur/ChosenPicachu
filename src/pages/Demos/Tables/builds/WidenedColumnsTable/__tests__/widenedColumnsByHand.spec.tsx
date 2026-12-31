@@ -24,9 +24,11 @@ const startingTrades = [
   feedFrames.tradeWith({id: 4, price: '300', at: now})
 ];
 
-const seat = async (): Promise<void> => {
+const linkedShares = '/?demos-shares=lookback:30.4,trades:10.1,buys:10.1,sells:10.1,volume:13,vwap:8,change:18.3';
+
+const seat = async (at = '/'): Promise<void> => {
   standInTradeHistory.keepsQuiet();
-  render(<TestApp at="/"><LiveMarket><WidenedColumnsTable/></LiveMarket></TestApp>);
+  render(<TestApp at={at}><LiveMarket><WidenedColumnsTable/></LiveMarket></TestApp>);
   await aggregations.arrived();
 };
 
@@ -77,6 +79,7 @@ describe('columns by hand', () => {
     await seat();
     widenedColumnsTable.focusHeader('trades');
     await widenedColumnsTable.press('{ArrowRight}');
+    expect(widenedColumnsTable.announced()).toEqual(['trades moved to column 3 of 7']);
 
     await widenedColumnsTable.pressHeader('buys');
 
@@ -106,7 +109,8 @@ describe('columns by hand', () => {
   });
 
   test('an arrow pressed with Alt on a resize handle is left to the browser: no column moves or widens', async () => {
-    await seat();
+    await seat(linkedShares);
+    await aggregations.sharesArrived();
     await tabKey.to(widenedColumnsTable.resizeHandleIn('trades'));
     const named = widenedColumnsTable.resizeHandleIn('trades').getAttribute('aria-label');
 
@@ -226,6 +230,7 @@ describe('sort criteria menus', () => {
     await seatTraded();
 
     await widenedColumnsTable.choose('vwap', 'descending');
+    expect(widenedColumnsTable.header('vwap')).toHaveAttribute('aria-sort', 'descending');
     await widenedColumnsTable.choose('vwap', 'reset');
 
     expect(widenedColumnsTable.lookbackNames()).toEqual(lookbacks);
@@ -239,6 +244,7 @@ describe('sort criteria menus', () => {
     const namesBeforeSort = widenedColumnsTable.lookbackNames();
 
     await widenedColumnsTable.choose('vwap', 'descending');
+    expect(widenedColumnsTable.lookbackNames()).not.toEqual(namesBeforeSort);
     await widenedColumnsTable.choose('vwap', 'reset');
 
     expect(namesBeforeSort).not.toEqual(lookbacks);

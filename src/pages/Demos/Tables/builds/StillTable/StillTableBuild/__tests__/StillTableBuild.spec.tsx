@@ -46,7 +46,7 @@ describe('the number a reader presses in the still table', () => {
     expect(stillTable.cellAt('last 5 minutes', 'vwap')).toHaveFocus();
 
     await stillTable.tabOn();
-    expect(stillTable.cellsWithFocus()).toEqual([]);
+    expect(stillTable.holdsFocus()).toBe(false);
   });
 
   test('should keep asking for a press while the number pressed is a dash', async () => {
@@ -174,6 +174,6 @@ describe('going Back past a number pressed in the still table', () => {
 
     await waitFor(() => expect(screenReaderLine())
       .toHaveTextContent('A screen reader says: last 5 minutes, vwap, $97,405.66'));
-    expect(stillTable.cellsWithFocus()).toEqual([]);
+    expect(stillTable.holdsFocus()).toBe(false);
   });
 });
