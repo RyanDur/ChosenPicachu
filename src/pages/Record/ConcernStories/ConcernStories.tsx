@@ -14,7 +14,7 @@ import './ConcernStories.css';
 const matchConcern = matchOn([...concerns.inOrder]);
 
 const ConcernStory: FC<{concern: Concern}> = ({concern}) =>
-  <section className="story trim-rule-above" aria-labelledby={concerns.idOf(concern)} tabIndex={-1}>
+  <section className="concern-story trim-rule-above" aria-labelledby={concerns.idOf(concern)} tabIndex={-1}>
     {matchConcern(concern, {
       Structure: (): ReactElement => <StructurePlate className="story-plate"/>,
       Presentation: (): ReactElement => <PresentationPlate className="story-plate"/>,
