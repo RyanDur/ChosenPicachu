@@ -1,6 +1,7 @@
 import {FC} from 'react';
 import {WorkingCode} from '@pages/Demos/tutorial';
 import {useControls} from '@pages/Demos/readerSettings/useControls';
+import {worldBuild} from '../../builds';
 import {WorldDial} from '../../WorldDial';
 import {ScriptListing} from './ScriptListing';
 import {StyleSheetListing} from './StyleSheetListing';
@@ -12,10 +13,13 @@ export const LiveTableListings: FC = () => {
     <WorldDial/>
     <ScriptListing/>
     <StyleSheetListing/>
-    {world === 'vanilla' && <p className="paragraph">HTML: as part 4 left it, but for the table’s name and the
-      class <code className="monospaced">ticking</code>, which the marks hang on. The cells hold a dash until the
-      first numbers are written, and the HTML says nothing about which way a number moved. The path of a trade and the
-      bar’s words are the page’s, above the frame.</p>}
+    {worldBuild.of(world, {
+      react: () => null,
+      vanilla: () => <p className="paragraph">HTML: as part 4 left it, but for the table’s name and the
+        class <code className="monospaced">ticking</code>, which the marks hang on. The cells hold a dash until the
+        first numbers are written, and the HTML says nothing about which way a number moved. The path of a trade and
+        the bar’s words are the page’s, above the frame.</p>
+    })}
     <WorkingCode paths={workingCode[world]}/>
   </>;
 };

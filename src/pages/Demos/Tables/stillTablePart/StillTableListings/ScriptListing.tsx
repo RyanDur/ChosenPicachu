@@ -23,6 +23,6 @@ export const ScriptListing: FC = () => {
       </>
     })}
     <PressedNumberPieces/>
-    {world === 'vanilla' && <FrameMessagesPiece/>}
+    {worldBuild.of(world, {react: () => null, vanilla: () => <FrameMessagesPiece/>})}
   </AnnotatedListing>;
 };
