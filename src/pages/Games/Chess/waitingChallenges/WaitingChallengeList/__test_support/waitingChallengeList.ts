@@ -23,10 +23,6 @@ const says = async (words: string): Promise<HTMLElement> =>
 const saysIfAny = async (words: string): Promise<HTMLElement | null> =>
   roleText.ifAny(await chessClub.found(), words);
 
-const arrival = (words: string): Promise<HTMLElement> => screen.findByText(words);
-
-const arrivalIfAny = (words: string): HTMLElement | null => screen.queryByText(words);
-
 type Stream = {readonly sends: (line: ReturnType<typeof sentChallenges.waiting>) => void};
 
 const startsBeforeNextArrival = async (stream: Stream): Promise<void> => {
@@ -37,5 +33,5 @@ const startsBeforeNextArrival = async (stream: Stream): Promise<void> => {
 };
 
 export const waitingChallengeList = {
-  found, names, areNone, gamesTab, says, saysIfAny, announces, arrival, arrivalIfAny, startsBeforeNextArrival
+  found, names, areNone, gamesTab, says, saysIfAny, announces, startsBeforeNextArrival
 };

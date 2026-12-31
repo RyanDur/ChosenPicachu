@@ -6,14 +6,18 @@ import {keptBoards} from './keptBoards';
 
 const named = {name: 'Copy to my boards'};
 
-const button = async (): Promise<HTMLElement> =>
-  within((await chessDashboard.cards('Anonymous boards on this browser'))[0]).getByRole('button', named);
+const card = (): Promise<HTMLElement> => chessDashboard.firstOf('Anonymous boards on this browser');
+
+const button = async (): Promise<HTMLElement> => within(await card()).getByRole('button', named);
+
+const refusal = 'This browser did not let this site copy the game.';
 
 export const boardCopy = {
   button,
   asksForOfferedOne: async (): Promise<void> => userEvent.click(await screen.findByRole('button', named)),
   asksForOne: async (): Promise<void> => userEvent.click(await button()),
   offersIfAny: (): HTMLElement[] => screen.queryAllByRole('button', named),
-  refusalSaid: (): Promise<HTMLElement> => screen.findByText('This browser did not let this site copy the game.'),
+  refusalSaid: async (): Promise<HTMLElement> =>
+    within(await roleText.find(await card(), 'status', refusal)).getByText(refusal),
   saysIfAny: async (words: string): Promise<HTMLElement | null> => roleText.ifAny(await keptBoards.found(), words)
 };
