@@ -18,14 +18,17 @@ type PileCode = {
   linesAfterCards: (step: Step) => Line[];
 };
 
+const lineWritten: Readonly<Record<Step, (raised: RaisedCard, card: Card) => Line>> = {
+  block: (_, card) => lines.plain(`<p>${names[card]}</p>`),
+  inline: (_, card) => lines.plain(`<span>${names[card]}</span>`),
+  overlap: (_, card) => lines.plain(`<p class="card">${names[card]}</p>`),
+  'z-index': (raised, card) => raised === card
+    ? {...lines.plain(`<p class="card raised">${names[card]}</p>`), marked: true}
+    : lines.plain(`<p class="card">${names[card]}</p>`)
+};
+
 export const pileCode: PileCode = {
   names,
-  lineOf: (step, raised, card) => {
-    if (step === 'block') return lines.plain(`<p>${names[card]}</p>`);
-    if (step === 'inline') return lines.plain(`<span>${names[card]}</span>`);
-    return raised === card
-      ? {...lines.plain(`<p class="card raised">${names[card]}</p>`), marked: true}
-      : lines.plain(`<p class="card">${names[card]}</p>`);
-  },
+  lineOf: (step, raised, card) => lineWritten[step](raised, card),
   linesAfterCards: step => pageRemainderLines[step]
 };

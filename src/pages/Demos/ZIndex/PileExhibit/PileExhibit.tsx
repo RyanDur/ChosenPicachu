@@ -5,7 +5,7 @@ import {carve, Line, lines, Snippet} from '@components/samples';
 import {Exhibit} from '../../Exhibit';
 import {exhibitSteps} from '../../exhibitSteps';
 import {settingValues, RaisedCard} from '../../readerSettings';
-import {CardLines} from './pileOrder';
+import {Card, CardLines} from './pileOrder';
 import {pileCode} from './pileCode';
 import {PileLines} from './PileLines';
 import {usePile} from './usePile';
@@ -51,16 +51,23 @@ const rulesShown: Record<Exclude<Step, Flow>, (raised: RaisedCard) => Line[]> = 
     : [...cardRule, lines.blank, ...lines.markedAt(carve.unit(sheet, '.raised {'), 'z-index: 1;')])
 };
 
-const verdictOf = (step: Step, cardLines: CardLines, raised: RaisedCard): string => {
-  const first = names[cardLines[0]];
-  const last = names[cardLines[cardLines.length - 1]];
-  if (step === 'block') return `${first} is at the top and ${last} is at the bottom.`;
-  if (step === 'inline') return `${first} is first on the line and ${last} is last.`;
-  if (raised === 'none') return `${last} is on top. It comes last in the code.`;
-  return raised === cardLines[cardLines.length - 1]
-    ? `${names[raised]} is on top. Its z-index and its place in the code agree.`
-    : `${names[raised]} is on top. Its z-index outranks the order in the code.`;
+type Ends = {readonly first: Card; readonly last: Card};
+
+const lastOnTop = (last: Card): string => `${names[last]} is on top. It comes last in the code.`;
+
+const raisedOnTop = (raised: Card, last: Card): string => raised === last
+  ? `${names[raised]} is on top. Its z-index and its place in the code agree.`
+  : `${names[raised]} is on top. Its z-index outranks the order in the code.`;
+
+const verdicts: Readonly<Record<Step, (ends: Ends, raised: RaisedCard) => string>> = {
+  block: ({first, last}) => `${names[first]} is at the top and ${names[last]} is at the bottom.`,
+  inline: ({first, last}) => `${names[first]} is first on the line and ${names[last]} is last.`,
+  overlap: ({last}) => lastOnTop(last),
+  'z-index': ({last}, raised) => raised === 'none' ? lastOnTop(last) : raisedOnTop(raised, last)
 };
+
+const verdictOf = (step: Step, cardLines: CardLines, raised: RaisedCard): string =>
+  verdicts[step]({first: cardLines[0], last: cardLines[cardLines.length - 1]}, raised);
 
 export const PileExhibit: FC = () => {
   const {step, chosen, raised, cardLines, landingSaid, chooseStep, raise} = usePile();
