@@ -42,4 +42,4 @@ const leftFor: Record<PlayersTimeLeft['per'], (seconds: number) => string> = {
 
 const ofPlayer = ({per, seconds}: PlayersTimeLeft): string => leftFor[per](seconds);
 
-export const timeLeftText = {ofGame, ofDays, onClock, onCard, ofPlayer};
+export const timeLeftText = {ofGame, ofDays, onCard, ofPlayer};
