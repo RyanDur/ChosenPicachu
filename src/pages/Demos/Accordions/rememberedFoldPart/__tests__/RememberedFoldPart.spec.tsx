@@ -90,7 +90,7 @@ describe('a box remembers the fold, on its own page', () => {
 
     const page = await demoTabs.arrivedOn('Accordions');
 
-    expect(demosPage.linksFrom(page, `${Paths.demos}z-index/why-the-popover-wins/`)).toEqual([
+    expect(demosPage.linksTo(page, `${Paths.demos}z-index/why-the-popover-wins/`)).toEqual([
       ['React', `${Paths.demos}z-index/why-the-popover-wins/`]
     ]);
   });
