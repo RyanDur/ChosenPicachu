@@ -1,7 +1,6 @@
 import {useLocation} from 'react-router';
 import {FC} from 'react';
 import {useGallery} from '@pages/Gallery/wall';
-import {pages} from '@pages/Gallery/pages';
 import {limits} from '@pages/Gallery/limits';
 import './GalleryNav.css';
 import {CarriedLink} from '@navigation/carriedLink';
@@ -11,11 +10,11 @@ type Props = {
 };
 
 export const GalleryNav: FC<Props> = ({id}) => {
-  const {pagination, 'gallery-page': page, addressWith} = useGallery();
+  const {pages, 'gallery-page': page, addressWith} = useGallery();
   const location = useLocation();
   const path = location.pathname;
   const currentPage = page;
-  const lastPage = pages.last(pagination).orElse(currentPage);
+  const lastPage = pages.lastOr(currentPage);
 
   const hasNextPage = currentPage < lastPage;
   const nextPage = hasNextPage ? currentPage + 1 : currentPage;
@@ -31,7 +30,7 @@ export const GalleryNav: FC<Props> = ({id}) => {
         className="page prev field attentive bold">
         <span className="off-screen-on-a-phone">previous page</span>
       </CarriedLink> </>}
-    {pages.counted(pagination).when(totalPages =>
+    {pages.whenCounted(totalPages =>
       <output className="info field">
         Page {currentPage.toLocaleString()} of {totalPages.toLocaleString()}
       </output>)}

@@ -1,6 +1,5 @@
 import {FC, useId} from 'react';
 import {useGallery} from '@pages/Gallery/wall';
-import {pages} from '@pages/Gallery/pages';
 import {limits} from '@pages/Gallery/limits';
 import {enterKey} from './enterKey';
 import {numberEntry} from './numberEntry';
@@ -9,13 +8,13 @@ import {useFieldDeparture} from './useFieldDeparture';
 import {useGalleryAddress} from './useGalleryAddress';
 
 export const SizeRow: FC = () => {
-  const {'gallery-page': page, 'gallery-size': size, pagination} = useGallery();
+  const {'gallery-page': page, 'gallery-size': size, pages} = useGallery();
   const whenLeft = useFieldDeparture();
   const address = useGalleryAddress();
   const fieldId = useId();
   const sending = (accepted: (field: HTMLInputElement) => boolean) => (input: HTMLInputElement): void =>
     numberEntry.sending(size, perPage => {
-      const pageSent = pages.withinEnd(page, perPage, pagination);
+      const pageSent = pages.withinEnd(page, perPage);
       address.chooseFromTop({'gallery-size': perPage, 'gallery-page': pageSent});
       pageField.shows(input, pageSent);
     })(accepted)(input);

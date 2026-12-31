@@ -1,7 +1,6 @@
 import {FC, SubmitEvent, useId} from 'react';
 import {Maybe, maybe, not, nothing, some} from '@ryandur/sand';
 import {useGallery} from '@pages/Gallery/wall';
-import {pages} from '@pages/Gallery/pages';
 import {numberField, useAddressFieldRef} from '@pages/Gallery/settings/fieldValues';
 import {limits} from '@pages/Gallery/limits';
 import './PageControl.css';
@@ -14,17 +13,17 @@ const numberSent = (sent: FormData, name: string): Maybe<number> => maybe(sent.g
   .mBind(number => maybe(number, read => not(Number.isNaN(read))));
 
 export const PageControl: FC = () => {
-  const {pagination, 'gallery-page': page, 'gallery-size': size, keep} = useGallery();
+  const {pages, 'gallery-page': page, 'gallery-size': size, keep} = useGallery();
   const goTo = useId();
   const perPage = useId();
 
-  const pageShown = pages.withinEnd(page, size, pagination);
+  const pageShown = pages.withinEnd(page, size);
 
   const onSubmit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
     const sent = new FormData(event.currentTarget);
     const sizeChosen = numberSent(sent, 'gallery-size').orElse(size);
-    const pageSent = pages.withinEnd(numberSent(sent, 'gallery-page').orElse(page), sizeChosen, pagination);
+    const pageSent = pages.withinEnd(numberSent(sent, 'gallery-page').orElse(page), sizeChosen);
     inputNamed(event.currentTarget, 'gallery-page').map(field => numberField.shows(field, pageSent));
     inputNamed(event.currentTarget, 'gallery-size').map(field => numberField.shows(field, sizeChosen));
     keep({'gallery-page': pageSent, 'gallery-size': sizeChosen}, {preventScrollReset: false});

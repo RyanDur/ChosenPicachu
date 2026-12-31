@@ -3,6 +3,7 @@ import {useDecodedSearchParams} from '@navigation/searchParams';
 import {addressNumbers} from './addressNumbers';
 import {museumReply, museumDecoder} from '@components/museums';
 import {openingChoices} from '@pages/Gallery/openingChoices';
+import {pages} from './pages';
 import {useWall} from './useWall';
 
 const address = {
@@ -18,7 +19,7 @@ export const useGallery = () => {
   return {
     ...useDecodedSearchParams(address, firstShown),
     wall,
-    pagination: museumReply.standingOf(wall).map(({pagination}) => pagination),
+    pages: pages.of(museumReply.standingOf(wall).map(({pagination}) => pagination)),
     dispatch
   };
 };
