@@ -1257,6 +1257,24 @@
         {
           "matchingUrlPattern": ".*",
           "assertions": {
+            "aria-allowed-role": [
+              "error",
+              {
+                "maxLength": 0
+              }
+            ],
+            "image-redundant-alt": [
+              "error",
+              {
+                "maxLength": 0
+              }
+            ],
+            "table-duplicate-name": [
+              "error",
+              {
+                "maxLength": 0
+              }
+            ],
             "categories:accessibility": [
               "error",
               {
