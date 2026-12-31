@@ -111,13 +111,13 @@ describe('choosing the chart part 1 draws', () => {
 
     await tabKey.toNextStop();
 
-    expect(await partsHead.offersShowParts()).toHaveFocus();
+    expect(await partsHead.offersToShow()).toHaveFocus();
   });
 
   test('should offer no chart on the parts after the first', async () => {
     render(<TestApp at={chartPageAt('open-a-socket')}/>);
 
-    await partsHead.offersHideParts();
+    await partsHead.offersToHide();
 
     expect(chartDial.foundNow()).not.toBeInTheDocument();
   });

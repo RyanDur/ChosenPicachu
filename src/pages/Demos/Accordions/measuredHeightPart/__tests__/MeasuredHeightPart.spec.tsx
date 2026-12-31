@@ -57,7 +57,7 @@ describe('the measured height, on its own page', () => {
     const above = accordionFolds.inside('checkbox', await accordionsTab.measuredByScript());
     const part = await explanation.part('The measured height');
     const below = accordionFolds.inside('checkbox', accordionsTab.buildIn(part, 'Accordion using checkboxes and a measured height'));
-    await accordionsTab.openFold(tutorialFolds.fold(part, 'How this page builds it'));
+    await accordionsTab.openFold(tutorialFolds.titled(part, 'How this page builds it'));
 
     await below.pressFirst();
 
@@ -111,7 +111,7 @@ describe('the measured height, on its own page', () => {
 
   test('should show, with exclusive chosen, what the closed fold "How this page builds it" holds once its bar is pressed', async () => {
     render(<TestApp at={demosAt(measuredHeight, '?demos-fold-type=exclusive')}/>);
-    const fold = tutorialFolds.fold(await explanation.part('The measured height'), 'How this page builds it');
+    const fold = tutorialFolds.titled(await explanation.part('The measured height'), 'How this page builds it');
     const depth = explanation.passagesIn(fold)[0];
     expect(depth).not.toBeVisible();
 

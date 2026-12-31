@@ -43,7 +43,7 @@ describe('pressure', () => {
 
     standInFeed.broadcast(feed, [feedFrames.trade(65001, now, '2', 'bought'), feedFrames.trade(65002, now + 60000, '1', 'sold')]);
 
-    await waitFor(() => expect(chartDesk.chart('Pressure')).toHaveTextContent('2 minutes · up to the last 1,500 trades'));
+    await waitFor(() => expect(chartDesk.named('Pressure')).toHaveTextContent('2 minutes · up to the last 1,500 trades'));
   });
 
   test('the card bars the sides around the midline', async () => {
@@ -53,7 +53,7 @@ describe('pressure', () => {
 
     standInFeed.broadcast(feed, [feedFrames.trade(65001, now, '2', 'bought'), feedFrames.trade(65002, now + 1000, '1', 'sold')]);
 
-    const card = chartDesk.chart('Pressure');
+    const card = chartDesk.named('Pressure');
     await waitFor(() => expect(card).toHaveTextContent('1 minute · up to the last 1,500 trades'));
     expect(card).toHaveTextContent('2 BTC');
     expect(card).toHaveTextContent('-2 BTC');
@@ -73,7 +73,7 @@ describe('pressure', () => {
     render(<TestApp at="/" feed={feed}><LiveMarket><Pressure/></LiveMarket></TestApp>);
     await standInFeed.waitsForSubscriber(feed);
 
-    const card = chartDesk.chart('Pressure');
+    const card = chartDesk.named('Pressure');
     expect(card).toHaveTextContent('waiting for the first trade');
   });
 
@@ -82,7 +82,7 @@ describe('pressure', () => {
     render(<TestApp at="/" feed={feed}><LiveMarket><Pressure/></LiveMarket></TestApp>);
     await standInFeed.waitsForSubscriber(feed);
 
-    expect(chartDesk.chart('Pressure')).not.toHaveTextContent('BTC');
+    expect(chartDesk.named('Pressure')).not.toHaveTextContent('BTC');
   });
 
   test('the hour chart marks the time every ten minutes', async () => {
@@ -110,6 +110,6 @@ describe('pressure', () => {
       ...Array.from({length: 30}, (_, step) => feedFrames.trade(66101 + step, gapEnd + step * minute, '1', 'bought'))
     ]);
 
-    expect(await chartDesk.findOnChart('Pressure', '30 minutes · up to the last 1,500 trades')).toBeVisible();
+    expect(await chartDesk.findSaidOn('Pressure', '30 minutes · up to the last 1,500 trades')).toBeVisible();
   });
 });

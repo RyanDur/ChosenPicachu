@@ -32,12 +32,9 @@ const pageAndPlaceOf = (link: HTMLElement): string => {
   return `${pathname}${hash}`;
 };
 
-const toPage = (links: HTMLElement[], address: string): string[][] => links
+const linksFrom = (holder: HTMLElement, address: string): string[][] => within(holder).getAllByRole('link')
   .map(link => [link.textContent, pageAndPlaceOf(link)])
   .filter(([, href]) => href === address);
-
-const linksToPageIn = (holder: HTMLElement, address: string): string[][] =>
-  toPage(within(holder).getAllByRole('link'), address);
 
 const linksOffRail = (): HTMLElement[] => {
   const rail = screen.getByRole('region', {name: 'pages and feedback'});
@@ -66,13 +63,11 @@ export const demosPage = {
   followSignpost: async (name: string): Promise<void> => userEvent.click(screen.getByRole('link', {name})),
   entriesLinking: (name: RegExp): HTMLElement[] => screen.getAllByRole('listitem')
     .filter(entry => is(within(entry).queryByRole('link', {name}))),
-  wholePage: (): HTMLElement => screen.getByRole('main'),
   openingAboveTabs: (): HTMLElement => maybe(openingIfAny()).either(opening => opening, () => {
     throw new Error('No paragraph stands above the demos tabs');
   }),
   linksToTabsIn,
-  linksToPageIn,
-  linksToPage: (address: string): string[][] => toPage(linksOffRail(), address),
+  linksFrom,
   linksToTabs: (): string[][] => toTabs(linksOffRail()),
   urlSearch: (): HTMLElement => screen.getByRole('status', {name: 'url search'})
 };

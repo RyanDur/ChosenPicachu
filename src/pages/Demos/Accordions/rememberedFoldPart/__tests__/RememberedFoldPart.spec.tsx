@@ -90,7 +90,7 @@ describe('a box remembers the fold, on its own page', () => {
 
     const page = await demoTabs.arrivedOn('Accordions');
 
-    expect(demosPage.linksToPageIn(page, `${Paths.demos}z-index/why-the-popover-wins/`)).toEqual([
+    expect(demosPage.linksFrom(page, `${Paths.demos}z-index/why-the-popover-wins/`)).toEqual([
       ['React', `${Paths.demos}z-index/why-the-popover-wins/`]
     ]);
   });
@@ -183,7 +183,7 @@ describe('how the known height works', () => {
 
   test('should show, with exclusive chosen, what the closed fold holds once its bar is pressed', async () => {
     render(<TestApp at={demosAt(remembers, '?demos-fold-type=exclusive')}/>);
-    const fold = tutorialFolds.fold(await explanation.part(title), knownHeightWorks);
+    const fold = tutorialFolds.titled(await explanation.part(title), knownHeightWorks);
     const depth = explanation.passagesIn(fold)[0];
     expect(depth).not.toBeVisible();
 
@@ -195,7 +195,7 @@ describe('how the known height works', () => {
   test('should show the bar’s own rule linked to its file, and its shared look apart from it, linked to the site’s surface style sheet on GitHub', async () => {
     render(<TestApp at={demosAt(remembers)}/>);
 
-    const folded = tutorialFolds.fold(await explanation.part(title), knownHeightWorks);
+    const folded = tutorialFolds.titled(await explanation.part(title), knownHeightWorks);
 
     expect(explanation.sampleFilesBeside(folded, /The bar wears the dark look/)).toEqual([
       ['Accordions/Accordions.css on GitHub'],
@@ -206,7 +206,7 @@ describe('how the known height works', () => {
   test('should show, with inclusive chosen, the build’s source beside the fold’s passage linked to its file', async () => {
     render(<TestApp at={demosAt(remembers, '?demos-fold-type=inclusive')}/>);
 
-    const folded = tutorialFolds.fold(await explanation.part(title), knownHeightWorks);
+    const folded = tutorialFolds.titled(await explanation.part(title), knownHeightWorks);
 
     expect(explanation.sampleFilesBeside(folded, threeParts)).toEqual([['Accordions/rememberedFoldPart/InclusiveAccordion.tsx on GitHub']]);
   });
@@ -214,7 +214,7 @@ describe('how the known height works', () => {
   test('should show, with exclusive chosen, the build’s source beside the fold’s passage linked to its file', async () => {
     render(<TestApp at={demosAt(remembers, '?demos-fold-type=exclusive')}/>);
 
-    const folded = tutorialFolds.fold(await explanation.part(title), knownHeightWorks);
+    const folded = tutorialFolds.titled(await explanation.part(title), knownHeightWorks);
 
     expect(explanation.sampleFilesBeside(folded, threeParts)).toEqual([['Accordions/rememberedFoldPart/ExclusiveAccordion.tsx on GitHub']]);
   });

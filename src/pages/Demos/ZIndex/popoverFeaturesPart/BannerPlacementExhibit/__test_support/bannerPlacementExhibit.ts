@@ -62,7 +62,7 @@ export const bannerPlacementExhibit = {
     (await save()).focus();
     await userEvent.tab();
   },
-  bannersUp: async (): Promise<string[]> => within(await exhibitRegion())
+  newsUp: async (): Promise<string[]> => within(await exhibitRegion())
     .queryAllByRole('button', {name: /^dismiss /}).map(dismissal => computeAccessibleName(dismissal).replace('dismiss ', '')),
   places: async (): Promise<string[]> => within(await placeGroup()).getAllByRole('button')
     .map(cell => cell.getAttribute('aria-label') ?? ''),
@@ -82,7 +82,7 @@ export const bannerPlacementExhibit = {
     .map(({textContent}) => textContent ?? ''),
   pressedDirections: async (): Promise<string[]> => within(await directionGroup())
     .queryAllByRole('button', {pressed: true}).map(({textContent}) => textContent ?? ''),
-  newBannerGoes: async (named: Direction): Promise<void> => userEvent.click(await direction(named)),
+  newOneGoes: async (named: Direction): Promise<void> => userEvent.click(await direction(named)),
   timings: async (): Promise<string[]> => within(await timingGroup()).getAllByRole('button')
     .map(({textContent}) => textContent ?? ''),
   pressedTimings: async (): Promise<string[]> => within(await timingGroup())

@@ -25,8 +25,8 @@ const grip = (lookback: string): HTMLElement => within(rowOf(lookback)).getByRol
 export const widenedColumnsTable = {
   header,
   grip,
-  columnOrder: (): string[] => within(table()).getAllByRole('columnheader').map(column => column.getAttribute('aria-label') ?? ''),
-  columnsNotReadingTheirName: (): string[] => within(table()).getAllByRole('columnheader')
+  headerNames: (): string[] => within(table()).getAllByRole('columnheader').map(column => column.getAttribute('aria-label') ?? ''),
+  headersNotReadingTheirName: (): string[] => within(table()).getAllByRole('columnheader')
     .map(column => column.getAttribute('aria-label') ?? '')
     .filter(column => wordsIn(header(column)).join() !== column),
   lookbackNames: (): string[] => lookbacks().map(ownText),
@@ -47,7 +47,7 @@ export const widenedColumnsTable = {
     mouseButton.on(within(header(column)).getByRole('button', {name: `sort ${column}`})).press(),
   pressSortChoice: async (column: string, choice: MenuChoice): Promise<void> =>
     mouseButton.on(await sortMenu.choice(column, choice)).press(),
-  focusColumn: (name: string): void => header(name).focus(),
+  focusHeader: (name: string): void => header(name).focus(),
   focusRow: (lookback: string): void => grip(lookback).focus(),
   press: async (...keys: string[]): Promise<void> => {
     for (const key of keys) {

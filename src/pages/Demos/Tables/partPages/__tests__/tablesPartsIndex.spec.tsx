@@ -36,7 +36,7 @@ describe('the tables parts list', () => {
 
     const panel = await partsPanel.list();
 
-    expect(readingOrder.breaks([await tablesTab.size(), panel, await tablesTab.findTabsOpening()])).toEqual([]);
+    expect(readingOrder.breaks([await tablesTab.size(), panel, await tablesTab.findOpening()])).toEqual([]);
   });
 
   test('should say under the tutorial Order the rows by a measure what its part is about', async () => {

@@ -143,7 +143,7 @@ describe('The Demos page', () => {
     await tabPager.goNextByKeyboard();
 
     await waitFor(async () => expect(await tabPager.current()).toEqual(['Tables']));
-    expect(await tabPager.currentTab()).toHaveFocus();
+    expect(await tabPager.currentLink()).toHaveFocus();
   });
 
   test('the tab row keeps a keyboard reader on the name of the first tab after they press their way back onto it', async () => {
@@ -152,7 +152,7 @@ describe('The Demos page', () => {
     await tabPager.goPreviousByKeyboard();
 
     await waitFor(async () => expect(await tabPager.current()).toEqual(['Accordions']));
-    expect(await tabPager.currentTab()).toHaveFocus();
+    expect(await tabPager.currentLink()).toHaveFocus();
   });
 
   test('the tab row on the first tab, Accordions, offers no tab before it', async () => {
@@ -276,7 +276,7 @@ describe('The Demos page', () => {
     await demoTabs.open('Z-index');
     await demoTabs.arrivedOn('Z-index');
 
-    expect(await demoTabs.tab('Z-index')).toHaveFocus();
+    expect(await demoTabs.named('Z-index')).toHaveFocus();
   });
 
   test('should name the Accordions tab by its region, with no heading inside repeating it', async () => {

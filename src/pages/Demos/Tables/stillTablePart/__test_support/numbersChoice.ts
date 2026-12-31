@@ -6,6 +6,6 @@ const choice = (): Promise<HTMLElement> => screen.findByRole('group', {name: 'Th
 export const numbersChoice = {
   shown: async (): Promise<string> =>
     within(await choice()).getByRole('status', {name: 'the numbers shown'}).textContent ?? '',
-  showOtherNumbers: async (): Promise<void> =>
+  showOthers: async (): Promise<void> =>
     userEvent.click(within(await choice()).getByRole('button', {name: 'show other numbers'}))
 };

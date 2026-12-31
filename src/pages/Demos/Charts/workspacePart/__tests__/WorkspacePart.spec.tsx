@@ -122,7 +122,7 @@ describe('the workspace part', () => {
 
     const topLayerPage = demosAt('z-index/why-the-popover-wins');
 
-    expect(demosPage.linksToPageIn(await workspacePart.find(), topLayerPage))
+    expect(demosPage.linksFrom(await workspacePart.find(), topLayerPage))
       .toContainEqual(['state', topLayerPage]);
   });
 
@@ -180,8 +180,8 @@ describe('the workspace part', () => {
 
   test('should empty the desk report once Back brings another desk', async () => {
     render(<TestApp cameFrom={workspacePage} at={chartPageAt('the-workspace', '?demos-charts=price')}/>);
-    await chartDesk.findChart('Price line');
-    await chartDesk.addChart('Candles');
+    await chartDesk.findNamed('Price line');
+    await chartDesk.add('Candles');
     await waitFor(async () =>
       expect(await workspacePart.reportOnDesk()).toHaveTextContent(/^Candles added$/));
 
@@ -593,9 +593,9 @@ describe('the workspace before its script runs', () => {
     render(<TestApp at={workspacePage}><PrerenderedWorkspace/></TestApp>);
     await pageTakeover.happens();
 
-    await chartDesk.addChart('Candles');
+    await chartDesk.add('Candles');
 
-    expect(await chartDesk.findChart('Candles')).toBeVisible();
+    expect(await chartDesk.findNamed('Candles')).toBeVisible();
   });
 
   test('should wait to offer another period', async () => {
@@ -655,7 +655,7 @@ describe('the workspace’s doorways', () => {
     const desk = chartPageAt('the-workspace', '?demos-charts=price,candles,pressure,pie');
     render(<TestApp at={desk} feed={feed}/>);
     await standInFeed.waitsForSubscriber(feed);
-    await chartDesk.findChart('Price line');
+    await chartDesk.findNamed('Price line');
 
     await chartDesk.open('Price line');
 
@@ -668,7 +668,7 @@ describe('the workspace’s doorways', () => {
     const desk = chartPageAt('the-workspace', '?demos-charts=price,candles,pressure,pie');
     render(<TestApp at={desk} feed={feed}/>);
     await standInFeed.waitsForSubscriber(feed);
-    await chartDesk.findChart('Price line');
+    await chartDesk.findNamed('Price line');
 
     await chartDesk.open('Candles');
 
@@ -681,7 +681,7 @@ describe('the workspace’s doorways', () => {
     const desk = chartPageAt('the-workspace', '?demos-charts=price,candles,pressure,pie');
     render(<TestApp at={desk} feed={feed}/>);
     await standInFeed.waitsForSubscriber(feed);
-    await chartDesk.findChart('Price line');
+    await chartDesk.findNamed('Price line');
 
     await chartDesk.open('Pressure');
 
@@ -694,7 +694,7 @@ describe('the workspace’s doorways', () => {
     const desk = chartPageAt('the-workspace', '?demos-charts=price,candles,pressure,pie');
     render(<TestApp at={desk} feed={feed}/>);
     await standInFeed.waitsForSubscriber(feed);
-    await chartDesk.findChart('Price line');
+    await chartDesk.findNamed('Price line');
 
     await chartDesk.open('Pie');
 

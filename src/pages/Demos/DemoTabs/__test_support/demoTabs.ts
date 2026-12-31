@@ -16,7 +16,7 @@ export const demoTabs = {
     within(await screen.findByRole('region', {name})).queryByRole('heading', {name}),
   title: (name: string): Promise<HTMLElement> => screen.findByRole('heading', {level: 1, name}),
   arrivedOn: (name: string): Promise<HTMLElement> => screen.findByRole('region', {name}),
-  tab: async (name: string): Promise<HTMLElement> => within(await demosNav.bar()).getByRole('link', {name}),
+  named: async (name: string): Promise<HTMLElement> => within(await demosNav.bar()).getByRole('link', {name}),
   open: async (name: string): Promise<void> =>
     userEvent.click(within(await demosNav.bar()).getByRole('link', {name})),
   assumedLinks: async (name: string): Promise<(string | null)[][]> => assumedLinksIn(await screen.findByRole('region', {name})),

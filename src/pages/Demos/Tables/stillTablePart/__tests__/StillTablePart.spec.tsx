@@ -75,7 +75,7 @@ describe('the columns’ widths', () => {
   test('should say, sized by what is in them, that the columns are as wide as their numbers and move', async () => {
     render(<TestApp at={stillTablePage}/>);
 
-    expect(await columnWidthsChoice.columnsStatus())
+    expect(await columnWidthsChoice.status())
       .toHaveTextContent('The columns are as wide as their numbers, and each new set of numbers moves them.');
   });
 
@@ -107,7 +107,7 @@ describe('the columns’ widths', () => {
 
     await columnWidthsChoice.choose('dealt by the style sheet');
 
-    expect(await columnWidthsChoice.columnsStatus())
+    expect(await columnWidthsChoice.status())
       .toHaveTextContent('The columns hold still. The numbers change inside them.');
   });
 
@@ -132,7 +132,7 @@ describe('the numbers', () => {
   test('should say set 1 of 3 at the first press of “show other numbers”', async () => {
     render(<TestApp at={stillTablePage}/>);
 
-    await numbersChoice.showOtherNumbers();
+    await numbersChoice.showOthers();
 
     await waitFor(async () => expect(await numbersChoice.shown()).toBe('set 1 of 3'));
   });
@@ -142,7 +142,7 @@ describe('the numbers', () => {
     render(<TestApp at={stillTablePage}/>);
     await waitFor(() => expect(stillTable.numberAt('this hour', 'trades')).toBe('4'));
 
-    await numbersChoice.showOtherNumbers();
+    await numbersChoice.showOthers();
 
     await waitFor(() => expect(stillTable.numbersOf('this hour'))
       .toEqual(['702', '371', '331', '31.45', '$97,356.80', '+$31.70']));
@@ -151,7 +151,7 @@ describe('the numbers', () => {
   test('should keep the set pressed in the address', async () => {
     render(<TestApp at={stillTablePage}/>);
 
-    await numbersChoice.showOtherNumbers();
+    await numbersChoice.showOthers();
 
     expect(await appAddress.movedOnFrom(stillTablePage))
       .toBe(demosAt('tables/the-still-table', '?demos-world=react&demos-numbers=set-1'));
@@ -160,7 +160,7 @@ describe('the numbers', () => {
   test('should move on from set 1 of 3 to set 2', async () => {
     render(<TestApp at={demosAt('tables/the-still-table', '?demos-world=react&demos-numbers=set-1')}/>);
 
-    await numbersChoice.showOtherNumbers();
+    await numbersChoice.showOthers();
 
     await waitFor(async () => expect(await numbersChoice.shown()).toBe('set 2 of 3'));
   });
@@ -168,7 +168,7 @@ describe('the numbers', () => {
   test('should move on from set 2 of 3 to set 3', async () => {
     render(<TestApp at={demosAt('tables/the-still-table', '?demos-world=react&demos-numbers=set-2')}/>);
 
-    await numbersChoice.showOtherNumbers();
+    await numbersChoice.showOthers();
 
     await waitFor(async () => expect(await numbersChoice.shown()).toBe('set 3 of 3'));
   });
@@ -176,7 +176,7 @@ describe('the numbers', () => {
   test('should go round from set 3 of 3 to set 1', async () => {
     render(<TestApp at={demosAt('tables/the-still-table', '?demos-world=react&demos-numbers=set-3')}/>);
 
-    await numbersChoice.showOtherNumbers();
+    await numbersChoice.showOthers();
 
     await waitFor(async () => expect(await numbersChoice.shown()).toBe('set 1 of 3'));
   });

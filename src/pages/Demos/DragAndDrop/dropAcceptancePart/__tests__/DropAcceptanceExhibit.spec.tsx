@@ -112,7 +112,7 @@ describe('the list that takes a drop', () => {
 
     await dropAcceptanceExhibit.verdict();
 
-    expect(await dropAcceptanceExhibit.dropHandler()).not.toHaveRole('status');
+    expect(await dropAcceptanceExhibit.handlerResult()).not.toHaveRole('status');
   });
 
   test('should say what the drop handler does when the items accept the drop', async () => {
@@ -120,7 +120,7 @@ describe('the list that takes a drop', () => {
 
     await dropAcceptanceExhibit.verdict();
 
-    expect(await dropAcceptanceExhibit.dropHandler()).toBeInTheDocument();
+    expect(await dropAcceptanceExhibit.handlerResult()).toBeInTheDocument();
   });
 
   test('should say nothing of a drop handler when the items refuse the drop', async () => {
@@ -128,7 +128,7 @@ describe('the list that takes a drop', () => {
 
     await dropAcceptanceExhibit.verdict();
 
-    expect(await dropAcceptanceExhibit.dropHandler()).not.toBeInTheDocument();
+    expect(await dropAcceptanceExhibit.handlerResult()).not.toBeInTheDocument();
   });
 
   test('should say why the items can be dragged on an iPhone when they accept the drop', async () => {

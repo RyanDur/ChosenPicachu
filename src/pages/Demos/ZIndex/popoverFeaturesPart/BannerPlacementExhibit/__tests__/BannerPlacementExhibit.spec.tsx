@@ -138,7 +138,7 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
   test('should choose the direction the reader presses, and keep it in the address', async () => {
     render(<TestApp at={demosAt(popoverFeaturesPath)}/>);
 
-    await bannerPlacementExhibit.newBannerGoes('below');
+    await bannerPlacementExhibit.newOneGoes('below');
 
     expect(await bannerPlacementExhibit.pressedDirections()).toEqual(['below']);
     await waitFor(() => expect(appAddress.search()).toHaveTextContent(/^\?demos-banner-goes=down$/));
@@ -153,7 +153,7 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
   test('should empty the direction when the reader presses the chosen one again', async () => {
     render(<TestApp at={demosAt(popoverFeaturesPath, '?demos-banner-goes=up')}/>);
 
-    await bannerPlacementExhibit.newBannerGoes('above');
+    await bannerPlacementExhibit.newOneGoes('above');
 
     expect(await bannerPlacementExhibit.pressedDirections()).toEqual([]);
     await waitFor(() => expect(appAddress.search()).toBeEmptyDOMElement());
@@ -236,7 +236,7 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
   test('should mark the CSS once the reader chooses a direction', async () => {
     render(<TestApp at={demosAt(popoverFeaturesPath)}/>);
 
-    await bannerPlacementExhibit.newBannerGoes('below');
+    await bannerPlacementExhibit.newOneGoes('below');
 
     await waitFor(async () => expect(await bannerPlacementExhibit.marksInCss()).not.toHaveLength(0));
   });
@@ -267,7 +267,7 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
   test('should empty the time when the reader empties where a new banner goes', async () => {
     render(<TestApp at={demosAt(popoverFeaturesPath, '?demos-banner-from=top&demos-banner-goes=down&demos-banner-room=before')}/>);
 
-    await bannerPlacementExhibit.newBannerGoes('below');
+    await bannerPlacementExhibit.newOneGoes('below');
 
     expect(await bannerPlacementExhibit.pressedTimings()).toEqual([]);
     await waitFor(() => expect(appAddress.search()).toHaveTextContent(/^\?demos-banner-from=top$/));
@@ -455,7 +455,7 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
 
     await bannerPlacementExhibit.saves();
 
-    expect(await bannerPlacementExhibit.bannersUp()).toEqual(['Saved.']);
+    expect(await bannerPlacementExhibit.newsUp()).toEqual(['Saved.']);
   });
 
   test('should leave the sides to choose from waiting for the page’s script', async () => {
@@ -485,7 +485,7 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
 
     for (const _ of [1, 2, 3, 4, 5]) await bannerPlacementExhibit.saves();
 
-    expect(await bannerPlacementExhibit.bannersUp()).toEqual(['Saved.', 'Copied.', 'Sent.', 'Synced.']);
+    expect(await bannerPlacementExhibit.newsUp()).toEqual(['Saved.', 'Copied.', 'Sent.', 'Synced.']);
   });
 
   test('should close every banner when the reader empties where a new one goes', async () => {
@@ -493,33 +493,33 @@ describe('the banner at the window’s edge, in let’s build this feature', () 
     await bannerPlacementExhibit.saves();
     await bannerPlacementExhibit.saves();
 
-    await bannerPlacementExhibit.newBannerGoes('below');
+    await bannerPlacementExhibit.newOneGoes('below');
 
-    expect(await bannerPlacementExhibit.bannersUp()).toEqual([]);
+    expect(await bannerPlacementExhibit.newsUp()).toEqual([]);
   });
 
   test('should show the single banner at the next Save once where a new one goes is emptied', async () => {
     render(<TestApp at={demosAt(popoverFeaturesPath, '?demos-banner-goes=down')}/>);
     await bannerPlacementExhibit.saves();
     await bannerPlacementExhibit.saves();
-    await bannerPlacementExhibit.newBannerGoes('below');
+    await bannerPlacementExhibit.newOneGoes('below');
 
     await bannerPlacementExhibit.saves();
 
-    expect(await bannerPlacementExhibit.bannersUp()).toEqual(['Saved.']);
+    expect(await bannerPlacementExhibit.newsUp()).toEqual(['Saved.']);
   });
 
   test('should start the news over when the reader chooses a direction again after emptying it', async () => {
     render(<TestApp at={demosAt(popoverFeaturesPath, '?demos-banner-goes=down')}/>);
     await bannerPlacementExhibit.saves();
     await bannerPlacementExhibit.saves();
-    await bannerPlacementExhibit.newBannerGoes('below');
-    await bannerPlacementExhibit.newBannerGoes('below');
+    await bannerPlacementExhibit.newOneGoes('below');
+    await bannerPlacementExhibit.newOneGoes('below');
 
     await bannerPlacementExhibit.saves();
     await bannerPlacementExhibit.saves();
 
-    expect(await bannerPlacementExhibit.bannersUp()).toEqual(['Saved.', 'Copied.']);
+    expect(await bannerPlacementExhibit.newsUp()).toEqual(['Saved.', 'Copied.']);
   });
 
   test('should move the focus to the next banner’s × when one is closed by keyboard', async () => {

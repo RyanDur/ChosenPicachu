@@ -360,13 +360,13 @@ describe('the open a socket part', () => {
     await tradeSocketPart.follow('how the trades are held and handed to the store');
 
     expect(appAddress.fragment()).toBe('#hold-the-trades-in-batches');
-    expect(await tradeSocketPart.heldTrades()).toBeVisible();
+    expect(await tradeSocketPart.batching()).toBeVisible();
   });
 
   test('says under each piece of the code that holds the trades what it means, and when it runs', async () => {
     render(<TestApp at={socketPage} time={steppedTime.time}/>);
 
-    expect(await tradeSocketPart.heldTradesSteps()).toEqual([
+    expect(await tradeSocketPart.batchingSteps()).toEqual([
       ['The limit', 'Runs once, when the page’s script starts.'],
       ['Keep it', 'Runs on every trade that passes the checks.'],
       ['How long a trade waits', 'Runs once for each batch.'],
@@ -383,7 +383,7 @@ describe('the open a socket part', () => {
   test('sends the reader to the Tables part that teaches the store', async () => {
     render(<TestApp at={socketPage} time={steppedTime.time}/>);
 
-    await tradeSocketPart.followInHeldTrades('store');
+    await tradeSocketPart.followInBatching('store');
 
     expect(await appAddress.movedOnFrom(socketPage)).toBe(demosAt('tables/the-live-table-and-the-store'));
   });
@@ -391,7 +391,7 @@ describe('the open a socket part', () => {
   test('sends the reader to the Tables part that teaches the action', async () => {
     render(<TestApp at={socketPage} time={steppedTime.time}/>);
 
-    await tradeSocketPart.followInHeldTrades('action');
+    await tradeSocketPart.followInBatching('action');
 
     expect(await appAddress.movedOnFrom(socketPage)).toBe(demosAt('tables/the-live-table-and-the-store'));
   });
@@ -399,7 +399,7 @@ describe('the open a socket part', () => {
   test('sends the reader to the Tables part that teaches the reducer', async () => {
     render(<TestApp at={socketPage} time={steppedTime.time}/>);
 
-    await tradeSocketPart.followInHeldTrades('reducer');
+    await tradeSocketPart.followInBatching('reducer');
 
     expect(await appAddress.movedOnFrom(socketPage)).toBe(demosAt('tables/the-live-table-and-the-store'));
   });

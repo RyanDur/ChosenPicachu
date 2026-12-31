@@ -34,7 +34,7 @@ describe('the table’s exhibit', () => {
   test('the tables tab should show no table', async () => {
     render(<TestApp at={demosAt('tables')}/>);
 
-    await tablesTab.findTabsOpening();
+    await tablesTab.findOpening();
 
     expect(aggregations.shown()).not.toBeInTheDocument();
   });
@@ -58,8 +58,8 @@ describe('the tables tab’s parts, each on its own page', () => {
 
     await tablesTab.place();
 
-    expect(tablesTab.tabsOpening()).toBeVisible();
-    expect(tablesTab.tabsOpeningLeads(needPartTitle)).toBe(true);
+    expect(tablesTab.openingIfAny()).toBeVisible();
+    expect(tablesTab.openingStandsBefore(needPartTitle)).toBe(true);
   });
 
   test('the tab’s own opening on the need’s page should stand outside the part, so the part opens with its own title',
@@ -68,7 +68,7 @@ describe('the tables tab’s parts, each on its own page', () => {
 
       await tablesTab.place();
 
-      expect(tablesTab.tabsOpeningInPart(needPartTitle)).toBe(false);
+      expect(tablesTab.openingStandsIn(needPartTitle)).toBe(false);
     });
 
   test('the sketch’s page should leave the tab’s own opening to the need’s page', async () => {
@@ -76,7 +76,7 @@ describe('the tables tab’s parts, each on its own page', () => {
 
     await tablesTab.place();
 
-    expect(tablesTab.tabsOpening()).not.toBeInTheDocument();
+    expect(tablesTab.openingIfAny()).not.toBeInTheDocument();
   });
 
   test('following the need from the tables tab should open its page', async () => {
@@ -139,7 +139,7 @@ describe('the tables tab’s parts, each on its own page', () => {
 
     await tablesTab.place();
 
-    expect(demosPage.linksToPageIn(tablesTab.buildsOn(), demosAt('drag-and-drop/the-same-moves-from-the-keyboard')))
+    expect(demosPage.linksFrom(tablesTab.buildsOn(), demosAt('drag-and-drop/the-same-moves-from-the-keyboard')))
       .toEqual([['drag sort tab', demosAt('drag-and-drop/the-same-moves-from-the-keyboard')]]);
   });
 
@@ -168,7 +168,7 @@ describe('the tables tab’s parts, each on its own page', () => {
 
     await tablesTab.place();
 
-    expect(demosPage.linksToPageIn(tablesTab.buildsOn(), demosAt('z-index/lets-build-this-feature')))
+    expect(demosPage.linksFrom(tablesTab.buildsOn(), demosAt('z-index/lets-build-this-feature')))
       .toEqual([['Let’s build this feature', demosAt('z-index/lets-build-this-feature')]]);
   });
 
@@ -185,7 +185,7 @@ describe('the tables tab’s parts, each on its own page', () => {
 
     await tablesTab.place();
 
-    expect(demosPage.linksToPageIn(tablesTab.buildsOn(), demosAt('charts/the-workspace')))
+    expect(demosPage.linksFrom(tablesTab.buildsOn(), demosAt('charts/the-workspace')))
       .toEqual([['unions.caseOf', demosAt('charts/the-workspace')]]);
   });
 
@@ -581,7 +581,7 @@ describe('the tables tab’s parts, each on its own page', () => {
     async () => {
       render(<TestApp at={demosAt('tables/the-still-table', '?demos-world=react')}/>);
 
-      expect(demosPage.linksToPageIn(await tablesTab.region(standingStill), demosAt('z-index/why-the-popover-wins')))
+      expect(demosPage.linksFrom(await tablesTab.region(standingStill), demosAt('z-index/why-the-popover-wins')))
         .toEqual([['Why the popover wins', demosAt('z-index/why-the-popover-wins')]]);
     });
 
@@ -589,7 +589,7 @@ describe('the tables tab’s parts, each on its own page', () => {
     async () => {
       render(<TestApp at={demosAt('tables/the-still-table', '?demos-world=react')}/>);
 
-      expect(demosPage.linksToPageIn(await tablesTab.region(standingStill), demosAt('accordions/a-box-remembers-the-fold')))
+      expect(demosPage.linksFrom(await tablesTab.region(standingStill), demosAt('accordions/a-box-remembers-the-fold')))
         .toHaveLength(1);
     });
 
@@ -597,7 +597,7 @@ describe('the tables tab’s parts, each on its own page', () => {
     async () => {
       render(<TestApp at={demosAt('tables/the-still-table', '?demos-world=vanilla')}/>);
 
-      expect(demosPage.linksToPageIn(await tablesTab.region(standingStill), demosAt('accordions/a-box-remembers-the-fold')))
+      expect(demosPage.linksFrom(await tablesTab.region(standingStill), demosAt('accordions/a-box-remembers-the-fold')))
         .toHaveLength(1);
     });
 

@@ -94,8 +94,8 @@ describe('a link saved with the old name of a reader setting', () => {
     render(<TestApp at={demosAt('tables', '?parts=hidden')}/>);
 
     await readsAs(/^\?demos-parts=hidden$/);
-    expect(await partsHead.offersShowParts()).toBeVisible();
-    await partsHead.showParts();
+    expect(await partsHead.offersToShow()).toBeVisible();
+    await partsHead.pressShow();
     await readsAs(/^\?demos-parts=shown$/);
   });
 

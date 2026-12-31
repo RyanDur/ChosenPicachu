@@ -9,7 +9,7 @@ const exhibit = (): Promise<HTMLElement> => screen.findByRole('region', {name: '
 
 const part = (): Promise<HTMLElement> => screen.findByRole('region', {name: 'Open a socket'});
 
-const heldTrades = (): Promise<HTMLElement> =>
+const batching = (): Promise<HTMLElement> =>
   screen.findByRole('region', {name: 'Hold the trades, and hand them to the store in batches'});
 
 const feed = async (): Promise<HTMLElement> =>
@@ -69,10 +69,10 @@ export const tradeSocketPart = {
   saying: async (words: string): Promise<HTMLElement> => within(await part()).getByText(words),
   follow: async (link: string): Promise<void> =>
     userEvent.click(within(await exhibit()).getByRole('link', {name: link})),
-  followInHeldTrades: async (link: string): Promise<void> =>
-    userEvent.click(within(await heldTrades()).getByRole('link', {name: link})),
-  heldTrades,
-  heldTradesSteps: async (): Promise<string[][]> =>
-    listings.steps(listings.headed(await heldTrades(), listingHeadings.script)),
+  followInBatching: async (link: string): Promise<void> =>
+    userEvent.click(within(await batching()).getByRole('link', {name: link})),
+  batching,
+  batchingSteps: async (): Promise<string[][]> =>
+    listings.steps(listings.headed(await batching(), listingHeadings.script)),
   workingCode: async (): Promise<(string | null)[][]> => listings.workingCode(await exhibit())
 };
