@@ -1,4 +1,7 @@
-/** @param {number} port */
+/**
+ * @param {number} port
+ * @returns {Record<keyof typeof import('../../src/transport/emptyEnvironment').emptyEnvironment, string>}
+ */
 export const stageEnvironment = port => ({
   tradeFeed: `ws://localhost:${port}/ws-feed`,
   tradeProduct: 'BTC-USD',

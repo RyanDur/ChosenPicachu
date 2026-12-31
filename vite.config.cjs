@@ -176,6 +176,7 @@ const runtimeEnvironment = env => {
    * @returns {string}
    */
   const setting = (name, otherwise = '') => maybe(env[name]).orElse(otherwise);
+  /** @type {Record<keyof typeof import('./src/transport/emptyEnvironment').emptyEnvironment, string>} */
   const values = {
     tradeFeed: setting('VITE_APP_TRADE_FEED'),
     tradeProduct: setting('VITE_APP_TRADE_PRODUCT'),
