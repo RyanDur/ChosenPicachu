@@ -42,6 +42,7 @@ import tableFramePath from '../../frame/TableFrame/TableFrame.tsx?path';
 import frameHearingPath from '../../frame/TableFrame/useFrameHearing.ts?path';
 import frameTellingPath from '../../frame/TableFrame/useFrameTelling.ts?path';
 import frameMessagesPath from '../../frame/useFrameMessages.ts?path';
+import framesPagePath from '../../framesPage.ts?path';
 
 const sharedCode = [
   sharesPath, measuresPath, ownSizesPath, heldWidthsPath, columnResizesPath, reducerPath, reducersPath,
@@ -54,7 +55,7 @@ export const workingCode: Record<World, readonly string[]> = {
     columnSharesPath, widenedColumnsTablePath, tableBuildPath, draggableColumnPath, columnPath, looksPath, tableCssPath,
     tableBuildCssPath],
   vanilla: [...sharedCode, frameResizeHandlePath, namedSizesPath, measuredTablePath, frameHeaderSharesPath,
-    wirePartsPath, dragSortablePath, framedSharesPath, chosenSharesPath, columnsResizedMessagePath,
+    wirePartsPath, dragSortablePath, framedSharesPath, framesPagePath, chosenSharesPath, columnsResizedMessagePath,
     sharesForgottenMessagePath, columnSharesPath, tableBuildPath, tableFramePath, frameHearingPath, frameTellingPath,
     frameMessagesPath, columnSharesHookPath, tableCssPath, tableBuildCssPath, frameHtmlPath]
 };

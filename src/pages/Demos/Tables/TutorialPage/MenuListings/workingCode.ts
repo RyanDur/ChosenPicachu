@@ -32,6 +32,7 @@ import tableFramePath from '../../frame/TableFrame/TableFrame.tsx?path';
 import frameHearingPath from '../../frame/TableFrame/useFrameHearing.ts?path';
 import frameTellingPath from '../../frame/TableFrame/useFrameTelling.ts?path';
 import frameMessagesPath from '../../frame/useFrameMessages.ts?path';
+import framesPagePath from '../../framesPage.ts?path';
 
 const sharedCode = [sortingPath, arrangementsPath, cellsPath, arrangedViewPath,
   marketReadsPath];
@@ -41,7 +42,7 @@ export const workingCode: Record<World, readonly string[]> = {
     tableBuildPath, keptSortPath, columnSortHookPath, columnSortPath, sortTraversalPath, draggableColumnPath,
     reportPath, columnHeaderCssPath, menuCssPath, placementCssPath],
   vanilla: [...sharedCode, frameMenusPath, orderingBootPath, dragSortablePath, frameRowsPath, framedOrderingPath,
-    columnSortMessagePath, framedMenusPath, historyTraversedMessagePath, columnSortPath, tableBuildPath, tableFramePath,
-    frameHearingPath, frameTellingPath, frameMessagesPath, columnSortHookPath, reportPath, columnHeaderCssPath,
-    menuCssPath, placementCssPath, frameHtmlPath]
+    columnSortMessagePath, framedMenusPath, framesPagePath, historyTraversedMessagePath, columnSortPath, tableBuildPath,
+    tableFramePath, frameHearingPath, frameTellingPath, frameMessagesPath, columnSortHookPath, reportPath,
+    columnHeaderCssPath, menuCssPath, placementCssPath, frameHtmlPath]
 };

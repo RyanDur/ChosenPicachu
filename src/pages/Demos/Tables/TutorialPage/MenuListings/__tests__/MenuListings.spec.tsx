@@ -136,6 +136,7 @@ describe('the code of the part Order the rows by a measure', () => {
       ['vanilla/ordering/framedOrdering.ts', `${onGitHub}/pages/Demos/Tables/frame/vanilla/ordering/framedOrdering.ts`],
       ['Tables/ordering/columnSortMessage.ts', `${onGitHub}/pages/Demos/Tables/ordering/columnSortMessage.ts`],
       ['frame/vanilla/framedMenus.ts', `${onGitHub}/pages/Demos/Tables/frame/vanilla/framedMenus.ts`],
+      ['Tables/framesPage.ts', `${onGitHub}/pages/Demos/Tables/framesPage.ts`],
       ['Tables/frame/historyTraversedMessage.ts', `${onGitHub}/pages/Demos/Tables/frame/historyTraversedMessage.ts`],
       ['Tables/ordering/columnSort.ts', `${onGitHub}/pages/Demos/Tables/ordering/columnSort.ts`],
       ['OrderedRowsTable/OrderedRowsTableBuild.tsx', `${onGitHub}/pages/Demos/Tables/builds/OrderedRowsTable/OrderedRowsTableBuild.tsx`],

@@ -40,6 +40,11 @@ import frameRowsPath from '../../frame/vanilla/tableBehavior/rows.ts?path';
 import focusKeeperPath from '../../frame/vanilla/tableBehavior/focusKeeper.ts?path';
 import lookbackKeyPath from '../../frame/vanilla/lookbackKey.ts?path';
 import framedRowOrderPath from '../../frame/vanilla/framedRowOrder.ts?path';
+import tableFramePath from '../../frame/TableFrame/TableFrame.tsx?path';
+import frameHearingPath from '../../frame/TableFrame/useFrameHearing.ts?path';
+import frameTellingPath from '../../frame/TableFrame/useFrameTelling.ts?path';
+import frameMessagesPath from '../../frame/useFrameMessages.ts?path';
+import framesPagePath from '../../framesPage.ts?path';
 
 const sharedCode = [
   arrangementsPath, marketReadsPath, arrangedViewPath, pointerLiftPath, surveyPath,
@@ -50,8 +55,8 @@ export const workingCode: Record<World, readonly string[]> = {
   react: [...sharedCode, rowGripPath, rowHeaderPath, measuringRefPath, tableMeasuresPath, selfMeasuresPath,
     ownSizesPath, measuresPath, tablePath, bodyPath, arrangedRowsTablePath, tableBuildPath, keptRowsPath,
     rowOrderHookPath, rowOrderPath, rowTraversalPath, reportPath, rowGripCssPath, sortableTableCssPath],
-  vanilla: [...sharedCode, ownSizesPath, namedSizesPath, surveyedTablePath, frameRowGripPath, carryPath,
-    rowMovesPath, cellMotionPath, dragSortablePath, bootPath, lookbackKeyPath, frameRowsPath, focusKeeperPath,
-    framedRowOrderPath, chosenRowsPath, rowsMovedPath, tableBuildPath, rowOrderHookPath, rowOrderPath, reportPath,
-    rowGripCssPath, sortableTableCssPath, frameHtmlPath]
+  vanilla: [...sharedCode, ownSizesPath, namedSizesPath, surveyedTablePath, frameRowGripPath, carryPath, rowMovesPath,
+    cellMotionPath, dragSortablePath, bootPath, lookbackKeyPath, frameRowsPath, focusKeeperPath, framedRowOrderPath,
+    framesPagePath, chosenRowsPath, rowsMovedPath, tableBuildPath, tableFramePath, frameHearingPath, frameTellingPath,
+    frameMessagesPath, rowOrderHookPath, rowOrderPath, reportPath, rowGripCssPath, sortableTableCssPath, frameHtmlPath]
 };
