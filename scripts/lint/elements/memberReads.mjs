@@ -1,5 +1,5 @@
-import {not} from '@ryandur/sand';
-import {typeWrappers} from '../syntax/index.mjs';
+import {maybe} from '@ryandur/sand';
+import {texts, typeWrappers} from '../syntax/index.mjs';
 
 /**
  * @param {any} node
@@ -13,22 +13,18 @@ const unwrapped = node => {
 /**
  * @param {any} property
  * @param {boolean} computed
- * @returns {string | undefined} the name it reads, as a word or as text in brackets
+ * @returns {string} the name it reads, as a word or as text in brackets, and empty where it can't be told
  */
-const nameOf = (property, computed) => {
-  if (not(computed)) return property?.name;
-  if (property?.type === 'Literal') return property.value;
-  return property?.type === 'TemplateLiteral' && property.expressions.length === 0
-    ? property.quasis[0].value.cooked : undefined;
-};
+const nameOf = (property, computed) =>
+  computed ? texts.writtenIn(property).orElse('') : maybe(property.name).orElse('');
 
 /**
  * @param {any} node
- * @returns {string | undefined} the name of the member it reads, where it reads one
+ * @returns {string} the name of the member it reads, and empty where it reads none
  */
 const nameIn = node => {
   const member = unwrapped(node);
-  return member.type === 'MemberExpression' ? nameOf(member.property, member.computed) : undefined;
+  return member.type === 'MemberExpression' ? nameOf(member.property, member.computed) : '';
 };
 
 export const memberReads = {unwrapped, nameOf, nameIn};

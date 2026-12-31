@@ -1,6 +1,6 @@
 import {existsSync, readdirSync} from 'node:fs';
 import {basename, dirname} from 'node:path';
-import {has, not} from '@ryandur/sand';
+import {has, maybe, not, nothing} from '@ryandur/sand';
 import {declarations} from './declarations.mjs';
 import {sitePaths} from './sitePaths.mjs';
 
@@ -36,14 +36,14 @@ const nameWanted = (file, program) => {
 /**
  * macOS takes two names that differ only by case for one file, and an import without its extension reads either.
  * @param {string} file
- * @return {string | undefined}
+ * @return {import('@ryandur/sand').Maybe<string>}
  */
 const twinOf = file => {
   const stem = basename(file).replace(codeFile, '');
   const beside = readdirSync(dirname(file)).filter(name => codeFile.test(name));
   // on macOS a path in the wrong case exists too, so the name has to be the one on disk
-  return beside.includes(basename(file)) ? beside.find(name => name.replace(codeFile, '') !== stem &&
-    name.replace(codeFile, '').toLowerCase() === stem.toLowerCase()) : undefined;
+  return beside.includes(basename(file)) ? maybe(beside.find(name => name.replace(codeFile, '') !== stem &&
+    name.replace(codeFile, '').toLowerCase() === stem.toLowerCase())) : nothing();
 };
 
 export const fileNameCase = {
@@ -63,8 +63,8 @@ export const fileNameCase = {
     return {Program: program => {
       const {shape, why} = nameWanted(file, program);
       if (not(shape.test(name))) context.report({node: program, messageId: 'broken', data: {name, why}});
-      const twin = existsSync(context.filename) ? twinOf(context.filename) : undefined;
-      if (has(twin)) context.report({node: program, messageId: 'twin', data: {name: basename(file), twin}});
+      if (existsSync(context.filename)) twinOf(context.filename)
+        .map(twin => context.report({node: program, messageId: 'twin', data: {name: basename(file), twin}}));
     }};
   }
 };

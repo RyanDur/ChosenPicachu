@@ -17,7 +17,7 @@ export const namedBreakpointsMessages = stylelint.utils.ruleMessages('chosen/nam
    * @param {string} name
    * @param {string} unit
    */
-  undefinedBreakpoint: (name, unit) => `${name} is a named breakpoint this rule holds the sheets to, and spacing.css no longer defines it in ${unit}`,
+  undefinedInSpacing: (name, unit) => `${name} is a named breakpoint this rule holds the sheets to, and spacing.css no longer defines it in ${unit}`,
   /** @param {string} feature */
   unreadable: feature => `${feature} is written in a way this rule can't read; write the breakpoint as (width <= N) or (height <= N)`,
   /**
@@ -42,7 +42,7 @@ export const namedBreakpointsMessages = stylelint.utils.ruleMessages('chosen/nam
    */
   heightInTextSize: (feature, unit, inPx) =>
     `${feature} is in ${unit}, so a reader's larger text makes a tall window count as short; write ${inPx}`,
-  noBreakpoints: () => 'spacing.css can\'t be found, so no breakpoint can be checked',
+  noSpacingSheet: () => 'spacing.css can\'t be found, so no breakpoint can be checked',
   /** @param {string} name */
   undefinedCustomMedia: name => `${name} is not a custom media spacing.css defines; define it there with @custom-media`,
   /** @param {string} name */

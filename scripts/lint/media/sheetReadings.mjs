@@ -1,5 +1,7 @@
 import {existsSync, readFileSync} from 'node:fs';
 import {join, relative} from 'node:path';
+import {repository} from '../repository.mjs';
+import {styleText} from '../syntax/index.mjs';
 import {breakpointNames} from './breakpointNames.mjs';
 import {customMedia} from './customMedia.mjs';
 import {sheetQueries} from './sheetQueries.mjs';
@@ -19,34 +21,31 @@ import {sheetQueries} from './sheetQueries.mjs';
  * @property {boolean} namesBreakpoints whether this is the sheet that names them, spacing.css
  */
 
-const repositoryRoot = join(import.meta.dirname, '..', '..', '..');
-const comments = /\/\*[\s\S]*?\*\//g;
-
 /**
  * @param {string} sheet
  * @returns {boolean}
  */
-const isInRepository = sheet => existsSync(join(repositoryRoot, sheet));
+const isInRepository = sheet => existsSync(join(repository.root, sheet));
 
 /**
  * @param {import('postcss').Root} root
  * @param {{breakpointsFrom: string, own: Record<string, string[]>}} listed
  * @returns {ReadSheet}
  */
-const read = (root, {breakpointsFrom, own}) => {
-  const spacing = readFileSync(breakpointsFrom, 'utf8').replace(comments, '');
+const of = (root, {breakpointsFrom, own}) => {
+  const spacing = styleText.withoutComments(readFileSync(breakpointsFrom, 'utf8'));
   const inLines = breakpointNames.heightsInLinesIn(spacing);
-  const sheet = relative(repositoryRoot, root.source?.input.file ?? '');
+  const sheet = relative(repository.root, root.source?.input.file ?? '');
   return {
     root, inLines,
-    queries: sheetQueries.queriesIn(root),
+    queries: sheetQueries.within(root),
     ownBreakpoints: own[sheet] ?? [],
     listedSheets: Object.keys(own),
     widths: breakpointNames.widthsIn(spacing),
     heights: [...breakpointNames.heightsInPxIn(spacing), ...inLines],
     customMedia: customMedia.definedIn(spacing),
-    namesBreakpoints: sheet === relative(repositoryRoot, breakpointsFrom)
+    namesBreakpoints: sheet === relative(repository.root, breakpointsFrom)
   };
 };
 
-export const readSheets = {read, isInRepository};
+export const sheetReadings = {of, isInRepository};

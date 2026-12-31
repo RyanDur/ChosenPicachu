@@ -12,7 +12,7 @@ const firstWorn = node => {
   return texts.holds(node) ? texts.words(node.value) : [];
 };
 
-/** @param {ReturnType<typeof import('./sheetClasses.mjs').sheetClassesOver>} sheetClasses */
+/** @param {ReturnType<typeof import('./sheetClassesOver.mjs').sheetClassesOver>} sheetClasses */
 export const ownClassFirstAmong = sheetClasses => ({
   meta: {type: 'problem', messages: {
     behind: '"{{name}}" is this element\'s own class and comes first, before the shared words it wears'

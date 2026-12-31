@@ -1,4 +1,5 @@
-import {typeWrappers} from '../syntax/index.mjs';
+import {maybe} from '@ryandur/sand';
+import {texts, typeWrappers} from '../syntax/index.mjs';
 
 /**
  * @param {any} node
@@ -13,11 +14,8 @@ const named = (node, name) =>
  * @param {any} value
  * @returns {boolean}
  */
-const says = (word, value) => {
-  const written = typeWrappers.removed(value?.type === 'JSXExpressionContainer' ? value.expression : value);
-  if (written?.type === 'Literal') return written.value === word;
-  return written?.type === 'TemplateLiteral' && written.expressions.length === 0 &&
-    written.quasis[0].value.cooked === word;
-};
+const says = (word, value) =>
+  maybe(typeWrappers.removed(value?.type === 'JSXExpressionContainer' ? value.expression : value))
+    .mBind(texts.writtenIn).map(text => text === word).orElse(false);
 
 export const writtenAttributes = {named, says};

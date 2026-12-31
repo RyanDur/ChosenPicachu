@@ -1,5 +1,5 @@
-import {empty, has, is, not} from '@ryandur/sand';
-import {children, functions, typeWrappers} from '../syntax/index.mjs';
+import {has, is, maybe, not, nothing, some} from '@ryandur/sand';
+import {children, functions, names, typeWrappers} from '../syntax/index.mjs';
 import {componentNames} from './componentNames.mjs';
 import {givenValues} from './givenValues.mjs';
 
@@ -12,13 +12,13 @@ const namesAsGiven = statement => statement.type === 'VariableDeclaration'
 
 /**
  * @param {any} declared a function
- * @returns {any} what it returns, when returning it is all it does
+ * @returns {import('@ryandur/sand').Maybe<any>} what it returns, when returning it is all it does
  */
 const onlyReturned = ({body}) => {
-  if (body.type !== 'BlockStatement') return typeWrappers.removed(body);
+  if (body.type !== 'BlockStatement') return maybe(typeWrappers.removed(body));
   const last = body.body.at(-1);
   const isOnlyReturn = last?.type === 'ReturnStatement' && is(body.body.slice(0, -1).every(namesAsGiven));
-  return isOnlyReturn ? typeWrappers.removed(last.argument) : undefined;
+  return isOnlyReturn ? maybe(typeWrappers.removed(last.argument)) : nothing();
 };
 
 /**
@@ -47,12 +47,12 @@ export const noDressedElement = {
   },
   create: context => functions.each(declared => {
     const name = componentNames.declaredAs(declared);
-    const element = onlyReturned(declared);
-    if (not(componentNames.isPascalCase(name)) || empty(element) || element.type !== 'JSXElement') return;
+    if (not(names.isPascalCase(name))) return;
     const given = new Set(context.sourceCode.getDeclaredVariables(declared)
       .filter(({defs}) => defs.some(({type}) => type === 'Parameter'))
       .map(variable => variable.name));
-    if (not(onlyDressed(element, given))) return;
-    context.report({node: declared, messageId: 'dressed', data: {name, tag: element.openingElement.name.name}});
+    onlyReturned(declared)
+      .mBind(element => element.type === 'JSXElement' && onlyDressed(element, given) ? some(element.openingElement.name.name) : nothing())
+      .map(tag => context.report({node: declared, messageId: 'dressed', data: {name, tag}}));
   })
 };

@@ -14,7 +14,7 @@ const partsByType = {
  * @returns {readonly any[]} the values inside it that class-defined reads for classes
  */
 const partsRead = node => {
-  if (typeWrappers.wraps(node)) return [node.expression];
+  if (typeWrappers.holds(node)) return [node.expression];
   return partsByType[node.type]?.(node) ?? [];
 };
 

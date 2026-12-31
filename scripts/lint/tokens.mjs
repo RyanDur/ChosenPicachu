@@ -4,10 +4,10 @@ import {join, resolve} from 'node:path';
 
 import stylelint from 'stylelint';
 import {breakpointsHeld} from './media/index.mjs';
+import {repository} from './repository.mjs';
 
 const name = 'chosen/token-read';
 const sources = /\.(css|ts|tsx|html|svg)$/;
-const siteRoot = join(import.meta.dirname, '..', '..', 'src');
 
 const messages = stylelint.utils.ruleMessages(name, {
   /** @param {string} token */
@@ -32,7 +32,7 @@ const readsIn = file => {
 };
 
 /** @type {import('stylelint').Rule} */
-const rule = (primary, {readIn = [siteRoot], held = breakpointsHeld} = {}) => (root, result) => {
+const rule = (primary, {readIn = [repository.src], held = breakpointsHeld} = {}) => (root, result) => {
   if (primary !== true) return;
   const heldHere = resolve(root.source?.input.file ?? '') === resolve(held.sheet) ? held.names : [];
   const read = new Set([...readIn.flatMap(filesIn).flatMap(readsIn), ...heldHere]);
@@ -55,7 +55,7 @@ rule.messages = messages;
 export const tokenRead = stylelint.createPlugin(name, rule);
 
 const durationName = 'chosen/duration-token';
-const timingSheet = join(siteRoot, 'styles', 'timing.css');
+const timingSheet = join(repository.src, 'styles', 'timing.css');
 
 const durationMessages = stylelint.utils.ruleMessages(durationName, {
   /** @param {string} time */
@@ -65,7 +65,7 @@ const durationMessages = stylelint.utils.ruleMessages(durationName, {
 
 const writtenTime = /(?<![\w.-])[+-]?(?:\d*\.)?\d+(?:e[+-]?\d+)?m?s\b/gi;
 const wordsNotTimes = /"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|url\([^)]*\)/gi;
-const resetSheet = join(siteRoot, 'styles', 'reset.css');
+const resetSheet = join(repository.src, 'styles', 'reset.css');
 
 /**
  * @param {string} time

@@ -70,7 +70,7 @@ export const writtenNames = {
      * @returns {boolean} whether a value is a component written on the spot, a context, or either wrapped
      */
     const isWrittenHere = (value, passed) => {
-      if (has(componentNames.functionIn(value))) return true;
+      if (componentNames.functionIn(value).map(() => true).orElse(false)) return true;
       if (value.type !== 'CallExpression') return false;
       const isLazy = calls.nameOf(value.callee) === 'lazy';
       const inner = typeWrappers.removed(value.arguments[0]);

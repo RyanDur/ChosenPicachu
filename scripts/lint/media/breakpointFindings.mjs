@@ -4,8 +4,8 @@ import {queriedFeatures} from './queriedFeatures.mjs';
 import {sizeFeatures} from './sizeFeatures.mjs';
 import {textSize} from './textSize.mjs';
 
-/** @typedef {import('./readSheets.mjs').ReadSheet} ReadSheet */
-/** @typedef {import('./readSheets.mjs').Finding} Finding */
+/** @typedef {import('./sheetReadings.mjs').ReadSheet} ReadSheet */
+/** @typedef {import('./sheetReadings.mjs').Finding} Finding */
 
 /**
  * @param {import('postcss').AtRule} query
