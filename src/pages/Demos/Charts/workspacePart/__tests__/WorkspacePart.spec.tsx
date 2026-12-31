@@ -35,6 +35,7 @@ describe('the workspace part', () => {
       ['PeriodMenu/PeriodMenu.tsx', repository.file('src/pages/Demos/Charts/PeriodMenu/PeriodMenu.tsx')],
       ['ChartDesk/ChartDesk.tsx', repository.file('src/pages/Demos/Charts/ChartDesk/ChartDesk.tsx')],
       ['ChartDesk/AddMenu.tsx', repository.file('src/pages/Demos/Charts/ChartDesk/AddMenu.tsx')],
+      ['ChartDesk/useDeskChanges.ts', repository.file('src/pages/Demos/Charts/ChartDesk/useDeskChanges.ts')],
       ['ChartDesk/useChartTravel.ts', repository.file('src/pages/Demos/Charts/ChartDesk/useChartTravel.ts')],
       ['Axes/axisExtent.ts', repository.file('src/pages/Demos/Charts/Axes/axisExtent.ts')],
       ['Axes/chartAxesContext.ts', repository.file('src/pages/Demos/Charts/Axes/chartAxesContext.ts')],

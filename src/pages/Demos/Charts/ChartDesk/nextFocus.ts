@@ -3,7 +3,7 @@ import type {ChartKind} from '../chartKinds';
 
 export type HandOffCause = 'key' | 'press';
 
-export type ChartHandOff = {readonly kind: ChartKind; readonly cause: HandOffCause};
+type ChartHandOff = {readonly kind: ChartKind; readonly cause: HandOffCause};
 
 type NextFocus = {readonly handOff?: ChartHandOff};
 
