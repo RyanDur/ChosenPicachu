@@ -7,13 +7,13 @@ const hideParts = (): Promise<HTMLElement> =>
   screen.findByRole('button', {name: 'Hide parts'});
 
 export const partsHead = {
-  offersHideParts: (): Promise<HTMLElement> => screen.findByRole('button', {name: 'Hide parts', expanded: true}),
-  offersShowParts: (): Promise<HTMLElement> => screen.findByRole('button', {name: 'Show parts', expanded: false}),
-  showParts: async (): Promise<void> =>
+  offersToHide: (): Promise<HTMLElement> => screen.findByRole('button', {name: 'Hide parts', expanded: true}),
+  offersToShow: (): Promise<HTMLElement> => screen.findByRole('button', {name: 'Show parts', expanded: false}),
+  pressShow: async (): Promise<void> =>
     userEvent.click(await screen.findByRole('button', {name: 'Show parts', expanded: false})),
   panelControlled: async (): Promise<HTMLElement | null> =>
     maybe((await hideParts()).getAttribute('aria-controls')).mBind(id => maybe(document.getElementById(id))).orNull(),
-  enterOnHideParts: async (): Promise<void> => {
+  enterOnHide: async (): Promise<void> => {
     const hide = await hideParts();
     await waitFor(() => {
       if (hide.hasAttribute('disabled')) throw new Error('Hide parts waits for the script');

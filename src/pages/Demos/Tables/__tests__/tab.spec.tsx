@@ -9,7 +9,7 @@ describe('the tables tab’s own page', () => {
   test('should open on what the tab is about', async () => {
     render(<TestApp at={demosAt('tables')}/>);
 
-    const opening = await tablesTab.findTabsOpening();
+    const opening = await tablesTab.findOpening();
 
     expect(readingOrder.breaks([
       opening,

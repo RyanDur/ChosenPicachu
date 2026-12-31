@@ -41,7 +41,7 @@ describe('the tables parts panel', () => {
   test('should still count the parts when they are hidden', async () => {
     render(<TestApp at={demosAt('tables', '?demos-parts=hidden')}/>);
 
-    await partsHead.offersShowParts();
+    await partsHead.offersToShow();
 
     expect(await demosPage.findSays('Nine parts')).toBeInTheDocument();
   });
@@ -100,7 +100,7 @@ describe('the tables parts panel', () => {
   test('should offer beside a part to hide the parts, said as expanded', async () => {
     render(<TestApp at={demosAt(slicesPath)}/>);
 
-    expect(await partsHead.offersHideParts()).toBeInTheDocument();
+    expect(await partsHead.offersToHide()).toBeInTheDocument();
   });
 
   test('should not hide the parts before the page’s script runs', async () => {
@@ -108,7 +108,7 @@ describe('the tables parts panel', () => {
       <PrerenderedPart tab={Tabs.tables}><PartsLayout/></PrerenderedPart>
     </TestApp>);
 
-    expect(await partsHead.offersHideParts()).toBeDisabled();
+    expect(await partsHead.offersToHide()).toBeDisabled();
   });
 
   test('should say Hide parts controls the panel that holds the parts', async () => {
@@ -122,9 +122,9 @@ describe('the tables parts panel', () => {
   test('should leave focus on Show parts, said as collapsed, after Enter on Hide parts', async () => {
     render(<TestApp at={demosAt(slicesPath)}/>);
 
-    await partsHead.enterOnHideParts();
+    await partsHead.enterOnHide();
 
-    expect(await partsHead.offersShowParts()).toHaveFocus();
+    expect(await partsHead.offersToShow()).toHaveFocus();
   });
 
   test('should list the parts once beside a tutorial', async () => {

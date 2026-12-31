@@ -57,8 +57,8 @@ export const tablesTab = {
     within(await screen.findByRole('list', {name: 'Build it, one story to a part'}, tabMountPatience))
       .queryByRole('link', {name}),
   place: (): Promise<HTMLElement> => screen.findByText(/part \d+ of \d+/),
-  tabsOpening: (): HTMLElement | null => screen.queryByText(tabsOpening),
-  findTabsOpening: (): Promise<HTMLElement> => screen.findByText(tabsOpening, {}, tabMountPatience),
+  openingIfAny: (): HTMLElement | null => screen.queryByText(tabsOpening),
+  findOpening: (): Promise<HTMLElement> => screen.findByText(tabsOpening, {}, tabMountPatience),
   featuresNamedAboveQuote: async (): Promise<string[]> => {
     const tab = await screen.findByRole('region', {name: 'Tables'}, tabMountPatience);
     const quote = await within(tab).findByRole('blockquote', {}, tabMountPatience);
@@ -74,9 +74,9 @@ export const tablesTab = {
   followFromBuildsOn: async (name: string): Promise<void> =>
     userEvent.click(within(await screen.findByRole('region', buildsOnName, tabMountPatience))
       .getByRole('link', {name})),
-  tabsOpeningInPart: (title: string): boolean =>
+  openingStandsIn: (title: string): boolean =>
     screen.getByRole('region', {name: title}).contains(screen.getByText(tabsOpening)),
-  tabsOpeningLeads: (title: string): boolean =>
+  openingStandsBefore: (title: string): boolean =>
     (screen.getByText(tabsOpening).compareDocumentPosition(screen.getByRole('heading', {name: title}))
       & Node.DOCUMENT_POSITION_FOLLOWING) === Node.DOCUMENT_POSITION_FOLLOWING,
   size: (): Promise<HTMLElement> => screen.findByText(sizeLine, {}, tabMountPatience),

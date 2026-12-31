@@ -20,7 +20,7 @@ export const tabPager = {
     within(await demosNav.navigation()).getByRole('link', {name: /^Next tab/}).focus();
     await userEvent.keyboard('{Enter}');
   },
-  currentTab: async (): Promise<HTMLElement> => {
+  currentLink: async (): Promise<HTMLElement> => {
     const [currentTab] = await currentLinks('page');
     return currentTab;
   },

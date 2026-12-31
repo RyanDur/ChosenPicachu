@@ -80,7 +80,7 @@ describe('the pie', () => {
 
     standInFeed.broadcast(feed, [feedFrames.trade(65001, now, '3', 'bought')]);
 
-    await waitFor(() => expect(chartDesk.chart('Pie')).toHaveTextContent('volume by side · up to the last 1,500 trades'));
+    await waitFor(() => expect(chartDesk.named('Pie')).toHaveTextContent('volume by side · up to the last 1,500 trades'));
   });
 
   test('a one-sided session opens both gates fully', () => {
@@ -94,7 +94,7 @@ describe('the pie', () => {
 
     standInFeed.broadcast(feed, [feedFrames.trade(65001, now, '2', 'bought')]);
 
-    const card = chartDesk.chart('Pie');
+    const card = chartDesk.named('Pie');
     await waitFor(() => expect(card).toHaveTextContent('100% bought'));
     expect(card).toHaveTextContent('0% sold');
   });
@@ -104,7 +104,7 @@ describe('the pie', () => {
     render(<TestApp at="/" feed={feed}><LiveMarket><Pie/></LiveMarket></TestApp>);
     await standInFeed.waitsForSubscriber(feed);
 
-    const card = chartDesk.chart('Pie');
+    const card = chartDesk.named('Pie');
     expect(card).not.toHaveTextContent('%');
     expect(card).toHaveTextContent('waiting for the first trade');
   });

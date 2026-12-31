@@ -66,16 +66,16 @@ describe('columns by hand', () => {
   test('a keyboard walk says the move', async () => {
     await seat();
 
-    widenedColumnsTable.focusColumn('trades');
+    widenedColumnsTable.focusHeader('trades');
     await widenedColumnsTable.press('{ArrowRight}');
 
-    expect(widenedColumnsTable.columnOrder()).toEqual(['lookback', 'buys', 'trades', 'sells', 'volume', 'vwap', 'change']);
+    expect(widenedColumnsTable.headerNames()).toEqual(['lookback', 'buys', 'trades', 'sells', 'volume', 'vwap', 'change']);
     expect(widenedColumnsTable.announced()).toEqual(['trades moved to column 3 of 7']);
   });
 
   test('a new press empties the last move’s report', async () => {
     await seat();
-    widenedColumnsTable.focusColumn('trades');
+    widenedColumnsTable.focusHeader('trades');
     await widenedColumnsTable.press('{ArrowRight}');
 
     await widenedColumnsTable.pressHeader('buys');
@@ -86,16 +86,16 @@ describe('columns by hand', () => {
   test('a key that is no arrow leaves the columns where they stand', async () => {
     await seat();
 
-    widenedColumnsTable.focusColumn('trades');
+    widenedColumnsTable.focusHeader('trades');
     await widenedColumnsTable.press('{Enter}');
 
-    expect(widenedColumnsTable.columnOrder()).toEqual(['lookback', 'trades', 'buys', 'sells', 'volume', 'vwap', 'change']);
+    expect(widenedColumnsTable.headerNames()).toEqual(['lookback', 'trades', 'buys', 'sells', 'volume', 'vwap', 'change']);
   });
 
   test('every header reads its column’s name and nothing more', async () => {
     await seat();
 
-    expect(widenedColumnsTable.columnsNotReadingTheirName()).toEqual([]);
+    expect(widenedColumnsTable.headersNotReadingTheirName()).toEqual([]);
   });
 
   test('a menu appears only where the column asks for one', async () => {
@@ -112,7 +112,7 @@ describe('columns by hand', () => {
 
     await widenedColumnsTable.press('{Alt>}{ArrowRight}{/Alt}');
 
-    expect(widenedColumnsTable.columnOrder()).toEqual(['lookback', 'trades', 'buys', 'sells', 'volume', 'vwap', 'change']);
+    expect(widenedColumnsTable.headerNames()).toEqual(['lookback', 'trades', 'buys', 'sells', 'volume', 'vwap', 'change']);
     expect(widenedColumnsTable.resizeHandleIn('trades')).toHaveAccessibleName(String(named));
   });
 });
@@ -275,23 +275,23 @@ describe('animated moves', () => {
     blurFocusOnMoves();
     await seat();
 
-    widenedColumnsTable.focusColumn('trades');
+    widenedColumnsTable.focusHeader('trades');
     await widenedColumnsTable.press('{ArrowRight}');
     await widenedColumnsTable.press('{ArrowRight}');
     await widenedColumnsTable.press('{ArrowRight}');
     await widenedColumnsTable.press('{ArrowRight}');
-    expect(widenedColumnsTable.columnOrder()).toEqual(['lookback', 'buys', 'sells', 'volume', 'vwap', 'trades', 'change']);
+    expect(widenedColumnsTable.headerNames()).toEqual(['lookback', 'buys', 'sells', 'volume', 'vwap', 'trades', 'change']);
     await widenedColumnsTable.press('{ArrowRight}');
-    expect(widenedColumnsTable.columnOrder()).toEqual(['lookback', 'buys', 'sells', 'volume', 'vwap', 'trades', 'change']);
+    expect(widenedColumnsTable.headerNames()).toEqual(['lookback', 'buys', 'sells', 'volume', 'vwap', 'trades', 'change']);
 
     await widenedColumnsTable.press('{ArrowLeft}');
-    expect(widenedColumnsTable.columnOrder()).toEqual(['lookback', 'buys', 'sells', 'volume', 'trades', 'vwap', 'change']);
+    expect(widenedColumnsTable.headerNames()).toEqual(['lookback', 'buys', 'sells', 'volume', 'trades', 'vwap', 'change']);
     await widenedColumnsTable.press('{ArrowLeft}');
     await widenedColumnsTable.press('{ArrowLeft}');
     await widenedColumnsTable.press('{ArrowLeft}');
-    expect(widenedColumnsTable.columnOrder()).toEqual(['lookback', 'trades', 'buys', 'sells', 'volume', 'vwap', 'change']);
+    expect(widenedColumnsTable.headerNames()).toEqual(['lookback', 'trades', 'buys', 'sells', 'volume', 'vwap', 'change']);
     await widenedColumnsTable.press('{ArrowLeft}');
-    expect(widenedColumnsTable.columnOrder()).toEqual(['lookback', 'trades', 'buys', 'sells', 'volume', 'vwap', 'change']);
+    expect(widenedColumnsTable.headerNames()).toEqual(['lookback', 'trades', 'buys', 'sells', 'volume', 'vwap', 'change']);
     expect(widenedColumnsTable.header('trades')).toHaveFocus();
   });
 
@@ -330,7 +330,7 @@ describe('a press of the mouse', () => {
     expect(widenedColumnsTable.header('trades')).toHaveFocus();
     await widenedColumnsTable.press('{ArrowRight}');
 
-    expect(widenedColumnsTable.columnOrder()).toEqual(['lookback', 'buys', 'trades', 'sells', 'volume', 'vwap', 'change']);
+    expect(widenedColumnsTable.headerNames()).toEqual(['lookback', 'buys', 'trades', 'sells', 'volume', 'vwap', 'change']);
   });
 
   test('on a row’s grip keeps the focus there once it is let go, and an arrow moves the row next', async () => {
@@ -347,7 +347,7 @@ describe('a press of the mouse', () => {
 
   test('on a column’s sort button picks up no column, so the last move’s report stands', async () => {
     const feed = await seatTraded();
-    widenedColumnsTable.focusColumn('trades');
+    widenedColumnsTable.focusHeader('trades');
     await widenedColumnsTable.press('{ArrowRight}');
 
     await widenedColumnsTable.pressSortToggle('buys');
@@ -358,7 +358,7 @@ describe('a press of the mouse', () => {
 
   test('on a choice in the sort menu picks up no column, so the last move’s report stands', async () => {
     const feed = await seatTraded();
-    widenedColumnsTable.focusColumn('trades');
+    widenedColumnsTable.focusHeader('trades');
     await widenedColumnsTable.press('{ArrowRight}');
 
     await widenedColumnsTable.pressSortChoice('buys', 'descending');
@@ -369,7 +369,7 @@ describe('a press of the mouse', () => {
 
   test('on the first or the last column picks up no column, so the last move’s report stands', async () => {
     const feed = await seatTraded();
-    widenedColumnsTable.focusColumn('trades');
+    widenedColumnsTable.focusHeader('trades');
     await widenedColumnsTable.press('{ArrowRight}');
 
     await widenedColumnsTable.pressHeader('lookback');

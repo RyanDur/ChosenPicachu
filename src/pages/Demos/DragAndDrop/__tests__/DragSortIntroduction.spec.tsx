@@ -49,7 +49,7 @@ describe('the links to other tabs', () => {
 
     const tab = await demoTabs.arrivedOn('Drag sort');
 
-    expect(demosPage.linksToPageIn(tab, `${Paths.demos}z-index/lets-build-this-feature/`)).toEqual([
+    expect(demosPage.linksFrom(tab, `${Paths.demos}z-index/lets-build-this-feature/`)).toEqual([
       ['Let’s build this feature', `${Paths.demos}z-index/lets-build-this-feature/`]
     ]);
   });

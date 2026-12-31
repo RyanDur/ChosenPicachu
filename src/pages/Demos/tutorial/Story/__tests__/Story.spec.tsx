@@ -5,7 +5,7 @@ import {Step, StepHeading} from '@pages/Demos/tutorial';
 import {Story} from '@pages/Demos/tutorial/Story';
 import {tutorialFolds} from '@pages/Demos/tutorial/__test_support';
 
-const card = (title: string): HTMLElement => tutorialFolds.fold(document.body, title);
+const card = (title: string): HTMLElement => tutorialFolds.titled(document.body, title);
 
 describe('a story card', () => {
   test('counts the steps its build lists', () => {

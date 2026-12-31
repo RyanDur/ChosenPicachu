@@ -96,7 +96,7 @@ describe('the item that lifts', () => {
   test('should send the reader to part 7 for the keys the list adds', async () => {
     render(<TestApp at={demosAt('drag-and-drop')}/>);
 
-    expect(demosPage.linksToPageIn(await draggableItemPart.exhibit(),
+    expect(demosPage.linksFrom(await draggableItemPart.exhibit(),
       demosAt('drag-and-drop/the-same-moves-from-the-keyboard')))
       .toEqual([['part 7', demosAt('drag-and-drop/the-same-moves-from-the-keyboard')]]);
   });
@@ -104,7 +104,7 @@ describe('the item that lifts', () => {
   test('should send the reader to part 3 for the line that gives a drag something to carry', async () => {
     render(<TestApp at={demosAt('drag-and-drop')}/>);
 
-    expect(demosPage.linksToPageIn(await draggableItemPart.exhibit(), demosAt('drag-and-drop/the-order-changes')))
+    expect(demosPage.linksFrom(await draggableItemPart.exhibit(), demosAt('drag-and-drop/the-order-changes')))
       .toEqual([['part 3', demosAt('drag-and-drop/the-order-changes')]]);
   });
 

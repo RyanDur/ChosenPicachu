@@ -121,9 +121,9 @@ describe('the menu beside its button, in let’s build this feature', () => {
     await anchoredMenuExhibit.opens();
     expect(await anchoredMenuExhibit.list()).toBeVisible();
 
-    await partsHead.enterOnHideParts();
+    await partsHead.enterOnHide();
 
-    await partsHead.offersShowParts();
+    await partsHead.offersToShow();
     expect(await anchoredMenuExhibit.listIfOpen()).not.toBeInTheDocument();
   });
 
@@ -132,8 +132,8 @@ describe('the menu beside its button, in let’s build this feature', () => {
     render(<TestApp at={demosAt(popoverFeaturesPath, '?demos-menu=anchor')} page={page}/>);
     await anchoredMenuExhibit.opens();
     await waitFor(() => expect(page.listenersFor('resize')).toBe(1));
-    await partsHead.enterOnHideParts();
-    await partsHead.offersShowParts();
+    await partsHead.enterOnHide();
+    await partsHead.offersToShow();
 
     await page.changesSize();
 

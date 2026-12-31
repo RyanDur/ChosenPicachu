@@ -137,9 +137,9 @@ describe('the question that holds the page, in a modal with the dialog element',
     render(<TestApp at={demosAt(modalDialogPath, '?demos-opens-with=show')}/>);
     await modalDialogExhibit.asks();
 
-    await partsHead.enterOnHideParts();
+    await partsHead.enterOnHide();
 
-    await partsHead.offersShowParts();
+    await partsHead.offersToShow();
     expect(await modalDialogExhibit.question()).toBeVisible();
   });
 });

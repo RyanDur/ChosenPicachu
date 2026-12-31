@@ -94,7 +94,7 @@ describe('the number a reader presses in the still table', () => {
 
     await stillTable.tabOn();
     expect(stillTable.cellAt('this minute', 'trades')).toHaveFocus();
-    await numbersChoice.showOtherNumbers();
+    await numbersChoice.showOthers();
     await waitFor(() => expect(stillTable.numberAt('last 5 minutes', 'vwap')).toBe('$97,421.37'));
     expect(screenReaderLine()).toHaveTextContent(numberRequest);
 
@@ -108,7 +108,7 @@ describe('the number a reader presses in the still table', () => {
 describe('going Back past a number pressed in the still table', () => {
   const pressesAnotherAfterChange = async (): Promise<void> => {
     await waitFor(() => expect(screenReaderLine()).toHaveTextContent('A screen reader says: last 5 minutes, vwap, $97,405.66'));
-    await numbersChoice.showOtherNumbers();
+    await numbersChoice.showOthers();
     await waitFor(() => expect(screenReaderLine()).toHaveTextContent('A screen reader says: last 5 minutes, vwap, $97,421.37'));
     await stillTable.press('this hour', 'trades');
     await waitFor(() => expect(screenReaderLine()).toHaveTextContent('A screen reader says: this hour, trades, 755'));
@@ -141,7 +141,7 @@ describe('going Back past a number pressed in the still table', () => {
 
   test('should ask for a number again when none was pressed before it', async () => {
     render(<TestApp cameFrom="/" at={stillTablePage}/>);
-    await numbersChoice.showOtherNumbers();
+    await numbersChoice.showOthers();
     await stillTable.press('this hour', 'trades');
     await waitFor(() => expect(screenReaderLine()).toHaveTextContent('A screen reader says: this hour, trades, 755'));
 
@@ -152,7 +152,7 @@ describe('going Back past a number pressed in the still table', () => {
 
   test('should bring Tab to the first number when none was pressed before it', async () => {
     render(<TestApp cameFrom="/" at={stillTablePage}/>);
-    await numbersChoice.showOtherNumbers();
+    await numbersChoice.showOthers();
     await stillTable.press('this hour', 'trades');
     await waitFor(() => expect(screenReaderLine()).toHaveTextContent('A screen reader says: this hour, trades, 755'));
 
