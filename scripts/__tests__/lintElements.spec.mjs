@@ -1,6 +1,6 @@
 import {RuleTester} from 'eslint';
 import parser from '@babel/eslint-parser';
-import {elements} from '../lint/elements.mjs';
+import {elements} from '../lint/elements/index.mjs';
 
 const tester = new RuleTester({languageOptions: {parserOptions: {ecmaFeatures: {jsx: true}}}});
 const typed = new RuleTester({languageOptions: {
