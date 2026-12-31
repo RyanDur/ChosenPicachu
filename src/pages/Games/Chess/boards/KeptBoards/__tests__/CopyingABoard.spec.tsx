@@ -10,6 +10,7 @@ import {signIn} from '../../../seat/__test_support/signIn';
 import {unopenedGameNote} from '../__test_support/unopenedGameNote';
 import {goneGameNote} from '../__test_support/goneGameNote';
 import {KeptGame, keptGames} from '../../../keptGames';
+import {keptBoards} from '../__test_support/keptBoards';
 
 const oneMoveGame: KeptGame = {type: 'local', id: 'one', lastPlayed: 1, moves: [{from: 'e2', to: 'e4'}]};
 
@@ -164,7 +165,7 @@ describe('copying an anonymous board', () => {
 
     await boardCopy.asksForOne();
 
-    expect(await chessDashboard.says(blocked)).toBeVisible();
+    expect(await keptBoards.announces(blocked)).toBeVisible();
     expect(chessDashboard.heard()).toEqual([blocked]);
   });
 
@@ -176,7 +177,7 @@ describe('copying an anonymous board', () => {
 
     await boardCopy.asksForOne();
 
-    expect(await chessDashboard.says(blocked)).toBeVisible();
+    expect(await keptBoards.announces(blocked)).toBeVisible();
     expect(await chessDashboard.boardsHeading()).toHaveFocus();
     expect(chessDashboard.heard()).toEqual([blocked]);
   });
@@ -279,7 +280,7 @@ describe('copying an anonymous board', () => {
     expect(chessDashboard.heard()).toEqual([copied]);
     browser.blocksStorage();
     await newGame.starts();
-    expect(await chessDashboard.says(blocked)).toBeVisible();
+    expect(await keptBoards.announces(blocked)).toBeVisible();
     browser.allowsStorageAgain();
 
     keptGames.writeTo(browser.tab(), {...oneMoveGame, id: 'two', lastPlayed: 2});
