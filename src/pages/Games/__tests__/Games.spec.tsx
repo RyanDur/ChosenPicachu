@@ -154,7 +154,7 @@ describe('the moves of the game', () => {
 
     await chessGame.press('e4');
 
-    expect(await moveList.move('pawn to e4, e4')).toHaveAttribute('aria-current', 'step');
+    expect(await moveList.named('pawn to e4, e4')).toHaveAttribute('aria-current', 'step');
   });
 });
 
@@ -168,7 +168,7 @@ describe('the moves from the keyboard', () => {
   test('should take Tab to the newest move', async () => {
     await afterThreeMoves();
 
-    expect(await moveList.move('knight to f3, Nf3')).toHaveFocus();
+    expect(await moveList.named('knight to f3, Nf3')).toHaveFocus();
   });
 
   test('should go to the move before with the left arrow', async () => {
@@ -176,7 +176,7 @@ describe('the moves from the keyboard', () => {
 
     await moveList.key('ArrowLeft');
 
-    expect(await moveList.move('pawn to e5, e5')).toHaveFocus();
+    expect(await moveList.named('pawn to e5, e5')).toHaveFocus();
   });
 
   test('should go to the move after with the right arrow', async () => {
@@ -185,7 +185,7 @@ describe('the moves from the keyboard', () => {
 
     await moveList.key('ArrowRight');
 
-    expect(await moveList.move('pawn to e5, e5')).toHaveFocus();
+    expect(await moveList.named('pawn to e5, e5')).toHaveFocus();
   });
 
   test('should go to the same side’s move before with the up arrow', async () => {
@@ -193,7 +193,7 @@ describe('the moves from the keyboard', () => {
 
     await moveList.key('ArrowUp');
 
-    expect(await moveList.move('pawn to e4, e4')).toHaveFocus();
+    expect(await moveList.named('pawn to e4, e4')).toHaveFocus();
   });
 
   test('should go to the same side’s move after with the down arrow', async () => {
@@ -202,7 +202,7 @@ describe('the moves from the keyboard', () => {
 
     await moveList.key('ArrowDown');
 
-    expect(await moveList.move('knight to f3, Nf3')).toHaveFocus();
+    expect(await moveList.named('knight to f3, Nf3')).toHaveFocus();
   });
 
   test('should go to the first move with Home', async () => {
@@ -210,7 +210,7 @@ describe('the moves from the keyboard', () => {
 
     await moveList.key('Home');
 
-    expect(await moveList.move('pawn to e4, e4')).toHaveFocus();
+    expect(await moveList.named('pawn to e4, e4')).toHaveFocus();
   });
 
   test('should go to the newest move with End', async () => {
@@ -219,7 +219,7 @@ describe('the moves from the keyboard', () => {
 
     await moveList.key('End');
 
-    expect(await moveList.move('knight to f3, Nf3')).toHaveFocus();
+    expect(await moveList.named('knight to f3, Nf3')).toHaveFocus();
   });
 
   test('should take Tab out of the list from a move the arrows reached', async () => {
@@ -238,7 +238,7 @@ describe('the moves from the keyboard', () => {
 
     await chessGame.tabOut();
 
-    expect(await moveList.move('pawn to e4, e4')).toHaveFocus();
+    expect(await moveList.named('pawn to e4, e4')).toHaveFocus();
   });
 
   test('should take Tab to the newest move again once another is played', async () => {
@@ -249,7 +249,7 @@ describe('the moves from the keyboard', () => {
 
     await moveList.tabInto();
 
-    expect(await moveList.move('pawn to d6, d6')).toHaveFocus();
+    expect(await moveList.named('pawn to d6, d6')).toHaveFocus();
   });
 
   test('should stay on a move with no move after it on the same side', async () => {
@@ -258,7 +258,7 @@ describe('the moves from the keyboard', () => {
 
     await moveList.key('ArrowDown');
 
-    expect(await moveList.move('pawn to e5, e5')).toHaveFocus();
+    expect(await moveList.named('pawn to e5, e5')).toHaveFocus();
   });
 
   test('should leave the focus on the board when a move is made after an arrow key in the moves', async () => {

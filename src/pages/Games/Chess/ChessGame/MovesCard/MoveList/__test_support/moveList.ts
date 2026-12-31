@@ -9,9 +9,9 @@ const heard = async (): Promise<string[][]> =>
     ...within(row).getAllByRole('button').map(move => computeAccessibleName(move))
   ]);
 
-const move = async (name: string): Promise<HTMLElement> => within(await movesCard.found()).getByRole('button', {name});
+const named = async (name: string): Promise<HTMLElement> => within(await movesCard.found()).getByRole('button', {name});
 
-const moveOnceListed = async (name: string): Promise<HTMLElement> =>
+const onceListed = async (name: string): Promise<HTMLElement> =>
   within(await movesCard.found()).findByRole('button', {name});
 
 const tabInto = async (): Promise<void> => {
@@ -19,11 +19,11 @@ const tabInto = async (): Promise<void> => {
   await userEvent.tab();
 };
 
-const pointAt = async (name: string): Promise<void> => userEvent.hover(await move(name));
+const pointAt = async (name: string): Promise<void> => userEvent.hover(await named(name));
 
-const pointAwayFrom = async (name: string): Promise<void> => userEvent.unhover(await move(name));
+const pointAwayFrom = async (name: string): Promise<void> => userEvent.unhover(await named(name));
 
-const press = async (name: string): Promise<void> => userEvent.click(await move(name));
+const press = async (name: string): Promise<void> => userEvent.click(await named(name));
 
 const wordsOf = async (words: string): Promise<HTMLElement> => within(await movesCard.found()).getByText(words);
 
@@ -35,5 +35,5 @@ const key = async (name: 'ArrowLeft' | 'ArrowRight' | 'ArrowUp' | 'ArrowDown' | 
 };
 
 export const moveList = {
-  heard, move, moveOnceListed, tabInto, pointAt, pointAwayFrom, press, wordsOf, hasFocus, key
+  heard, named, onceListed, tabInto, pointAt, pointAwayFrom, press, wordsOf, hasFocus, key
 };

@@ -379,10 +379,10 @@ describe('a chess game changed in another tab', () => {
 
     secondTab.changesGame(browser, game => ({...game, moves: [...game.moves, {from: 'g1', to: 'f3'}]}));
 
-    expect(await moveList.moveOnceListed('knight to f3, Nf3')).toBeVisible();
-    expect(await moveList.move('pawn to e4, e4')).toHaveFocus();
+    expect(await moveList.onceListed('knight to f3, Nf3')).toBeVisible();
+    expect(await moveList.named('pawn to e4, e4')).toHaveFocus();
     await moveList.key('ArrowRight');
-    expect(await moveList.move('pawn to e5, e5')).toHaveFocus();
+    expect(await moveList.named('pawn to e5, e5')).toHaveFocus();
   });
 
   test('should no longer ask what a pawn becomes once it has ended', async () => {

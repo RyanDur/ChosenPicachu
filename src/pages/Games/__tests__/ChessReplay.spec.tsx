@@ -545,7 +545,7 @@ describe('playing a finished game through', () => {
 
     await moveList.key('End');
 
-    expect(await moveList.move('Go to move 4, knight to c6, Nc6')).toHaveFocus();
+    expect(await moveList.named('Go to move 4, knight to c6, Nc6')).toHaveFocus();
   });
 
   test('should stop when a player presses an arrow', async () => {
