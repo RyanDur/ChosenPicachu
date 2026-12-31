@@ -5,6 +5,7 @@ import type {ChallengeTerms} from '@components/lichess/challenges';
 import {useListedFriends} from '../friends/knownFriends';
 import {challenges} from './challenges';
 import {ChallengeContext} from './challengeContext';
+import {challengeWords} from './challengeWords';
 
 export const ChallengeProvider: FC<PropsWithChildren> = ({children}) => {
   const {signedInAs} = usePlayer();
@@ -37,7 +38,7 @@ export const ChallengeProvider: FC<PropsWithChildren> = ({children}) => {
 
   const heldChallenge = {
     isAsking: challenges.isAsking(challenge),
-    said: challenges.said(challenge),
+    said: challengeWords.of(challenge),
     sends,
     choosesAnotherGame,
     choosesFriend,
