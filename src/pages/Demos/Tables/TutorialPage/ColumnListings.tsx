@@ -54,6 +54,7 @@ import framedColumnsSource from '../frame/vanilla/framedColumns.ts?sample';
 import frameHtml from '../builds/ArrangedColumnsTable/vanilla/arranged-columns-table.html?sample';
 import dragSortableSource from '../frame/vanilla/dragSortable.ts?sample';
 import carryPath from '../frame/vanilla/tableBehavior/carry.ts?path';
+import cellMotionPath from '../frame/vanilla/tableBehavior/cellMotion.ts?path';
 import tableBuildCssPath from '../builds/TableBuild.css?path';
 import tableRoomCssPath from '../TableRoom.css?path';
 import tickedCellCssPath from '../builds/TickedCell.css?path';
@@ -314,7 +315,6 @@ const scriptPieces: Record<World, ReactNode> = {
     <li className="piece muted-rule-above">
       <pre className="snippet listing"><code><InkedLines label="TS" lines={[
         ...carve.between(dragSortableSource, 'const hand = tableStore();', 'const hand = tableStore();'), lines.blank,
-        ...carve.unit(dragSortableSource, 'const columnShoving = ('), lines.blank,
         ...carve.unit(dragSortableSource, 'const columnTo = ('), lines.blank,
         ...carve.unit(dragSortableSource, 'const columnBeside = ('), lines.blank,
         ...carve.unit(dragSortableSource, 'const drop = (')
@@ -324,13 +324,14 @@ const scriptPieces: Record<World, ReactNode> = {
         way. <code className="monospaced">columnBeside</code> works out the place beside the neighbor and records the
         crossing in the table’s own store, <code className="monospaced">hand</code>, which moves the order in hand. That
         store holds only what the trader does to the table, and part {widthPart} shows its reducer. The trades, and the
-        order the page shows, stay in the page’s store. <code className="monospaced">columnShoving</code> sends a <code
-          className="monospaced">column-moved</code> event from the table, then shoves the columns it passed, so they
-        slide. When the pointer is let go, or a key walk ends, the table raises <code
-          className="monospaced">column-landed</code>, but only when the order differs from the one the move began with.
-        If the page’s order changes while the column is held, the table lets it go and raises nothing. While the pointer
-        holds a column, the arrow keys move no column, so only one gesture changes the order at
-        a time.</PieceNote>
+        order the page shows, stay in the page’s store. The table then sends a <code
+          className="monospaced">column-moved</code> event with the column’s name and its new place. The table’s store
+        also works out which columns were passed and how far each one slides. The script writes that on their cells as
+        classes and custom properties, and the style sheet slides them. When the pointer is let go, the table
+        raises <code className="monospaced">column-landed</code>, but only when the order differs from the one the drag
+        began with. An arrow key’s move always ends in a new place, so it raises one each time. If the page’s order
+        changes while the column is held, the table lets it go and raises nothing. While the pointer holds a column, the
+        arrow keys move no column, so only one gesture changes the order at a time.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
       <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.between(bootSource, "table.addEventListener('column-moved'",
@@ -422,7 +423,7 @@ const workingCode: Record<World, readonly string[]> = {
     ...[rowSource, headersSource, namedCellsSource, reportSource, sortableTableCss].map(({path}) => path),
     tableBuildCssPath, tableRoomCssPath, tickedCellCssPath],
   vanilla: [...[...sharedCode, ownSizesSource, namedSizesSource, surveyedTableSource].map(({path}) => path),
-    dragSortableSource.path, carryPath, bootSource.path, framedColumnsSource.path,
+    dragSortableSource.path, carryPath, cellMotionPath, bootSource.path, framedColumnsSource.path,
     chosenColumnsPath, choicesMessagePath, choicesAppliedPath, columnsMovedPath, tableBuildPath, tableFramePath,
     columnOrderHookPath, landedEntryPath, columnTraversalSource.path, addressedChoicesPath,
     columnOrderPath, frameColumnsSource.path,

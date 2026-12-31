@@ -1,83 +1,59 @@
-import {not, has} from '@ryandur/sand';
-import {ColumnShove, RowShove, CellOffset} from '@components/DragSortableTable/model';
+import {maybe} from '@ryandur/sand';
+import {looks, tableReads, TableState, TableView} from '@components/DragSortableTable/model';
 import {MountedTable, mountedTable} from './mountedTable';
 
-type ShoveDirection = ColumnShove['toward'] | RowShove['toward'];
-
-type Motion = 'carried' | 'settling' | `shoved-${ShoveDirection}`;
-
-const shoveLook: {[T in ShoveDirection]: `shoved-${T}`} = {start: 'shoved-start', end: 'shoved-end', up: 'shoved-up', down: 'shoved-down'};
-const shoves = Object.values(shoveLook);
-const traces: readonly Motion[] = ['settling', ...shoves];
-const motions: readonly Motion[] = ['carried', ...traces];
-
-const isWearing = (cell: Element, motion: Motion): boolean => cell.matches(`[data-motions~="${motion}"]`);
-
-const change = (
-  cell: Element,
-  {on = [], off = []}: {on?: readonly Motion[]; off?: readonly Motion[]}
-): void => {
-  const wearing = motions.filter(motion =>
-    on.includes(motion) || (isWearing(cell, motion) && not(off.includes(motion))));
-  cell.classList.remove('paper-in-motion', ...motions);
-  cell.removeAttribute('data-motions');
-  if (has(wearing)) {
-    cell.classList.add('paper-in-motion', ...wearing);
-    cell.setAttribute('data-motions', wearing.join(' '));
-  }
+type CellLook = {
+  readonly states: ReturnType<typeof looks.motionStates>;
+  readonly placement: ReturnType<typeof looks.placement>;
 };
 
-const undressed = (cells: readonly HTMLTableCellElement[]): void =>
-  cells.forEach(cell => {
-    change(cell, {off: traces});
-    ['--settle-x', '--settle-y', '--settle-drift-x', '--settle-drift-y'].forEach(property => cell.style.removeProperty(property));
-    cell.style.removeProperty('--shoved-by');
-  });
+const motions = [
+  'paper-in-motion', 'carried', 'settling', 'shoved-start', 'shoved-end', 'shoved-up', 'shoved-down'
+] as const;
 
-const clearTraces = ({table}: MountedTable): void =>
-  undressed([...table.rows].flatMap(row => [...row.cells])
-    .filter(cell => traces.some(trace => isWearing(cell, trace))));
-
-const undressAfterSettling = (cells: readonly HTMLTableCellElement[]): void =>
-  cells[0]?.addEventListener('animationend', () => undressed(cells), {once: true});
-
-const settling = (cells: readonly HTMLTableCellElement[], from: CellOffset): void => {
-  cells.forEach(cell => {
-    cell.style.setProperty('--settle-x', `${from.seat.x}px`);
-    cell.style.setProperty('--settle-y', `${from.seat.y}px`);
-    cell.style.setProperty('--settle-drift-x', `${from.drift.x}px`);
-    cell.style.setProperty('--settle-drift-y', `${from.drift.y}px`);
-    change(cell, {on: ['settling']});
-  });
-  undressAfterSettling(cells);
+const headerLook = (view: TableView, column: string): CellLook => {
+  const {settlingFrom, shoved} = tableReads.columnTraces(column)(view);
+  return {
+    states: looks.motionStates(tableReads.columnHeld(column)(view), settlingFrom, shoved),
+    placement: looks.placement({
+      seat: tableReads.seatOfColumn(column)(view),
+      drift: tableReads.driftOfColumn(column)(view),
+      settlingFrom,
+      shove: shoved
+    })
+  };
 };
 
-const shoving = (cells: readonly HTMLTableCellElement[], {toward, by}: ColumnShove | RowShove): void => {
-  cells.forEach(cell => {
-    cell.style.setProperty('--shoved-by', `${by}px`);
-    change(cell, {off: shoves, on: [shoveLook[toward]]});
-  });
-  undressAfterSettling(cells);
+const cellLook = (view: TableView, column: string, row: string): CellLook => {
+  const ofColumn = tableReads.columnTraces(column)(view);
+  const ofRow = tableReads.rowTraces(row)(view);
+  const settlingFrom = ofColumn.settlingFrom ?? ofRow.settlingFrom;
+  const shove = ofColumn.shoved ?? ofRow.shoved;
+  return {
+    states: looks.motionStates(
+      tableReads.columnHeld(column)(view) || tableReads.rowHeld(row)(view), settlingFrom, shove),
+    placement: looks.placement({
+      seat: tableReads.seatOfColumn(column)(view).or(() => tableReads.seatOfRow(row)(view)),
+      drift: tableReads.driftOfColumn(column)(view).or(() => tableReads.driftOfRow(row)(view)),
+      settlingFrom,
+      shove
+    })
+  };
 };
 
-const settleColumn = (mounted: MountedTable, name: string, from: CellOffset): void =>
-  settling(mountedTable.columnCells(mounted, name), from);
-
-const settleRow = ({lanes}: MountedTable, key: string, from: CellOffset): void =>
-  settling([...(lanes.get(key)?.cells ?? [])], from);
-
-const shoveColumns = (mounted: MountedTable, columns: readonly string[], shove: ColumnShove): void =>
-  columns.forEach(column => shoving(mountedTable.columnCells(mounted, column), shove));
-
-const shoveRows = ({lanes}: MountedTable, rows: readonly string[], shove: RowShove): void =>
-  rows.forEach(row => shoving([...(lanes.get(row)?.cells ?? [])], shove));
-
-export const cellMotion = {
-  change,
-  isWearing,
-  clearTraces,
-  settleColumn,
-  settleRow,
-  shoveColumns,
-  shoveRows
+const wear = (cell: HTMLTableCellElement, {states, placement}: CellLook): void => {
+  motions.forEach(motion => cell.classList.toggle(motion, states.includes(motion)));
+  Object.entries(placement).forEach(([property, length]) =>
+    cell.style.setProperty(property, maybe(length).map(String).orElse('')));
 };
+
+const dress = ({table, lanes, columns, order, standing}: MountedTable, state: TableState): void => {
+  const view: TableView = {state, columns: columns(), rows: standing().map(key => ({key, values: {}}))};
+  const names = order();
+  mountedTable.columnHeaders(table).forEach(header =>
+    wear(header, headerLook(view, mountedTable.columnOfHeader(header))));
+  lanes.forEach((lane, row) =>
+    names.forEach((column, at) => wear(lane.cells[at], cellLook(view, column, row))));
+};
+
+export const cellMotion = {dress};

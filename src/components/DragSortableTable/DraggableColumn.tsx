@@ -58,10 +58,7 @@ export const DraggableColumn: FC<ComponentProps<'th'> & {column: string}> = ({
     if (maybe(tableNow().drag).isNothing) {
       dispatch(tableActions.columnWalkedTo({name: column, to, widths, order}));
       maybe(onColumnMoved).map(tellMoved => tellMoved({column, to}));
-      const landing = arrangements.movedTo(order, column, to);
-      if (arrangements.reordered(order, landing)) {
-        landed(landing);
-      }
+      landed(arrangements.movedTo(order, column, to));
     }
   };
   const beside = (neighbor: string, bounds: Survey): void => {

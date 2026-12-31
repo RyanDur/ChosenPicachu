@@ -1,32 +1,6 @@
 import {has} from '@ryandur/sand';
-import {TableState, travel, drags} from '@components/DragSortableTable/model';
-import {MountedTable, mountedTable} from './mountedTable';
-import {cellMotion} from './cellMotion';
+import {travel} from '@components/DragSortableTable/model';
 import {TableContext} from './context';
-
-const carriedCells = (mounted: MountedTable, state: TableState): readonly HTMLTableCellElement[] => {
-  const {drag} = state;
-  if (has(drag)) {
-    return drag.type === 'column' ? mountedTable.columnCells(mounted, drag.held) : [...(mounted.lanes.get(drag.held)?.cells ?? [])];
-  }
-  return [];
-};
-
-const dress = (mounted: MountedTable, state: TableState): void => {
-  [...mounted.table.rows].flatMap(row => [...row.cells]).filter(cell => cellMotion.isWearing(cell, 'carried'))
-    .forEach(cell => {
-      cellMotion.change(cell, {off: ['carried']});
-      ['--seat-x', '--seat-y', '--drift-x', '--drift-y'].forEach(property => cell.style.removeProperty(property));
-    });
-  const {seat, drift} = drags.carriedOffset(state, mounted.order(), mounted.standing());
-  carriedCells(mounted, state).forEach(cell => {
-    cellMotion.change(cell, {on: ['carried']});
-    cell.style.setProperty('--seat-x', `${seat.x}px`);
-    cell.style.setProperty('--seat-y', `${seat.y}px`);
-    cell.style.setProperty('--drift-x', `${drift.x}px`);
-    cell.style.setProperty('--drift-y', `${drift.y}px`);
-  });
-};
 
 type Carrier = Pick<TableContext, 'store' | 'moved' | 'dropped'>;
 
@@ -36,7 +10,4 @@ const follow = (holder: HTMLElement, {store, moved, dropped}: Carrier): void => 
   (['pointerup', 'pointercancel'] as const).forEach(ending => holder.addEventListener(ending, () => dropped()));
 };
 
-export const carry = {
-  dress,
-  follow
-};
+export const carry = {follow};

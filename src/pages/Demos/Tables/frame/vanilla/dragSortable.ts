@@ -1,5 +1,5 @@
 import {has, maybe, Maybe} from '@ryandur/sand';
-import {arrangements, arrows, Grab, ColumnLabel, PointerPosition, PixelSizes, RowNudge, TableColumn, Carry, TableState, tableStore, tableActions, survey, travel, pointerLift, measures, columnResizes, drags} from '@components/DragSortableTable/model';
+import {arrangements, arrows, ColumnLabel, PointerPosition, PixelSizes, RowNudge, TableColumn, TableState, tableStore, tableActions, survey, travel, pointerLift, measures, columnResizes, drags} from '@components/DragSortableTable/model';
 import {
   headerShares,
   TableSource,
@@ -20,25 +20,12 @@ import {
 } from './tableBehavior';
 import {tableFacts} from '../../tableFacts';
 
-const columnShoving = (context: MountedTable, name: string, to: number, widths: PixelSizes): void => {
-  const current = context.order();
-  const from = current.indexOf(name);
-  tableEvents.tell(context.table, 'column-moved', {column: name, to});
-  cellMotion.shoveColumns(context, survey.displacedBetween(current, from, to), {toward: to > from ? 'start' : 'end', by: maybe(widths[name]).orElse(0)});
-};
-
 const columnTo = (context: MountedTable, name: string, to: number, widths: PixelSizes): void => {
   if (maybe(context.store.state.drag).isNothing) {
     const current = context.order();
-    const from = current.indexOf(name);
-    const over = survey.distanceCrossed(current, widths, from, to);
-    columnShoving(context, name, to, widths);
+    tableEvents.tell(context.table, 'column-moved', {column: name, to});
     context.store.dispatch(tableActions.columnWalkedTo({name, to, widths, order: current}));
-    cellMotion.settleColumn(context, name, drags.offsetWithoutDrift({x: to > from ? -over : over, y: 0}));
-    const landing = arrangements.movedTo(current, name, to);
-    if (arrangements.reordered(current, landing)) {
-      tableEvents.tell(context.table, 'column-landed', {column: name, order: landing});
-    }
+    tableEvents.tell(context.table, 'column-landed', {column: name, order: arrangements.movedTo(current, name, to)});
   }
 };
 
@@ -46,19 +33,8 @@ const columnBeside = (context: MountedTable, name: string, neighbor: string): vo
   const current = context.order();
   const widths = maybe(context.store.state.drag).map(drag => drag.survey.columnWidths).orElse({});
   context.store.dispatch(tableActions.columnMovedBeside({name, neighbor, widths, order: current}));
-  columnShoving(context, name, survey.interior(current.indexOf(neighbor), current.length), widths);
-};
-
-const rowShoving = (context: MountedTable, row: string, before: readonly string[], {to, heights}: Pick<RowNudge, 'to' | 'heights'>): void => {
-  const from = before.indexOf(row);
-  cellMotion.shoveRows(context, survey.displacedBetween(before, from, to), {toward: to > from ? 'up' : 'down', by: maybe(heights[row]).orElse(0)});
-};
-
-const rowNudged = (context: MountedTable, row: string, {from, to, heights}: RowNudge): void => {
-  const before = context.standing();
-  rowShoving(context, row, before, {to, heights});
-  const crossed = survey.distanceCrossed(before, heights, from, to);
-  cellMotion.settleRow(context, row, drags.offsetWithoutDrift({x: 0, y: to > from ? -crossed : crossed}));
+  tableEvents.tell(context.table, 'column-moved',
+    {column: name, to: survey.interior(current.indexOf(neighbor), current.length)});
 };
 
 const rowTo = (context: MountedTable, row: string, {to, heights}: RowNudge): void => {
@@ -70,10 +46,9 @@ const rowTo = (context: MountedTable, row: string, {to, heights}: RowNudge): voi
 
 const rowBeside = (context: MountedTable, row: string, neighbor: string): void => {
   const before = context.standing();
-  const to = before.indexOf(neighbor);
-  tableEvents.tell(context.table, 'row-moved', {row, to, standing: before});
-  rowShoving(context, row, before,
-    {to, heights: maybe(context.store.state.drag).map(drag => drag.survey.rowHeights).orElse({})});
+  const heights = maybe(context.store.state.drag).map(drag => drag.survey.rowHeights).orElse({});
+  context.store.dispatch(tableActions.rowMovedBeside({row, label: row, neighbor, heights, standing: before}));
+  tableEvents.tell(context.table, 'row-moved', {row, to: before.indexOf(neighbor), standing: before});
 };
 
 const drop = (context: MountedTable): void => {
@@ -82,13 +57,8 @@ const drop = (context: MountedTable): void => {
   if (has(drag)) {
     const from = drags.carriedOffset(hand.state, order(), standing());
     hand.dispatch(tableActions.dropped({carry: drag, from, landing: {name: drag.held, order: drag.type === 'column' ? order() : standing()}}));
-    if (drag.type === 'column') {
-      cellMotion.settleColumn(context, drag.held, from);
-      if (arrangements.reordered(drags.orderAtLift(drag), order())) {
-        tableEvents.tell(context.table, 'column-landed', {column: drag.held, order: order()});
-      }
-    } else {
-      cellMotion.settleRow(context, drag.held, from);
+    if (drag.type === 'column' && arrangements.reordered(drags.orderAtLift(drag), order())) {
+      tableEvents.tell(context.table, 'column-landed', {column: drag.held, order: order()});
     }
   }
 };
@@ -116,11 +86,6 @@ const moved = (context: MountedTable, position: PointerPosition): void => {
   }
 };
 
-const lift = (context: MountedTable, carry: Carry, grab: Grab): void => {
-  cellMotion.clearTraces(context);
-  context.store.dispatch(tableActions.lifted({carry, grab}));
-};
-
 const tellPage = ({order, store, table}: MountedTable): void => {
   maybe(table.ownerDocument.defaultView).map(framed =>
     framed.parent.postMessage(tableFacts.telling(tableFacts.of(order(), store.state)), framed.origin));
@@ -132,8 +97,9 @@ const dress = (context: MountedTable, previous: TableState, next: TableState): v
   if (previous.widths !== next.widths || previous.columnResize !== next.columnResize) {
     headerShares.dress(context);
   }
-  if (previous.drag !== next.drag) {
-    carry.dress(context, next);
+  if (previous.drag !== next.drag
+    || previous.columnTraces !== next.columnTraces || previous.rowTraces !== next.rowTraces) {
+    cellMotion.dress(context, next);
   }
   if (previous.report !== next.report) {
     context.report(maybe(next.report));
@@ -146,13 +112,12 @@ const dress = (context: MountedTable, previous: TableState, next: TableState): v
 const withVerbs = (parts: MountedTable): TableContext => {
   const context: TableContext = {
     ...parts,
-    lifted: (carry, grab) => lift(context, carry, grab),
+    lifted: (carry, grab) => parts.store.dispatch(tableActions.lifted({carry, grab})),
     moved: position => moved(context, position),
     dropped: () => {
       rowLanded(context);
       drop(context);
     },
-    rowNudged: (row, nudge) => rowNudged(context, row, nudge),
     rowMoved: (row, nudge) => rowTo(context, row, nudge)
   };
   return context;
@@ -165,7 +130,7 @@ const reconciled = (context: MountedTable, before: readonly TableColumn<ColumnLa
   frameColumns.arrange(context);
   frameRows.writeCells(context);
   frameRows.reseat(context);
-  carry.dress(context, context.store.state);
+  cellMotion.dress(context, context.store.state);
   sortMenus.announceChanged(context, before);
   if (before.map(({name}) => name).join() !== context.order().join()) {
     tellPage(context);
@@ -191,6 +156,7 @@ const wired = (context: TableContext): void => {
     carry.follow(th, context);
     th.addEventListener('keydown', arrows.column(held, order, () => surveyedTable.columnWidths(table, order()),
       ({to, widths}) => columnTo(context, held, to, widths)));
+    th.addEventListener('animationend', () => hand.dispatch(tableActions.settled({carry: {type: 'column', held}})));
   });
 };
 
