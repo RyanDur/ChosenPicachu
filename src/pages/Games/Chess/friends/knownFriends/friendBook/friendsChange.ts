@@ -38,7 +38,7 @@ export type FriendsChange =
   | {readonly type: 'typed'; readonly text: string}
   | {readonly type: 'addressChanged'; readonly visit: string; readonly written: string}
   | {readonly type: 'searchWritten'; readonly search: string}
-  | {readonly type: 'tabLeft'};
+  | {readonly type: 'tabClosed'};
 
 const change = actions.creatorsOf<FriendsChange>();
 
@@ -61,5 +61,5 @@ export const friendsChange = {
   typed: change('typed'),
   addressChanged: change('addressChanged'),
   searchWritten: change('searchWritten'),
-  tabLeft: change('tabLeft')
+  tabClosed: change('tabClosed')
 };

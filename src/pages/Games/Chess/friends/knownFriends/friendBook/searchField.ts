@@ -21,7 +21,7 @@ const reduce = reducers.fromSome<SearchField, FriendsChange>({
   addressChanged: (field, {visit, written}): SearchField =>
     ({visit, timesFollowed: field.timesFollowed, ...keptThroughItsOwnWrite(field, written)}),
   searchWritten: (field, {search}): SearchField => ({...field, writing: search}),
-  tabLeft: (field): SearchField => ({...field, timesFollowed: 0})
+  tabClosed: (field): SearchField => ({...field, timesFollowed: 0})
 });
 
 export const searchField = {atFirst, reduce, clearedByFollow};

@@ -32,7 +32,7 @@ const reduce = reducers.fromSome<FollowAttempt, FriendsChange>({
   typed: (attempt): FollowAttempt => unions.someCaseOf(attempt, {
     asking: (asking): FollowAttempt => ({...asking, isTypedOver: true})
   }).orElse(atFirst),
-  tabLeft: (): FollowAttempt => atFirst
+  tabClosed: (): FollowAttempt => atFirst
 });
 
 export const followAttempt = {atFirst, reduce};

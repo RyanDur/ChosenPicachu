@@ -20,7 +20,7 @@ const withoutFailure = (ratings: Ratings): Ratings => ({...ratings, failure: not
 const reduce = reducers.fromSome<Ratings, FriendsChange>({
   rated: (ratings, {rated}): Ratings => ({...ratings, rated: new Map([...ratings.rated, ...rated])}),
   notRated: (ratings, {why}): Ratings => ({...ratings, failure: some(why)}),
-  tabLeft: (): Ratings => atFirst
+  tabClosed: (): Ratings => atFirst
 });
 
 export const ratings = {atFirst, reduce, of, yetToRate, withoutFailure};

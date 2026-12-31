@@ -66,7 +66,7 @@ describe('an answer to a follow', () => {
 
   test('should not have the ratings asked for again when the player had left the tab before it came', () => {
     const known = after(
-      friendsChange.followAsked({name: 'sol_reyes'}), friendsChange.tabLeft(),
+      friendsChange.followAsked({name: 'sol_reyes'}), friendsChange.tabClosed(),
       friendsChange.notRated({why: 'silent'}), friendsChange.followed({name: 'sol_reyes'})
     );
 
