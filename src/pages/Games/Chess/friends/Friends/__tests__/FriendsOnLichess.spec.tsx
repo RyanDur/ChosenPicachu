@@ -17,6 +17,7 @@ import {gameMenu} from '../../../gameMenu/GameMenu/__test_support/gameMenu';
 import {chessDashboard} from '../../../ChessClub/ChessDashboard/__test_support/chessDashboard';
 import {friends} from '../__test_support/friends';
 import {signIn} from '../../../seat/__test_support/signIn';
+import {playerSeat} from '../../../seat/PlayerSeat/__test_support/playerSeat';
 
 const lichess = environment.lichessDomain;
 
@@ -1046,7 +1047,7 @@ describe('asking Lichess for leave to read who a player follows', () => {
 
     await friends.opens('Games');
 
-    expect(await signIn.says('Signing in…')).toBeVisible();
+    expect(await playerSeat.announces('Signing in…')).toBeVisible();
     expect(signIn.openerIfAny()).toBeNull();
     listedGames.areAt(lichess, {});
     lets.answer();
