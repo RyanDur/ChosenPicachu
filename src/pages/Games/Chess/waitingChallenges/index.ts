@@ -1,4 +1,4 @@
 export {ChallengeArrival} from './ChallengeArrival';
 export {useChallengeInbox} from './useChallengeInbox';
-export {challengeInbox} from './challengeInbox';
+export {inboxWords} from './inboxWords';
 export {ChallengeInboxProvider} from './ChallengeInboxProvider';

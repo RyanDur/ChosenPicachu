@@ -3,6 +3,7 @@ import type {DeclineReason, IncomingChallenge} from '@components/lichess/challen
 import {WaitingChallengeContext} from './waitingChallengeContext';
 import {useChallengeInbox} from '../../useChallengeInbox';
 import {challengeInbox} from '../../challengeInbox';
+import {inboxWords} from '../../inboxWords';
 
 type AnswerableChallenge = {
   readonly challenge: IncomingChallenge;
@@ -23,7 +24,7 @@ export const useWaitingChallenge = (): AnswerableChallenge => {
     at: held.challenges.findIndex(({id}) => id === challenge.id),
     isAsking,
     isAcceptHeld: isAsking || challengeInbox.waitsOnAccept(held),
-    said: challengeInbox.saidOf(held, challenge.id),
+    said: challengeInbox.standingOf(held, challenge.id).map(inboxWords.standing).orElse(''),
     accepts: () => accepts(challenge),
     declines: reason => declines(challenge, reason)
   };

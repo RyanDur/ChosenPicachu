@@ -3,6 +3,7 @@ import {has} from '@ryandur/sand';
 import {useChallengeInbox} from '../useChallengeInbox';
 import {WaitingChallenge, WaitingChallengeProvider} from './WaitingChallenge';
 import {challengeInbox} from '../challengeInbox';
+import {inboxWords} from '../inboxWords';
 import '../../DashboardPart.css';
 import '../../BoardCards.css';
 import './WaitingChallengeList.css';
@@ -25,7 +26,7 @@ export const WaitingChallengeList: FC = () => {
         </WaitingChallengeProvider>)}
       </ul>
     </section>}
-    <output className="waiting-said paragraph muted-ink">{challengeInbox.outcomeSaid(held)}</output>
+    <output className="waiting-said paragraph muted-ink">{inboxWords.outcome(held.outcome)}</output>
     {challengeInbox.isBehind(held) && <p className="paragraph muted-ink">{behind}</p>}
   </>;
 };
