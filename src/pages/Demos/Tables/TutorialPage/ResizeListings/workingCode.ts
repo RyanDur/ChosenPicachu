@@ -24,6 +24,9 @@ import useResizeDispatchPath from '@components/DragSortableTable/ResizeHandle/us
 import draggableColumnPath from '@components/DragSortableTable/DraggableColumn.tsx?path';
 import keptSharesPath from '../../builds/WidenedColumnsTable/useKeptShares.ts?path';
 import columnSharesHookPath from '../../keptArrangement/useColumnShares.ts?path';
+import columnSortHookPath from '../../keptArrangement/useColumnSort.ts?path';
+import columnSortPath from '../../ordering/columnSort.ts?path';
+import rowOrderHookPath from '../../keptArrangement/useRowOrder.ts?path';
 import readerArrivalPath from '../../keptArrangement/useReaderArrival.ts?path';
 import landedEntryPath from '../../keptArrangement/landedEntry.ts?path';
 import addressedChoicesPath from '../../frame/useAddressedChoices.ts?path';
@@ -60,6 +63,6 @@ export const workingCode: Record<World, readonly string[]> = {
   vanilla: [...sharedCode, frameResizeHandlePath, namedSizesPath, measuredTablePath, frameHeaderSharesPath,
     wirePartsPath, dragSortablePath, framedSharesPath, framesPagePath, chosenSharesPath, columnsResizedMessagePath,
     sharesForgottenMessagePath, columnSharesPath, tableBuildPath, tableFramePath, frameHearingPath, frameTellingPath,
-    frameMessagesPath, columnSharesHookPath, landedEntryPath, shareTraversalPath, addressedChoicesPath, tableCssPath,
-    tableBuildCssPath, frameHtmlPath]
+    frameMessagesPath, columnSharesHookPath, columnSortHookPath, columnSortPath, rowOrderHookPath, landedEntryPath,
+    shareTraversalPath, addressedChoicesPath, tableCssPath, tableBuildCssPath, frameHtmlPath]
 };
