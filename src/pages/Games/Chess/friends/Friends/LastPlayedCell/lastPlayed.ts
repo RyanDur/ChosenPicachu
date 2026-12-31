@@ -1,5 +1,5 @@
 import {maybe} from '@ryandur/sand';
-import {CalendarDay, dayCounts} from '@components/dates';
+import {CalendarDay, calendarDistance} from '@components/dates';
 
 type Stretch = {readonly unit: Intl.RelativeTimeFormatUnit; readonly days: number};
 
@@ -10,7 +10,7 @@ const longestFirst: readonly Stretch[] = [{unit: 'year', days: 365}, {unit: 'mon
 const inWords = new Intl.RelativeTimeFormat('en-US', {numeric: 'auto'});
 
 const said = (played: CalendarDay, today: CalendarDay): string => {
-  const ago = Math.max(0, dayCounts.days(played, today));
+  const ago = Math.max(0, calendarDistance.days(played, today));
   const {unit, days} = maybe(longestFirst.find(stretch => ago >= stretch.days)).orElse(oneDay);
   return inWords.format(-Math.floor(ago / days), unit);
 };
