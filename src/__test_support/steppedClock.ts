@@ -1,4 +1,4 @@
-import {is, not, tryCatch} from '@ryandur/sand';
+import {maybe, Maybe, tryCatch} from '@ryandur/sand';
 import {waitFor} from '@testing-library/react';
 import {Clock} from '@page/pageTime/browserClock';
 
@@ -13,6 +13,7 @@ type ScheduledRun = {
 export type SteppedClock = {
   readonly clock: Clock;
   readonly passes: (milliseconds: number) => Promise<void>;
+  readonly passesWithinPress: (milliseconds: number) => void;
   readonly passesBeforeAnyTimer: (milliseconds: number) => void;
   readonly waitStarts: (milliseconds: number) => Promise<void>;
 };
@@ -38,20 +39,31 @@ export const steppedClock = (): SteppedClock => {
       schedule = schedule.filter(other => other.key !== key);
     };
   };
-  const passesTo = async (moment: number): Promise<void> => {
-    const [next] = schedule.filter(({dueAt}) => dueAt <= moment).sort((one, other) => one.dueAt - other.dueAt);
-    if (not(is(next))) {
-      now = moment;
-      return;
-    }
-    now = Math.max(now, next.dueAt);
-    schedule = schedule.flatMap(scheduled => scheduled === next ? nextOf(scheduled) : [scheduled]);
-    await runAndDrawn(next.run);
-    await passesTo(moment);
+  const firstDueBy = (moment: number): Maybe<ScheduledRun> => maybe(
+    schedule.filter(({dueAt}) => dueAt <= moment).sort((one, other) => one.dueAt - other.dueAt)[0]);
+  const reaches = (due: ScheduledRun): void => {
+    now = Math.max(now, due.dueAt);
+    schedule = schedule.flatMap(scheduled => scheduled === due ? nextOf(scheduled) : [scheduled]);
   };
+  const passesTo = (moment: number): Promise<void> => firstDueBy(moment).either(async due => {
+    reaches(due);
+    await runAndDrawn(due.run);
+    await passesTo(moment);
+  }, async () => {
+    now = moment;
+  });
+  const passesWithinPressTo = (moment: number): void => firstDueBy(moment).either(due => {
+    reaches(due);
+    due.run();
+    passesWithinPressTo(moment);
+  }, () => {
+    now = moment;
+  });
   return {
     clock: {now: () => now, after: scheduling(false), every: scheduling(true)},
     passes: milliseconds => passesTo(now + milliseconds),
+    // a browser tells of a press without waiting for what its listeners do later
+    passesWithinPress: milliseconds => passesWithinPressTo(now + milliseconds),
     // a browser holds back the timers of a tab in the background, while the date goes on
     passesBeforeAnyTimer: milliseconds => {
       now += milliseconds;
