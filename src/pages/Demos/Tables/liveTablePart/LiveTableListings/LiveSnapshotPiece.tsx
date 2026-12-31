@@ -2,6 +2,7 @@ import {FC} from 'react';
 import {carve, lines} from '@components/samples';
 import {InkedLines} from '@components/samples/InkedLines';
 import {PieceNote} from '@pages/Demos/tutorial/AnnotatedListing';
+import {tablesBook} from '../../partPages';
 import liveTableSource from '../../builds/LiveTable/LiveTable.tsx?sample';
 import liveSnapshotSource from '../../builds/LiveTable/LiveTableBuild/useLiveSnapshot.ts?sample';
 
@@ -12,6 +13,7 @@ export const LiveSnapshotPiece: FC = () => <li className="piece muted-rule-above
       '</td>')
   ]}/></code></pre>
   <PieceNote when="Runs each time the state changes.">The table reads its rows from the store. Until the recent
-    past arrives, it shows part 4’s dashes. Each number carries <code className="monospaced">data-ticked</code>,
-    up or down, and a screen reader hears the same word.</PieceNote>
+    past arrives, it shows part {tablesBook.ordinalOf('the-still-table')}’s dashes. Each number
+    carries <code className="monospaced">data-ticked</code>, up or down, and a screen reader hears the same
+    word.</PieceNote>
 </li>;
