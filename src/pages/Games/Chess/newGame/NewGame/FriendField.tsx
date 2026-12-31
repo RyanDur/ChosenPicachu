@@ -1,12 +1,10 @@
 import {FC, SubmitEvent, useEffect, useEffectEvent, useId} from 'react';
 import {has, not} from '@ryandur/sand';
-import {useHydration} from '@components';
-import {usePlayer} from '@components/lichess';
 import {lichessPlayers} from '@components/lichess/otherPlayers';
 import {useChallenge} from '../../friendChallenge';
 import {useListedFriends} from '../../friends/knownFriends';
 import {useOpponentChoice, useNewGameFriend} from '../newGameFriend';
-import {useNewGame} from '../../chessAddress';
+import {useFriendEntry} from './useFriendEntry';
 
 type FriendFieldProps = {readonly form: string; readonly onEntered: () => void};
 
@@ -15,17 +13,10 @@ export const FriendField: FC<FriendFieldProps> = ({form, onEntered}) => {
   const namesId = useId();
   const signInFirstId = useId();
   const {names} = useListedFriends();
-  const {players} = useNewGame();
   const {friend, types, leavesField} = useNewGameFriend();
   const {choosesAnotherGame} = useChallenge();
-  const {signedInAs} = usePlayer();
   const against = useOpponentChoice();
-  const isHydrated = useHydration();
-  const isSignedIn = isHydrated && signedInAs().map(() => true).orElse(false);
-  const isSignedOut = isHydrated && not(isSignedIn);
-  const needsSigningIn = isSignedOut && against === 'someoneHere';
-  const isOpen = players === '2' && (isSignedIn || has(friend));
-  const isSendable = isSignedIn && against === 'friend';
+  const {isOpen, isSendable, needsSigningIn} = useFriendEntry();
   const entered = (event: SubmitEvent<HTMLFormElement>): void => {
     event.preventDefault();
     onEntered();
