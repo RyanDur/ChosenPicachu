@@ -81,6 +81,7 @@ describe('how position places a box, on its own page', () => {
     render(<TestApp at={demosAt(positionPath)}/>);
     await explanation.part(title);
     await positionExhibit.choose('absolute');
+    expect(positionExhibit.parentPills()).toBeInTheDocument();
 
     await positionExhibit.choose('fixed');
 
@@ -241,7 +242,6 @@ describe('how position places a box, on its own page', () => {
     await positionExhibit.stepsByKeyboard(4);
 
     expect(positionExhibit.pill('sticky')).toBeChecked();
-    expect(positionExhibit.pill('static')).not.toBeChecked();
   });
 
   test('should let Tab reach the little page, so a keyboard can scroll it', async () => {

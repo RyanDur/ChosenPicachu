@@ -1,6 +1,7 @@
 import {computeAccessibleName} from 'dom-accessibility-api';
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import {announcements} from '@__test_support/announcements';
 import {listings} from '@pages/Demos/tutorial/__test_support';
 import {exhibitSamples, labeledLines} from '@pages/Demos/__test_support';
 
@@ -27,6 +28,8 @@ export const draggableItemPart = {
     within(await exhibit()).getByRole('status', {name: 'what pressing and pulling does'}),
   how: async (): Promise<HTMLElement> =>
     within(await exhibit()).getByRole('status', {name: 'how the browser treats the item'}),
+  announcesLine: async (label: ResultLabel): Promise<boolean> =>
+    announcements.include(labeledLines.shown(await exhibit(), label)),
   resultLine: async (label: ResultLabel): Promise<HTMLElement | null> => labeledLines.ifShown(await exhibit(), label),
   marksInHtml: async (): Promise<HTMLElement[]> =>
     exhibitSamples.marksIn(exhibitSamples.html(await exhibit())),

@@ -17,6 +17,7 @@ describe('the measured accordion using a radio group', () => {
   test('should uncheck the first fold’s radio when a reader presses a second bar', async () => {
     render(<ExclusiveMeasuredAccordion folds={folds}/>);
     await accordion.press('Alpha');
+    expect(accordion.control('Alpha')).toBeChecked();
 
     await accordion.press('Beta');
 
@@ -27,6 +28,7 @@ describe('the measured accordion using a radio group', () => {
   test('should uncheck the open fold’s radio when a reader presses the Close bar', async () => {
     render(<ExclusiveMeasuredAccordion folds={folds}/>);
     await accordion.press('Alpha');
+    expect(accordion.control('Alpha')).toBeChecked();
 
     await accordion.press('Close');
 

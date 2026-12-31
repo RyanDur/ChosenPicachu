@@ -1,5 +1,6 @@
 import {render, waitFor} from '@testing-library/react';
 import {appAddress} from '@__test_support/appAddress';
+import {announcements} from '@__test_support/announcements';
 import {TestApp} from '@__test_support/TestApp';
 import {demosAt} from '@pages/Demos/__test_support';
 import {partsHead} from '@pages/Demos/PartsLayout/PartsHead/__test_support/partsHead';
@@ -12,7 +13,7 @@ describe('the menu beside its button, in let’s build this feature', () => {
   test('should keep the tab order out of what a screen reader announces', async () => {
     render(<TestApp at={demosAt(popoverFeaturesPath)}/>);
 
-    expect(await anchoredMenuExhibit.tabOrder()).not.toHaveRole('status');
+    expect(announcements.include(await anchoredMenuExhibit.tabOrder())).toBe(false);
   });
 
   test('should mark the sample once the reader anchors the list, where nothing was marked before', async () => {

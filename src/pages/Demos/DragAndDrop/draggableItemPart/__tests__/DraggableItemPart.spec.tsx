@@ -54,7 +54,7 @@ describe('the drag sort tab’s first part, a list item that drags', () => {
     expect(partsPanel.currentIn(await partsPanel.find())).toHaveAccessibleName('A list item that drags');
   });
 
-  test('should count its seven parts alone on its tab, with no time', async () => {
+  test('should count its seven parts on its tab', async () => {
     render(<TestApp at={demosAt('drag-and-drop')}/>);
 
     expect(await demosPage.findSays('Seven parts')).toBeInTheDocument();
@@ -157,8 +157,8 @@ describe('the item that lifts', () => {
 
       await draggableItemPart.verdict();
 
-      expect(await draggableItemPart.resultLine('What it costs:')).not.toHaveRole('status');
-      expect(await draggableItemPart.resultLine('What stays the browser’s:')).not.toHaveRole('status');
+      expect(await draggableItemPart.announcesLine('What it costs:')).toBe(false);
+      expect(await draggableItemPart.announcesLine('What stays the browser’s:')).toBe(false);
     });
 
   test('should say what draggable costs and what stays the browser’s', async () => {

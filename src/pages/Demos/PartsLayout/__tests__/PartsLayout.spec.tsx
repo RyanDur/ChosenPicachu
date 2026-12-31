@@ -26,13 +26,13 @@ const everyPart = (build: string) => [
 ];
 
 describe('the tables parts panel', () => {
-  test('should count the tables tab’s parts alone, with no time', async () => {
+  test('should count the tables tab’s parts', async () => {
     render(<TestApp at={demosAt('tables')}/>);
 
     expect(await demosPage.findSays('Nine parts')).toBeInTheDocument();
   });
 
-  test('should count the parts beside a part alone, with no time', async () => {
+  test('should count the parts beside a part', async () => {
     render(<TestApp at={demosAt(slicesPath)}/>);
 
     expect(await tablesTab.size()).toBeInTheDocument();

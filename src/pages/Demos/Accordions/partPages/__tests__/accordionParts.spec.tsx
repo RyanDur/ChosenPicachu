@@ -19,13 +19,13 @@ const everyPart = (choices: string) => [
 ];
 
 describe('the accordions parts panel', () => {
-  test('should count the accordions tab’s parts alone, with no time', async () => {
+  test('should count the accordions tab’s parts', async () => {
     render(<TestApp at={demosAt('accordions')}/>);
 
     expect(await demosPage.findSays('Six parts')).toBeInTheDocument();
   });
 
-  test('should count the parts on a part’s page alone, with no time', async () => {
+  test('should count the parts on a part’s page', async () => {
     render(<TestApp at={demosAt(maxHeightGuess)}/>);
 
     expect(await accordionsTab.size()).toBeInTheDocument();

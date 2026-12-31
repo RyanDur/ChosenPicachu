@@ -104,6 +104,7 @@ describe('the clearfix tray, in where Second goes', () => {
   test('should not be offered once Second is at any other position', async () => {
     render(<TestApp at={demosAt(positionPath, '?demos-second-position=absolute')}/>);
     await explanation.part(title);
+    expect(clearfixTray.opener()).toBeVisible();
 
     await positionExhibit.choose('sticky');
 

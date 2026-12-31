@@ -77,7 +77,7 @@ describe('a story card', () => {
   });
 
   test('a reader who presses a story leaves the address as it was, fragment and all', async () => {
-    render(<TestApp at="/#told-first"><ol className="arcs">
+    render(<TestApp cameFrom="/before" at="/#told-first"><ol className="arcs">
       <Story titleId="told" can="The reader can arrive at a step" soThat="a link can point inside a story">
         <ol className="steps" aria-label="the steps">
           <Step className="shadow-badge-before" id="told-first">
@@ -93,7 +93,10 @@ describe('a story card', () => {
     await tutorialFolds.press(document.body, 'The reader can open the next story');
 
     expect(card('The reader can open the next story')).toHaveAttribute('open');
-    expect(appAddress.shown()).toBe('/');
+    await appAddress.back();
+    await waitFor(() => expect(appAddress.shown()).toBe('/before'));
+    await appAddress.forward();
+    await waitFor(() => expect(appAddress.shown()).toBe('/'));
     expect(appAddress.fragment()).toBe('#told-first');
   });
 });

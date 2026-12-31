@@ -101,8 +101,8 @@ describe('the drop that moves an item', () => {
 
       await dropReorderExhibit.verdict();
 
-      expect(await dropReorderExhibit.resultLine('When we can read it:')).not.toHaveRole('status');
-      expect(await dropReorderExhibit.resultLine('From the keyboard:')).not.toHaveRole('status');
+      expect(await dropReorderExhibit.announcesLine('When we can read it:')).toBe(false);
+      expect(await dropReorderExhibit.announcesLine('From the keyboard:')).toBe(false);
     });
 
   test('should say what the line with setData does on an iPhone, when the drop moves the item', async () => {

@@ -55,8 +55,8 @@ describe('the grip that takes the keys', () => {
   test('should keep what a screen reader hears and the grip line out of what a screen reader announces', async () => {
     render(<TestApp at={demosAt(keyboardReorderAt)}/>);
 
-    expect(await keyboardReorderExhibit.resultLine('What a screen reader hears:')).not.toHaveRole('status');
-    expect(await keyboardReorderExhibit.resultLine('The grip and the pointer:')).not.toHaveRole('status');
+    expect(await keyboardReorderExhibit.announcesLine('What a screen reader hears:')).toBe(false);
+    expect(await keyboardReorderExhibit.announcesLine('The grip and the pointer:')).toBe(false);
   });
 
   test('should tell the reader in the window to tab to a grip, then press an arrow', async () => {
@@ -176,7 +176,10 @@ describe('the grip that takes the keys', () => {
     render(<TestApp at={demosAt(keyboardReorderAt)}/>);
     const first = sortableList.itemsIn(await sortableList.arrived())[0];
 
-    await sortableList.fingerTap('A');
+    const lift = await sortableList.fingerDown('A');
+    expect(first).toHaveAttribute('draggable', 'true');
+
+    await lift();
 
     expect(first).toHaveAttribute('draggable', 'false');
   });
