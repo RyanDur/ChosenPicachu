@@ -10,8 +10,7 @@ import {AnonymousBoards} from './AnonymousBoards';
 import {OwnBoards} from './OwnBoards';
 import {chessPlaces, useBoardId} from '../../chessAddress';
 import {useFocusPlace} from '../../keyboardFocus';
-import {unkeptGameText} from './unkeptGameText';
-import {useUnopenedGame} from './useUnopenedGame';
+import {GoneGameNote} from './GoneGameNote';
 import {UnopenedGameNote} from './UnopenedGameNote';
 import '../../DashboardPart.css';
 import '../../BoardCards.css';
@@ -30,9 +29,8 @@ const gameToCopy = ({nativeEvent: {submitter}}: SubmitEvent): Maybe<string> =>
 export const KeptBoards: FC = () => {
   const asked = useBoardId();
   const {blocked, canBeRead, copy, remove, unreadable, whenRead} = useKeptGames();
-  const {saysNotKept} = useUnopenedGame();
   const {removal, dispatch} = useRemoval();
-  const {gameCopy, dispatch: dispatchGameCopy} = useGameCopy();
+  const {dispatch: dispatchGameCopy} = useGameCopy();
   const heading = useFocusPlace();
   const copiesGame = (id: string): void => {
     const browserRefused = (): void => dispatchGameCopy(gameCopies.refused({id}));
@@ -68,15 +66,11 @@ export const KeptBoards: FC = () => {
     event.preventDefault();
     gameToCopy(event).either(copiesGame, removesGame);
   };
-  const foundNothing = gameCopies.foundNothing(gameCopy);
-  const shownForAddress = has(asked) && saysNotKept();
   return whenRead(() => <section className="dashboard-part" aria-labelledby={chessPlaces.boardsHeading}
     onSubmit={answers}>
     <h3 ref={heading.keeps} className="serif-heading" id={chessPlaces.boardsHeading} tabIndex={-1}>Boards</h3>
     {has(asked) && <UnopenedGameNote/>}
-    <output className={foundNothing && not(shownForAddress) ? 'paragraph bold' : 'off-screen'}>
-      {foundNothing && <span key={gameCopies.times(gameCopy)}>{unkeptGameText}</span>}
-    </output>
+    <GoneGameNote/>
     {has(unreadable) && <p className="caption">{unreadableSaid(unreadable.length)}</p>}
     <output className={blocked ? 'caption' : 'off-screen'}>{blocked && blockedSaid}</output>
     {not(blocked) && <>
