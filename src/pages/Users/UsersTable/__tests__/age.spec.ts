@@ -1,7 +1,7 @@
 import {dayWritten} from '@components/dates/__test_support';
 import {age} from '../age';
 
-const agedSince = (birthday: string): string => age.worded(age.of(dayWritten(birthday), dayWritten('2021-07-11')));
+const agedSince = (birthday: string): string => age.on(dayWritten('2021-07-11'), dayWritten(birthday));
 
 describe('age', () => {
   test('a birthday a year or more ago reads in years', () => {

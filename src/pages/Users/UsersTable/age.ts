@@ -1,3 +1,4 @@
+import {maybe} from '@ryandur/sand';
 import {CalendarDay, dayCounts} from '@components/dates';
 
 type Age = {
@@ -6,8 +7,7 @@ type Age = {
 };
 
 type Ages = {
-  of: (birthday: CalendarDay, today: CalendarDay) => Age;
-  worded: (age: Age) => string;
+  on: (today: CalendarDay, birthday?: CalendarDay) => string;
 };
 
 const of = (birthday: CalendarDay, today: CalendarDay): Age => {
@@ -18,7 +18,8 @@ const of = (birthday: CalendarDay, today: CalendarDay): Age => {
   return {count: dayCounts.days(birthday, today), unit: 'day'};
 };
 
+const worded = ({count, unit}: Age): string => `${count} ${unit}${count === 1 ? '' : 's'} old`;
+
 export const age: Ages = {
-  of,
-  worded: ({count, unit}) => `${count} ${unit}${count === 1 ? '' : 's'} old`
+  on: (today, birthday) => maybe(birthday).map(born => worded(of(born, today))).orElse('')
 };
