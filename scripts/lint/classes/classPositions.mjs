@@ -1,16 +1,18 @@
-import {empty} from '@ryandur/sand';
+import {empty, maybe} from '@ryandur/sand';
 import {htmlClasses} from './htmlClasses.mjs';
 import {looks} from './looks.mjs';
 
-const classesGiven = {
-  add: given => given,
-  remove: given => given,
-  toggle: ([name]) => [name]
-};
+/** @type {Map<string, (given: readonly any[]) => readonly any[]>} */
+const classesGiven = new Map([
+  ['add', given => given],
+  ['remove', given => given],
+  ['replace', given => given],
+  ['toggle', ([name]) => [name]]
+]);
 
 const givenToClassList = ({callee, arguments: given}) =>
   callee.type === 'MemberExpression' && callee.object.property?.name === 'classList'
-    ? classesGiven[callee.property.name]?.(given) ?? [] : [];
+    ? maybe(classesGiven.get(callee.property.name)).map(classesIn => classesIn(given)).orElse([]) : [];
 
 export const classPositions = visit => ({
   VariableDeclarator: node => {

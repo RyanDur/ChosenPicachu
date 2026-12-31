@@ -4,7 +4,7 @@ const isMarked = callee => callee.type === 'Identifier' && callee.name === marke
 
 const processor = {
   preprocess: text => [{
-    text: text.split('\n').map(line => [...line.matchAll(/class="([^"]*)"/g)]
+    text: text.split('\n').map(line => [...line.matchAll(/(?<![\w-])class="([^"]*)"/g)]
       .map(([, names]) => `${marker}(${JSON.stringify(names)});`).join(' ')).join('\n'),
     filename: 'classes.htmlclasses'
   }],
