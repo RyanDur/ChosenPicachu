@@ -13,4 +13,4 @@ export {capText} from './capText';
 export {money} from './money';
 export {counts} from './counts';
 export {recentTrades} from './recentTrades';
-export {marketSlice, type Delivery, type MarketState} from './marketSlice';
+export {marketSlice, type Delivery, type HistoryStatus, type MarketState} from './marketSlice';
