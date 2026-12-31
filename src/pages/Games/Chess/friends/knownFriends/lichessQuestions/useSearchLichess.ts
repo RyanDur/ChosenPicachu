@@ -1,3 +1,4 @@
+import {nothing, some} from '@ryandur/sand';
 import {useOtherPlayerActs} from '@components/lichess';
 import {lichessPlayers} from '@components/lichess/otherPlayers';
 import {friendBook, friendsChange} from '../friendBook';
@@ -9,8 +10,7 @@ type LichessSearch = QuestionNeeds & {readonly mayAsk: boolean; readonly search:
 export const useSearchLichess = ({known, tells, mayAsk, search}: LichessSearch): void => {
   const {findsPlayers} = useOtherPlayerActs();
   const maySearch = mayAsk && friendBook.hasList(known) && lichessPlayers.canBeSearchedFor(search);
-  const term = maySearch ? search : '';
-  useAsking({question: term, tells, asks: (hears, leaving) => {
+  useAsking({question: maySearch ? some(search) : nothing(), tells, asks: (hears, leaving, term) => {
     hears(friendsChange.searchStarted());
     findsPlayers(term, leaving)
       .onSuccess(names => hears(friendsChange.searched({finding: {type: 'found', term, names}})))

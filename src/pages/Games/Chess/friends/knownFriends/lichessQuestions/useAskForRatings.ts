@@ -1,4 +1,4 @@
-import {not} from '@ryandur/sand';
+import {has, maybe, not} from '@ryandur/sand';
 import {useOtherPlayerActs} from '@components/lichess';
 import {useIsPhone} from '@page/pageWindow';
 import {friendBook, friendsChange} from '../friendBook';
@@ -11,7 +11,7 @@ export const useAskForRatings = ({known, tells, mayAsk, found}: RatingsQuestion)
   const {ratesPlayers} = useOtherPlayerActs();
   const isPhone = useIsPhone();
   const yetToRate = mayAsk && not(isPhone) ? friendBook.yetToRate(known, found) : [];
-  useAsking({question: yetToRate.join(), tells, asks: (hears, leaving) => {
+  useAsking({question: maybe(has(yetToRate) ? yetToRate.join() : undefined), tells, asks: (hears, leaving) => {
     ratesPlayers(yetToRate, leaving)
       .onSuccess(rated => hears(friendsChange.rated({rated})))
       .onFailure(why => hears(friendsChange.notRated({why})));
