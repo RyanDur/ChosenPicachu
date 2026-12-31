@@ -7,11 +7,16 @@ export type ReachHandlers = {
   readonly unreachable: () => void;
 };
 
-type UsersWorker = {
-  reach: (workers: Maybe<Workers>, handlers: ReachHandlers) => () => void;
+type WorkerNeeds = {
+  readonly workers: Maybe<Workers>;
+  readonly after: (milliseconds: number, run: () => void) => () => void;
 };
 
-const patience = 10_000;
+type UsersWorker = {
+  reach: (needs: WorkerNeeds, handlers: ReachHandlers) => () => void;
+};
+
+const patienceMilliseconds = 10_000;
 const script = `${import.meta.env.BASE_URL}${usersServer.script}`;
 const unwatched = (): void => undefined;
 
@@ -20,7 +25,9 @@ const askedToClaim = (workers: Workers): void => {
     .onSuccess(({active}) => maybe(active).map(worker => worker.postMessage(usersServer.loadedUncontrolled)));
 };
 
-const watchedForControl = (workers: Workers, {reached, unreachable}: ReachHandlers): () => void => {
+const watchedForControl = (
+  workers: Workers, after: WorkerNeeds['after'], {reached, unreachable}: ReachHandlers
+): () => void => {
   const watch = new AbortController();
   const reported = new AbortController();
   const unreachableOnce = (): void => {
@@ -28,9 +35,9 @@ const watchedForControl = (workers: Workers, {reached, unreachable}: ReachHandle
     reported.abort();
     unreachable();
   };
-  const waiting = setTimeout(unreachableOnce, patience);
+  const stopWaiting = after(patienceMilliseconds, unreachableOnce);
   const stopWatching = (): void => {
-    clearTimeout(waiting);
+    stopWaiting();
     watch.abort();
   };
   const ended = (outcome: () => void) => (): void => {
@@ -56,8 +63,8 @@ const unreachableAtOnce = ({unreachable}: ReachHandlers): () => void => {
 };
 
 export const usersWorker: UsersWorker = {
-  reach: (workers, handlers) => workers.either(
+  reach: ({workers, after}, handlers) => workers.either(
     container => maybe(container.controller)
-      .either(() => reachedAtOnce(handlers), () => watchedForControl(container, handlers)),
+      .either(() => reachedAtOnce(handlers), () => watchedForControl(container, after, handlers)),
     () => unreachableAtOnce(handlers))
 };
