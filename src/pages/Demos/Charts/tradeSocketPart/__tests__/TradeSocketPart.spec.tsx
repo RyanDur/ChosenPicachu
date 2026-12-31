@@ -1,5 +1,6 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
+import {readerTime} from '@page/pageTime/__test_support';
 import {appAddress} from '@__test_support/appAddress';
 import {chartPageAt, demosPage, demosAt} from '@pages/Demos/__test_support';
 import {partFoot} from '@pages/Demos/part/PartFoot/__test_support/partFoot';
@@ -14,17 +15,15 @@ import {listingHeadings} from '@pages/Demos/tutorial/AnnotatedListing';
 const socketPage = chartPageAt('open-a-socket');
 const closedConnectionPage = chartPageAt('open-a-socket', '?demos-connection=closed');
 
-beforeEach(() => {
-  vi.useFakeTimers({toFake: ['setInterval', 'clearInterval']});
-});
+let steppedTime = readerTime.stepped();
 
-afterEach(() => {
-  vi.useRealTimers();
+beforeEach(() => {
+  steppedTime = readerTime.stepped();
 });
 
 describe('the messages, as they arrive', () => {
   test('are not offered to the reader before the page’s script runs', async () => {
-    render(<TestApp at={socketPage}>
+    render(<TestApp at={socketPage} time={steppedTime.time}>
       <PrerenderedPart tab={Tabs.charts}><TradeSocketPart/></PrerenderedPart>
     </TestApp>);
 
@@ -32,13 +31,13 @@ describe('the messages, as they arrive', () => {
   });
 
   test('arrive four to begin with, every one kept as a trade', async () => {
-    render(<TestApp at={socketPage}/>);
+    render(<TestApp at={socketPage} time={steppedTime.time}/>);
 
     expect(await tradeSocketPart.result()).toHaveTextContent(/^4 messages so far: 4 kept as trades, 0 dropped\.$/);
   });
 
   test('a good message is listed with “a trade”', async () => {
-    render(<TestApp at={socketPage}/>);
+    render(<TestApp at={socketPage} time={steppedTime.time}/>);
 
     await tradeSocketPart.bringNextMessage(2);
 
@@ -46,7 +45,7 @@ describe('the messages, as they arrive', () => {
   });
 
   test('a message wrong on purpose is listed as dropped, with the check it failed', async () => {
-    render(<TestApp at={socketPage}/>);
+    render(<TestApp at={socketPage} time={steppedTime.time}/>);
 
     await tradeSocketPart.bringNextMessage();
 
@@ -54,7 +53,7 @@ describe('the messages, as they arrive', () => {
   });
 
   test('the result counts what was kept and what was dropped', async () => {
-    render(<TestApp at={socketPage}/>);
+    render(<TestApp at={socketPage} time={steppedTime.time}/>);
 
     await tradeSocketPart.bringNextMessage(2);
 
@@ -62,7 +61,7 @@ describe('the messages, as they arrive', () => {
   });
 
   test('the list shows only the newest six messages', async () => {
-    render(<TestApp at={socketPage}/>);
+    render(<TestApp at={socketPage} time={steppedTime.time}/>);
 
     await tradeSocketPart.bringNextMessage(3);
 
@@ -72,33 +71,44 @@ describe('the messages, as they arrive', () => {
 
 describe('the connection', () => {
   test('while open, lists a new message at the top every second and a half', async () => {
-    render(<TestApp at={socketPage}/>);
+    render(<TestApp at={socketPage} time={steppedTime.time}/>);
     await tradeSocketPart.result();
 
-    await tradeSocketPart.wait(feedPauseMilliseconds);
+    await steppedTime.passes(feedPauseMilliseconds);
 
     expect(await tradeSocketPart.messages()).toHaveLength(5);
     expect(await tradeSocketPart.newest()).toMatch(/dropped: it is not JSON$/);
   });
 
+  test('while open, a message the reader brings leaves the next one due when it was', async () => {
+    render(<TestApp at={socketPage} time={steppedTime.time}/>);
+    await tradeSocketPart.result();
+    await steppedTime.passes(feedPauseMilliseconds - 100);
+
+    await tradeSocketPart.bringNextMessage();
+    await steppedTime.passes(100);
+
+    expect(await tradeSocketPart.result()).toHaveTextContent(/^6 messages so far/);
+  });
+
   test('when closed, lists nothing more as time passes', async () => {
-    render(<TestApp at={closedConnectionPage}/>);
+    render(<TestApp at={closedConnectionPage} time={steppedTime.time}/>);
     await tradeSocketPart.result();
 
-    await tradeSocketPart.wait(feedPauseMilliseconds * 3);
+    await steppedTime.passes(feedPauseMilliseconds * 3);
 
     expect(await tradeSocketPart.messages()).toHaveLength(4);
   });
 
   test('when closed, the result says nothing more arrives by itself', async () => {
-    render(<TestApp at={closedConnectionPage}/>);
+    render(<TestApp at={closedConnectionPage} time={steppedTime.time}/>);
 
     expect(await tradeSocketPart.result()).toHaveTextContent(new RegExp('^4 messages so far: 4 kept as trades, 0 dropped\\. ' +
       'The connection is closed, so nothing more arrives by itself\\.$'));
   });
 
   test('when closed, bringing the next message lists one more message', async () => {
-    render(<TestApp at={closedConnectionPage}/>);
+    render(<TestApp at={closedConnectionPage} time={steppedTime.time}/>);
 
     await tradeSocketPart.bringNextMessage();
 
@@ -106,25 +116,25 @@ describe('the connection', () => {
   });
 
   test('closing it stops the feed', async () => {
-    render(<TestApp at={socketPage}/>);
+    render(<TestApp at={socketPage} time={steppedTime.time}/>);
 
     await tradeSocketPart.choose('closed');
-    await tradeSocketPart.wait(feedPauseMilliseconds * 3);
+    await steppedTime.passes(feedPauseMilliseconds * 3);
 
     expect(await tradeSocketPart.messages()).toHaveLength(4);
   });
 
   test('opening it again starts the feed', async () => {
-    render(<TestApp at={closedConnectionPage}/>);
+    render(<TestApp at={closedConnectionPage} time={steppedTime.time}/>);
 
     await tradeSocketPart.choose('open');
-    await tradeSocketPart.wait(feedPauseMilliseconds);
+    await steppedTime.passes(feedPauseMilliseconds);
 
     expect(await tradeSocketPart.messages()).toHaveLength(5);
   });
 
   test('closing it is kept in the address', async () => {
-    render(<TestApp at={socketPage}/>);
+    render(<TestApp at={socketPage} time={steppedTime.time}/>);
 
     await tradeSocketPart.choose('closed');
 
@@ -132,7 +142,7 @@ describe('the connection', () => {
   });
 
   test('a closed connection in the address is shown chosen', async () => {
-    render(<TestApp at={closedConnectionPage}/>);
+    render(<TestApp at={closedConnectionPage} time={steppedTime.time}/>);
 
     expect(await tradeSocketPart.connection('closed')).toBeChecked();
   });
@@ -140,28 +150,29 @@ describe('the connection', () => {
 
 describe('what a screen reader hears', () => {
   test('nothing of how many messages we keep', async () => {
-    render(<TestApp at={socketPage}/>);
+    render(<TestApp at={socketPage} time={steppedTime.time}/>);
 
     expect(await tradeSocketPart.keepCount()).not.toHaveRole('status');
   });
 
   test('nothing of what the drawing stands in for', async () => {
-    render(<TestApp at={socketPage}/>);
+    render(<TestApp at={socketPage} time={steppedTime.time}/>);
 
     expect(await tradeSocketPart.inThisDrawing()).not.toHaveRole('status');
   });
 
   test('nothing while the feed ticks by itself', async () => {
-    render(<TestApp at={socketPage}/>);
+    render(<TestApp at={socketPage} time={steppedTime.time}/>);
     await tradeSocketPart.result();
 
-    await tradeSocketPart.wait(feedPauseMilliseconds);
+    await steppedTime.passes(feedPauseMilliseconds);
 
+    expect(await tradeSocketPart.messages()).toHaveLength(5);
     expect(await tradeSocketPart.announced()).toBeEmptyDOMElement();
   });
 
   test('the count, when the reader sends a message', async () => {
-    render(<TestApp at={socketPage}/>);
+    render(<TestApp at={socketPage} time={steppedTime.time}/>);
 
     await tradeSocketPart.bringNextMessage();
 
@@ -169,7 +180,7 @@ describe('what a screen reader hears', () => {
   });
 
   test('an announcement outside the exhibit, which holds one count after a message is sent', async () => {
-    render(<TestApp at={socketPage}/>);
+    render(<TestApp at={socketPage} time={steppedTime.time}/>);
 
     await tradeSocketPart.bringNextMessage();
 
@@ -177,30 +188,30 @@ describe('what a screen reader hears', () => {
   });
 
   test('the count the reader sent, while later messages arrive by themselves', async () => {
-    render(<TestApp at={socketPage}/>);
+    render(<TestApp at={socketPage} time={steppedTime.time}/>);
     await tradeSocketPart.bringNextMessage();
 
-    await tradeSocketPart.wait(feedPauseMilliseconds * 2);
+    await steppedTime.passes(feedPauseMilliseconds * 2);
 
     expect(await tradeSocketPart.announced()).toHaveTextContent(/^5 messages so far: 4 kept as trades, 1 dropped\.$/);
   });
 
   test('nothing, when the page opens', async () => {
-    render(<TestApp at={socketPage}/>);
+    render(<TestApp at={socketPage} time={steppedTime.time}/>);
     await tradeSocketPart.result();
 
     expect(await tradeSocketPart.announced()).toBeEmptyDOMElement();
   });
 
   test('nothing, when the page opens with the connection closed', async () => {
-    render(<TestApp at={closedConnectionPage}/>);
+    render(<TestApp at={closedConnectionPage} time={steppedTime.time}/>);
     await tradeSocketPart.result();
 
     expect(await tradeSocketPart.announced()).toBeEmptyDOMElement();
   });
 
   test('nothing, when the reader arrives from drawing the chart', async () => {
-    render(<TestApp at={demosAt('charts')}/>);
+    render(<TestApp at={demosAt('charts')} time={steppedTime.time}/>);
 
     await partFoot.follow('Next: 2. Open a socket');
     await tradeSocketPart.result();
@@ -209,7 +220,7 @@ describe('what a screen reader hears', () => {
   });
 
   test('the count and that nothing more arrives, when the reader closes the connection', async () => {
-    render(<TestApp at={socketPage}/>);
+    render(<TestApp at={socketPage} time={steppedTime.time}/>);
 
     await tradeSocketPart.choose('closed');
 
@@ -218,9 +229,9 @@ describe('what a screen reader hears', () => {
   });
 
   test('the newest count with the closed connection, never an older one', async () => {
-    render(<TestApp at={socketPage}/>);
+    render(<TestApp at={socketPage} time={steppedTime.time}/>);
     await tradeSocketPart.bringNextMessage();
-    await tradeSocketPart.wait(feedPauseMilliseconds);
+    await steppedTime.passes(feedPauseMilliseconds);
 
     const heard = await tradeSocketPart.heardWhile(() => tradeSocketPart.choose('closed'));
 
@@ -237,7 +248,7 @@ describe('what a screen reader hears', () => {
   });
 
   test('the count, when the reader opens the connection', async () => {
-    render(<TestApp at={closedConnectionPage}/>);
+    render(<TestApp at={closedConnectionPage} time={steppedTime.time}/>);
 
     await tradeSocketPart.choose('open');
 
@@ -247,7 +258,7 @@ describe('what a screen reader hears', () => {
 
 describe('the line under the list', () => {
   test('traces the newest message through the checks', async () => {
-    render(<TestApp at={socketPage}/>);
+    render(<TestApp at={socketPage} time={steppedTime.time}/>);
 
     await tradeSocketPart.bringNextMessage();
 
@@ -257,13 +268,13 @@ describe('the line under the list', () => {
 
 describe('the table that compares the two ways', () => {
   test('heads its columns with the way, what it gives us and what to expect from it', async () => {
-    render(<TestApp at={socketPage}/>);
+    render(<TestApp at={socketPage} time={steppedTime.time}/>);
 
     expect(await tradeSocketPart.wayHeads()).toEqual(['The way', 'What it gives us', 'What to expect from it']);
   });
 
   test('tells what the Maybe way gives us and what to expect from it', async () => {
-    render(<TestApp at={socketPage}/>);
+    render(<TestApp at={socketPage} time={steppedTime.time}/>);
 
     expect(await tradeSocketPart.wayTold('With Maybe')).toEqual([
       'With Maybe',
@@ -274,7 +285,7 @@ describe('the table that compares the two ways', () => {
   });
 
   test('tells what the TypeScript-alone way gives us and what to expect from it', async () => {
-    render(<TestApp at={socketPage}/>);
+    render(<TestApp at={socketPage} time={steppedTime.time}/>);
 
     expect(await tradeSocketPart.wayTold('With TypeScript alone')).toEqual([
       'With TypeScript alone',
@@ -287,13 +298,13 @@ describe('the table that compares the two ways', () => {
   });
 
   test('is named the two ways, compared', async () => {
-    render(<TestApp at={socketPage}/>);
+    render(<TestApp at={socketPage} time={steppedTime.time}/>);
 
     expect(await tradeSocketPart.waysCompared()).toBeInTheDocument();
   });
 
   test('marks the Maybe way’s row while the checks are written with Maybe', async () => {
-    render(<TestApp at={socketPage}/>);
+    render(<TestApp at={socketPage} time={steppedTime.time}/>);
 
     expect(await tradeSocketPart.wayRow('With Maybe')).toHaveAttribute('aria-current', 'true');
     expect(await tradeSocketPart.wayRow('With TypeScript alone')).not.toHaveAttribute('aria-current');
@@ -302,7 +313,7 @@ describe('the table that compares the two ways', () => {
 
 describe('the listing of the socket’s script', () => {
   test('runs its steps in order, each with a line saying when it runs', async () => {
-    render(<TestApp at={socketPage}/>);
+    render(<TestApp at={socketPage} time={steppedTime.time}/>);
     await tradeSocketPart.place();
 
     expect(listings.steps(listings.headed(demosPage.part('The messages, as they arrive'), listingHeadings.script))).toEqual([
@@ -322,13 +333,13 @@ describe('the listing of the socket’s script', () => {
 
 describe('the open a socket part', () => {
   test('is the second of the five chart parts', async () => {
-    render(<TestApp at={socketPage}/>);
+    render(<TestApp at={socketPage} time={steppedTime.time}/>);
 
     expect(await tradeSocketPart.place()).toHaveTextContent('Charts · part 2 of 5');
   });
 
   test('leads back to drawing the chart', async () => {
-    render(<TestApp at={socketPage}/>);
+    render(<TestApp at={socketPage} time={steppedTime.time}/>);
 
     await partFoot.follow('Previous: 1. Draw the chart');
 
@@ -336,7 +347,7 @@ describe('the open a socket part', () => {
   });
 
   test('leads on to joining the past to the present', async () => {
-    render(<TestApp at={socketPage}/>);
+    render(<TestApp at={socketPage} time={steppedTime.time}/>);
 
     await partFoot.follow('Next: 3. Join the past to the present');
 
@@ -344,7 +355,7 @@ describe('the open a socket part', () => {
   });
 
   test('sends the reader to the section that explains how a trade is held for the page', async () => {
-    render(<TestApp at={socketPage}/>);
+    render(<TestApp at={socketPage} time={steppedTime.time}/>);
 
     await tradeSocketPart.follow('how the trades are held and handed to the store');
 
@@ -353,7 +364,7 @@ describe('the open a socket part', () => {
   });
 
   test('says under each piece of the code that holds the trades what it means, and when it runs', async () => {
-    render(<TestApp at={socketPage}/>);
+    render(<TestApp at={socketPage} time={steppedTime.time}/>);
 
     expect(await tradeSocketPart.heldTradesSteps()).toEqual([
       ['The limit', 'Runs once, when the page’s script starts.'],
@@ -370,7 +381,7 @@ describe('the open a socket part', () => {
   });
 
   test('sends the reader to the Tables part that teaches the store', async () => {
-    render(<TestApp at={socketPage}/>);
+    render(<TestApp at={socketPage} time={steppedTime.time}/>);
 
     await tradeSocketPart.followInHeldTrades('store');
 
@@ -378,7 +389,7 @@ describe('the open a socket part', () => {
   });
 
   test('sends the reader to the Tables part that teaches the action', async () => {
-    render(<TestApp at={socketPage}/>);
+    render(<TestApp at={socketPage} time={steppedTime.time}/>);
 
     await tradeSocketPart.followInHeldTrades('action');
 
@@ -386,7 +397,7 @@ describe('the open a socket part', () => {
   });
 
   test('sends the reader to the Tables part that teaches the reducer', async () => {
-    render(<TestApp at={socketPage}/>);
+    render(<TestApp at={socketPage} time={steppedTime.time}/>);
 
     await tradeSocketPart.followInHeldTrades('reducer');
 
@@ -394,7 +405,7 @@ describe('the open a socket part', () => {
   });
 
   test('sends the reader back to part 1, which first names a WebSocket', async () => {
-    render(<TestApp at={socketPage}/>);
+    render(<TestApp at={socketPage} time={steppedTime.time}/>);
 
     await tradeSocketPart.follow('part 1');
 
@@ -403,7 +414,7 @@ describe('the open a socket part', () => {
   });
 
   test('links the working code on the site to its files on GitHub', async () => {
-    render(<TestApp at={socketPage}/>);
+    render(<TestApp at={socketPage} time={steppedTime.time}/>);
 
     expect(await tradeSocketPart.workingCode()).toEqual([
       ['components/market/coinbase.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/components/market/coinbase.ts'],
@@ -417,7 +428,7 @@ describe('the open a socket part', () => {
 
 describe('the words around the two ways', () => {
   test('the paragraph names the choice and what the two ways share', async () => {
-    render(<TestApp at={socketPage}/>);
+    render(<TestApp at={socketPage} time={steppedTime.time}/>);
 
     expect(await tradeSocketPart.saying('The choice “The three checks, written” below shows two ways to write in that ' +
       'style, both in TypeScript. One uses Maybe, a type that holds a value or holds nothing. The other uses a union ' +
@@ -426,7 +437,7 @@ describe('the words around the two ways', () => {
   });
 
   test('the result says both ways keep and drop the same messages', async () => {
-    render(<TestApp at={socketPage}/>);
+    render(<TestApp at={socketPage} time={steppedTime.time}/>);
 
     expect(await tradeSocketPart.saying('Both ways keep and drop the same messages.')).toBeVisible();
   });

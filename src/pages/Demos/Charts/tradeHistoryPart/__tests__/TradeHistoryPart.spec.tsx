@@ -1,5 +1,6 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
+import {readerTime} from '@page/pageTime/__test_support';
 import {appAddress} from '@__test_support/appAddress';
 import {chartPageAt, demosPage, demosAt} from '@pages/Demos/__test_support';
 import {partFoot} from '@pages/Demos/part/PartFoot/__test_support/partFoot';
@@ -15,17 +16,15 @@ const typeScriptAlone = chartPageAt('join-the-past', '?demos-request=typescript-
 const newMinuteBoxes = ['08:57 99 fetched', '08:58 97 fetched', '08:59 100 fetched',
   '09:00 106 live', '09:01 107 live', '09:02 102 live', '09:03 97 live'];
 
-beforeEach(() => {
-  vi.useFakeTimers({toFake: ['setInterval', 'clearInterval']});
-});
+let steppedTime = readerTime.stepped();
 
-afterEach(() => {
-  vi.useRealTimers();
+beforeEach(() => {
+  steppedTime = readerTime.stepped();
 });
 
 describe('the past, then the live trades', () => {
   test('with the past fetched, gives each minute one box, fetched before the live ones begin', async () => {
-    render(<TestApp at={pastPage}/>);
+    render(<TestApp at={pastPage} time={steppedTime.time}/>);
 
     expect((await tradeHistoryPart.minutes()).slice(0, 7)).toEqual([
       '08:56 100 fetched', '08:57 99 fetched', '08:58 97 fetched', '08:59 100 fetched',
@@ -34,13 +33,13 @@ describe('the past, then the live trades', () => {
   });
 
   test('after the last live box, shows the fetched candles the join cut, marked “fetched, dropped”', async () => {
-    render(<TestApp at={pastPage}/>);
+    render(<TestApp at={pastPage} time={steppedTime.time}/>);
 
     expect((await tradeHistoryPart.minutes()).slice(7)).toEqual(['09:00 103 fetched, dropped', '09:01 102 fetched, dropped']);
   });
 
   test('with TypeScript alone chosen, its own read and cut give each minute one box, fetched before the live ones begin', async () => {
-    render(<TestApp at={typeScriptAlone}/>);
+    render(<TestApp at={typeScriptAlone} time={steppedTime.time}/>);
 
     expect((await tradeHistoryPart.minutes()).slice(0, 7)).toEqual([
       '08:56 100 fetched', '08:57 99 fetched', '08:58 97 fetched', '08:59 100 fetched',
@@ -49,27 +48,27 @@ describe('the past, then the live trades', () => {
   });
 
   test('with the past fetched, names the minute where the fetched candles and the live ones meet', async () => {
-    render(<TestApp at={pastPage}/>);
+    render(<TestApp at={pastPage} time={steppedTime.time}/>);
 
     expect(await tradeHistoryPart.result())
       .toHaveTextContent(/^4 fetched candles, then 3 live ones\. They meet at 09:00\.$/);
   });
 
   test('with the past not fetched yet, shows only the live boxes', async () => {
-    render(<TestApp at={unfetchedPastPage}/>);
+    render(<TestApp at={unfetchedPastPage} time={steppedTime.time}/>);
 
     expect(await tradeHistoryPart.minutes()).toEqual(['09:00 106 live', '09:01 107 live', '09:02 102 live']);
   });
 
   test('with the past not fetched yet, counts only the live candles', async () => {
-    render(<TestApp at={unfetchedPastPage}/>);
+    render(<TestApp at={unfetchedPastPage} time={steppedTime.time}/>);
 
     expect(await tradeHistoryPart.result())
       .toHaveTextContent(/^3 live candles\. Nothing before them has been fetched\.$/);
   });
 
   test('leaves only the live minutes, and counts only those, when the reader chooses not to fetch the past', async () => {
-    render(<TestApp at={pastPage}/>);
+    render(<TestApp at={pastPage} time={steppedTime.time}/>);
 
     await tradeHistoryPart.choose('not fetched yet');
 
@@ -79,7 +78,7 @@ describe('the past, then the live trades', () => {
   });
 
   test('says the drawing holds only live candles when the reader chooses not to fetch the past', async () => {
-    render(<TestApp at={pastPage}/>);
+    render(<TestApp at={pastPage} time={steppedTime.time}/>);
 
     await tradeHistoryPart.choose('not fetched yet');
 
@@ -87,7 +86,7 @@ describe('the past, then the live trades', () => {
   });
 
   test('keeps the reader’s choice of the past in the address', async () => {
-    render(<TestApp at={pastPage}/>);
+    render(<TestApp at={pastPage} time={steppedTime.time}/>);
 
     await tradeHistoryPart.choose('not fetched yet');
 
@@ -98,19 +97,19 @@ describe('the past, then the live trades', () => {
 describe('the live trades', () => {
   test('while the connection is open, a trade in a new minute adds a live box on the right, and the oldest leaves '
     + 'from the left', async () => {
-    render(<TestApp at={pastPage}/>);
+    render(<TestApp at={pastPage} time={steppedTime.time}/>);
     await tradeHistoryPart.minutes();
 
-    await tradeHistoryPart.wait(feedPauseMilliseconds * 2);
+    await steppedTime.passes(feedPauseMilliseconds * 2);
 
     expect((await tradeHistoryPart.minutes()).slice(0, 7)).toEqual(newMinuteBoxes);
   });
 
   test('while the connection is closed, no box is added as time passes', async () => {
-    render(<TestApp at={closedConnectionPage}/>);
+    render(<TestApp at={closedConnectionPage} time={steppedTime.time}/>);
     await tradeHistoryPart.minutes();
 
-    await tradeHistoryPart.wait(feedPauseMilliseconds * 3);
+    await steppedTime.passes(feedPauseMilliseconds * 3);
 
     expect((await tradeHistoryPart.minutes()).slice(0, 7)).toEqual([
       '08:56 100 fetched', '08:57 99 fetched', '08:58 97 fetched', '08:59 100 fetched',
@@ -119,7 +118,7 @@ describe('the live trades', () => {
   });
 
   test('a trade the reader brings in a new minute adds its live box', async () => {
-    render(<TestApp at={closedConnectionPage}/>);
+    render(<TestApp at={closedConnectionPage} time={steppedTime.time}/>);
 
     await tradeHistoryPart.bringNextMessage(2);
 
@@ -127,7 +126,7 @@ describe('the live trades', () => {
   });
 
   test('keeps the reader’s choice of the connection in the address', async () => {
-    render(<TestApp at={pastPage}/>);
+    render(<TestApp at={pastPage} time={steppedTime.time}/>);
 
     await tradeHistoryPart.choose('closed');
 
@@ -135,27 +134,27 @@ describe('the live trades', () => {
   });
 
   test('shows what the drawing holds when a trade in a new minute arrives', async () => {
-    render(<TestApp at={pastPage}/>);
+    render(<TestApp at={pastPage} time={steppedTime.time}/>);
     await tradeHistoryPart.minutes();
 
-    await tradeHistoryPart.wait(feedPauseMilliseconds * 2);
+    await steppedTime.passes(feedPauseMilliseconds * 2);
 
     expect(await tradeHistoryPart.result())
       .toHaveTextContent(/^3 fetched candles, then 4 live ones\. They meet at 09:00\.$/);
   });
 
   test('says nothing new when a trade in a new minute arrives by itself', async () => {
-    render(<TestApp at={pastPage}/>);
+    render(<TestApp at={pastPage} time={steppedTime.time}/>);
     await tradeHistoryPart.minutes();
 
-    await tradeHistoryPart.wait(feedPauseMilliseconds * 2);
+    await steppedTime.passes(feedPauseMilliseconds * 2);
 
     expect(await tradeHistoryPart.announced())
       .toHaveTextContent(/^The drawing joins the fetched candles to the live ones\.$/);
   });
 
   test('says the drawing joins the fetched candles to the live ones when the reader chooses to fetch the past', async () => {
-    render(<TestApp at={unfetchedPastPage}/>);
+    render(<TestApp at={unfetchedPastPage} time={steppedTime.time}/>);
 
     await tradeHistoryPart.choose('fetched');
 
@@ -163,7 +162,7 @@ describe('the live trades', () => {
   });
 
   test('leaves the drawing unsaid when the reader brings a message, which the feed says', async () => {
-    render(<TestApp at={pastPage}/>);
+    render(<TestApp at={pastPage} time={steppedTime.time}/>);
 
     await tradeHistoryPart.bringNextMessage(2);
 
@@ -172,40 +171,40 @@ describe('the live trades', () => {
   });
 
   test('counts one fetched candle in the singular, once only one is left in the drawing', async () => {
-    render(<TestApp at={pastPage}/>);
+    render(<TestApp at={pastPage} time={steppedTime.time}/>);
     await tradeHistoryPart.minutes();
 
-    await tradeHistoryPart.wait(feedPauseMilliseconds * 7);
+    await steppedTime.passes(feedPauseMilliseconds * 7);
 
     expect(await tradeHistoryPart.result())
       .toHaveTextContent(/^1 fetched candle, then 6 live ones\. They meet at 09:00\.$/);
   });
 
   test('says the fetched candles have all left once every candle drawn is live', async () => {
-    render(<TestApp at={pastPage}/>);
+    render(<TestApp at={pastPage} time={steppedTime.time}/>);
     await tradeHistoryPart.minutes();
 
-    await tradeHistoryPart.wait(feedPauseMilliseconds * 10);
+    await steppedTime.passes(feedPauseMilliseconds * 10);
 
     expect(await tradeHistoryPart.result())
       .toHaveTextContent(/^The fetched candles have all left the drawing\. All 7 candles are live\.$/);
   });
 
   test('lets a dashed box go once its minute leaves the drawing', async () => {
-    render(<TestApp at={pastPage}/>);
+    render(<TestApp at={pastPage} time={steppedTime.time}/>);
     await tradeHistoryPart.minutes();
 
-    await tradeHistoryPart.wait(feedPauseMilliseconds * 13);
+    await steppedTime.passes(feedPauseMilliseconds * 13);
 
     expect((await tradeHistoryPart.minutes()).filter(minute => minute.endsWith('fetched, dropped')))
       .toEqual(['09:01 102 fetched, dropped']);
   });
 
   test('with the past not fetched yet, counts the live candles as they arrive, up to the seven drawn', async () => {
-    render(<TestApp at={unfetchedPastPage}/>);
+    render(<TestApp at={unfetchedPastPage} time={steppedTime.time}/>);
     await tradeHistoryPart.minutes();
 
-    await tradeHistoryPart.wait(feedPauseMilliseconds * 13);
+    await steppedTime.passes(feedPauseMilliseconds * 13);
 
     expect(await tradeHistoryPart.result()).toHaveTextContent(/^7 live candles\. Nothing before them has been fetched\.$/);
   });
@@ -213,7 +212,7 @@ describe('the live trades', () => {
 
 describe('what the part tells the reader', () => {
   test('says the ways a request can fail, and that the second track carries the reason', async () => {
-    render(<TestApp at={pastPage}/>);
+    render(<TestApp at={pastPage} time={steppedTime.time}/>);
 
     expect(await tradeHistoryPart.says('A request has more ways to fail than a message has. It may never reach the '
       + 'exchange, the exchange may refuse it, or the answer may be something we cannot read. We write it in the '
@@ -221,7 +220,7 @@ describe('what the part tells the reader', () => {
   });
 
   test('says the count when the reader brings a message, as part 2 does', async () => {
-    render(<TestApp at={pastPage}/>);
+    render(<TestApp at={pastPage} time={steppedTime.time}/>);
 
     await tradeHistoryPart.bringNextMessage();
 
@@ -230,7 +229,7 @@ describe('what the part tells the reader', () => {
   });
 
   test('says the count and that nothing more arrives when the reader closes the connection, as part 2 does', async () => {
-    render(<TestApp at={pastPage}/>);
+    render(<TestApp at={pastPage} time={steppedTime.time}/>);
 
     await tradeHistoryPart.choose('closed');
 
@@ -239,14 +238,14 @@ describe('what the part tells the reader', () => {
   });
 
   test('opens with the trader arriving after the session began', async () => {
-    render(<TestApp at={pastPage}/>);
+    render(<TestApp at={pastPage} time={steppedTime.time}/>);
 
     expect(await tradeHistoryPart.says('The trader arrives mid-session. The left of the chart happened before they came.'))
       .toBeInTheDocument();
   });
 
   test('with the past fetched, explains which fetched candles the join drops and how many the drawing keeps', async () => {
-    render(<TestApp at={pastPage}/>);
+    render(<TestApp at={pastPage} time={steppedTime.time}/>);
 
     expect(await tradeHistoryPart.says('A fetched candle that opened at or after the first live one is dropped, so no '
       + 'minute is counted twice. The dashed boxes are those. The drawing then keeps the newest 7, so the oldest '
@@ -254,14 +253,14 @@ describe('what the part tells the reader', () => {
   });
 
   test('with the past not fetched yet, says the drawing holds only live candles until the past is fetched', async () => {
-    render(<TestApp at={unfetchedPastPage}/>);
+    render(<TestApp at={unfetchedPastPage} time={steppedTime.time}/>);
 
     expect(await tradeHistoryPart.says('Until the past is fetched, the drawing holds only live candles.'))
       .toBeInTheDocument();
   });
 
   test('with the past fetched, says what in the drawing is made up, and why two fetched candles overlap the live ones', async () => {
-    render(<TestApp at={pastPage}/>);
+    render(<TestApp at={pastPage} time={steppedTime.time}/>);
 
     expect(await tradeHistoryPart.inThisDrawing()).toHaveTextContent('In this drawing: the fetched candles and the live '
       + 'trades are made up. At first, two of the fetched candles cover minutes the live trades also cover, so the '
@@ -269,7 +268,7 @@ describe('what the part tells the reader', () => {
   });
 
   test('should be heard once for a fetch choice, through what the drawing shows alone', async () => {
-    render(<TestApp at={pastPage}/>);
+    render(<TestApp at={pastPage} time={steppedTime.time}/>);
     await tradeHistoryPart.inThisDrawing();
 
     await tradeHistoryPart.choose('not fetched yet');
@@ -278,19 +277,19 @@ describe('what the part tells the reader', () => {
   });
 
   test('with the past not fetched yet, says only the live trades in the drawing are made up', async () => {
-    render(<TestApp at={unfetchedPastPage}/>);
+    render(<TestApp at={unfetchedPastPage} time={steppedTime.time}/>);
 
     expect(await tradeHistoryPart.inThisDrawing()).toHaveTextContent(/^In this drawing: the live trades are made up\.$/);
   });
 
   test('with the past not fetched yet, the foot says the drawing holds only live candles, up to the newest seven', async () => {
-    render(<TestApp at={unfetchedPastPage}/>);
+    render(<TestApp at={unfetchedPastPage} time={steppedTime.time}/>);
 
     expect(await tradeHistoryPart.says('Only live candles, up to the newest 7.')).toBeInTheDocument();
   });
 
   test('with the past fetched, the foot says the dashed candles stay while their minutes are drawn', async () => {
-    render(<TestApp at={pastPage}/>);
+    render(<TestApp at={pastPage} time={steppedTime.time}/>);
 
     expect(await tradeHistoryPart.says('Fetched candles on the left, live ones after them, and the fetched candles the '
       + 'join dropped at the end, dashed, while their minutes are drawn.')).toBeInTheDocument();
@@ -299,7 +298,7 @@ describe('what the part tells the reader', () => {
 
 describe('the listing of the fetch and the join', () => {
   test('runs its steps in order, each with a line saying when it runs', async () => {
-    render(<TestApp at={pastPage}/>);
+    render(<TestApp at={pastPage} time={steppedTime.time}/>);
     await tradeHistoryPart.place();
 
     expect(listings.steps(listings.headed(demosPage.part('The past, then the live trades'),
@@ -322,7 +321,7 @@ describe('the listing of the fetch and the join', () => {
   });
 
   test('links the working code on the site to its files on GitHub', async () => {
-    render(<TestApp at={pastPage}/>);
+    render(<TestApp at={pastPage} time={steppedTime.time}/>);
 
     expect(await tradeHistoryPart.workingCode()).toEqual([
       ['market/candles/candles.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/components/market/candles/candles.ts'],
@@ -339,13 +338,13 @@ describe('the listing of the fetch and the join', () => {
 
 describe('the join the past part', () => {
   test('tells each period’s candle size as a part of the page, by its heading', async () => {
-    render(<TestApp at={pastPage}/>);
+    render(<TestApp at={pastPage} time={steppedTime.time}/>);
 
     expect(await tradeHistoryPart.periodListing()).toBeVisible();
   });
 
   test('sends the reader from the last hour, day or week to each period’s candle size', async () => {
-    render(<TestApp at={pastPage}/>);
+    render(<TestApp at={pastPage} time={steppedTime.time}/>);
 
     await tradeHistoryPart.follow('the last hour, day or week');
 
@@ -353,7 +352,7 @@ describe('the join the past part', () => {
   });
 
   test('sends the reader from where the trader picks the period to the workspace, which tells the menu', async () => {
-    render(<TestApp at={pastPage}/>);
+    render(<TestApp at={pastPage} time={steppedTime.time}/>);
 
     await demosPage.followIn(await tradeHistoryPart.periodListing(), 'picks the period');
 
@@ -362,7 +361,7 @@ describe('the join the past part', () => {
   });
 
   test('says under each piece of the code that holds the periods what it means, and when it runs', async () => {
-    render(<TestApp at={pastPage}/>);
+    render(<TestApp at={pastPage} time={steppedTime.time}/>);
 
     expect(await tradeHistoryPart.periodListingSteps()).toEqual([
       ['The types', 'Never runs. Types are checked before the script runs, and are gone when it does.'],
@@ -373,7 +372,7 @@ describe('the join the past part', () => {
   });
 
   test('sends the reader to part 1, where a candle is defined', async () => {
-    render(<TestApp at={pastPage}/>);
+    render(<TestApp at={pastPage} time={steppedTime.time}/>);
 
     await tradeHistoryPart.follow('candle');
 
@@ -382,7 +381,7 @@ describe('the join the past part', () => {
   });
 
   test('links the checks on the fetched candles to part 2, which teaches them', async () => {
-    render(<TestApp at={pastPage}/>);
+    render(<TestApp at={pastPage} time={steppedTime.time}/>);
 
     await tradeHistoryPart.follow('part 2');
 
@@ -390,7 +389,7 @@ describe('the join the past part', () => {
   });
 
   test('links maybe in the listing to part 2, where Maybe is taught', async () => {
-    render(<TestApp at={pastPage}/>);
+    render(<TestApp at={pastPage} time={steppedTime.time}/>);
 
     await tradeHistoryPart.follow('maybe');
 
@@ -399,13 +398,13 @@ describe('the join the past part', () => {
   });
 
   test('is the third of the five chart parts', async () => {
-    render(<TestApp at={pastPage}/>);
+    render(<TestApp at={pastPage} time={steppedTime.time}/>);
 
     expect(await tradeHistoryPart.place()).toHaveTextContent('Charts · part 3 of 5');
   });
 
   test('leads back to opening a socket', async () => {
-    render(<TestApp at={pastPage}/>);
+    render(<TestApp at={pastPage} time={steppedTime.time}/>);
 
     await partFoot.follow('Previous: 2. Open a socket');
 
@@ -413,7 +412,7 @@ describe('the join the past part', () => {
   });
 
   test('leads on to grouping trades into buckets', async () => {
-    render(<TestApp at={pastPage}/>);
+    render(<TestApp at={pastPage} time={steppedTime.time}/>);
 
     await partFoot.follow('Next: 4. Group trades into buckets, and let the script set the numbers');
 

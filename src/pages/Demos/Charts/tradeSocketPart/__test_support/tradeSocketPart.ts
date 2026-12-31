@@ -1,6 +1,5 @@
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import {heldClock} from '@__test_support/heldClock';
 import {listings} from '@pages/Demos/tutorial/__test_support';
 import {listingHeadings} from '@pages/Demos/tutorial/AnnotatedListing';
 import {connectionChoice} from './connectionChoice';
@@ -68,7 +67,6 @@ export const tradeSocketPart = {
     return [row.getByRole('rowheader'), ...row.getAllByRole('cell')].map(cell => cell.textContent ?? '');
   },
   saying: async (words: string): Promise<HTMLElement> => within(await part()).getByText(words),
-  wait: (milliseconds: number): Promise<void> => heldClock.moves(milliseconds),
   follow: async (link: string): Promise<void> =>
     userEvent.click(within(await exhibit()).getByRole('link', {name: link})),
   followInHeldTrades: async (link: string): Promise<void> =>
