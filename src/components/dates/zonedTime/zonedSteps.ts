@@ -1,7 +1,7 @@
 import {eachDayOfInterval} from 'date-fns';
 import {tz} from '@date-fns/tz';
 import {calendarDay} from '../calendarDay';
-import {dayCounts} from '../dayCounts';
+import {calendarDistance} from '../calendarDistance';
 import {timeLengths} from '../timeLengths';
 import {zonedTime} from './zonedTime';
 
@@ -21,7 +21,7 @@ const wholeSteps = (length: number, {from, to}: Stretch): readonly number[] => {
 const countedFrom = calendarDay.of(0, 'UTC');
 
 const fallsOnEvenCount = (start: number, timeZone: string): boolean =>
-  dayCounts.days(countedFrom, calendarDay.of(start, timeZone)) % 2 === 0;
+  calendarDistance.days(countedFrom, calendarDay.of(start, timeZone)) % 2 === 0;
 
 // every zone stands a whole number of quarter hours from UTC, so an hour starts on one of them everywhere
 export const zonedSteps: ZonedSteps = {

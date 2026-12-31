@@ -1,5 +1,5 @@
 import {has} from '@ryandur/sand';
-import {CalendarDay, dayCounts} from '@components/dates';
+import {CalendarDay, calendarDistance} from '@components/dates';
 import {ColumnLabel, TableRow} from '@components/DragSortableTable/model';
 import {User} from './profile';
 
@@ -22,7 +22,7 @@ export const userColumns: UserColumns = {
   seated: (users, today) => users.map(user => ({
     key: user.id,
     values: {
-      age: has(user.person.dateOfBirth) ? dayCounts.days(user.person.dateOfBirth, today) : undefined,
+      age: has(user.person.dateOfBirth) ? calendarDistance.days(user.person.dateOfBirth, today) : undefined,
       'works-from-home': worksFromHome(user)
     }
   })),

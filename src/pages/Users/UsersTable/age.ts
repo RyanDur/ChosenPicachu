@@ -1,5 +1,5 @@
 import {maybe} from '@ryandur/sand';
-import {CalendarDay, dayCounts} from '@components/dates';
+import {CalendarDay, calendarDistance} from '@components/dates';
 
 type Age = {
   count: number;
@@ -11,11 +11,11 @@ type Ages = {
 };
 
 const of = (birthday: CalendarDay, today: CalendarDay): Age => {
-  const years = dayCounts.years(birthday, today);
+  const years = calendarDistance.years(birthday, today);
   if (years > 0) return {count: years, unit: 'year'};
-  const months = dayCounts.months(birthday, today);
+  const months = calendarDistance.months(birthday, today);
   if (months > 0) return {count: months, unit: 'month'};
-  return {count: dayCounts.days(birthday, today), unit: 'day'};
+  return {count: calendarDistance.days(birthday, today), unit: 'day'};
 };
 
 const worded = ({count, unit}: Age): string => `${count} ${unit}${count === 1 ? '' : 's'} old`;
