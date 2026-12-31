@@ -1,7 +1,3 @@
-.accordions-opening {
-  gap: var(--base-x-2);
-}
-
 .exhibit-source {
   display: grid;
   gap: var(--base-x-3);

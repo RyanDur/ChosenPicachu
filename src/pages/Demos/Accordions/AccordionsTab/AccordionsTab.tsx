@@ -51,7 +51,7 @@ export const AccordionsTab: FC = () => {
   const {foldType} = useControls();
   const {source, numbered, notes} = exhibitListings[foldType];
   return <PartsLayout>
-    <header className="tab-introduction accordions-opening">
+    <header className="tab-introduction">
       <p className="paragraph">This tab builds an accordion: a list of parts, each with a bar you press to show or hide
         the text under it. This page calls one of them a fold. A web page is written in three languages. HTML says what
         is on the page, CSS says how it looks and moves, and script says what happens when you act. Sliding a fold open
