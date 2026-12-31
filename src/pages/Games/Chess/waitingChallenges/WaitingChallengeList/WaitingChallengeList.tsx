@@ -25,7 +25,7 @@ export const WaitingChallengeList: FC = () => {
         </WaitingChallengeProvider>)}
       </ul>
     </section>}
-    <output className="waiting-said paragraph muted-ink">{held.said}</output>
+    <output className="waiting-said paragraph muted-ink">{challengeInbox.outcomeSaid(held)}</output>
     {challengeInbox.isBehind(held) && <p className="paragraph muted-ink">{behind}</p>}
   </>;
 };
