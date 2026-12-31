@@ -42,6 +42,13 @@ const isWaitingFor = async (friend = 'iris_mori') => {
   return {answer, body, visit};
 };
 
+const friendsAskedBeforeTom = async (asked: readonly {friend: string}[]): Promise<readonly string[]> => {
+  await newGame.forFriend('tom_vale');
+  await newGame.challenges();
+  await waitFor(() => expect(asked.map(({friend}) => friend)).toContain('tom_vale'));
+  return asked.map(({friend}) => friend).slice(0, -1);
+};
+
 beforeEach(() => followedPlayers.areAt([
   followedPlayers.someone('iris_mori', 1498), followedPlayers.someone('tom_vale', 1611)
 ]));
@@ -651,9 +658,7 @@ describe('a challenge that waits for a friend', () => {
 
     expect(await newGame.says('Your challenge to iris_mori is still waiting.')).toBeVisible();
     expect(body.isLetGo()).toBe(false);
-    await newGame.forFriend('tom_vale');
-    await newGame.challenges();
-    await waitFor(() => expect(asked.map(({friend}) => friend)).toEqual(['tom_vale']));
+    expect(await friendsAskedBeforeTom(asked)).toEqual([]);
   });
 
   test('should be let go for a challenge to another friend, whose news the card then follows', async () => {

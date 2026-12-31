@@ -259,6 +259,14 @@ describe('what a screen reader hears against the computer', () => {
 });
 
 describe('a move Lichess does not take', () => {
+  const opensOnMoveShownPlayed = async () => {
+    const opened = await opensBoard();
+    await chessGame.whitePlays();
+    opened.stream.sends(lichessGame.state('e2e4 g8f6'));
+    await shows('f6, black knight');
+    return opened;
+  };
+
   test('should go back to where it was, and say it was not allowed', async () => {
     const {sending} = await opensBoard();
     await chessGame.whitePlays();
@@ -362,15 +370,19 @@ describe('a move Lichess does not take', () => {
     expect(chessGame.saidIfAny(notAllowed)).toBeNull();
   });
 
-  test('should stay where it is, with nothing said, when the board has already shown it played', async () => {
-    const {sending, stream, passes} = await opensBoard();
-    await chessGame.whitePlays();
-    stream.sends(lichessGame.state('e2e4 g8f6'));
-    await shows('f6, black knight');
+  test('should have nothing said of it when the board has already shown it played', async () => {
+    const {sending, passes} = await opensOnMoveShownPlayed();
 
     await sending.goesSilent();
     await passes(1);
+
     expect(chessGame.saidIfAny(notAnswered)).toBeNull();
+  });
+
+  test('should stay where it is, and let the next move go out, when the board has already shown it played', async () => {
+    const {sending} = await opensOnMoveShownPlayed();
+    await sending.goesSilent();
+
     await chessBoard.pressInTurn('d2', 'd4');
 
     await waitFor(() => expect(sending.sent).toEqual(['e2e4', 'd2d4']));
