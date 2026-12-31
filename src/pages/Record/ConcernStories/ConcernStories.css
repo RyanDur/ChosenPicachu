@@ -9,7 +9,7 @@
     margin-block: 0;
   }
 
-  > :where(:not(.story-plate)) + * {
+  > :not(.story-plate) + * {
     margin-block-start: var(--base-x-1_5);
   }
 
