@@ -9,6 +9,7 @@ import {chessDashboard} from '../__test_support/chessDashboard';
 import {openWithStorageBlocked} from '../../../__test_support/openWithStorageBlocked';
 import {unopenedGameNote} from '../../../boards/KeptBoards/__test_support/unopenedGameNote';
 import {KeptGame, keptGames} from '../../../keptGames';
+import {keptBoards} from '../../../boards/KeptBoards/__test_support/keptBoards';
 
 const oneMoveGame: KeptGame = {type: 'local', id: 'one', lastPlayed: 1, moves: [{from: 'e2', to: 'e4'}]};
 
@@ -72,7 +73,7 @@ describe('the chess dashboard', () => {
   test('should say, in place of any list, that a browser keeps no games when it lets nothing be kept', async () => {
     openWithStorageBlocked(Paths.games);
 
-    expect(await chessDashboard.says('This browser does not let this site keep games. ' +
+    expect(await keptBoards.announces('This browser does not let this site keep games. ' +
       'You can still play, but a game is gone when you leave it.')).toBeVisible();
     expect(await chessDashboard.headings()).toEqual(['Boards']);
   });
@@ -181,7 +182,7 @@ describe('the chess dashboard', () => {
   test('should count one kept game it cannot read', async () => {
     open(tabWithUnreadable(['torn', '{"moves":']));
 
-    expect(await chessDashboard.says('One kept game could not be read, so it is not listed.')).toBeVisible();
+    expect(await keptBoards.says('One kept game could not be read, so it is not listed.')).toBeVisible();
   });
 
   test('should not say that no games are kept when it cannot read the one there is', async () => {
@@ -194,6 +195,6 @@ describe('the chess dashboard', () => {
   test('should count the kept games it cannot read', async () => {
     open(tabWithUnreadable(['torn', '{"moves":'], ['odd', '{}']));
 
-    expect(await chessDashboard.says('2 kept games could not be read, so they are not listed.')).toBeVisible();
+    expect(await keptBoards.says('2 kept games could not be read, so they are not listed.')).toBeVisible();
   });
 });
