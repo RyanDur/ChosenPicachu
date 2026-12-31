@@ -81,7 +81,7 @@ describe('the marks on the board', () => {
   });
 
   test('should be gone once the piece is let go', () => {
-    expect(offered(gameChange.reduce(rookPicked, gameChange.letGo()), 'none')).toEqual(squares.inOrder);
+    expect(offered(gameChange.reduce(rookPicked, gameChange.released()), 'none')).toEqual(squares.inOrder);
   });
 
   test('should be gone once the piece is put down', () => {

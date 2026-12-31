@@ -36,7 +36,7 @@ describe('what is heard of the piece in hand', () => {
   });
 
   test('should be that it was let go with Escape', () => {
-    expect(gameReading.of(gameChange.reduce(holding, gameChange.letGo())).heard()).toBe('White pawn, e2, let go');
+    expect(gameReading.of(gameChange.reduce(holding, gameChange.released())).heard()).toBe('White pawn, e2, let go');
   });
 
   test('should be that it was let go when its own square is pressed again', () => {
@@ -44,14 +44,14 @@ describe('what is heard of the piece in hand', () => {
   });
 
   test('should be that it was let go after a move was turned away', () => {
-    expect(gameReading.of(gameChange.reduce(pressedIn(game.start, 'a1', 'a3'), gameChange.letGo())).heard())
+    expect(gameReading.of(gameChange.reduce(pressedIn(game.start, 'a1', 'a3'), gameChange.released())).heard())
       .toBe('White rook, a1, let go');
   });
 
   test('should not change when Escape is pressed with nothing held', () => {
     const moved = pressedIn(holding, 'e4');
 
-    expect(gameReading.of(gameChange.reduce(moved, gameChange.letGo())).heard()).toBe(gameReading.of(moved).heard());
+    expect(gameReading.of(gameChange.reduce(moved, gameChange.released())).heard()).toBe(gameReading.of(moved).heard());
   });
 });
 
@@ -105,7 +105,7 @@ describe('a press that is turned away', () => {
   });
 
   test('should have no reason left once the player lets go', () => {
-    expect(spokenGame.reason(gameChange.reduce(turnedAway, gameChange.letGo()))).toBe('');
+    expect(spokenGame.reason(gameChange.reduce(turnedAway, gameChange.released()))).toBe('');
   });
 
   test('should have no reason left once the game ends', () => {

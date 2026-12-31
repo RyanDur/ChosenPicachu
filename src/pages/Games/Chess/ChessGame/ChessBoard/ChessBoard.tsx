@@ -29,7 +29,7 @@ export const ChessBoard: FC = () => {
   const takesPress = playedHere || mayMove;
   const placeMoved = (to: Square): void => dispatch(gameChange.placeMoved({to}));
   const keyPressed = (event: KeyboardEvent<HTMLFieldSetElement>): void => {
-    if (event.key === 'Escape') dispatch(gameChange.letGo());
+    if (event.key === 'Escape') dispatch(gameChange.released());
     (modifierKeys.isBrowserShortcut(event) ? nothing() : arrowSteps.on(event.currentTarget, event.key)).map(step => {
       event.preventDefault();
       const to = squares.stepped(place, step);

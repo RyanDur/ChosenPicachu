@@ -146,15 +146,15 @@ describe('a pawn that reaches the last row', () => {
   });
 
   test('should stay where it was when the move is taken back', () => {
-    expect(game.placement(gameChange.reduce(reached, gameChange.letGo()))).toEqual(game.placement(oneStepAway));
+    expect(game.placement(gameChange.reduce(reached, gameChange.released()))).toEqual(game.placement(oneStepAway));
   });
 
   test('should be let go when the move is taken back', () => {
-    expect(gameChange.reduce(reached, gameChange.letGo()).picked).toBeUndefined();
+    expect(gameChange.reduce(reached, gameChange.released()).picked).toBeUndefined();
   });
 
   test('should become nothing once the move is taken back', () => {
-    const takenBack = gameChange.reduce(reached, gameChange.letGo());
+    const takenBack = gameChange.reduce(reached, gameChange.released());
 
     expect(gameChange.reduce(takenBack, gameChange.became({kind: 'queen'}))).toBe(takenBack);
   });

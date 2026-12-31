@@ -7,20 +7,20 @@ import {Square} from '../squares';
 import {Game, game} from './game';
 
 export type PlaceMoved = {readonly type: 'placeMoved'; readonly to: Square};
-export type LetGo = {readonly type: 'letGo'};
+export type Released = {readonly type: 'released'};
 type Picked = {readonly type: 'picked'; readonly square: Square};
-type Put = {readonly type: 'put'; readonly move: Move};
+type MoveMade = {readonly type: 'moveMade'; readonly move: Move};
 type LastRankReached = {readonly type: 'lastRankReached'; readonly move: Move};
 type TurnedAway = {readonly type: 'turnedAway'; readonly square: Square; readonly refusal: Refusal};
 
-export type PressOutcome = PlaceMoved | LetGo | Picked | Put | LastRankReached | TurnedAway;
+export type PressOutcome = PlaceMoved | Released | Picked | MoveMade | LastRankReached | TurnedAway;
 
 const outcomeOf = actions.creatorsOf<PressOutcome>();
 
 const placeMoved = outcomeOf('placeMoved');
-const letGo = outcomeOf('letGo');
+const released = outcomeOf('released');
 const picked = outcomeOf('picked');
-const put = outcomeOf('put');
+const moveMade = outcomeOf('moveMade');
 const lastRankReached = outcomeOf('lastRankReached');
 const turnedAway = outcomeOf('turnedAway');
 
@@ -31,10 +31,10 @@ const sameSide = (placed: Placement, one: Square, other: Square): boolean =>
   sideOn(placed, one).and(sideOn(placed, other)).map(([first, second]) => first === second).orElse(false);
 
 const outcomeHolding = (standing: GameStanding, from: Square, square: Square): PressOutcome => {
-  if (square === from) return letGo();
+  if (square === from) return released();
   if (sameSide(standing.placed, from, square)) return picked({square});
   return arbiter.judge(standing, {from, to: square}).either(
-    (move): PressOutcome => pieces.promotes(standing.placed, from, square) ? lastRankReached({move}) : put({move}),
+    (move): PressOutcome => pieces.promotes(standing.placed, from, square) ? lastRankReached({move}) : moveMade({move}),
     refusal => turnedAway({square, refusal})
   );
 };
@@ -56,6 +56,6 @@ const outcome = (played: Game, square: Square): PressOutcome => {
 };
 
 const promotion = (played: Game, becomes: Promoted): PressOutcome =>
-  maybe(played.promoting).map((move): PressOutcome => put({move: {...move, becomes}})).orElse(letGo());
+  maybe(played.promoting).map((move): PressOutcome => moveMade({move: {...move, becomes}})).orElse(released());
 
 export const press = {outcome, promotion};
