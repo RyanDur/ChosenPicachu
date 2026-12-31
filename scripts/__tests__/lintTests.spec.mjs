@@ -1,5 +1,5 @@
 import {RuleTester} from 'eslint';
-import {tests} from '../lint/tests.mjs';
+import {tests} from '../lint/tests/index.mjs';
 
 const tester = new RuleTester();
 
