@@ -41,6 +41,7 @@ import tableFramePath from '../../frame/TableFrame/TableFrame.tsx?path';
 import frameHearingPath from '../../frame/TableFrame/useFrameHearing.ts?path';
 import frameTellingPath from '../../frame/TableFrame/useFrameTelling.ts?path';
 import frameMessagesPath from '../../frame/useFrameMessages.ts?path';
+import framesPagePath from '../../framesPage.ts?path';
 import addressedChoicesPath from '../../frame/useAddressedChoices.ts?path';
 import frameColumnsPath from '../../frame/vanilla/tableBehavior/columns.ts?path';
 import framedColumnsPath from '../../frame/vanilla/framedColumns.ts?path';
@@ -65,7 +66,7 @@ export const workingCode: Record<World, readonly string[]> = {
     landedEntryPath, readerArrivalPath, columnTraversalPath, rowPath, headersPath, namedCellsPath, reportPath,
     sortableTableCssPath, tableBuildCssPath, tableRoomCssPath, tickedCellCssPath],
   vanilla: [...sharedCode, ownSizesPath, namedSizesPath, surveyedTablePath, dragSortablePath, columnGripPath, carryPath,
-    columnMovesPath, cellMotionPath, bootPath, framedColumnsPath, chosenColumnsPath, choicesMessagePath,
+    columnMovesPath, cellMotionPath, bootPath, framedColumnsPath, framesPagePath, chosenColumnsPath, choicesMessagePath,
     choicesAppliedPath, columnsMovedPath, tableBuildPath, tableFramePath, frameHearingPath, frameTellingPath,
     frameMessagesPath, columnOrderHookPath, landedEntryPath, columnTraversalPath, addressedChoicesPath, columnOrderPath,
     frameColumnsPath, reportPath, sortableTableCssPath, tableBuildCssPath, tableRoomCssPath, tickedCellCssPath,

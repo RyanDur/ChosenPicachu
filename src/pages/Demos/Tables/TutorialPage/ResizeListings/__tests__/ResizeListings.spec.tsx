@@ -113,6 +113,7 @@ describe('the code of the part Widen a column', () => {
       ['vanilla/tableBehavior/wireParts.ts', `${onGitHub}/pages/Demos/Tables/frame/vanilla/tableBehavior/wireParts.ts`],
       ['frame/vanilla/dragSortable.ts', `${onGitHub}/pages/Demos/Tables/frame/vanilla/dragSortable.ts`],
       ['frame/vanilla/framedShares.ts', `${onGitHub}/pages/Demos/Tables/frame/vanilla/framedShares.ts`],
+      ['Tables/framesPage.ts', `${onGitHub}/pages/Demos/Tables/framesPage.ts`],
       ['Tables/columnShares/chosenShares.ts', `${onGitHub}/pages/Demos/Tables/columnShares/chosenShares.ts`],
       ['Tables/columnShares/columnsResizedMessage.ts', `${onGitHub}/pages/Demos/Tables/columnShares/columnsResizedMessage.ts`],
       ['Tables/columnShares/sharesForgottenMessage.ts', `${onGitHub}/pages/Demos/Tables/columnShares/sharesForgottenMessage.ts`],
