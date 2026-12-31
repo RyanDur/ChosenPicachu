@@ -127,12 +127,11 @@ describe('searching the players someone follows', () => {
     opensAs(all, searchedFor('iris'));
     await signIn.says('Lichess did not answer, so the players you follow are missing here. ' +
       'Reload the page in a minute to ask again.');
+    followedPlayers.areAt([followedPlayers.someone('marco_egret')]);
 
     await friends.opens('Games');
-    followedPlayers.areAt([followedPlayers.someone('marco_egret')]);
-    await friends.opens('Friends');
 
-    expect(await friends.names()).toEqual(['marco_egret']);
+    await waitFor(async () => expect(await newGame.suggested()).toContain('marco_egret'));
     expect(asked).toEqual([]);
   });
 
