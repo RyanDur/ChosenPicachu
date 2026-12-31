@@ -33,7 +33,7 @@ export type SignInReturn = {
 
 type SignInReturnNeeds = {
   readonly held: Pick<
-    HeldSignIn, 'now' | 'readsAgain' | 'hasAnswered' | 'answers' | 'startsAnswering' | 'settles'
+    HeldSignIn, 'state' | 'readsAgain' | 'hasAnswered' | 'answers' | 'startsAnswering' | 'settles'
   >;
   readonly browser: LichessBrowser;
   readonly now: () => number;
@@ -75,7 +75,7 @@ export const signInReturn = ({held, browser, now, timeouts, lichess, returnTo}: 
   const signInFailureFrom = (why: AccountFailure): SignInFailure => {
     held.readsAgain();
     if (has(keptSignIn.tokensIn(browser))) return why;
-    return signInRefusal(held.now()).map((refusal): SignInFailure => refusal).orElse(why);
+    return signInRefusal(held.state()).map((refusal): SignInFailure => refusal).orElse(why);
   };
 
   const answered = <Refusal extends ApprovalRefusal>(
@@ -87,7 +87,7 @@ export const signInReturn = ({held, browser, now, timeouts, lichess, returnTo}: 
         .or(why => asyncFailure<Refusal | SignInFailure, SignIn>(signInFailureFrom(why)))
         .mBind((signIn): Result.Async<SignIn, Refusal | SignInFailure> => {
           held.readsAgain();
-          return refusalOf(held.now(), signIn).either(
+          return refusalOf(held.state(), signIn).either(
             why => givesBack<Refusal | SignInFailure>(signIn, why), () => keeps(signIn, keep)
           );
         })
@@ -101,7 +101,7 @@ export const signInReturn = ({held, browser, now, timeouts, lichess, returnTo}: 
     leaves: trip => keptSignIn.hasRoomIn(browser, trip.keep).either(
       () => roundTrip.leavingFrom(browser, {
         ...trip, lichess, returnTo,
-        player: unions.someCaseOf(held.now(), {signedIn: ({who}): string => who.name})
+        player: unions.someCaseOf(held.state(), {signedIn: ({who}): string => who.name})
       }),
       why => asyncFailure<DepartureFailure, string>(why)
     ),

@@ -25,13 +25,13 @@ export const PlayerProvider: FC<PlayerProviderProps> = ({needs, children}) => {
   const {browser, hearsOfStorage, time, lichess, returnTo, from, search} = needs;
   const hydrated = useHydration();
   const [session] = useState(() => playerSession({browser, hearsOfStorage, time, lichess, returnTo}));
-  const signInState = useSyncExternalStore(session.subscribe, session.now, session.now);
+  const signInState = useSyncExternalStore(session.subscribe, session.state, session.state);
   const signInEnded = useEffectEvent(() => needs.onSignInEnded());
 
   useEffect(() => session.onSignInEnded(() => signInEnded()), [session]);
 
   const tripFailed = (failure: TripFailure): void => {
-    settledSignedIn(session.now()).map(isSignedIn => needs.onTripFailed({...failure, isSignedIn}));
+    settledSignedIn(session.state()).map(isSignedIn => needs.onTripFailed({...failure, isSignedIn}));
   };
 
   const comeBack = useEffectEvent(() => {
@@ -46,8 +46,8 @@ export const PlayerProvider: FC<PlayerProviderProps> = ({needs, children}) => {
   useEffect(() => session.readsAgain(), [session]);
 
   const lichessPlayer = useMemo((): LichessPlayer => ({
-    signedInAs: () => unions.someCaseOf(session.now(), {signedIn: ({who}): string => who.name}),
-    friendsPermission: wanted => friendsPermission.heldIn(session.now(), wanted),
+    signedInAs: () => unions.someCaseOf(session.state(), {signedIn: ({who}): string => who.name}),
+    friendsPermission: wanted => friendsPermission.heldIn(session.state(), wanted),
     onSignedOut: session.onSignedOut,
     whenSignedIn: show => unions.someCaseOf(signInState, {
       signedIn: ({who}): ReactNode => hydrated && show(who)

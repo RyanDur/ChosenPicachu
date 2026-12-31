@@ -32,13 +32,13 @@ export type PlayerAccess = {
 };
 
 type AccessNeeds = {
-  readonly held: Pick<HeldSignIn, 'now' | 'refused' | 'onChange'>;
+  readonly held: Pick<HeldSignIn, 'state' | 'refused' | 'onChange'>;
   readonly locks?: LichessBrowser['navigator']['locks'];
 };
 
 export const playerAccess = ({held, locks}: AccessNeeds): PlayerAccess => {
   const signedIn = (): Maybe<KeptSignIn> =>
-    unions.someCaseOf(held.now(), {signedIn: ({who}): KeptSignIn => who});
+    unions.someCaseOf(held.state(), {signedIn: ({who}): KeptSignIn => who});
 
   const signedInAgain = ({name, token}: KeptSignIn): Maybe<KeptSignIn> =>
     signedIn().mBind(who => maybe(who.name === name && who.token !== token ? who : undefined));

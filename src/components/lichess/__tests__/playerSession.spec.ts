@@ -49,7 +49,7 @@ describe('opening a tab after the sign-in kept for it has run out', () => {
     const time = steppedClock().clock;
     await playersAccess.ranOutSinceLastVisit({browser, now: time.now});
 
-    expect(tabPlayerSession(browser.tab(), time).now()).toEqual({type: 'signedOut'});
+    expect(tabPlayerSession(browser.tab(), time).state()).toEqual({type: 'signedOut'});
   });
 });
 
@@ -71,7 +71,7 @@ describe('saying a line in a game', () => {
     const said = await session.acts.saysInGame(line).value;
 
     expect(said.either(() => 'said', why => why)).toBe('signInEnded');
-    expect(session.now().type).toBe('signedOut');
+    expect(session.state().type).toBe('signedOut');
   });
 });
 
@@ -100,7 +100,7 @@ describe('signing out while a line is on its way', () => {
     const {browser, session, told, isRefused} = await saysLine();
     session.signsOut();
     browser.tab().localStorage.setItem('kept-elsewhere', 'a game');
-    await vi.waitFor(() => expect(session.now()).toEqual({type: 'signedOut'}));
+    await vi.waitFor(() => expect(session.state()).toEqual({type: 'signedOut'}));
 
     expect(await isRefused()).toBe('signInEnded');
 
@@ -110,7 +110,7 @@ describe('signing out while a line is on its way', () => {
   test('should not be told as a sign-in that ended, when the player signed out in another tab', async () => {
     const {browser, session, told, isRefused} = await saysLine();
     tabPlayerSession(browser.tab()).signsOut();
-    await vi.waitFor(() => expect(session.now()).toEqual({type: 'signedOut'}));
+    await vi.waitFor(() => expect(session.state()).toEqual({type: 'signedOut'}));
 
     expect(await isRefused()).toBe('signInEnded');
 
@@ -120,7 +120,7 @@ describe('signing out while a line is on its way', () => {
   test('should not be told as a sign-in that ended, when the line went with a sign-in replaced since', async () => {
     const {browser, session, told, isRefused} = await saysLine();
     playersAccess.keptByAnotherTab({browser}, 'Ryan_D', 'lio_new');
-    await vi.waitFor(() => expect(session.now()).toMatchObject({type: 'signedIn', who: {token: 'lio_new'}}));
+    await vi.waitFor(() => expect(session.state()).toMatchObject({type: 'signedIn', who: {token: 'lio_new'}}));
     session.signsOut();
 
     expect(await isRefused()).toBe('signInEnded');
@@ -160,7 +160,7 @@ describe('a sign-in that runs out while the page is open', () => {
     session.readsAgain();
 
     expect(told).toEqual(['ended']);
-    expect(session.now()).toEqual({type: 'signedOut'});
+    expect(session.state()).toEqual({type: 'signedOut'});
   });
 
   test('should be told in this tab when another tab was first to find it', async () => {
@@ -171,7 +171,7 @@ describe('a sign-in that runs out while the page is open', () => {
 
     another.session.readsAgain();
 
-    await vi.waitFor(() => expect(session.now()).toEqual({type: 'signedOut'}));
+    await vi.waitFor(() => expect(session.state()).toEqual({type: 'signedOut'}));
     expect(told).toEqual(['ended']);
   });
 
@@ -182,7 +182,7 @@ describe('a sign-in that runs out while the page is open', () => {
 
     opensTab().session.signsOut();
 
-    await vi.waitFor(() => expect(session.now()).toEqual({type: 'signedOut'}));
+    await vi.waitFor(() => expect(session.state()).toEqual({type: 'signedOut'}));
     await signInRunsOut();
     session.readsAgain();
     expect(told).toEqual([]);
@@ -193,7 +193,7 @@ describe('a sign-in that runs out while the page is open', () => {
     const {session, told} = timed.opensTab();
     await playersAccess.ranOutSinceLastVisit(timed);
 
-    await vi.waitFor(() => expect(session.now()).toEqual({type: 'signedOut'}));
+    await vi.waitFor(() => expect(session.state()).toEqual({type: 'signedOut'}));
     expect(told).toEqual([]);
   });
 
@@ -205,7 +205,7 @@ describe('a sign-in that runs out while the page is open', () => {
 
     session.readsAgain();
 
-    expect(session.now()).toMatchObject({type: 'signedIn', who: {token: 'lio_new'}});
+    expect(session.state()).toMatchObject({type: 'signedIn', who: {token: 'lio_new'}});
     expect(told).toEqual([]);
   });
 
@@ -219,7 +219,7 @@ describe('a sign-in that runs out while the page is open', () => {
 
     session.readsAgain();
 
-    expect(session.now()).toMatchObject({type: 'signedIn', who: {token: 'lio_new'}});
+    expect(session.state()).toMatchObject({type: 'signedIn', who: {token: 'lio_new'}});
     expect(told).toEqual([]);
   });
 
@@ -258,7 +258,7 @@ describe('a sign-in that runs out while the page is open', () => {
 
     expect(await comesBackFrom(session, signInRunsOut)).toBe('Ryan_D');
 
-    expect(session.now()).toMatchObject({type: 'signedIn', who: {token: 'lio_given'}});
+    expect(session.state()).toMatchObject({type: 'signedIn', who: {token: 'lio_given'}});
     expect(told).toEqual([]);
   });
 
@@ -269,7 +269,7 @@ describe('a sign-in that runs out while the page is open', () => {
 
     expect(await comesBackFrom(session, signInRunsOut)).toBe('refused');
 
-    expect(session.now()).toEqual({type: 'signedOut'});
+    expect(session.state()).toEqual({type: 'signedOut'});
     expect(told).toEqual(['ended']);
   });
 
@@ -432,7 +432,7 @@ describe('challenging a friend', () => {
     const {session, told} = challengesIn(browser);
 
     expect(await told(1)).toEqual([{type: 'notSent', why: 'signInEnded'}]);
-    expect(session.now()).toEqual({type: 'signedOut'});
+    expect(session.state()).toEqual({type: 'signedOut'});
   });
 
   test('should be let go when the player signs out', async () => {
@@ -724,7 +724,7 @@ describe('coming back from Lichess', () => {
     expect(await approves()).toEqual({type: 'signIn', why: 'signedOutMeanwhile'});
 
     await vi.waitFor(() => expect(taken).toEqual(['Bearer lio_given']));
-    expect(session.now()).toEqual({type: 'signedOut'});
+    expect(session.state()).toEqual({type: 'signedOut'});
   });
 
   test('should sign the player in when another tab signed in after they signed out', async () => {
@@ -735,7 +735,7 @@ describe('coming back from Lichess', () => {
 
     expect(await approves()).toBe('Ryan_D');
 
-    expect(session.now()).toMatchObject({type: 'signedIn', who: {token: 'lio_given'}});
+    expect(session.state()).toMatchObject({type: 'signedIn', who: {token: 'lio_given'}});
   });
 
   test('should say the player signed out when another tab did before Lichess was too busy to answer', async () => {
@@ -751,7 +751,7 @@ describe('coming back from Lichess', () => {
 
     playersAccess.keptByAnotherTab({browser}, 'Grace', 'lio_new', both);
 
-    await vi.waitFor(() => expect(friendsPermission.heldIn(session.now(), 'follow:read')).toBe('given'));
+    await vi.waitFor(() => expect(friendsPermission.heldIn(session.state(), 'follow:read')).toBe('given'));
   });
 
   test('should take an answer once', async () => {
