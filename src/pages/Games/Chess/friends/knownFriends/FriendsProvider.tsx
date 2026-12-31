@@ -19,13 +19,14 @@ const searchNames = [...chessPlaces.friendsSearchNames, ...chessPlaces.friendsPa
 export const FriendsProvider: FC<PropsWithChildren> = ({children}) => {
   const {signedInAs, friendsPermission} = usePlayer();
   const {followsPlayer} = useOtherPlayerActs();
-  const {isShown, page: pageAsked, search: written} = useFriendsPlace();
+  const {isShown: isTabShown, page: pageAsked, search: written} = useFriendsPlace();
   const {keep, without} = useDecodedSearchParams(chessPlaces.friendsParams);
   const player = signedInAs().orElse(undefined);
   const [held, dispatch] = useReducer(friendBook.reduce, friendBook.atFirst(player));
   const tells = (change: FriendsChange): void => dispatch(friendBook.told(change, player));
   const known = friendBook.about(held, player);
-  const mayAsk = isShown && friendsPermission('follow:read') === 'given';
+  const mayReadFollows = friendsPermission('follow:read') === 'given';
+  const areFriendsShown = isTabShown && mayReadFollows;
   const location = useLocation();
   const {key: visit} = location;
   const settledAt = useSettledCheck();
@@ -36,14 +37,14 @@ export const FriendsProvider: FC<PropsWithChildren> = ({children}) => {
   const search = typed.trim();
   const page = search === written ? pageAsked : 1;
   const isWritten = search === written;
-  const mayAskForThese = mayAsk && isWritten;
-  const shown = mayAskForThese ? friendPages.opened(friendBook.matching(known, search), page).shown : [];
-  const found = mayAskForThese ? friendBook.notFollowedYet(known, search) : [];
+  const isSearchShown = areFriendsShown && isWritten;
+  const shown = isSearchShown ? friendPages.opened(friendBook.matching(known, search), page).shown : [];
+  const found = isSearchShown ? friendBook.notFollowedYet(known, search) : [];
 
-  useAskForList({known, tells});
-  useSearchLichess({known, tells, mayAsk: mayAskForThese, search: written});
+  useAskForList({known, tells, mayReadFollows, isTabShown});
+  useSearchLichess({known, tells, isSearchShown, search: written});
   useAskForStatuses({known, tells, names: [...shown.map(({name}) => name), ...found]});
-  useAskForRatings({known, tells, mayAsk, found});
+  useAskForRatings({known, tells, areFriendsShown, found});
   useAskForLastGames({known, tells, shown});
 
   const follow = (name: string): void => {
@@ -71,9 +72,9 @@ export const FriendsProvider: FC<PropsWithChildren> = ({children}) => {
   useDelayedWrite(writes, unwritten);
   const clearsSearch = useEffectEvent(writes);
 
-  useEffect(() => mayAsk
+  useEffect(() => areFriendsShown
     ? () => dispatch(friendBook.told(friendsChange.tabClosed(), player))
-    : undefined, [player, mayAsk]);
+    : undefined, [player, areFriendsShown]);
   useEffect(() => {
     if (searchField.timesFollowed > 0) clearsSearch();
   }, [searchField.timesFollowed]);

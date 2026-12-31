@@ -1,10 +1,9 @@
-import {maybe} from '@ryandur/sand';
+import {nothing, some} from '@ryandur/sand';
 import {useHydration} from '@components';
-import {useOtherPlayerActs, usePlayer} from '@components/lichess';
+import {useOtherPlayerActs} from '@components/lichess';
 import type {FriendListFailure} from '@components/lichess/otherPlayers';
 import {useNewGame} from '../../../chessAddress';
 import {friendBook, friendsChange, MissingFriendsReason} from '../friendBook';
-import {useFriendsPlace} from '../useFriendsPlace';
 import type {QuestionNeeds} from './questionNeeds';
 import {useAsking} from './useAsking';
 
@@ -16,16 +15,17 @@ const missingFriendsReasons: Record<FriendListFailure | 'signedOut', MissingFrie
   signedOut: 'silent'
 };
 
-export const useAskForList = ({known, tells}: QuestionNeeds): void => {
-  const {friendsPermission} = usePlayer();
+type ListQuestion = QuestionNeeds & {readonly mayReadFollows: boolean; readonly isTabShown: boolean};
+
+type AskedFrom = 'friendsTab' | 'newGame';
+
+export const useAskForList = ({known, tells, mayReadFollows, isTabShown}: ListQuestion): void => {
   const {listsFriends} = useOtherPlayerActs();
-  const {isShown} = useFriendsPlace();
   const {players} = useNewGame();
   const hydrated = useHydration();
-  const mayAsk = hydrated && friendsPermission('follow:read') === 'given';
-  const fromNewGame = players === '2' ? 'a game to challenge a friend to' : undefined;
-  const askedFrom = isShown ? 'the Friends tab' : fromNewGame;
-  useAsking({question: maybe(mayAsk ? askedFrom : undefined), tells, asks: (hears, leaving) => {
+  const fromNewGame = players === '2' ? some<AskedFrom>('newGame') : nothing();
+  const askedFrom = isTabShown ? some<AskedFrom>('friendsTab') : fromNewGame;
+  useAsking({question: hydrated && mayReadFollows ? askedFrom : nothing(), tells, asks: (hears, leaving) => {
     if (friendBook.listed(known).isWhole) return;
     hears(friendsChange.asked());
     listsFriends(leaving)
