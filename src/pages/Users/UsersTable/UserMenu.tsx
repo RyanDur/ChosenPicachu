@@ -27,7 +27,7 @@ export const UserMenu: FC<{userId: string}> = ({userId}) => {
         <li>
           <button type="button" className="choosable"
             popoverTarget={id} popoverTargetAction="hide"
-            onClick={() => dispatch(usersActions.userRemoved({user}))}>Remove</button>
+            onClick={() => dispatch(usersActions.removed({user}))}>Remove</button>
         </li>
         <li>
           <CarriedLink to={openings.copying(user.id)} leaving={openingNames}

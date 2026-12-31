@@ -66,13 +66,13 @@ const Draft: FC<PropsWithClassName> = ({className}) => {
       event.preventDefault();
 
       if (open.type === 'editing') {
-        usersDispatch(usersActions.userUpdated({...open.user, ...user}));
+        usersDispatch(usersActions.updated({...open.user, ...user}));
         return;
       }
 
       if (addWaits) return;
       dispatch(draftActions.addSent({confirmedAdds}));
-      usersDispatch(usersActions.userAdded({user}));
+      usersDispatch(usersActions.added({user}));
     }}
     onReset={() => reset()}>
     <h2 id="form-title" className="form-title title bold">User Information</h2>

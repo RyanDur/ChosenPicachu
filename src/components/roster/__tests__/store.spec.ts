@@ -27,7 +27,7 @@ describe('the users store', () => {
   it('holds the roster as the backend answers it', () => {
     const store = usersStore();
 
-    store.dispatch(usersActions.usersArrived({users: someUsers}));
+    store.dispatch(usersActions.rosterArrived({users: someUsers}));
 
     expect(store.state.users).toEqual(someUsers);
   });
@@ -41,7 +41,7 @@ describe('the users store', () => {
   it('an add can go once the roster has arrived', () => {
     const store = usersStore();
 
-    store.dispatch(usersActions.usersArrived({users: []}));
+    store.dispatch(usersActions.rosterArrived({users: []}));
 
     expect(usersSelectors.addWaits(store.state)).toBe(false);
   });
@@ -84,7 +84,7 @@ describe('the users store', () => {
     const store = await openedStore();
     standInRoster.holdsAdds();
 
-    store.dispatch(usersActions.userAdded({user: first}));
+    store.dispatch(usersActions.added({user: first}));
 
     expect(usersSelectors.addWaits(store.state)).toBe(true);
   });
@@ -94,10 +94,10 @@ describe('the users store', () => {
     const {id: _late, ...late} = third;
     const adds = standInRoster.hearsAdds();
     const store = usersStore(serverSync(usersApi(server), () => undefined));
-    store.dispatch(usersActions.userAdded({user: early}));
-    store.dispatch(usersActions.usersArrived({users: someUsers}));
+    store.dispatch(usersActions.added({user: early}));
+    store.dispatch(usersActions.rosterArrived({users: someUsers}));
 
-    store.dispatch(usersActions.userAdded({user: late}));
+    store.dispatch(usersActions.added({user: late}));
 
     await vi.waitFor(() => expect(adds()).toHaveLength(1));
     expect(adds()).toMatchObject([{person: {firstName: late.person.firstName}}]);
@@ -106,12 +106,12 @@ describe('the users store', () => {
   it('a row moved to a new seat stays there when the roster arrives again', () => {
     const store = usersStore();
     const ids = someUsers.map(({id}) => id);
-    store.dispatch(usersActions.usersArrived({users: someUsers}));
+    store.dispatch(usersActions.rosterArrived({users: someUsers}));
 
     store.dispatch(arrangements.rowMoved({row: first.id, to: 2, standing: ids}));
-    store.dispatch(usersActions.usersArrived({users: someUsers}));
+    store.dispatch(usersActions.rosterArrived({users: someUsers}));
 
-    expect(usersSelectors.users(dayWritten('2026-12-30'))(store.state).map(({id}) => id)).toEqual([ids[1], ids[2], first.id, ...ids.slice(3)]);
+    expect(usersSelectors.arranged(dayWritten('2026-12-30'))(store.state).map(({id}) => id)).toEqual([ids[1], ids[2], first.id, ...ids.slice(3)]);
   });
 
   it('opening fills the roster with everyone the backend has', async () => {
@@ -129,7 +129,7 @@ describe('the users store', () => {
     const {id: _id, ...newcomer} = someUsers[2];
     const sent = standInRoster.takesAdd([...someUsers, {...newcomer, id: 'newcomer'}]);
 
-    store.dispatch(usersActions.userAdded({user: newcomer}));
+    store.dispatch(usersActions.added({user: newcomer}));
 
     await vi.waitFor(() => expect(usersSelectors.withId('newcomer')(store.state).isNothing).toBe(false));
     expect(sent()).toMatchObject({person: {firstName: newcomer.person.firstName}, homeAddress: newcomer.homeAddress});
@@ -139,8 +139,8 @@ describe('the users store', () => {
     const store = await openedStore();
     const {id: _id, ...newcomer} = third;
     const adds = standInRoster.holdsAdds([...someUsers, {...newcomer, id: 'newcomer'}]);
-    store.dispatch(usersActions.userAdded({user: newcomer}));
-    store.dispatch(usersActions.userAdded({user: newcomer}));
+    store.dispatch(usersActions.added({user: newcomer}));
+    store.dispatch(usersActions.added({user: newcomer}));
 
     adds.answer();
 
@@ -190,7 +190,7 @@ describe('the users store', () => {
     const store = await openedStore();
     standInRoster.takesRemoval(second.id, someUsers.filter(user => user.id !== second.id));
 
-    store.dispatch(usersActions.userRemoved({user: second}));
+    store.dispatch(usersActions.removed({user: second}));
 
     await vi.waitFor(() => expect(usersSelectors.withId(second.id)(store.state).isNothing).toBe(true));
   });
@@ -204,7 +204,7 @@ describe('the users store', () => {
       expect(usersSelectors.withId(first.id)(store.state).map(({friends}) => friends).orNull()).toEqual([second.id]));
     const sent = standInRoster.takesUpdate(first.id, [befriended, ...someUsers.slice(1)]);
 
-    store.dispatch(usersActions.userUpdated({...first, person: {...first.person, firstName: 'Renamed'}}));
+    store.dispatch(usersActions.updated({...first, person: {...first.person, firstName: 'Renamed'}}));
 
     await vi.waitFor(() => expect(sent()).toMatchObject({person: {firstName: 'Renamed'}, friends: [second.id]}));
   });

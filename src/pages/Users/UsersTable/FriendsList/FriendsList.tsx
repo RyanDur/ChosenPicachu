@@ -16,7 +16,7 @@ const toldFor = (user: User, users: readonly User[], report: Maybe<FriendChange>
 
 export const FriendsList: FC<{userId: string}> = ({userId}) => {
   const dispatch = useUsersDispatch();
-  const users = useUsersSelector(usersSelectors.users(usePageTime().today()));
+  const users = useUsersSelector(usersSelectors.arranged(usePageTime().today()));
   const report = useUsersSelector(usersSelectors.friendsReportOf(userId));
 
   return useUser(userId).whenFound(user => {
