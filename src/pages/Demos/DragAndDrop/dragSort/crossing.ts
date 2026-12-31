@@ -29,7 +29,7 @@ const over = (held: Maybe<HeldItem>, order: readonly string[]) =>
 type Crossing = {
   pastQuarter: (neighborComesFirst: boolean, pointer: PointerPlacement) => boolean;
   over: (held: Maybe<HeldItem>, order: readonly string[]) =>
-  (item: string, index: number, onCrossed: CrossingHandler) => (event: DragEvent<HTMLElement>) => void;
+    (item: string, index: number, onCrossed: CrossingHandler) => (event: DragEvent<HTMLElement>) => void;
 };
 
 export const crossing: Crossing = {pastQuarter, over};
