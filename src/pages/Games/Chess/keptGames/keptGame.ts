@@ -79,7 +79,7 @@ const onThisScreen = schema.object({required: played, optional: {...leftOut, typ
 
 const written = schema.oneOf(computerGameSchema, personGameSchema, onThisScreen);
 
-const readFrom = (id: string, text: string): Maybe<KeptGame> =>
+const fromText = (id: string, text: string): Maybe<KeptGame> =>
   jsonText.readBy(written)(text).map((game): KeptGame => ({...game, id}));
 
 type WrittenGame = Omit<LocalGame, 'id'> | Omit<OnlineGame, 'id' | 'type' | 'opponent'> & Opponent;
@@ -92,4 +92,4 @@ const writtenFor = (game: UnkeyedGame): WrittenGame =>
 
 const textOf = ({id, ...game}: KeptGame): string => JSON.stringify(writtenFor(game));
 
-export const keptGame = {readFrom, textOf};
+export const keptGame = {fromText, textOf};
