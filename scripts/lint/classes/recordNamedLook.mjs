@@ -1,6 +1,6 @@
 import {not} from '@ryandur/sand';
+import {texts} from '../syntax/index.mjs';
 import {looks} from './looks.mjs';
-import {texts} from './texts.mjs';
 
 /** @type {(property: any) => boolean} */
 const keepsText = ({type, value}) => type === 'Property' && texts.holds(value);

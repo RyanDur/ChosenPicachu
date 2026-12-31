@@ -1,8 +1,6 @@
 import {empty, has, is, not} from '@ryandur/sand';
+import {joins, typeWrappers, variables} from '../syntax/index.mjs';
 import {heldNames} from './heldNames.mjs';
-import {joins} from './joins.mjs';
-import {typeWrappers} from './typeWrappers.mjs';
-import {variables} from './variables.mjs';
 
 const isName = ({type}) => type === 'Identifier';
 
