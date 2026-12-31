@@ -4,7 +4,6 @@ import {sheetQueries} from './sheetQueries.mjs';
 /** @typedef {{name: string, query: string}} CustomMedia */
 
 const customMediaDefinition = /@custom-media\s+(--[\w-]+)\s+([^;]+);/gi;
-
 const customMediaRead = /\(\s*(--[\w-]+)\s*\)/g;
 
 /**
