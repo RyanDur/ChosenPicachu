@@ -1,7 +1,6 @@
 import {FC} from 'react';
-import {FoldType} from '../../readerSettings';
 import {useControls} from '../../readerSettings/useControls';
-import {carve, Line, lines, Snippet} from '@components/samples';
+import {Snippet} from '@components/samples';
 import {MdnLink} from '@components/MdnLink';
 import {dealtFolds, foldInput} from '../folds';
 import {DetailsComparisonDiagram} from './DetailsComparisonDiagram';
@@ -11,23 +10,15 @@ import {PlatformExhibit} from '../PlatformExhibit';
 import {RememberedFoldLink} from '../partLinks';
 import {customPropertiesDefinitionAddress} from '../partPages';
 import {DemoLink} from '@pages/Demos/DemoLink';
-
-import exclusiveToggleAccordionSource from '../PlatformExhibit/ExclusiveToggleAccordion.tsx?sample';
-import inclusiveToggleAccordionSource from '../PlatformExhibit/InclusiveToggleAccordion.tsx?sample';
-import accordionsCss from '../Accordions.css?sample';
-import surfaceCss from '../../../../styles/surface.css?sample';
-import timingCss from '../../../../styles/timing.css?sample';
+import {platformMotions} from './platformMotions';
+import {platformSamples} from './platformSamples';
 import '../../Passages.css';
 import '../PartDepth.css';
-
-const foldSamples: Record<FoldType, Line[]> = {
-  inclusive: carve.between(inclusiveToggleAccordionSource, '<details className="fold">', '</details>'),
-  exclusive: carve.between(exclusiveToggleAccordionSource, '<details className="fold" name=', '</details>')
-};
 
 export const PlatformPart: FC = () => {
   const {foldType, foldMotion} = useControls();
   const input = foldInput.of(foldType);
+  const {words, rules} = platformMotions[foldMotion];
   return <>
     <PlatformExhibit folds={dealtFolds.platform}/>
     <ol className="passages raised-card padded">
@@ -43,7 +34,7 @@ export const PlatformPart: FC = () => {
         {foldType === 'exclusive' && <> Every details here shares a name, as the HTML-alone accordion’s details do.
           Pressing the open one closes it, so the list needs no Close bar.</>} This build replaces the
           three old ways: the max-height guess, the height measured by script, and the known height.</p>
-        <Snippet label="TS" lines={foldSamples[foldType]}/>
+        <Snippet label="TS" lines={platformSamples.folds[foldType]}/>
         <DetailsComparisonDiagram/>
         <SummaryMergeDiagram/>
       </li>
@@ -66,13 +57,7 @@ export const PlatformPart: FC = () => {
                 className="monospaced">:not(:disabled)</code> still draws its ring, and the rule that also leaves
                 out <code className="monospaced">[aria-disabled="true"]</code> drops the approach color and the
                 glow.</p>
-              <Snippet label="CSS" lines={[
-                ...carve.unit(accordionsCss, '.info-label {\n      display: flex;\n      padding'), lines.blank,
-                ...carve.unit(surfaceCss, '.inverse-filled {'), lines.blank,
-                ...carve.unit(surfaceCss, '.attentive:where(:not(:disabled)) {'), lines.blank,
-                ...carve.unit(surfaceCss, '.attentive:where(:not(:disabled, [aria-disabled="true"])) {'), lines.blank,
-                ...carve.unit(surfaceCss, '.field-outlined {')
-              ]}/>
+              <Snippet label="CSS" lines={platformSamples.bar}/>
             </li>
             <li className="passage">
               <p className="paragraph">Summary also draws its own arrow, called a marker, where the {input} build
@@ -86,7 +71,7 @@ export const PlatformPart: FC = () => {
                 browser adds an open attribute to the details in the page it is showing, as if it were written in the
                 opening tag. <code className="monospaced">[open]</code> is a piece of a CSS rule that picks an element
                 with that attribute, and its rule turns the arrow down.</p>
-              <Snippet label="CSS" lines={carve.unit(accordionsCss, '&[open] > .info-label::after {')}/>
+              <Snippet label="CSS" lines={platformSamples.openArrow}/>
             </li>
             <li className="passage">
               <p className="paragraph">A pseudo-element is a part of an element
@@ -99,26 +84,12 @@ export const PlatformPart: FC = () => {
                 growing, which a transition can move. The row always ends at the text’s own height, so nothing is
                 guessed, measured or fixed. The site’s reset gives every details’ hidden part a height of 0 while it
                 is closed, so this one sets its height back to auto and leaves the closing to the row.
-              {{
-                reveal: ' With reveal, the row moves over 300 milliseconds with ease-in-out, a timing that starts slowly, speeds up and slows to a stop, and the text shows from its top down. Align-items: start, in the sample, keeps the text at the top of its row while the row shrinks. Without it, Safari snaps a closing fold shut instead of sliding it. Content-visibility hides the closed content, and it has no values between on and off. Allow-discrete lets a property like that switch at the end of a close and at the start of an open. That keeps the text visible for the whole slide.',
-                drawer: ' With the drawer, the row moves on the same 300 milliseconds and sets the text at its bottom, so the text’s bottom edge stays on the fold’s edge as it slides down from under the bar. Content-visibility hides the closed content and has no values between on and off; allow-discrete lets it switch at the end of a close and at the start of an open, which keeps the text visible for the whole slide.',
-                static: ' With static, the part a details hides has no transition, so the fold opens at once, in every browser.'
-              }[foldMotion]}{foldMotion !== 'static' && <> The time is
+              {words}{foldMotion !== 'static' && <> The time is
                 a <DemoLink to={customPropertiesDefinitionAddress}>custom property</DemoLink>, a value named once and
                 read back by name: <code className="monospaced">--fold-duration</code> is named in the site’s
                 timing.css, and <code
                 className="monospaced">var()</code> reads it here.</>}</p>
-              <Snippet label="CSS" lines={[
-                ...foldMotion === 'static' ? [] : [...carve.between(timingCss, '--fold-duration:', '--fold-duration:'), lines.blank],
-                ...carve.unit(accordionsCss, '&::details-content {'), lines.blank,
-                ...carve.unit(accordionsCss, '&[open]::details-content {'),
-                ...{
-                  reveal: [lines.blank, ...carve.unit(accordionsCss, ':is(.reveal, .drawer) &::details-content {'), lines.blank, ...carve.unit(accordionsCss, '.reveal &::details-content {')],
-                  drawer: [lines.blank, ...carve.unit(accordionsCss, ':is(.reveal, .drawer) &::details-content {')],
-                  static: []
-                }[foldMotion],
-                ...(foldMotion === 'drawer' ? [lines.blank, ...carve.unit(accordionsCss, '.drawer &::details-content {')] : [])
-              ]}/>
+              <Snippet label="CSS" lines={rules}/>
               <IntrinsicHeightDiagram/>
             </li>
             <li className="passage">
@@ -126,10 +97,7 @@ export const PlatformPart: FC = () => {
                 so the row can shrink to nothing, and its padding sits on a span inside it, where it cannot hold the
                 row open. With the padding on the text itself, every fold jumped open by the padding’s height before
                 it began to slide.</p>
-              <Snippet label="CSS" lines={[
-                ...carve.unit(accordionsCss, '.info {\n      min-block-size: 0;'), lines.blank,
-                ...carve.unit(accordionsCss, '.fold-text {')
-              ]}/>
+              <Snippet label="CSS" lines={platformSamples.textBox}/>
             </li>
             <li className="passage">
               <p className="paragraph">There is no script here either.</p>
