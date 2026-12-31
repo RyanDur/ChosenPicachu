@@ -1,4 +1,5 @@
 import {Maybe, maybe, not, nothing, some} from '@ryandur/sand';
+import {arrays} from '@components';
 import {actions, reducers} from '@components/store';
 import {Line, lines} from '@components/samples';
 import {SentEvents, sentEvents} from './sentEvents';
@@ -57,10 +58,8 @@ const slid = change('slid');
 const untouched = ({slidesMovedItem}: {readonly slidesMovedItem: boolean}): ThreeItems =>
   ({order: letters, sent: sentEvents.none, slideStarts: {}, slidesThisDragStarted: [], slidesMovedItem});
 
-const moved = (order: readonly string[], lifted: string, onto: string): readonly string[] => {
-  const without = order.filter(letter => letter !== lifted);
-  return [...without.slice(0, order.indexOf(onto)), lifted, ...without.slice(order.indexOf(onto))];
-};
+const moved = (order: readonly string[], lifted: string, onto: string): readonly string[] =>
+  arrays.moveToIndex(order.indexOf(onto), lifted, order);
 
 const orderAfter = ({order, sent}: ThreeItems, onto: string, carried: Maybe<string>): readonly string[] =>
   carried.map(name => sentEvents.isItemHeld(sent) && order.includes(name) ? moved(order, name, onto) : order)

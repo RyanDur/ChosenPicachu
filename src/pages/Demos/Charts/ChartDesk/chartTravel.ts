@@ -1,4 +1,5 @@
 import {has, Maybe, not, nothing, some} from '@ryandur/sand';
+import {arrays} from '@components';
 import {reducers} from '@components/store';
 import {ChartTravelChange} from './chartTravelChange';
 
@@ -55,10 +56,9 @@ const inMotion = (travel: ChartTravelState, charts: string): boolean =>
   heldAt(travel, charts).map(() => true).orElse(false) || isLanding(travel, charts);
 
 const arranged = <Item>(items: readonly Item[], travel: ChartTravelState, charts: string): readonly Item[] =>
-  moveOf(travel, charts).or(() => stillLanding(travel, charts)).map(({from, to}) => {
-    const others = items.filter((_, at) => at !== from);
-    return [...others.slice(0, to), items[from], ...others.slice(to)];
-  }).orElse(items);
+  moveOf(travel, charts).or(() => stillLanding(travel, charts))
+    .map(({from, to}): readonly Item[] => arrays.moveToIndex(to, items[from], items))
+    .orElse(items);
 
 const strayed = (pageY: number, startY: number, strayDistance: number, upward: boolean): boolean =>
   upward
