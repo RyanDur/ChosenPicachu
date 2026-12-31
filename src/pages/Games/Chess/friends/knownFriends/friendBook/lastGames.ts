@@ -3,6 +3,8 @@ import {reducers} from '@components/store';
 import type {Friend} from '@components/lichess/otherPlayers';
 import type {FriendsChange, LastGame, StopReason} from './friendsChange';
 
+export type LastGameAnswer = LastGame | {readonly type: 'notKnown'};
+
 export type LastGames = {
   readonly heard: ReadonlyMap<string, LastGame>;
   readonly stopReason: Maybe<StopReason>;

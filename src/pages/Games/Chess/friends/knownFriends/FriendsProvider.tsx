@@ -12,7 +12,7 @@ import {chessPlaces, useNewGame} from '../../chessAddress';
 import {useDelayedWrite} from '../../useDelayedWrite';
 import {friendPages} from './friendPages';
 import {
-  friendBook, friendList, FriendsChange, friendsChange, LastGame, lastGames, MissingFriendsReason, presences
+  friendBook, FriendsChange, friendsChange, LastGame, MissingFriendsReason
 } from './friendBook';
 import {FriendsContext} from './friendsContext';
 import {useFriendsPlace} from './useFriendsPlace';
@@ -45,7 +45,6 @@ export const FriendsProvider: FC<PropsWithChildren> = ({children}) => {
   const [held, dispatch] = useReducer(friendBook.reduce, friendBook.atFirst(player));
   const tells = (change: FriendsChange): void => dispatch(friendBook.told(change, player));
   const known = friendBook.about(held, player);
-  const listed = friendList.of(known.listing);
   const mayRead = friendsPermission('follow:read') === 'given';
   const mayAsk = isShown && mayRead;
   const {players} = useNewGame();
@@ -62,22 +61,22 @@ export const FriendsProvider: FC<PropsWithChildren> = ({children}) => {
   const page = search === written ? pageAsked : 1;
   const isWritten = search === written;
   const mayAskForThese = mayAsk && isWritten;
-  const shown = mayAskForThese ? friendPages.opened(friendList.matching(known.listing, search), page).shown : [];
+  const shown = mayAskForThese ? friendPages.opened(friendBook.friendsMatching(known, search), page).shown : [];
   const found = mayAskForThese ? friendBook.notFollowedYet(known, search) : [];
-  const mayFind = mayAskForThese && known.listing.type === 'listed' && lichessPlayers.canBeSearchedFor(written);
+  const mayFind = mayAskForThese && friendBook.hasList(known) && lichessPlayers.canBeSearchedFor(written);
   const term = mayFind ? written : '';
-  const yetToSee = presences.yetToSee(known.presences, [...shown.map(({name}) => name), ...found]);
+  const yetToSee = friendBook.yetToSee(known, [...shown.map(({name}) => name), ...found]);
   const yetToRate = mayAsk && not(isPhone) ? friendBook.yetToRate(known, found) : [];
   const namesToRate = yetToRate.join();
   const namesToSee = yetToSee.join();
-  const next = isPhone ? '' : lastGames.nextToAskAbout(known.lastGames, shown).orElse('');
+  const next = isPhone ? '' : friendBook.nextWithoutLastGame(known, shown).orElse('');
 
   const heardBefore = (leaving: AbortSignal) => (change: FriendsChange): void => {
     if (not(leaving.aborted)) tells(change);
   };
 
   const asksForList = useEffectEvent((leaving: AbortSignal): void => {
-    if (listed.isWhole) return;
+    if (friendBook.friends(known).isWhole) return;
     const hears = heardBefore(leaving);
     hears(friendsChange.asked());
     listsFriends(leaving)
