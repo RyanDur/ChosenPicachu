@@ -9,7 +9,8 @@ import columnSource from '@components/DragSortableTable/Column.tsx?sample';
 export const HeaderSharePiece: FC = () => <li className="piece muted-rule-above">
   <pre className="snippet listing"><code><InkedLines label="TS" lines={[
     ...carve.unit(looksSource, 'const headerNeeds = '), lines.blank,
-    ...carve.between(columnSource, "style={{'--share'", "style={{'--share'"), lines.blank,
+    ...carve.between(columnSource, 'style={looks.share', 'style={looks.share'), lines.blank,
+    ...carve.unit(looksSource, 'const share = '), lines.blank,
     ...carve.unit(sharesSource, 'const width = ')
   ]}/></code></pre>
   <PieceNote when="Runs each time the header is drawn.">How a share reaches the page. Once a header has a share it
