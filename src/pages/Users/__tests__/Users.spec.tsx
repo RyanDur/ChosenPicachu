@@ -2,9 +2,9 @@ import {Paths} from '@navigation';
 import {TestApp} from '@__test_support/TestApp';
 import {site} from '@pages/__test_support';
 import {appAddress} from '@__test_support/appAddress';
-import {heldClock} from '@__test_support/heldClock';
 import {render, waitFor} from '@testing-library/react';
 import {createSearchParams} from 'react-router';
+import {readerTime} from '@page/pageTime/__test_support';
 import {dayWritten} from '@components/dates/__test_support';
 import {profile} from '@components/roster';
 import {anAddress, aUser, standInRoster, workersContainer} from '@components/roster/__test_support';
@@ -14,15 +14,14 @@ import {usersPage, workersTab} from '../__test_support';
 import {usersTable} from '@pages/Users/UsersTable/__test_support';
 import {openings} from '../openings';
 
+const serverWaitMilliseconds = 10_000;
+
 const waitsOutUnreachableServer = async () => {
-  heldClock.hold();
-  onTestFinished(() => {
-    vi.useRealTimers();
-  });
+  const steppedTime = readerTime.stepped();
   const container = workersContainer();
   standInRoster.lists([aUser()]);
-  render(<TestApp at={Paths.users} page={workersTab.of(container)}/>);
-  await usersPage.waitsOut(10_000);
+  render(<TestApp at={Paths.users} page={workersTab.of(container)} time={steppedTime.time}/>);
+  await steppedTime.passes(serverWaitMilliseconds);
   await usersPage.says('the users server could not be reached');
   return container;
 };
@@ -100,21 +99,19 @@ describe('the users page', () => {
   });
 
   test('a request that could not reach the server leaves no such banner once the server takes control', async () => {
-    heldClock.hold();
-    onTestFinished(() => {
-      vi.useRealTimers();
-    });
+    const steppedTime = readerTime.stepped();
     standInRoster.isUnreachable();
     const later = workersTab.lentLater();
     later.lend(workersContainer({controlled: true}));
-    render(<TestApp at={Paths.users} page={later.tab}/>);
+    render(<TestApp at={Paths.users} page={later.tab} time={steppedTime.time}/>);
     await usersPage.says('the users server could not be reached');
     await site.followRail('Practice');
     const container = workersContainer();
     later.lend(container);
     standInRoster.lists([aUser()]);
     await site.followRail('Users');
-    await usersPage.waitsOut(10_000);
+    await steppedTime.passes(serverWaitMilliseconds);
+    await usersPage.says('the users server could not be reached');
 
     container.takeControl();
     await usersTable.roster();

@@ -1,10 +1,12 @@
 import {render} from '@testing-library/react';
 import {FC} from 'react';
 import {useApproachPopover} from '@components';
-import {heldClock} from '@__test_support/heldClock';
 import {TestApp} from '@__test_support/TestApp';
+import {readerTime} from '@page/pageTime/__test_support';
 import {stillTime} from '@page/pageTime/stillTime';
 import {approachPopover} from '../__test_support/approachPopover';
+
+const mouseRestMilliseconds = 120;
 
 const Explained: FC<{autoFocus?: boolean}> = ({autoFocus}) => {
   const {opener, shown} = useApproachPopover();
@@ -16,11 +18,11 @@ const Explained: FC<{autoFocus?: boolean}> = ({autoFocus}) => {
 
 describe('words shown on approach', () => {
   test('should show once the mouse has rested on their button', async () => {
-    heldClock.hold();
-    render(<TestApp><Explained/></TestApp>);
+    const steppedTime = readerTime.stepped();
+    render(<TestApp time={steppedTime.time}><Explained/></TestApp>);
 
     await approachPopover.mouseRests();
-    await approachPopover.untilItWouldHaveShown();
+    await steppedTime.passes(mouseRestMilliseconds);
 
     expect(approachPopover.words()).toBeVisible();
   });
@@ -34,10 +36,10 @@ describe('words shown on approach', () => {
   });
 
   test('should hide once the mouse leaves their button', async () => {
-    heldClock.hold();
-    render(<TestApp><Explained/></TestApp>);
+    const steppedTime = readerTime.stepped();
+    render(<TestApp time={steppedTime.time}><Explained/></TestApp>);
     await approachPopover.mouseRests();
-    await approachPopover.untilItWouldHaveShown();
+    await steppedTime.passes(mouseRestMilliseconds);
     expect(approachPopover.words()).toBeVisible();
 
     await approachPopover.mouseLeaves();
@@ -60,7 +62,6 @@ describe('words shown on approach', () => {
   });
 
   test('should show again at once when their button, still focused, is pressed after the mouse has left it', async () => {
-    heldClock.hold();
     render(<TestApp><Explained autoFocus/></TestApp>);
     await approachPopover.mouseCrosses();
     expect(approachPopover.words()).not.toBeVisible();
@@ -81,22 +82,22 @@ describe('words shown on approach', () => {
   });
 
   test('should stay hidden when the mouse leaves before it has rested', async () => {
-    heldClock.hold();
-    render(<TestApp><Explained/></TestApp>);
+    const steppedTime = readerTime.stepped();
+    render(<TestApp time={steppedTime.time}><Explained/></TestApp>);
 
     await approachPopover.mouseCrosses();
-    await approachPopover.untilItWouldHaveShown();
+    await steppedTime.passes(mouseRestMilliseconds);
 
     expect(approachPopover.words()).not.toBeVisible();
   });
 
   test('should go quietly when their button goes before they show', async () => {
-    heldClock.hold();
-    const {unmount} = render(<TestApp><Explained/></TestApp>);
+    const steppedTime = readerTime.stepped();
+    const {unmount} = render(<TestApp time={steppedTime.time}><Explained/></TestApp>);
     await approachPopover.mouseRests();
 
     unmount();
-    await approachPopover.untilItWouldHaveShown();
+    await steppedTime.passes(mouseRestMilliseconds);
 
     expect(approachPopover.words()).not.toBeInTheDocument();
   });

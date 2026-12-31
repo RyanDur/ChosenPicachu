@@ -1,5 +1,6 @@
 import {appAddress} from '@__test_support/appAddress';
 import {TestApp} from '@__test_support/TestApp';
+import {readerTime} from '@page/pageTime/__test_support';
 import {allRequests} from '@__test_support/allRequests';
 import {requestLog} from '@__test_support/requestLog';
 import {render, waitFor} from '@testing-library/react';
@@ -12,6 +13,8 @@ import {limits} from '@pages/Gallery/limits';
 import {galleryNav} from '@pages/Gallery/GalleryNav/__test_support';
 import {search} from '@pages/Gallery/settings/Search/__test_support';
 import {HTTPError} from '@transport';
+
+const suggestionPauseMilliseconds = 300;
 
 describe('search', () => {
   test('words typed and never sent stay in the search on Back', async () => {
@@ -277,66 +280,52 @@ describe('search', () => {
     });
   });
 
-  describe('with the clock held', () => {
-    afterEach(() => {
-      vi.useRealTimers();
-    });
+  describe('once the reader pauses in typing', () => {
+    const pausedAfterTyping = async (words: string) => {
+      const steppedTime = readerTime.stepped();
+      render(<TestApp at={`${Paths.artGallery}?gallery-tab=${Museum.AIC}`} time={steppedTime.time}/>);
+      await search.bar.type(words);
+      await steppedTime.passes(suggestionPauseMilliseconds);
+      return steppedTime;
+    };
 
     it('should give suggestions for completion', async () => {
-      const heldSearch = search.held();
-      render(<TestApp at={`${Paths.artGallery}?gallery-tab=${Museum.AIC}`}/>);
+      await pausedAfterTyping(searchWord);
 
-      await heldSearch.type(searchWord);
-      await heldSearch.pauseEnds();
-
-      await waitFor(() => expect(heldSearch.suggestions()).toHaveTextContent(searchWord));
+      await waitFor(() => expect(search.bar.suggestions()).toHaveTextContent(searchWord));
     });
 
     it('a title the museum suggests twice is offered once', async () => {
       allRequests.answerWith(JSON.stringify(museumResponses.aic.suggestionsFor([searchWord, searchWord])));
-      const heldSearch = search.held();
-      render(<TestApp at={`${Paths.artGallery}?gallery-tab=${Museum.AIC}`}/>);
+      await pausedAfterTyping(searchWord);
 
-      await heldSearch.type(searchWord);
-      await heldSearch.pauseEnds();
-
-      await waitFor(() => expect(heldSearch.offered().filter(title => title === searchWord)).toHaveLength(1));
+      await waitFor(() => expect(search.bar.offered().filter(title => title === searchWord)).toHaveLength(1));
     });
 
     it("a museum that refuses the new word clears the old word's suggestions", async () => {
-      const heldSearch = search.held();
-      render(<TestApp at={`${Paths.artGallery}?gallery-tab=${Museum.AIC}`}/>);
-      await heldSearch.type(searchWord);
-      await heldSearch.pauseEnds();
-      await waitFor(() => expect(heldSearch.suggestions()).toHaveTextContent(searchWord));
+      const steppedTime = await pausedAfterTyping(searchWord);
+      await waitFor(() => expect(search.bar.suggestions()).toHaveTextContent(searchWord));
       allRequests.answerWith(HTTPError.SERVER_ERROR, 500);
 
-      await heldSearch.type('X');
-      await heldSearch.pauseEnds();
+      await search.bar.type('X');
+      await steppedTime.passes(suggestionPauseMilliseconds);
 
-      await waitFor(() => expect(heldSearch.suggestions()).toBeEmptyDOMElement());
+      await waitFor(() => expect(search.bar.suggestions()).toBeEmptyDOMElement());
     });
 
     it('a word asks the museum for suggestions once, and not again while it stands', async () => {
       const suggestionsAsked = requestLog.asked(asked => asked.href.includes('suggest_autocomplete_all') ? asked.href : null);
-      const heldSearch = search.held();
-      render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic`}/>);
-      await heldSearch.type(searchWord);
-      await heldSearch.pauseEnds();
-      await waitFor(() => expect(heldSearch.suggestions()).toHaveTextContent(searchWord));
+      const steppedTime = await pausedAfterTyping(searchWord);
+      await waitFor(() => expect(search.bar.suggestions()).toHaveTextContent(searchWord));
 
-      await heldSearch.pauseEnds();
+      await steppedTime.passes(suggestionPauseMilliseconds);
 
       expect(suggestionsAsked).toHaveLength(1);
     });
 
     it('a word asks the museum for five suggestions', async () => {
       const countsAsked = requestLog.asked(({searchParams}) => searchParams.has('query[term][title]') ? searchParams.get('limit') : null);
-      const heldSearch = search.held();
-      render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic`}/>);
-
-      await heldSearch.type(searchWord);
-      await heldSearch.pauseEnds();
+      await pausedAfterTyping(searchWord);
 
       await waitFor(() => expect(countsAsked).toEqual(['5']));
     });
@@ -345,23 +334,19 @@ describe('search', () => {
       const wordsAsked = requestLog.asked(asked => asked.searchParams.get('query[term][title]'));
       const monk = standInMuseums.aic.holdsSuggestions('mon', museumResponses.aic.suggestionsFor(['MONK']));
       const monet = standInMuseums.aic.holdsSuggestions('monet', museumResponses.aic.suggestionsFor(['MONET']));
-      const heldSearch = search.held();
-      render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic`}/>);
-
-      await heldSearch.type('mon');
-      await heldSearch.pauseEnds();
+      const steppedTime = await pausedAfterTyping('mon');
       await waitFor(() => expect(wordsAsked).toContain('mon'));
-      await heldSearch.type('et');
-      await heldSearch.pauseEnds();
+      await search.bar.type('et');
+      await steppedTime.passes(suggestionPauseMilliseconds);
       await waitFor(() => expect(wordsAsked).toContain('monet'));
       monet.arrives();
-      await waitFor(() => expect(heldSearch.suggestions()).toHaveTextContent('MONET'));
+      await waitFor(() => expect(search.bar.suggestions()).toHaveTextContent('MONET'));
       monk.arrives();
 
       expect(await monk.served).toEqual({aborted: true});
       expect(wordsAsked).toEqual(['mon', 'monet']);
-      expect(heldSearch.suggestions()).toHaveTextContent('MONET');
-      expect(heldSearch.suggestions()).not.toHaveTextContent('MONK');
+      expect(search.bar.suggestions()).toHaveTextContent('MONET');
+      expect(search.bar.suggestions()).not.toHaveTextContent('MONK');
     });
   });
 });

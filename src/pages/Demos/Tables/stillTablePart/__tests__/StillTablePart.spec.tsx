@@ -1,6 +1,8 @@
 import {render, waitFor} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
-import {heldClock} from '@__test_support/heldClock';
+import {readerTime} from '@page/pageTime/__test_support';
+import {PageTime} from '@page/pageTime';
+import {stillTime} from '@page/pageTime/stillTime';
 import {appAddress} from '@__test_support/appAddress';
 import {standInTradeHistory} from '@__test_support/standInTradeHistory';
 import {demosAt} from '@pages/Demos/__test_support';
@@ -181,34 +183,29 @@ describe('the numbers', () => {
 });
 
 describe('the frame in Vanilla', () => {
-  const tellsFrameChoices = async () => {
-    render(<TestApp at={demosAt('tables/the-still-table', '?demos-world=vanilla&demos-numbers=set-2')}/>);
+  const tellsFrameChoices = async (time: PageTime) => {
+    render(<TestApp at={demosAt('tables/the-still-table', '?demos-world=vanilla&demos-numbers=set-2')} time={time}/>);
     const frame = await stillFrame.found();
     expect(frame).toBeInTheDocument();
     const heard = stillFrame.choicesHeardBy(frame);
     await waitFor(() => expect(heard).toHaveLength(1));
   };
 
-  const tellsFrameChoicesOnHeldClock = async () => {
-    heldClock.hold();
-    onTestFinished(() => {
-      vi.useRealTimers();
-    });
-    return tellsFrameChoices();
-  };
-
   test('should keep the table it drew in place of the frame until the frame says it has applied the reader’s choices',
     async () => {
-      await tellsFrameChoices();
+      await tellsFrameChoices(stillTime);
 
       expect(stillTable.inPage()).toBeInTheDocument();
     });
 
   test('should show the frame in place of the table it drew a second after it loads, though the frame never says it has applied the reader’s choices',
     async () => {
-      await tellsFrameChoicesOnHeldClock();
+      const steppedTime = readerTime.stepped();
+      await tellsFrameChoices(steppedTime.time);
 
-      await heldClock.moves(1000);
+      await steppedTime.passes(999);
+      expect(stillTable.inPage()).toBeInTheDocument();
+      await steppedTime.passes(1);
 
       await waitFor(() => expect(stillTable.inPage()).not.toBeInTheDocument());
     });
