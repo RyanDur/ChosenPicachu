@@ -10,7 +10,7 @@ const message: schema.Decoder<NumberPressed> = schema.object({
 });
 
 const heard = (posted: unknown): Maybe<Maybe<PressedNumber>> =>
-  maybe(message.decode(posted)).map(({pressed}) => maybe(pressed).mBind(pressedNumber.numberIn));
+  maybe(message.decode(posted)).map(({pressed}) => maybe(pressed).mBind(pressedNumber.namedIn));
 
 const telling = (pressed: Maybe<PressedNumber>): NumberPressed =>
   ({type: 'numberPressed', ...pressed.map(number => ({pressed: pressedNumber.writtenFrom(number)})).orElse({})});
