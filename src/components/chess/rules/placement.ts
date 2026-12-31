@@ -1,6 +1,6 @@
 import {maybe, Maybe, not} from '@ryandur/sand';
 import {Rank, Square, squares} from '../squares';
-import {Kind, pawn, Piece, pieces, Board, Side} from '../pieces';
+import {Board, board, Kind, pawn, Piece, pieces, Side} from '../pieces';
 import {Castle, castles} from './castles';
 import {Move} from '../move';
 
@@ -21,10 +21,8 @@ const starting: Board = new Map([
   ...lineUp('black', 8, at => backRow[at])
 ]);
 
-const pieceOn = (placed: Board, square: Square): Maybe<Piece> => maybe(placed.get(square));
-
 const on = (placed: Board, square: Square): BoardSquare => {
-  const piece = pieceOn(placed, square);
+  const piece = board.pieceOn(placed, square);
   return {
     named: () => `${square}, ${piece.map(pieces.named).orElse('empty')}`,
     whenOccupied: draw => piece.map(draw).orNull()
@@ -36,30 +34,28 @@ const promoted = (piece: Piece, {becomes}: Move): Piece =>
 
 const carried = (placed: Board, move: Move): Board => new Map([
   ...[...placed].filter(([square]) => square !== move.from && square !== move.to),
-  ...pieceOn(placed, move.from)
+  ...board.pieceOn(placed, move.from)
     .map((piece): (readonly [Square, Piece])[] => [[move.to, promoted(piece, move)]])
     .orElse([])
 ]);
 
-const isPawn = (placed: Board, square: Square): boolean =>
-  pieceOn(placed, square).map(({kind}) => kind === 'pawn').orElse(false);
-
 const takenEnPassant = (placed: Board, {from, to}: Move): Maybe<Square> => {
   const {row, column} = squares.distanceBack(from, to);
-  return maybe(isPawn(placed, from) && row !== 0 && not(placed.has(to)) ? to : undefined)
+  return maybe(board.isPawn(placed, from) && row !== 0 && board.isEmpty(placed, to) ? to : undefined)
     .mBind(empty => squares.awayFrom(empty, {row: 0, column}));
 };
 
 const takesEnPassant = (placed: Board, move: Move): boolean =>
   takenEnPassant(placed, move).map(() => true).orElse(false);
 
-const takes = (placed: Board, move: Move): boolean => placed.has(move.to) || takesEnPassant(placed, move);
+const takes = (placed: Board, move: Move): boolean =>
+  not(board.isEmpty(placed, move.to)) || takesEnPassant(placed, move);
 
 const without = (placed: Board, taken: Maybe<Square>): Board =>
   taken.map((gone): Board => new Map([...placed].filter(([square]) => square !== gone))).orElse(placed);
 
 const castleMadeBy = (placed: Board, move: Move): Maybe<Castle> =>
-  pieceOn(placed, move.from).mBind(piece => castles.madeBy(piece, move));
+  board.pieceOn(placed, move.from).mBind(piece => castles.madeBy(piece, move));
 
 const everyPieceMoved = (placed: Board, move: Move): readonly Move[] =>
   [move, ...castleMadeBy(placed, move).map(({rook}): readonly Move[] => [rook]).orElse([])];
@@ -68,5 +64,5 @@ const moved = (placed: Board, move: Move): Board =>
   everyPieceMoved(placed, move).reduce(carried, without(placed, takenEnPassant(placed, move)));
 
 export const placement = {
-  starting, pieceOn, isPawn, on, takenEnPassant, takesEnPassant, takes, castleMadeBy, everyPieceMoved, moved
+  starting, on, takenEnPassant, takesEnPassant, takes, castleMadeBy, everyPieceMoved, moved
 };

@@ -1,7 +1,7 @@
 import {maybe, Maybe} from '@ryandur/sand';
 import {Square} from '../squares';
 import {bishop} from './bishop';
-import {Board} from './board';
+import {Board, board} from './board';
 import {Kind, kinds} from './kinds';
 import {king} from './king';
 import {knight} from './knight';
@@ -32,12 +32,12 @@ const otherSides: Readonly<Record<Side, Side>> = {white: 'black', black: 'white'
 const otherSide = (side: Side): Side => otherSides[side];
 
 const reach = (placed: Board, from: Square): readonly Square[] =>
-  maybe(placed.get(from)).map(({side, kind}) => profiles[kind].reach(placed, from, side)).orElse([]);
+  board.pieceOn(placed, from).map(({side, kind}) => profiles[kind].reach(placed, from, side)).orElse([]);
 
 const ruleOf = (kind: Kind): string => profiles[kind].rule;
 
 const promotes = (placed: Board, from: Square, to: Square): boolean =>
-  maybe(placed.get(from)).map(({side, kind}) => kind === 'pawn' && pawn.promotesOn(side, to)).orElse(false);
+  board.pieceOn(placed, from).map(({side, kind}) => kind === 'pawn' && pawn.promotesOn(side, to)).orElse(false);
 
 export const pieces = {
   nameOf, glyphOf, letterOf, kindLettered, named, sideNamed, otherSide, reach, ruleOf, promotes

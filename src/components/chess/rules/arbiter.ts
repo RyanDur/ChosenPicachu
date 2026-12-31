@@ -1,7 +1,7 @@
 import {failure, Maybe, not, nothing, Result, some, success} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {Square} from '../squares';
-import {Kind, pieces, Side} from '../pieces';
+import {board, Kind, pieces, Side} from '../pieces';
 import {Castle} from './castles';
 import {castlingRights} from './castlingRights';
 import {Move} from '../move';
@@ -34,7 +34,7 @@ const stillOn = ({over}: GameStanding, square: Square): Result<Square, Refusal> 
   over ? failure({type: 'gameOver'}) : success(square);
 
 const refusesOtherSide = ({placed, turn}: Standing, square: Square): Result<Square, Refusal> =>
-  placement.pieceOn(placed, square)
+  board.pieceOn(placed, square)
     .map(({side}): Result<Square, Refusal> =>
       side === turn ? success(square) : failure({type: 'otherSidesPiece', side}))
     .orElse(success(square));
@@ -46,7 +46,7 @@ const reachedFrom = ({placed, moves}: Standing, from: Square): readonly Square[]
   [...pieces.reach(placed, from), ...enPassant.openTo(placed, moves, from).map(square => [square]).orElse([])];
 
 const withinReach = (standing: Standing, move: Move): Result<Move, Refusal> =>
-  placement.pieceOn(standing.placed, move.from)
+  board.pieceOn(standing.placed, move.from)
     .map(({kind}): Result<Move, Refusal> =>
       reachedFrom(standing, move.from).includes(move.to) ? success(move) : failure({type: 'outOfReach', kind}))
     .orElse(success(move));
@@ -54,7 +54,7 @@ const withinReach = (standing: Standing, move: Move): Result<Move, Refusal> =>
 const canCastle = ({placed, moves, turn}: Standing, castle: Castle): boolean => {
   const {king, between, kingStandsOn} = castle;
   return castlingRights.holds(placed, moves, castle)
-    && between.every(square => not(placed.has(square)))
+    && between.every(square => board.isEmpty(placed, square))
     && kingStandsOn.every(to => not(check.isLeftBy(placed, {from: king.from, to}, turn)));
 };
 
@@ -76,8 +76,8 @@ const judge = (standing: GameStanding, move: Move): Result<Move, Refusal> =>
 
 const hasMove = (standing: Standing): boolean => {
   const {placed, turn} = standing;
-  return [...placed].some(([from, {side}]) => side === turn
-    && reachedFrom(standing, from).some(to => not(check.isLeftBy(placed, {from, to}, turn))));
+  return board.piecesOf(placed, turn).some(({square: from}) =>
+    reachedFrom(standing, from).some(to => not(check.isLeftBy(placed, {from, to}, turn))));
 };
 
 const endingOf = (standing: Standing): Maybe<BoardEnding> => {

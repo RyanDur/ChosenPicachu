@@ -1,21 +1,23 @@
 import {empty, not} from '@ryandur/sand';
-import {Kind, pieces, Board, Side} from '../pieces';
+import {Board, board, Kind, pieces, Side} from '../pieces';
 import {squares} from '../squares';
 
 const tooWeakAlone: readonly Kind[] = ['king', 'knight', 'bishop'];
 
 const onOneShade = (placed: Board): boolean =>
-  new Set([...placed].filter(([, {kind}]) => kind === 'bishop').map(([square]) => squares.shadeOf(square))).size === 1;
+  new Set(
+    board.everyPiece(placed).filter(({kind}) => kind === 'bishop').map(({square}) => squares.shadeOf(square))
+  ).size === 1;
 
 const onlyBishopsOnOneShade = (placed: Board): boolean =>
-  [...placed.values()].every(({kind}) => kind === 'king' || kind === 'bishop') && onOneShade(placed);
+  board.everyPiece(placed).every(({kind}) => kind === 'king' || kind === 'bishop') && onOneShade(placed);
 
 const isTooLittle = (placed: Board): boolean =>
-  [...placed.values()].every(({kind}) => tooWeakAlone.includes(kind))
-    && (placed.size <= 3 || onlyBishopsOnOneShade(placed));
+  board.everyPiece(placed).every(({kind}) => tooWeakAlone.includes(kind))
+    && (board.everyPiece(placed).length <= 3 || onlyBishopsOnOneShade(placed));
 
 const kindsBesideKing = (placed: Board, side: Side): readonly Kind[] =>
-  [...placed.values()].filter(piece => piece.side === side && piece.kind !== 'king').map(({kind}) => kind);
+  board.piecesOf(placed, side).filter(({kind}) => kind !== 'king').map(({kind}) => kind);
 
 const isOneKnight = (kinds: readonly Kind[]): boolean => kinds.length === 1 && kinds[0] === 'knight';
 

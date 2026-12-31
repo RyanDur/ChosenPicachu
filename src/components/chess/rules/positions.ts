@@ -1,6 +1,6 @@
 import {maybe, Maybe} from '@ryandur/sand';
 import {Square} from '../squares';
-import {pieces} from '../pieces';
+import {board, pieces} from '../pieces';
 import {Move} from '../move';
 import {castlingRights} from './castlingRights';
 import {check} from './check';
@@ -12,16 +12,17 @@ type PositionHistory = {readonly standing: Standing; readonly positions: readonl
 
 const squareTakenEnPassant = (standing: Standing): Maybe<Square> => {
   const {placed, moves, turn} = standing;
-  return maybe([...placed.keys()].flatMap((from): readonly Square[] => enPassant.openTo(placed, moves, from)
-    .map((to): readonly Square[] => check.isLeftBy(placed, {from, to}, turn) ? [] : [to])
-    .orElse([]))[0]);
+  return maybe(board.everyPiece(placed)
+    .flatMap(({square: from}): readonly Square[] => enPassant.openTo(placed, moves, from)
+      .map((to): readonly Square[] => check.isLeftBy(placed, {from, to}, turn) ? [] : [to])
+      .orElse([]))[0]);
 };
 
 const described = (standing: Standing): string => {
   const {placed, moves, turn} = standing;
   return [
     turn,
-    ...[...placed].map(([square, piece]) => `${square} ${pieces.named(piece)}`).sort(),
+    ...board.everyPiece(placed).map(piece => `${piece.square} ${pieces.named(piece)}`).sort(),
     ...castlingRights.heldBy(placed, moves).map(({side, wing}) => `${side} may castle on the ${wing}’s side`),
     squareTakenEnPassant(standing).orElse('')
   ].join();

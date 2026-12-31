@@ -1,4 +1,5 @@
 import {Move} from '../../move';
+import {board} from '../../pieces';
 import {placement} from '../../rules';
 import {squares} from '../../squares';
 import {boardOf} from '../__test_support/boardOf';
@@ -83,7 +84,7 @@ describe('taking a piece', () => {
   });
 
   test('should leave one piece fewer on the board', () => {
-    expect(boardOf(taken).size).toBe(placement.starting.size - 1);
+    expect(board.everyPiece(boardOf(taken))).toHaveLength(board.everyPiece(placement.starting).length - 1);
   });
 
   test('should let go of the piece that took', () => {

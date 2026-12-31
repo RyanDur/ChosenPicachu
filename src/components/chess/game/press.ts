@@ -1,13 +1,13 @@
 import {maybe, Maybe} from '@ryandur/sand';
-import {pieces, Board, Promoted, Side} from '../pieces';
-import {arbiter, GameStanding, placement} from '../rules';
+import {Board, board, pieces, Promoted, Side} from '../pieces';
+import {arbiter, GameStanding} from '../rules';
 import {Square} from '../squares';
 import {Game, game} from './game';
 import {gameActions, PressOutcome} from './gameActions';
 import {playedMoves} from './playedMoves';
 
 const sideOn = (placed: Board, square: Square): Maybe<Side> =>
-  placement.pieceOn(placed, square).map(piece => piece.side);
+  board.pieceOn(placed, square).map(piece => piece.side);
 
 const sameSide = (placed: Board, one: Square, other: Square): boolean =>
   sideOn(placed, one).and(sideOn(placed, other)).map(([first, second]) => first === second).orElse(false);

@@ -92,7 +92,7 @@ const of = (played: Game, replayPoint?: ReplayPoint): Reading => {
   const winner = ending.mBind(endings.winner);
   const attackedKing = check.kingUnderAttack(placed, turn);
   const isCheck = attackedKing.map(() => true).orElse(false);
-  const board: ShownBoard = {standing, picked: played.picked, attackedKing, movedHere: piecesMovedHere(shown)};
+  const shownBoard: ShownBoard = {standing, picked: played.picked, attackedKing, movedHere: piecesMovedHere(shown)};
   const said = ending.map(endings.said).orElse(spokenGame.turnSaid(turn, isCheck));
   const canClaimDraw = not(over) && positions.timesSeen(played.moves) >= 3;
   const claimSaid = canClaimDraw ? spokenGame.drawClaimSaid : '';
@@ -109,7 +109,7 @@ const of = (played: Game, replayPoint?: ReplayPoint): Reading => {
     heardIn: voice => spokenGame.heard(shown, voice),
     canClaimDraw: () => canClaimDraw,
     claimSaid: () => claimSaid,
-    on: square => squareOn(board, square)
+    on: square => squareOn(shownBoard, square)
   };
 };
 

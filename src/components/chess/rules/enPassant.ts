@@ -1,12 +1,12 @@
 import {maybe, Maybe} from '@ryandur/sand';
 import {Square, squares} from '../squares';
-import {pieces, Board} from '../pieces';
+import {Board, board, pieces} from '../pieces';
 import {Move} from '../move';
 import {placement} from './placement';
 
 const squarePassedOver = (placed: Board, {from, to}: Move): Maybe<Square> => {
   const {column} = squares.distanceBack(from, to);
-  return placement.pieceOn(placed, to)
+  return board.pieceOn(placed, to)
     .mBind(({kind}) => maybe(kind === 'pawn' && Math.abs(column) === 2 ? column / 2 : undefined))
     .mBind(halfway => squares.awayFrom(to, {row: 0, column: halfway}));
 };
@@ -16,7 +16,7 @@ const openTo = (placed: Board, moves: readonly Move[], from: Square): Maybe<Squa
     .mBind(last => squarePassedOver(placed, last)
       .mBind(passedOver => {
         const oneStepBoard = placement.moved(placed, {from: last.to, to: passedOver});
-        const takes = placement.isPawn(placed, from) && pieces.reach(oneStepBoard, from).includes(passedOver);
+        const takes = board.isPawn(placed, from) && pieces.reach(oneStepBoard, from).includes(passedOver);
         return maybe(takes ? passedOver : undefined);
       }));
 

@@ -1,5 +1,6 @@
+import {not} from '@ryandur/sand';
 import {Move} from '../../move';
-import {pieces, Board} from '../../pieces';
+import {board, pieces, Board} from '../../pieces';
 import {arbiter} from '../../rules';
 import {squares} from '../../squares';
 import {formally} from '../__test_support/formally';
@@ -111,7 +112,7 @@ describe('a move the formal wording tells apart from another', () => {
     ]);
     const open = squares.inOrder
       .flatMap(from => squares.inOrder.map((to): Move => ({from, to})))
-      .filter(({from}) => crowded.has(from))
+      .filter(({from}) => not(board.isEmpty(crowded, from)))
       .filter(move => arbiter.offers({placed: crowded, moves: [justPassed], turn: 'white', over: false}, move))
       .flatMap((move): readonly Move[] => pieces.promotes(crowded, move.from, move.to)
         ? (['queen', 'rook', 'bishop', 'knight'] as const).map(becomes => ({...move, becomes}))

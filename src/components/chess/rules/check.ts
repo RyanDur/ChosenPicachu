@@ -1,14 +1,14 @@
 import {maybe, Maybe} from '@ryandur/sand';
 import {Square} from '../squares';
 import {Move} from '../move';
-import {pieces, Board, Side} from '../pieces';
+import {Board, board, pieces, Side} from '../pieces';
 import {placement} from './placement';
 
 const kingOf = (placed: Board, side: Side): Maybe<Square> =>
-  maybe([...placed].find(([, piece]) => piece.kind === 'king' && piece.side === side)).map(([square]) => square);
+  maybe(board.piecesOf(placed, side).find(({kind}) => kind === 'king')).map(({square}) => square);
 
 const isReached = (placed: Board, square: Square): boolean =>
-  [...placed.keys()].some(from => pieces.reach(placed, from).includes(square));
+  board.everyPiece(placed).some(({square: from}) => pieces.reach(placed, from).includes(square));
 
 const kingUnderAttack = (placed: Board, side: Side): Maybe<Square> =>
   kingOf(placed, side).mBind(king => maybe(king, square => isReached(placed, square)));

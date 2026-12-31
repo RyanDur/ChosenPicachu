@@ -2,15 +2,15 @@ import {material} from '../material';
 import {Piece} from '../../pieces';
 import {Square} from '../../squares';
 
-type PlacedPiece = readonly [Square, Piece];
+type BoardEntry = readonly [Square, Piece];
 
-const kings: readonly PlacedPiece[] = [['e1', {side: 'white', kind: 'king'}], ['e8', {side: 'black', kind: 'king'}]];
+const kings: readonly BoardEntry[] = [['e1', {side: 'white', kind: 'king'}], ['e8', {side: 'black', kind: 'king'}]];
 
-const whiteCanGiveCheckmate = (...others: readonly PlacedPiece[]): boolean =>
+const whiteCanGiveCheckmate = (...others: readonly BoardEntry[]): boolean =>
   material.canGiveCheckmate(new Map([...kings, ...others]), 'white');
 
-const whiteKnight: PlacedPiece = ['b1', {side: 'white', kind: 'knight'}];
-const whiteDarkBishop: PlacedPiece = ['c1', {side: 'white', kind: 'bishop'}];
+const whiteKnight: BoardEntry = ['b1', {side: 'white', kind: 'knight'}];
+const whiteDarkBishop: BoardEntry = ['c1', {side: 'white', kind: 'bishop'}];
 
 describe('whether a side has the pieces to give checkmate', () => {
   test('should be no for a lone king, whatever the other side has', () => {
