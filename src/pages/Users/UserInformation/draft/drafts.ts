@@ -30,8 +30,6 @@ type Drafts = {
 
 const unwritten: Address = {streetAddress: '', city: '', state: '', zip: ''};
 
-const followsHome = ({sameAsHome}: Draft, name: AddressName): boolean => name === 'work' && sameAsHome;
-
 const of = ({work, ...user}: NewUser | User): Draft => ({
   user,
   sameAsHome: work === 'home',
@@ -50,6 +48,25 @@ const shown = (open: Opening): Maybe<User> => unions.caseOf(open, {
 
 const edited = (draft: Draft, user: Draft['user']): Draft => ({...draft, user});
 
+type DraftAddress = {
+  readonly followsHome: (draft: Draft) => boolean;
+  readonly shown: (draft: Draft) => Maybe<Address>;
+  readonly edited: (draft: Draft, address: Address) => Draft;
+};
+
+const addresses: Readonly<Record<AddressName, DraftAddress>> = {
+  home: {
+    followsHome: () => false,
+    shown: ({user}): Maybe<Address> => some(user.homeAddress),
+    edited: (draft, homeAddress): Draft => edited(draft, {...draft.user, homeAddress})
+  },
+  work: {
+    followsHome: ({sameAsHome}) => sameAsHome,
+    shown: ({user, sameAsHome, typedWork}): Maybe<Address> => maybe(sameAsHome ? user.homeAddress : typedWork),
+    edited: (draft, typedWork): Draft => ({...draft, typedWork})
+  }
+};
+
 type Person = Draft['user']['person'];
 
 const personEdited = <Field extends keyof Person>(draft: Draft, edit: Pick<Person, Field>): Draft =>
@@ -60,9 +77,7 @@ const reduce = reducers.from<Draft, DraftAction>({
   lastNameEdited: (draft, {lastName}): Draft => personEdited(draft, {lastName}),
   emailEdited: (draft, {email}): Draft => personEdited(draft, {email}),
   dateOfBirthEdited: (draft, {dateOfBirth}): Draft => personEdited(draft, {dateOfBirth}),
-  addressEdited: (draft, {name, address}): Draft => name === 'home'
-    ? edited(draft, {...draft.user, homeAddress: address})
-    : {...draft, typedWork: address},
+  addressEdited: (draft, {name, address}): Draft => addresses[name].edited(draft, address),
   detailsEdited: (draft, {details}): Draft => edited(draft, {...draft.user, details}),
   avatarDrawn: (draft, {avatar}): Draft =>
     ({...draft, user: {...draft.user, avatar}, avatarsDrawn: draft.avatarsDrawn + 1}),
@@ -77,9 +92,8 @@ export const drafts: Drafts = {
   newUser,
   keyOf: open => `${open.type}:${shown(open).map(({id}) => id).orElse('')}`,
   startingFrom: (open, drawsAvatar) => shown(open).either((user): NewUser | User => user, () => newUser(drawsAvatar())),
-  followsHome,
-  addressFor: (draft, name) =>
-    maybe(name === 'home' || followsHome(draft, name) ? draft.user.homeAddress : draft.typedWork).orElse(unwritten),
+  followsHome: (draft, name) => addresses[name].followsHome(draft),
+  addressFor: (draft, name) => addresses[name].shown(draft).orElse(unwritten),
   avatarReport: ({avatarsDrawn}) =>
     avatarsDrawn === 0 ? '' : `${avatarsDrawn} new avatar${avatarsDrawn === 1 ? '' : 's'} drawn.`,
   sentAddConfirmed: ({confirmedAddsAtSending}, confirmedAdds) =>
