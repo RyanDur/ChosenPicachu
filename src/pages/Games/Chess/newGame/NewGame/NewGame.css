@@ -105,8 +105,6 @@
   }
 
   .friend-named {
-    inline-size: 100%;
-    min-inline-size: 0;
     block-size: var(--base-x-5);
     padding-inline: var(--base-x-1_5);
 

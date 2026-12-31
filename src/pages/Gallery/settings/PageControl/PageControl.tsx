@@ -31,7 +31,7 @@ export const PageControl: FC = () => {
   };
 
   return <form onSubmit={onSubmit} className="page-control backdrop">
-    <label className="go-to-label control-label field next-approached bold" htmlFor={goTo}>Page</label>
+    <label className="go-to-label field next-approached bold" htmlFor={goTo}>Page</label>
     <input type="number"
       id={goTo}
       ref={useAddressFieldRef(String(pageShown))}
@@ -39,17 +39,17 @@ export const PageControl: FC = () => {
       min={limits.firstPage}
       max={limits.largestExactPage}
       name="gallery-page"
-      className="go-to control borderless focus-ringed"/>
-    <label className="per-page-label control-label field next-approached bold" htmlFor={perPage}>Per page</label>
+      className="go-to borderless focus-ringed"/>
+    <label className="per-page-label field next-approached bold" htmlFor={perPage}>Per page</label>
     <input type="number"
       ref={useAddressFieldRef(String(size))}
       defaultValue={size}
-      className="per-page control borderless focus-ringed"
+      className="per-page borderless focus-ringed"
       min={limits.fewestPerPage}
       max={limits.mostPerPage}
       id={perPage}
       name="gallery-size"/>
-    <button type="submit" className="submit-page control borderless field bold square-cornered attentive">Go
+    <button type="submit" className="submit-page borderless field bold square-cornered attentive">Go
     </button>
   </form>;
 };
