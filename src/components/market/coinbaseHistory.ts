@@ -28,11 +28,11 @@ const toCandle = ([openedAt, low, high, open, close, volume]: HistoryRow): Candl
 
 const toCandles = (rows: readonly HistoryRow[]): readonly Candle[] => rows.map(toCandle).reverse();
 
-const periodQuery = (period: Period, now: Date): string => {
-  const start = new Date(now.getTime() - periods.lengthMilliseconds[period]);
+const periodQuery = (period: Period, now: number): string => {
+  const start = new Date(now - periods.lengthMilliseconds[period]);
   return `granularity=${periods.bucketSeconds[period]}` +
     `&start=${encodeURIComponent(start.toISOString())}` +
-    `&end=${encodeURIComponent(now.toISOString())}`;
+    `&end=${encodeURIComponent(new Date(now).toISOString())}`;
 };
 
 const periodCandles = (
@@ -47,7 +47,7 @@ const periodCandles = (
 type CoinbaseHistory = {
   rowsDecoder: typeof HistoryRowsDecoder;
   toCandles: (rows: readonly HistoryRow[]) => readonly Candle[];
-  periodQuery: (period: Period, now: Date) => string;
+  periodQuery: (period: Period, now: number) => string;
   periodCandles: (base: string, product: string, query: string) => Result.Async<readonly Candle[], HTTPError>;
 };
 
