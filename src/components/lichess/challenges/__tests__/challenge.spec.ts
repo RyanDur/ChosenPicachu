@@ -294,19 +294,21 @@ describe('a refused challenge to a name that is not on the list of friends', () 
     expect(await challengesUnlisted().told(1)).toEqual([{type: 'notSent', why: 'busy'}]);
   });
 
-  const refusesOnceAsked = () => {
+  const heldChallenge = () => {
     const answers: (() => void)[] = [];
     server.use(http.post(`${lichess}/api/challenge/:name`, () => new Promise<Response>(resolve => {
       answers.push(() => resolve(HttpResponse.json({error: 'no'}, {status: 400})));
     })));
-    return async (): Promise<void> => {
-      await vi.waitFor(() => expect(answers).toHaveLength(1));
+    const asked = (): Promise<void> => vi.waitFor(() => expect(answers).toHaveLength(1));
+    const refuses = async (): Promise<void> => {
+      await asked();
       answers[0]();
     };
+    return {asked, refuses};
   };
 
   test('should not be heard from Lichess when the player has not been looked up in ten seconds', async () => {
-    const refuses = refusesOnceAsked();
+    const {refuses} = heldChallenge();
     const silence = silentLichess.at(`${lichess}/api/user/:name`);
     const {told} = challengesUnlisted(silence.request);
 
@@ -317,9 +319,10 @@ describe('a refused challenge to a name that is not on the list of friends', () 
   });
 
   test('should give the look-up ten seconds of its own when Lichess was slow to refuse the challenge', async () => {
-    const refuses = refusesOnceAsked();
+    const {asked, refuses} = heldChallenge();
     const silence = silentLichess.at(`${lichess}/api/user/:name`);
     challengesUnlisted(silence.request);
+    await asked();
     await silence.passes(8 * millisecondsInSecond);
 
     await refuses();
