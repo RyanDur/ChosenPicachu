@@ -1,5 +1,6 @@
 .the-question-that-holds-the-page {
-    display: grid;
+    display: flex;
+    flex-direction: column;
     row-gap: var(--base-x-2);
 
     .little-page {
@@ -7,7 +8,8 @@
     }
 
     .question[open] {
-        display: grid;
+        display: flex;
+        flex-direction: column;
         gap: var(--base);
         padding: var(--base-x-1_25) var(--base-x-1_75);
 

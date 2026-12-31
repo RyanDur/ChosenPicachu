@@ -34,7 +34,8 @@
   }
 
   .story-moments {
-    display: grid;
+    display: flex;
+    flex-direction: column;
     row-gap: var(--base-x-1_5);
   }
 

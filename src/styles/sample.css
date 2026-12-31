@@ -18,12 +18,14 @@
 .sample {
   margin: 0;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--base);
 
   .sources {
-    display: grid;
+    display: flex;
+    flex-direction: column;
     row-gap: var(--base);
-    justify-items: start;
+    align-items: start;
     overflow-wrap: anywhere;
   }
 }

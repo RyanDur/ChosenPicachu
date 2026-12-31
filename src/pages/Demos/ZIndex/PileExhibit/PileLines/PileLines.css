@@ -1,8 +1,9 @@
 .pile-lines {
-    display: grid;
+    display: flex;
+    flex-direction: column;
 
     .lang {
-        justify-self: end;
+        align-self: end;
     }
 
     .lines {

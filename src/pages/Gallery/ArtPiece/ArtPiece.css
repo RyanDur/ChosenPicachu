@@ -1,8 +1,8 @@
 .art-work {
   position: relative;
-  display: grid;
-  align-content: start;
-  justify-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   padding: var(--base-x-5);
   height: 100%;
   width: 100%;

@@ -10,8 +10,8 @@
 
 .practice-opening,
 .practice-trade {
-  display: grid;
-  align-content: start;
+  display: flex;
+  flex-direction: column;
   gap: var(--base-x-1_5);
 }
 
