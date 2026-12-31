@@ -1,14 +1,10 @@
-import {readFileSync, readdirSync} from 'node:fs';
 import {join} from 'node:path';
 import {maybe, not} from '@ryandur/sand';
+import {diskFiles} from '../diskFiles.mjs';
 
-/**
- * @param {string} directory
- * @return {string[]}
- */
-const filesIn = directory => readdirSync(directory, {withFileTypes: true}).flatMap(entry =>
-  entry.isDirectory() ? filesIn(join(directory, entry.name))
-    : /\.tsx?$/.test(entry.name) && not(entry.name.endsWith('.d.ts')) ? [join(directory, entry.name)] : []);
+/** @param {string[]} folders */
+const filesIn = folders => folders.flatMap(folder => diskFiles.namesIn(folder)
+  .filter(name => /\.tsx?$/.test(name) && not(name.endsWith('.d.ts'))).map(name => join(folder, name)));
 
 /** @param {string} names */
 const namesIn = names => names.split(',')
@@ -21,7 +17,7 @@ const imports = /(?:\b(?:import|export)\s+(?:[^'"`;]*?\sfrom\s+)?|\bimport\()'([
  * @param {string} file
  * @return {{names: string[], specifier: string}[]} the names are those in braces
  */
-const readBy = file => [...readFileSync(file, 'utf8').matchAll(imports)].map(([statement, specifier]) =>
+const readBy = file => [...diskFiles.textOf(file).matchAll(imports)].map(([statement, specifier]) =>
   ({names: maybe(statement.match(/\{([^}]*)}/)).map(([, names]) => namesIn(names)).orElse([]), specifier}));
 
 export const siteImports = {filesIn, readBy};

@@ -1,6 +1,6 @@
 import {maybe, not} from '@ryandur/sand';
 import {dirname, join} from 'node:path';
-import {sheetFiles} from './sheetFiles.mjs';
+import {diskFiles} from '../diskFiles.mjs';
 
 /**
  * @param {string} src
@@ -8,9 +8,9 @@ import {sheetFiles} from './sheetFiles.mjs';
  */
 export const nearbyClassesOver = (src, sheetClasses) => {
   /** @param {string} directory */
-  const framedSheetsIn = directory => sheetFiles.namesIn(directory)
+  const framedSheetsIn = directory => diskFiles.namesIn(directory)
     .filter(name => /\.tsx?$/.test(name))
-    .map(name => sheetFiles.textOf(join(directory, name)))
+    .map(name => diskFiles.textOf(join(directory, name)))
     .flatMap(text => [...text.matchAll(/import\s+\w+\s+from\s+'([^']+\.css)\?frame'/g)].map(([, specifier]) =>
       specifier.startsWith('@components/')
         ? join(src, 'components', specifier.slice('@components/'.length))

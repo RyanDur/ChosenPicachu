@@ -1,8 +1,10 @@
 import {dirname, join} from 'node:path';
 import {has, not} from '@ryandur/sand';
-import {wantedExports} from './wantedExports.mjs';
+import {wantedExportsOver} from './wantedExportsOver.mjs';
 import {fileRule} from './fileRule.mjs';
 import {sitePaths} from './sitePaths.mjs';
+
+const wantedExports = wantedExportsOver([sitePaths.src, join(sitePaths.root, 'backend')]);
 
 /** @param {any} statement */
 const exportsSomething = statement =>
