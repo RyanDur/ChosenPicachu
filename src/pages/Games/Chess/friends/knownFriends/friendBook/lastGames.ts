@@ -12,6 +12,11 @@ export type LastGames = {
 
 const atFirst: LastGames = {heard: new Map(), stopReason: nothing()};
 
+const of = ({heard, stopReason}: LastGames, name: string): Maybe<LastGameAnswer> =>
+  maybe<LastGameAnswer>(heard.get(name)).or(() => stopReason.map((): LastGameAnswer => ({type: 'notKnown'})));
+
+const missingReason = ({stopReason}: LastGames): Maybe<StopReason> => stopReason;
+
 const nextToAskAbout = ({heard, stopReason}: LastGames, shown: readonly Friend[]): Maybe<string> =>
   stopReason.either(
     () => nothing(),
@@ -25,4 +30,4 @@ const reduce = reducers.fromSome<LastGames, FriendsChange>({
   stoppedAsking: (lastGames, {why}): LastGames => ({...lastGames, stopReason: some(why)})
 });
 
-export const lastGames = {atFirst, reduce, nextToAskAbout};
+export const lastGames = {atFirst, reduce, of, missingReason, nextToAskAbout};

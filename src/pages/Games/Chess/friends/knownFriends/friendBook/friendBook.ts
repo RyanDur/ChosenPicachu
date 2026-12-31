@@ -89,15 +89,15 @@ const matching = ({listing}: FriendBook, search: string): FriendList => friendLi
 
 const named = ({listing}: FriendBook, name: string): Maybe<Friend> => friendList.named(listing, name);
 
-const statusOf = ({presences: {seen, failure}}: FriendBook, name: string): Maybe<FriendStatus> =>
-  maybe(seen.get(name)).or(() => failure.map((): FriendStatus => 'notKnown'));
+const statusOf = (known: FriendBook, name: string): Maybe<FriendStatus> => presences.of(known.presences, name);
 
-const lastGameWith = ({lastGames: {heard, stopReason}}: FriendBook, name: string): Maybe<LastGameAnswer> =>
-  maybe<LastGameAnswer>(heard.get(name)).or(() => stopReason.map((): LastGameAnswer => ({type: 'notKnown'})));
+const lastGameWith = (known: FriendBook, name: string): Maybe<LastGameAnswer> => lastGames.of(known.lastGames, name);
 
 const missingAnswers = (known: FriendBook, questionsShown: readonly FriendsQuestion[]): Maybe<MissingAnswers> => {
   const reasons: Record<FriendsQuestion, Maybe<MissingAnswers['why']>> = {
-    presence: known.presences.failure, ratings: known.ratings.failure, lastPlayed: known.lastGames.stopReason
+    presence: presences.missingReason(known.presences),
+    ratings: ratings.missingReason(known.ratings),
+    lastPlayed: lastGames.missingReason(known.lastGames)
   };
   const questions = questionsShown.filter(question => not(reasons[question].isNothing));
   return maybe([...known.unanswered].reverse().find(question => questions.includes(question)))
