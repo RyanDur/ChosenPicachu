@@ -1,6 +1,6 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
-import {stillTime} from '@page/pageTime/stillTime';
+import {stoppedTime} from '@page/pageTime/stoppedTime';
 import {appAddress} from '@__test_support/appAddress';
 import {chartPageAt, demosPage} from '@pages/Demos/__test_support';
 import {listings} from '@pages/Demos/tutorial/__test_support';
@@ -11,7 +11,7 @@ const writtenAlone = chartPageAt('open-a-socket', '?demos-checks=typescript-alon
 
 describe('the three checks, written with TypeScript alone', () => {
   test('choosing them is kept in the address', async () => {
-    render(<TestApp at={socketPage} time={stillTime}/>);
+    render(<TestApp at={socketPage} time={stoppedTime}/>);
 
     await tradeSocketPart.chooseChecks('with TypeScript alone');
 
@@ -19,13 +19,13 @@ describe('the three checks, written with TypeScript alone', () => {
   });
 
   test('chosen in the address, are shown chosen', async () => {
-    render(<TestApp at={writtenAlone} time={stillTime}/>);
+    render(<TestApp at={writtenAlone} time={stoppedTime}/>);
 
     expect(await tradeSocketPart.checks('with TypeScript alone')).toBeChecked();
   });
 
   test('list a message wrong on purpose as dropped, with the check it failed', async () => {
-    render(<TestApp at={writtenAlone} time={stillTime}/>);
+    render(<TestApp at={writtenAlone} time={stoppedTime}/>);
 
     await tradeSocketPart.bringNextMessage();
 
@@ -33,7 +33,7 @@ describe('the three checks, written with TypeScript alone', () => {
   });
 
   test('count what was kept and what was dropped', async () => {
-    render(<TestApp at={writtenAlone} time={stillTime}/>);
+    render(<TestApp at={writtenAlone} time={stoppedTime}/>);
 
     await tradeSocketPart.bringNextMessage(2);
 
@@ -41,14 +41,14 @@ describe('the three checks, written with TypeScript alone', () => {
   });
 
   test('trace a good message through every check', async () => {
-    render(<TestApp at={writtenAlone} time={stillTime}/>);
+    render(<TestApp at={writtenAlone} time={stoppedTime}/>);
 
     expect(await tradeSocketPart.trace()).toHaveTextContent(
       /^the newest message: parsed as JSON → has a match’s fields → its numbers are real → a trade$/);
   });
 
   test('trace a message that is not a match to the check it failed', async () => {
-    render(<TestApp at={writtenAlone} time={stillTime}/>);
+    render(<TestApp at={writtenAlone} time={stoppedTime}/>);
 
     await tradeSocketPart.bringNextMessage(6);
 
@@ -56,7 +56,7 @@ describe('the three checks, written with TypeScript alone', () => {
   });
 
   test('list their own script, the two tracks and the switch between them before Open', async () => {
-    render(<TestApp at={writtenAlone} time={stillTime}/>);
+    render(<TestApp at={writtenAlone} time={stoppedTime}/>);
     await tradeSocketPart.place();
 
     expect(listings.steps(listings.headed(demosPage.part('Open a socket'), 'Script · the steps, in order'))
@@ -75,7 +75,7 @@ describe('the three checks, written with TypeScript alone', () => {
   });
 
   test('name their own working code', async () => {
-    render(<TestApp at={writtenAlone} time={stillTime}/>);
+    render(<TestApp at={writtenAlone} time={stoppedTime}/>);
 
     expect(await tradeSocketPart.workingCode()).toEqual([
       ['components/market/coinbase.ts',
@@ -96,7 +96,7 @@ describe('the three checks, written with TypeScript alone', () => {
   });
 
   test('mark their own row in the table that compares the two ways', async () => {
-    render(<TestApp at={writtenAlone} time={stillTime}/>);
+    render(<TestApp at={writtenAlone} time={stoppedTime}/>);
 
     expect(await tradeSocketPart.wayRow('With TypeScript alone')).toHaveAttribute('aria-current', 'true');
     expect(await tradeSocketPart.wayRow('With Maybe')).not.toHaveAttribute('aria-current');

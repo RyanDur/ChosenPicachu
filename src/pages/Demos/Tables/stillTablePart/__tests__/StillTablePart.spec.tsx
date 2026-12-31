@@ -2,7 +2,7 @@ import {render, waitFor} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {readerTime} from '@page/pageTime/__test_support';
 import {PageTime} from '@page/pageTime';
-import {stillTime} from '@page/pageTime/stillTime';
+import {stoppedTime} from '@page/pageTime/stoppedTime';
 import {appAddress} from '@__test_support/appAddress';
 import {standInTradeHistory} from '@__test_support/standInTradeHistory';
 import {demosAt} from '@pages/Demos/__test_support';
@@ -193,7 +193,7 @@ describe('the frame in Vanilla', () => {
 
   test('should keep the table it drew in place of the frame until the frame says it has applied the reader’s choices',
     async () => {
-      await tellsFrameChoices(stillTime);
+      await tellsFrameChoices(stoppedTime);
 
       expect(stillTable.inPage()).toBeInTheDocument();
     });
