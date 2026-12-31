@@ -5,9 +5,9 @@ import {Side} from '@components/chess/pieces';
 import {useGameReading} from '../../../game/gameReading';
 import {useHasClockStarted, useOpenGame, useTimeLeft} from '../../../game/openGame';
 
-export type Standing = 'waiting' | 'running' | 'low' | 'out';
+export type ClockStanding = 'waiting' | 'running' | 'low' | 'out';
 
-type ShownClock = {readonly said: string; readonly standing: Standing};
+type ShownClock = {readonly said: string; readonly standing: ClockStanding};
 
 type SideClockRead = {readonly whenTimed: (show: (clock: ShownClock) => ReactNode) => ReactNode};
 
@@ -20,7 +20,7 @@ export const useSideClock = (side: Side): SideClockRead => {
   const reading = useGameReading();
   const isLeftWithin = (milliseconds: number): boolean =>
     left.map(times => times[side] <= milliseconds).orElse(false);
-  const standing = (): Standing => {
+  const standing = (): ClockStanding => {
     if (reading.hasEnded()) return isLeftWithin(0) ? 'out' : 'waiting';
     if (not(reading.isToMove(side) && hasClockStarted)) return 'waiting';
     return isLeftWithin(lowInMilliseconds) ? 'low' : 'running';
