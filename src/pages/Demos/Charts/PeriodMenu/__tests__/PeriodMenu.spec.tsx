@@ -4,12 +4,11 @@ import {render, waitFor} from '@testing-library/react';
 import {http, HttpResponse} from 'msw';
 import {server} from '@__test_support/server';
 import {standInAddresses} from '@__test_support/standInAddresses';
-import {zonedTime} from '@components/dates/zonedTime';
 import {readerTime} from '@page/pageTime/__test_support';
 import {chartDesk} from '../../ChartDesk/__test_support/chartDesk';
 import {Period, periods} from '@components/market/candles';
 
-const HOUR_ALIGNED = 1699995600;
+const HOUR_ALIGNED = Date.parse('2023-11-14T21:00:00Z') / 1000;
 
 const pricesOldestFirst = [
   [49970, 49995, 49985, 49990, 1.0],
@@ -131,7 +130,7 @@ describe('the chart periods', () => {
     expect(await chartDesk.findOnChart('Candles', '5 candles · 1m each')).toBeVisible();
     expect(chartDesk.onChart('Candles', '$50,010')).toBeVisible();
     expect(chartDesk.onChart('Candles', '$49,970')).toBeVisible();
-    expect(chartDesk.ticksOn('Candles')).toEqual([zonedTime.hourAndMinute(HOUR_ALIGNED * 1000, 'UTC')]);
+    expect(chartDesk.ticksOn('Candles')).toEqual(['21:00']);
   });
 
   test('choosing the day draws the price line from history closes', async () => {

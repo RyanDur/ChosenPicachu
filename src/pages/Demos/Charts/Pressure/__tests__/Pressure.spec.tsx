@@ -2,7 +2,6 @@ import {render, waitFor} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {standInFeed, feedFrames} from '@components/market/__test_support';
 import {LiveMarket} from '@pages/Demos/LiveMarket';
-import {zonedTime} from '@components/dates/zonedTime';
 import {pressureShapes} from '@pages/Demos/Charts/Pressure/pressureShapes';
 import {Pressure} from '@pages/Demos/Charts/Pressure';
 import {money} from '@components/market';
@@ -87,7 +86,7 @@ describe('pressure', () => {
   });
 
   test('the hour chart marks the time every ten minutes', async () => {
-    const tenMinuteMark = 1700000400000;
+    const tenMinuteMark = Date.parse('2023-11-14T22:20:00Z');
     const minute = 60000;
     const feed = await standInFeed.listens();
     render(<TestApp at="/" feed={feed}><LiveMarket><Pressure/></LiveMarket></TestApp>);
@@ -96,7 +95,7 @@ describe('pressure', () => {
     standInFeed.broadcast(feed, Array.from({length: 21}, (_, step) => feedFrames.trade(65001 + step, tenMinuteMark + step * minute, '1', 'bought')));
 
     await waitFor(() => expect(chartDesk.ticksOn('Pressure'))
-      .toEqual([0, 10, 20].map(minutes => zonedTime.hourAndMinute(tenMinuteMark + minutes * minute, 'UTC'))));
+      .toEqual(['22:20', '22:30', '22:40']));
   });
 
   test('the pressure chart leaves behind the minutes from before a gap in the trades', async () => {
