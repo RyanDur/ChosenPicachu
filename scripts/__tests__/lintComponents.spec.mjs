@@ -56,6 +56,11 @@ tester.run('rendered-as-jsx', components.rules['rendered-as-jsx'], {
       errors: [{messageId: 'called', data: {name: 'row'}}, {messageId: 'called', data: {name: 'cell'}}, {messageId: 'called', data: {name: 'note'}}]
     },
     {
+      name: 'should see through useCallback taken from React',
+      code: 'const row = React.useCallback(r => <tr/>, []);\nrows.map(row);',
+      errors: [{messageId: 'called', data: {name: 'row'}}]
+    },
+    {
       name: 'should tell a component called as a function to render it',
       code: 'const TabHeader = ({topic}) => <h1>{topic}</h1>;\nconst page = TabHeader({topic});',
       errors: [{message: 'render TabHeader as JSX, <Name …/>, and name it in PascalCase if it isn\'t'}]

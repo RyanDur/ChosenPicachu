@@ -1,16 +1,13 @@
-import {is} from '@ryandur/sand';
-
-/** @type {(node: any) => any} */
-const firstOf = ({children}) => children.find(({type, value}) => type !== 'JSXText' || value.trim() !== '');
+import {maybe} from '@ryandur/sand';
+import {children} from '../syntax/index.mjs';
 
 /**
  * @param {any} node
  * @param {string} name
- * @returns {boolean} whether the first thing in it, past any space, is that element
+ * @returns {boolean} whether the first thing it draws is that element
  */
-const isFirst = (node, name) => {
-  const first = firstOf(node);
-  return is(first) && first.type === 'JSXElement' && first.openingElement.name.name === name;
-};
+const isFirst = (node, name) => maybe(children.seenIn(node)[0])
+  .map(first => first.type === 'JSXElement' && first.openingElement.name.name === name)
+  .orElse(false);
 
 export const openingParts = {isFirst};

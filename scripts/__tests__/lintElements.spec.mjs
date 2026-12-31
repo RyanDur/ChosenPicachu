@@ -39,7 +39,8 @@ tester.run('step-opens-with-its-heading', elements.rules['step-opens-with-its-he
 
 tester.run('fieldset-opens-with-its-legend', elements.rules['fieldset-opens-with-its-legend'], {
   valid: [
-    {name: 'should accept a fieldset whose first part is its legend', code: 'export const f = <fieldset>\n  <legend>Size</legend>\n  <input/>\n</fieldset>;'}
+    {name: 'should accept a fieldset whose first part is its legend', code: 'export const f = <fieldset>\n  <legend>Size</legend>\n  <input/>\n</fieldset>;'},
+    {name: 'should accept a legend that a comment comes before', code: 'export const f = <fieldset>\n  {/* the sizes the maker cuts */}\n  <legend>Size</legend>\n</fieldset>;'}
   ],
   invalid: [
     {name: 'should refuse a fieldset with no legend', code: 'export const f = <fieldset><input/></fieldset>;', errors: [{messageId: 'unnamed'}]},

@@ -26,6 +26,7 @@ tester.run('class-defined', classes.rules['class-defined'], {
     {name: 'should not read an of call on another module as classes', code: "const p = <p className={other.of('no-such-word')}/>;", filename: fancyField},
     {name: 'should not read another member of classes as its list', code: "const p = <p className={classes.joined('no-such-word')}/>;", filename: fancyField},
     {name: 'should not read a computed member of classes as its list', code: "const p = <p className={classes[of]('no-such-word')}/>;", filename: fancyField},
+    {name: 'should leave alone a class list read as text', code: 'cell.classList.toString();', filename: fancyField},
     {name: 'should accept a class a classList call adds', code: "cell.classList.add('muted-ink');", filename: fancyField},
     {name: 'should accept a class an html class attribute wears', code: "__htmlClass('fancy muted-ink');", filename: fancyField},
     {name: 'should accept a class a sheet in a folder above reads', code: '<header className="chart-header"/>', filename: candle},
@@ -42,6 +43,7 @@ tester.run('class-defined', classes.rules['class-defined'], {
     {name: 'should read both sides of a ternary', code: "const p = <p className={on ? 'no-such-word' : 'nor-this'}/>;", filename: fancyField, errors: [unread('no-such-word'), unread('nor-this')]},
     {name: 'should read the right side of &&', code: "const p = <p className={classes.of('muted-ink', on && 'no-such-word')}/>;", filename: fancyField, errors: [unread('no-such-word')]},
     {name: 'should read the classes a className function returns', code: "const p = <NavLink className={() => 'no-such-word'}/>;", filename: fancyField, errors: [unread('no-such-word')]},
+    {name: 'should read the class a classList call puts in the place of another', code: "cell.classList.replace('muted-ink', 'no-such-word');", filename: fancyField, errors: [unread('no-such-word')]},
     {name: 'should read what a classList call adds', code: "cell.classList.toggle('no-such-word', on);", filename: fancyField, errors: [unread('no-such-word')]},
     {name: 'should read what an html class attribute wears', code: "__htmlClass('muted-ink no-such-word');", filename: fancyField, errors: [unread('no-such-word')]},
     {name: 'should read what a look constant holds', code: "const cardLook = 'muted-ink no-such-word';", filename: fancyField, errors: [unread('no-such-word')]},
@@ -94,6 +96,10 @@ describe('the class rules over html', () => {
 
   test('should accept a class list a sheet reads, own class first', async () => {
     expect(await linted('<span class="fancy muted-ink"></span>')).toEqual([]);
+  });
+
+  test('should leave alone a data attribute whose name ends in class', async () => {
+    expect(await linted('<span data-class="no-sheet-reads-this"></span>')).toEqual([]);
   });
 });
 

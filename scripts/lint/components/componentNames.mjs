@@ -14,7 +14,7 @@ const functionIn = node => {
   const value = typeWrappers.removed(node);
   if (empty(value)) return undefined;
   if (functions.holds(value)) return value;
-  return value.type === 'CallExpression' && memoizers.has(value.callee.name) ? functionIn(value.arguments[0]) : undefined;
+  return value.type === 'CallExpression' && memoizers.has(calls.nameOf(value.callee)) ? functionIn(value.arguments[0]) : undefined;
 };
 
 const holderOf = ({parent, id}) => {

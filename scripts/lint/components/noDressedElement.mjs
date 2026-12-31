@@ -1,5 +1,5 @@
 import {empty, has, is, not} from '@ryandur/sand';
-import {functions, texts, typeWrappers} from '../syntax/index.mjs';
+import {children, functions, typeWrappers} from '../syntax/index.mjs';
 import {componentNames} from './componentNames.mjs';
 import {givenValues} from './givenValues.mjs';
 
@@ -22,17 +22,6 @@ const onlyReturned = ({body}) => {
 };
 
 /**
- * @param {any} child
- * @returns {boolean} whether it writes anything: not a comment, and not only the space between two lines
- */
-const isSeen = child => {
-  if (child.type === 'JSXText') return /\S/.test(child.value);
-  if (child.type !== 'JSXExpressionContainer') return true;
-  const {expression} = child;
-  return expression.type !== 'JSXEmptyExpression' && not(texts.holds(expression) && not(/\S/.test(expression.value)));
-};
-
-/**
  * @param {any} node
  * @param {ReadonlySet<string>} given the names the component's props come in under
  * @returns {boolean} whether it is one element of the platform's, around nothing, what it is given or one more like it
@@ -41,7 +30,7 @@ const onlyDressed = (node, given) => {
   if (node.type === 'JSXText') return true;
   if (node.type === 'JSXExpressionContainer') return givenValues.isChild(node.expression, given);
   if (node.type !== 'JSXElement' || componentNames.isTag(node.openingElement.name)) return false;
-  const inside = node.children.filter(isSeen);
+  const inside = children.seenIn(node);
   return is(node.openingElement.attributes.every(attribute => givenValues.isAttribute(attribute, given)))
     && inside.length < 2 && is(inside.every(child => onlyDressed(child, given)));
 };
