@@ -105,14 +105,19 @@ describe('a column the reader holds in the arranged columns frame', () => {
 describe('what the arranged columns frame tells its page', () => {
   const landings: string[] = [];
   const arrangements: (readonly string[])[] = [];
+  const reports: string[] = [];
   const hearing = ({data}: MessageEvent): void => {
     columnsMovedMessage.heard(data).map(columns => landings.push(columns));
-    tableFacts.heard(data).map(({arrangement}) => arrangements.push(arrangement));
+    tableFacts.heard(data).map(facts => {
+      arrangements.push(facts.arrangement);
+      reports.push(tableFacts.said(facts).reportOr('nothing yet'));
+    });
   };
 
   beforeEach(() => {
     landings.length = 0;
     arrangements.length = 0;
+    reports.length = 0;
     window.addEventListener('message', hearing);
   });
 
@@ -125,6 +130,14 @@ describe('what the arranged columns frame tells its page', () => {
     vanillaFrame.standAs(arrangedColumnsHtml, arrangedColumnsBoot.into);
 
     await waitFor(() => expect(arrangements).toEqual([['lookback', 'trades', 'buys', 'sells', 'volume', 'vwap', 'change']]));
+  });
+
+  test('should be where a column landed when an arrow key moved it', async () => {
+    vanillaFrame.standAs(arrangedColumnsHtml, arrangedColumnsBoot.into);
+
+    await vanillaFrame.moveColumnByKey('buys', '{ArrowRight}');
+
+    await waitFor(() => expect(reports).toContain('buys moved to column 4 of 7'));
   });
 
   test('should be no landing for a column let go where it was pressed', async () => {
