@@ -1,15 +1,22 @@
 import {Result} from '@ryandur/sand';
 import {arbiter} from '../arbiter';
 import {Refusal, refusals} from '../refusals';
-import {GameStanding, Standing} from '../standing';
+import {Standing} from '../standing';
 import {Piece, Board, OccupiedSquare} from '../../pieces';
 import {Move} from '../../move';
 import {placement} from '../placement';
 import {Square, squares} from '../../squares';
 
-const whiteToMove: GameStanding = {placed: placement.starting, moves: [], turn: 'white', over: false};
-const blackToMove: GameStanding = {...whiteToMove, turn: 'black'};
-const over: GameStanding = {...whiteToMove, over: true};
+const whiteToMove: Standing = {placed: placement.starting, moves: [], turn: 'white'};
+const blackToMove: Standing = {...whiteToMove, turn: 'black'};
+
+const checkmate: Standing = {
+  placed: new Map([
+    ['h8', {side: 'black', kind: 'king'}], ['g7', {side: 'white', kind: 'queen'}], ['f6', {side: 'white', kind: 'king'}]
+  ]),
+  moves: [],
+  turn: 'black'
+};
 
 const refusalOf = <Allowed>(judged: Result<Allowed, Refusal>): Refusal | 'allowed' =>
   judged.either((): Refusal | 'allowed' => 'allowed', refusal => refusal);
@@ -22,14 +29,6 @@ describe('picking a piece up', () => {
   test('should be refused for the other side’s piece, naming its side', () => {
     expect(refusalOf(arbiter.pickUp(blackToMove, 'e2'))).toEqual({type: 'otherSidesPiece', side: 'white'});
   });
-
-  test('should be refused once the game is over', () => {
-    expect(refusalOf(arbiter.pickUp(over, 'e2'))).toEqual({type: 'gameOver'});
-  });
-
-  test('should say that the game is over before it says whose piece it is', () => {
-    expect(refusalOf(arbiter.pickUp(over, 'e7'))).toEqual({type: 'gameOver'});
-  });
 });
 
 describe('a proposed move', () => {
@@ -41,14 +40,10 @@ describe('a proposed move', () => {
     expect(refusalOf(arbiter.judge(whiteToMove, {from: 'e7', to: 'e5'})))
       .toEqual({type: 'otherSidesPiece', side: 'black'});
   });
-
-  test('should be refused once the game is over', () => {
-    expect(refusalOf(arbiter.judge(over, {from: 'e2', to: 'e4'}))).toEqual({type: 'gameOver'});
-  });
 });
 
 describe('a rook’s move', () => {
-  const whiteToMoveOn = (placed: Board): GameStanding => ({placed, moves: [], turn: 'white', over: false});
+  const whiteToMoveOn = (placed: Board): Standing => ({placed, moves: [], turn: 'white'});
   const alone = whiteToMoveOn(new Map([['a1', {side: 'white', kind: 'rook'}]]));
 
   test('should be allowed along an open line', () => {
@@ -76,7 +71,7 @@ describe('a rook’s move', () => {
 });
 
 describe('a bishop’s move', () => {
-  const whiteToMoveOn = (placed: Board): GameStanding => ({placed, moves: [], turn: 'white', over: false});
+  const whiteToMoveOn = (placed: Board): Standing => ({placed, moves: [], turn: 'white'});
   const alone = whiteToMoveOn(new Map([['c1', {side: 'white', kind: 'bishop'}]]));
 
   test('should be allowed along an open diagonal', () => {
@@ -105,11 +100,10 @@ describe('a bishop’s move', () => {
 });
 
 describe('a queen’s move', () => {
-  const alone: GameStanding = {
+  const alone: Standing = {
     placed: new Map([['d1', {side: 'white', kind: 'queen'}]]),
     moves: [],
-    turn: 'white',
-    over: false
+    turn: 'white'
   };
 
   test('should be allowed along her row', () => {
@@ -151,11 +145,10 @@ describe('a knight’s move', () => {
 });
 
 describe('a king’s move', () => {
-  const alone: GameStanding = {
+  const alone: Standing = {
     placed: new Map([['e1', {side: 'white', kind: 'king'}]]),
     moves: [],
-    turn: 'white',
-    over: false
+    turn: 'white'
   };
 
   test('should be allowed from e1 to an empty e2', () => {
@@ -174,7 +167,7 @@ describe('a king’s move', () => {
 });
 
 describe('castling', () => {
-  const open: GameStanding = {
+  const open: Standing = {
     placed: new Map([
       ['a1', {side: 'white', kind: 'rook'}],
       ['e1', {side: 'white', kind: 'king'}],
@@ -184,12 +177,11 @@ describe('castling', () => {
       ['h8', {side: 'black', kind: 'rook'}]
     ]),
     moves: [],
-    turn: 'white',
-    over: false
+    turn: 'white'
   };
-  const withPiece = (square: Square, piece: Piece): GameStanding =>
+  const withPiece = (square: Square, piece: Piece): Standing =>
     ({...open, placed: new Map([...open.placed, [square, piece]])});
-  const after = (...moves: readonly Move[]): GameStanding => ({...open, moves});
+  const after = (...moves: readonly Move[]): Standing => ({...open, moves});
 
   test('should be allowed on the king’s side for White', () => {
     expect(arbiter.judge(open, {from: 'e1', to: 'g1'}).orNull()).toEqual({from: 'e1', to: 'g1'});
@@ -234,7 +226,7 @@ describe('castling', () => {
   });
 
   test('should be refused when the rook is gone', () => {
-    const noRook: GameStanding = {...open, placed: new Map([...open.placed].filter(([square]) => square !== 'h1'))};
+    const noRook: Standing = {...open, placed: new Map([...open.placed].filter(([square]) => square !== 'h1'))};
 
     expect(refusalOf(arbiter.judge(noRook, {from: 'e1', to: 'g1'}))).toEqual({type: 'cannotCastle'});
   });
@@ -276,20 +268,19 @@ describe('castling', () => {
   });
 
   test('should not be what a king away from its starting square is told about', () => {
-    const kingOnE2: GameStanding = {...open, placed: new Map([['e2', {side: 'white', kind: 'king'}]])};
+    const kingOnE2: Standing = {...open, placed: new Map([['e2', {side: 'white', kind: 'king'}]])};
 
     expect(refusalOf(arbiter.judge(kingOnE2, {from: 'e2', to: 'g2'}))).toEqual({type: 'outOfReach', kind: 'king'});
   });
 
   test('should not be what a king on the other side’s starting square is told about', () => {
-    const blackKingOnE1: GameStanding =
-      {...open, placed: new Map([['e1', {side: 'black', kind: 'king'}]]), turn: 'black'};
+    const blackKingOnE1: Standing = {...open, placed: new Map([['e1', {side: 'black', kind: 'king'}]]), turn: 'black'};
 
     expect(refusalOf(arbiter.judge(blackKingOnE1, {from: 'e1', to: 'g1'}))).toEqual({type: 'outOfReach', kind: 'king'});
   });
 
   test('should not be asked of a rook moving from e1 to g1', () => {
-    const rookOnE1: GameStanding = {...open, placed: new Map([['e1', {side: 'white', kind: 'rook'}]])};
+    const rookOnE1: Standing = {...open, placed: new Map([['e1', {side: 'white', kind: 'rook'}]])};
 
     expect(arbiter.judge(rookOnE1, {from: 'e1', to: 'g1'}).orNull()).toEqual({from: 'e1', to: 'g1'});
   });
@@ -302,11 +293,10 @@ describe('castling', () => {
 });
 
 describe('a pawn’s move', () => {
-  const facing = (square: Square): GameStanding => ({
+  const facing = (square: Square): Standing => ({
     placed: new Map([['e4', {side: 'white', kind: 'pawn'}], [square, {side: 'black', kind: 'pawn'}]]),
     moves: [],
-    turn: 'white',
-    over: false
+    turn: 'white'
   });
 
   test('should be allowed from e2 to e4 in a new game', () => {
@@ -347,11 +337,10 @@ describe('taking in passing', () => {
     ['e5', {side: 'white', kind: 'pawn'}],
     ['h8', {side: 'black', kind: 'king'}]
   ];
-  const justPassed: GameStanding = {
+  const justPassed: Standing = {
     placed: new Map([...whiteOnE5, ['d5', {side: 'black', kind: 'pawn'}]]),
     moves: [{from: 'd7', to: 'd5'}],
-    turn: 'white',
-    over: false
+    turn: 'white'
   };
 
   test('should be allowed onto the square the pawn passed over', () => {
@@ -359,52 +348,51 @@ describe('taking in passing', () => {
   });
 
   test('should be allowed for Black', () => {
-    const whitePassed: GameStanding = {
+    const whitePassed: Standing = {
       placed: new Map([['d4', {side: 'black', kind: 'pawn'}], ['c4', {side: 'white', kind: 'pawn'}]]),
       moves: [{from: 'c2', to: 'c4'}],
-      turn: 'black',
-      over: false
+      turn: 'black'
     };
 
     expect(arbiter.judge(whitePassed, {from: 'd4', to: 'c3'}).orNull()).toEqual({from: 'd4', to: 'c3'});
   });
 
   test('should be refused one move later', () => {
-    const oneMoveLater: GameStanding =
+    const oneMoveLater: Standing =
       {...justPassed, moves: [...justPassed.moves, {from: 'e1', to: 'e2'}, {from: 'h8', to: 'h7'}]};
 
     expect(refusalOf(arbiter.judge(oneMoveLater, {from: 'e5', to: 'd6'}))).toEqual({type: 'outOfReach', kind: 'pawn'});
   });
 
   test('should be refused when the pawn came one square at a time', () => {
-    const oneStep: GameStanding = {...justPassed, moves: [{from: 'd6', to: 'd5'}]};
+    const oneStep: Standing = {...justPassed, moves: [{from: 'd6', to: 'd5'}]};
 
     expect(refusalOf(arbiter.judge(oneStep, {from: 'e5', to: 'd6'}))).toEqual({type: 'outOfReach', kind: 'pawn'});
   });
 
   test('should be refused when the piece that came two squares is no pawn', () => {
-    const rookPassed: GameStanding =
+    const rookPassed: Standing =
       {...justPassed, placed: new Map([...whiteOnE5, ['d5', {side: 'black', kind: 'rook'}]])};
 
     expect(refusalOf(arbiter.judge(rookPassed, {from: 'e5', to: 'd6'}))).toEqual({type: 'outOfReach', kind: 'pawn'});
   });
 
   test('should be refused to a pawn that does not stand beside it', () => {
-    const tooFarBack: GameStanding =
+    const tooFarBack: Standing =
       {...justPassed, placed: new Map([...justPassed.placed, ['c4', {side: 'white', kind: 'pawn'}]])};
 
     expect(refusalOf(arbiter.judge(tooFarBack, {from: 'c4', to: 'd6'}))).toEqual({type: 'outOfReach', kind: 'pawn'});
   });
 
   test('should not let a rook through the pawn that passed', () => {
-    const rookBelow: GameStanding =
+    const rookBelow: Standing =
       {...justPassed, placed: new Map([...justPassed.placed, ['d1', {side: 'white', kind: 'rook'}]])};
 
     expect(refusalOf(arbiter.judge(rookBelow, {from: 'd1', to: 'd6'}))).toEqual({type: 'outOfReach', kind: 'rook'});
   });
 
   test('should be refused when losing both pawns from the row leaves the king attacked', () => {
-    const onOneRow: GameStanding = {
+    const onOneRow: Standing = {
       ...justPassed,
       placed: new Map([
         ['e1', {side: 'white', kind: 'king'}],
@@ -418,7 +406,7 @@ describe('taking in passing', () => {
   });
 
   test('should be allowed when it takes the pawn that gives check', () => {
-    const pawnGivesCheck: GameStanding = {
+    const pawnGivesCheck: Standing = {
       ...justPassed,
       placed: new Map([
         ['c4', {side: 'white', kind: 'king'}],
@@ -431,7 +419,7 @@ describe('taking in passing', () => {
   });
 
   test('should be refused when it does not end a check', () => {
-    const inCheck: GameStanding =
+    const inCheck: Standing =
       {...justPassed, placed: new Map([...justPassed.placed, ['a1', {side: 'black', kind: 'rook'}]])};
 
     expect(refusalOf(arbiter.judge(inCheck, {from: 'e5', to: 'd6'}))).toEqual({type: 'staysInCheck'});
@@ -439,7 +427,7 @@ describe('taking in passing', () => {
 });
 
 describe('a move while the king is in check', () => {
-  const inCheck: GameStanding = {
+  const inCheck: Standing = {
     placed: new Map([
       ['e1', {side: 'white', kind: 'king'}],
       ['a4', {side: 'white', kind: 'rook'}],
@@ -448,8 +436,7 @@ describe('a move while the king is in check', () => {
       ['e8', {side: 'black', kind: 'rook'}]
     ]),
     moves: [],
-    turn: 'white',
-    over: false
+    turn: 'white'
   };
 
   test('should be refused when it does not end the check', () => {
@@ -457,7 +444,7 @@ describe('a move while the king is in check', () => {
   });
 
   test('should be refused when the king only steps back along the line', () => {
-    const kingOnLine: GameStanding = {
+    const kingOnLine: Standing = {
       ...inCheck,
       placed: new Map([['e2', {side: 'white', kind: 'king'}], ['e8', {side: 'black', kind: 'rook'}]])
     };
@@ -488,15 +475,14 @@ describe('a move while the king is in check', () => {
 });
 
 describe('a move that would leave its own king attacked', () => {
-  const shielding: GameStanding = {
+  const shielding: Standing = {
     placed: new Map([
       ['e1', {side: 'white', kind: 'king'}],
       ['e3', {side: 'white', kind: 'bishop'}],
       ['e8', {side: 'black', kind: 'rook'}]
     ]),
     moves: [],
-    turn: 'white',
-    over: false
+    turn: 'white'
   };
 
   test('should be refused when a bishop leaves the line it shields', () => {
@@ -504,7 +490,7 @@ describe('a move that would leave its own king attacked', () => {
   });
 
   test('should be refused when the king steps onto an attacked square', () => {
-    const kingBesideLine: GameStanding = {
+    const kingBesideLine: Standing = {
       ...shielding,
       placed: new Map([['d1', {side: 'white', kind: 'king'}], ['e8', {side: 'black', kind: 'rook'}]])
     };
@@ -513,15 +499,14 @@ describe('a move that would leave its own king attacked', () => {
   });
 
   test('should be refused for Black too', () => {
-    const blackShielding: GameStanding = {
+    const blackShielding: Standing = {
       placed: new Map([
         ['e8', {side: 'black', kind: 'king'}],
         ['e7', {side: 'black', kind: 'knight'}],
         ['e1', {side: 'white', kind: 'rook'}]
       ]),
       moves: [],
-      turn: 'black',
-      over: false
+      turn: 'black'
     };
 
     expect(refusalOf(arbiter.judge(blackShielding, {from: 'e7', to: 'c6'}))).toEqual({type: 'exposesKing'});
@@ -543,8 +528,8 @@ describe('the squares offered to a piece', () => {
     ['a2', {side: 'white', kind: 'pawn'}],
     ['e1', {side: 'white', kind: 'knight'}]
   ]);
-  const standing: GameStanding = {placed: rookAndKnight, moves: [], turn: 'white', over: false};
-  const offeredTo = (from: Square, on: GameStanding): readonly Square[] =>
+  const standing: Standing = {placed: rookAndKnight, moves: [], turn: 'white'};
+  const offeredTo = (from: Square, on: Standing): readonly Square[] =>
     squares.inOrder.filter(to => arbiter.offers(on, {from, to}));
 
   test('should be the ones a rook can reach', () => {
@@ -625,5 +610,30 @@ describe('whether a side has a move', () => {
     };
 
     expect(arbiter.hasMove(cornered)).toBe(false);
+  });
+});
+
+describe('running out of time', () => {
+  test('should be a loss when the other side can still give checkmate', () => {
+    expect(arbiter.ranOutOfTime(whiteToMove)).toEqual({type: 'ranOutOfTime', side: 'white', isDrawn: false});
+  });
+
+  test('should be Black’s loss on Black’s move', () => {
+    expect(arbiter.ranOutOfTime(blackToMove)).toEqual({type: 'ranOutOfTime', side: 'black', isDrawn: false});
+  });
+
+  test('should be a draw when the other side has only a king', () => {
+    expect(arbiter.ranOutOfTime({...checkmate, turn: 'white'}))
+      .toEqual({type: 'ranOutOfTime', side: 'white', isDrawn: true});
+  });
+});
+
+describe('the attacked king', () => {
+  test('should be on the square of the king in check', () => {
+    expect(arbiter.attackedKing(checkmate).orNull()).toBe('h8');
+  });
+
+  test('should be nowhere when the side to move is not in check', () => {
+    expect(arbiter.attackedKing(whiteToMove).orNull()).toBeNull();
   });
 });

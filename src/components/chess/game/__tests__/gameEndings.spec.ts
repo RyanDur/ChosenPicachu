@@ -40,6 +40,16 @@ describe('resigning', () => {
 
     expect(gameChange.reduce(holding, gameChange.resigned(holding)).picked).toBeUndefined();
   });
+
+  test('should stay when what a pawn becomes is chosen after it', () => {
+    const choosing = pressedIn(
+      game.start, 'a2', 'a4', 'b7', 'b5', 'a4', 'b5', 'a7', 'a6', 'b5', 'a6', 'h7', 'h6', 'a6', 'a7', 'h6', 'h5', 'a7', 'b8'
+    );
+    const resigned = gameChange.reduce(choosing, gameChange.resigned(choosing));
+
+    expect(gameReading.of(gameChange.reduce(resigned, gameChange.became({kind: 'queen'}))).said())
+      .toBe('White resigned. Black wins.');
+  });
 });
 
 describe('agreeing a draw', () => {

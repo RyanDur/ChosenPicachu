@@ -1,8 +1,7 @@
-import {not} from '@ryandur/sand';
 import {actions} from '@components/store';
 import {Move} from '../move';
-import {pieces, Promoted} from '../pieces';
-import {material, Refusal, ToldEnding} from '../rules';
+import {Promoted} from '../pieces';
+import {arbiter, Refusal, ToldEnding} from '../rules';
 import {Square} from '../squares';
 import {Game, game, GameRecord} from './game';
 import {playedMoves} from './playedMoves';
@@ -34,11 +33,8 @@ const happened = actions.creatorsOf<GameAction | PressOutcome>();
 const ended = happened('ended');
 
 const resigned = (played: Game): Ended => ended({ending: {type: 'resigned', side: game.turn(played)}});
-const ranOutOfTime = (played: Game): Ended => {
-  const side = game.turn(played);
-  const isDrawn = not(material.canGiveCheckmate(playedMoves.board(played.moves), pieces.otherSide(side)));
-  return ended({ending: {type: 'ranOutOfTime', side, isDrawn}});
-};
+const ranOutOfTime = (played: Game): Ended =>
+  ended({ending: arbiter.ranOutOfTime(playedMoves.standing(played.moves))});
 const drawAgreed = (): Ended => ended({ending: {type: 'drawn'}});
 const drawClaimed = (): Ended => ended({ending: {type: 'drawClaimed'}});
 

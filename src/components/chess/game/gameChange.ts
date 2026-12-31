@@ -1,10 +1,10 @@
 import {has, maybe, not} from '@ryandur/sand';
 import {reducers} from '@components/store';
 import {unions} from '@components/unions';
+import {gameState} from '../rules';
 import {Square} from '../squares';
 import {Game, game, GameRecord} from './game';
 import {GameAction, gameActions, PressOutcome} from './gameActions';
-import {gameReading} from './gameReading';
 import {press} from './press';
 
 type Change = Exclude<GameAction, {readonly type: 'pressed' | 'became'}> | PressOutcome;
@@ -76,7 +76,7 @@ const actionChange = (played: Game, action: GameAction): Change => unions.caseOf
 });
 
 const reduce = (played: Game, action: GameAction): Game =>
-  isClaim(action) && not(gameReading.of(played).canClaimDraw())
+  isClaim(action) && not(gameState.canClaimDraw(game.state(played)))
     ? played
     : changed(played, actionChange(played, action));
 

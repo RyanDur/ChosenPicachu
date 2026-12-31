@@ -1,4 +1,4 @@
-import {failure, Maybe, not, nothing, Result, some, success} from '@ryandur/sand';
+import {failure, maybe, Maybe, not, nothing, Result, some, success} from '@ryandur/sand';
 import {Square} from '../squares';
 import {board, pieces} from '../pieces';
 import {Castle} from './castles';
@@ -7,24 +7,21 @@ import {Move} from '../move';
 import {placement} from './placement';
 import {enPassant} from './enPassant';
 import {check} from './check';
-import {BoardEnding} from './ending';
+import {BoardEnding, Ending, RanOutOfTime, ToldEnding} from './ending';
+import {GameState} from './gameState';
 import {material} from './material';
 import {positions} from './positions';
 import {quietMoves} from './quietMoves';
 import {Refusal} from './refusals';
-import {GameStanding, Standing} from './standing';
+import {Standing} from './standing';
 
-const stillOn = ({over}: GameStanding, square: Square): Result<Square, Refusal> =>
-  over ? failure({type: 'gameOver'}) : success(square);
+export type OutsideRuling = {readonly ending?: ToldEnding; readonly judge?: 'server'};
 
-const refusesOtherSide = ({placed, turn}: Standing, square: Square): Result<Square, Refusal> =>
+const pickUp = ({placed, turn}: Standing, square: Square): Result<Square, Refusal> =>
   board.pieceOn(placed, square)
     .map(({side}): Result<Square, Refusal> =>
       side === turn ? success(square) : failure({type: 'otherSidesPiece', side}))
     .orElse(success(square));
-
-const pickUp = (standing: GameStanding, square: Square): Result<Square, Refusal> =>
-  stillOn(standing, square).mBind(allowed => refusesOtherSide(standing, allowed));
 
 const reachedFrom = ({placed, moves}: Standing, from: Square): readonly Square[] =>
   [...pieces.reach(placed, from), ...enPassant.openTo(placed, moves, from).map(square => [square]).orElse([])];
@@ -53,7 +50,7 @@ const keepsItsKingSafe = ({placed, turn}: Standing, move: Move): Result<Move, Re
   return failure({type: check.isOn(placed, turn) ? 'staysInCheck' : 'exposesKing'});
 };
 
-const judge = (standing: GameStanding, move: Move): Result<Move, Refusal> =>
+const judge = (standing: Standing, move: Move): Result<Move, Refusal> =>
   pickUp(standing, move.from)
     .mBind(() => movesAsPieceMay(standing, move))
     .mBind(allowed => keepsItsKingSafe(standing, allowed));
@@ -73,6 +70,16 @@ const endingOf = (standing: Standing): Maybe<BoardEnding> => {
   return positions.timesSeen(moves) >= 5 ? some<BoardEnding>({type: 'seenFiveTimes'}) : nothing();
 };
 
-const offers = (standing: GameStanding, move: Move): boolean => judge(standing, move).isSuccess;
+const offers = (standing: Standing, move: Move): boolean => judge(standing, move).isSuccess;
 
-export const arbiter = {pickUp, judge, offers, hasMove, endingOf};
+const stateOf = (standing: Standing, {ending, judge: decider}: OutsideRuling): GameState => maybe<Ending>(ending)
+  .or(() => decider === 'server' ? nothing() : endingOf(standing))
+  .map((decided): GameState => ({type: 'ended', ending: decided}))
+  .orElse({type: 'inPlay', canClaimDraw: () => positions.timesSeen(standing.moves) >= 3});
+
+const attackedKing = ({placed, turn}: Standing): Maybe<Square> => check.kingUnderAttack(placed, turn);
+
+const ranOutOfTime = ({placed, turn}: Standing): RanOutOfTime =>
+  ({type: 'ranOutOfTime', side: turn, isDrawn: not(material.canGiveCheckmate(placed, pieces.otherSide(turn)))});
+
+export const arbiter = {stateOf, attackedKing, ranOutOfTime, pickUp, judge, offers, hasMove};
