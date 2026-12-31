@@ -9,6 +9,7 @@ import {chessDashboard} from '../../../ChessClub/ChessDashboard/__test_support/c
 import {signIn} from '../../../seat/__test_support/signIn';
 import {unopenedGameNote} from '../__test_support/unopenedGameNote';
 import {KeptGame, keptGames} from '../../../keptGames';
+import {newGame} from '../../../newGame/NewGame/__test_support/newGame';
 
 const oneMoveGame: KeptGame = {type: 'local', id: 'one', lastPlayed: 1, moves: [{from: 'e2', to: 'e4'}]};
 
@@ -63,7 +64,7 @@ describe('whose a kept chess game is', () => {
   test('should say before a game that it is kept in the signed-in player’s boards', async () => {
     opensAs('Ryan_D', signIn.siteBrowser(), Paths.games);
 
-    expect(await chessDashboard.says('Both players share this screen. The game is kept in your boards.')).toBeVisible();
+    expect(await newGame.says('Both players share this screen. The game is kept in your boards.')).toBeVisible();
   });
 
   test('should offer no list of one’s own while signed out', async () => {

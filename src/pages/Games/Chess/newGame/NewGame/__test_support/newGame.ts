@@ -100,6 +100,7 @@ export const newGame = {
     userEvent.click(await within(await card()).findByRole('link', {name: 'Go to the game.'})),
   said: async (): Promise<string | null> => within(await card()).getByRole('status').textContent,
   says: async (words: string): Promise<HTMLElement> => within(await card()).findByText(words),
+  saysIfAny: async (words: RegExp): Promise<HTMLElement | null> => within(await card()).queryByText(words),
   signInToPlay,
   signsInToPlay: async (): Promise<void> => userEvent.click(await signInToPlay()),
   startButton,
