@@ -81,8 +81,8 @@ const visits = (at: string, browser: FreshBrowser, page: Tab, {cameFrom, time}: 
 const gamesAt = (at: string, varied = asItIs, browser = siteBrowser(), time?: PageTime): Visit =>
   visits(at, browser, varied(browser.tab()), {time});
 
-const gamesAfter = (cameFrom: string, at: string, browser: FreshBrowser): Visit =>
-  visits(at, browser, browser.tab(), {cameFrom});
+const gamesAfter = (cameFrom: string, at: string, browser: FreshBrowser, time?: PageTime): Visit =>
+  visits(at, browser, browser.tab(), {cameFrom, time});
 
 const player = (name: string): Promise<HTMLElement> => screen.findByRole('button', {name: `Account, ${name}`});
 

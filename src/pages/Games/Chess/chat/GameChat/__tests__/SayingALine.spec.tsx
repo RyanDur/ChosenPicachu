@@ -3,16 +3,18 @@ import {http, HttpResponse} from 'msw';
 import {Paths} from '@navigation';
 import {timeLengths} from '@components/dates';
 import {environment} from '@transport';
-import {heldClock} from '@__test_support/heldClock';
 import {server} from '@__test_support/server';
 import type {PageTime} from '@page/pageTime';
 import {lichessChat, lichessGame} from '@components/lichess/__test_support';
 import {chessGame} from '../../../ChessGame/__test_support/chessGame';
 import {gameChat} from '../__test_support/gameChat';
+import {lichessWaitMilliseconds} from '../../../__test_support/lichessWaitMilliseconds';
 import {playersTime} from '../../../__test_support/playersTime';
 import {signIn} from '../../../seat/__test_support/signIn';
 
 const {millisecondsInSecond} = timeLengths;
+
+const answerDelayMilliseconds = 1000;
 
 const lichess = environment.lichessDomain;
 
@@ -41,23 +43,18 @@ const opensBeforeChatRead = async (time?: PageTime) => {
   return {browser, chat, lines, moves, page, stream, streams};
 };
 
-const opensChat = async () => {
-  const opened = await opensBeforeChatRead();
+const opensChat = async (time?: PageTime) => {
+  const opened = await opensBeforeChatRead(time);
   await opened.chat.answers(1, [lichessChat.line('iris_mori', 'hi')]);
   await gameChat.says('hi');
   return opened;
 };
 
-const says = async (words: string) => {
-  const opened = await opensChat();
+const says = async (words: string, time?: PageTime) => {
+  const opened = await opensChat(time);
   await gameChat.types(words);
   await gameChat.pressesEnter();
   return opened;
-};
-
-const holdsClock = (): void => {
-  heldClock.hold();
-  onTestFinished(() => void vi.useRealTimers());
 };
 
 const makesMoveAwaitingAnswer = async (): Promise<void> => {
@@ -66,11 +63,14 @@ const makesMoveAwaitingAnswer = async (): Promise<void> => {
 };
 
 const isSaidOkTo = async (words: string) => {
-  const opened = await says(words);
+  const {time, passes, waitStarts} = playersTime.stepped();
+  const opened = await says(words, time);
   await makesMoveAwaitingAnswer();
+  await passes(answerDelayMilliseconds);
   await opened.lines.takes();
+  await waitStarts(lichessWaitMilliseconds);
   await opened.moves.sentInAll(1);
-  return opened;
+  return {...opened, passes};
 };
 
 describe('saying a line to the opponent', () => {
@@ -348,39 +348,35 @@ describe('a line that does not arrive', () => {
   });
 
   test('should be said to be missing five seconds after Lichess said ok', async () => {
-    holdsClock();
-    await isSaidOkTo('good luck');
+    const {passes} = await isSaidOkTo('good luck');
 
-    await heldClock.moves(5 * millisecondsInSecond);
+    await passes(lichessWaitMilliseconds);
 
     expect(await gameChat.says(notPassedOn)).toBeVisible();
     expect(await gameChat.field()).toHaveValue('good luck');
   });
 
   test('should not be said to be missing before that', async () => {
-    holdsClock();
-    await isSaidOkTo('good luck');
+    const {passes} = await isSaidOkTo('good luck');
 
-    await heldClock.moves(3 * millisecondsInSecond);
+    await passes(3 * millisecondsInSecond);
 
     expect(await gameChat.saysIfAny(notPassedOn)).toBeNull();
   });
 
   test('should not be said to be missing while the connection is down', async () => {
-    holdsClock();
-    const {stream} = await isSaidOkTo('good luck');
+    const {stream, passes} = await isSaidOkTo('good luck');
     stream.breaks();
     await chessGame.resultSaid(behind);
 
-    await heldClock.moves(6 * millisecondsInSecond);
+    await passes(6 * millisecondsInSecond);
 
     expect(await gameChat.saysIfAny(notPassedOn)).toBeNull();
   });
 
   test('should no longer be said to be missing once it arrives late', async () => {
-    holdsClock();
-    const {stream} = await isSaidOkTo('good luck');
-    await heldClock.moves(5 * millisecondsInSecond);
+    const {stream, passes} = await isSaidOkTo('good luck');
+    await passes(lichessWaitMilliseconds);
     await gameChat.says(notPassedOn);
 
     stream.sends(lichessChat.said('Ryan_D', 'good luck'));
@@ -416,9 +412,8 @@ describe('a line that does not arrive', () => {
 
 describe('a line that is out when another line of the player’s arrives', () => {
   test('should still be out when the other is an earlier one, come late', async () => {
-    holdsClock();
-    const {stream} = await isSaidOkTo('good luck');
-    await heldClock.moves(5 * millisecondsInSecond);
+    const {stream, passes} = await isSaidOkTo('good luck');
+    await passes(lichessWaitMilliseconds);
     await gameChat.says(notPassedOn);
     await gameChat.typesInstead('have fun');
     await gameChat.pressesEnter();
@@ -441,12 +436,11 @@ describe('a line that is out when another line of the player’s arrives', () =>
   });
 
   test('should be said to be missing when Lichess never shows it', async () => {
-    holdsClock();
-    const {stream} = await isSaidOkTo('good luck');
+    const {stream, passes} = await isSaidOkTo('good luck');
     stream.sends(lichessChat.said('Ryan_D', 'hello from my phone'));
     await gameChat.says('hello from my phone');
 
-    await heldClock.moves(5 * millisecondsInSecond);
+    await passes(lichessWaitMilliseconds);
 
     expect(await gameChat.says(notPassedOn)).toBeVisible();
     expect(await gameChat.field()).toHaveValue('good luck');

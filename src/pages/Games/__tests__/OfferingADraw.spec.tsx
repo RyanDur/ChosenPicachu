@@ -2,11 +2,13 @@ import {waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
 import {timeLengths} from '@components/dates';
 import {environment} from '@transport';
-import {heldClock} from '@__test_support/heldClock';
 import {outdatedTab} from '@__test_support/outdatedTab';
+import type {PageTime} from '@page/pageTime';
 import {GameFields, lichessGame} from '@components/lichess/__test_support';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
 import {drawOffer} from '../Chess/ChessGame/DrawOffer/__test_support/drawOffer';
+import {lichessWaitMilliseconds} from '../Chess/__test_support/lichessWaitMilliseconds';
+import {playersTime} from '../Chess/__test_support/playersTime';
 import {signIn} from '../Chess/seat/__test_support/signIn';
 import {KeptGame, keptGames} from '../Chess/keptGames';
 
@@ -36,36 +38,31 @@ const keptAfterOneMoveEach: KeptGame = {
   owner: 'Ryan_D', moves: [{from: 'e2', to: 'e4'}, {from: 'e7', to: 'e5'}]
 };
 
-const opensBoard = async (moves = oneMoveEach, seated: GameFields = {}) => {
+const opensBoard = async (moves = oneMoveEach, seated: GameFields = {}, time?: PageTime) => {
   const browser = signIn.siteBrowser();
   signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_madeUp');
   const streams = lichessGame.streamsAt(lichess);
   lichessGame.movesAt(lichess);
   const answering = lichessGame.drawAnswersAt(lichess);
-  signIn.gamesAt(board, signIn.asItIs, browser);
+  signIn.gamesAt(board, signIn.asItIs, browser, time);
   const stream = await streams.live();
   stream.sends(lichessGame.full(moves, {opponent: lichessGame.person, ...seated}));
   await chessGame.gameFound();
   return {streams, stream, answering};
 };
 
-const offersDraw = async (seated: GameFields = {}) => {
-  const opened = await opensBoard(oneMoveEach, seated);
+const offersDraw = async (seated: GameFields = {}, time?: PageTime) => {
+  const opened = await opensBoard(oneMoveEach, seated, time);
   await chessGame.chooseFromMenu('Offer a draw');
   return opened;
 };
 
-const waitsForThem = async (seated: GameFields = {}) => {
-  const opened = await offersDraw(seated);
+const waitsForThem = async (seated: GameFields = {}, time?: PageTime) => {
+  const opened = await offersDraw(seated, time);
   await opened.answering.takes();
   opened.stream.sends(lichessGame.offersDraw(oneMoveEach, 'white'));
   await chessGame.resultSaid(waiting);
   return opened;
-};
-
-const holdsClock = (): void => {
-  heldClock.hold();
-  onTestFinished(() => void vi.useRealTimers());
 };
 
 describe('the menu of a game against a person', () => {
@@ -207,44 +204,46 @@ describe('offering a draw', () => {
 
 describe('a draw offer Lichess took and does not show', () => {
   const isTaken = async () => {
-    holdsClock();
-    const opened = await offersDraw();
+    const {time, passes, waitStarts} = playersTime.stepped();
+    const opened = await offersDraw({}, time);
     await opened.answering.takes();
     await waitFor(async () => expect(await chessGame.heard()).toBe('Your move.'));
-    return opened;
+    await waitStarts(lichessWaitMilliseconds);
+    return {...opened, passes, waitStarts};
   };
 
   test('should say after five seconds that it may not have been passed on', async () => {
-    await isTaken();
+    const {passes} = await isTaken();
 
-    await heldClock.moves(5 * millisecondsInSecond);
+    await passes(lichessWaitMilliseconds);
 
     expect(await chessGame.resultSaid(notPassedOn)).toBeVisible();
   });
 
   test('should say so on a board that has been open a while', async () => {
-    holdsClock();
-    const {answering} = await opensBoard();
-    await heldClock.moves(6 * millisecondsInSecond);
+    const {time, passes, waitStarts} = playersTime.stepped();
+    const {answering} = await opensBoard(oneMoveEach, {}, time);
+    await passes(6 * millisecondsInSecond);
     await chessGame.chooseFromMenu('Offer a draw');
     await answering.takes();
+    await waitStarts(lichessWaitMilliseconds);
 
-    await heldClock.moves(5 * millisecondsInSecond);
+    await passes(lichessWaitMilliseconds);
 
     expect(await chessGame.resultSaid(notPassedOn)).toBeVisible();
   });
 
   test('should say nothing of it before that', async () => {
-    await isTaken();
+    const {passes} = await isTaken();
 
-    await heldClock.moves(3 * millisecondsInSecond);
+    await passes(3 * millisecondsInSecond);
 
     expect(chessGame.saidIfAny(notPassedOn)).not.toBeInTheDocument();
   });
 
   test('should say the player waits when Lichess shows the offer after all', async () => {
-    const {stream} = await isTaken();
-    await heldClock.moves(5 * millisecondsInSecond);
+    const {stream, passes} = await isTaken();
+    await passes(lichessWaitMilliseconds);
     await chessGame.resultSaid(notPassedOn);
 
     stream.sends(lichessGame.offersDraw(oneMoveEach, 'white'));
@@ -254,11 +253,11 @@ describe('a draw offer Lichess took and does not show', () => {
   });
 
   test('should say nothing of it once Lichess has shown the offer', async () => {
-    const {stream} = await isTaken();
+    const {stream, passes} = await isTaken();
     stream.sends(lichessGame.offersDraw(oneMoveEach, 'white'));
     await chessGame.resultSaid(waiting);
 
-    await heldClock.moves(6 * millisecondsInSecond);
+    await passes(6 * millisecondsInSecond);
 
     expect(chessGame.saidIfAny(notPassedOn)).not.toBeInTheDocument();
   });
@@ -272,24 +271,25 @@ describe('a draw offer Lichess took and does not show', () => {
   });
 
   test('should say nothing of it while the connection is down', async () => {
-    const {stream} = await isTaken();
+    const {stream, passes} = await isTaken();
     stream.breaks();
     await chessGame.resultSaid(behind);
 
-    await heldClock.moves(6 * millisecondsInSecond);
+    await passes(6 * millisecondsInSecond);
 
     expect(chessGame.saidIfAny(notPassedOn)).not.toBeInTheDocument();
   });
 
   test('should say so five seconds after the connection is back', async () => {
-    const {streams, stream} = await isTaken();
+    const {streams, stream, passes, waitStarts} = await isTaken();
     stream.breaks();
     await chessGame.resultSaid(behind);
-    await heldClock.moves(millisecondsInSecond);
+    await passes(millisecondsInSecond);
     (await streams.live()).sends(lichessGame.full(oneMoveEach, {opponent: lichessGame.person}));
     await waitFor(() => expect(chessGame.saidIfAny(behind)).not.toBeInTheDocument());
+    await waitStarts(lichessWaitMilliseconds);
 
-    await heldClock.moves(5 * millisecondsInSecond);
+    await passes(lichessWaitMilliseconds);
 
     expect(await chessGame.resultSaid(notPassedOn)).toBeVisible();
   });
@@ -362,12 +362,12 @@ describe('the other player’s answer to a draw', () => {
   });
 
   test('should be that they declined when the connection was down as they did', async () => {
-    holdsClock();
-    const {streams, stream} = await waitsForThem();
+    const {time, passes} = playersTime.stepped();
+    const {streams, stream} = await waitsForThem({}, time);
     stream.breaks();
     await chessGame.resultSaid(behind);
 
-    await heldClock.moves(millisecondsInSecond);
+    await passes(millisecondsInSecond);
     (await streams.live()).sends(lichessGame.full(oneMoveEach, {opponent: lichessGame.person}));
 
     expect(await chessGame.resultSaid(theyDeclined)).toBeVisible();

@@ -541,10 +541,6 @@ describe('when someone last played a player they follow', () => {
     followedPlayers.areAround({});
   });
 
-  afterEach(() => {
-    vi.useRealTimers();
-  });
-
   test('should be said once Lichess has answered', async () => {
     followedPlayers.areAt([followedPlayers.someone('marco_egret'), followedPlayers.someone('iris_mori')]);
     followedPlayers.playedAt({marco_egret: Date.now()});
@@ -785,10 +781,6 @@ describe('asking Lichess for leave to read who a player follows', () => {
   beforeEach(() => {
     listedGames.areAt(lichess, {});
     followedPlayers.areAround({});
-  });
-
-  afterEach(() => {
-    vi.useRealTimers();
   });
 
   const gamesPermission = ['board:play'];

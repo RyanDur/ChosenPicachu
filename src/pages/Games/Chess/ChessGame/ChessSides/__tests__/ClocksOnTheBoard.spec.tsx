@@ -1,10 +1,8 @@
 import {render, waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
-import {readerTime} from '@page/pageTime/__test_support';
 import {timeLengths} from '@components/dates';
 import {environment} from '@transport';
 import {freshBrowser, type Tab} from '@__test_support/freshBrowser';
-import {heldClock} from '@__test_support/heldClock';
 import {TestApp} from '@__test_support/TestApp';
 import {Move} from '@components/chess';
 import {TimeLeft} from '@components/chess/clock';
@@ -13,6 +11,7 @@ import {chessGame} from '../../__test_support/chessGame';
 import {chessDashboard} from '../../../ChessClub/ChessDashboard/__test_support/chessDashboard';
 import {openKeptGame} from '../../../__test_support/openKeptGame';
 import {KeptGame, keptGames} from '../../../keptGames';
+import {playersTime} from '../../../__test_support/playersTime';
 import {signIn} from '../../../seat/__test_support/signIn';
 
 const {millisecondsInSecond} = timeLengths;
@@ -37,7 +36,7 @@ const movesToLoneBlackKing: readonly Move[] = [
 
 describe('the clocks beside the names', () => {
   const opens = (game: KeptGame, page?: Tab) => {
-    const {time, ...steps} = readerTime.stepped();
+    const {time, ...steps} = playersTime.stepped();
     openKeptGame(game, time, page);
     return steps;
   };
@@ -198,20 +197,18 @@ describe('the clocks of a game against the computer', () => {
     id: 'Xe0KZgVJ', owner: 'Ryan_D'
   };
 
-  const lichessSends = async (timeLeft: TimeLeft): Promise<void> => {
+  const lichessSends = async (timeLeft: TimeLeft) => {
+    const {time, passes, waitStarts} = playersTime.stepped();
     const streams = lichessGame.streamsAt(environment.lichessDomain);
     const browser = signIn.siteBrowser();
     keptGames.writeTo(browser.tab(), computerGame);
     signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_madeUp');
-    signIn.gamesAt(`${Paths.games}?games-board=Xe0KZgVJ`, signIn.asItIs, browser);
+    signIn.gamesAt(`${Paths.games}?games-board=Xe0KZgVJ`, signIn.asItIs, browser, time);
     (await streams.live()).sends(lichessGame.full('e2e4 e7e5', {
       timed: {type: 'wholeGame', amount: 10, unit: 'minutes', secondsAdded: 0}, timeLeft
     }));
+    return {passes, waitStarts};
   };
-
-  beforeEach(() => heldClock.holdWithDate());
-
-  afterEach(() => vi.useRealTimers());
 
   test('should show the time Lichess sends', async () => {
     await lichessSends({white: 500_000, black: 42_000});
@@ -223,16 +220,17 @@ describe('the clocks of a game against the computer', () => {
     const browser = signIn.siteBrowser();
     keptGames.writeTo(browser.tab(), {...computerGame, side: 'black', timeLeft: {white: 42_000, black: 60_000}});
     signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_madeUp');
-    signIn.gamesAt(Paths.games, signIn.asItIs, browser);
+    signIn.gamesAt(Paths.games, signIn.asItIs, browser, playersTime.stepped().time);
 
     expect(await chessDashboard.timeOfFirst('Your boards')).toBe('00:42 left');
   });
 
   test('should wait for Lichess to end the game when the player has no time left', async () => {
-    await lichessSends({white: millisecondsInSecond, black: 42_000});
+    const {passes, waitStarts} = await lichessSends({white: millisecondsInSecond, black: 42_000});
     await waitFor(async () => expect(await chessGame.clock('Computer’s clock')).toHaveTextContent('00:42'));
+    await waitStarts(millisecondsInSecond);
 
-    await heldClock.moves(3 * millisecondsInSecond);
+    await passes(3 * millisecondsInSecond);
 
     expect(await chessGame.clock('Your clock')).toHaveTextContent('00:00');
     expect(await chessGame.heard()).toBe('Your move.');

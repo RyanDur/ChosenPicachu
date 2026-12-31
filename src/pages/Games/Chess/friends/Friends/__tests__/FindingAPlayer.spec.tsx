@@ -3,8 +3,9 @@ import {Paths} from '@navigation';
 import {environment} from '@transport';
 import {appAddress} from '@__test_support/appAddress';
 import {FreshBrowser} from '@__test_support/freshBrowser';
-import {heldClock} from '@__test_support/heldClock';
+import type {PageTime} from '@page/pageTime';
 import {followedPlayers, lichessSearch, listedGames} from '@components/lichess/__test_support';
+import {playersTime} from '../../../__test_support/playersTime';
 import {typingPauseWaitMilliseconds} from '../../../__test_support/typingPauseWaitMilliseconds';
 import {newGame} from '../../../newGame/NewGame/__test_support/newGame';
 import {friends} from '../__test_support/friends';
@@ -23,11 +24,9 @@ const browserOf = (permissions: readonly string[]): FreshBrowser => {
 const opensAs = (permissions: readonly string[], at = friends.address) =>
   signIn.gamesAt(at, signIn.asItIs, browserOf(permissions));
 
-const comesFromHome = (at: string) => signIn.gamesAfter(Paths.home, at, browserOf(all));
+const comesFromHome = (at: string, time?: PageTime) => signIn.gamesAfter(Paths.home, at, browserOf(all), time);
 
 const searchedFor = (words: string): string => `${friends.address}&games-friends-search=${words}`;
-
-afterEach(() => vi.useRealTimers());
 
 beforeEach(() => {
   lichessSearch.finds({});
@@ -211,17 +210,17 @@ describe('searching the players someone follows', () => {
   });
 
   test('should leave the search Back reaches inside the pause as it was', async () => {
-    heldClock.hold();
+    const {time, passes} = playersTime.stepped();
     lichessSearch.finds({});
     followedPlayers.areAt(followedPlayers.manyOf(20));
-    comesFromHome(searchedFor('fri'));
+    comesFromHome(searchedFor('fri'), time);
     await friends.list();
     await friends.turnsTo('Next');
     await friends.keepsTyping('e');
 
     await friends.goesBackWhileTyping();
     await waitFor(() => expect(appAddress.shown()).toBe(searchedFor('fri')));
-    await heldClock.moves(typingPauseWaitMilliseconds);
+    await passes(typingPauseWaitMilliseconds);
 
     expect(appAddress.shown()).toBe(searchedFor('fri'));
     expect(await friends.field()).toHaveValue('fri');
