@@ -10,7 +10,7 @@ export const DeskReportProvider: FC<PropsWithChildren> = ({children}) => {
     dispatch(deskReport.seen({desk: charts}));
   }
   return <DeskReportContext.Provider value={{
-    said: report.said,
-    reported: (words, onDesk) => dispatch(deskReport.reported({words, onDesk}))
+    news: report.news,
+    reported: (news, onDesk) => dispatch(deskReport.reported({news, onDesk}))
   }}>{children}</DeskReportContext.Provider>;
 };
