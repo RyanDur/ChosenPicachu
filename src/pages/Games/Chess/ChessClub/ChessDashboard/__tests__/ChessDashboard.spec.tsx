@@ -7,6 +7,7 @@ import {movesCard} from '../../../ChessGame/MovesCard/__test_support/movesCard';
 import {chessSides} from '../../../ChessGame/ChessSides/__test_support/chessSides';
 import {chessDashboard} from '../__test_support/chessDashboard';
 import {openWithStorageBlocked} from '../../../__test_support/openWithStorageBlocked';
+import {unopenedGameNote} from '../../../boards/KeptBoards/__test_support/unopenedGameNote';
 import {KeptGame, keptGames} from '../../../keptGames';
 
 const oneMoveGame: KeptGame = {type: 'local', id: 'one', lastPlayed: 1, moves: [{from: 'e2', to: 'e4'}]};
@@ -80,13 +81,13 @@ describe('the chess dashboard', () => {
     openWithStorageBlocked(`${Paths.games}?games-board=one`);
     await chessDashboard.boardsHeading();
 
-    expect(chessDashboard.saysIfAny('That game is not kept in this browser.')).toBeNull();
+    expect(await unopenedGameNote.saysIfAny('That game is not kept in this browser.')).toBeNull();
   });
 
   test('should still ask for a sign-in to open a game on Lichess when the browser lets nothing be read', async () => {
     openWithStorageBlocked(`${Paths.games}?games-board=Xe0KZgVJ`);
 
-    expect(await chessDashboard.says('Sign in to open that game.')).toBeVisible();
+    expect(await unopenedGameNote.says('Sign in to open that game.')).toBeVisible();
   });
 
   test('should list a kept game with whose move it is and how many were played', async () => {
@@ -168,13 +169,13 @@ describe('the chess dashboard', () => {
   test('should say a game is not kept here when its link comes from elsewhere', async () => {
     open(tabHolding(), `${Paths.games}?games-board=elsewhere`);
 
-    expect(await chessDashboard.says('That game is not kept in this browser.')).toBeVisible();
+    expect(await unopenedGameNote.says('That game is not kept in this browser.')).toBeVisible();
   });
 
   test('should say a game could not be read when its link leads to one', async () => {
     open(tabWithUnreadable(['torn', '{"moves":']), `${Paths.games}?games-board=torn`);
 
-    expect(await chessDashboard.says('That game could not be read.')).toBeVisible();
+    expect(await unopenedGameNote.says('That game could not be read.')).toBeVisible();
   });
 
   test('should count one kept game it cannot read', async () => {

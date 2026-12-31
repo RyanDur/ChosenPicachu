@@ -18,6 +18,7 @@ import {chessDashboard} from '../Chess/ChessClub/ChessDashboard/__test_support/c
 import {chessReplay} from '../Chess/ChessGame/MovesCard/__test_support/chessReplay';
 import {openChessGame} from '../Chess/__test_support/openChessGame';
 import {openWithStorageBlocked} from '../Chess/__test_support/openWithStorageBlocked';
+import {unopenedGameNote} from '../Chess/boards/KeptBoards/__test_support/unopenedGameNote';
 import {keptGames, KeptGame} from '../Chess/keptGames';
 
 const keptIn = (page: Page): readonly KeptGame[] =>
@@ -78,7 +79,7 @@ describe('keeping a chess game', () => {
 
     await blackAnswers();
 
-    expect(await chessDashboard.says('That game is not kept in this browser.')).toBeVisible();
+    expect(await unopenedGameNote.says('That game is not kept in this browser.')).toBeVisible();
     expect(keptIn(page)).toEqual([]);
   });
 
@@ -257,7 +258,7 @@ describe('keeping a chess game', () => {
     await chessBoard.press('d2');
     await chessBoard.press('d4');
 
-    expect(await chessDashboard.says('That game is not kept in this browser.')).toBeVisible();
+    expect(await unopenedGameNote.says('That game is not kept in this browser.')).toBeVisible();
     expect(chessGame.noMoreRoomSaidIfAny()).not.toBeInTheDocument();
   });
 
