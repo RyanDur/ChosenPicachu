@@ -35,26 +35,27 @@ const cellMotion = (column: string, row: string, state: typeof tableState.restin
   tableReads.motionOfCell(column, row)(shown(state));
 const rowMotion = (key: string, state: typeof tableState.resting) => cellMotion('lookback', key, state);
 const isAtRest = ({carriedAt, settlingFrom, shoved}: ReturnType<typeof columnMotion>) =>
-  not([carriedAt, settlingFrom, shoved].some(moving => has(moving)));
+  carriedAt.isNothing && not(has(settlingFrom)) && not(has(shoved));
 
 describe('a column in hand', () => {
   test('should go as far as the pointer has', () => {
     const carried = after(liftedTrades, tableActions.drifted({clientX: 130, clientY: 25}));
 
-    expect(columnMotion('trades', carried).carriedAt?.drift).toEqual({x: 30, y: 15});
+    expect(columnMotion('trades', carried).carriedAt.orNull()?.drift).toEqual({x: 30, y: 15});
   });
 
   test('should stay under the pointer once its neighbor gives way', () => {
     const crossed = after(liftedTrades, tradesPast('buys'));
     const buysFirst = arrangements.movedTo(order, 'trades', 2);
 
-    expect(tableReads.motionOfColumn('trades')(shown(crossed, buysFirst)).carriedAt?.seat).toEqual({x: -90, y: 0});
+    expect(tableReads.motionOfColumn('trades')(shown(crossed, buysFirst)).carriedAt.orNull()?.seat)
+      .toEqual({x: -90, y: 0});
   });
 
   test('should be the only one held', () => {
     const held = after(liftedTrades);
 
-    expect(order.filter(name => has(columnMotion(name, held).carriedAt))).toEqual(['trades']);
+    expect(order.filter(name => not(columnMotion(name, held).carriedAt.isNothing))).toEqual(['trades']);
   });
 
   test('should shove only the columns between when it is carried to the end', () => {
@@ -75,7 +76,7 @@ describe('a column in hand', () => {
   test('should settle from where it was let go', () => {
     const carried = after(liftedTrades, tableActions.drifted({clientX: 190, clientY: 10}), tradesPast('buys'));
     const buysFirst = arrangements.movedTo(order, 'trades', 2);
-    const from = tableReads.columnOffsetIn('trades', buysFirst)(shown(carried, buysFirst)).orElse(nowhere);
+    const from = tableReads.motionOfColumn('trades')(shown(carried, buysFirst)).carriedAt.orElse(nowhere);
 
     const dropped = tableReducer(carried, tableActions.dropped({
       carry: {type: 'column', held: 'trades'}, from, landing: {name: 'trades', order: buysFirst}
@@ -89,13 +90,14 @@ describe('a row in hand', () => {
   test('should go as far as the pointer has', () => {
     const carried = after(liftedMinute, tableActions.drifted({clientX: 15, clientY: 60}));
 
-    expect(rowMotion('minute', carried).carriedAt?.drift).toEqual({x: 5, y: 40});
+    expect(rowMotion('minute', carried).carriedAt.orNull()?.drift).toEqual({x: 5, y: 40});
   });
 
   test('should settle from where it was let go', () => {
     const carried = after(liftedMinute, tableActions.drifted({clientX: 10, clientY: 60}));
     const hourFirst = arrangements.movedTo(standing, 'minute', 1);
-    const from = tableReads.rowOffsetIn('minute', hourFirst)(shown(carried, order, hourFirst)).orElse(nowhere);
+    const from = tableReads.motionOfCell('lookback', 'minute')(shown(carried, order, hourFirst))
+      .carriedAt.orElse(nowhere);
 
     const dropped = tableReducer(carried, tableActions.dropped({
       carry: {type: 'row', held: 'minute'}, from, landing: {name: 'minute', order: hourFirst}
@@ -166,7 +168,8 @@ describe('a cell that is settling', () => {
       name: 'sells', to: 2, widths, order: arrangements.movedTo(order, 'trades', 2)
     }));
 
-    expect(columnMotion('trades', shoved)).toEqual({settlingFrom: from, shoved: {toward: 'end', by: 70}});
+    expect(columnMotion('trades', shoved).settlingFrom).toEqual(from);
+    expect(columnMotion('trades', shoved).shoved).toEqual({toward: 'end', by: 70});
   });
 
   test('should be at rest once another column is lifted', () => {
@@ -201,7 +204,7 @@ describe('a cell of what is in hand', () => {
   test('should be carried with its column, as far as the pointer has gone', () => {
     const carried = after(liftedTrades, tableActions.drifted({clientX: 130, clientY: 25}));
 
-    expect(cellMotion('trades', 'hour', carried).carriedAt?.drift).toEqual({x: 30, y: 15});
+    expect(cellMotion('trades', 'hour', carried).carriedAt.orNull()?.drift).toEqual({x: 30, y: 15});
   });
 
   test('should stay under the pointer once the row beside its own gives way', () => {
@@ -210,19 +213,20 @@ describe('a cell of what is in hand', () => {
     }));
     const hourFirst = arrangements.movedTo(standing, 'minute', 1);
 
-    expect(tableReads.motionOfCell('buys', 'minute')(shown(crossed, order, hourFirst)).carriedAt?.seat)
+    expect(tableReads.motionOfCell('buys', 'minute')(shown(crossed, order, hourFirst)).carriedAt.orNull()?.seat)
       .toEqual({x: 0, y: -50});
   });
 
   test('should leave the cells beside it in their own places', () => {
     const crossed = shown(after(liftedTrades, tradesPast('buys')), arrangements.movedTo(order, 'trades', 2));
 
-    expect(order.filter(name => has(tableReads.motionOfCell(name, 'hour')(crossed).carriedAt))).toEqual(['trades']);
+    expect(order.filter(name => not(tableReads.motionOfCell(name, 'hour')(crossed).carriedAt.isNothing)))
+      .toEqual(['trades']);
   });
 
   test('should be carried with its row', () => {
     const carried = after(liftedMinute);
 
-    expect(standing.filter(key => has(cellMotion('buys', key, carried).carriedAt))).toEqual(['minute']);
+    expect(standing.filter(key => not(cellMotion('buys', key, carried).carriedAt.isNothing))).toEqual(['minute']);
   });
 });

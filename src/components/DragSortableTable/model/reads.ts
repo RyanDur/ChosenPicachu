@@ -43,8 +43,8 @@ const columnGripped = (name: string) => ({state}: TableView): boolean => columnR
 
 const report = ({state}: TableView): Maybe<Report> => maybe(state.report);
 
-const carriedAt = (view: TableView, held: Maybe<ColumnDrag | RowDrag>): CellOffset | undefined =>
-  held.map(() => drags.carriedOffset(view.state, order(view), standing(view))).orElse(undefined);
+const carriedAt = (view: TableView, held: Maybe<ColumnDrag | RowDrag>): Maybe<CellOffset> =>
+  held.map(() => drags.carriedOffset(view.state, order(view), standing(view)));
 
 const motionOfColumn = (name: string) => (view: TableView): CellMotion =>
   ({...view.state.columnTraces[name], carriedAt: carriedAt(view, columnDrag(name)(view))});
@@ -56,17 +56,11 @@ const motionOfCell = (column: string, row: string) => (view: TableView): CellMot
   const ofColumn = motionOfColumn(column)(view);
   const ofRow = motionOfRow(row)(view);
   return {
-    carriedAt: ofColumn.carriedAt ?? ofRow.carriedAt,
+    carriedAt: ofColumn.carriedAt.or(() => ofRow.carriedAt),
     settlingFrom: ofColumn.settlingFrom ?? ofRow.settlingFrom,
     shoved: ofColumn.shoved ?? ofRow.shoved
   };
 };
-
-const columnOffsetIn = (name: string, order: readonly string[]) => (view: TableView): Maybe<CellOffset> =>
-  columnDrag(name)(view).map(() => drags.carriedOffset(view.state, order, standing(view)));
-
-const rowOffsetIn = (key: string, standing: readonly string[]) => (view: TableView): Maybe<CellOffset> =>
-  rowDrag(key)(view).map(() => drags.carriedOffset(view.state, order(view), standing));
 
 export const tableReads = {
   order,
@@ -86,7 +80,5 @@ export const tableReads = {
   columnGripped,
   report,
   motionOfColumn,
-  motionOfCell,
-  columnOffsetIn,
-  rowOffsetIn
+  motionOfCell
 };

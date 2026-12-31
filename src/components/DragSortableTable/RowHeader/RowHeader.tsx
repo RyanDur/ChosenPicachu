@@ -21,7 +21,6 @@ export const RowHeader: FC<ComponentProps<'th'> & {column: string; row: string; 
   const standing = useTableRead(tableReads.standing);
   const position = useTableRead(tableReads.positionOfRow(row));
   const drag = useTableRead(tableReads.rowDrag(row));
-  const offset = useTableRead(tableReads.rowOffsetIn(row, standing));
   const {measured} = useTableMeasures();
   const cellKey = useMemo(() => ({column, row}), [column, row]);
   const measuredCell = useMeasuringRef(selfMeasures.rowHeader, cellKey);
@@ -53,7 +52,9 @@ export const RowHeader: FC<ComponentProps<'th'> & {column: string; row: string; 
   };
   const release = (): void => {
     drag.map(held => drags.rowLanding(held, standing).either(landed, carriedHome));
-    offset.map(from => dispatch(tableActions.dropped({carry: {type: 'row', held: row}, from, landing: {name: label, order: standing}})));
+    motion.carriedAt.map(from => dispatch(tableActions.dropped({
+      carry: {type: 'row', held: row}, from, landing: {name: label, order: standing}
+    })));
   };
 
   return <th {...th} ref={measuredCell} scope="row" aria-label={label}
