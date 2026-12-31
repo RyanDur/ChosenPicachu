@@ -1,5 +1,6 @@
 import {Maybe, maybe} from '@ryandur/sand';
 import {unions} from '@components/unions';
+import {zonedTime} from '@components/dates/zonedTime';
 import {coinbaseHistory} from '@components/market';
 import {plainHistory} from '@components/market/plainTypeScript';
 import {Candle, candles, Period, periods} from '@components/market/candles';
@@ -78,7 +79,6 @@ const joined = (past: Past, requestWay: RequestWay, arrived: number): JoinedHist
   };
 };
 
-const clockTime = (openedAt: number): string =>
-  new Date(openedAt).toLocaleTimeString('en-US', {hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'UTC'});
+const clockTime = (openedAt: number): string => zonedTime.hourAndMinute(openedAt, 'UTC');
 
 export const pastMinutes = {seeds, shown, joined, clockTime};
