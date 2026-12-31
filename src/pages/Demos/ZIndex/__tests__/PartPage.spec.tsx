@@ -69,7 +69,7 @@ describe('why Third is on top, on its own page', () => {
 
     const page = await demoTabs.arrivedOn('Z-index');
 
-    expect(demosPage.linksFrom(page, demosAt('accordions/a-box-remembers-the-fold')))
+    expect(demosPage.linksTo(page, demosAt('accordions/a-box-remembers-the-fold')))
       .toContainEqual(['a class', demosAt('accordions/a-box-remembers-the-fold')]);
   });
 
@@ -78,7 +78,7 @@ describe('why Third is on top, on its own page', () => {
 
     const page = await demoTabs.arrivedOn('Z-index');
 
-    expect(demosPage.linksFrom(page, demosAt('accordions/a-box-remembers-the-fold')))
+    expect(demosPage.linksTo(page, demosAt('accordions/a-box-remembers-the-fold')))
       .toContainEqual(['A box remembers the fold, and a rule reads it', demosAt('accordions/a-box-remembers-the-fold')]);
   });
 
