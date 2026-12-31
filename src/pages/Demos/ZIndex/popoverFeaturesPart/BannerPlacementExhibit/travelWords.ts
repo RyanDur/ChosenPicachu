@@ -1,5 +1,5 @@
 import {maybe} from '@ryandur/sand';
-import {edgeBanners, Travel} from './edgeBanners';
+import {Travel, travels} from './travels';
 
 const names: Record<Travel, string> = {
   down: 'below',
@@ -9,7 +9,7 @@ const names: Record<Travel, string> = {
 };
 
 const placedBeside = (travel: Travel): string =>
-  edgeBanners.isSideways(travel) ? `${names[travel]} of` : names[travel];
+  travels.isSideways(travel) ? `${names[travel]} of` : names[travel];
 
 const stacking = (goes?: Travel): string => maybe(goes)
   .map(travel => ` Each Save adds a banner ${placedBeside(travel)} the ones already up, until all four are.`).orElse('');
