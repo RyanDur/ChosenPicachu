@@ -40,11 +40,8 @@ export const DraggableColumn: FC<ComponentProps<'th'> & {column: string}> = ({
   const {sorted, data} = useTableRead(tableReads.columnNamed(column))
     .orElse(tableReads.unknownColumn(column));
   const width = useTableRead(tableReads.widthOfColumn(column));
-  const {settlingFrom, shoved} = useTableRead(tableReads.columnTraces(column));
-  const carried = useTableRead(tableReads.columnHeld(column));
+  const motion = useTableRead(tableReads.motionOfColumn(column));
   const drag = useTableRead(tableReads.columnDrag(column));
-  const seat = useTableRead(tableReads.seatOfColumn(column));
-  const drift = useTableRead(tableReads.driftOfColumn(column));
   const offset = useTableRead(tableReads.columnOffsetIn(column, order));
   const travels = useTableRead(tableReads.columnTravels(column));
   const movable = useHydration() && travels;
@@ -80,8 +77,7 @@ export const DraggableColumn: FC<ComponentProps<'th'> & {column: string}> = ({
   return <th {...th} ref={measuredHeader}
     data-column={column}
     className={classes.of(
-      className, 'header-cell cell', ...looks.headerNeeds(movable, width),
-      ...looks.motionStates(carried, settlingFrom, shoved))}
+      className, 'header-cell cell', ...looks.headerNeeds(movable, width), ...looks.motionStates(motion))}
     scope="col"
     aria-label={data.label}
     aria-sort={sorted}
@@ -94,7 +90,7 @@ export const DraggableColumn: FC<ComponentProps<'th'> & {column: string}> = ({
     onAnimationEnd={() => dispatch(tableActions.settled({carry: {type: 'column', held: column}}))}
     style={{
       '--share': width.map(shares.width).orElse(undefined),
-      ...looks.placement({seat, drift, settlingFrom, shove: shoved})
+      ...looks.placement(motion)
     }}>
     <span className="ellipsis">{data.label}</span>
     {children}

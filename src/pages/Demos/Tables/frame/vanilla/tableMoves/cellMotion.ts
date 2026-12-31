@@ -1,45 +1,11 @@
 import {maybe} from '@ryandur/sand';
-import {looks, tableReads, TableState, TableView} from '@components/DragSortableTable/model';
+import {CellMotion, looks, tableReads, TableState, TableView} from '@components/DragSortableTable/model';
 import {frameColumns, MountedTable, mountedTable} from '../tableBehavior';
 
-type CellLook = {
-  readonly states: ReturnType<typeof looks.motionStates>;
-  readonly placement: ReturnType<typeof looks.placement>;
-};
-
-const headerLook = (view: TableView, column: string): CellLook => {
-  const {settlingFrom, shoved} = tableReads.columnTraces(column)(view);
-  return {
-    states: looks.motionStates(tableReads.columnHeld(column)(view), settlingFrom, shoved),
-    placement: looks.placement({
-      seat: tableReads.seatOfColumn(column)(view),
-      drift: tableReads.driftOfColumn(column)(view),
-      settlingFrom,
-      shove: shoved
-    })
-  };
-};
-
-const cellLook = (view: TableView, column: string, row: string): CellLook => {
-  const ofColumn = tableReads.columnTraces(column)(view);
-  const ofRow = tableReads.rowTraces(row)(view);
-  const settlingFrom = ofColumn.settlingFrom ?? ofRow.settlingFrom;
-  const shove = ofColumn.shoved ?? ofRow.shoved;
-  return {
-    states: looks.motionStates(
-      tableReads.columnHeld(column)(view) || tableReads.rowHeld(row)(view), settlingFrom, shove),
-    placement: looks.placement({
-      seat: tableReads.seatOfColumn(column)(view).or(() => tableReads.seatOfRow(row)(view)),
-      drift: tableReads.driftOfColumn(column)(view).or(() => tableReads.driftOfRow(row)(view)),
-      settlingFrom,
-      shove
-    })
-  };
-};
-
-const wear = (cell: HTMLTableCellElement, {states, placement}: CellLook): void => {
-  looks.motions.forEach(motion => cell.classList.toggle(motion, states.includes(motion)));
-  Object.entries(placement).forEach(([property, length]) =>
+const wear = (cell: HTMLTableCellElement, motion: CellMotion): void => {
+  const states = looks.motionStates(motion);
+  looks.motions.forEach(state => cell.classList.toggle(state, states.includes(state)));
+  Object.entries(looks.placement(motion)).forEach(([property, length]) =>
     cell.style.setProperty(property, maybe(length).map(String).orElse('')));
 };
 
@@ -47,9 +13,9 @@ const dress = ({table, lanes, columns, standing}: MountedTable, state: TableStat
   const view: TableView = {state, columns: columns(), rows: standing().map(key => ({key, values: {}}))};
   const names = frameColumns.shown(table);
   mountedTable.columnHeaders(table).forEach(header =>
-    wear(header, headerLook(view, mountedTable.columnOfHeader(header))));
+    wear(header, tableReads.motionOfColumn(mountedTable.columnOfHeader(header))(view)));
   lanes.forEach((lane, row) =>
-    names.forEach((column, at) => wear(lane.cells[at], cellLook(view, column, row))));
+    names.forEach((column, at) => wear(lane.cells[at], tableReads.motionOfCell(column, row)(view))));
 };
 
 export const cellMotion = {dress};

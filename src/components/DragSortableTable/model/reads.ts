@@ -2,12 +2,11 @@ import {CellOffset} from './cellOffset';
 import {columnResizes} from './columnResizes';
 import {ColumnDrag, RowDrag, drags} from './drags';
 import {Report} from './report';
-import {maybe, Maybe, not, nothing} from '@ryandur/sand';
+import {maybe, Maybe, not} from '@ryandur/sand';
 import {shares} from './shares';
 import {TableColumn, ColumnLabel, TableView} from './tableState';
 import {survey} from './survey';
-import {ColumnShove, RowShove, Trace} from './traces';
-import {Drift} from './travel';
+import {CellMotion} from './traces';
 
 const order = ({columns}: TableView): readonly string[] => columns.map(({name}) => name);
 const standing = ({rows}: TableView): readonly string[] => rows.map(({key}) => key);
@@ -23,11 +22,6 @@ const widthOfColumn = (name: string) => ({state}: TableView): Maybe<number> =>
 
 const namedShareOfColumn = (name: string) => ({state}: TableView): Maybe<number> =>
   columnResizes.namedShare(state, name);
-
-const columnTraces = (name: string) => ({state}: TableView): Trace<ColumnShove> =>
-  maybe(state.columnTraces[name]).orElse({});
-
-const rowTraces = (key: string) => ({state}: TableView): Trace<RowShove> => maybe(state.rowTraces[key]).orElse({});
 
 const positionOfColumn = (name: string) => (view: TableView): number => order(view).indexOf(name);
 
@@ -45,28 +39,28 @@ const columnDrag = (name: string) => ({state}: TableView): Maybe<ColumnDrag> => 
 
 const rowDrag = (key: string) => ({state}: TableView): Maybe<RowDrag> => drags.ofRow(state, key);
 
-const columnHeld = (name: string) => (view: TableView): boolean => not(columnDrag(name)(view).isNothing);
-
 const columnGripped = (name: string) => ({state}: TableView): boolean => columnResizes.pointerHolds(state, name);
 
 const report = ({state}: TableView): Maybe<Report> => maybe(state.report);
 
-const rowHeld = (key: string) => (view: TableView): boolean => not(rowDrag(key)(view).isNothing);
+const carriedAt = (view: TableView, held: Maybe<ColumnDrag | RowDrag>): CellOffset | undefined =>
+  held.map(() => drags.carriedOffset(view.state, order(view), standing(view))).orElse(undefined);
 
-const seatOffset = (view: TableView): Maybe<Drift> =>
-  drags.seatOffset(view.state, order(view), standing(view));
+const motionOfColumn = (name: string) => (view: TableView): CellMotion =>
+  ({...view.state.columnTraces[name], carriedAt: carriedAt(view, columnDrag(name)(view))});
 
-const seatOfColumn = (name: string) => (view: TableView): Maybe<Drift> =>
-  columnHeld(name)(view) ? seatOffset(view) : nothing();
+const motionOfRow = (key: string) => (view: TableView): CellMotion =>
+  ({...view.state.rowTraces[key], carriedAt: carriedAt(view, rowDrag(key)(view))});
 
-const seatOfRow = (key: string) => (view: TableView): Maybe<Drift> =>
-  rowHeld(key)(view) ? seatOffset(view) : nothing();
-
-const driftOfColumn = (name: string) => (view: TableView): Maybe<Drift> =>
-  columnDrag(name)(view).map(drag => drag.drift);
-
-const driftOfRow = (key: string) => (view: TableView): Maybe<Drift> =>
-  rowDrag(key)(view).map(drag => drag.drift);
+const motionOfCell = (column: string, row: string) => (view: TableView): CellMotion => {
+  const ofColumn = motionOfColumn(column)(view);
+  const ofRow = motionOfRow(row)(view);
+  return {
+    carriedAt: ofColumn.carriedAt ?? ofRow.carriedAt,
+    settlingFrom: ofColumn.settlingFrom ?? ofRow.settlingFrom,
+    shoved: ofColumn.shoved ?? ofRow.shoved
+  };
+};
 
 const columnOffsetIn = (name: string, order: readonly string[]) => (view: TableView): Maybe<CellOffset> =>
   columnDrag(name)(view).map(() => drags.carriedOffset(view.state, order, standing(view)));
@@ -82,8 +76,6 @@ export const tableReads = {
   unknownColumn,
   widthOfColumn,
   namedShareOfColumn,
-  columnTraces,
-  rowTraces,
   positionOfRow,
   columnCount,
   rowCount,
@@ -91,14 +83,10 @@ export const tableReads = {
   neighborOfColumn,
   columnDrag,
   rowDrag,
-  columnHeld,
   columnGripped,
   report,
-  rowHeld,
-  seatOfColumn,
-  seatOfRow,
-  driftOfColumn,
-  driftOfRow,
+  motionOfColumn,
+  motionOfCell,
   columnOffsetIn,
   rowOffsetIn
 };

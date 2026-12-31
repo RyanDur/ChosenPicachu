@@ -16,6 +16,8 @@ export type Trace<Shove> = {
   readonly shoved?: Shove;
 };
 
+export type CellMotion = Trace<ColumnShove | RowShove> & {readonly carriedAt?: CellOffset};
+
 export type Traces = {
   readonly columnTraces: Readonly<Record<string, Trace<ColumnShove>>>;
   readonly rowTraces: Readonly<Record<string, Trace<RowShove>>>;

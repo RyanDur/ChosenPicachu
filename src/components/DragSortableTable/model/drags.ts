@@ -111,6 +111,5 @@ export const drags = {
   rowLanding,
   givenUnderHand,
   ground,
-  seatOffset,
   carriedOffset
 };
