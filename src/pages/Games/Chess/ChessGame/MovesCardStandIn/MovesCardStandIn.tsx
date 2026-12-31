@@ -10,7 +10,7 @@ export const MovesCardStandIn: FC = () => {
   const {said: warned} = useWarning();
   const draw = useDraw();
   const {shown} = useMovesCard();
-  return not(shown) && (has(warned) || draw.isOffered) && <section className="card-stand-in">
+  return not(shown) && (has(warned) || draw.isOffered) && <section className="moves-card-stand-in card-stand-in">
     {has(warned) && <p className="paragraph muted-ink">{warned}</p>}
     <DrawOffer/>
   </section>;

@@ -1,4 +1,4 @@
-.chess-game > .card-stand-in {
+.moves-card-stand-in {
   display: grid;
   gap: var(--base);
 }
