@@ -4,7 +4,6 @@ import {outdatedTab} from '@__test_support/outdatedTab';
 import {environment} from '@transport';
 import {sentChallenges} from '@components/lichess/__test_support';
 import {waitingChallengeList} from '../WaitingChallengeList/__test_support/waitingChallengeList';
-import {chessDashboard} from '../../ChessClub/ChessDashboard/__test_support/chessDashboard';
 import {signIn} from '../../seat/__test_support/signIn';
 
 // jsdom has no locks, and Node's are the same Web Locks a browser has
@@ -25,12 +24,12 @@ describe('challenges with this site open in two tabs', () => {
     const {streams, opensTab} = signedIn();
     const first = opensTab();
     await streams.live();
-    expect(chessDashboard.saysIfAny(elsewhere)).not.toBeInTheDocument();
+    expect(await waitingChallengeList.saysIfAny(elsewhere)).not.toBeInTheDocument();
     first.goesToBackground();
 
     opensTab();
 
-    expect(await chessDashboard.says(elsewhere)).toBeVisible();
+    expect(await waitingChallengeList.says(elsewhere)).toBeVisible();
     expect(streams.timesOpened()).toBe(1);
   });
 
@@ -40,7 +39,7 @@ describe('challenges with this site open in two tabs', () => {
 
     opensTab();
 
-    expect(await chessDashboard.says(elsewhere)).toBeVisible();
+    expect(await waitingChallengeList.says(elsewhere)).toBeVisible();
     expect(streams.timesOpened()).toBe(0);
   });
 
@@ -50,13 +49,13 @@ describe('challenges with this site open in two tabs', () => {
     const heard = await streams.live();
     first.goesToBackground();
     opensTab();
-    await chessDashboard.says(elsewhere);
+    await waitingChallengeList.says(elsewhere);
 
     first.closes();
 
     await waitFor(async () => expect(await streams.live()).not.toBe(heard));
     (await streams.live()).sends(sentChallenges.waiting());
     expect(await waitingChallengeList.names()).toEqual(['marco_egret challenges you']);
-    expect(chessDashboard.saysIfAny(elsewhere)).not.toBeInTheDocument();
+    expect(await waitingChallengeList.saysIfAny(elsewhere)).not.toBeInTheDocument();
   });
 });
