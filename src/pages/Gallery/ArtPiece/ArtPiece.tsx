@@ -19,14 +19,13 @@ export const ArtPiece: FC = () => {
   const {easel, dispatch} = useEasel();
   const collections = useGalleryCollections();
   const dispatchBanner = useBannerDispatch();
-  const {'gallery-tab': museum} = useGallery();
+  const {'gallery-tab': museum = openingChoices.museum} = useGallery();
   const {id} = useParams<{id: string}>();
   const hydrated = useHydration();
 
   useEffect(() => museumReply.ask(
     hydrated
-      ? maybe(id).map(chosen => () =>
-        collections.work({id: chosen, museum: maybe(museum).orElse(openingChoices.museum)}))
+      ? maybe(id).map(chosen => () => collections.work({id: chosen, museum}))
       : nothing(),
     dispatch,
     error => dispatchBanner(bannerChange.raised(errorPhrases.with('the museum')(error)))
