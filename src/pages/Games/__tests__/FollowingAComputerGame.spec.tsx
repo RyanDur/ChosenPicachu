@@ -111,7 +111,7 @@ describe('following a game against the computer', () => {
 
     stream.sends(lichessGame.full('e2e4 e7e5 g1f3 b8c6 f1c4 g8f6'));
 
-    await waitFor(() => expect(chessGame.noMoreRoomSaidIfAny()).toBeVisible());
+    expect(await chessGame.noMoreRoomSaid()).toBeVisible();
   });
 
   test('should say the board may be behind because Lichess is busy when it asks for a wait', async () => {
@@ -399,7 +399,7 @@ describe('the address of a game this browser does not keep', () => {
     (await streams.live()).sends(lichessGame.full('e2e4'));
 
     expect(await chessBoard.nameOf('e4')).toBe('e4, white pawn');
-    await waitFor(() => expect(chessGame.noMoreRoomSaidIfAny()).toBeVisible());
+    expect(await chessGame.noMoreRoomSaid()).toBeVisible();
   });
 
   test('should say it is asking Lichess until the answer comes', async () => {

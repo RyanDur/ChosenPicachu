@@ -40,6 +40,8 @@ const saidIfAny = (words: string): HTMLElement | null =>
 
 const noMoreRoom = /This browser has no more room/;
 
+const noMoreRoomSaid = (): Promise<HTMLElement> => roleText.find(document.body, 'paragraph', noMoreRoom);
+
 const noMoreRoomSaidIfAny = (): HTMLElement | null => roleText.ifAny(document.body, 'paragraph', noMoreRoom);
 
 const bringPawnToLastRow = (): Promise<void> => chessBoard.pressInTurn(
@@ -62,6 +64,6 @@ const saidUnderBoard = async (): Promise<(string | null)[]> => {
 };
 
 export const chessGame = {
-  found, whitePlays, givesMateAsBlack, heard, saidWhenFirstShown, said, saidIfAny, noMoreRoomSaidIfAny,
+  found, whitePlays, givesMateAsBlack, heard, saidWhenFirstShown, said, saidIfAny, noMoreRoomSaid, noMoreRoomSaidIfAny,
   bringPawnToLastRow, makeRoomToCastle, bringPositionUpThreeTimes, saidUnderBoard
 };
