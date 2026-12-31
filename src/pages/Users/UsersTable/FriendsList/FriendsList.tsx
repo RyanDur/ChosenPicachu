@@ -1,23 +1,15 @@
 import {ChangeEvent, FC} from 'react';
-import {has, Maybe, maybe, not} from '@ryandur/sand';
-import {
-  FriendChange, friendChanges, profile, User, usersActions, usersSelectors, useUsersDispatch, useUsersSelector, useUser
-} from '@components/roster';
+import {has, not} from '@ryandur/sand';
+import {profile, usersActions, usersSelectors, useUsersDispatch, useUsersSelector, useUser} from '@components/roster';
 import {usePageTime} from '@page/pageTime';
+import {useFriendsReport} from './useFriendsReport';
 import cancelIcon from '../../../../assets/icons/cancel.svg?url';
 import './FriendsList.css';
-
-const toldFor = (user: User, users: readonly User[], report: Maybe<FriendChange>): string =>
-  report
-    .mBind(friendChange => maybe(friendChange, asked => friendChanges.reached(user.friends, asked)))
-    .mBind(friendChange => maybe(users.find(({id}) => id === friendChange.friendId))
-      .map(friend => friendChanges.told(profile.fullName(friend), friendChange)))
-    .orElse('');
 
 export const FriendsList: FC<{userId: string}> = ({userId}) => {
   const dispatch = useUsersDispatch();
   const users = useUsersSelector(usersSelectors.arranged(usePageTime().today()));
-  const report = useUsersSelector(usersSelectors.friendsReportOf(userId));
+  const report = useFriendsReport(userId);
 
   return useUser(userId).whenFound(user => {
     const friends = user.friends
@@ -50,7 +42,7 @@ export const FriendsList: FC<{userId: string}> = ({userId}) => {
                 profile.fullName(potentialFriend)
               }</option>)
           ]}</select>}
-      <output className="off-screen" aria-label="friends report">{toldFor(user, users, report)}</output>
+      <output className="off-screen" aria-label="friends report">{report}</output>
     </fieldset>;
   });
 };
