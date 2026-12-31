@@ -3,6 +3,8 @@ import userEvent from '@testing-library/user-event';
 import {computeAccessibleName} from 'dom-accessibility-api';
 import {has} from '@ryandur/sand';
 import {Paths} from '@navigation';
+import {roleText} from '@__test_support/roleText';
+import {chessClub} from '../../../ChessClub/__test_support/chessClub';
 
 const tabs = (): Promise<HTMLElement> => screen.findByRole('navigation', {name: 'Chess club'});
 
@@ -89,6 +91,9 @@ export const friends = {
   landing: (): Promise<HTMLElement> => screen.findByRole('region', {name: 'Who you follow'}),
   heard: (): (string | null)[] =>
     screen.getAllByRole('status', {name: ''}).map(({textContent}) => textContent).filter(words => has(words)),
+  announces: async (words: string): Promise<HTMLElement> => roleText.find(await chessClub.found(), 'status', words),
+  saysIfAny: async (words: string): Promise<HTMLElement | null> =>
+    roleText.ifAny(await chessClub.found(), words),
   parts: (): HTMLElement[] => screen.getAllByRole('region', {name: 'Who you follow'}),
   names,
   row,

@@ -185,8 +185,6 @@ export const signIn = {
   signsOutOfBoth: (): Promise<void> => chooses('Sign out, then go to Lichess'),
   signedInLine: (): string | null => screen.getByText(/^Signed in with Lichess as/).textContent,
   player,
-  saysIfAny: (words: string): HTMLElement | null => screen.queryByText(words),
-  says: (words: string): Promise<HTMLElement> => screen.findByText(words),
   saysInDialog: (words: string): Promise<HTMLElement> => within(dialog()).findByText(words),
   address, reaches
 };
