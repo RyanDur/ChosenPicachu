@@ -4,7 +4,7 @@ import {has, maybe, not} from '@ryandur/sand';
 import {sheetClassesOver} from '../classes/index.mjs';
 import {diskFiles} from '../diskFiles.mjs';
 import {importReads} from './importReads.mjs';
-import {importTableOver} from './importTableOver.mjs';
+import {importsOver} from './importsOver.mjs';
 import {siteImports} from './siteImports.mjs';
 import {sitePaths} from './sitePaths.mjs';
 
@@ -44,10 +44,10 @@ export const ownDirectoryOver = (src, readToo = []) => {
   const readsOf = file => siteImports.readBy(file).map(({specifier}) =>
     ({file, target: sitePaths.resolved(specifier.replace(/\?frame$/, ''), file).file}));
 
-  const reads = importTableOver([src, ...readToo], files => Map.groupBy(
+  const imports = importsOver([src, ...readToo], files => Map.groupBy(
     files.filter(file => not(sitePaths.isTestPlace(sitePaths.fromRoot(file)))).flatMap(readsOf), ({target}) => target));
   /** @param {string} target */
-  const readersOf = target => maybe(reads().get(target)).orElse([]).map(({file}) => file);
+  const readersOf = target => maybe(imports().get(target)).orElse([]).map(({file}) => file);
 
   /** @type {(sheet: string, component: string) => boolean} */
   const isWornByOthers = (sheet, component) => {

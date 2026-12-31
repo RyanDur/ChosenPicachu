@@ -18,7 +18,7 @@ describe('the imports read by a process that keeps running', () => {
 
   beforeEach(() => {
     vi.useFakeTimers({toFake: ['performance']});
-    src = mkdtempSync(join(tmpdir(), 'import-table-'));
+    src = mkdtempSync(join(tmpdir(), 'imports-'));
     mkdirSync(at('steps'));
     writeFileSync(at('steps/words.ts'), 'export const words = {};');
     writeFileSync(at('steps/Story.tsx'), "import {words} from './words';");
