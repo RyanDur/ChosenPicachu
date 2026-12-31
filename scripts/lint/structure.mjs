@@ -210,6 +210,16 @@ const noPageInComponent = ruleWith('no component imports from a page', (file, re
   not(file.startsWith('src/components/')) ? {} : importsWhere(file, path => path !== '' && inside(join(src, 'pages'), path), (node, specifier) =>
     report(node, `${file} is in src/components, which imports nothing from a page, and ${specifier} is one (.claude/rules/architecture.md)`)));
 
+const loadedByNode = 'src/pages/Practice/drawings/';
+
+const fileEndingPattern = /^[.@].*\.tsx?$/;
+
+const noFileEnding = ruleWith('an import names a file without its ending', (file, report) =>
+  file.startsWith(loadedByNode) ? {} : importsWhere(file,
+    (_path, specifier) => fileEndingPattern.test(specifier),
+    (node, specifier) => report(node,
+      `${specifier} is imported without its ending; only ${loadedByNode}, which Vite's config reads, names one (.claude/rules/modules.md)`)));
+
 const domainPathPattern = /^src\/components\/[a-z][^/]*\//;
 
 const domainImportRoots = ['components', 'transport'].map(place => join(src, place));
@@ -511,6 +521,7 @@ export const structure = {
     'one-export': oneExport,
     'through-index': throughIndex,
     'no-page-in-a-component': noPageInComponent,
+    'no-file-ending': noFileEnding,
     'no-shell-in-a-domain': noShellInDomain,
     'index-top-level': indexTopLevel,
     'by-feature': byFeature,

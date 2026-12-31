@@ -662,6 +662,7 @@ module.exports = [
       'structure/file-name-case': 'error',
       'structure/noun-name': 'error',
       'structure/no-page-in-a-component': 'error',
+      'structure/no-file-ending': 'error',
       'structure/no-shell-in-a-domain': 'error'
     }
   }
