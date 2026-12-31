@@ -25,18 +25,21 @@ const tellPage = ({order, store, table}: MountedTable): void => {
 
 const surveyOf = ({drag}: TableState) => maybe(drag).map(held => held.survey).orNull();
 
+const changesBetween = (previous: TableState, next: TableState) =>
+  (...parts: (keyof TableState)[]): boolean => parts.some(part => previous[part] !== next[part]);
+
 const dress = (context: MountedTable, previous: TableState, next: TableState): void => {
-  if (previous.widths !== next.widths || previous.columnResize !== next.columnResize) {
+  const changed = changesBetween(previous, next);
+  if (changed('widths', 'columnResize')) {
     headerShares.dress(context);
   }
-  if (previous.drag !== next.drag
-    || previous.columnTraces !== next.columnTraces || previous.rowTraces !== next.rowTraces) {
+  if (changed('drag', 'columnTraces', 'rowTraces')) {
     cellMotion.dress(context, next);
   }
-  if (previous.report !== next.report) {
+  if (changed('report')) {
     context.report(maybe(next.report));
   }
-  if (previous.report !== next.report || surveyOf(previous) !== surveyOf(next) || previous.widths !== next.widths) {
+  if (changed('report', 'widths') || surveyOf(previous) !== surveyOf(next)) {
     tellPage(context);
   }
 };
