@@ -5,7 +5,7 @@ import {GameAction, GameRecord} from '@components/chess/game';
 import {GameActionFailure} from '@components/lichess';
 import {KeepFailure} from '../../keptGames';
 import {DrawRequest, DrawReport} from '../draws';
-import {PlayerChoice} from './playerChoice';
+import {PlayerAction} from './playerAction';
 
 export type KeepingTold = {readonly type: 'keepingTold'; readonly notKept?: KeepFailure};
 export type Followed = {
@@ -27,7 +27,7 @@ type Entered = {readonly type: 'entered'; readonly at: number};
 type TimeTold = {readonly type: 'timeTold'; readonly left: TimeLeft; readonly at: number};
 
 export type OpenGameChange =
-  | PlayerChoice | KeepingTold | Followed | NotPlayed | NotResigned
+  | PlayerAction | KeepingTold | Followed | NotPlayed | NotResigned
   | DrawTaken | DrawNotTaken | DrawUnheard
   | TimePassed | Exited | PageHidden | Entered | TimeTold;
 

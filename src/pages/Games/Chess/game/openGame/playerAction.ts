@@ -1,13 +1,13 @@
 import {actions} from '@components/store';
 import {DrawRequest} from '../draws';
 
-export type PlayerChoice =
+export type PlayerAction =
   | {readonly type: 'resignationChosen'}
   | {readonly type: 'drawAsked'; readonly asked: DrawRequest};
 
-const choice = actions.creatorsOf<PlayerChoice>();
+const action = actions.creatorsOf<PlayerAction>();
 
-export const playerChoice = {
-  resignationChosen: choice('resignationChosen'),
-  drawAsked: choice('drawAsked')
+export const playerAction = {
+  resignationChosen: action('resignationChosen'),
+  drawAsked: action('drawAsked')
 };
