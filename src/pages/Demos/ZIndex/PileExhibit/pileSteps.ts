@@ -1,4 +1,4 @@
-import type {Step} from './usePile';
+export type Step = 'block' | 'inline' | 'overlap' | 'z-index';
 
 export type Flow = Extract<Step, 'block' | 'inline'>;
 

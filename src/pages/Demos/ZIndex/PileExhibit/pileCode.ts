@@ -1,7 +1,7 @@
 import {Line, lines} from '@components/samples';
 import {RaisedCard} from '../../readerSettings';
 import {Card} from './pileOrder';
-import {Step} from './usePile';
+import {Step} from './pileSteps';
 
 const names: Record<RaisedCard, string> = {none: 'None', first: 'First', second: 'Second', third: 'Third'};
 
