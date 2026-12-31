@@ -1,6 +1,7 @@
-import {has, not} from '@ryandur/sand';
+import {not} from '@ryandur/sand';
 import {arrangements} from '../arrangements';
 import {tableActions} from '../actions';
+import {looks} from '../looks';
 import {tableReads} from '../reads';
 import {tableReducer} from '../reducer';
 import {tableState} from '../tableState';
@@ -34,8 +35,7 @@ const columnMotion = (name: string, state: typeof tableState.resting) => tableRe
 const cellMotion = (column: string, row: string, state: typeof tableState.resting) =>
   tableReads.motionOfCell(column, row)(shown(state));
 const rowMotion = (key: string, state: typeof tableState.resting) => cellMotion('lookback', key, state);
-const isAtRest = ({carriedAt, settlingFrom, shoved}: ReturnType<typeof columnMotion>) =>
-  carriedAt.isNothing && not(has(settlingFrom)) && not(has(shoved));
+const isMoving = (motion: ReturnType<typeof columnMotion>) => looks.motionStates(motion).some(state => state !== false);
 
 describe('a column in hand', () => {
   test('should go as far as the pointer has', () => {
@@ -151,13 +151,13 @@ describe('a cell that is settling', () => {
   test('should be at rest once it has settled, while its neighbor still slides', () => {
     const settled = after(columnWalked('trades', 2), tableActions.settled({carry: {type: 'column', held: 'trades'}}));
 
-    expect(order.filter(name => not(isAtRest(columnMotion(name, settled))))).toEqual(['buys']);
+    expect(order.filter(name => isMoving(columnMotion(name, settled)))).toEqual(['buys']);
   });
 
   test('should be at rest once its row has settled, while the row beside it still slides', () => {
     const settled = after(rowWalked('minute', 1), tableActions.settled({carry: {type: 'row', held: 'minute'}}));
 
-    expect(standing.filter(key => not(isAtRest(rowMotion(key, settled))))).toEqual(['hour']);
+    expect(standing.filter(key => isMoving(rowMotion(key, settled)))).toEqual(['hour']);
   });
 
   test('should go on settling when another move shoves it', () => {
@@ -175,8 +175,8 @@ describe('a cell that is settling', () => {
   test('should be at rest once another column is lifted', () => {
     const lifted = after(columnWalked('sells', 2), rowWalked('minute', 1), liftedTrades);
 
-    expect(order.filter(name => not(isAtRest(columnMotion(name, lifted))))).toEqual(['trades']);
-    expect(standing.filter(key => not(isAtRest(rowMotion(key, lifted))))).toEqual([]);
+    expect(order.filter(name => isMoving(columnMotion(name, lifted)))).toEqual(['trades']);
+    expect(standing.filter(key => isMoving(rowMotion(key, lifted)))).toEqual([]);
   });
 });
 
