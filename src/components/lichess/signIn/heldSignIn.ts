@@ -77,7 +77,7 @@ const playerAfter = reducers.from<Player, SignInChange>({
 });
 
 export type HeldSignIn = {
-  readonly now: () => SignInState;
+  readonly state: () => SignInState;
   readonly onChange: (heard: () => void) => () => void;
   readonly onSignedOut: (heard: () => void) => () => void;
   readonly onSignInEnded: (heard: () => void) => () => void;
@@ -130,7 +130,7 @@ export const heldSignIn = ({browser, hearsOfStorage, now, timeouts, lichess}: He
   };
 
   return {
-    now: () => player.state.signInState,
+    state: () => player.state.signInState,
     onChange: heard => player.subscribe(() => heard()),
     onSignedOut: heard => player.subscribe((previous, current) => {
       const {signInState} = current();

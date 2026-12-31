@@ -19,7 +19,7 @@ export type SessionNeeds = {
 export type PlayerActs = GameActs & FollowedGameActs & ChallengeActs & OtherPlayerActs;
 
 export type PlayerSession = SignInReturn & Pick<
-  HeldSignIn, 'subscribe' | 'onSignedOut' | 'onSignInEnded' | 'readsAgain' | 'now' | 'signsOut' | 'signsOutToLeave'
+  HeldSignIn, 'subscribe' | 'onSignedOut' | 'onSignInEnded' | 'readsAgain' | 'state' | 'signsOut' | 'signsOutToLeave'
 > & {readonly acts: PlayerActs};
 
 export const playerSession = ({browser, hearsOfStorage, time, lichess, returnTo}: SessionNeeds): PlayerSession => {
@@ -35,7 +35,7 @@ export const playerSession = ({browser, hearsOfStorage, time, lichess, returnTo}
     onSignedOut: held.onSignedOut,
     onSignInEnded: held.onSignInEnded,
     readsAgain: held.readsAgain,
-    now: held.now,
+    state: held.state,
     ...signInReturn({held, browser, now, timeouts, lichess, returnTo}),
     signsOut: held.signsOut,
     signsOutToLeave: held.signsOutToLeave,
