@@ -1,18 +1,14 @@
 import {FC, ReactNode, useId} from 'react';
-import * as schema from 'schemawax';
-import {maybe, not} from '@ryandur/sand';
 import {Choice, PillGlider} from '@components/PillGlider';
 import {classes} from '@components';
-import {useDecodedSearchParams} from '@navigation/searchParams';
 import {carve, Line, lines, Snippet} from '@components/samples';
 import {exhibitSteps} from '../../../../exhibitSteps';
+import {Step, useClearfixStep} from './useClearfixStep';
 import sheet from './ClearfixTray.css?sample';
 import '../../../ZIndex.css';
 import '../../../../LittleWindow.css';
 import '../../../LittlePage.css';
 import './ClearfixTray.css';
-
-type Step = 'in-the-flow' | 'float' | 'the-clearfix' | 'what-we-have-now';
 
 const steps: Choice<Step>[] = exhibitSteps.numbered([
   {words: 'In the flow', value: 'in-the-flow'},
@@ -64,15 +60,8 @@ const markup: Line[] = [
   '<p>more of the page</p>'
 ].map(lines.plain);
 
-const firstStep: Step = 'in-the-flow';
-
 export const ClearfixTray: FC = () => {
-  const {'demos-clearfix': chosen, keep, without} = useDecodedSearchParams({
-    'demos-clearfix': schema.literalUnion('in-the-flow', 'float', 'the-clearfix', 'what-we-have-now')
-  });
-  const shown = maybe(chosen);
-  const isOpen = not(shown.isNothing);
-  const step = shown.orElse(firstStep);
+  const {step, isOpen, opens, closes, goesTo} = useClearfixStep();
   const {story, verdict, rules, parentLooks} = explanations[step];
   const pageLabelId = useId();
 
@@ -82,15 +71,14 @@ export const ClearfixTray: FC = () => {
     <details className="clearfix-tray" open={isOpen}
       onToggle={({currentTarget}) => {
         if (currentTarget.open === isOpen) return;
-        if (currentTarget.open) keep({'demos-clearfix': firstStep});
-        else without(['demos-clearfix']);
+        if (currentTarget.open) opens();
+        else closes();
       }}>
       <summary className="tray-opener button primary reachable">{isOpen ? 'Close' : 'Show me the clearfix'}</summary>
       <section className="tray-content">
         <fieldset>
           <legend className="drawn-legend">The parent that lost its height</legend>
-          <PillGlider name="clearfix" choices={steps} chosen={step}
-            onChosen={next => keep({'demos-clearfix': next})}/>
+          <PillGlider name="clearfix" choices={steps} chosen={step} onChosen={goesTo}/>
         </fieldset>
         <p className="paragraph">{story}</p>
         <section className="side-by-side">
