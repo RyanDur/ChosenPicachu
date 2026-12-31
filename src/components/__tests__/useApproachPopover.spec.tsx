@@ -3,7 +3,6 @@ import {FC} from 'react';
 import {useApproachPopover} from '@components';
 import {TestApp} from '@__test_support/TestApp';
 import {readerTime} from '@page/pageTime/__test_support';
-import {stillTime} from '@page/pageTime/stillTime';
 import {approachPopover} from '../__test_support/approachPopover';
 
 const mouseRestMilliseconds = 120;
@@ -17,22 +16,16 @@ const Explained: FC<{autoFocus?: boolean}> = ({autoFocus}) => {
 };
 
 describe('words shown on approach', () => {
-  test('should show once the mouse has rested on their button', async () => {
+  test('should show once the mouse has rested on their button, and not before', async () => {
     const steppedTime = readerTime.stepped();
     render(<TestApp time={steppedTime.time}><Explained/></TestApp>);
-
     await approachPopover.mouseRests();
-    await steppedTime.passes(mouseRestMilliseconds);
+
+    await steppedTime.passes(mouseRestMilliseconds - 1);
+    expect(approachPopover.words()).not.toBeVisible();
+    await steppedTime.passes(1);
 
     expect(approachPopover.words()).toBeVisible();
-  });
-
-  test('should wait for the mouse to rest before they show', async () => {
-    render(<TestApp time={stillTime}><Explained/></TestApp>);
-
-    await approachPopover.mouseRests();
-
-    expect(approachPopover.words()).not.toBeVisible();
   });
 
   test('should hide once the mouse leaves their button', async () => {
