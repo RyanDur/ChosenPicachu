@@ -20,6 +20,7 @@ import spokenWordsPath from '../../builds/StillTable/StillTableBuild/NumberNote/
 import spokenWordsContextPath from '../../builds/StillTable/StillTableBuild/NumberNote/spokenWordsContext.ts?path';
 import useSpokenWordsPath from '../../builds/StillTable/StillTableBuild/NumberNote/useSpokenWords.ts?path';
 import frameNumberNotePath from '../../builds/StillTable/StillTableBuild/FrameNumberNote.tsx?path';
+import frameMessagesPath from '../../frame/useFrameMessages.ts?path';
 import numberPressedMessagePath from '../../pressedNumber/numberPressedMessage.ts?path';
 import numberSaidMessagePath from '../../pressedNumber/numberSaidMessage.ts?path';
 import choicesMessagePath from '../../readerChoices/choicesMessage.ts?path';
@@ -51,8 +52,8 @@ export const workingCode: Record<World, readonly string[]> = {
     ...numberNoteCode, snapshotHookPath, ...fetchCode, numberSetsPath, stillTableBuildPath, marketRefusalPath,
     columnWidthsChoicePath, numbersChoicePath, readerChoicesContextPath, chosenStillTablePath, useReaderChoicesPath,
     tableBuildCssPath, tableRoomCssPath, tableSizingCssPath, surfaceCssPath],
-  vanilla: [stillHtmlPath, stillScriptPath, stillTableAssemblyPath, marketFillPath, framedFillPath,
-    pressedCellsPath, numberCellsPath, pressedNumberPath, numberPressedMessagePath, numberSaidMessagePath,
+  vanilla: [stillHtmlPath, stillScriptPath, stillTableAssemblyPath, marketFillPath, framedFillPath, pressedCellsPath,
+    numberCellsPath, pressedNumberPath, numberPressedMessagePath, numberSaidMessagePath, frameMessagesPath,
     frameNumberNotePath, usePressedNumberPath, ...numberNoteCode, marketRefusalPath, shownNumbersPath, storePath,
     columnWidthsChoicePath, numbersChoicePath, readerChoicesContextPath, chosenStillTablePath, useReaderChoicesPath,
     tableFramePath, choicesMessagePath, choicesAppliedMessagePath, readerSettingsPath, ...fetchCode, numberSetsPath,

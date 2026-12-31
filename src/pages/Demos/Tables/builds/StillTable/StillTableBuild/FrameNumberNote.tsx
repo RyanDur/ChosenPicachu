@@ -1,8 +1,8 @@
 import {FC, useEffect, useEffectEvent} from 'react';
 import {maybe, not} from '@ryandur/sand';
 import {usePage} from '@page/pageWindow';
-import {frameFacts, frameFactsChange, useFrameFacts} from '../../../frame';
-import {numberPressedMessage, numberSaidMessage, PressedNumber, pressedNumber} from '../../../pressedNumber';
+import {frameFacts, frameFactsChange, useFrameFacts, useFrameMessages} from '../../../frame';
+import {numberPressedMessage, numberSaidMessage, pressedNumber} from '../../../pressedNumber';
 import {NumberNote, SpokenWordsContext, spokenWords} from './NumberNote';
 import {usePressedNumber} from '../usePressedNumber';
 
@@ -12,22 +12,17 @@ export const FrameNumberNote: FC = () => {
   const {pressed, addressedNumber, press} = usePressedNumber();
   const {load} = facts;
 
-  const takesFramePress = useEffectEvent((number: PressedNumber): void => {
-    dispatch(frameFactsChange.numberHeld({held: number}));
-    press(number);
+  useFrameMessages({
+    load,
+    hears: message => {
+      numberPressedMessage.heard(message).map(pressing => pressing.map(number => {
+        dispatch(frameFactsChange.numberHeld({held: number}));
+        press(number);
+      }));
+      numberSaidMessage.heard(message)
+        .map(said => dispatch(frameFactsChange.numberSaid({said: said.orElse(undefined)})));
+    }
   });
-
-  useEffect(() => maybe(load).map(({framed}) => {
-    const hearing = ({source, origin, data}: MessageEvent): void => {
-      if (source === framed && origin === page.origin) {
-        numberPressedMessage.heard(data).map(pressed => pressed.map(takesFramePress));
-        numberSaidMessage.heard(data)
-          .map(said => dispatch(frameFactsChange.numberSaid({said: said.orElse(undefined)})));
-      }
-    };
-    page.addEventListener('message', hearing);
-    return () => page.removeEventListener('message', hearing);
-  }).orElse(() => undefined), [load, page, dispatch]);
 
   const tellFrame = useEffectEvent((framed: Window): void => {
     const number = addressedNumber();

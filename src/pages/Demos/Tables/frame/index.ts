@@ -4,6 +4,7 @@ export {FrameFactsProvider} from './FrameFactsProvider';
 export {ReadyFrameGate} from './ReadyFrameGate';
 export {PendingFrameGate} from './PendingFrameGate';
 export {useFrameFacts} from './useFrameFacts';
+export {useFrameMessages} from './useFrameMessages';
 export type {FrameFacts} from './frameFacts';
 export {frameFacts} from './frameFacts';
 export {frameFactsChange} from './frameFactsChange';
