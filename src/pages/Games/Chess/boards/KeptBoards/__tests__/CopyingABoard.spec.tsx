@@ -87,7 +87,7 @@ describe('copying an anonymous board', () => {
     signIn.keptByAnotherTab({browser}, 'Grace', 'lio_madeUpToo');
     await boardCopy.button();
 
-    expect(chessDashboard.saysIfAny(copied)).not.toBeInTheDocument();
+    expect(await boardCopy.saysIfAny(copied)).not.toBeInTheDocument();
   });
 
   test('should describe the button by the game it copies', async () => {
@@ -286,7 +286,7 @@ describe('copying an anonymous board', () => {
     keptGames.writeTo(browser.tab(), {...oneMoveGame, id: 'two', lastPlayed: 2});
     await boardCopy.button();
 
-    expect(chessDashboard.saysIfAny(copied)).not.toBeInTheDocument();
+    expect(await boardCopy.saysIfAny(copied)).not.toBeInTheDocument();
   });
 
   test('should leave the focus on the Boards heading when the games can be read again, after a removal the reader turned down', async () => {
