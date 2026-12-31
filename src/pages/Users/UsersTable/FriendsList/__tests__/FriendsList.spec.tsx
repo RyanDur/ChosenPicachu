@@ -118,6 +118,16 @@ describe('the friends list', () => {
       await waitFor(() => expect(list.report()).toHaveTextContent(`${nameOf(cy)} removed.`));
     });
 
+    test('a removed friend who has left the roster too is not named', async () => {
+      standInRoster.takesUpdate(ana.id, [{...ana, friends: [ben.id]}, ben]);
+      const list = await rowOf(ana, roster);
+
+      await list.remove(nameOf(cy));
+
+      await waitFor(() => expect(list.removalIfAny(nameOf(cy))).not.toBeInTheDocument());
+      expect(list.report()).toBeEmptyDOMElement();
+    });
+
     test('a change to one person\'s friends is said only in that person\'s row', async () => {
       const anasList = await rowOf(ana, roster);
       const bensList = friendsList(await usersTable.rowOf(nameOf(ben)));
