@@ -1,0 +1,91 @@
+#root .side-nav {
+  grid-area: nav;
+
+  &:not(:popover-open) {
+    position: static;
+    inset: auto;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    min-height: 0;
+
+    @media (height <= 600px), not (--narrow-window) {
+      overflow: auto;
+    }
+
+    display: flex;
+    flex-direction: column;
+  }
+
+  .path {
+    position: relative;
+    height: var(--base-x-8);
+    width: 100%;
+    padding-inline: var(--base-x-2);
+  }
+
+  .path + .path {
+    height: calc(var(--base-x-8) + var(--base));
+  }
+
+  .path[aria-current="page"]::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: var(--base-x-0_5);
+    top: 50%;
+    width: var(--base);
+    height: var(--base);
+    translate: 0 -50%;
+  }
+}
+
+@media (--nav-in-a-row-above-the-page) {
+  #root .side-nav {
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+    align-content: center;
+
+    .path {
+      padding-inline: 0;
+      margin-bottom: 0;
+      height: unset;
+      width: fit-content;
+    }
+
+    .path + .path {
+      height: unset;
+    }
+
+    .path[aria-current="page"]::before {
+      inset-inline-start: 50%;
+      top: calc(50% + 0.5lh + var(--base-x-0_5));
+      translate: -50% 0;
+    }
+  }
+}
+
+@media (--phone), (pointer: coarse) {
+  #root .side-nav:not(:popover-open) {
+    overflow: visible;
+  }
+}
+
+@media (--phone) {
+  #root .rail .side-nav:popover-open {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: minmax(var(--pointer-reach), 1fr);
+    padding: var(--base);
+
+    @media (pointer: coarse) {
+      grid-auto-rows: minmax(var(--finger-reach), 1fr);
+    }
+
+    .path {
+      height: var(--base-x-8);
+      max-height: 100%;
+      padding-block: 0;
+    }
+  }
+}
