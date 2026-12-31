@@ -19,8 +19,8 @@ type LastGamesQuestion = QuestionNeeds & {readonly shown: readonly Friend[]};
 export const useAskForLastGames = ({known, tells, shown}: LastGamesQuestion): void => {
   const {lastPlayedWith} = useOtherPlayerActs();
   const isPhone = useIsPhone();
-  const friend = isPhone ? '' : friendBook.nextWithoutLastGame(known, shown).orElse('');
-  useAsking({question: friend, tells, asks: (hears, leaving) => {
+  const question = isPhone ? nothing() : friendBook.nextWithoutLastGame(known, shown);
+  useAsking({question, tells, asks: (hears, leaving, friend) => {
     lastPlayedWith(friend, leaving)
       .onSuccess(played => hears(friendsChange.heard({friend, lastPlayed: played
         .map((at): LastGame => ({type: 'played', at})).orElse({type: 'never'})})))

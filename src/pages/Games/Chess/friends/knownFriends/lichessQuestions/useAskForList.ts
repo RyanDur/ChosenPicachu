@@ -1,3 +1,4 @@
+import {maybe} from '@ryandur/sand';
 import {useHydration} from '@components';
 import {useOtherPlayerActs, usePlayer} from '@components/lichess';
 import type {FriendListFailure} from '@components/lichess/otherPlayers';
@@ -22,9 +23,9 @@ export const useAskForList = ({known, tells}: QuestionNeeds): void => {
   const {players} = useNewGame();
   const hydrated = useHydration();
   const mayAsk = hydrated && friendsPermission('follow:read') === 'given';
-  const newGameQuestion = players === '2' ? 'who to play' : '';
-  const question = isShown ? 'who they follow' : newGameQuestion;
-  useAsking({question: mayAsk ? question : '', tells, asks: (hears, leaving) => {
+  const fromNewGame = players === '2' ? 'a game to challenge a friend to' : undefined;
+  const askedFrom = isShown ? 'the Friends tab' : fromNewGame;
+  useAsking({question: maybe(mayAsk ? askedFrom : undefined), tells, asks: (hears, leaving) => {
     if (friendBook.listed(known).isWhole) return;
     hears(friendsChange.asked());
     listsFriends(leaving)
