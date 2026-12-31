@@ -3,7 +3,7 @@ import {ESLint, RuleTester} from 'eslint';
 import {mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {dirname, join} from 'node:path';
-import {classes, classesOver} from '../lint/classes.mjs';
+import {classes, classesOver} from '../lint/classes/index.mjs';
 
 const fancyField = join(process.cwd(), 'src/pages/Users/UserInformation/fancyFields/Probe.tsx');
 const banners = join(process.cwd(), 'src/banners/Banners/Probe.tsx');

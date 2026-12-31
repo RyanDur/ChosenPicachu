@@ -15,7 +15,7 @@ const {
 } = presentationSources;
 const sheet = (file: string): string => repository.file(`src/styles/${file}.css`);
 const stylelintConfig = repository.file('stylelint.config.cjs');
-const classLint = repository.file('scripts/lint/classes.mjs');
+const classLint = repository.file('scripts/lint/classes/classes.mjs');
 const importList = repository.file('src/index.css');
 
 export const PresentationPractice: FC = () =>
