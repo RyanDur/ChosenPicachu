@@ -1,55 +1,31 @@
 import {FC, PropsWithChildren, useEffect, useEffectEvent, useReducer} from 'react';
 import {useLocation} from 'react-router';
-import {has, maybe, Maybe, not, nothing, some} from '@ryandur/sand';
-import {useHydration} from '@components';
-import {useOtherPlayerActs, usePlayer, ReadFailure} from '@components/lichess';
-import {lichessPlayers, FriendListFailure} from '@components/lichess/otherPlayers';
+import {has, maybe} from '@ryandur/sand';
+import {useOtherPlayerActs, usePlayer} from '@components/lichess';
 import {useDecodedSearchParams} from '@navigation/searchParams';
 import {useSettledCheck} from '@navigation/settledCheck';
-import {useIsPhone} from '@page/pageWindow';
-import {stoppableRequest} from '../../stoppableRequest';
-import {chessPlaces, useNewGame} from '../../chessAddress';
+import {chessPlaces} from '../../chessAddress';
 import {useDelayedWrite} from '../../useDelayedWrite';
 import {friendPages} from './friendPages';
-import {
-  friendBook, FriendsChange, friendsChange, LastGame, MissingFriendsReason
-} from './friendBook';
+import {friendBook, FriendsChange, friendsChange} from './friendBook';
 import {FriendsContext} from './friendsContext';
+import {
+  useAskForLastGames, useAskForList, useAskForRatings, useAskForStatuses, useSearchLichess
+} from './lichessQuestions';
 import {useFriendsPlace} from './useFriendsPlace';
 
 const searchNames = [...chessPlaces.friendsSearchNames, ...chessPlaces.friendsPageNames];
 
-const missingFriendsReasons: Record<FriendListFailure | 'signedOut', MissingFriendsReason> = {
-  busy: 'busy',
-  notPermitted: 'notPermitted',
-  silent: 'silent',
-  signInEnded: 'silent',
-  signedOut: 'silent'
-};
-
-const readFailureChanges: Record<ReadFailure | 'signedOut', (friend: string) => Maybe<FriendsChange>> = {
-  unreadable: friend => some(friendsChange.heard({friend, lastPlayed: {type: 'unreadable'}})),
-  busy: () => some(friendsChange.stoppedAsking({why: 'busy'})),
-  silent: () => some(friendsChange.stoppedAsking({why: 'silent'})),
-  signInEnded: nothing,
-  signedOut: nothing
-};
-
 export const FriendsProvider: FC<PropsWithChildren> = ({children}) => {
   const {signedInAs, friendsPermission} = usePlayer();
-  const {listsFriends, seesFriends, lastPlayedWith, findsPlayers, ratesPlayers, followsPlayer} = useOtherPlayerActs();
+  const {followsPlayer} = useOtherPlayerActs();
   const {isShown, page: pageAsked, search: written} = useFriendsPlace();
-  const isPhone = useIsPhone();
   const {keep, without} = useDecodedSearchParams(chessPlaces.friendsParams);
   const player = signedInAs().orElse(undefined);
   const [held, dispatch] = useReducer(friendBook.reduce, friendBook.atFirst(player));
   const tells = (change: FriendsChange): void => dispatch(friendBook.told(change, player));
   const known = friendBook.about(held, player);
-  const mayRead = friendsPermission('follow:read') === 'given';
-  const mayAsk = isShown && mayRead;
-  const {players} = useNewGame();
-  const hydrated = useHydration();
-  const mayAskForList = hydrated && mayRead && (isShown || players === '2');
+  const mayAsk = isShown && friendsPermission('follow:read') === 'given';
   const location = useLocation();
   const {key: visit} = location;
   const settledAt = useSettledCheck();
@@ -63,56 +39,12 @@ export const FriendsProvider: FC<PropsWithChildren> = ({children}) => {
   const mayAskForThese = mayAsk && isWritten;
   const shown = mayAskForThese ? friendPages.opened(friendBook.friendsMatching(known, search), page).shown : [];
   const found = mayAskForThese ? friendBook.notFollowedYet(known, search) : [];
-  const mayFind = mayAskForThese && friendBook.hasList(known) && lichessPlayers.canBeSearchedFor(written);
-  const term = mayFind ? written : '';
-  const yetToSee = friendBook.yetToSee(known, [...shown.map(({name}) => name), ...found]);
-  const yetToRate = mayAsk && not(isPhone) ? friendBook.yetToRate(known, found) : [];
-  const namesToRate = yetToRate.join();
-  const namesToSee = yetToSee.join();
-  const next = isPhone ? '' : friendBook.nextWithoutLastGame(known, shown).orElse('');
 
-  const heardBefore = (leaving: AbortSignal) => (change: FriendsChange): void => {
-    if (not(leaving.aborted)) tells(change);
-  };
-
-  const asksForList = useEffectEvent((leaving: AbortSignal): void => {
-    if (friendBook.friends(known).isWhole) return;
-    const hears = heardBefore(leaving);
-    hears(friendsChange.asked());
-    listsFriends(leaving)
-      .onSuccess(friends => hears(friendsChange.listed({listed: friends})))
-      .onFailure(why => hears(friendsChange.notListed({why: missingFriendsReasons[why]})));
-  });
-
-  const asksForPresence = useEffectEvent((leaving: AbortSignal): void => {
-    const hears = heardBefore(leaving);
-    seesFriends(yetToSee, leaving)
-      .onSuccess(now => hears(friendsChange.seen({names: yetToSee, now})))
-      .onFailure(why => hears(friendsChange.notSeen({why})));
-  });
-
-  const asksForLastGame = useEffectEvent((leaving: AbortSignal): void => {
-    const hears = heardBefore(leaving);
-    lastPlayedWith(next, leaving)
-      .onSuccess(played => hears(friendsChange.heard({friend: next, lastPlayed: played
-        .map((at): LastGame => ({type: 'played', at})).orElse({type: 'never'})})))
-      .onFailure(why => readFailureChanges[why](next).map(hears));
-  });
-
-  const asksLichessFor = useEffectEvent((leaving: AbortSignal): void => {
-    const hears = heardBefore(leaving);
-    hears(friendsChange.searchStarted());
-    findsPlayers(term, leaving)
-      .onSuccess(names => hears(friendsChange.searched({finding: {type: 'found', term, names}})))
-      .onFailure(why => hears(friendsChange.searched({finding: {type: 'notFound', term, why}})));
-  });
-
-  const asksForRatings = useEffectEvent((leaving: AbortSignal): void => {
-    const hears = heardBefore(leaving);
-    ratesPlayers(yetToRate, leaving)
-      .onSuccess(rated => hears(friendsChange.rated({rated})))
-      .onFailure(why => hears(friendsChange.notRated({why})));
-  });
+  useAskForList({known, tells});
+  useSearchLichess({known, tells, mayAsk: mayAskForThese, search: written});
+  useAskForStatuses({known, tells, names: [...shown.map(({name}) => name), ...found]});
+  useAskForRatings({known, tells, mayAsk, found});
+  useAskForLastGames({known, tells, shown});
 
   const follow = (name: string): void => {
     if (known.following.type === 'asking') return;
@@ -139,17 +71,9 @@ export const FriendsProvider: FC<PropsWithChildren> = ({children}) => {
   useDelayedWrite(writes, unwritten);
   const clearsSearch = useEffectEvent(writes);
 
-  useEffect(
-    () => mayAskForList ? stoppableRequest.untilLeaving(asksForList) : undefined,
-    [player, mayAskForList, isShown]
-  );
   useEffect(() => mayAsk
     ? () => dispatch(friendBook.told(friendsChange.tabClosed(), player))
     : undefined, [player, mayAsk]);
-  useEffect(() => has(term) ? stoppableRequest.untilLeaving(asksLichessFor) : undefined, [player, term]);
-  useEffect(() => has(namesToSee) ? stoppableRequest.untilLeaving(asksForPresence) : undefined, [player, namesToSee]);
-  useEffect(() => has(namesToRate) ? stoppableRequest.untilLeaving(asksForRatings) : undefined, [player, namesToRate]);
-  useEffect(() => has(next) ? stoppableRequest.untilLeaving(asksForLastGame) : undefined, [player, next]);
   useEffect(() => {
     if (searchField.timesFollowed > 0) clearsSearch();
   }, [searchField.timesFollowed]);
