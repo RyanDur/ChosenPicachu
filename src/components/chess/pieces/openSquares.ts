@@ -1,13 +1,12 @@
-import {maybe, not} from '@ryandur/sand';
 import {RowAndColumn, Square, squares, Way} from '../squares';
-import {Board} from './board';
+import {Board, board} from './board';
 import {Side} from './piece';
 
 const mayLandOn = (placed: Board, side: Side, square: Square): boolean =>
-  maybe(placed.get(square)).map(piece => piece.side !== side).orElse(true);
+  board.pieceOn(placed, square).map(piece => piece.side !== side).orElse(true);
 
 const isClear = (placed: Board, passed: readonly Square[]): boolean =>
-  passed.every(square => not(placed.has(square)));
+  passed.every(square => board.isEmpty(placed, square));
 
 const openAlong = (placed: Board, side: Side, line: readonly Square[]): readonly Square[] =>
   line.filter((square, at) => isClear(placed, line.slice(0, at)) && mayLandOn(placed, side, square));

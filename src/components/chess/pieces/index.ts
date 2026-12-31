@@ -1,3 +1,4 @@
+export {board} from './board';
 export type {Board} from './board';
 export type {Kind} from './kinds';
 export {pawn} from './pawn';

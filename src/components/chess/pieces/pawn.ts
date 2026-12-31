@@ -1,6 +1,6 @@
 import {not} from '@ryandur/sand';
 import {Rank, RowAndColumn, Square, squares, Way} from '../squares';
-import {Board} from './board';
+import {Board, board} from './board';
 import {openSquares} from './openSquares';
 import {Side} from './piece';
 import {PieceProfile} from './pieceProfile';
@@ -24,7 +24,7 @@ const longestStep = (side: Side, from: Square): number => squares.onRank(startin
 const squaresAhead = (placed: Board, from: Square, side: Side): readonly Square[] =>
   openSquares.alongWays(placed, from, side, [forward[side]])
     .slice(0, longestStep(side, from))
-    .filter(square => not(placed.has(square)));
+    .filter(square => board.isEmpty(placed, square));
 
 const forwardDiagonals = (side: Side): readonly RowAndColumn[] => {
   const {column} = squares.wayDistances[forward[side]];
@@ -32,7 +32,8 @@ const forwardDiagonals = (side: Side): readonly RowAndColumn[] => {
 };
 
 const squaresToTake = (placed: Board, from: Square, side: Side): readonly Square[] =>
-  openSquares.atDistances(placed, from, side, forwardDiagonals(side)).filter(square => placed.has(square));
+  openSquares.atDistances(placed, from, side, forwardDiagonals(side))
+    .filter(square => not(board.isEmpty(placed, square)));
 
 const profile: PieceProfile = {
   glyph: '♟\uFE0E',

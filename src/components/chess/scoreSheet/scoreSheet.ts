@@ -1,6 +1,6 @@
 import {maybe, Maybe} from '@ryandur/sand';
 import {Move} from '../move';
-import {pieces, Board} from '../pieces';
+import {Board, board, pieces} from '../pieces';
 import {Castle, placement} from '../rules';
 import {formalWords} from './formalWords';
 import {MoveReading, moveReading} from './moveReading';
@@ -34,7 +34,7 @@ const writtenCastle = (castle: Castle, threat: Maybe<Threat>): WrittenMove => ({
 const writtenPieceMove = (reading: MoveReading): WrittenMove =>
   ({notation: notation.of(reading), words: plainWords.of(reading), formal: formalWords.of(reading)});
 
-const written = (placed: Board, move: Move): WrittenMove => placement.pieceOn(placed, move.from)
+const written = (placed: Board, move: Move): WrittenMove => board.pieceOn(placed, move.from)
   .map(piece => placement.castleMadeBy(placed, move)
     .map(castle => writtenCastle(castle, threats.after(placed, piece, move)))
     .orElse(writtenPieceMove(moveReading.of(placed, piece, move))))

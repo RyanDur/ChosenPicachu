@@ -1,6 +1,6 @@
 import {has, Maybe, not} from '@ryandur/sand';
 import {Move} from '../move';
-import {Kind, Piece, Board, Side} from '../pieces';
+import {Board, board, Kind, Piece, pieces, Side} from '../pieces';
 import {arbiter, placement} from '../rules';
 import {Square} from '../squares';
 import {Threat, threats} from './threats';
@@ -21,8 +21,8 @@ const fileOf = ([file]: Square): string => file;
 const rankOf = ([, rank]: Square): string => rank;
 
 const kindTaken = (placed: Board, move: Move): Maybe<Kind> =>
-  placement.pieceOn(placed, move.to)
-    .or(() => placement.takenEnPassant(placed, move).mBind(square => placement.pieceOn(placed, square)))
+  board.pieceOn(placed, move.to)
+    .or(() => placement.takenEnPassant(placed, move).mBind(square => board.pieceOn(placed, square)))
     .map(({kind}) => kind);
 
 const oneStepBoard = (placed: Board, move: Move): Board => placement.takenEnPassant(placed, move)
@@ -30,16 +30,16 @@ const oneStepBoard = (placed: Board, move: Move): Board => placement.takenEnPass
   .orElse(placed);
 
 const ableToReach = (placed: Board, {side, kind}: Piece, to: Square): readonly Square[] =>
-  [...placed]
-    .filter(([from, piece]) => piece.kind === kind
-      && arbiter.offers({placed, moves: [], turn: side, over: false}, {from, to}))
-    .map(([from]) => from);
+  board.piecesOf(placed, side)
+    .filter(piece => piece.kind === kind
+      && arbiter.offers({placed, moves: [], turn: side, over: false}, {from: piece.square, to}))
+    .map(({square}) => square);
 
 const likePiecesFor = (placed: Board, piece: Piece, {from, to}: Move): readonly Square[] =>
   ableToReach(placed, piece, to).filter(square => square !== from);
 
 const couldTakeElsewhere = (placed: Board, piece: Piece, taken: Kind, to: Square): boolean =>
-  [...placed].some(([square, {side, kind}]) => square !== to && side !== piece.side && kind === taken
+  board.piecesOf(placed, pieces.otherSide(piece.side)).some(({square, kind}) => square !== to && kind === taken
     && has(ableToReach(placed, piece, square)));
 
 const disambiguation = (from: Square, others: readonly Square[]): string => {
