@@ -1,24 +1,7 @@
 import {maybe, Maybe, nothing, some} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {pieces, Side} from './pieces';
-import {BoardEnding, Checkmated, Stalemated} from './rules';
-
-type Resigned = {readonly type: 'resigned'; readonly side: Side};
-type Drawn = {readonly type: 'drawn'};
-type DrawClaimed = {readonly type: 'drawClaimed'};
-
-type RanOutOfTime = {readonly type: 'ranOutOfTime'; readonly side: Side; readonly isDrawn: boolean};
-
-type DrawnWithNoReason = {readonly type: 'drawnWithNoReason'};
-
-type CalledOff = {readonly type: 'calledOff'};
-
-type Over = {readonly type: 'over'; readonly winner?: Side};
-
-export type ToldEnding =
-  | Resigned | Drawn | DrawClaimed | Checkmated | Stalemated | RanOutOfTime | DrawnWithNoReason | CalledOff | Over;
-
-export type Ending = ToldEnding | BoardEnding;
+import {Ending} from './rules';
 
 export type Players = {
   readonly named: (side: Side) => string;

@@ -1,25 +1,18 @@
 import {failure, Maybe, not, nothing, Result, some, success} from '@ryandur/sand';
 import {Square} from '../squares';
-import {board, pieces, Side} from '../pieces';
+import {board, pieces} from '../pieces';
 import {Castle} from './castles';
 import {castlingRights} from './castlingRights';
 import {Move} from '../move';
 import {placement} from './placement';
 import {enPassant} from './enPassant';
 import {check} from './check';
+import {BoardEnding} from './ending';
 import {material} from './material';
 import {positions} from './positions';
 import {quietMoves} from './quietMoves';
 import {Refusal} from './refusals';
 import {GameStanding, Standing} from './standing';
-
-export type Checkmated = {readonly type: 'checkmated'; readonly side: Side};
-export type Stalemated = {readonly type: 'stalemated'};
-type TooFewPieces = {readonly type: 'tooFewPieces'};
-type FiftyMoves = {readonly type: 'fiftyMoves'};
-type SeenFiveTimes = {readonly type: 'seenFiveTimes'};
-
-export type BoardEnding = Checkmated | Stalemated | TooFewPieces | FiftyMoves | SeenFiveTimes;
 
 const stillOn = ({over}: GameStanding, square: Square): Result<Square, Refusal> =>
   over ? failure({type: 'gameOver'}) : success(square);
