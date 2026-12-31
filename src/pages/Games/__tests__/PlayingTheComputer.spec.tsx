@@ -9,6 +9,7 @@ import {moveList} from '../Chess/ChessGame/MovesCard/MoveList/__test_support/mov
 import {promotionChoice} from '../Chess/ChessGame/PromotionChoice/__test_support/promotionChoice';
 import {KeptGame, keptGames} from '../Chess/keptGames';
 import {signIn} from '../Chess/seat/__test_support/signIn';
+import {unopenedGameNote} from '../Chess/boards/KeptBoards/__test_support/unopenedGameNote';
 
 const lichess = environment.lichessDomain;
 
@@ -330,7 +331,7 @@ describe('a move Lichess does not take', () => {
 
     await sending.refuses(401);
 
-    expect(await chessGame.said('That game is kept for the player who played it. ' +
+    expect(await unopenedGameNote.says('That game is kept for the player who played it. ' +
       'Sign in as that player to open it.')).toBeVisible();
     expect(chessGame.saidIfAny(signInChanged)).toBeNull();
   });

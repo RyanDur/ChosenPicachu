@@ -7,6 +7,7 @@ import {chessDashboard} from '../../../ChessClub/ChessDashboard/__test_support/c
 import {newGame} from '../../../newGame/NewGame/__test_support/newGame';
 import {removalQuestion} from '../RemovalQuestion/__test_support/removalQuestion';
 import {signIn} from '../../../seat/__test_support/signIn';
+import {unopenedGameNote} from '../__test_support/unopenedGameNote';
 import {KeptGame, keptGames} from '../../../keptGames';
 
 const oneMoveGame: KeptGame = {type: 'local', id: 'one', lastPlayed: 1, moves: [{from: 'e2', to: 'e4'}]};
@@ -195,7 +196,7 @@ describe('copying an anonymous board', () => {
   test('should say it aloud beside the same words for a game the address asks for', async () => {
     await copiesRemovedBoard(`${Paths.games}?games-board=never-kept`);
 
-    expect(await chessDashboard.showsOnPage(notKept)).toBeVisible();
+    expect(await unopenedGameNote.says(notKept)).toBeVisible();
     expect(chessDashboard.heard()).toEqual([notKept]);
   });
 
@@ -209,7 +210,7 @@ describe('copying an anonymous board', () => {
     await boardCopy.asksForOne();
 
     expect(await chessDashboard.says(notKept)).toBeVisible();
-    expect(await chessDashboard.says(
+    expect(await unopenedGameNote.says(
       'That game is kept for the player who played it. Sign in as that player to open it.')).toBeVisible();
   });
 

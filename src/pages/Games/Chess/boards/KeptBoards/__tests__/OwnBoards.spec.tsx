@@ -7,6 +7,7 @@ import {chessGame} from '../../../ChessGame/__test_support/chessGame';
 import {chessBoard} from '../../../ChessGame/ChessBoard/__test_support/chessBoard';
 import {chessDashboard} from '../../../ChessClub/ChessDashboard/__test_support/chessDashboard';
 import {signIn} from '../../../seat/__test_support/signIn';
+import {unopenedGameNote} from '../__test_support/unopenedGameNote';
 import {KeptGame, keptGames} from '../../../keptGames';
 
 const oneMoveGame: KeptGame = {type: 'local', id: 'one', lastPlayed: 1, moves: [{from: 'e2', to: 'e4'}]};
@@ -95,7 +96,7 @@ describe('whose a kept chess game is', () => {
   test('should tell another player at its address that it is kept for the one who played it', async () => {
     opensAs('Grace', browserHolding({...oneMoveGame, owner: 'Ryan_D'}), boardPage);
 
-    expect(await chessDashboard.says(anothersSaid)).toBeVisible();
+    expect(await unopenedGameNote.says(anothersSaid)).toBeVisible();
   });
 
   test('should open an anonymous game to a signed-in player', async () => {
@@ -125,7 +126,7 @@ describe('whose a kept chess game is', () => {
 
     signIn.signsOutInAnotherTab({browser});
 
-    expect(await chessDashboard.says(anothersSaid)).toBeVisible();
+    expect(await unopenedGameNote.says(anothersSaid)).toBeVisible();
     expect(signIn.address()).toBe(boardPage);
   });
 
@@ -138,7 +139,7 @@ describe('whose a kept chess game is', () => {
 
     await chessDashboard.boardsHeading();
     expect(signIn.address()).toBe(Paths.games);
-    expect(chessDashboard.saysIfAny(anothersSaid)).toBeNull();
+    expect(await unopenedGameNote.saysIfAny(anothersSaid)).toBeNull();
   });
 
   test('should put the focus on Sign in when a player signs out of their own game', async () => {
@@ -163,7 +164,7 @@ describe('whose a kept chess game is', () => {
 
     await appAddress.back();
 
-    expect(await chessDashboard.says(anothersSaid)).toBeVisible();
+    expect(await unopenedGameNote.says(anothersSaid)).toBeVisible();
     expect(signIn.address()).toBe(boardPage);
   });
 
@@ -199,7 +200,7 @@ describe('whose a kept chess game is', () => {
 
     await signIn.opener();
     expect(signIn.address()).toBe(boardPage);
-    expect(await chessDashboard.says(anothersSaid)).toBeVisible();
+    expect(await unopenedGameNote.says(anothersSaid)).toBeVisible();
   });
 
   test('should leave an anonymous game on the board when a player presses Sign out', async () => {
@@ -217,7 +218,7 @@ describe('whose a kept chess game is', () => {
   test('should open a player’s game where it was once they sign in again', async () => {
     const browser = browserHolding({...oneMoveGame, owner: 'Ryan_D'});
     opensSignedOut(browser, boardPage);
-    await chessDashboard.says(anothersSaid);
+    await unopenedGameNote.says(anothersSaid);
 
     signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_madeUp');
 

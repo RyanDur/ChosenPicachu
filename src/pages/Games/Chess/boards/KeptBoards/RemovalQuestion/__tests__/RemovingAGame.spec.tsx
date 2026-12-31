@@ -10,6 +10,7 @@ import {chessReplay} from '../../../../ChessGame/MovesCard/__test_support/chessR
 import {newGame} from '../../../../newGame/NewGame/__test_support/newGame';
 import {removalQuestion} from '../__test_support/removalQuestion';
 import {signIn} from '../../../../seat/__test_support/signIn';
+import {unopenedGameNote} from '../../__test_support/unopenedGameNote';
 import {KeptGame, keptGames} from '../../../../keptGames';
 
 const oneMoveGame: KeptGame = {type: 'local', id: 'one', lastPlayed: 1, moves: [{from: 'e2', to: 'e4'}]};
@@ -211,7 +212,7 @@ describe('removing a kept game', () => {
     const page = freshBrowser().tab();
     keptGames.writeTo(page, {...twoMoveGame, ending: {type: 'resigned', side: 'white'}});
     render(<TestApp at={`${Paths.games}?games-board=removed&games-move=1`} page={page}/>);
-    expect(await chessDashboard.says('That game is not kept in this browser.')).toBeVisible();
+    expect(await unopenedGameNote.says('That game is not kept in this browser.')).toBeVisible();
 
     await chessDashboard.replaysFirst();
 

@@ -11,6 +11,7 @@ import {chessDashboard} from '../Chess/ChessClub/ChessDashboard/__test_support/c
 import {newGame} from '../Chess/newGame/NewGame/__test_support/newGame';
 import {playersTime} from '../Chess/__test_support/playersTime';
 import {signIn} from '../Chess/seat/__test_support/signIn';
+import {unopenedGameNote} from '../Chess/boards/KeptBoards/__test_support/unopenedGameNote';
 import {KeptGame, keptGames} from '../Chess/keptGames';
 
 const {millisecondsInSecond, secondsInHour} = timeLengths;
@@ -130,7 +131,7 @@ describe('a player’s games on Lichess', () => {
 
     await chessDashboard.replaysFirst('Your boards');
 
-    expect(await signIn.says('That game is too fast to open here. You can open it on Lichess.')).toBeVisible();
+    expect(await unopenedGameNote.says('That game is too fast to open here. You can open it on Lichess.')).toBeVisible();
   });
 
   test('should be drawn as Lichess has it when this browser keeps it too', async () => {

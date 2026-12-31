@@ -14,6 +14,7 @@ import {chessDashboard} from '../Chess/ChessClub/ChessDashboard/__test_support/c
 import {newGame} from '../Chess/newGame/NewGame/__test_support/newGame';
 import {playersTime} from '../Chess/__test_support/playersTime';
 import {signIn} from '../Chess/seat/__test_support/signIn';
+import {unopenedGameNote} from '../Chess/boards/KeptBoards/__test_support/unopenedGameNote';
 import {KeptGame, keptGames} from '../Chess/keptGames';
 
 const {millisecondsInSecond} = timeLengths;
@@ -155,7 +156,7 @@ describe('following a game against the computer', () => {
     signIn.keptByAnotherTab({browser}, 'Grace', 'lio_another');
 
     expect(await signIn.player('Grace')).toBeVisible();
-    expect(await signIn.says(anothersSaid)).toBeVisible();
+    expect(await unopenedGameNote.says(anothersSaid)).toBeVisible();
     expect(streams.tokens).toEqual(['Bearer lio_madeUp']);
   });
 
@@ -406,7 +407,7 @@ describe('the address of a game this browser does not keep', () => {
 
     opensBoardIn(browserOf('Ryan_D'));
 
-    expect(await signIn.says('Asking Lichess for this game.')).toBeVisible();
+    expect(await unopenedGameNote.says('Asking Lichess for this game.')).toBeVisible();
   });
 
   test('should say Lichess did not answer after twenty seconds of silence', async () => {
@@ -416,10 +417,10 @@ describe('the address of a game this browser does not keep', () => {
     await streams.live();
 
     await passes(20 * millisecondsInSecond - 1);
-    expect(signIn.saysIfAny(noGameAnswer)).toBeNull();
+    expect(await unopenedGameNote.saysIfAny(noGameAnswer)).toBeNull();
     await passes(1);
 
-    expect(await signIn.says(noGameAnswer)).toBeVisible();
+    expect(await unopenedGameNote.says(noGameAnswer)).toBeVisible();
   });
 
   test('should say Lichess is busy when it is asked too often', async () => {
@@ -427,14 +428,14 @@ describe('the address of a game this browser does not keep', () => {
 
     opensBoardIn(browserOf('Ryan_D'));
 
-    expect(await signIn.says('Lichess is busy. Try again in a minute.')).toBeVisible();
+    expect(await unopenedGameNote.says('Lichess is busy. Try again in a minute.')).toBeVisible();
   });
 
   test('should send Lichess no start in the minute after it was asked for the game too often', async () => {
     const asked = newGame.lichessStarts('Xe0KZgVJ');
     lichessGame.answersWith(lichess, 429);
     opensBoardIn(browserOf('Ryan_D'));
-    await signIn.says('Lichess is busy. Try again in a minute.');
+    await unopenedGameNote.says('Lichess is busy. Try again in a minute.');
     await newGame.forOnePlayer();
 
     await newGame.starts();
@@ -448,13 +449,13 @@ describe('the address of a game this browser does not keep', () => {
 
     opensBoardIn(browserOf('Ryan_D'));
 
-    expect(await signIn.says(notThere)).toBeVisible();
+    expect(await unopenedGameNote.says(notThere)).toBeVisible();
   });
 
   test('should tell another player whose game it is', async () => {
     opensBoardIn(browserOf('Ann', kept));
 
-    expect(await signIn.says(anothersSaid)).toBeVisible();
+    expect(await unopenedGameNote.says(anothersSaid)).toBeVisible();
   });
 
   test('should not ask Lichess for another player’s game', async () => {
@@ -463,7 +464,7 @@ describe('the address of a game this browser does not keep', () => {
     opensBoardIn(browserOf('Ann', kept));
 
     await signIn.player('Ann');
-    await signIn.says(anothersSaid);
+    await unopenedGameNote.says(anothersSaid);
     expect(asked).toEqual([]);
   });
 
@@ -472,7 +473,7 @@ describe('the address of a game this browser does not keep', () => {
 
     opensBoardIn(browserOf('Ryan_D'));
 
-    expect(await signIn.says('That game is too fast to open here. You can open it on Lichess.')).toBeVisible();
+    expect(await unopenedGameNote.says('That game is too fast to open here. You can open it on Lichess.')).toBeVisible();
   });
 
   test('should say the game is not the player’s when two others are playing it', async () => {
@@ -483,7 +484,7 @@ describe('the address of a game this browser does not keep', () => {
       ...lichessGame.full('', {opponent: lichessGame.person}), white: {id: 'sam', name: 'Sam'}
     });
 
-    expect(await signIn.says(notThere)).toBeVisible();
+    expect(await unopenedGameNote.says(notThere)).toBeVisible();
   });
 
   test('should say the page opens only standard chess when the game did not start from the usual position', async () => {
@@ -496,7 +497,7 @@ describe('the address of a game this browser does not keep', () => {
       initialFen: '4k3/8/8/8/8/8/8/4K3 w - - 0 1'
     });
 
-    expect(await signIn.says(
+    expect(await unopenedGameNote.says(
       'That game is not standard chess from the usual start, so this page can’t open it.')).toBeVisible();
   });
 
@@ -506,7 +507,7 @@ describe('the address of a game this browser does not keep', () => {
 
     (await streams.live()).sends({...lichessGame.full(''), state: 'nothing like a state'});
 
-    expect(await signIn.says('That game could not be read.')).toBeVisible();
+    expect(await unopenedGameNote.says('That game could not be read.')).toBeVisible();
   });
 
   test('should close a game kept here when Lichess says it is not the player’s', async () => {
@@ -514,13 +515,13 @@ describe('the address of a game this browser does not keep', () => {
 
     opensBoardIn(browserOf('Ryan_D', kept));
 
-    expect(await signIn.says(notThere)).toBeVisible();
+    expect(await unopenedGameNote.says(notThere)).toBeVisible();
   });
 
   test('should ask a signed-out player to sign in', async () => {
     signIn.gamesAt(board);
 
-    expect(await signIn.says(signInFirst)).toBeVisible();
+    expect(await unopenedGameNote.says(signInFirst)).toBeVisible();
   });
 
   test('should tell someone signed out that the game is kept for the player who played it', async () => {
@@ -529,7 +530,7 @@ describe('the address of a game this browser does not keep', () => {
 
     opensBoardIn(browser);
 
-    expect(await signIn.says(anothersSaid)).toBeVisible();
+    expect(await unopenedGameNote.says(anothersSaid)).toBeVisible();
   });
 
   test('should leave the game for the plain dashboard when the player presses Sign out', async () => {
@@ -544,7 +545,7 @@ describe('the address of a game this browser does not keep', () => {
 
     await chessDashboard.boardsHeading();
     expect(signIn.address()).toBe(Paths.games);
-    expect(chessDashboard.saysIfAny(signInFirst)).toBeNull();
+    expect(await unopenedGameNote.saysIfAny(signInFirst)).toBeNull();
   });
 
   test('should say the sign-in has ended, and whose game it is, when Lichess refuses it', async () => {
@@ -553,6 +554,6 @@ describe('the address of a game this browser does not keep', () => {
     opensBoardIn(browserOf('Ryan_D', kept));
 
     expect(await signIn.says(signInEnded)).toBeVisible();
-    expect(await signIn.says(anothersSaid)).toBeVisible();
+    expect(await unopenedGameNote.says(anothersSaid)).toBeVisible();
   });
 });

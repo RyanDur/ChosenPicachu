@@ -17,6 +17,7 @@ import {chessDashboard} from '../Chess/ChessClub/ChessDashboard/__test_support/c
 import {chessReplay} from '../Chess/ChessGame/MovesCard/__test_support/chessReplay';
 import {playMilliseconds} from '../Chess/ChessGame/MovesCard/__test_support/playMilliseconds';
 import {stepPauseWaitMilliseconds} from '../Chess/ChessGame/MovesCard/__test_support/stepPauseWaitMilliseconds';
+import {unopenedGameNote} from '../Chess/boards/KeptBoards/__test_support/unopenedGameNote';
 
 const beforeFirstMoveMilliseconds = 300;
 
@@ -613,7 +614,7 @@ describe('playing a finished game through', () => {
     secondTab.removesGames(browser);
     await passes(playMilliseconds.betweenMoves);
 
-    expect(await chessDashboard.says('That game is not kept in this browser.')).toBeVisible();
+    expect(await unopenedGameNote.says('That game is not kept in this browser.')).toBeVisible();
     expect(chessReplay.address()).toBe(addressAtRemoval);
   });
 

@@ -16,6 +16,7 @@ import {openKeptGame} from '../../../__test_support/openKeptGame';
 import {KeptGame, keptGames} from '../../../keptGames';
 import {playersTime} from '../../../__test_support/playersTime';
 import {signIn} from '../../../seat/__test_support/signIn';
+import {unopenedGameNote} from '../../../boards/KeptBoards/__test_support/unopenedGameNote';
 
 const {millisecondsInSecond} = timeLengths;
 
@@ -173,7 +174,7 @@ describe('the clocks beside the names', () => {
 
     keptGames.removeFrom(browser.tab(), tenMinutes.id);
 
-    expect(await chessDashboard.says('That game is not kept in this browser.')).toBeVisible();
+    expect(await unopenedGameNote.says('That game is not kept in this browser.')).toBeVisible();
     expect(keptGames.readFrom(page).map(({games}) => games).orElse([tenMinutes])).toEqual([]);
   });
 
