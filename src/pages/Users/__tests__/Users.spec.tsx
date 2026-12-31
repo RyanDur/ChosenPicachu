@@ -6,10 +6,10 @@ import {heldClock} from '@__test_support/heldClock';
 import {render, waitFor} from '@testing-library/react';
 import {createSearchParams} from 'react-router';
 import {profile} from '@components/roster';
-import {anAddress, aUser, standInRoster, workersEnvironment, workersContainer} from '@components/roster/__test_support';
+import {anAddress, aUser, standInRoster, workersContainer} from '@components/roster/__test_support';
 import {userInformation} from '../UserInformation/__test_support';
 import {friendsList} from '../UsersTable/FriendsList/__test_support';
-import {usersPage} from '../__test_support';
+import {usersPage, workersTab} from '../__test_support';
 import {usersTable} from '@pages/Users/UsersTable/__test_support';
 import {openings} from '../openings';
 
@@ -20,7 +20,7 @@ const waitsOutUnreachableServer = async () => {
   });
   const container = workersContainer();
   standInRoster.lists([aUser()]);
-  render(<TestApp at={Paths.users} environment={workersEnvironment.of(container)}/>);
+  render(<TestApp at={Paths.users} page={workersTab.of(container)}/>);
   await usersPage.waitsOut(10_000);
   await usersPage.says('the users server could not be reached');
   return container;
@@ -51,7 +51,7 @@ describe('the users page', () => {
   test('the roster is asked for only once the users server takes control of the page', async () => {
     const container = workersContainer();
     const asks = standInRoster.hearsAsks([aUser()], container.controlled);
-    render(<TestApp at={Paths.users} environment={workersEnvironment.of(container)}/>);
+    render(<TestApp at={Paths.users} page={workersTab.of(container)}/>);
     await waitFor(() => expect(container.registered()).toBe(1));
 
     container.takeControl();
@@ -92,7 +92,7 @@ describe('the users page', () => {
   test('a browser without service workers says the users server could not be reached, and Add waits', async () => {
     standInRoster.lists([aUser()]);
 
-    render(<TestApp at={Paths.users} environment={workersEnvironment.none}/>);
+    render(<TestApp at={Paths.users} page={workersTab.none()}/>);
 
     expect(await usersPage.says('the users server could not be reached')).toBeInTheDocument();
     expect(userInformation.addButton()).toHaveAttribute('aria-disabled', 'true');
@@ -104,13 +104,13 @@ describe('the users page', () => {
       vi.useRealTimers();
     });
     standInRoster.isUnreachable();
-    const page = workersEnvironment.lentLater();
-    page.lend(workersContainer({controlled: true}));
-    render(<TestApp at={Paths.users} environment={page.environment}/>);
+    const later = workersTab.lentLater();
+    later.lend(workersContainer({controlled: true}));
+    render(<TestApp at={Paths.users} page={later.tab}/>);
     await usersPage.says('the users server could not be reached');
     await site.followRail('Practice');
     const container = workersContainer();
-    page.lend(container);
+    later.lend(container);
     standInRoster.lists([aUser()]);
     await site.followRail('Users');
     await usersPage.waitsOut(10_000);
@@ -125,7 +125,7 @@ describe('the users page', () => {
     const container = workersContainer({registering: Promise.reject(new Error('refused'))});
     standInRoster.lists([aUser()]);
 
-    render(<TestApp at={Paths.users} environment={workersEnvironment.of(container)}/>);
+    render(<TestApp at={Paths.users} page={workersTab.of(container)}/>);
 
     expect(await usersPage.says('the users server could not be reached')).toBeInTheDocument();
   });
@@ -215,7 +215,7 @@ describe('the users page', () => {
       const container = workersContainer();
       standInRoster.lists([aUser()]);
 
-      render(<TestApp at={Paths.users} environment={workersEnvironment.of(container)}/>);
+      render(<TestApp at={Paths.users} page={workersTab.of(container)}/>);
       await waitFor(() => expect(container.registered()).toBe(1));
 
       expect(userInformation.addButton()).toHaveAttribute('aria-disabled', 'true');
@@ -225,7 +225,7 @@ describe('the users page', () => {
       const container = workersContainer();
       standInRoster.lists([aUser()]);
       const adds = standInRoster.hearsAdds();
-      render(<TestApp at={Paths.users} environment={workersEnvironment.of(container)}/>);
+      render(<TestApp at={Paths.users} page={workersTab.of(container)}/>);
       await waitFor(() => expect(container.registered()).toBe(1));
       await userInformation.addWhoWorksFromHome(aUser({work: 'home'}));
 

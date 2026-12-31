@@ -1,6 +1,6 @@
 import {screen, waitFor, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import type {SessionEntries} from '@transport';
+import type {SessionEntries} from '@page/pageWindow';
 import {listings} from '@pages/Demos/tutorial/__test_support';
 import {listingHeadings} from '@pages/Demos/tutorial/AnnotatedListing';
 
