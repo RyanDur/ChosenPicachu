@@ -4,7 +4,8 @@ import {friendChanges, profile, usersSelectors, useUsersSelector} from '@compone
 export const useFriendsReport = (userId: string): string => {
   const report = useUsersSelector(usersSelectors.friendsReportOf(userId));
   const user = useUsersSelector(usersSelectors.withId(userId));
-  const friend = useUsersSelector(usersSelectors.withId(report.map(({friendId}) => friendId).orElse(undefined)));
+  const friend = useUsersSelector(state =>
+    report.mBind(({friendId}) => usersSelectors.withId(friendId)(state)));
   return report.and(user)
     .mBind(([friendChange, {friends}]) => maybe(friendChange, asked => friendChanges.reached(friends, asked)))
     .and(friend)
