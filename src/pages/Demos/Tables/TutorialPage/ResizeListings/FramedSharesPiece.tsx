@@ -2,6 +2,7 @@ import {FC} from 'react';
 import {carve, lines} from '@components/samples';
 import {InkedLines} from '@components/samples/InkedLines';
 import {PieceNote} from '@pages/Demos/tutorial/AnnotatedListing';
+import measuresSource from '@components/DragSortableTable/model/measures.ts?sample';
 import heldWidthsSource from '@components/DragSortableTable/model/heldWidths.ts?sample';
 import columnResizesSource from '@components/DragSortableTable/model/columnResizes.ts?sample';
 import dragSortableSource from '../../frame/vanilla/dragSortable.ts?sample';
@@ -13,6 +14,7 @@ export const FramedSharesPiece: FC = () => <li className="piece muted-rule-above
     ...carve.unit(columnResizesSource, 'const finished = '), lines.blank,
     ...carve.between(dragSortableSource, 'hand.subscribe((previous, current) =>\n    columnResizes.finished',
       'hand.dispatch(tableActions.widthsForgotten()));'), lines.blank,
+    ...carve.unit(measuresSource, 'const floorsOrNone = '), lines.blank,
     ...carve.unit(heldWidthsSource, 'const give = ')
   ]}/></code></pre>
   <PieceNote when={'Runs when the page sends its choices, when the reader goes Back or Forward, and each time a ' +

@@ -105,6 +105,9 @@ const floors = (measures: PartSizes, order: readonly string[]): Maybe<ColumnWidt
       .orElse(0)
   }), {}));
 
+const floorsOrNone = (measures: PartSizes, order: readonly string[]): ColumnWidths =>
+  floors(measures, order).orElse({});
+
 type SharesAndFloors = {readonly widths: ColumnWidths; readonly floors: ColumnWidths};
 
 const sharesAndFloors = (measures: PartSizes, order: readonly string[]): Maybe<SharesAndFloors> =>
@@ -126,5 +129,6 @@ export const measures = {
   tableWidth,
   widths,
   sharesAndFloors,
-  floors
+  floors,
+  floorsOrNone
 };

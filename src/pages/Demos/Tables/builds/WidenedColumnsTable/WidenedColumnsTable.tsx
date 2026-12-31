@@ -21,7 +21,7 @@ export const WidenedColumnsTable: FC<PropsWithChildren> = ({children}) => {
   const rows = useMarketRead(marketReads.rows);
   const sortable = useArrangedTable(useMarketRead(marketReads.columns), cells.seated(rows));
   const order = tableReads.order(sortable);
-  const keptShares = useKeptShares(sortable.dispatch, () => measures.floors(sortable.measured(), order).orElse({}));
+  const keptShares = useKeptShares(sortable.dispatch, () => measures.floorsOrNone(sortable.measured(), order));
   return <SortableTableProvider value={sortable}>
     <section aria-label="live aggregations" className="still-table widened-columns ticking contained focus-ringed" tabIndex={0}>
       <Table id="live-aggregations">

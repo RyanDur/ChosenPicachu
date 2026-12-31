@@ -65,7 +65,7 @@ const wired = (context: MountedTable): void => {
     columnResizes.finished(previous, current()).map(resized => tableEvents.tell(table, 'column-resized', resized)));
   table.addEventListener('shares-given', ({detail}) =>
     hand.dispatch(tableActions.widthsGiven({
-      widths: detail, floors: measures.floors(measuredTable.of(table, order()), order()).orElse({})
+      widths: detail, floors: measures.floorsOrNone(measuredTable.of(table, order()), order())
     })));
   table.addEventListener('shares-forgotten', () => hand.dispatch(tableActions.widthsForgotten()));
   frameColumns.makeMovableHeadersGrabbable(table);
