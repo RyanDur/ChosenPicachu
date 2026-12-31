@@ -1,4 +1,5 @@
-import {Carry, CellOffset} from './drags';
+import {CellOffset} from './cellOffset';
+import {Carry} from './drags';
 
 export type ColumnShove = {
   readonly toward: 'start' | 'end';
@@ -23,17 +24,17 @@ export type Traces = {
 const cleared = <State extends Traces>(state: State): State => ({...state, columnTraces: {}, rowTraces: {}});
 
 const traced = <Shove>(
-  traces: Readonly<Record<string, Trace<Shove>>>,
+  byKey: Readonly<Record<string, Trace<Shove>>>,
   key: string,
   trace: Trace<Shove>
 ): Readonly<Record<string, Trace<Shove>>> =>
-  ({...traces, [key]: {...traces[key], ...trace}});
+  ({...byKey, [key]: {...byKey[key], ...trace}});
 
 const unsettledTrace = <Shove>(
-  traces: Readonly<Record<string, Trace<Shove>>>,
+  byKey: Readonly<Record<string, Trace<Shove>>>,
   key: string
 ): Readonly<Record<string, Trace<Shove>>> =>
-  Object.fromEntries(Object.entries(traces).filter(([tracedKey]) => tracedKey !== key));
+  Object.fromEntries(Object.entries(byKey).filter(([tracedKey]) => tracedKey !== key));
 
 const unsettle = <State extends Traces>(state: State, carry: Carry, from: CellOffset): State =>
   carry.type === 'column'
@@ -46,10 +47,10 @@ const settle = <State extends Traces>(state: State, carry: Carry): State =>
     : {...state, rowTraces: unsettledTrace(state.rowTraces, carry.held)};
 
 const shoveColumns = <State extends Traces>(state: State, names: readonly string[], shove: ColumnShove): State =>
-  ({...state, columnTraces: names.reduce((traces, name) => traced(traces, name, {shoved: shove}), state.columnTraces)});
+  ({...state, columnTraces: names.reduce((byKey, name) => traced(byKey, name, {shoved: shove}), state.columnTraces)});
 
 const shoveRows = <State extends Traces>(state: State, keys: readonly string[], shove: RowShove): State =>
-  ({...state, rowTraces: keys.reduce((traces, key) => traced(traces, key, {shoved: shove}), state.rowTraces)});
+  ({...state, rowTraces: keys.reduce((byKey, key) => traced(byKey, key, {shoved: shove}), state.rowTraces)});
 
 export const traces = {
   cleared,

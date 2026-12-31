@@ -637,7 +637,7 @@ describe('a held row carried past its neighbors', () => {
     }));
     store.dispatch(tableActions.dropped({
       carry,
-      from: drags.offsetWithoutDrift({x: 0, y: 0}),
+      from: {seat: {x: 0, y: 0}, drift: {x: 0, y: 0}},
       landing: {name: 'session', order: ['session', 'minute', 'hour']}
     }));
 

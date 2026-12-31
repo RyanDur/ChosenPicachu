@@ -1,6 +1,6 @@
 import {CSSProperties} from 'react';
 import {has, maybe, Maybe, not} from '@ryandur/sand';
-import {CellOffset} from './drags';
+import {CellOffset} from './cellOffset';
 import {ColumnShove, RowShove} from './traces';
 import {Drift} from './travel';
 
