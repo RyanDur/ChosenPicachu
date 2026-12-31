@@ -1,8 +1,8 @@
 import {maybe, Maybe} from '@ryandur/sand';
-import {Piece, pieces, Placement, Side} from './pieces';
+import {Piece, pieces, Board, Side} from './pieces';
 import {Rank, Square, squares} from './squares';
 
-export type Position = {readonly placed: Placement; readonly turn: Side; readonly movesPlayed: number};
+export type Position = {readonly placed: Board; readonly turn: Side; readonly movesPlayed: number};
 
 type Row = {readonly rank: Rank; readonly written: string};
 

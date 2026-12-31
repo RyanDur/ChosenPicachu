@@ -1,6 +1,6 @@
 import {has, Maybe, not} from '@ryandur/sand';
 import {Move} from '../move';
-import {Kind, Piece, Placement, Side} from '../pieces';
+import {Kind, Piece, Board, Side} from '../pieces';
 import {arbiter, placement} from '../rules';
 import {Square} from '../squares';
 import {Threat, threats} from './threats';
@@ -20,25 +20,25 @@ const fileOf = ([file]: Square): string => file;
 
 const rankOf = ([, rank]: Square): string => rank;
 
-const kindTaken = (placed: Placement, move: Move): Maybe<Kind> =>
+const kindTaken = (placed: Board, move: Move): Maybe<Kind> =>
   placement.pieceOn(placed, move.to)
     .or(() => placement.takenEnPassant(placed, move).mBind(square => placement.pieceOn(placed, square)))
     .map(({kind}) => kind);
 
-const oneStepPlacement = (placed: Placement, move: Move): Placement => placement.takenEnPassant(placed, move)
+const oneStepPlacement = (placed: Board, move: Move): Board => placement.takenEnPassant(placed, move)
   .map(passed => placement.moved(placed, {from: passed, to: move.to}))
   .orElse(placed);
 
-const ableToReach = (placed: Placement, {side, kind}: Piece, to: Square): readonly Square[] =>
+const ableToReach = (placed: Board, {side, kind}: Piece, to: Square): readonly Square[] =>
   [...placed]
     .filter(([from, piece]) => piece.kind === kind
       && arbiter.offers({placed, moves: [], turn: side, over: false}, {from, to}))
     .map(([from]) => from);
 
-const likePiecesFor = (placed: Placement, piece: Piece, {from, to}: Move): readonly Square[] =>
+const likePiecesFor = (placed: Board, piece: Piece, {from, to}: Move): readonly Square[] =>
   ableToReach(placed, piece, to).filter(square => square !== from);
 
-const couldTakeElsewhere = (placed: Placement, piece: Piece, taken: Kind, to: Square): boolean =>
+const couldTakeElsewhere = (placed: Board, piece: Piece, taken: Kind, to: Square): boolean =>
   [...placed].some(([square, {side, kind}]) => square !== to && side !== piece.side && kind === taken
     && has(ableToReach(placed, piece, square)));
 
@@ -48,12 +48,12 @@ const disambiguation = (from: Square, others: readonly Square[]): string => {
   return others.every(other => rankOf(other) !== rankOf(from)) ? rankOf(from) : from;
 };
 
-const pawnsFile = (placed: Placement, move: Move): string => placement.takes(placed, move) ? fileOf(move.from) : '';
+const pawnsFile = (placed: Board, move: Move): string => placement.takes(placed, move) ? fileOf(move.from) : '';
 
-const originMark = (placed: Placement, piece: Piece, move: Move, others: readonly Square[]): string =>
+const originMark = (placed: Board, piece: Piece, move: Move, others: readonly Square[]): string =>
   piece.kind === 'pawn' ? pawnsFile(placed, move) : disambiguation(move.from, others);
 
-const of = (placed: Placement, piece: Piece, move: Move): MoveReading => {
+const of = (placed: Board, piece: Piece, move: Move): MoveReading => {
   const others = likePiecesFor(oneStepPlacement(placed, move), piece, move);
   const taken = kindTaken(placed, move);
   const enPassant = placement.takesEnPassant(placed, move);

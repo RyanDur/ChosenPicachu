@@ -1,26 +1,26 @@
 import {empty, not} from '@ryandur/sand';
-import {Kind, pieces, Placement, Side} from '../pieces';
+import {Kind, pieces, Board, Side} from '../pieces';
 import {squares} from '../squares';
 
 const tooWeakAlone: readonly Kind[] = ['king', 'knight', 'bishop'];
 
-const onOneShade = (placed: Placement): boolean =>
+const onOneShade = (placed: Board): boolean =>
   new Set([...placed].filter(([, {kind}]) => kind === 'bishop').map(([square]) => squares.shadeOf(square))).size === 1;
 
-const onlyBishopsOnOneShade = (placed: Placement): boolean =>
+const onlyBishopsOnOneShade = (placed: Board): boolean =>
   [...placed.values()].every(({kind}) => kind === 'king' || kind === 'bishop') && onOneShade(placed);
 
-const isTooLittle = (placed: Placement): boolean =>
+const isTooLittle = (placed: Board): boolean =>
   [...placed.values()].every(({kind}) => tooWeakAlone.includes(kind))
     && (placed.size <= 3 || onlyBishopsOnOneShade(placed));
 
-const kindsBesideKing = (placed: Placement, side: Side): readonly Kind[] =>
+const kindsBesideKing = (placed: Board, side: Side): readonly Kind[] =>
   [...placed.values()].filter(piece => piece.side === side && piece.kind !== 'king').map(({kind}) => kind);
 
 const isOneKnight = (kinds: readonly Kind[]): boolean => kinds.length === 1 && kinds[0] === 'knight';
 
 // a lone knight, or bishops on one shade, give checkmate only when a piece of the other side shuts its own king in
-const canGiveCheckmate = (placed: Placement, side: Side): boolean => {
+const canGiveCheckmate = (placed: Board, side: Side): boolean => {
   const own = kindsBesideKing(placed, side);
   const others = kindsBesideKing(placed, pieces.otherSide(side));
   if (empty(own)) return false;

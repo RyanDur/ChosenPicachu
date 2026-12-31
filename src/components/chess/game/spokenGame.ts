@@ -1,7 +1,7 @@
 import {maybe, Maybe} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {Move} from '../move';
-import {Piece, pieces, Placement, Side} from '../pieces';
+import {Piece, pieces, Board, Side} from '../pieces';
 import {arbiter, Castle, placement} from '../rules';
 import {Square} from '../squares';
 import {Game} from './game';
@@ -13,7 +13,7 @@ export type Voice = {
   readonly standing: string;
 };
 
-const takingSaid = (before: Placement, move: Move): string =>
+const takingSaid = (before: Board, move: Move): string =>
   placement.pieceOn(before, move.to).map(({kind}) => `, taking a ${kind}`)
     .or(() => placement.takenEnPassant(before, move).map(() => ', taking a pawn in passing'))
     .orElse('');
@@ -22,7 +22,7 @@ const becomingSaid = ({becomes}: Move): string => maybe(becomes).map(kind => `, 
 
 const castlingSaid = ({side, wing}: Castle, {castler}: Voice): string => `${castler(side)} on the ${wing}’s side`;
 
-const moveSaid = (before: Placement, move: Move, voice: Voice): Maybe<string> => placement.castleMadeBy(before, move)
+const moveSaid = (before: Board, move: Move, voice: Voice): Maybe<string> => placement.castleMadeBy(before, move)
   .map(castle => castlingSaid(castle, voice))
   .or(() => placement.pieceOn(before, move.from).map(piece => [
     `${voice.mover(piece)}, ${move.from} to ${move.to}`, takingSaid(before, move), becomingSaid(move)

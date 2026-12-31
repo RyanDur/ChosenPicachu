@@ -1,7 +1,7 @@
 import {Result} from '@ryandur/sand';
 import {arbiter, Refusal} from '../arbiter';
 import {GameStanding, Standing} from '../standing';
-import {Piece, Placement} from '../../pieces';
+import {Piece, Board} from '../../pieces';
 import {Move} from '../../move';
 import {placement} from '../placement';
 import {Square, squares} from '../../squares';
@@ -63,7 +63,7 @@ describe('the reason for a refusal', () => {
 });
 
 describe('a rook’s move', () => {
-  const whiteToMoveOn = (placed: Placement): GameStanding => ({placed, moves: [], turn: 'white', over: false});
+  const whiteToMoveOn = (placed: Board): GameStanding => ({placed, moves: [], turn: 'white', over: false});
   const alone = whiteToMoveOn(new Map([['a1', {side: 'white', kind: 'rook'}]]));
 
   test('should be allowed along an open line', () => {
@@ -91,7 +91,7 @@ describe('a rook’s move', () => {
 });
 
 describe('a bishop’s move', () => {
-  const whiteToMoveOn = (placed: Placement): GameStanding => ({placed, moves: [], turn: 'white', over: false});
+  const whiteToMoveOn = (placed: Board): GameStanding => ({placed, moves: [], turn: 'white', over: false});
   const alone = whiteToMoveOn(new Map([['c1', {side: 'white', kind: 'bishop'}]]));
 
   test('should be allowed along an open diagonal', () => {
@@ -553,7 +553,7 @@ describe('a move that would leave its own king attacked', () => {
 });
 
 describe('the squares offered to a piece', () => {
-  const rookAndKnight: Placement = new Map([
+  const rookAndKnight: Board = new Map([
     ['a1', {side: 'white', kind: 'rook'}],
     ['a2', {side: 'white', kind: 'pawn'}],
     ['e1', {side: 'white', kind: 'knight'}]
