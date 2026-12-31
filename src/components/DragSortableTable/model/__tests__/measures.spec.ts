@@ -49,7 +49,8 @@ describe('the measures of a table', () => {
   });
 
   it('shares the table among its headers by their widths', () => {
-    expect(measures.widths(measuredHeaders().state, order).orNull()).toEqual({trades: 75, vwap: 25});
+    expect(measures.sharesAndFloors(measuredHeaders().state, order).map(({widths}) => widths).orNull())
+      .toEqual({trades: 75, vwap: 25});
   });
 
   it('floors a column at its buttons and borders when they are wider than its padding', () => {
@@ -57,14 +58,14 @@ describe('the measures of a table', () => {
     sizes.dispatch(measures.ofControl({column: 'trades', control: 'sort', width: 30}));
     sizes.dispatch(measures.ofControl({column: 'trades', control: 'resize', width: 16}));
 
-    expect(measures.floors(sizes.state, order).map(floors => floors.trades).orNull()).toBe(12);
+    expect(measures.floorsOrNone(sizes.state, order).trades).toBe(12);
   });
 
   it('floors a column at its padding when that is wider than its buttons', () => {
     const sizes = measuredHeaders();
     sizes.dispatch(measures.ofControl({column: 'trades', control: 'resize', width: 16}));
 
-    expect(measures.floors(sizes.state, order).map(floors => floors.trades).orNull()).toBe(5);
+    expect(measures.floorsOrNone(sizes.state, order).trades).toBe(5);
   });
 
   it('floors a column at its row grip, the padding before it and the borders when they are wider than the buttons in the header', () => {
@@ -73,7 +74,7 @@ describe('the measures of a table', () => {
     sizes.dispatch(measures.ofRowHeader({column: 'trades', row: 'minute', paddingBefore: 14, height: 40}));
     sizes.dispatch(measures.ofRowGrip({column: 'trades', width: 44}));
 
-    expect(measures.floors(sizes.state, order).map(floors => floors.trades).orNull()).toBe(15);
+    expect(measures.floorsOrNone(sizes.state, order).trades).toBe(15);
   });
 
   it('floors a column at its buttons when they need more room than its row grip, and never at the two together', () => {
@@ -81,7 +82,7 @@ describe('the measures of a table', () => {
     sizes.dispatch(measures.ofControl({column: 'trades', control: 'resize', width: 46}));
     sizes.dispatch(measures.ofRowGrip({column: 'trades', width: 30}));
 
-    expect(measures.floors(sizes.state, order).map(floors => floors.trades).orNull()).toBe(12);
+    expect(measures.floorsOrNone(sizes.state, order).trades).toBe(12);
   });
 
   it('takes a button measured again in place of its old width', () => {
@@ -90,14 +91,14 @@ describe('the measures of a table', () => {
     sizes.dispatch(measures.ofControl({column: 'trades', control: 'resize', width: 16}));
     sizes.dispatch(measures.ofControl({column: 'trades', control: 'sort', width: 82}));
 
-    expect(measures.floors(sizes.state, order).map(floors => floors.trades).orNull()).toBe(25);
+    expect(measures.floorsOrNone(sizes.state, order).trades).toBe(25);
   });
 
-  it('gives no shares while a header has not reported its size', () => {
+  it('gives no shares or floors while a header has not reported its size', () => {
     const sizes = measures.store();
     sizes.dispatch(measures.ofHeader({column: 'trades', size: {width: 300, padded: 20, borders: 2}}));
 
-    expect(measures.widths(sizes.state, order).orNull()).toBeNull();
+    expect(measures.sharesAndFloors(sizes.state, order).orNull()).toBeNull();
   });
 
   it('gives no shares and floors while a header reports no width, as every header does when its table is hidden', () => {

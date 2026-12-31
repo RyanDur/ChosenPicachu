@@ -10,7 +10,6 @@ import {CellMotion} from './traces';
 
 const order = ({columns}: TableView): readonly string[] => columns.map(({name}) => name);
 const standing = ({rows}: TableView): readonly string[] => rows.map(({key}) => key);
-const columns = ({columns}: TableView): readonly TableColumn<ColumnLabel>[] => columns;
 
 const unknownColumn = (name: string): TableColumn<ColumnLabel> => ({name, data: {label: name}});
 
@@ -28,7 +27,6 @@ const positionOfColumn = (name: string) => (view: TableView): number => order(vi
 const positionOfRow = (key: string) => (view: TableView): number => standing(view).indexOf(key);
 
 const columnCount = ({columns}: TableView): number => columns.length;
-const rowCount = ({rows}: TableView): number => rows.length;
 
 const columnTravels = (name: string) => (view: TableView): boolean =>
   not(survey.anchored(positionOfColumn(name)(view), columnCount(view)));
@@ -65,13 +63,10 @@ const motionOfCell = (column: string, row: string) => (view: TableView): CellMot
 export const tableReads = {
   order,
   standing,
-  columns,
   columnNamed,
   widthOfColumn,
   namedShareOfColumn,
   positionOfRow,
-  columnCount,
-  rowCount,
   columnTravels,
   neighborOfColumn,
   columnDrag,

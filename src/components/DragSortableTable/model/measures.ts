@@ -116,7 +116,6 @@ const sharesAndFloors = (measures: PartSizes, order: readonly string[]): Maybe<S
 
 export const measures = {
   none,
-  reduce,
   store: (): MeasuresStore => store({slice: {initial: none, reduce}}),
   ofHeader: action('headerMeasured'),
   ofControl: action('controlMeasured'),
@@ -127,8 +126,6 @@ export const measures = {
   rowHeights,
   surveyed,
   tableWidth,
-  widths,
   sharesAndFloors,
-  floors,
   floorsOrNone
 };
