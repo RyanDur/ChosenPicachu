@@ -960,7 +960,8 @@ describe('asking Lichess for leave to follow players', () => {
   });
 
   test('should let the player press Follow again once they are back', async () => {
-    await comesBackFromLichess();
+    const {passes} = await comesBackFromLichess();
+    await passes(1);
 
     await friends.follows('iris_moreau');
 
