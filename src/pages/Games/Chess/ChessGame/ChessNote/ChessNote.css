@@ -1,3 +1,7 @@
 .chess-note {
   @media (--moves-under-the-board) { min-block-size: 2lh; }
+
+  @media (--moves-beside-the-board) {
+    &:empty { display: none; }
+  }
 }

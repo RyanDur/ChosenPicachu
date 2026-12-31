@@ -1,9 +1,10 @@
 import {FC} from 'react';
 import {has, not} from '@ryandur/sand';
-import {useDraw} from '../game';
-import {useWarning} from '../game/notices';
-import {DrawOffer} from './DrawOffer';
-import {useMovesCard} from '../chessAddress';
+import {useDraw} from '../../game';
+import {useWarning} from '../../game/notices';
+import {DrawOffer} from '../DrawOffer';
+import {useMovesCard} from '../../chessAddress';
+import './MovesCardStandIn.css';
 
 export const MovesCardStandIn: FC = () => {
   const {said: warned} = useWarning();
