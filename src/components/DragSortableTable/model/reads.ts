@@ -12,10 +12,10 @@ const order = ({columns}: TableView): readonly string[] => columns.map(({name}) 
 const standing = ({rows}: TableView): readonly string[] => rows.map(({key}) => key);
 const columns = ({columns}: TableView): readonly TableColumn<ColumnLabel>[] => columns;
 
-const columnNamed = (name: string) => ({columns}: TableView): Maybe<TableColumn<ColumnLabel>> =>
-  maybe(columns.find(column => column.name === name));
-
 const unknownColumn = (name: string): TableColumn<ColumnLabel> => ({name, data: {label: name}});
+
+const columnNamed = (name: string) => ({columns}: TableView): TableColumn<ColumnLabel> =>
+  maybe(columns.find(column => column.name === name)).orElse(unknownColumn(name));
 
 const widthOfColumn = (name: string) => ({state}: TableView): Maybe<number> =>
   maybe(state.widths).mBind(widths => maybe(widths[name]));
@@ -67,7 +67,6 @@ export const tableReads = {
   standing,
   columns,
   columnNamed,
-  unknownColumn,
   widthOfColumn,
   namedShareOfColumn,
   positionOfRow,

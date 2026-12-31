@@ -6,8 +6,7 @@ import {looks, shares, tableReads} from './model';
 import './ColumnHeader.css';
 
 export const Column: FC<ComponentProps<'th'> & {column: string}> = ({column, className, children, ...th}) => {
-  const {sorted, data} = useTableRead(tableReads.columnNamed(column))
-    .orElse(tableReads.unknownColumn(column));
+  const {sorted, data} = useTableRead(tableReads.columnNamed(column));
   const width = useTableRead(tableReads.widthOfColumn(column));
   const measuredHeader = useMeasuringRef(selfMeasures.header, column);
 
