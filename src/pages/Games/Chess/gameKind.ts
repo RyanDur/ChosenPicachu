@@ -1,4 +1,4 @@
-import {maybe, Maybe, not, nothing, some} from '@ryandur/sand';
+import {maybe, Maybe, not, nothing} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {Clock} from '@components/chess/clock';
 import {Reading} from '@components/chess/game';
@@ -11,6 +11,8 @@ export type GameKind = {readonly type: 'local'; readonly clock?: Clock} | {
   readonly side: Side;
   readonly clock?: Clock;
 };
+
+export type BottomSide = Side | 'neither';
 
 const of = (kind: Maybe<GameKind>): GameKind => kind.map(found => unions.caseOf(found, {
   local: ({type, clock}): GameKind => ({type, clock}),
@@ -32,9 +34,9 @@ const isOpponentsMove = (kind: GameKind, turn: Side): boolean => unions.caseOf(k
   online: ({side}): boolean => side !== turn
 });
 
-const playersSide = (kind: GameKind): Maybe<Side> => unions.caseOf(kind, {
-  local: (): Maybe<Side> => nothing(),
-  online: ({side}): Maybe<Side> => some(side)
+const bottomSide = (kind: GameKind): BottomSide => unions.caseOf(kind, {
+  local: (): BottomSide => 'neither',
+  online: ({side}): BottomSide => side
 });
 
 const isPlayedHere = (kind: GameKind): boolean => unions.caseOf(kind, {
@@ -53,5 +55,5 @@ const mayMove = (kind: GameKind, reading: Reading, hasCaughtUp: boolean): boolea
   });
 
 export const gameKind = {
-  of, online, personAcross, playersSide, isPlayedHere, isAgainstPerson, isOpponentsMove, mayMove
+  of, online, personAcross, bottomSide, isPlayedHere, isAgainstPerson, isOpponentsMove, mayMove
 };
