@@ -1,5 +1,4 @@
 import {FC} from 'react';
-import {maybe} from '@ryandur/sand';
 import {age} from './age';
 import {usePageTime} from '@page/pageTime';
 import {FriendsList} from './FriendsList';
@@ -52,9 +51,7 @@ export const UsersTable: FC = () => {
           return <Row key={user.id}>
             <RowHeader column="full-name" row={user.id} label={name}/>
             <Cell column="home-city" row={user.id}>{user.homeAddress.city}</Cell>
-            <Cell column="age" row={user.id}>{
-              maybe(user.person.dateOfBirth).map(born => age.worded(age.of(born, today))).orElse('')
-            }</Cell>
+            <Cell column="age" row={user.id}>{age.on(today, user.person.dateOfBirth)}</Cell>
             <Cell column="friends" row={user.id}>
               <FriendsList userId={user.id}/>
             </Cell>
