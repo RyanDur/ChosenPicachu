@@ -8,13 +8,12 @@ import {
   ReadyFrameGate, FrameFactsProvider, FrameSourceContext, PendingFrameGate, ReaderChoicesContext, useAddressedChoices
 } from '../../frame';
 import {TableFrame} from '../../frame/TableFrame';
-import {columnSort} from '../../ordering';
 import {rowOrder} from '../../rowOrder';
 import {useColumnSort, useRowOrder} from '../../keptArrangement';
 
 export const OrderedRowsTableBuild: FC<PropsWithChildren> = ({children}) => {
   const rows = rowOrder.writtenFrom(useRowOrder().order);
-  const ordered = useColumnSort().ordering.map(columnSort.writtenFrom).orElse(undefined);
+  const {written: ordered} = useColumnSort();
   const addressedChoices = useAddressedChoices();
   const choices = useMemo(() => addressedChoices.map(chose => ({...chose, rows, ordered})),
     [addressedChoices, rows, ordered]);
