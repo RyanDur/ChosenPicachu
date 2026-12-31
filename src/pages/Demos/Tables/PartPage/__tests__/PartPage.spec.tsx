@@ -773,6 +773,7 @@ describe('the tables tab’s parts, each on its own page', () => {
         ['Tables/frame/FrameFactsProvider.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/frame/FrameFactsProvider.tsx'],
         ['Tables/frame/frameFactsChange.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/frame/frameFactsChange.ts'],
         ['Tables/frame/frameFacts.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/frame/frameFacts.ts'],
+        ['Tables/frame/useFrameFacts.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/frame/useFrameFacts.ts'],
         ['TableFigure/TableFigure.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/TableFigure/TableFigure.tsx'],
         ['TradePath/TradePath.tsx', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/builds/LiveTable/LiveTableBuild/TradePath/TradePath.tsx'],
         ['TradePath/tradePathSteps.ts', 'https://github.com/RyanDur/ChosenPicachu/blob/main/src/pages/Demos/Tables/builds/LiveTable/LiveTableBuild/TradePath/tradePathSteps.ts'],
