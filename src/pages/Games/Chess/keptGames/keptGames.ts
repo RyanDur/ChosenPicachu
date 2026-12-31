@@ -1,5 +1,6 @@
 import {maybe, Maybe, Result, tryCatch} from '@ryandur/sand';
 import * as schema from 'schemawax';
+import {maybes} from '@components/maybes';
 import {unions} from '@components/unions';
 import {jsonText, StorageRefusal, storageRefusal} from '@transport';
 import {TimeLeft} from '@components/chess/clock';
@@ -109,8 +110,7 @@ const entriesIn = ({localStorage}: Browser): readonly Entry[] =>
     });
 
 const shelved = (entries: readonly Entry[]): Shelf => ({
-  games: entries
-    .flatMap(({game}) => game.map(found => [found]).orElse([]))
+  games: [...maybes.valuesIn(entries.map(({game}) => game))]
     .sort((one, other) => other.lastPlayed - one.lastPlayed),
   unreadable: entries.filter(({game}) => game.map(() => false).orElse(true)).map(({id}) => id)
 });

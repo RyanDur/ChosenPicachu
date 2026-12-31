@@ -1,6 +1,7 @@
 // each may be read from its own file, and not only through the index beside it, for the reason above it
 const readDirectly = new Set([
-  // the plain-script tables read these two, and the components' index would bring React into their frames
+  // the plain-script tables read these three, and the components' index would bring React into their frames
+  'src/components/maybes.ts',
   'src/components/modifierKeys.ts',
   'src/components/unions.ts',
   // the rail reads it through the Gallery's opening on every page, and the museums' index would bring the museums along

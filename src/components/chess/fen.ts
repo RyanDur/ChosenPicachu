@@ -1,4 +1,5 @@
 import {maybe, Maybe} from '@ryandur/sand';
+import {maybes} from '@components/maybes';
 import {Piece, pieces, Board, OccupiedSquare, Side} from './pieces';
 import {Rank, squares} from './squares';
 
@@ -22,8 +23,8 @@ const squareBySquare = (written: string): string =>
 
 const piecesOn = ({rank, written}: Row): readonly OccupiedSquare[] => {
   const along = squareBySquare(written);
-  return squares.onRank(rank).flatMap((square, at) =>
-    pieceWritten(along[at]).map((piece): readonly OccupiedSquare[] => [[square, piece]]).orElse([]));
+  return maybes.valuesIn(squares.onRank(rank).map((square, at) =>
+    pieceWritten(along[at]).map((piece): OccupiedSquare => [square, piece])));
 };
 
 const rowsIn = (written: string): Maybe<readonly Row[]> => {

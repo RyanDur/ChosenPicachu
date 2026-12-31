@@ -1,4 +1,5 @@
 import {attempt, Maybe, maybe, nothing} from '@ryandur/sand';
+import {maybes} from '@components/maybes';
 import {unions} from '@components/unions';
 import {coinbase, Trade} from '@components/market';
 import {plainCoinbase} from '@components/market/plainTypeScript';
@@ -102,7 +103,6 @@ const newestTraced = (newestFirst: readonly MadeUpMessage[], checkWay: CheckWay)
   maybe(newestFirst[0]).map(message => traceOf(message, checkWay)).orElse('');
 
 const tradesAmong = (arrived: number): readonly Trade[] =>
-  Array.from({length: arrived}, (_, at) => messageAt(at))
-    .flatMap(({text}) => coinbase.decodeTrade(text).map(trade => [trade]).orElse([]));
+  maybes.valuesIn(Array.from({length: arrived}, (_, at) => coinbase.decodeTrade(messageAt(at).text)));
 
 export const madeUpFeed = {openingMilliseconds, messageAt, tradesAmong, kept, saidOf, traceOf, newestTraced};

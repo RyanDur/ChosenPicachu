@@ -1,4 +1,5 @@
 import {maybe, Maybe, Result} from '@ryandur/sand';
+import {maybes} from '@components/maybes';
 import * as schema from 'schemawax';
 import {decoded, http, HTTPError} from '@transport';
 import {PlayersTimeLeft} from '@components/chess/clock';
@@ -60,6 +61,6 @@ const list = (
   ))
     .mBind(decoded.by(playingNow))
     .map(({nowPlaying}): OngoingGames =>
-      ({going: listedGame.readable(nowPlaying.map(goingIn)), hidden: listedGame.readable(nowPlaying.map(hiddenIn))}));
+      ({going: maybes.valuesIn(nowPlaying.map(goingIn)), hidden: maybes.valuesIn(nowPlaying.map(hiddenIn))}));
 
 export const ongoingGames = {list};

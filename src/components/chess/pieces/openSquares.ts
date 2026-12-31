@@ -1,3 +1,4 @@
+import {maybes} from '@components/maybes';
 import {RowAndColumn, Square, squares, Way} from '../squares';
 import {Board, board} from './board';
 import {Side} from './piece';
@@ -19,8 +20,7 @@ const alongWays = (
 const atDistances = (
   placed: Board, from: Square, side: Side, distances: readonly RowAndColumn[]
 ): readonly Square[] =>
-  distances
-    .flatMap((by): readonly Square[] => squares.awayFrom(from, by).map(square => [square]).orElse([]))
+  maybes.valuesIn(distances.map(by => squares.awayFrom(from, by)))
     .filter(square => mayLandOn(placed, side, square));
 
 export const openSquares = {alongWays, atDistances};

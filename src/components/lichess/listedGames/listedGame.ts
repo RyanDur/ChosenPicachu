@@ -1,4 +1,3 @@
-import {Maybe} from '@ryandur/sand';
 import * as schema from 'schemawax';
 import {Position} from '@components/chess';
 import {Pairing} from '../pairing';
@@ -14,7 +13,4 @@ const side = schema.literalUnion('white', 'black');
 
 const standardChess = schema.literal('standard');
 
-const readable = <T>(read: readonly Maybe<T>[]): readonly T[] =>
-  read.flatMap(found => found.map((game): readonly T[] => [game]).orElse([]));
-
-export const listedGame = {mostAskedFor, side, standardChess, readable};
+export const listedGame = {mostAskedFor, side, standardChess};

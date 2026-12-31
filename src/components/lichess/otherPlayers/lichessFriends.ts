@@ -1,4 +1,5 @@
 import {asyncFailure, asyncSuccess, has, maybe, Maybe, not, nothing, Result, some} from '@ryandur/sand';
+import {maybes} from '@components/maybes';
 import * as schema from 'schemawax';
 import {store} from '@components/store';
 import {bodyLines, http, HTTPError, jsonText} from '@transport';
@@ -41,7 +42,7 @@ const friendIn = (line: string): Maybe<Friend> =>
   jsonText.readBy(writtenPlayer.shape)(line).map(writtenPlayer.read);
 
 const friendsIn = (written: readonly string[]): readonly Friend[] =>
-  written.flatMap(line => friendIn(line).map((friend): readonly Friend[] => [friend]).orElse([]));
+  maybes.valuesIn(written.map(friendIn));
 
 const list = (request: SignedInRequest): Result.Async<FriendList, FriendListFailure> =>
   linesAt(`${request.lichess}/api/rel/following`, request)
