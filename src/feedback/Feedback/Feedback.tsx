@@ -1,18 +1,17 @@
 import {FC, KeyboardEvent, ReactNode, SubmitEvent} from 'react';
-import {useHref, useLocation, useMatch} from 'react-router';
-import * as schema from 'schemawax';
-import {empty, is, maybe, not} from '@ryandur/sand';
+import {useHref, useLocation} from 'react-router';
+import {empty, maybe, not} from '@ryandur/sand';
 import {useEnvironment} from '@environment';
 import {usePageName} from '@pageName';
 import {useHydration} from '@components';
 import {Paths} from '@navigation';
-import {useDecodedSearchParams} from '@navigation/searchParams';
 import {errorPhrases} from '@transport';
 import {unions} from '@components/unions';
 import {github} from '../github';
 import {feedbackChange} from '../feedbackChange';
 import type {Sending} from '../feedbackDraft';
 import {useFeedbackDraft} from './useFeedbackDraft';
+import {useThreadKey} from './useThreadKey';
 import {classes} from '@components';
 import {Modal, ModalOpener} from '@components/Modal';
 import './Feedback.css';
@@ -51,31 +50,20 @@ const NoteStatus: FC = () => {
   }).orElse(<SentNoteLink/>);
 };
 
-const museumParam = {'gallery-tab': schema.string};
-
-const withItsSlash = (pathname: string): string => pathname.endsWith('/') ? pathname : `${pathname}/`;
-
 export const Feedback: FC = () => {
   const hydrated = useHydration();
   const {feedbackToken, feedbackEndpoint} = useEnvironment();
-  const location = useLocation();
-  const {pathname} = location;
-  const sentFrom = `${Paths.site}${useHref(location)}`;
-  const {'gallery-tab': museum} = useDecodedSearchParams(museumParam);
-  const isOnGallery = is(useMatch({path: Paths.artGallery, end: false}));
-  const threadPath = is(useMatch({path: Paths.artGallery, end: true})) ? withItsSlash(pathname) : pathname;
+  const sentFrom = `${Paths.site}${useHref(useLocation())}`;
+  const threadKey = useThreadKey();
   const pageName = usePageName();
   const [draft, dispatch] = useFeedbackDraft();
   if (empty(feedbackToken)) {
     return null;
   }
 
-  // the discussions on GitHub are titled with each museum's address from before its name became gallery-tab
-  const pageThread = maybe(isOnGallery ? museum : undefined).map(museumShown => `${threadPath}?tab=${museumShown}`).orElse(pathname);
-
   const opening = () => {
-    const here = {key: pageThread, name: pageName};
-    dispatch(feedbackChange.opened({key: pageThread}));
+    const here = {key: threadKey, name: pageName};
+    dispatch(feedbackChange.opened({key: threadKey}));
     github.threadFor({endpoint: feedbackEndpoint, token: feedbackToken}, here)
       .onSuccess(found => dispatch(found.either(
         ({url}) => feedbackChange.threadFound({key: here.key, url}),
@@ -105,7 +93,7 @@ export const Feedback: FC = () => {
         inert={not(hydrated)} onClick={opening}>Feedback</ModalOpener>
       <output className="feedback-sent caption"><SentNoteLink/></output>
     </p>
-    {hydrated && <Modal key={pageThread} id={feedbackDialogId} aria-labelledby="feedback-title" className="feedback-dialog backdrop veiled ink">
+    {hydrated && <Modal key={threadKey} id={feedbackDialogId} aria-labelledby="feedback-title" className="feedback-dialog backdrop veiled ink">
       <form className="feedback-form" onSubmit={send} onKeyDown={sendsOnEnterInNote}>
         <hgroup className="feedback-heading field">
           <h2 id="feedback-title" className="sub-title bold">Feedback</h2>
