@@ -1,7 +1,9 @@
 import {ComponentProps, FC, useMemo} from 'react';
 import {maybe} from '@ryandur/sand';
 import {classes} from '@components';
-import {useBodyEvents, useTableDispatch, useTableMeasures, useTableRead, useMeasuringRef} from '../sortableTable';
+import {
+  useBodyEvents, useTableDispatch, useTableMeasures, useTableNow, useTableRead, useMeasuringRef
+} from '../sortableTable';
 import {
   Grab, PointerPosition, PixelSizes, arrangements, arrows, RowDrag, Survey, tableActions, tableReads, drags,
   survey, looks, travel, pointerLift, measures
@@ -12,6 +14,7 @@ import '../Motion.css';
 
 export const RowHeader: FC<ComponentProps<'th'> & {column: string; row: string; label: string}> = ({column, row, label, className, ...th}) => {
   const dispatch = useTableDispatch();
+  const tableNow = useTableNow();
   const {onRowMoved, onRowLanded, onRowCarriedHome} = useBodyEvents();
   const order = useTableRead(tableReads.order);
   const columnCarried = useTableRead(tableReads.columnHeld(column));
@@ -39,9 +42,11 @@ export const RowHeader: FC<ComponentProps<'th'> & {column: string; row: string; 
     maybe(onRowCarriedHome).map(tellCarriedHome => tellCarriedHome({row, standing}));
   };
   const walkedTo = (to: number, heights: PixelSizes): void => {
-    dispatch(tableActions.rowWalkedTo({row, label, to, heights, standing}));
-    maybe(onRowMoved).map(tellMoved => tellMoved({row, to, standing}));
-    landed(arrangements.movedTo(standing, row, to));
+    if (maybe(tableNow().drag).isNothing) {
+      dispatch(tableActions.rowWalkedTo({row, label, to, heights, standing}));
+      maybe(onRowMoved).map(tellMoved => tellMoved({row, to, standing}));
+      landed(arrangements.movedTo(standing, row, to));
+    }
   };
   const beside = (neighbor: string, bounds: Survey): void => {
     const to = standing.indexOf(neighbor);

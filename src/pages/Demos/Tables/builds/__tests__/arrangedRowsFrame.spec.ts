@@ -6,6 +6,8 @@ import {rowsMovedMessage} from '../../rowOrder';
 import arrangedRowsHtml from '../ArrangedRowsTable/vanilla/arranged-rows-table.html?raw';
 import {arrangedRowsBoot} from '../ArrangedRowsTable/vanilla/boot';
 
+const firstOrder = ['this minute', 'last 5 minutes', 'last 15 minutes', 'this hour', 'session'];
+
 describe('the arranged rows frame', () => {
   const rowsMoved: string[] = [];
   const hearing = ({data}: MessageEvent): void => {
@@ -69,6 +71,30 @@ describe('the arranged rows frame', () => {
 
     await vanillaFrame.moveRowByKey(3, '{ArrowUp}');
     await waitFor(() => expect(rowsMoved).toEqual(['minute,fifteen-minutes,five-minutes,hour,session']));
+  });
+
+  test('should leave the rows as they are for an arrow key pressed on a row being held', async () => {
+    vanillaFrame.standAs(arrangedRowsHtml, arrangedRowsBoot.into);
+    const mouseButton = vanillaFrame.mouseButtonOnGrip(3);
+    await mouseButton.press();
+
+    await vanillaFrame.moveRowByKey(3, '{ArrowDown}');
+
+    expect(vanillaFrame.lookbackNames()).toEqual(firstOrder);
+    await mouseButton.letGo();
+    await vanillaFrame.moveRowByKey(3, '{ArrowUp}');
+    await waitFor(() => expect(rowsMoved).toEqual(['minute,fifteen-minutes,five-minutes,hour,session']));
+  });
+
+  test('should leave the rows as they are for an arrow key pressed on a row while a column is held', async () => {
+    vanillaFrame.standAs(arrangedRowsHtml, arrangedRowsBoot.into);
+    const mouseButton = vanillaFrame.mouseButtonOn('trades');
+    await mouseButton.press();
+
+    await vanillaFrame.moveRowByKey(3, '{ArrowDown}');
+
+    expect(vanillaFrame.lookbackNames()).toEqual(firstOrder);
+    await mouseButton.letGo();
   });
 
   test('should tell the page no rows when a row is lifted and let go where it was', async () => {
