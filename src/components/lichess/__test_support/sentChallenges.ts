@@ -21,14 +21,19 @@ const tenAndFive = {type: 'clock', limit: 600, increment: 5, show: '10+5'};
 
 const account = (name: string): Line => ({id: name.toLowerCase(), name, rating: 1500});
 
+const usualChallenge = {
+  id: 'Xe0KZgVJ', from: 'marco_egret', to: 'Ryan_D', theirSide: 'white', timeControl: tenAndFive,
+  speed: 'rapid', variant: 'standard', isRated: false, isDrawn: false
+} satisfies ChallengeFields;
+
 // the fields lila's JsonView.scala writes for a challenge; `finalColor` is the challenger's
-const written = ({
-  id = 'Xe0KZgVJ', from = 'marco_egret', to = 'Ryan_D', theirSide = 'white', timeControl = tenAndFive,
-  speed = 'rapid', variant = 'standard', isRated = false, isDrawn = false
-}: ChallengeFields): Line => ({
-  id, status: 'created', challenger: account(from), destUser: account(to), rated: isRated, speed,
-  variant: {key: variant, name: variant}, timeControl, color: isDrawn ? 'random' : theirSide, finalColor: theirSide
-});
+const written = (sent: ChallengeFields): Line => {
+  const {id, from, to, theirSide, timeControl, speed, variant, isRated, isDrawn} = {...usualChallenge, ...sent};
+  return {
+    id, status: 'created', challenger: account(from), destUser: account(to), rated: isRated, speed,
+    variant: {key: variant, name: variant}, timeControl, color: isDrawn ? 'random' : theirSide, finalColor: theirSide
+  };
+};
 
 // lila's EventStream.scala adds `compat` to a challenge that comes now, and not to one that was waiting already
 const waiting = (sent: ChallengeFields = {}): Line => ({type: 'challenge', challenge: written(sent)});
