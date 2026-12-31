@@ -4,7 +4,7 @@ import {mkdirSync, mkdtempSync, rmSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {dirname, join} from 'node:path';
 import {afterAll} from 'vitest';
-import {structure} from '../lint/structure.mjs';
+import {structure} from '../lint/structure/index.mjs';
 
 const checkoutPath = path => join(process.cwd(), path);
 const withIndex = checkoutPath('src/banners/Probe.ts');
@@ -262,7 +262,7 @@ tester.run('no-file-ending', structure.rules['no-file-ending'], {
     {name: 'should accept a style sheet', code: "import './Home.css';", filename: home},
     {name: 'should accept a package whose name ends as a file does', code: "import {some} from 'package/some.ts';", filename: home},
     {name: 'should accept a package with a scope whose file is named with its ending', code: "import {some} from '@some/package/some.js';", filename: home},
-    {name: 'should accept an ending in a script, which Node reads', code: "import {structure} from '../lint/structure.mjs';", filename: checkoutPath('scripts/probe.mjs')},
+    {name: 'should accept an ending in a script, which Node reads', code: "import {structure} from '../lint/structure/index.mjs';", filename: checkoutPath('scripts/probe.mjs')},
     {name: 'should accept an ending in the drawings, which the config of Vite reads', code: "import {drawing} from './drawing.ts';", filename: checkoutPath('src/pages/Practice/drawings/probe.ts')}
   ],
   invalid: [
