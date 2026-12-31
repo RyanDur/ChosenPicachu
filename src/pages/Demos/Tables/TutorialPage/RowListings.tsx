@@ -39,12 +39,13 @@ import rowOrderHookPath from '../keptArrangement/useRowOrder.ts?path';
 import rowOrderPath from '../rowOrder/rowOrder.ts?path';
 import chosenRowsPath from '../rowOrder/chosenRows.ts?path';
 import rowsMovedPath from '../rowOrder/rowsMovedMessage.ts?path';
-import dragSortableSource from '../frame/vanilla/dragSortable.ts?sample';
-import frameRowGripSource from '../frame/vanilla/tableBehavior/rowGrip.ts?sample';
+import dragSortablePath from '../frame/vanilla/dragSortable.ts?path';
+import frameRowGripSource from '../frame/vanilla/tableMoves/rowGrip.ts?sample';
+import carrySource from '../frame/vanilla/tableMoves/carry.ts?sample';
+import rowMovesSource from '../frame/vanilla/tableMoves/rowMoves.ts?sample';
+import cellMotionPath from '../frame/vanilla/tableMoves/cellMotion.ts?path';
 import frameRowsSource from '../frame/vanilla/tableBehavior/rows.ts?sample';
 import focusKeeperPath from '../frame/vanilla/tableBehavior/focusKeeper.ts?path';
-import carryPath from '../frame/vanilla/tableBehavior/carry.ts?path';
-import cellMotionPath from '../frame/vanilla/tableBehavior/cellMotion.ts?path';
 import lookbackKeyPath from '../frame/vanilla/lookbackKey.ts?path';
 import framedRowOrderSource from '../frame/vanilla/framedRowOrder.ts?sample';
 
@@ -229,27 +230,28 @@ const scriptPieces: Record<World, ReactNode> = {
     <li className="piece muted-rule-above">
       <pre className="snippet listing"><code><InkedLines label="TS" lines={[
         ...carve.unit(frameRowGripSource, 'const gripping = ('), lines.blank,
-        ...carve.unit(frameRowGripSource, 'export const rowGrip = (')
+        ...carve.unit(frameRowGripSource, 'const wire = (')
       ]}/></code></pre>
       <PieceNote when="Runs once for each grip, when the page’s script starts.">Wires each grip. <code
-        className="monospaced">rowGrip</code> finds the grip’s row with <code
+        className="monospaced">wire</code> finds the grip’s row with <code
         className="monospaced">closest('tr')</code>, and <code className="monospaced">frameRows.named</code> reads the
         row’s name from its header cell. <code className="monospaced">gripping</code> gives the grip its listeners: the
-        lift on pointerdown, the follow while it is held, and the arrow keys. <code
+        lift on pointerdown, the follow while it is held, and the arrow keys. When the row’s slide ends, its header cell
+        tells the table’s store. <code
         className="monospaced">pointerLift.row</code> and <code className="monospaced">arrows.row</code> are the same
         functions the React build uses, imported from the table’s model. {gripNote}</PieceNote>
     </li>
     <li className="piece muted-rule-above">
       <pre className="snippet listing"><code><InkedLines label="TS" lines={[
-        ...carve.elided(carve.unit(dragSortableSource, 'const moved = (context'), 'travel.eager(survey.columnUnder',
-          '} else if', `// … the columns, from part ${columnPart}`), lines.blank,
-        ...carve.unit(dragSortableSource, 'const rowBeside = ('), lines.blank,
+        ...carve.elided(carve.unit(carrySource, 'const move = ('), 'column: ({held, survey: surveyed})',
+          'row: (', `// … the columns, from part ${columnPart}`), lines.blank,
+        ...carve.unit(rowMovesSource, 'const moveBeside = ('), lines.blank,
         ...carve.unit(bootSource, "table.addEventListener('row-moved'")
       ]}/></code></pre>
-      <PieceNote when={'moved runs on every move of the pointer while a grip is held, and rowBeside each time a ' +
+      <PieceNote when={'move runs on every move of the pointer while a grip is held, and moveBeside each time a ' +
         'neighbor gives way. The listener runs each time the table sends row-moved.'}>The table tells the page with an
-        event. <code className="monospaced">moved</code> asks the survey which row is under the pointer. When a neighbor
-        gives way, <code className="monospaced">rowBeside</code> records the crossing in the table’s own store, which
+        event. <code className="monospaced">move</code> asks the survey which row is under the pointer. When a neighbor
+        gives way, <code className="monospaced">moveBeside</code> records the crossing in the table’s own store, which
         works out how far each row it passed slides. Then it sends <code
           className="monospaced">row-moved</code> from the table element. It is a custom event, one the script names
         itself, and it carries the row, its new place and the order the rows stood in. The page listens for the event,
@@ -319,7 +321,7 @@ const workingCode: Record<World, readonly string[]> = {
     tableBuildPath, keptRowsSource.path, rowOrderHookPath, rowOrderPath, rowTraversalPath, reportSource.path,
     rowGripCss.path, sortableTableCssPath],
   vanilla: [...sharedCode, ownSizesPath, namedSizesPath, surveyedTableSource.path,
-    frameRowGripSource.path, carryPath, cellMotionPath, dragSortableSource.path,
+    frameRowGripSource.path, carrySource.path, rowMovesSource.path, cellMotionPath, dragSortablePath,
     bootSource.path, lookbackKeyPath,
     frameRowsSource.path, focusKeeperPath, framedRowOrderSource.path, chosenRowsPath, rowsMovedPath, tableBuildPath,
     rowOrderHookPath, rowOrderPath, reportSource.path, rowGripCss.path, sortableTableCssPath, frameHtml.path]

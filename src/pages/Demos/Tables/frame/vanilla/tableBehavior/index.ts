@@ -1,6 +1,4 @@
-export {carry} from './carry';
 export {frameColumns} from './columns';
-export type {TableContext} from './context';
 export {tableEvents} from './events';
 export {sortMenus} from './sortMenus';
 export {wireParts} from './wireParts';
@@ -9,7 +7,6 @@ export {moveReport} from './moveReport';
 export {headerShares} from './headerShares';
 export {numberCell} from './numberCell';
 export {frameRows} from './rows';
-export {cellMotion} from './cellMotion';
 export {surveyedTable} from './surveyedTable';
 export type {TableSource, MountedTable, Reconciler} from './mountedTable';
 export {mountedTable} from './mountedTable';

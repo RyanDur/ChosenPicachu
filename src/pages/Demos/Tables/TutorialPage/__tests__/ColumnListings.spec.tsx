@@ -43,12 +43,13 @@ describe('the code of the part Move a column', () => {
     expect(await appAddress.movedOnFrom(columnPage)).toBe(chartPageAt('the-workspace'));
   });
 
-  test('takes the vanilla reader from has to the z-index part that teaches it', async () => {
-    render(<TestApp at={demosAt('tables/column', '?demos-world=vanilla')}/>);
+  test('takes the vanilla reader from unions.caseOf to the charts part that defines it', async () => {
+    const columnPage = demosAt('tables/column', '?demos-world=vanilla');
+    render(<TestApp at={columnPage}/>);
 
-    await tablesTab.follow('has');
+    await tablesTab.follow('unions.caseOf');
 
-    expect(await demosPage.findTitle('Let’s build this feature')).toBeVisible();
+    expect(await appAddress.movedOnFrom(columnPage)).toBe(`${chartPageAt('the-workspace')}?demos-world=vanilla`);
   });
 
   test('shows the reader of the React build no HTML listing', async () => {
@@ -119,8 +120,10 @@ describe('the code of the part Move a column', () => {
       ['vanilla/tableBehavior/namedSizes.ts', `${onGitHub}/pages/Demos/Tables/frame/vanilla/tableBehavior/namedSizes.ts`],
       ['vanilla/tableBehavior/surveyedTable.ts', `${onGitHub}/pages/Demos/Tables/frame/vanilla/tableBehavior/surveyedTable.ts`],
       ['frame/vanilla/dragSortable.ts', `${onGitHub}/pages/Demos/Tables/frame/vanilla/dragSortable.ts`],
-      ['vanilla/tableBehavior/carry.ts', `${onGitHub}/pages/Demos/Tables/frame/vanilla/tableBehavior/carry.ts`],
-      ['vanilla/tableBehavior/cellMotion.ts', `${onGitHub}/pages/Demos/Tables/frame/vanilla/tableBehavior/cellMotion.ts`],
+      ['vanilla/tableMoves/columnGrip.ts', `${onGitHub}/pages/Demos/Tables/frame/vanilla/tableMoves/columnGrip.ts`],
+      ['vanilla/tableMoves/carry.ts', `${onGitHub}/pages/Demos/Tables/frame/vanilla/tableMoves/carry.ts`],
+      ['vanilla/tableMoves/columnMoves.ts', `${onGitHub}/pages/Demos/Tables/frame/vanilla/tableMoves/columnMoves.ts`],
+      ['vanilla/tableMoves/cellMotion.ts', `${onGitHub}/pages/Demos/Tables/frame/vanilla/tableMoves/cellMotion.ts`],
       ['ArrangedColumnsTable/vanilla/boot.ts', `${onGitHub}/pages/Demos/Tables/builds/ArrangedColumnsTable/vanilla/boot.ts`],
       ['frame/vanilla/framedColumns.ts', `${onGitHub}/pages/Demos/Tables/frame/vanilla/framedColumns.ts`],
       ['Tables/columnOrder/chosenColumns.ts', `${onGitHub}/pages/Demos/Tables/columnOrder/chosenColumns.ts`],

@@ -5,7 +5,6 @@ import {WorkingCode} from '../../tutorial';
 import {AnnotatedListing, PieceNote, listingHeadings} from '../../tutorial/AnnotatedListing';
 import {useControls} from '../../readerSettings/useControls';
 import {World} from '../../readerSettings';
-import {PartTermLink} from '@pages/Demos/ZIndex/partLinks';
 import {DemoLink} from '@pages/Demos/DemoLink';
 import {chartsBook, maybeDefinitionAddress} from '@pages/Demos/Charts/partPages';
 import {tableParts, tableTutorials} from '../partPages';
@@ -53,8 +52,10 @@ import frameColumnsSource from '../frame/vanilla/tableBehavior/columns.ts?sample
 import framedColumnsSource from '../frame/vanilla/framedColumns.ts?sample';
 import frameHtml from '../builds/ArrangedColumnsTable/vanilla/arranged-columns-table.html?sample';
 import dragSortableSource from '../frame/vanilla/dragSortable.ts?sample';
-import carryPath from '../frame/vanilla/tableBehavior/carry.ts?path';
-import cellMotionPath from '../frame/vanilla/tableBehavior/cellMotion.ts?path';
+import columnGripSource from '../frame/vanilla/tableMoves/columnGrip.ts?sample';
+import carrySource from '../frame/vanilla/tableMoves/carry.ts?sample';
+import columnMovesSource from '../frame/vanilla/tableMoves/columnMoves.ts?sample';
+import cellMotionPath from '../frame/vanilla/tableMoves/cellMotion.ts?path';
 import tableBuildCssPath from '../builds/TableBuild.css?path';
 import tableRoomCssPath from '../TableRoom.css?path';
 import tickedCellCssPath from '../builds/TickedCell.css?path';
@@ -183,17 +184,24 @@ const CrossingPiece: FC = () => {
   </li>;
 };
 
-const reportPiece =
-  <li className="piece muted-rule-above">
+const reportRead: Record<World, ReactNode> = {
+  react: <><DemoLink to={chartsBook.address(chartsBook.workspacePart)}><code
+    className="monospaced">unions.caseOf</code></DemoLink> reads the report’s <code
+    className="monospaced">type</code> and runs the case named for it.</>,
+  vanilla: <><code className="monospaced">unions.caseOf</code> reads the report’s <code
+    className="monospaced">type</code>, as it read the drag’s.</>
+};
+
+const ReportPiece: FC = () => {
+  const {world} = useControls();
+  return <li className="piece muted-rule-above">
     <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.between(reportSource, 'const move = (',
       'moved to column ${landedAt')}/></code></pre>
-    <PieceNote when="Runs when a move ends in a new place.">The move report. <DemoLink
-      to={chartsBook.address(chartsBook.workspacePart)}><code
-        className="monospaced">unions.caseOf</code></DemoLink> reads the report’s <code
-      className="monospaced">type</code> and runs the case named for it. When a column lands somewhere new, the
-      sentence in <code className="monospaced">column</code> goes into the output element after the table, and a screen
-      reader announces it.</PieceNote>
+    <PieceNote when="Runs when a move ends in a new place.">The move report. {reportRead[world]} When a column lands
+      somewhere new, the sentence in <code className="monospaced">column</code> goes into the output element after the
+      table, and a screen reader announces it.</PieceNote>
   </li>;
+};
 
 const scriptPieces: Record<World, ReactNode> = {
   react: <AnnotatedListing heading={listingHeadings.script}>
@@ -277,7 +285,7 @@ const scriptPieces: Record<World, ReactNode> = {
         which lines them up by the column each one names. Each cell is given its column’s name as its key, so React
         moves the cell that is already on the page and makes no new one.</PieceNote>
     </li>
-    {reportPiece}
+    <ReportPiece/>
   </AnnotatedListing>,
   vanilla: <AnnotatedListing heading={listingHeadings.script}>
     {sharedPieces}
@@ -285,16 +293,18 @@ const scriptPieces: Record<World, ReactNode> = {
     <CrossingPiece/>
     <li className="piece muted-rule-above">
       <pre className="snippet listing"><code><InkedLines label="TS" lines={[
-        ...carve.between(dragSortableSource, 'mountedTable.columnHeaders(table).forEach(th => {', '});'), lines.blank,
+        ...carve.unit(columnGripSource, 'const gripping = ('), lines.blank,
+        ...carve.unit(columnGripSource, 'const wire = ('), lines.blank,
         ...carve.unit(travelSource, 'const pointer = ('), lines.blank,
         ...carve.unit(arrowsSource, 'const column: Arrows')
       ]}/></code></pre>
       <PieceNote when="Runs once, when the frame loads. Its listeners run on pointerdown, on each move while held, and on an arrow key.">Every
-        header in the table’s head, each given its listeners when the frame loads: pointerdown and keydown, and the four
-        the carry adds, which act only while a pointer drags it. The anchored first and last lose only their class and
+        header in the table’s head, each given its listeners when the frame loads: pointerdown, keydown and
+        animationend, which tells the table’s store that a slide has ended, and the four the carry adds, which act only
+        while a pointer drags it. The anchored first and last lose only their class and
         their place in the Tab order. On pointerdown the header runs the lift above. <code
         className="monospaced">carry.follow</code> passes each move of the held pointer to <code
-        className="monospaced">moved</code> below, and ends the drag when the pointer is let go. Each move takes the
+        className="monospaced">move</code> below, and ends the drag when the pointer is let go. Each move takes the
         pointer’s capture again, and once more just after it, because a cell that moves in the page loses the capture it
         held. A lost capture is read as one more move, so the drag ends only when the button is up. An arrow key walks
         the column one place, through <code className="monospaced">arrows.column</code>. Its keydown claims only the
@@ -303,28 +313,31 @@ const scriptPieces: Record<World, ReactNode> = {
         slide into their new seats.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
-      <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.elided(carve.unit(dragSortableSource, 'const moved = (context'),
-        'travel.eager(survey.rowUnder', '}', `// … the rows, from part ${rowPart}`)}/></code></pre>
+      <pre className="snippet listing"><code><InkedLines label="TS" lines={carve.elided(carve.unit(carrySource, 'const move = ('),
+        'row: ({held, survey: surveyed})', '}));', `// … the rows, from part ${rowPart}`)}/></code></pre>
       <PieceNote when="Runs on every move of the pointer while a header is held.">Each move of the held
         pointer. It records how far the pointer has drifted, then asks <code
         className="monospaced">survey.columnUnder</code> which column is under it. When a neighbor gives way, <code
-        className="monospaced">columnBeside</code> below moves the column. <PartTermLink
-        part="lets-build-this-feature"><code className="monospaced">has</code></PartTermLink> is sand’s check that a
-        value is there.</PieceNote>
+        className="monospaced">columnMoves.moveBeside</code> below moves the column. <DemoLink
+        to={chartsBook.address(chartsBook.workspacePart)}><code
+          className="monospaced">unions.caseOf</code></DemoLink> reads the drag’s <code
+        className="monospaced">type</code> and runs the case named for it, a column or a row.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
       <pre className="snippet listing"><code><InkedLines label="TS" lines={[
         ...carve.between(dragSortableSource, 'const hand = tableStore();', 'const hand = tableStore();'), lines.blank,
-        ...carve.unit(dragSortableSource, 'const columnTo = ('), lines.blank,
-        ...carve.unit(dragSortableSource, 'const columnBeside = ('), lines.blank,
-        ...carve.unit(dragSortableSource, 'const drop = (')
+        ...carve.unit(columnMovesSource, 'const walkTo = ('), lines.blank,
+        ...carve.unit(columnMovesSource, 'const moveBeside = ('), lines.blank,
+        ...carve.elided(carve.unit(carrySource, 'const tellLanding = ('), 'row: (carried)', '});',
+          `// … the rows, from part ${rowPart}`), lines.blank,
+        ...carve.unit(carrySource, 'const drop = (')
       ]}/></code></pre>
       <PieceNote when={'The store is built once, when the frame loads. The rest runs each time a column changes '
         + 'places, and once more when the pointer is let go.'}>When a neighbor gives
-        way. <code className="monospaced">columnBeside</code> works out the place beside the neighbor and records the
-        crossing in the table’s own store, <code className="monospaced">hand</code>, which moves the order in hand. That
-        store holds only what the trader does to the table, and part {widthPart} shows its reducer. The trades, and the
-        order the page shows, stay in the page’s store. The table then sends a <code
+        way. <code className="monospaced">moveBeside</code> works out the place beside the neighbor and records the
+        crossing in the table’s own store, made as <code className="monospaced">hand</code>, which moves the order in
+        hand. That store holds only what the trader does to the table, and part {widthPart} shows its reducer. The
+        trades, and the order the page shows, stay in the page’s store. The table then sends a <code
           className="monospaced">column-moved</code> event with the column’s name and its new place. The table’s store
         also works out which columns were passed and how far each one slides. The script writes that on their cells as
         classes and custom properties, and the style sheet slides them. When the pointer is let go, the table
@@ -359,7 +372,7 @@ const scriptPieces: Record<World, ReactNode> = {
         page sends its choices, the frame puts the columns in the order they carry and says it’s ready. When a move
         lands, the frame tells the page the new order, and the page writes it into the address.</PieceNote>
     </li>
-    {reportPiece}
+    <ReportPiece/>
   </AnnotatedListing>
 };
 
@@ -423,7 +436,8 @@ const workingCode: Record<World, readonly string[]> = {
     ...[rowSource, headersSource, namedCellsSource, reportSource, sortableTableCss].map(({path}) => path),
     tableBuildCssPath, tableRoomCssPath, tickedCellCssPath],
   vanilla: [...[...sharedCode, ownSizesSource, namedSizesSource, surveyedTableSource].map(({path}) => path),
-    dragSortableSource.path, carryPath, cellMotionPath, bootSource.path, framedColumnsSource.path,
+    dragSortableSource.path, columnGripSource.path, carrySource.path,
+    columnMovesSource.path, cellMotionPath, bootSource.path, framedColumnsSource.path,
     chosenColumnsPath, choicesMessagePath, choicesAppliedPath, columnsMovedPath, tableBuildPath, tableFramePath,
     columnOrderHookPath, landedEntryPath, columnTraversalSource.path, addressedChoicesPath,
     columnOrderPath, frameColumnsSource.path,
