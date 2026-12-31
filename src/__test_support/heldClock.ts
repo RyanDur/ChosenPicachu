@@ -1,4 +1,5 @@
 import {waitFor} from '@testing-library/react';
+import {browserClock} from '@page/pageTime/browserClock';
 
 // moves needs this clock: RTL's own setTimeout(0) after the move fires only while real time moves it
 const hold = (): void => {
@@ -25,4 +26,4 @@ const passesBeforeAnyTimer = (milliseconds: number): void => {
   vi.setSystemTime(Date.now() + milliseconds);
 };
 
-export const heldClock = {hold, holdWithDate, moves, passesBeforeAnyTimer};
+export const heldClock = {hold, holdWithDate, moves, passesBeforeAnyTimer, after: browserClock.after};

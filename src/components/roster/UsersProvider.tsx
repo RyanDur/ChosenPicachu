@@ -18,6 +18,7 @@ export type Notice = {
 type RosterNeeds = {
   readonly usersDomain: string;
   readonly dayOf: (moment: number) => CalendarDay;
+  readonly after: (milliseconds: number, run: () => void) => () => void;
   readonly workers?: Workers;
   readonly onSaved: () => void;
   readonly noticeOf: (sentence: string) => Notice;
@@ -28,7 +29,7 @@ type UsersProviderProps = PropsWithChildren<{readonly needs: RosterNeeds}>;
 const said = errorPhrases.with('the users server');
 
 export const UsersProvider: FC<UsersProviderProps> = ({needs, children}) => {
-  const {usersDomain, dayOf, workers} = needs;
+  const {usersDomain, dayOf, after, workers} = needs;
   const [store] = useState(() =>
     usersStore(serverSync(usersApi({usersDomain, dayOf}), error => needs.noticeOf(said(error)).raise())));
   const state = useSyncExternalStore(store.subscribe, () => store.state, () => usersSlice.initial);
@@ -39,7 +40,7 @@ export const UsersProvider: FC<UsersProviderProps> = ({needs, children}) => {
 
   useEffect(() => {
     const unreachable = unreachableNotice();
-    const stopWatching = usersWorker.reach(maybe(workers), {
+    const stopWatching = usersWorker.reach({workers: maybe(workers), after}, {
       reached: () => {
         unreachable.withdrawAllAlike();
         store.dispatch(usersActions.opened());
@@ -53,7 +54,7 @@ export const UsersProvider: FC<UsersProviderProps> = ({needs, children}) => {
       stopWatching();
       unreachable.lower();
     };
-  }, [store, workers]);
+  }, [store, workers, after]);
 
   return <UsersContext.Provider value={{state, dispatch: store.dispatch}}>
     {children}
