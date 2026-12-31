@@ -280,7 +280,7 @@ const dressedWithReason = [
 
 const longWithReason = [
   // the list of works the Record cites
-  'src/pages/Record/Bibliography.tsx',
+  'src/pages/Record/Bibliography/Bibliography.tsx',
   // a tutorial part's prose and its listings
   'src/pages/Demos/Accordions/measuredHeightPart/MeasuredHeightPart.tsx',
   // a tutorial part's prose and its listings
