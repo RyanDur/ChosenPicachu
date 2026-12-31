@@ -2,7 +2,7 @@ import {maybe, Maybe, not} from '@ryandur/sand';
 import {endings, Players} from '../endings';
 import {Move} from '../move';
 import {pieces, Side} from '../pieces';
-import {arbiter, BoardSquare, check, GameStanding, placement, positions} from '../rules';
+import {arbiter, BoardSquare, gameState, placement, Standing} from '../rules';
 import {Square} from '../squares';
 import {Game, game} from './game';
 import {playedMoves} from './playedMoves';
@@ -36,7 +36,7 @@ export type Reading = {
 export type ReplayPoint = {readonly upTo: number; readonly steppedForward: boolean};
 
 type ShownBoard = {
-  readonly standing: GameStanding;
+  readonly standing: Standing;
   readonly picked?: Square;
   readonly attackedKing: Maybe<Square>;
   readonly movedHere: readonly Move[];
@@ -48,7 +48,7 @@ const offerSaid: Readonly<Record<Offer, string>> = {
   none: ''
 };
 
-const offerFor = (standing: GameStanding, move: Move): Offer => {
+const offerFor = (standing: Standing, move: Move): Offer => {
   if (not(arbiter.offers(standing, move))) return 'none';
   return placement.takes(standing.placed, move) ? 'canTake' : 'canMove';
 };
@@ -85,20 +85,21 @@ const squareOn = ({standing, picked, attackedKing, movedHere}: ShownBoard, squar
 
 const of = (played: Game, replayPoint?: ReplayPoint): Reading => {
   const shown = maybe(replayPoint).map(to => asItStood(played, to)).orElse(played);
-  const ending = game.still(played).ended;
-  const over = ending.map(() => true).orElse(false);
-  const standing: GameStanding = {...playedMoves.standing(shown.moves), over};
-  const {placed, turn} = standing;
+  const state = game.state(played);
+  const ending = gameState.endingIn(state);
+  const hasEnded = ending.map(() => true).orElse(false);
+  const standing = playedMoves.standing(shown.moves);
+  const {turn} = standing;
   const winner = ending.mBind(endings.winner);
-  const attackedKing = check.kingUnderAttack(placed, turn);
+  const attackedKing = arbiter.attackedKing(standing);
   const isCheck = attackedKing.map(() => true).orElse(false);
   const shownBoard: ShownBoard = {standing, picked: played.picked, attackedKing, movedHere: piecesMovedHere(shown)};
   const said = ending.map(endings.said).orElse(spokenGame.turnSaid(turn, isCheck));
-  const canClaimDraw = not(over) && positions.timesSeen(played.moves) >= 3;
+  const canClaimDraw = gameState.canClaimDraw(state);
   const claimSaid = canClaimDraw ? spokenGame.drawClaimSaid : '';
   return {
-    hasEnded: () => over,
-    isToMove: side => not(over) && side === turn,
+    hasEnded: () => hasEnded,
+    isToMove: side => not(hasEnded) && side === turn,
     isCheck: () => isCheck,
     isWonBy: side => winner.map(won => won === side).orElse(false),
     isDrawn: () => ending.map(endings.isDraw).orElse(false),

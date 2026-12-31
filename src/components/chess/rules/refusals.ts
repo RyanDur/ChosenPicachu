@@ -10,6 +10,8 @@ type ExposesKing = {readonly type: 'exposesKing'};
 
 export type Refusal = GameOver | OtherSidesPiece | OutOfReach | CannotCastle | StaysInCheck | ExposesKing;
 
+const gameOver: Refusal = {type: 'gameOver'};
+
 const reasonFor = (refusal: Refusal): string => unions.caseOf(refusal, {
   gameOver: (): string => 'The game is over, so no piece can move.',
   otherSidesPiece: ({side}): string =>
@@ -23,4 +25,4 @@ const reasonFor = (refusal: Refusal): string => unions.caseOf(refusal, {
   exposesKing: (): string => 'That move was turned away. It would leave your own king attacked.'
 });
 
-export const refusals = {reasonFor};
+export const refusals = {gameOver, reasonFor};

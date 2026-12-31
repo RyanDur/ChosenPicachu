@@ -1,4 +1,7 @@
+import {Maybe} from '@ryandur/sand';
 import {arbiter} from '../arbiter';
+import {gameState} from '../gameState';
+import {Standing} from '../standing';
 import {endings} from '../../endings';
 import {Piece, Board, OccupiedSquare} from '../../pieces';
 import {Square} from '../../squares';
@@ -7,9 +10,12 @@ const kings: readonly OccupiedSquare[] = [
   ['e1', {side: 'white', kind: 'king'}], ['e8', {side: 'black', kind: 'king'}]
 ];
 
+const endingOf = (standing: Standing): Maybe<string> =>
+  gameState.endingIn(arbiter.stateOf(standing, {})).map(endings.said);
+
 const endingWith = (...others: readonly OccupiedSquare[]): string => {
   const placed: Board = new Map([...kings, ...others]);
-  return arbiter.endingOf({placed, moves: [], turn: 'white'}).map(endings.said).orElse('The game goes on');
+  return endingOf({placed, moves: [], turn: 'white'}).orElse('The game goes on');
 };
 
 const tooFewPieces = 'Neither side has the pieces to give checkmate. The game is a draw.';
@@ -64,7 +70,7 @@ describe('too few pieces to give checkmate', () => {
       ['a8', {side: 'black', kind: 'king'}], ['b6', {side: 'white', kind: 'king'}], ['e5', {side: 'white', kind: 'bishop'}]
     ]);
 
-    expect(arbiter.endingOf({placed, moves: [], turn: 'black'}).map(endings.said).orNull())
+    expect(endingOf({placed, moves: [], turn: 'black'}).orNull())
       .toBe('Stalemate. The game is a draw.');
   });
 });

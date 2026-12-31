@@ -32,7 +32,7 @@ const oneStepBoard = (placed: Board, move: Move): Board => placement.takenEnPass
 const ableToReach = (placed: Board, {side, kind}: Piece, to: Square): readonly Square[] =>
   board.piecesOf(placed, side)
     .filter(piece => piece.kind === kind
-      && arbiter.offers({placed, moves: [], turn: side, over: false}, {from: piece.square, to}))
+      && arbiter.offers({placed, moves: [], turn: side}, {from: piece.square, to}))
     .map(({square}) => square);
 
 const likePiecesFor = (placed: Board, piece: Piece, {from, to}: Move): readonly Square[] =>

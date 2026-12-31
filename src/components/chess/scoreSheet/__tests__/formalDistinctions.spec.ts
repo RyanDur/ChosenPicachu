@@ -113,7 +113,7 @@ describe('a move the formal wording tells apart from another', () => {
     const open = squares.inOrder
       .flatMap(from => squares.inOrder.map((to): Move => ({from, to})))
       .filter(({from}) => not(board.isEmpty(crowded, from)))
-      .filter(move => arbiter.offers({placed: crowded, moves: [justPassed], turn: 'white', over: false}, move))
+      .filter(move => arbiter.offers({placed: crowded, moves: [justPassed], turn: 'white'}, move))
       .flatMap((move): readonly Move[] => pieces.promotes(crowded, move.from, move.to)
         ? (['queen', 'rook', 'bishop', 'knight'] as const).map(becomes => ({...move, becomes}))
         : [move]);

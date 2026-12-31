@@ -12,7 +12,7 @@ type Resigned = {readonly type: 'resigned'; readonly side: Side};
 type Drawn = {readonly type: 'drawn'};
 type DrawClaimed = {readonly type: 'drawClaimed'};
 
-type RanOutOfTime = {readonly type: 'ranOutOfTime'; readonly side: Side; readonly isDrawn: boolean};
+export type RanOutOfTime = {readonly type: 'ranOutOfTime'; readonly side: Side; readonly isDrawn: boolean};
 
 type DrawnWithNoReason = {readonly type: 'drawnWithNoReason'};
 
