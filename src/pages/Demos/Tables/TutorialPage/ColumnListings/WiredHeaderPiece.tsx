@@ -11,6 +11,7 @@ export const WiredHeaderPiece: FC = () => <li className="piece muted-rule-above"
     ...carve.unit(columnGripSource, 'const gripping = ('), lines.blank,
     ...carve.unit(columnGripSource, 'const wire = ('), lines.blank,
     ...carve.unit(travelSource, 'const pointer = ('), lines.blank,
+    ...carve.unit(arrowsSource, 'const nudgedColumn = ('), lines.blank,
     ...carve.unit(arrowsSource, 'const column: Arrows')
   ]}/></code></pre>
   <PieceNote when="Runs once, when the frame loads. Its listeners run on pointerdown, on each move while held, on an arrow key and when a slide ends.">Every
