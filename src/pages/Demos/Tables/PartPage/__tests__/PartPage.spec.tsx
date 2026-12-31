@@ -139,7 +139,7 @@ describe('the tables tab’s parts, each on its own page', () => {
 
     await tablesTab.place();
 
-    expect(demosPage.linksFrom(tablesTab.buildsOn(), demosAt('drag-and-drop/the-same-moves-from-the-keyboard')))
+    expect(demosPage.linksTo(tablesTab.buildsOn(), demosAt('drag-and-drop/the-same-moves-from-the-keyboard')))
       .toEqual([['drag sort tab', demosAt('drag-and-drop/the-same-moves-from-the-keyboard')]]);
   });
 
@@ -168,7 +168,7 @@ describe('the tables tab’s parts, each on its own page', () => {
 
     await tablesTab.place();
 
-    expect(demosPage.linksFrom(tablesTab.buildsOn(), demosAt('z-index/lets-build-this-feature')))
+    expect(demosPage.linksTo(tablesTab.buildsOn(), demosAt('z-index/lets-build-this-feature')))
       .toEqual([['Let’s build this feature', demosAt('z-index/lets-build-this-feature')]]);
   });
 
@@ -185,7 +185,7 @@ describe('the tables tab’s parts, each on its own page', () => {
 
     await tablesTab.place();
 
-    expect(demosPage.linksFrom(tablesTab.buildsOn(), demosAt('charts/the-workspace')))
+    expect(demosPage.linksTo(tablesTab.buildsOn(), demosAt('charts/the-workspace')))
       .toEqual([['unions.caseOf', demosAt('charts/the-workspace')]]);
   });
 
@@ -581,7 +581,7 @@ describe('the tables tab’s parts, each on its own page', () => {
     async () => {
       render(<TestApp at={demosAt('tables/the-still-table', '?demos-world=react')}/>);
 
-      expect(demosPage.linksFrom(await tablesTab.region(standingStill), demosAt('z-index/why-the-popover-wins')))
+      expect(demosPage.linksTo(await tablesTab.region(standingStill), demosAt('z-index/why-the-popover-wins')))
         .toEqual([['Why the popover wins', demosAt('z-index/why-the-popover-wins')]]);
     });
 
@@ -589,7 +589,7 @@ describe('the tables tab’s parts, each on its own page', () => {
     async () => {
       render(<TestApp at={demosAt('tables/the-still-table', '?demos-world=react')}/>);
 
-      expect(demosPage.linksFrom(await tablesTab.region(standingStill), demosAt('accordions/a-box-remembers-the-fold')))
+      expect(demosPage.linksTo(await tablesTab.region(standingStill), demosAt('accordions/a-box-remembers-the-fold')))
         .toHaveLength(1);
     });
 
@@ -597,7 +597,7 @@ describe('the tables tab’s parts, each on its own page', () => {
     async () => {
       render(<TestApp at={demosAt('tables/the-still-table', '?demos-world=vanilla')}/>);
 
-      expect(demosPage.linksFrom(await tablesTab.region(standingStill), demosAt('accordions/a-box-remembers-the-fold')))
+      expect(demosPage.linksTo(await tablesTab.region(standingStill), demosAt('accordions/a-box-remembers-the-fold')))
         .toHaveLength(1);
     });
 

@@ -32,7 +32,7 @@ const pageAndPlaceOf = (link: HTMLElement): string => {
   return `${pathname}${hash}`;
 };
 
-const linksFrom = (holder: HTMLElement, address: string): string[][] => within(holder).getAllByRole('link')
+const linksTo = (holder: HTMLElement, address: string): string[][] => within(holder).getAllByRole('link')
   .map(link => [link.textContent, pageAndPlaceOf(link)])
   .filter(([, href]) => href === address);
 
@@ -67,7 +67,7 @@ export const demosPage = {
     throw new Error('No paragraph stands above the demos tabs');
   }),
   linksToTabsIn,
-  linksFrom,
+  linksTo,
   linksToTabs: (): string[][] => toTabs(linksOffRail()),
   urlSearch: (): HTMLElement => screen.getByRole('status', {name: 'url search'})
 };

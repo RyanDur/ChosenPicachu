@@ -281,7 +281,7 @@ describe('the links let’s build this feature gives to other tabs', () => {
 
     const tab = await demoTabs.arrivedOn('Z-index');
 
-    expect(demosPage.linksFrom(tab, demosAt('accordions/the-measured-height')))
+    expect(demosPage.linksTo(tab, demosAt('accordions/the-measured-height')))
       .toContainEqual(['custom property', demosAt('accordions/the-measured-height')]);
   });
 

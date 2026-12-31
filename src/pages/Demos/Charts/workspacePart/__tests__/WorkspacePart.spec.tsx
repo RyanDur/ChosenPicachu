@@ -122,7 +122,7 @@ describe('the workspace part', () => {
 
     const topLayerPage = demosAt('z-index/why-the-popover-wins');
 
-    expect(demosPage.linksFrom(await workspacePart.find(), topLayerPage))
+    expect(demosPage.linksTo(await workspacePart.find(), topLayerPage))
       .toContainEqual(['state', topLayerPage]);
   });
 
