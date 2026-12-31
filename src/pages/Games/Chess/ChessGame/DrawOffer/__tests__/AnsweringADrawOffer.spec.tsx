@@ -5,6 +5,7 @@ import {environment} from '@transport';
 import type {PageTime} from '@page/pageTime';
 import {GameFields, lichessGame} from '@components/lichess/__test_support';
 import {chessGame} from '../../__test_support/chessGame';
+import {chessBoard} from '../../ChessBoard/__test_support/chessBoard';
 import {gameMenu} from '../../../gameMenu/GameMenu/__test_support/gameMenu';
 import {drawOffer} from '../__test_support/drawOffer';
 import {lichessWaitMilliseconds} from '../../../__test_support/lichessWaitMilliseconds';
@@ -34,7 +35,7 @@ const opensBoard = async (seated: GameFields = {}, at = board, time?: PageTime) 
   signIn.gamesAt(at, signIn.asItIs, browser, time);
   const stream = await streams.live();
   stream.sends(lichessGame.full(oneMoveEach, {opponent: lichessGame.person, ...seated}));
-  await chessGame.gameFound();
+  await chessGame.found();
   return {streams, stream, moving, answering};
 };
 
@@ -130,7 +131,7 @@ describe('accepting a draw', () => {
 
     await drawOffer.accepts();
 
-    expect(await chessGame.gameFound()).toHaveFocus();
+    expect(await chessGame.found()).toHaveFocus();
   });
 
   test('should end the game as a draw agreed', async () => {
@@ -150,9 +151,9 @@ describe('accepting a draw', () => {
     stream.sends(lichessGame.offersDraw(oneMoveEach, 'black', 'draw'));
     await chessGame.said('Draw agreed.');
 
-    await chessGame.press('g1');
+    await chessBoard.press('g1');
 
-    expect(await chessGame.nameOf('g1')).toBe('g1, white knight');
+    expect(await chessBoard.nameOf('g1')).toBe('g1, white knight');
   });
 
   test('should say so, and show the offer again, when Lichess does not take the answer', async () => {
@@ -250,7 +251,7 @@ describe('an accepted draw that Lichess took and has not ended the game for', ()
 
   test('should say nothing of it when the player has moved instead', async () => {
     const {passes} = await isAccepted();
-    await chessGame.pressInTurn('g1', 'f3');
+    await chessBoard.pressInTurn('g1', 'f3');
 
     await passes(6 * millisecondsInSecond);
 
@@ -303,7 +304,7 @@ describe('declining a draw', () => {
 
     await drawOffer.declines();
 
-    expect(await chessGame.gameFound()).toHaveFocus();
+    expect(await chessGame.found()).toHaveFocus();
   });
 
   test('should say the player declined, and that the game goes on', async () => {
@@ -352,7 +353,7 @@ describe('declining a draw', () => {
     await answering.takes();
     await chessGame.said('You declined the draw. Your move. You play white.');
 
-    await chessGame.pressInTurn('g1', 'f3');
+    await chessBoard.pressInTurn('g1', 'f3');
 
     expect(await chessGame.said('iris_mori to move. You play white.')).toBeVisible();
   });
@@ -362,27 +363,27 @@ describe('moving instead of answering a draw', () => {
   test('should take the offer off the page', async () => {
     await receivesDrawOffer();
 
-    await chessGame.pressInTurn('g1', 'f3');
+    await chessBoard.pressInTurn('g1', 'f3');
 
     await waitFor(async () => expect(await drawOffer.saidOnCard()).toEqual([]));
   });
 
   test('should not bring the offer back with the line for that move', async () => {
     const {stream} = await receivesDrawOffer();
-    await chessGame.pressInTurn('g1', 'f3');
+    await chessBoard.pressInTurn('g1', 'f3');
 
     stream.sends(lichessGame.offersDraw(movesAfterKnight, 'black'));
     stream.sends({type: 'opponentGone', gone: false});
     stream.sends(lichessGame.offersDraw(`${movesAfterKnight} b8c6`, 'black'));
 
-    await waitFor(async () => expect(await chessGame.nameOf('c6')).toBe('c6, black knight'));
+    await waitFor(async () => expect(await chessBoard.nameOf('c6')).toBe('c6, black knight'));
     expect(await drawOffer.saidOnCard()).toEqual([]);
   });
 
   test('should not bring the offer back when the connection drops in between', async () => {
     const {time, passes} = playersTime.stepped();
     const {streams, stream} = await receivesDrawOffer({}, board, time);
-    await chessGame.pressInTurn('g1', 'f3');
+    await chessBoard.pressInTurn('g1', 'f3');
     stream.breaks();
     await chessGame.said('Lichess stopped answering, so this board may be behind. Trying again.');
 
@@ -397,7 +398,7 @@ describe('moving instead of answering a draw', () => {
 
   test('should show the offer again when Lichess sends the move back', async () => {
     const {moving} = await receivesDrawOffer();
-    await chessGame.pressInTurn('g1', 'f3');
+    await chessBoard.pressInTurn('g1', 'f3');
     await noOfferIsShown();
 
     await moving.refuses();

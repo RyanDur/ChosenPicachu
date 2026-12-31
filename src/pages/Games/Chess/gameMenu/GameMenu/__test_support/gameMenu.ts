@@ -4,7 +4,7 @@ import {not} from '@ryandur/sand';
 import {chessGame} from '../../../ChessGame/__test_support/chessGame';
 
 const open = async (): Promise<void> =>
-  userEvent.click(within(await chessGame.gameFound()).getByRole('button', {name: 'Game'}));
+  userEvent.click(within(await chessGame.found()).getByRole('button', {name: 'Game'}));
 
 const shownIfAny = (): HTMLElement | null => screen.queryByRole('list', {name: 'Game'});
 

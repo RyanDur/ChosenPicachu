@@ -2,7 +2,7 @@ import {render} from '@testing-library/react';
 import {Paths} from '@navigation';
 import {freshBrowser, Tab} from '@__test_support/freshBrowser';
 import {TestApp} from '@__test_support/TestApp';
-import {chessGame} from '../../../ChessGame/__test_support/chessGame';
+import {chessBoard} from '../../../ChessGame/ChessBoard/__test_support/chessBoard';
 import {movesCard} from '../../../ChessGame/MovesCard/__test_support/movesCard';
 import {chessSides} from '../../../ChessGame/ChessSides/__test_support/chessSides';
 import {chessDashboard} from '../__test_support/chessDashboard';
@@ -151,9 +151,9 @@ describe('the chess dashboard', () => {
     open(tabHolding({...oneMoveGame, ending: {type: 'resigned', side: 'black'}}));
 
     await chessDashboard.replaysFirst();
-    await chessGame.press('e4');
+    await chessBoard.press('e4');
 
-    expect(await chessGame.nameOf('e4')).toBe('e4, white pawn');
+    expect(await chessBoard.nameOf('e4')).toBe('e4, white pawn');
   });
 
   test('should bring the players back to a game as it stood', async () => {
@@ -161,7 +161,7 @@ describe('the chess dashboard', () => {
 
     await chessDashboard.continuesFirst();
 
-    expect(await chessGame.squareNames()).toContain('e4, white pawn');
+    expect(await chessBoard.squareNames()).toContain('e4, white pawn');
     expect(await movesCard.turnSaid()).toBe('Black to move');
   });
 

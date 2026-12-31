@@ -3,6 +3,7 @@ import {Paths} from '@navigation';
 import {environment} from '@transport';
 import {GameFields, lichessGame, listedGames} from '@components/lichess/__test_support';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
+import {chessBoard} from '../Chess/ChessGame/ChessBoard/__test_support/chessBoard';
 import {chessSides} from '../Chess/ChessGame/ChessSides/__test_support/chessSides';
 import {chessClub} from '../Chess/ChessClub/__test_support/chessClub';
 import {gameMenu} from '../Chess/gameMenu/GameMenu/__test_support/gameMenu';
@@ -25,7 +26,7 @@ const opensBoard = async (moves: string, seated: GameFields = {}) => {
   signIn.gamesAt(board, signIn.asItIs, browser);
   const stream = await streams.live();
   stream.sends(lichessGame.full(moves, {opponent: lichessGame.person, ...seated}));
-  await chessGame.gameFound();
+  await chessGame.found();
   return {browser, stream, moving, resigning};
 };
 
@@ -61,7 +62,7 @@ describe('a game against a person', () => {
 
     stream.sends(lichessGame.state(oneMoveEach));
 
-    await waitFor(async () => expect(await chessGame.nameOf('e5')).toBe('e5, black pawn'));
+    await waitFor(async () => expect(await chessBoard.nameOf('e5')).toBe('e5, black pawn'));
   });
 
   test('should say the person’s move to a screen reader', async () => {
@@ -74,12 +75,12 @@ describe('a game against a person', () => {
 
   test('should step the board back when a move is taken back', async () => {
     const {stream} = await opensBoard(oneMoveEach);
-    expect(await chessGame.nameOf('e5')).toBe('e5, black pawn');
+    expect(await chessBoard.nameOf('e5')).toBe('e5, black pawn');
 
     stream.sends(lichessGame.state('e2e4'));
 
-    await waitFor(async () => expect(await chessGame.nameOf('e7')).toBe('e7, black pawn'));
-    expect(await chessGame.nameOf('e4')).toBe('e4, white pawn');
+    await waitFor(async () => expect(await chessBoard.nameOf('e7')).toBe('e7, black pawn'));
+    expect(await chessBoard.nameOf('e4')).toBe('e4, white pawn');
   });
 
   test('should say the person wins', async () => {
@@ -140,7 +141,7 @@ describe('a game against a person without an account', () => {
   test('should call them another player in the game’s name', async () => {
     await opensBoard('', nobodyNamed);
 
-    expect(await chessGame.gameFound()).toHaveAccessibleName('A game of chess against another player');
+    expect(await chessGame.found()).toHaveAccessibleName('A game of chess against another player');
   });
 
   test('should call them the player’s opponent at the start of a sentence', async () => {

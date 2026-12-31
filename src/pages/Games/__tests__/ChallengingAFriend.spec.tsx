@@ -729,7 +729,7 @@ describe('a challenge that waits for a friend', () => {
 
     await chessDashboard.continuesFirst();
 
-    await chessGame.gameFound();
+    await chessGame.found();
     await waitFor(() => expect(body.isLetGo()).toBe(true));
   });
 });

@@ -6,6 +6,7 @@ import {outdatedTab} from '@__test_support/outdatedTab';
 import type {PageTime} from '@page/pageTime';
 import {GameFields, lichessGame} from '@components/lichess/__test_support';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
+import {chessBoard} from '../Chess/ChessGame/ChessBoard/__test_support/chessBoard';
 import {sideClock} from '../Chess/ChessGame/ChessSides/SideClock/__test_support/sideClock';
 import {moveList} from '../Chess/ChessGame/MovesCard/MoveList/__test_support/moveList';
 import {gameMenu} from '../Chess/gameMenu/GameMenu/__test_support/gameMenu';
@@ -50,7 +51,7 @@ const opensBoard = async (moves = oneMoveEach, seated: GameFields = {}, time?: P
   signIn.gamesAt(board, signIn.asItIs, browser, time);
   const stream = await streams.live();
   stream.sends(lichessGame.full(moves, {opponent: lichessGame.person, ...seated}));
-  await chessGame.gameFound();
+  await chessGame.found();
   return {streams, stream, answering};
 };
 
@@ -107,7 +108,7 @@ describe('the menu of a game against a person', () => {
     opensTab();
 
     await waitFor(async () =>
-      expect(await chessGame.found()).toHaveAccessibleDescription(/Enter picks up a piece/));
+      expect(await chessBoard.found()).toHaveAccessibleDescription(/Enter picks up a piece/));
     expect(await gameMenu.offers()).toEqual(['Resign', 'Back to the dashboard']);
   });
 
@@ -120,7 +121,7 @@ describe('the menu of a game against a person', () => {
     signIn.gamesAt(board, page => ({...page, navigator: {locks}}), browser);
 
     await waitFor(async () =>
-      expect(await chessGame.found()).toHaveAccessibleDescription(/Enter picks up a piece/));
+      expect(await chessBoard.found()).toHaveAccessibleDescription(/Enter picks up a piece/));
   });
 
   test('should offer no draw while the player waits for an answer', async () => {
@@ -345,7 +346,7 @@ describe('the other player’s answer to a draw', () => {
     });
     stream.sends(lichessGame.declinesDraw('black'));
     await chessGame.said(theyDeclined);
-    await chessGame.press('g1');
+    await chessBoard.press('g1');
     expect(await chessGame.heard()).toBe('White knight, g1, picked up');
 
     stream.sends({...lichessGame.state(oneMoveEach), ...lichessGame.timesSent({white: 500_000, black: 42_000})});

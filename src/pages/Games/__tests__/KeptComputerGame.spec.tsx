@@ -4,6 +4,7 @@ import {environment} from '@transport';
 import {appAddress} from '@__test_support/appAddress';
 import {lichessGame} from '@components/lichess/__test_support';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
+import {chessBoard} from '../Chess/ChessGame/ChessBoard/__test_support/chessBoard';
 import {chessNote} from '../Chess/ChessGame/ChessNote/__test_support/chessNote';
 import {chessSides} from '../Chess/ChessGame/ChessSides/__test_support/chessSides';
 import {gameMenu} from '../Chess/gameMenu/GameMenu/__test_support/gameMenu';
@@ -207,7 +208,7 @@ describe('the board of a game against the computer', () => {
     const streams = opensBoardWith(samePositionFiveTimes);
 
     (await streams.live()).sends(lichessGame.full(samePositionFiveTimesOnLichess));
-    await waitFor(async () => expect(await chessGame.found()).toHaveAccessibleDescription(/Enter picks up a piece/));
+    await waitFor(async () => expect(await chessBoard.found()).toHaveAccessibleDescription(/Enter picks up a piece/));
     await chessGame.whitePlays();
 
     expect(await sending.sentInAll(1)).toEqual(['e2e4']);
@@ -234,11 +235,11 @@ describe('the board of a game against the computer', () => {
   test('should leave a piece where it is when the player presses it on the computer’s move', async () => {
     const streams = opensBoardWith({...asWhite, side: 'black'});
     (await streams.live()).sends(lichessGame.full('e2e4 e7e5 g1f3 b8c6', {side: 'black'}));
-    await waitFor(async () => expect(await chessGame.nameOf('c6')).toBe('c6, black knight'));
+    await waitFor(async () => expect(await chessBoard.nameOf('c6')).toBe('c6, black knight'));
 
-    await chessGame.press('b1');
+    await chessBoard.press('b1');
 
-    expect(await chessGame.nameOf('b1')).toBe('b1, white knight');
+    expect(await chessBoard.nameOf('b1')).toBe('b1, white knight');
   });
 
   test('should offer resigning and the way back to the dashboard from its menu', async () => {
@@ -252,7 +253,7 @@ describe('the board of a game against the computer', () => {
       {from: 'g1', to: 'f3'}, {from: 'g8', to: 'f6'}, {from: 'f3', to: 'g1'}, {from: 'f6', to: 'g8'},
       {from: 'g1', to: 'f3'}, {from: 'g8', to: 'f6'}, {from: 'f3', to: 'g1'}, {from: 'f6', to: 'g8'}
     ]});
-    await chessGame.gameFound();
+    await chessGame.found();
 
     expect(chessNote.drawClaimIfAny()).toBeNull();
   });

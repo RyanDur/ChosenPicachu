@@ -6,6 +6,7 @@ import {heldLocks} from '@__test_support/heldLocks';
 import {server} from '@__test_support/server';
 import {lichessChat, GameFields, lichessGame} from '@components/lichess/__test_support';
 import {chessGame} from '../../../ChessGame/__test_support/chessGame';
+import {chessBoard} from '../../../ChessGame/ChessBoard/__test_support/chessBoard';
 import {chessClub} from '../../../ChessClub/__test_support/chessClub';
 import {gameChat} from '../__test_support/gameChat';
 import {movesCardFold} from '../../../ChessClub/__test_support/movesCardFold';
@@ -29,7 +30,7 @@ const opensGame = async (
   signIn.gamesAt(board, signIn.asItIs, browser, time);
   const stream = await streams.live();
   stream.sends(lichessGame.full(moves, {opponent: lichessGame.person, ...seated}));
-  await chessGame.gameFound();
+  await chessGame.found();
   return {chat, stream, passes};
 };
 
@@ -290,7 +291,7 @@ describe('reading the chat in a second tab', () => {
     const {chat, browser} = await opensSecondTab({username: 'Ryan_D'}, []);
 
     keptGames.writeTo(browser.tab(), keptGame);
-    await chessGame.gameFound();
+    await chessGame.found();
 
     await chat.answers(1, [line('iris_mori', 'hi')]);
     expect(await gameChat.linesSaid()).toEqual([['iris_mori', 'hi']]);
@@ -453,7 +454,7 @@ describe('a game with no chat to read', () => {
   const hearsLineAndMove = async ({stream}: Pick<Awaited<ReturnType<typeof opensGame>>, 'stream'>) => {
     stream.sends(lichessChat.said('iris_mori', 'hi'));
     stream.sends(lichessGame.state('e2e4'));
-    await waitFor(async () => expect(await chessGame.nameOf('e4')).toBe('e4, white pawn'));
+    await waitFor(async () => expect(await chessBoard.nameOf('e4')).toBe('e4, white pawn'));
   };
 
   test('should have no chat against the computer', async () => {

@@ -3,7 +3,7 @@ import {Paths} from '@navigation';
 import {FreshBrowser} from '@__test_support/freshBrowser';
 import {followedPlayers} from '@components/lichess/__test_support';
 import {newGame} from '../__test_support/newGame';
-import {chessGame} from '../../../ChessGame/__test_support/chessGame';
+import {chessBoard} from '../../../ChessGame/ChessBoard/__test_support/chessBoard';
 import {gameMenu} from '../../../gameMenu/GameMenu/__test_support/gameMenu';
 import {keptGames} from '../../../keptGames';
 import {signIn} from '../../../seat/__test_support/signIn';
@@ -208,7 +208,7 @@ describe('starting a game against the computer', () => {
 
     await newGame.starts();
 
-    expect(await chessGame.nameOf('e2')).toBe('e2, white pawn');
+    expect(await chessBoard.nameOf('e2')).toBe('e2, white pawn');
   });
 
   test('should keep the game as the player’s own, with its level and its color', async () => {

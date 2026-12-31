@@ -10,6 +10,7 @@ import {ChessClub} from '../Chess/ChessClub';
 import {stillnessMilliseconds} from '../Chess/stillnessMilliseconds';
 import {secondTab} from '../Chess/__test_support/secondTab';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
+import {chessBoard} from '../Chess/ChessGame/ChessBoard/__test_support/chessBoard';
 import {moveList} from '../Chess/ChessGame/MovesCard/MoveList/__test_support/moveList';
 import {gameMenu} from '../Chess/gameMenu/GameMenu/__test_support/gameMenu';
 import {chessDashboard} from '../Chess/ChessClub/ChessDashboard/__test_support/chessDashboard';
@@ -56,7 +57,7 @@ describe('going back through a finished game', () => {
   test('should wait until the game is over', async () => {
     chessReplay.opensUnfinished();
 
-    await chessGame.found();
+    await chessBoard.found();
 
     expect(chessReplay.controlsIfAny()).toBeNull();
   });
@@ -72,7 +73,7 @@ describe('going back through a finished game', () => {
 
     await chessReplay.presses('Back one move');
 
-    expect(await chessGame.nameOf('b8')).toBe('b8, black knight');
+    expect(await chessBoard.nameOf('b8')).toBe('b8, black knight');
   });
 
   test('should count the move shown', async () => {
@@ -113,7 +114,7 @@ describe('going back through a finished game', () => {
     await chessReplay.presses('To the start of the game');
 
     expect(await chessReplay.says('Before the first move')).toBeVisible();
-    expect(await chessGame.nameOf('e2')).toBe('e2, white pawn');
+    expect(await chessBoard.nameOf('e2')).toBe('e2, white pawn');
   });
 
   test('should dim the arrows back at the start', async () => {
@@ -176,7 +177,7 @@ describe('going back through a finished game', () => {
     chessReplay.opensFinished();
     await chessReplay.presses('Back one move');
 
-    await chessGame.press('b8');
+    await chessBoard.press('b8');
 
     expect(await chessGame.heard()).toBe('Black knight, b8. The game is over, so no piece can move.');
   });
@@ -195,8 +196,8 @@ describe('the address of a move', () => {
     chessReplay.opensFinished('&games-move=1');
 
     expect(await chessReplay.heading()).toBe('Moves 1 of 4');
-    expect(await chessGame.nameOf('e4')).toBe('e4, white pawn');
-    expect(await chessGame.nameOf('e7')).toBe('e7, black pawn');
+    expect(await chessBoard.nameOf('e4')).toBe('e4, white pawn');
+    expect(await chessBoard.nameOf('e7')).toBe('e7, black pawn');
   });
 
   test('should open the starting position at 0', async () => {
@@ -408,7 +409,7 @@ describe('the address of a move', () => {
   test('should stay behind when the players play again', async () => {
     chessReplay.opensFinished('&games-move=1');
 
-    await chessGame.found();
+    await chessBoard.found();
     await gameMenu.follow('Play again');
 
     await waitFor(() => expect(chessReplay.address()).toBe('?games-board=new&games-clock=none'));
@@ -431,7 +432,7 @@ describe('playing a finished game through', () => {
   test('should wait until the game is over', async () => {
     chessReplay.opensUnfinished();
 
-    await chessGame.found();
+    await chessBoard.found();
 
     expect(await chessReplay.playThroughIfAny()).toBeNull();
   });
@@ -439,7 +440,7 @@ describe('playing a finished game through', () => {
   test('should not be offered for a game that ended before any move', async () => {
     chessReplay.opensEndedBeforeAnyMove();
 
-    await chessGame.found();
+    await chessBoard.found();
 
     expect(await chessReplay.playThroughIfAny()).toBeNull();
   });
@@ -619,7 +620,7 @@ describe('playing a finished game through', () => {
   test('should play on when a player presses a piece', async () => {
     const {passes} = chessReplay.opensFinished('&games-move=2');
     await chessReplay.pressesPlayThrough('Play it through from here');
-    await chessGame.press('b8');
+    await chessBoard.press('b8');
 
     await passes(playMilliseconds.untilFirstMove);
 
@@ -739,7 +740,7 @@ describe('playing a finished game through', () => {
   test('should say the move shown when a piece was pressed on the way', async () => {
     chessReplay.opensFinished('&games-move=1');
     await chessReplay.pressesPlayThrough('Play it through from here');
-    await chessGame.press('b8');
+    await chessBoard.press('b8');
 
     await chessReplay.pressesPlayThrough('Stop');
 
