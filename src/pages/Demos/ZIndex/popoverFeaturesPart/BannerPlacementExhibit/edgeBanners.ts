@@ -30,6 +30,8 @@ const nextToOpen = (banners: readonly EdgeBanner[]): Maybe<News> => {
 
 const newestFirst = (travel: Travel): boolean => travel === 'up' || travel === 'left';
 
+const isSideways = (travel: Travel): boolean => travel === 'left' || travel === 'right';
+
 const nextArrival = (banners: readonly EdgeBanner[]): number =>
   Math.max(-1, ...banners.map(banner => banner.arrival)) + 1;
 
@@ -74,4 +76,4 @@ const dismissalIsNext = ({nextFocus}: RaisedBanners, banner: EdgeBanner): boolea
   .mBind(next => unions.someCaseOf(next, {dismissal: ({arrival}): boolean => arrival === banner.arrival}))
   .orElse(false);
 
-export const edgeBanners = {travels, initial, reduce, newestFirst, saveIsNext, dismissalIsNext};
+export const edgeBanners = {travels, initial, reduce, newestFirst, isSideways, saveIsNext, dismissalIsNext};
