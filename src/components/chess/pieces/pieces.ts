@@ -4,7 +4,7 @@ import {bishop} from './bishop';
 import {Kind, kinds} from './kinds';
 import {king} from './king';
 import {knight} from './knight';
-import {pawn, Promoted} from './pawn';
+import {pawn} from './pawn';
 import {Piece, Placement, Side} from './piece';
 import {PieceLetter, PieceProfile} from './pieceProfile';
 import {queen} from './queen';
@@ -22,7 +22,7 @@ const named = ({side, kind}: Piece): string => `${side} ${kind}`;
 
 const capitalized = (word: string): string => `${word.charAt(0).toUpperCase()}${word.slice(1)}`;
 
-const promotionNamed = (kind: Promoted): string => capitalized(kind);
+const nameOf = (kind: Kind): string => capitalized(kind);
 
 const sideNamed = (side: Side): string => capitalized(side);
 
@@ -39,5 +39,5 @@ const promotes = (placed: Placement, from: Square, to: Square): boolean =>
   maybe(placed.get(from)).map(({side, kind}) => kind === 'pawn' && pawn.promotesOn(side, to)).orElse(false);
 
 export const pieces = {
-  glyphOf, letterOf, kindLettered, named, promotionNamed, sideNamed, otherSide, reach, ruleOf, promotes
+  nameOf, glyphOf, letterOf, kindLettered, named, sideNamed, otherSide, reach, ruleOf, promotes
 };
