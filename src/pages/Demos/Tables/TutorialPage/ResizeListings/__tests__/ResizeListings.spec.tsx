@@ -129,6 +129,7 @@ describe('the code of the part Widen a column', () => {
       ['Tables/keptArrangement/useColumnSort.ts', `${onGitHub}/pages/Demos/Tables/keptArrangement/useColumnSort.ts`],
       ['Tables/ordering/columnSort.ts', `${onGitHub}/pages/Demos/Tables/ordering/columnSort.ts`],
       ['Tables/keptArrangement/useRowOrder.ts', `${onGitHub}/pages/Demos/Tables/keptArrangement/useRowOrder.ts`],
+      ['Tables/rowOrder/rowOrder.ts', `${onGitHub}/pages/Demos/Tables/rowOrder/rowOrder.ts`],
       ['Tables/keptArrangement/landedEntry.ts', `${onGitHub}/pages/Demos/Tables/keptArrangement/landedEntry.ts`],
       ['Tables/keptArrangement/useShareTraversal.ts', `${onGitHub}/pages/Demos/Tables/keptArrangement/useShareTraversal.ts`],
       ['Tables/frame/useAddressedChoices.ts', `${onGitHub}/pages/Demos/Tables/frame/useAddressedChoices.ts`],
