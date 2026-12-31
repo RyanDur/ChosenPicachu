@@ -17,20 +17,20 @@ export const useRunningClock = (store: OpenGameStore, {clock, played}: OpenGame)
   }, [clock, played, store]);
 
   useEffect(() => {
-    const resumes = (): void => store.dispatch(openGameChange.clockResumed({at: Date.now()}));
-    const pauses = (): void => store.dispatch(openGameChange.clockPaused({at: Date.now()}));
+    const enters = (): void => store.dispatch(openGameChange.gameEntered({at: Date.now()}));
+    const exits = (): void => store.dispatch(openGameChange.gameExited({at: Date.now()}));
     const hides = (): void => {
       if (page.document.visibilityState === 'hidden') store.dispatch(openGameChange.pageHidden({at: Date.now()}));
     };
-    resumes();
-    page.addEventListener('pageshow', resumes);
-    page.addEventListener('pagehide', pauses);
+    enters();
+    page.addEventListener('pageshow', enters);
+    page.addEventListener('pagehide', exits);
     page.addEventListener('visibilitychange', hides);
     return () => {
-      page.removeEventListener('pageshow', resumes);
-      page.removeEventListener('pagehide', pauses);
+      page.removeEventListener('pageshow', enters);
+      page.removeEventListener('pagehide', exits);
       page.removeEventListener('visibilitychange', hides);
-      pauses();
+      exits();
     };
   }, [page, store]);
 };
