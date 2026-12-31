@@ -549,6 +549,12 @@ module.exports = [
   },
   {
     files: ['src/**/*.{ts,tsx}'],
+    ignores: ['**/__tests__/**', '**/__test_support/**', 'src/page/pageTime/browserClock.ts'],
+    plugins: {page},
+    rules: {'page/no-browser-clock': 'error'}
+  },
+  {
+    files: ['src/**/*.{ts,tsx}'],
     ignores: ['**/__tests__/**', '**/__test_support/**'],
     rules: {'no-restricted-properties': ['error',
       {property: 'startViewTransition', message: 'motion is the style sheet\'s alone'},

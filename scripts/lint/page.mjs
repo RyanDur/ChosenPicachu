@@ -49,4 +49,59 @@ const noPageGlobals = {
   }
 };
 
-export const page = {rules: {'no-page-globals': noPageGlobals}};
+const timers = new Set(['clearInterval', 'clearTimeout', 'setInterval', 'setTimeout']);
+const clockObjects = new Set(['Date', 'performance']);
+
+/**
+ * The browser object an expression names, bare or read from a page: `Date`, `page.Date`.
+ * @param {import('estree').Node | null | undefined} node
+ */
+const namedLast = node => {
+  if (node?.type === 'MemberExpression') return nameOf(node.property, node.computed);
+  return node?.type === 'Identifier' ? node.name : undefined;
+};
+
+/** @type {import('eslint').Rule.RuleModule} */
+const noBrowserClock = {
+  meta: {
+    type: 'problem',
+    messages: {
+      clock: 'Only browserClock reads {{name}}: ask the page\'s time for now(), from usePageTime() or as it was handed in',
+      timer: 'Only browserClock reads {{name}}: wait by the page\'s time, with after() or every()'
+    }
+  },
+  create(context) {
+    const refuse = (node, messageId, name) => context.report({node, messageId, data: {name}});
+    return {
+      MemberExpression(member) {
+        const name = nameOf(member.property, member.computed);
+        if (timers.has(name)) refuse(member, 'timer', name);
+        if (name === 'now' && clockObjects.has(namedLast(member.object)))
+          refuse(member, 'clock', `${namedLast(member.object)}.now`);
+      },
+      'ObjectPattern > Property'(property) {
+        const name = nameOf(property.key, property.computed);
+        if (timers.has(name)) refuse(property, 'timer', name);
+      },
+      'VariableDeclarator[id.type="ObjectPattern"]'({id, init}) {
+        id.properties
+          .filter(({type, key, computed}) =>
+            type === 'Property' && nameOf(key, computed) === 'now' && clockObjects.has(namedLast(init)))
+          .forEach(property => refuse(property, 'clock', `${namedLast(init)}.now`));
+      },
+      'NewExpression[arguments.length=0]'(made) {
+        if (namedLast(made.callee) === 'Date') refuse(made, 'clock', 'new Date()');
+      },
+      CallExpression(call) {
+        if (namedLast(call.callee) === 'Date') refuse(call, 'clock', 'Date()');
+      },
+      'Program:exit'(program) {
+        context.sourceCode.getScope(program).through
+          .filter(({identifier}) => timers.has(identifier.name) && not(isTypeMember(identifier)))
+          .forEach(({identifier}) => refuse(identifier, 'timer', identifier.name));
+      }
+    };
+  }
+};
+
+export const page = {rules: {'no-page-globals': noPageGlobals, 'no-browser-clock': noBrowserClock}};
