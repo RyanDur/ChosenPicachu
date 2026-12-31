@@ -3,7 +3,6 @@ import {has} from '@ryandur/sand';
 import {useChallengeInbox} from '../useChallengeInbox';
 import {WaitingChallenge, WaitingChallengeProvider} from './WaitingChallenge';
 import {challengeInbox} from '../challengeInbox';
-import {inboxWords} from '../inboxWords';
 import '../../DashboardPart.css';
 import '../../BoardCards.css';
 import './WaitingChallengeList.css';
@@ -15,8 +14,7 @@ const behind = 'Lichess did not answer, so challenges may be missing here. This 
 const headingId = 'chess-waiting';
 
 export const WaitingChallengeList: FC = () => {
-  const {held} = useChallengeInbox();
-  const said = held.outcome.map(inboxWords.outcome).orElse('');
+  const {held, outcomeSaid} = useChallengeInbox();
   return <>
     {held.isHeardInAnotherTab && <p className="paragraph muted-ink">{elsewhere}</p>}
     {has(held.challenges) && <section className="dashboard-part" aria-labelledby={headingId}>
@@ -27,7 +25,7 @@ export const WaitingChallengeList: FC = () => {
         </WaitingChallengeProvider>)}
       </ul>
     </section>}
-    <output className="waiting-said paragraph muted-ink">{said}</output>
+    <output className="waiting-said paragraph muted-ink">{outcomeSaid}</output>
     {challengeInbox.isBehind(held) && <p className="paragraph muted-ink">{behind}</p>}
   </>;
 };
