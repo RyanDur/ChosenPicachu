@@ -4,6 +4,7 @@ export {lichessChat} from './lichessChat';
 export type {GameFields} from './lichessGame';
 export {lichessGame} from './lichessGame';
 export {lichessSearch} from './lichessSearch';
+export {lichessSignIn} from './lichessSignIn';
 export {listedGames} from './listedGames';
 export {playersAccess} from './playersAccess';
 export {sentChallenges} from './sentChallenges';

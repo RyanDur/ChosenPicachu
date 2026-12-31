@@ -2,7 +2,7 @@ import {waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
 import {timeLengths} from '@components/dates';
 import {environment} from '@transport';
-import {sentChallenges} from '@components/lichess/__test_support';
+import {playersAccess, sentChallenges} from '@components/lichess/__test_support';
 import {waitingChallengeList} from '../WaitingChallengeList/__test_support/waitingChallengeList';
 import {chessDashboard} from '../../ChessClub/ChessDashboard/__test_support/chessDashboard';
 import {playersTime} from '../../__test_support/playersTime';
@@ -102,7 +102,7 @@ describe('a challenge waiting for the player', () => {
     const {stream} = await opens();
     stream.sends(sentChallenges.waiting());
     await waitingChallengeList.card();
-    signIn.accessTaken();
+    playersAccess.taken();
 
     await signIn.opensAccount();
     await signIn.signsOut();
