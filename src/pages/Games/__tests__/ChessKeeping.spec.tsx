@@ -9,6 +9,7 @@ import {TestApp} from '@__test_support/TestApp';
 import {site} from '@pages/__test_support/site';
 import {secondTab} from '../Chess/__test_support/secondTab';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
+import {movesCard} from '../Chess/ChessGame/MovesCard/__test_support/movesCard';
 import {moveList} from '../Chess/ChessGame/MovesCard/MoveList/__test_support/moveList';
 import {promotionChoice} from '../Chess/ChessGame/PromotionChoice/__test_support/promotionChoice';
 import {gameMenu} from '../Chess/gameMenu/GameMenu/__test_support/gameMenu';
@@ -142,7 +143,7 @@ describe('keeping a chess game', () => {
 
     await gameMenu.follow('Play again');
 
-    expect(await chessGame.turnSaid()).toBe('White to move');
+    expect(await movesCard.turnSaid()).toBe('White to move');
     expect(await chessGame.nameOf('e2')).toBe('e2, white pawn');
   });
 
@@ -156,7 +157,7 @@ describe('keeping a chess game', () => {
 
     await gameMenu.follow('Play again');
 
-    expect(await chessGame.turnSaid()).toBe('White to move');
+    expect(await movesCard.turnSaid()).toBe('White to move');
   });
 
   test('should leave a game that is not kept on the board when a player presses Games in the site menu', async () => {
@@ -191,7 +192,7 @@ describe('keeping a chess game', () => {
 
     await gameMenu.follow('Play again');
 
-    expect(await chessGame.turnSaid()).toBe('White to move');
+    expect(await movesCard.turnSaid()).toBe('White to move');
     expect(await chessGame.nameOf('e2')).toBe('e2, white pawn');
   });
 
