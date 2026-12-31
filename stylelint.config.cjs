@@ -80,8 +80,7 @@ const supportedBrowsers = ['last 2 Chrome versions', 'last 2 Edge versions', 'la
 const unneededWhereUnsupported = [
   'css3-cursors', 'css3-cursors-grab', // a phone has no pointer to draw a cursor for
   'css-resize', // iOS gives no resize handle; the field still scrolls
-  'css-touch-action', // desktop Safari has no touch screen
-  'css-overflow-anchor' // Safari 26.6 has no scroll anchoring, so it already does what `none` asks; Safari 27 has it
+  'css-touch-action' // desktop Safari has no touch screen
 ];
 const missingOnlyInPartsUnused = [
   'multicolumn', // column breaks; the site uses only column-gap, in grids and flex rows
