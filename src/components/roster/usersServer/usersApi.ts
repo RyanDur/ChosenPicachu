@@ -1,5 +1,5 @@
 import * as schema from 'schemawax';
-import {Maybe, nothing, Result, some, tryCatch} from '@ryandur/sand';
+import {attempt, Maybe, nothing, Result, some} from '@ryandur/sand';
 import {CalendarDay, calendarDay} from '@components/dates';
 import {http} from '@transport';
 import {decoded} from '@transport';
@@ -25,7 +25,7 @@ const AddressDecoder = schema.object({
 
 // while the site updates, the last version's service worker can answer, and it sends the moment the day began
 const dayAtMoment = (text: string, dayOf: UsersApiNeeds['dayOf']): Maybe<CalendarDay> =>
-  tryCatch(() => dayOf(Date.parse(text)), () => text).either(day => some(day), () => nothing());
+  attempt(() => dayOf(Date.parse(text)));
 
 const birthdayIn = (text: string, dayOf: UsersApiNeeds['dayOf']): Maybe<CalendarDay> =>
   calendarDay.read(text).either(day => some(day), () => dayAtMoment(text, dayOf));
