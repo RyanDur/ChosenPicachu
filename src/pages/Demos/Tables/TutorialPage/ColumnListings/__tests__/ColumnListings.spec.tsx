@@ -134,6 +134,7 @@ describe('the code of the part Move a column', () => {
       ['TableFrame/TableFrame.tsx', `${onGitHub}/pages/Demos/Tables/frame/TableFrame/TableFrame.tsx`],
       ['TableFrame/useFrameHearing.ts', `${onGitHub}/pages/Demos/Tables/frame/TableFrame/useFrameHearing.ts`],
       ['TableFrame/useFrameTelling.ts', `${onGitHub}/pages/Demos/Tables/frame/TableFrame/useFrameTelling.ts`],
+      ['Tables/frame/useFrameMessages.ts', `${onGitHub}/pages/Demos/Tables/frame/useFrameMessages.ts`],
       ['Tables/keptArrangement/useColumnOrder.ts', `${onGitHub}/pages/Demos/Tables/keptArrangement/useColumnOrder.ts`],
       ['Tables/keptArrangement/landedEntry.ts', `${onGitHub}/pages/Demos/Tables/keptArrangement/landedEntry.ts`],
       ['Tables/keptArrangement/useColumnTraversal.ts', `${onGitHub}/pages/Demos/Tables/keptArrangement/useColumnTraversal.ts`],
