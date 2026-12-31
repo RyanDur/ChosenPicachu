@@ -5,7 +5,7 @@ import {bodyLines, decoded, http, HTTPError, jsonText, errorsByStatus} from '@tr
 import {tokenHeader} from '../tokenHeader';
 import {lichessIds} from '../lichessIds';
 import {PlayerRequest} from '../playerRequest';
-import {requestTimeouts} from '../requestQueue';
+import {waitLengths} from '../requestQueue';
 import {ReadFailure, readFailure} from '../readFailure';
 import {PublicRequest} from './publicRequest';
 import {Friend, writtenPlayer} from './writtenPlayer';
@@ -47,12 +47,12 @@ const friendListFailures: Partial<Record<HTTPError, FriendListFailure>> = {
 type PartialFailure = {readonly error: HTTPError; readonly arrived: readonly string[]};
 
 const linesAt = (
-  address: string, {lichessRequests, token, leaving}: SignedInRequest
+  address: string, {lichessRequests, timeouts, token, leaving}: SignedInRequest
 ): Result.Async<readonly string[], PartialFailure> => {
   const taken = store<readonly string[], string>({slice: {initial: [], reduce: (before, line) => [...before, line]}});
   const arrived = (): readonly string[] => taken.state.filter(line => has(line));
   return lichessRequests.ask(() => {
-    const {signal, whileListening} = requestTimeouts.afterSilence(requestTimeouts.stayingMilliseconds, leaving);
+    const {signal, whileListening} = timeouts.signalAfterSilence(waitLengths.answerMilliseconds, leaving);
     return http.body(address, {headers: {...tokenHeader.with(token), accept: 'application/x-ndjson'}, signal})
       .mBind(bodyLines.each(whileListening(taken.dispatch)));
   }).map(arrived).or(error => asyncFailure({error, arrived: arrived()}));
@@ -116,10 +116,10 @@ const limitOn = (answer: Response): Result.Async<Maybe<FollowFailure>, HTTPError
 };
 
 const follow = (
-  {lichessRequests, lichess, token, name}: PlayerRequest & {readonly name: string}
+  {lichessRequests, timeouts, lichess, token, name}: PlayerRequest & {readonly name: string}
 ): Result.Async<void, FollowFailure> => {
   const asPlayer = () => ({
-    headers: tokenHeader.with(token), signal: requestTimeouts.after(requestTimeouts.stayingMilliseconds)
+    headers: tokenHeader.with(token), signal: timeouts.signalAfter(waitLengths.answerMilliseconds)
   });
   // Lichess answers ok when the other player has blocked this one or takes no followers, and follows nobody
   const isFollowed = (): Result.Async<void, FollowFailure> => lichessRequests
@@ -145,12 +145,12 @@ const presenceIn = (
 };
 
 const see = (
-  {lichessRequests, lichess, names, leaving}: PublicRequest & {readonly names: readonly string[]}
+  {lichessRequests, timeouts, lichess, names, leaving}: PublicRequest & {readonly names: readonly string[]}
 ): Result.Async<FriendPresences, PresenceFailure> => {
   const everyone = new URLSearchParams({ids: names.map(lichessIds.of).join()}).toString();
   return lichessRequests.ask(() => http.get<unknown>(
     `${lichess}/api/users/status?${everyone}`,
-    {signal: requestTimeouts.after(requestTimeouts.stayingMilliseconds, leaving)}
+    {signal: timeouts.signalAfter(waitLengths.answerMilliseconds, leaving)}
   ))
     .mBind(decoded.by(around))
     .map((answered): FriendPresences => new Map(names.flatMap(name =>

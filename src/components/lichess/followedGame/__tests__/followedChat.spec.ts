@@ -2,7 +2,7 @@ import {asyncFailure} from '@ryandur/sand';
 import {lichessChat} from '../../__test_support/lichessChat';
 import {ChatNews, followedChat, ChatReadFailure} from '../followedChat';
 import {gameChat, NamedLine} from '../gameChat';
-import {minuteOfRest, requests} from '../../requestQueue';
+import {steppedLichess} from '../../__test_support/steppedLichess';
 
 const lichess = 'https://lichess.test';
 
@@ -14,10 +14,10 @@ const chatSummary = ({lines, missing}: ChatNews): ChatSummary =>
 const follows = () => {
   const leaving = new AbortController();
   const chat = lichessChat.askedAt(lichess);
-  const lichessRequests = requests(minuteOfRest());
+  const {request} = steppedLichess();
   const told: ChatSummary[] = [];
   const followed = followedChat({
-    reads: leaving => gameChat.read({lichessRequests, lichess, token: 'lio_madeUp', id: 'Xe0KZgVJ', leaving}),
+    reads: leaving => gameChat.read({...request, token: 'lio_madeUp', id: 'Xe0KZgVJ', leaving}),
     tell: heard => void told.push(chatSummary(heard)),
     withheld: () => undefined,
     leaving: leaving.signal

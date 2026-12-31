@@ -3,17 +3,17 @@ import {server} from '@__test_support/server';
 import {lichessChat} from '../__test_support/lichessChat';
 import {silentLichess} from '../__test_support/silentLichess';
 import {gameChat} from '../followedGame/gameChat';
-import {minuteOfRest, requests} from '../requestQueue';
+import {steppedLichess, SteppedRequest} from '../__test_support/steppedLichess';
 import {onlineGame} from '../onlineGame';
 
 const lichess = 'https://lichess.test';
 const start = `${lichess}/api/challenge/ai`;
-const asked = () => ({
-  lichessRequests: requests(minuteOfRest()), lichess, token: 'lio_madeUp', level: 3, side: 'black'
+const asked = (request = steppedLichess().request) => ({
+  ...request, token: 'lio_madeUp', level: 3, side: 'black'
 } as const);
 
-const outcome = async (): Promise<string> =>
-  (await onlineGame.startAgainstComputer(asked()).value).either(() => 'started', why => why);
+const outcome = async (request?: SteppedRequest): Promise<string> =>
+  (await onlineGame.startAgainstComputer(asked(request)).value).either(() => 'started', why => why);
 
 describe('starting a game against Lichess’s computer', () => {
   test('should give the side the player asked for, whoever Lichess says is to move', async () => {
@@ -60,9 +60,9 @@ describe('starting a game against Lichess’s computer', () => {
   test('should be given up on after ten seconds without an answer', async () => {
     const silence = silentLichess.at(start);
 
-    const why = outcome();
+    const why = outcome(silence.request);
 
-    expect(await silence.secondsUntil(why)).toBe(10);
+    expect(await silence.secondsUntilLetGo()).toBe(10);
     expect(await why).toBe('silent');
   });
 
@@ -82,7 +82,7 @@ describe('resigning a game on Lichess', () => {
     }));
 
     await onlineGame.resign({
-      lichessRequests: requests(minuteOfRest()), lichess, token: 'lio_madeUp', id: 'Xe0KZgVJ'
+      ...steppedLichess().request, token: 'lio_madeUp', id: 'Xe0KZgVJ'
     }).value;
 
     expect(sent).toEqual([{id: 'Xe0KZgVJ', authorization: 'Bearer lio_madeUp'}]);
@@ -92,7 +92,7 @@ describe('resigning a game on Lichess', () => {
 describe('answering about a draw in a game on Lichess', () => {
   const draws = `${lichess}/api/board/game/:id/draw/:answer`;
 
-  const asked = () => ({lichessRequests: requests(minuteOfRest()), lichess, token: 'lio_madeUp', id: 'Xe0KZgVJ'});
+  const asked = () => ({...steppedLichess().request, token: 'lio_madeUp', id: 'Xe0KZgVJ'});
 
   const answersHeard = (): unknown[] => {
     const sent: unknown[] = [];
@@ -123,8 +123,8 @@ describe('answering about a draw in a game on Lichess', () => {
 describe('saying a line in a game on Lichess', () => {
   const chat = `${lichess}/api/board/game/:id/chat`;
 
-  const said = async (): Promise<string> => (await onlineGame.say({
-    lichessRequests: requests(minuteOfRest()), lichess, token: 'lio_madeUp', id: 'Xe0KZgVJ', words: 'good luck & have fun'
+  const said = async (request = steppedLichess().request): Promise<string> => (await onlineGame.say({
+    ...request, token: 'lio_madeUp', id: 'Xe0KZgVJ', words: 'good luck & have fun'
   }).value).either(() => 'said', why => why);
 
   test('should tell the players of its game, as the player', async () => {
@@ -150,9 +150,9 @@ describe('saying a line in a game on Lichess', () => {
   test('should be given up on after five seconds, since a move may be waiting behind it', async () => {
     const silence = silentLichess.at(chat);
 
-    const why = said();
+    const why = said(silence.request);
 
-    expect(await silence.secondsUntil(why)).toBe(5);
+    expect(await silence.secondsUntilLetGo()).toBe(5);
     expect(await why).toBe('silent');
   });
 });
@@ -160,8 +160,8 @@ describe('saying a line in a game on Lichess', () => {
 describe('playing a move in a game on Lichess', () => {
   const moves = `${lichess}/api/board/game/:id/move/:move`;
 
-  const played = async (): Promise<string> => (await onlineGame.play({
-    lichessRequests: requests(minuteOfRest()), lichess, token: 'lio_madeUp',
+  const played = async (request = steppedLichess().request): Promise<string> => (await onlineGame.play({
+    ...request, token: 'lio_madeUp',
     id: 'Xe0KZgVJ', move: {from: 'e2', to: 'e4'}
   }).value).either(() => 'played', why => why);
 
@@ -206,9 +206,9 @@ describe('playing a move in a game on Lichess', () => {
   test('should be given up on after ten seconds without an answer', async () => {
     const silence = silentLichess.at(moves);
 
-    const why = played();
+    const why = played(silence.request);
 
-    expect(await silence.secondsUntil(why)).toBe(10);
+    expect(await silence.secondsUntilLetGo()).toBe(10);
     expect(await why).toBe('silent');
   });
 });
@@ -223,7 +223,7 @@ describe('what the player does in a game while its chat is read', () => {
       return HttpResponse.json({ok: true});
     }));
     const chat = lichessChat.askedAt(lichess);
-    const game = {lichessRequests: requests(minuteOfRest()), lichess, token: 'lio_madeUp', id: 'Xe0KZgVJ'};
+    const game = {...steppedLichess().request, token: 'lio_madeUp', id: 'Xe0KZgVJ'};
     gameChat.read({...game, leaving: new AbortController().signal});
     await vi.waitFor(() => expect(chat.tokens).toHaveLength(1));
     does(game);

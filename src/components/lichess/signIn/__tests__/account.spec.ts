@@ -1,16 +1,15 @@
 import {delay, http, HttpResponse} from 'msw';
 import {secondsInHour} from 'date-fns/constants';
-import {heldClock} from '@__test_support/heldClock';
 import {server} from '@__test_support/server';
 import {silentLichess} from '../../__test_support/silentLichess';
-import {minuteOfRest, requests} from '../../requestQueue';
+import {steppedLichess} from '../../__test_support/steppedLichess';
 import {account} from '../account';
 
 const lichess = 'https://lichess.test';
 const noon = Date.UTC(2026, 11, 19, 12);
 
-const approval = {lichess, code: 'given', secret: 'kept-here', returnTo: 'https://site.test/games/',
-  permissions: ['board:play', 'follow:read'], now: noon};
+const approval = () => ({...steppedLichess().request, code: 'given', secret: 'kept-here', returnTo: 'https://site.test/games/',
+  permissions: ['board:play', 'follow:read'], now: noon});
 
 const tokenGiven = () =>
   http.post(`${lichess}/api/token`, () =>
@@ -28,13 +27,13 @@ const revoked = (): string[] => {
 };
 
 const outcome = async (): Promise<string> =>
-  (await account.signIn(approval).value).either(() => 'signed in', why => why);
+  (await account.signIn(approval()).value).either(() => 'signed in', why => why);
 
 describe('the player’s Lichess account', () => {
   test('should be signed in under the name Lichess gives, until Lichess says it ends', async () => {
     server.use(tokenGiven(), nameGiven());
 
-    expect(await account.signIn(approval).orNull())
+    expect(await account.signIn(approval()).orNull())
       .toEqual({
         token: 'lio_madeUp',
         name: 'Ryan_D',
@@ -48,20 +47,20 @@ describe('the player’s Lichess account', () => {
     server.use(tokenGiven(), http.get(`${lichess}/api/account`, () =>
       HttpResponse.json({username: 'Ryan_D', kid: true})));
 
-    expect(await account.signIn(approval).map(({isChildAccount}) => isChildAccount).orNull()).toBe(true);
+    expect(await account.signIn(approval()).map(({isChildAccount}) => isChildAccount).orNull()).toBe(true);
   });
 
   test('should be known not to be a child’s when Lichess leaves that out', async () => {
     server.use(tokenGiven(), nameGiven());
 
-    expect(await account.signIn(approval).map(({isChildAccount}) => isChildAccount).orNull()).toBe(false);
+    expect(await account.signIn(approval()).map(({isChildAccount}) => isChildAccount).orNull()).toBe(false);
   });
 
   test('should be signed in all the same when whether it is a child’s cannot be read', async () => {
     server.use(tokenGiven(), http.get(`${lichess}/api/account`, () =>
       HttpResponse.json({username: 'Ryan_D', kid: 'perhaps'})));
 
-    expect(await account.signIn(approval).map(({name, isChildAccount}) => ({name, isChildAccount})).orNull())
+    expect(await account.signIn(approval()).map(({name, isChildAccount}) => ({name, isChildAccount})).orNull())
       .toEqual({name: 'Ryan_D', isChildAccount: undefined});
   });
 
@@ -72,7 +71,7 @@ describe('the player’s Lichess account', () => {
       return HttpResponse.json({token_type: 'Bearer', access_token: 'lio_madeUp', expires_in: secondsInHour});
     }), nameGiven());
 
-    await account.signIn(approval).value;
+    await account.signIn(approval()).value;
 
     expect(sent).toEqual([{
       grant_type: 'authorization_code',
@@ -90,7 +89,7 @@ describe('the player’s Lichess account', () => {
       return HttpResponse.json({username: 'Ryan_D'});
     }));
 
-    await account.signIn(approval).value;
+    await account.signIn(approval()).value;
 
     expect(asked).toEqual(['Bearer lio_madeUp']);
   });
@@ -153,7 +152,7 @@ describe('the player’s Lichess account', () => {
   test('should take this site’s access away when the player signs out', async () => {
     const told = revoked();
 
-    await account.signOut(lichess, ['lio_madeUp']).value;
+    await account.signOut(steppedLichess().request, ['lio_madeUp']).value;
 
     expect(told).toEqual(['Bearer lio_madeUp']);
   });
@@ -168,22 +167,18 @@ describe('the player’s Lichess account', () => {
       return new HttpResponse(null, {status: 204});
     }));
 
-    await account.signOut(lichess, ['one', 'two']).value;
+    await account.signOut(steppedLichess().request, ['one', 'two']).value;
 
     expect(told).toEqual(['asked Bearer one', 'answered Bearer one', 'asked Bearer two', 'answered Bearer two']);
   });
 
   describe('when Lichess never answers', () => {
-    afterEach(() => {
-      vi.useRealTimers();
-    });
-
     test('should say after ten seconds that it cannot tell whether the account is a child’s', async () => {
       const silence = silentLichess.at(`${lichess}/api/account`);
 
-      const answer = account.isChild({lichessRequests: requests(minuteOfRest()), lichess, token: 'lio_madeUp'}).value;
+      const answer = account.isChild({...silence.request, token: 'lio_madeUp'}).value;
 
-      expect(await silence.secondsUntil(answer)).toBe(10);
+      expect(await silence.secondsUntilLetGo()).toBe(10);
       expect((await answer).either(() => 'known', why => why)).toBe('silent');
     });
 
@@ -199,21 +194,27 @@ describe('the player’s Lichess account', () => {
 
     test('should still ask for the second access to be taken away when the player stays', async () => {
       const told = askedInVain();
-      heldClock.hold();
+      const {request, passes} = steppedLichess();
+      account.signOut(request, ['one', 'two']);
+      await vi.waitFor(() => expect(told).toEqual(['Bearer one']));
 
-      account.signOut(lichess, ['one', 'two']);
-      await heldClock.moves(10_000);
+      await passes(10_000 - 1);
 
+      expect(told).toEqual(['Bearer one']);
+      await passes(1);
       await vi.waitFor(() => expect(told).toEqual(['Bearer one', 'Bearer two']));
     });
 
     test('should still ask for the second access to be taken away before the player leaves', async () => {
       const told = askedInVain();
-      heldClock.hold();
+      const {request, passes} = steppedLichess();
+      account.signOutToLeave(request, ['one', 'two']);
+      await vi.waitFor(() => expect(told).toEqual(['Bearer one']));
 
-      account.signOutToLeave(lichess, ['one', 'two']);
-      await heldClock.moves(2000);
+      await passes(2000 - 1);
 
+      expect(told).toEqual(['Bearer one']);
+      await passes(1);
       await vi.waitFor(() => expect(told).toEqual(['Bearer one', 'Bearer two']));
     });
   });

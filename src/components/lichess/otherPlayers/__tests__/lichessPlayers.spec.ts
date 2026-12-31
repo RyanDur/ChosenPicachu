@@ -1,7 +1,7 @@
 import {http, HttpResponse} from 'msw';
 import {server} from '@__test_support/server';
 import {silentLichess} from '../../__test_support/silentLichess';
-import {minuteOfRest, requests} from '../../requestQueue';
+import {steppedLichess, SteppedRequest} from '../../__test_support/steppedLichess';
 import {lichessPlayers} from '../lichessPlayers';
 
 const lichess = 'https://lichess.test';
@@ -9,15 +9,15 @@ const search = `${lichess}/api/player/autocomplete`;
 const players = `${lichess}/api/users`;
 const theirPage = `${lichess}/api/user/:name`;
 
-const asked = (leaving = new AbortController()) =>
-  ({lichessRequests: requests(minuteOfRest()), lichess, leaving: leaving.signal});
+const asked = (leaving = new AbortController(), request = steppedLichess().request) =>
+  ({...request, leaving: leaving.signal});
 
 const refusesAt = (address: string, status: number): void =>
   server.use(http.all(address, () => new HttpResponse(null, {status})));
 
 describe('searching Lichess for a player', () => {
-  const found = async (term: string): Promise<readonly string[] | string> =>
-    (await lichessPlayers.find({...asked(), term}).value)
+  const found = async (term: string, request?: SteppedRequest): Promise<readonly string[] | string> =>
+    (await lichessPlayers.find({...asked(undefined, request), term}).value)
       .either((names): readonly string[] | string => names, why => why);
 
   test('should give the names that start with what was typed, as each is written', async () => {
@@ -51,20 +51,19 @@ describe('searching Lichess for a player', () => {
   test('should be given up on after ten seconds without an answer', async () => {
     const silence = silentLichess.at(search);
 
-    const why = found('iris');
+    const why = found('iris', silence.request);
 
-    expect(await silence.secondsUntil(why)).toBe(10);
+    expect(await silence.secondsUntilLetGo()).toBe(10);
     expect(await why).toBe('silent');
   });
 
   test('should not hold up a move once the player leaves', async () => {
     const silence = silentLichess.at(search);
     const leaving = new AbortController();
-    const {lichessRequests, ...rest} = asked(leaving);
 
-    lichessPlayers.find({lichessRequests, ...rest, term: 'iris'});
+    lichessPlayers.find({...asked(leaving, silence.request), term: 'iris'});
 
-    expect(await silence.moveAfterLeaving(lichessRequests, leaving)).toBe('played');
+    expect(await silence.moveAfterLeaving(leaving)).toBe('played');
   });
 });
 
@@ -81,8 +80,9 @@ describe('what Lichess can be searched for', () => {
 });
 
 describe('the rapid ratings of players on Lichess', () => {
-  const rated = async (...names: readonly string[]): Promise<unknown> =>
-    (await lichessPlayers.rate({...asked(), names}).value).either((ratings): unknown => [...ratings], why => why);
+  const rated = async (names: readonly string[], request?: SteppedRequest): Promise<unknown> =>
+    (await lichessPlayers.rate({...asked(undefined, request), names}).value)
+      .either((ratings): unknown => [...ratings], why => why);
 
   test('should be asked for in one question', async () => {
     server.use(http.post(players, async ({request}) => HttpResponse.json(
@@ -91,7 +91,7 @@ describe('the rapid ratings of players on Lichess', () => {
         {id: 'irisviel', username: 'Irisviel', perfs: {rapid: {games: 0, rating: 1500}}}
       ] : [])));
 
-    expect(await rated('Irisviel', 'otto_zeller')).toEqual([
+    expect(await rated(['Irisviel', 'otto_zeller'])).toEqual([
       ['otto_zeller', {name: 'otto_zeller', rapid: 1689}], ['Irisviel', {name: 'Irisviel'}]
     ]);
   });
@@ -99,25 +99,24 @@ describe('the rapid ratings of players on Lichess', () => {
   test('should say Lichess is busy', async () => {
     refusesAt(players, 429);
 
-    expect(await rated('iris_moreau')).toBe('busy');
+    expect(await rated(['iris_moreau'])).toBe('busy');
   });
 
   test('should be given up on after ten seconds without an answer', async () => {
     const silence = silentLichess.at(players);
 
-    const why = rated('iris_moreau');
+    const why = rated(['iris_moreau'], silence.request);
 
-    expect(await silence.secondsUntil(why)).toBe(10);
+    expect(await silence.secondsUntilLetGo()).toBe(10);
     expect(await why).toBe('silent');
   });
 
   test('should not hold up a move once the player leaves', async () => {
     const silence = silentLichess.at(players);
     const leaving = new AbortController();
-    const {lichessRequests, ...rest} = asked(leaving);
 
-    lichessPlayers.rate({lichessRequests, ...rest, names: ['iris_moreau']});
+    lichessPlayers.rate({...asked(leaving, silence.request), names: ['iris_moreau']});
 
-    expect(await silence.moveAfterLeaving(lichessRequests, leaving)).toBe('played');
+    expect(await silence.moveAfterLeaving(leaving)).toBe('played');
   });
 });

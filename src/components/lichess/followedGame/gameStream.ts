@@ -8,8 +8,7 @@ import {followedChat, ChatReadFailure} from './followedChat';
 import {FollowedGameChange, followedGameChange} from './followedGameChange';
 import {ChatLine, gameChat, NamedLine} from './gameChat';
 import {gameLines, Standing} from './gameLines';
-import {Rest} from '../requestQueue';
-import {LineVerdict, openStream, LagReason} from '../openStream';
+import {LineVerdict, openStream, LagReason, StreamWaits} from '../openStream';
 import {Pairing} from '../pairing';
 import {MissingLinesReason} from './missingLinesReason';
 
@@ -38,12 +37,11 @@ type ChatWithheld = {readonly type: 'chatWithheld'};
 
 export type GameNews = PositionNews | ChatUpdate | ChatAskedFor | ChatWithheld | FellBehind | GameGone | FollowedBy;
 
-type GameStreamRequest = {
+type GameStreamRequest = StreamWaits & {
   readonly lichess: string;
   readonly token: string;
   readonly player: string;
   readonly id: string;
-  readonly rest: Rest;
   readonly readsChat: (leaving: AbortSignal) => Result.Async<readonly NamedLine[], ChatReadFailure | 'withheld'>;
   readonly shown: () => readonly ChatLine[];
 };
@@ -65,7 +63,8 @@ const goneFor: Partial<Record<HTTPError, GameGone>> = {
 };
 
 const listen = (
-  {lichess, token, player, id, rest, readsChat, shown}: GameStreamRequest, tell: (news: GameNews) => void
+  {lichess, token, player, id, rest, timeouts, after, readsChat, shown}: GameStreamRequest,
+  tell: (news: GameNews) => void
 ): () => void => {
   const followed = store<FollowedGame, FollowedGameChange>({slice: {initial, reduce}});
   const lettingGo = new AbortController();
@@ -125,7 +124,7 @@ const listen = (
   };
 
   const stream = openStream.listen<GameGone>(
-    {address: `${lichess}/api/board/game/stream/${id}`, token, rest, refusals: goneFor},
+    {address: `${lichess}/api/board/game/stream/${id}`, token, rest, timeouts, after, refusals: goneFor},
     {hears, behind: why => tell({type: 'fellBehind', why}), refused: tell}
   );
   return letsGo;

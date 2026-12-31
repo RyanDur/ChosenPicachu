@@ -1,7 +1,3 @@
-import {Requests} from '../requestQueue';
+import type {LichessRequest} from '../playerRequest';
 
-export type PublicRequest = {
-  readonly lichessRequests: Requests;
-  readonly lichess: string;
-  readonly leaving: AbortSignal;
-};
+export type PublicRequest = LichessRequest & {readonly leaving: AbortSignal};

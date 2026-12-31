@@ -1,11 +1,11 @@
 import {lichessChat} from '../../__test_support/lichessChat';
 import {gameChat} from '../gameChat';
-import {minuteOfRest, requests} from '../../requestQueue';
+import {steppedLichess} from '../../__test_support/steppedLichess';
 
 const lichess = 'https://lichess.test';
 
 const reads = () => gameChat.read({
-  lichessRequests: requests(minuteOfRest()), lichess, token: 'lio_madeUp', id: 'Xe0KZgVJ', leaving: new AbortController().signal
+  ...steppedLichess().request, token: 'lio_madeUp', id: 'Xe0KZgVJ', leaving: new AbortController().signal
 }).value;
 
 const outcome = async (status: number): Promise<unknown> => {

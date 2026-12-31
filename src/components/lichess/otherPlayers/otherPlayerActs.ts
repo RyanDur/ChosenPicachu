@@ -1,6 +1,6 @@
 import {Maybe, Result} from '@ryandur/sand';
 import type {PlayerAccess} from '../playerAccess';
-import type {PlayerRequest} from '../playerRequest';
+import type {LichessRequest} from '../playerRequest';
 import type {ReadFailure} from '../readFailure';
 import {
   FollowFailure, FriendList, FriendListFailure, FriendPresences, lichessFriends, PresenceFailure
@@ -20,18 +20,18 @@ export type OtherPlayerActs = {
   readonly followsPlayer: (name: string) => Result.Async<void, FollowFailure | 'signedOut'>;
 };
 
-type OtherPlayerNeeds = Omit<PlayerRequest, 'token'> & {
+type OtherPlayerNeeds = LichessRequest & {
   readonly access: Pick<PlayerAccess, 'sends' | 'reads'>;
 };
 
-export const otherPlayerActs = ({access, lichess, lichessRequests}: OtherPlayerNeeds): OtherPlayerActs => ({
+export const otherPlayerActs = ({access, ...request}: OtherPlayerNeeds): OtherPlayerActs => ({
   listsFriends: leaving => access.reads<FriendList, FriendListFailure>(({token}) =>
-    lichessFriends.list({leaving, lichess, lichessRequests, token})),
+    lichessFriends.list({leaving, ...request, token})),
   lastPlayedWith: (friend, leaving) => access.reads<Maybe<number>, ReadFailure>(({token, name}) =>
-    lichessFriends.lastPlayedWith({friend, leaving, lichess, lichessRequests, token, name})),
-  seesFriends: (names, leaving) => lichessFriends.see({names, leaving, lichess, lichessRequests}),
-  findsPlayers: (term, leaving) => lichessPlayers.find({term, leaving, lichess, lichessRequests}),
-  ratesPlayers: (names, leaving) => lichessPlayers.rate({names, leaving, lichess, lichessRequests}),
+    lichessFriends.lastPlayedWith({friend, leaving, ...request, token, name})),
+  seesFriends: (names, leaving) => lichessFriends.see({names, leaving, ...request}),
+  findsPlayers: (term, leaving) => lichessPlayers.find({term, leaving, ...request}),
+  ratesPlayers: (names, leaving) => lichessPlayers.rate({names, leaving, ...request}),
   followsPlayer: name => access.sends<void, FollowFailure>(({token}) =>
-    lichessFriends.follow({name, lichess, lichessRequests, token}))
+    lichessFriends.follow({name, ...request, token}))
 });

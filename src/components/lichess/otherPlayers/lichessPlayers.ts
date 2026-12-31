@@ -1,7 +1,7 @@
 import {asyncFailure, asyncSuccess, maybe, Result} from '@ryandur/sand';
 import * as schema from 'schemawax';
 import {decoded, http, HTTPError} from '@transport';
-import {requestTimeouts} from '../requestQueue';
+import {waitLengths} from '../requestQueue';
 import {PublicRequest} from './publicRequest';
 import {Friend, writtenPlayer} from './writtenPlayer';
 
@@ -40,14 +40,14 @@ const namedWholly = (answer: unknown): Result.Async<readonly string[], HTTPError
   decoded.by(player)(answer).map(({username, disabled = false}): readonly string[] => disabled ? [] : [username]);
 
 const find = (
-  {lichessRequests, lichess, term, leaving}: PublicRequest & {readonly term: string}
+  {lichessRequests, timeouts, lichess, term, leaving}: PublicRequest & {readonly term: string}
 ): Result.Async<readonly string[], SearchFailure> => {
   const isWhole = term.length < lettersToSearch;
   const address = isWhole
     ? `${lichess}/api/user/${term}?profile=false`
     : `${lichess}/api/player/autocomplete?${new URLSearchParams({object: 'true', term}).toString()}`;
   return lichessRequests.ask(() => http.get<unknown>(
-    address, {signal: requestTimeouts.after(requestTimeouts.stayingMilliseconds, leaving)}
+    address, {signal: timeouts.signalAfter(waitLengths.answerMilliseconds, leaving)}
   ))
     .mBind(isWhole ? namedWholly : startingWith)
     .or(error => isWhole && error === HTTPError.NOT_FOUND
@@ -56,11 +56,11 @@ const find = (
 };
 
 const rate = (
-  {lichessRequests, lichess, names, leaving}: PublicRequest & {readonly names: readonly string[]}
+  {lichessRequests, timeouts, lichess, names, leaving}: PublicRequest & {readonly names: readonly string[]}
 ): Result.Async<RatedPlayers, SearchFailure> =>
   lichessRequests.ask(() => http.postText<unknown>(
     `${lichess}/api/users`, names.join(),
-    {signal: requestTimeouts.after(requestTimeouts.stayingMilliseconds, leaving)}
+    {signal: timeouts.signalAfter(waitLengths.answerMilliseconds, leaving)}
   ))
     .mBind(decoded.by(schema.array(writtenPlayer.shape)))
     .map((players): RatedPlayers => new Map(players.map(writtenPlayer.read).map(player => [player.name, player])))

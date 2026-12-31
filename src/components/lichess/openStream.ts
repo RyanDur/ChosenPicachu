@@ -2,18 +2,24 @@ import {maybe} from '@ryandur/sand';
 import {store} from '@components/store';
 import {unions} from '@components/unions';
 import {bodyLines, http, HTTPError} from '@transport';
+import type {LichessTime} from './lichessTime';
 import {tokenHeader} from './tokenHeader';
-import {Rest, requestTimeouts} from './requestQueue';
+import {Rest, RequestTimeouts} from './requestQueue';
 import {OpenStreamChange, openStreamChange} from './openStreamChange';
 
 export type LagReason = 'busy' | 'silent';
 
 export type LineVerdict = 'settles' | 'goes on' | 'ends';
 
-type StreamRequest<Refusal> = {
+export type StreamWaits = {
+  readonly rest: Rest;
+  readonly timeouts: RequestTimeouts;
+  readonly after: LichessTime['after'];
+};
+
+type StreamRequest<Refusal> = StreamWaits & {
   readonly address: string;
   readonly token: string;
-  readonly rest: Rest;
   readonly refusals: Partial<Record<HTTPError, Refusal>>;
 };
 
@@ -67,7 +73,8 @@ const millisecondsToWait = (drops: number): number =>
   Math.min(longestWaitInMilliseconds, firstWaitInMilliseconds * 2 ** (drops - 1));
 
 const listen = <Refusal>(
-  {address, token, rest, refusals}: StreamRequest<Refusal>, {hears, behind, refused}: StreamListener<Refusal>
+  {address, token, rest, timeouts, after, refusals}: StreamRequest<Refusal>,
+  {hears, behind, refused}: StreamListener<Refusal>
 ): OpenStream => {
   const connection = store<Connection, OpenStreamChange>({slice: {initial, reduce}});
   const lettingGo = new AbortController();
@@ -97,7 +104,7 @@ const listen = <Refusal>(
         if (rest.isOn()) return rests();
         behind('silent');
         unions.someCaseOf(connection.state, {opening: ({drops}): number => millisecondsToWait(drops)})
-          .map(wait => setTimeout(opens, wait));
+          .map(wait => after(wait, opens));
       }
     );
   };
@@ -105,7 +112,7 @@ const listen = <Refusal>(
   const opens = (): void => {
     if (isFinished()) return;
     if (rest.isOn()) return rests();
-    const {signal, whileListening} = requestTimeouts.afterSilence(silenceInMilliseconds, lettingGo.signal);
+    const {signal, whileListening} = timeouts.signalAfterSilence(silenceInMilliseconds, lettingGo.signal);
     http.body(address, {headers: tokenHeader.with(token), signal})
       .mBind(bodyLines.each(whileListening(line => connection.dispatch(changeAfter[hears(line)]))))
       .onSuccess(() => dropped(HTTPError.NETWORK_ERROR))

@@ -2,18 +2,18 @@ import {asyncSuccess} from '@ryandur/sand';
 import {delay, http, HttpResponse} from 'msw';
 import {millisecondsInSecond} from 'date-fns/constants';
 import {HTTPError} from '@transport';
-import {heldClock} from '@__test_support/heldClock';
 import {server} from '@__test_support/server';
 import {lichessChallenge} from '../../__test_support';
 import {challenge, ChallengeNews} from '../challenge';
-import {minuteOfRest, requests} from '../../requestQueue';
+import {silentLichess} from '../../__test_support/silentLichess';
+import {steppedLichess, SteppedRequest} from '../../__test_support/steppedLichess';
 
 const lichess = 'https://lichess.test';
 
-const challenges = (lichessRequests = requests(minuteOfRest()), {friend = 'iris_mori', isListed = true} = {}) => {
+const challenges = (request = steppedLichess().request, {friend = 'iris_mori', isListed = true} = {}) => {
   const heard: ChallengeNews[] = [];
   const letsGo = challenge.send(
-    {lichessRequests, lichess, token: 'lio_madeUp', friend, isListed, side: 'white'},
+    {...request, token: 'lio_madeUp', friend, isListed, side: 'white'},
     news => void heard.push(news)
   );
   const told = (count: number): Promise<readonly ChallengeNews[]> => vi.waitFor(() => {
@@ -25,18 +25,15 @@ const challenges = (lichessRequests = requests(minuteOfRest()), {friend = 'iris_
 
 const isWaiting = async () => {
   const answer = lichessChallenge.answersAt(lichess);
-  const challenged = challenges();
+  const {request, passes} = steppedLichess();
+  const challenged = challenges(request);
   const body = await answer();
   body.sends(lichessChallenge.sent);
   await challenged.told(1);
-  return {...challenged, body};
+  return {...challenged, body, passes};
 };
 
 describe('challenging a friend on Lichess', () => {
-  afterEach(() => {
-    vi.useRealTimers();
-  });
-
   test('should ask them, as the player, for a casual game that Lichess keeps open', async () => {
     const sent: unknown[] = [];
     server.use(http.post(`${lichess}/api/challenge/:name`, async ({params, request}) => {
@@ -63,7 +60,7 @@ describe('challenging a friend on Lichess', () => {
     }));
 
     challenge.send({
-      lichessRequests: requests(minuteOfRest()), lichess, token: 'lio_madeUp', friend: 'iris_mori', isListed: true,
+      ...steppedLichess().request, token: 'lio_madeUp', friend: 'iris_mori', isListed: true,
       side: 'white', clock: {type: 'eachMove', days: 3}
     }, () => undefined);
 
@@ -71,13 +68,13 @@ describe('challenging a friend on Lichess', () => {
   });
 
   test('should let a move be sent while the challenge waits', async () => {
-    const lichessRequests = requests(minuteOfRest());
+    const {request} = steppedLichess();
     const answer = lichessChallenge.answersAt(lichess);
-    const {told} = challenges(lichessRequests);
+    const {told} = challenges(request);
     (await answer()).sends(lichessChallenge.sent);
     await told(1);
 
-    const move = await lichessRequests.ask(() => asyncSuccess<string, HTTPError>('moved')).value;
+    const move = await request.lichessRequests.ask(() => asyncSuccess<string, HTTPError>('moved')).value;
 
     expect(move.either(moved => moved, error => error)).toBe('moved');
   });
@@ -136,9 +133,8 @@ describe('challenging a friend on Lichess', () => {
 
   // Lichess ends a challenge about twenty seconds after its stream closes (ChallengeApi.sweep), so silence keeps it
   test('should go on waiting through a minute without a line', async () => {
-    heldClock.hold();
-    const {told, body} = await isWaiting();
-    await heldClock.moves(60 * millisecondsInSecond);
+    const {told, body, passes} = await isWaiting();
+    await passes(60 * millisecondsInSecond);
 
     body.sends({done: 'accepted'});
 
@@ -146,11 +142,10 @@ describe('challenging a friend on Lichess', () => {
   });
 
   test('should go on waiting while Lichess sends empty lines', async () => {
-    heldClock.hold();
-    const {told, body} = await isWaiting();
-    await heldClock.moves(15 * millisecondsInSecond);
+    const {told, body, passes} = await isWaiting();
+    await passes(15 * millisecondsInSecond);
     body.staysOpen();
-    await heldClock.moves(15 * millisecondsInSecond);
+    await passes(15 * millisecondsInSecond);
 
     body.sends({done: 'accepted'});
 
@@ -158,11 +153,10 @@ describe('challenging a friend on Lichess', () => {
   });
 
   test('should go on waiting past 75 seconds while Lichess sends an empty line every 50', async () => {
-    heldClock.hold();
-    const {told, body} = await isWaiting();
-    await heldClock.moves(50 * millisecondsInSecond);
+    const {told, body, passes} = await isWaiting();
+    await passes(50 * millisecondsInSecond);
     body.staysOpen();
-    await heldClock.moves(50 * millisecondsInSecond);
+    await passes(50 * millisecondsInSecond);
 
     body.sends({done: 'accepted'});
 
@@ -170,10 +164,9 @@ describe('challenging a friend on Lichess', () => {
   });
 
   test('should lose sight of the challenge after 75 seconds without a line', async () => {
-    heldClock.hold();
-    const {told} = await isWaiting();
+    const {told, passes} = await isWaiting();
 
-    await heldClock.moves(75 * millisecondsInSecond);
+    await passes(75 * millisecondsInSecond);
 
     expect(await told(2)).toEqual([{type: 'waiting', id: 'Xe0KZgVJ'}, {type: 'lost'}]);
   });
@@ -189,10 +182,6 @@ describe('challenging a friend on Lichess', () => {
 });
 
 describe('a challenge Lichess does not send', () => {
-  afterEach(() => {
-    vi.useRealTimers();
-  });
-
   const answeredWith = (status: number): void =>
     server.use(http.post(`${lichess}/api/challenge/:name`, () => HttpResponse.json({error: 'no'}, {status})));
 
@@ -245,28 +234,17 @@ describe('a challenge Lichess does not send', () => {
   });
 
   test('should be for a silent Lichess when it has not answered in ten seconds', async () => {
-    const asked: string[] = [];
-    server.use(http.post(`${lichess}/api/challenge/:name`, async () => {
-      asked.push('asked');
-      await delay('infinite');
-      return new HttpResponse(null);
-    }));
-    heldClock.hold();
-    const {told} = challenges();
-    await vi.waitFor(() => expect(asked).toEqual(['asked']));
+    const silence = silentLichess.at(`${lichess}/api/challenge/:name`);
 
-    await heldClock.moves(10 * millisecondsInSecond);
+    const {told} = challenges(silence.request);
 
+    expect(await silence.secondsUntilLetGo()).toBe(10);
     expect(await told(1)).toEqual([{type: 'notSent', why: 'silent'}]);
   });
 });
 
 // Lichess refuses a name nobody has with the same 400 as a friend who takes no challenges (Challenge.scala)
 describe('a refused challenge to a name that is not on the list of friends', () => {
-  afterEach(() => {
-    vi.useRealTimers();
-  });
-
   type LookedUp = {readonly name: unknown; readonly authorization: string | null};
 
   const refusedAndLookedUp = (answer: () => Response | Promise<Response>): LookedUp[] => {
@@ -281,8 +259,8 @@ describe('a refused challenge to a name that is not on the list of friends', () 
     return lookedUp;
   };
 
-  const challengesUnlisted = (friend = 'iris_mori') =>
-    challenges(requests(minuteOfRest()), {friend, isListed: false});
+  const challengesUnlisted = (request?: SteppedRequest, friend = 'iris_mori') =>
+    challenges(request, {friend, isListed: false});
 
   test('should be to nobody when Lichess has no such player', async () => {
     refusedAndLookedUp(() => HttpResponse.json({error: 'Not found'}, {status: 404}));
@@ -314,47 +292,43 @@ describe('a refused challenge to a name that is not on the list of friends', () 
     expect(await challengesUnlisted().told(1)).toEqual([{type: 'notSent', why: 'busy'}]);
   });
 
+  const refusesOnceAsked = () => {
+    const answers: (() => void)[] = [];
+    server.use(http.post(`${lichess}/api/challenge/:name`, () => new Promise<Response>(resolve => {
+      answers.push(() => resolve(HttpResponse.json({error: 'no'}, {status: 400})));
+    })));
+    return async (): Promise<void> => {
+      await vi.waitFor(() => expect(answers).toHaveLength(1));
+      answers[0]();
+    };
+  };
+
   test('should not be heard from Lichess when the player has not been looked up in ten seconds', async () => {
-    const lookedUp = refusedAndLookedUp(async () => {
-      await delay('infinite');
-      return new HttpResponse(null);
-    });
-    heldClock.hold();
-    const {told} = challengesUnlisted();
-    await vi.waitFor(() => expect(lookedUp).toHaveLength(1));
+    const refuses = refusesOnceAsked();
+    const silence = silentLichess.at(`${lichess}/api/user/:name`);
+    const {told} = challengesUnlisted(silence.request);
 
-    await heldClock.moves(10 * millisecondsInSecond);
+    await refuses();
 
+    expect(await silence.secondsUntilLetGo()).toBe(10);
     expect(await told(1)).toEqual([{type: 'notSent', why: 'silent'}]);
   });
 
   test('should give the look-up ten seconds of its own when Lichess was slow to refuse the challenge', async () => {
-    const lookedUp: unknown[] = [];
-    server.use(
-      http.post(`${lichess}/api/challenge/:name`, async () => {
-        await delay(8 * millisecondsInSecond);
-        return HttpResponse.json({error: 'no'}, {status: 400});
-      }),
-      http.get(`${lichess}/api/user/:name`, async ({params}) => {
-        lookedUp.push(params.name);
-        await delay(3 * millisecondsInSecond);
-        return HttpResponse.json({error: 'Not found'}, {status: 404});
-      })
-    );
-    heldClock.hold();
-    const {told} = challengesUnlisted();
-    await heldClock.moves(8 * millisecondsInSecond);
-    await vi.waitFor(() => expect(lookedUp).toHaveLength(1));
+    const refuses = refusesOnceAsked();
+    const silence = silentLichess.at(`${lichess}/api/user/:name`);
+    challengesUnlisted(silence.request);
+    await silence.passes(8 * millisecondsInSecond);
 
-    await heldClock.moves(3 * millisecondsInSecond);
+    await refuses();
 
-    expect(await told(1)).toEqual([{type: 'notSent', why: 'noSuchPlayer'}]);
+    expect(await silence.secondsUntilLetGo()).toBe(10);
   });
 
   test('should look the name up as it was typed, and not as the player', async () => {
     const lookedUp = refusedAndLookedUp(() => HttpResponse.json({error: 'Not found'}, {status: 404}));
 
-    await challengesUnlisted('iris/mori?').told(1);
+    await challengesUnlisted(undefined, 'iris/mori?').told(1);
 
     expect(lookedUp).toEqual([{name: 'iris/mori?', authorization: null}]);
   });
@@ -371,14 +345,14 @@ describe('a refused challenge to a name that is not on the list of friends', () 
       await delay('infinite');
       return new HttpResponse(null);
     });
-    heldClock.hold();
-    const lichessRequests = requests(minuteOfRest());
-    const {letsGo} = challenges(lichessRequests, {isListed: false});
+    const {request} = steppedLichess();
+    const {letsGo} = challenges(request, {isListed: false});
     await vi.waitFor(() => expect(lookedUp).toHaveLength(1));
     const answered: string[] = [];
 
     letsGo();
-    lichessRequests.ask(() => asyncSuccess<string, HTTPError>('after it')).onSuccess(answer => answered.push(answer));
+    request.lichessRequests.ask(() => asyncSuccess<string, HTTPError>('after it'))
+      .onSuccess(answer => answered.push(answer));
 
     await vi.waitFor(() => expect(answered).toEqual(['after it']));
   });
@@ -386,13 +360,13 @@ describe('a refused challenge to a name that is not on the list of friends', () 
   test('should tell nothing once it is let go while the player is looked up', async () => {
     const answers: ((answer: Response) => void)[] = [];
     const lookedUp = refusedAndLookedUp(() => new Promise<Response>(resolve => answers.push(resolve)));
-    const lichessRequests = requests(minuteOfRest());
-    const {heard, letsGo} = challenges(lichessRequests, {isListed: false});
+    const {request} = steppedLichess();
+    const {heard, letsGo} = challenges(request, {isListed: false});
     await vi.waitFor(() => expect(lookedUp).toHaveLength(1));
 
     letsGo();
     answers.forEach(answer => answer(HttpResponse.json({error: 'Not found'}, {status: 404})));
-    await lichessRequests.ask(() => asyncSuccess<string, HTTPError>('after it')).value;
+    await request.lichessRequests.ask(() => asyncSuccess<string, HTTPError>('after it')).value;
 
     expect(heard).toEqual([]);
   });

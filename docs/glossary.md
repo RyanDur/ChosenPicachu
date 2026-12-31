@@ -47,7 +47,7 @@ A word goes here when someone has mistaken it, or when a rename retires it. The 
 | last move | Shell | `last history step`, for the last push or pop, which a replace leaves as it was. A last move in Chess is the move last played. |
 | modifiers | Parts | `modifier keys`, for Alt, Control and Meta held with another key. A modifier in Practice is BEM's. |
 | unconfigured | Transport | `emptyEnvironment`, for the server settings with nothing set. |
-| patience | Lichess | `request timeout`, for how long a request to Lichess may wait. |
+| patience | Lichess | `wait length`, for how long a request to Lichess may wait, and `request timeout`, for the signal that gives it up. |
 | trouble | Transport | `error phrase`, for what a page says of a request that failed. |
 | sitting | Chess club | `new game id`, for the id the next new game takes, and `visit`, for the reader's arrival that gave it. |
 | set up | Chess club | `gameKind`, for the facts of a game, and `gameWords`, for what the club says of it. The page still tells the reader how a game was set up. |

@@ -1,20 +1,21 @@
 import {http, HttpResponse} from 'msw';
 import {server} from '@__test_support/server';
 import {lichessGames, GameList} from '../lichessGames';
-import {minuteOfRest, requests} from '../../requestQueue';
+import {steppedLichess, SteppedRequest} from '../../__test_support/steppedLichess';
 import {listedGames} from '../../__test_support/listedGames';
 import {silentLichess} from '../../__test_support/silentLichess';
 
 const lichess = 'https://lichess.test';
 const playing = `${lichess}/api/account/playing`;
 
-const asked = (leaving = new AbortController()) =>
-  ({lichessRequests: requests(minuteOfRest()), lichess, token: 'lio_madeUp', name: 'Ryan_D', leaving: leaving.signal});
+const asked = (leaving = new AbortController(), request = steppedLichess().request) =>
+  ({...request, token: 'lio_madeUp', name: 'Ryan_D', leaving: leaving.signal});
 
-const listed = async (): Promise<GameList | null> => lichessGames.list(asked()).orNull();
+const listed = async (request?: SteppedRequest): Promise<GameList | null> =>
+  lichessGames.list(asked(undefined, request)).orNull();
 
-const outcome = async (): Promise<string> =>
-  (await lichessGames.list(asked()).value).either(() => 'listed', why => why);
+const outcome = async (request?: SteppedRequest): Promise<string> =>
+  (await lichessGames.list(asked(undefined, request)).value).either(() => 'listed', why => why);
 
 describe('the games a player has on Lichess', () => {
   test('should list a game still going against the computer, as it stands', async () => {
@@ -251,9 +252,9 @@ describe('the games a player has on Lichess', () => {
   test('should be given up on after ten seconds without an answer', async () => {
     const silence = silentLichess.at(playing);
 
-    const why = outcome();
+    const why = outcome(silence.request);
 
-    expect(await silence.secondsUntil(why)).toBe(10);
+    expect(await silence.secondsUntilLetGo()).toBe(10);
     expect(await why).toBe('silent');
   });
 
@@ -266,20 +267,19 @@ describe('the games a player has on Lichess', () => {
     test('should list the games still going after ten seconds', async () => {
       const silence = finishedSilence();
 
-      const list = listed();
+      const list = listed(silence.request);
 
-      expect(await silence.secondsUntil(list)).toBe(10);
+      expect(await silence.secondsUntilLetGo()).toBe(10);
       expect(await list).toMatchObject({going: [{id: 'Qw8FX7qv'}], type: 'onlyGoing', why: 'silent'});
     });
 
     test('should not hold up a move once the player leaves', async () => {
       const silence = finishedSilence();
       const leaving = new AbortController();
-      const {lichessRequests, ...rest} = asked(leaving);
 
-      lichessGames.list({lichessRequests, ...rest});
+      lichessGames.list(asked(leaving, silence.request));
 
-      expect(await silence.moveAfterLeaving(lichessRequests, leaving)).toBe('played');
+      expect(await silence.moveAfterLeaving(leaving)).toBe('played');
     });
   });
 });

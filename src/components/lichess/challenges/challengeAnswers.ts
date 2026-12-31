@@ -2,7 +2,7 @@ import {asyncFailure, maybe, Result} from '@ryandur/sand';
 import {http, HTTPError} from '@transport';
 import {tokenHeader} from '../tokenHeader';
 import {ChallengeRequest} from '../playerRequest';
-import {requestTimeouts} from '../requestQueue';
+import {waitLengths} from '../requestQueue';
 
 export type AnswerFailure = 'signedOut' | 'signInEnded' | 'busy' | 'silent' | 'gone';
 
@@ -17,12 +17,12 @@ const reasons: Partial<Record<HTTPError, AnswerFailure>> = {
 };
 
 const answers = (
-  {lichessRequests, lichess, token, id}: ChallengeRequest, answer: string, fields: Record<string, string> = {}
+  {lichessRequests, timeouts, lichess, token, id}: ChallengeRequest, answer: string, fields: Record<string, string> = {}
 ): Result.Async<void, AnswerFailure> =>
   lichessRequests.ask(() => http.postForm<unknown>(
     `${lichess}/api/challenge/${id}/${answer}`,
     fields,
-    {headers: tokenHeader.with(token), signal: requestTimeouts.after(requestTimeouts.stayingMilliseconds)}
+    {headers: tokenHeader.with(token), signal: timeouts.signalAfter(waitLengths.answerMilliseconds)}
   ))
     .map((): void => undefined)
     .or(error => asyncFailure(maybe(reasons[error]).orElse('silent')));

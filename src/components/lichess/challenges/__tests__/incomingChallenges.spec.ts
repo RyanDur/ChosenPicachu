@@ -1,10 +1,9 @@
 import {http, HttpResponse} from 'msw';
 import {millisecondsInSecond} from 'date-fns/constants';
-import {heldClock} from '@__test_support/heldClock';
 import {server} from '@__test_support/server';
 import {sentChallenges} from '../../__test_support';
 import {ChallengeListNews, incomingChallenges} from '../incomingChallenges';
-import {minuteOfRest} from '../../requestQueue';
+import {steppedLichess} from '../../__test_support/steppedLichess';
 
 const lichess = 'https://lichess.test';
 
@@ -12,13 +11,14 @@ const listens = (otherwise: () => void = () => undefined) => {
   const streams = sentChallenges.streamsAt(lichess);
   otherwise();
   const news: ChallengeListNews[] = [];
-  const asked = {lichess, token: 'lio_madeUp', player: 'Ryan_D', rest: minuteOfRest()};
+  const {request, passes} = steppedLichess();
+  const asked = {...request, token: 'lio_madeUp', player: 'Ryan_D'};
   onTestFinished(incomingChallenges.listen(asked, told => void news.push(told)));
   const told = (count: number): Promise<ChallengeListNews> => vi.waitFor(() => {
     expect(news).toHaveLength(count);
     return news[count - 1];
   });
-  return {streams, news, told};
+  return {streams, news, told, passes};
 };
 
 const namesIn = (news: ChallengeListNews): unknown =>
@@ -28,14 +28,6 @@ const arrivedIn = (news: ChallengeListNews): unknown =>
   news.type === 'challengesListed' ? news.arrived?.challenger : news;
 
 describe('hearing the challenges sent to the player', () => {
-  beforeEach(() => {
-    heldClock.hold();
-  });
-
-  afterEach(() => {
-    vi.useRealTimers();
-  });
-
   test('should tell who challenges the player, the color left to the player, and the clock', async () => {
     const {streams, told} = listens();
 
@@ -150,7 +142,7 @@ describe('hearing the challenges sent to the player', () => {
     const heard = await twoWaiting();
     heard.stream.closes();
     expect(await heard.told(4)).toEqual({type: 'fellBehind', why: 'silent'});
-    await vi.advanceTimersByTimeAsync(millisecondsInSecond);
+    await heard.passes(millisecondsInSecond);
     return {...heard, again: await heard.streams.opens(2)};
   };
 

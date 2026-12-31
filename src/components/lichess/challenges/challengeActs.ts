@@ -1,8 +1,9 @@
 import {Result} from '@ryandur/sand';
 import type {Clock} from '@components/chess/clock';
 import type {LichessBrowser} from '../lichessBrowser';
+import type {LichessTime} from '../lichessTime';
 import type {PlayerAccess} from '../playerAccess';
-import type {PlayerRequest} from '../playerRequest';
+import type {LichessRequest} from '../playerRequest';
 import type {Rest} from '../requestQueue';
 import {ColorChoice, sideToPlay} from '../sideToPlay';
 import {challenge, ChallengeNews} from './challenge';
@@ -27,26 +28,29 @@ export type ChallengeActs = {
   readonly challengesFriend: (terms: ChallengeTerms, tell: (news: ChallengeNews) => void) => () => void;
 };
 
-type ChallengeNeeds = Omit<PlayerRequest, 'token'> & {
+type ChallengeNeeds = LichessRequest & {
   readonly access: Pick<PlayerAccess, 'sends' | 'follows' | 'whileSignedIn'>;
   readonly crypto: LichessBrowser['crypto'];
   readonly rest: Rest;
+  readonly after: LichessTime['after'];
 };
 
-export const challengeActs = ({access, crypto, rest, lichess, lichessRequests}: ChallengeNeeds): ChallengeActs => ({
+export const challengeActs = ({access, crypto, rest, after, ...request}: ChallengeNeeds): ChallengeActs => ({
   hearsChallenges: tell => access.follows<ChallengeListNews>({
     turnOf: ({name}) => `chess-challenges:${name.toLowerCase()}`,
     inTab: tab => tell({type: 'heardIn', tab}),
-    listens: ({token, name}, hears) => incomingChallenges.listen({lichess, token, player: name, rest}, hears),
+    listens: ({token, name}, hears) => incomingChallenges.listen({
+      lichess: request.lichess, token, player: name, rest, timeouts: request.timeouts, after
+    }, hears),
     isLast: ({type}) => type === 'signInEnded',
     tell
   }),
   acceptsChallenge: id => access.sends<void, AnswerFailure>(({token}) =>
-    challengeAnswers.accept({id, lichess, lichessRequests, token})),
+    challengeAnswers.accept({id, ...request, token})),
   declinesChallenge: (id, reason) => access.sends<void, AnswerFailure>(({token}) =>
-    challengeAnswers.decline({id, reason, lichess, lichessRequests, token})),
+    challengeAnswers.decline({id, reason, ...request, token})),
   challengesFriend: ({color, ...terms}, tell) => access.whileSignedIn(({token}, refused) =>
-    challenge.send({...terms, side: sideToPlay.from(color, crypto), lichess, lichessRequests, token}, news => {
+    challenge.send({...terms, side: sideToPlay.from(color, crypto), ...request, after, token}, news => {
       if (news.type === 'notSent' && news.why === 'signInEnded') refused();
       tell(news);
     })
