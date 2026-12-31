@@ -160,12 +160,16 @@ describe('search', () => {
       expect(search.bar.query()).toHaveFocus();
     });
 
-    test('a search emptied and sent with Enter shows every piece again from the first page', async () => {
+    const emptiedOnSecondPage = async () => {
       standInMuseums.aic.answersEveryPage(museumResponses.aic.allArt);
       standInMuseums.aic.answersAllArt(twoPagesFound, {limit: limits.record, page: 2, search: 'roses'});
       render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&gallery-search=roses&gallery-page=2`}/>);
       await waitFor(() => expect(galleryNav.pagination()).toHaveTextContent('Page 2 of 2'));
       await search.bar.rubOut();
+    };
+
+    test('a search emptied and sent with Enter shows every piece again from the first page', async () => {
+      await emptiedOnSecondPage();
 
       await search.bar.sendWithEnter();
 
@@ -174,11 +178,7 @@ describe('search', () => {
     });
 
     test('a search emptied and sent with its button shows every piece again from the first page', async () => {
-      standInMuseums.aic.answersEveryPage(museumResponses.aic.allArt);
-      standInMuseums.aic.answersAllArt(twoPagesFound, {limit: limits.record, page: 2, search: 'roses'});
-      render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&gallery-search=roses&gallery-page=2`}/>);
-      await waitFor(() => expect(galleryNav.pagination()).toHaveTextContent('Page 2 of 2'));
-      await search.bar.rubOut();
+      await emptiedOnSecondPage();
 
       await search.bar.submit();
 
