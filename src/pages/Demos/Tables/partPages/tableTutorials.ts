@@ -18,7 +18,7 @@ type TableTutorials = {
   retired: ReadonlyMap<string, readonly Tutorial[]>;
 };
 
-const {all, entryOf} = partPages.of(Tabs.tables, tableTutorialListings);
+const pages = partPages.of(Tabs.tables, tableTutorialListings);
 
 const stories: Record<StoryTutorial, string> = {
   row: 'sort-row-story',
@@ -54,17 +54,17 @@ const heirOf = (slug: string, hash: string, opened: readonly string[]): Maybe<Tu
 const addressOf = (slug: string): string => `${demoTab.address(Tabs.tables)}${slug}/`;
 
 const slugAt = (pathname: string): Maybe<string> =>
-  maybe([...all, ...retired.keys()].find(slug => pathname === addressOf(slug)));
+  maybe([...pages.all, ...retired.keys()].find(slug => pathname === addressOf(slug)));
 
 const called = (name: string, hash: string, opened: readonly string[]): Maybe<Tutorial> =>
-  maybe(all.find(tutorial => tutorial === name)).or(() => heirOf(name, hash, opened));
+  maybe(pages.all.find(tutorial => tutorial === name)).or(() => heirOf(name, hash, opened));
 
 const movedTo = (pathname: string, hash: string): Maybe<Tutorial> =>
   slugAt(pathname).mBind(slug => called(slug, hash, []));
 
 export const tableTutorials: TableTutorials = {
-  all,
-  entryOf,
+  all: pages.all,
+  entryOf: pages.entryOf,
   storyIdOf,
   fragmentKept,
   // the server never sees a fragment, so the page a path shows is chosen without one,
