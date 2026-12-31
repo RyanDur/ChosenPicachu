@@ -14,6 +14,7 @@ import {playersTime} from '../Chess/__test_support/playersTime';
 import {signIn} from '../Chess/seat/__test_support/signIn';
 import {unopenedGameNote} from '../Chess/boards/KeptBoards/__test_support/unopenedGameNote';
 import {KeptGame, keptGames} from '../Chess/keptGames';
+import {ownBoards} from '../Chess/boards/KeptBoards/__test_support/ownBoards';
 
 const {millisecondsInSecond, secondsInHour} = timeLengths;
 
@@ -230,7 +231,7 @@ describe('a player’s games on Lichess', () => {
     opensDashboard(browserHolding(kept));
 
     expect(await chessDashboard.diagrams('Your boards')).toEqual(['A board set up for a new game']);
-    expect(await chessDashboard.says('Asking Lichess for your games.')).toBeVisible();
+    expect(await ownBoards.announces('Asking Lichess for your games.')).toBeVisible();
   });
 
   test('should offer no Remove while Lichess is asked whether it lists the game', async () => {
@@ -394,7 +395,7 @@ describe('a player’s games on Lichess', () => {
     lets.answer();
 
     await asksForRefusedGame();
-    expect(await chessDashboard.says(
+    expect(await ownBoards.says(
       'None yet. Start a game while you are signed in, and it is listed here.')).toBeVisible();
   });
 
@@ -410,7 +411,7 @@ describe('a player’s games on Lichess', () => {
     lets.answer();
 
     await asksForRefusedGame();
-    expect(await chessDashboard.says('Lichess did not answer, so some of your games may be missing here. ' +
+    expect(await ownBoards.announces('Lichess did not answer, so some of your games may be missing here. ' +
       'Reload the page in a minute to ask again.')).toBeVisible();
   });
 
@@ -425,7 +426,7 @@ describe('a player’s games on Lichess', () => {
     signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_madeUp');
 
     await waitFor(() => expect(sent).toHaveLength(2));
-    expect(await chessDashboard.says('Asking Lichess for your games.')).toBeVisible();
+    expect(await ownBoards.announces('Asking Lichess for your games.')).toBeVisible();
   });
 
   test('should be asked for, and said to be, when the same player signs out and back in', async () => {
@@ -436,7 +437,7 @@ describe('a player’s games on Lichess', () => {
 
     await signsOutAndBackInBeforeLichessAnswers(browser);
 
-    expect(await chessDashboard.says('Asking Lichess for your games.')).toBeVisible();
+    expect(await ownBoards.announces('Asking Lichess for your games.')).toBeVisible();
     expect(chessDashboard.removeOf(await firstCard())).toBeNull();
   });
 
@@ -446,12 +447,12 @@ describe('a player’s games on Lichess', () => {
       'Reload the page in a minute to ask again.';
     listedGames.areRefusedAt(lichess, 500);
     opensDashboard(browser);
-    await chessDashboard.says(notAnswered);
+    await ownBoards.announces(notAnswered);
 
     await signsOutAndBackInBeforeLichessAnswers(browser);
 
-    expect(await chessDashboard.says('Asking Lichess for your games.')).toBeVisible();
-    expect(chessDashboard.saysIfAny(notAnswered)).toBeNull();
+    expect(await ownBoards.announces('Asking Lichess for your games.')).toBeVisible();
+    expect(await ownBoards.saysIfAny(notAnswered)).toBeNull();
   });
 
   test('should be taken off the page when another player signs in', async () => {
@@ -463,7 +464,7 @@ describe('a player’s games on Lichess', () => {
 
     signIn.keptByAnotherTab({browser}, 'Grace', 'lio_another');
 
-    expect(await chessDashboard.says('Asking Lichess for your games.')).toBeVisible();
+    expect(await ownBoards.announces('Asking Lichess for your games.')).toBeVisible();
     expect(chessDashboard.hasNoBoards()).toBe(true);
   });
 
@@ -653,7 +654,7 @@ describe('what Your boards says', () => {
   test('should say where a player’s games are kept', async () => {
     opensDashboard();
 
-    expect(await chessDashboard.says('Games you play while signed in, shown only while you are signed in. ' +
+    expect(await ownBoards.says('Games you play while signed in, shown only while you are signed in. ' +
       'This browser keeps games for two players. Lichess keeps your online games, ' +
       'and your newest are listed here.')).toBeVisible();
   });
@@ -663,7 +664,7 @@ describe('what Your boards says', () => {
 
     opensDashboard(browserHolding(local));
 
-    expect(await chessDashboard.says('Lichess is busy, so some of your games may be missing here. ' +
+    expect(await ownBoards.announces('Lichess is busy, so some of your games may be missing here. ' +
       'Reload the page in a minute to ask again.')).toBeVisible();
     expect(await chessDashboard.diagrams('Your boards')).toEqual(['The board after 3 moves']);
   });
@@ -673,9 +674,9 @@ describe('what Your boards says', () => {
 
     opensDashboard();
 
-    expect(await chessDashboard.says('Lichess did not answer, so some of your games may be missing here. ' +
+    expect(await ownBoards.announces('Lichess did not answer, so some of your games may be missing here. ' +
       'Reload the page in a minute to ask again.')).toBeVisible();
-    expect(chessDashboard.saysIfAny(/^None yet\. Start a game/)).toBeNull();
+    expect(await ownBoards.saysIfAny(/^None yet\. Start a game/)).toBeNull();
   });
 
   test('should show the games still going, and say some may be missing, when the finished ones are refused', async () => {
@@ -684,7 +685,7 @@ describe('what Your boards says', () => {
 
     opensDashboard();
 
-    expect(await chessDashboard.says('Lichess is busy, so some of your games may be missing here. ' +
+    expect(await ownBoards.announces('Lichess is busy, so some of your games may be missing here. ' +
       'Reload the page in a minute to ask again.')).toBeVisible();
     expect(await chessDashboard.diagrams('Your boards')).toEqual(['The board after 1 move']);
   });
@@ -694,8 +695,8 @@ describe('what Your boards says', () => {
 
     opensDashboard();
 
-    expect(await chessDashboard.says(hiddenSaid)).toBeVisible();
-    expect(chessDashboard.saysIfAny(/^None yet\. Start a game/)).toBeNull();
+    expect(await ownBoards.announces(hiddenSaid)).toBeVisible();
+    expect(await ownBoards.saysIfAny(/^None yet\. Start a game/)).toBeNull();
   });
 
   test('should not say a game is missing when this browser keeps the one Lichess hides', async () => {
@@ -707,7 +708,7 @@ describe('what Your boards says', () => {
 
     await chessDashboard.diagramSaid('The board after 1 move');
     expect(await chessDashboard.diagrams('Your boards')).toHaveLength(2);
-    expect(chessDashboard.saysIfAny(hiddenSaid)).toBeNull();
+    expect(await ownBoards.saysIfAny(hiddenSaid)).toBeNull();
   });
 
   test('should say only that Lichess is busy when it hides a board and refuses the finished games', async () => {
@@ -716,9 +717,9 @@ describe('what Your boards says', () => {
 
     opensDashboard();
 
-    expect(await chessDashboard.says('Lichess is busy, so some of your games may be missing here. ' +
+    expect(await ownBoards.announces('Lichess is busy, so some of your games may be missing here. ' +
       'Reload the page in a minute to ask again.')).toBeVisible();
-    expect(chessDashboard.saysIfAny(hiddenSaid)).toBeNull();
+    expect(await ownBoards.saysIfAny(hiddenSaid)).toBeNull();
   });
 
   test('should leave Remove on a kept game that is not going when the finished ones are refused', async () => {
@@ -727,7 +728,7 @@ describe('what Your boards says', () => {
 
     opensDashboard(browserHolding(kept));
 
-    await chessDashboard.says('Lichess is busy, so some of your games may be missing here. ' +
+    await ownBoards.announces('Lichess is busy, so some of your games may be missing here. ' +
       'Reload the page in a minute to ask again.');
     expect(chessDashboard.removeOf(await firstCard())).toBeVisible();
   });
@@ -738,9 +739,9 @@ describe('what Your boards says', () => {
 
     opensDashboard();
 
-    expect(await chessDashboard.says('Lichess did not answer, so some of your games may be missing here. ' +
+    expect(await ownBoards.announces('Lichess did not answer, so some of your games may be missing here. ' +
       'Reload the page in a minute to ask again.')).toBeVisible();
-    expect(chessDashboard.saysIfAny(/^None yet\. Start a game/)).toBeNull();
+    expect(await ownBoards.saysIfAny(/^None yet\. Start a game/)).toBeNull();
   });
 });
 
