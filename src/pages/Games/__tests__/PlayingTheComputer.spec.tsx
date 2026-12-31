@@ -9,6 +9,7 @@ import {chessBoard} from '../Chess/ChessGame/ChessBoard/__test_support/chessBoar
 import {moveList} from '../Chess/ChessGame/MovesCard/MoveList/__test_support/moveList';
 import {promotionChoice} from '../Chess/ChessGame/PromotionChoice/__test_support/promotionChoice';
 import {KeptGame, keptGames} from '../Chess/keptGames';
+import {playersTime} from '../Chess/__test_support/playersTime';
 import {signIn} from '../Chess/seat/__test_support/signIn';
 import {unopenedGameNote} from '../Chess/boards/KeptBoards/__test_support/unopenedGameNote';
 
@@ -41,13 +42,14 @@ const keptMovesIn = (browser: FreshBrowser) =>
   keptGames.readFrom(browser.tab()).map(({games}) => games[0].moves).orNull();
 
 const opensBoard = async (moves = '', browser = browserOfPlayer()) => {
+  const {time, passes} = playersTime.stepped();
   const streams = lichessGame.streamsAt(lichess);
   const sending = lichessGame.movesAt(lichess);
-  signIn.gamesAt(`${Paths.games}?games-board=Xe0KZgVJ#chess-game`, signIn.asItIs, browser);
+  signIn.gamesAt(`${Paths.games}?games-board=Xe0KZgVJ#chess-game`, signIn.asItIs, browser, time);
   const stream = await streams.live();
   stream.sends(lichessGame.full(moves));
   await waitFor(async () => expect(await chessGame.heard()).toBe('Your move.'));
-  return {sending, stream, browser};
+  return {sending, stream, browser, passes};
 };
 
 const shows = (name: string): Promise<void> =>
@@ -361,26 +363,28 @@ describe('a move Lichess does not take', () => {
   });
 
   test('should stay where it is, with nothing said, when the board has already shown it played', async () => {
-    const {sending, stream} = await opensBoard();
+    const {sending, stream, passes} = await opensBoard();
     await chessGame.whitePlays();
     stream.sends(lichessGame.state('e2e4 g8f6'));
     await shows('f6, black knight');
 
     await sending.goesSilent();
+    await passes(1);
+    expect(chessGame.saidIfAny(notAnswered)).toBeNull();
     await chessBoard.pressInTurn('d2', 'd4');
 
     await waitFor(() => expect(sending.sent).toEqual(['e2e4', 'd2d4']));
     expect(await chessBoard.nameOf('e4')).toBe('e4, white pawn');
-    expect(chessGame.saidIfAny(notAnswered)).toBeNull();
   });
 });
 
 describe('what this browser keeps of a move against the computer', () => {
   test('should not be the move until Lichess has it', async () => {
-    const {sending, browser} = await opensBoard();
+    const {sending, browser, passes} = await opensBoard();
 
     await chessGame.whitePlays();
     await sending.takes();
+    await passes(1);
 
     expect(keptMovesIn(browser)).toEqual([]);
   });

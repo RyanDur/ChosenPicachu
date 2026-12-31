@@ -16,6 +16,7 @@ import {chessGame} from '../../../ChessGame/__test_support/chessGame';
 import {gameMenu} from '../../../gameMenu/GameMenu/__test_support/gameMenu';
 import {chessDashboard} from '../../../ChessClub/ChessDashboard/__test_support/chessDashboard';
 import {friends} from '../__test_support/friends';
+import {playersTime} from '../../../__test_support/playersTime';
 import {signIn} from '../../../seat/__test_support/signIn';
 import {playerSeat} from '../../../seat/PlayerSeat/__test_support/playerSeat';
 
@@ -29,8 +30,8 @@ const browserOf = (permissions: readonly string[]): FreshBrowser => {
   return browser;
 };
 
-const opensAs = (permissions: readonly string[], at = friends.address) =>
-  signIn.gamesAt(at, signIn.asItIs, browserOf(permissions));
+const opensAs = (permissions: readonly string[], at = friends.address, time?: PageTime) =>
+  signIn.gamesAt(at, signIn.asItIs, browserOf(permissions), time);
 
 describe('the players someone follows on Lichess', () => {
   beforeEach(() => {
@@ -801,9 +802,11 @@ describe('asking Lichess for leave to read who a player follows', () => {
   };
 
   test('should wait for the player to press', async () => {
-    const {leftFor} = opensAs(gamesPermission);
+    const {time, passes} = playersTime.stepped();
+    const {leftFor} = opensAs(gamesPermission, friends.address, time);
 
     expect(await friends.approval()).toBeVisible();
+    await passes(1);
     expect(leftFor()).toEqual([]);
     expect(friends.listIfAny()).toBeNull();
   });
