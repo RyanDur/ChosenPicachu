@@ -164,7 +164,7 @@ describe('the three items', () => {
   it('should leave the lifted item faded once the picture is taken', () => {
     const {sent} = after(threeItems.started({on: 'A'}), threeItems.pictureTaken);
 
-    expect(sentEvents.itemPictured(sent).orNull()).toBe('A');
+    expect(sentEvents.isItemPictured(sent, 'A')).toBe(true);
   });
 
   it('should fade nothing when the picture comes after the drop', () => {
@@ -172,13 +172,13 @@ describe('the three items', () => {
       threeItems.started({on: 'A'}), threeItems.draggedOver('C'), threeItems.dropped({on: 'C', carried: some('A')}), threeItems.ended,
       threeItems.pictureTaken);
 
-    expect(sentEvents.itemPictured(sent).orNull()).toBeNull();
+    expect(['A', 'B', 'C'].filter(letter => sentEvents.isItemPictured(sent, letter))).toEqual([]);
   });
 
   it('should fade nothing on a new lift until its picture is taken, even after a drag that never ended', () => {
     const {sent} = after(threeItems.started({on: 'A'}), threeItems.pictureTaken, threeItems.started({on: 'B'}));
 
-    expect(sentEvents.itemPictured(sent).orNull()).toBeNull();
+    expect(['A', 'B', 'C'].filter(letter => sentEvents.isItemPictured(sent, letter))).toEqual([]);
   });
 
   it('slide the crossed neighbor from the place the item left, when the list slides', () => {
