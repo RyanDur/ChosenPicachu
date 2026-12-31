@@ -1,6 +1,7 @@
 import {render, waitFor} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
 import {standInTradeHistory} from '@__test_support/standInTradeHistory';
+import {stoppedTime} from '@page/pageTime/stoppedTime';
 import {demosAt} from '@pages/Demos/__test_support';
 import {tradeHistoryRows} from '@components/market/__test_support';
 import {aggregations} from '@pages/Demos/Tables/__test_support';
@@ -15,9 +16,9 @@ const readLine = 'Read at the grab:';
 const vanillaMeasuredLine = 'Measured at the grab:';
 const reportLine = 'The move report, which a screen reader announces:';
 
-const opensVanillaColumnPart = async (): Promise<void> => {
-  render(<TestApp at={demosAt('tables/column', '?demos-world=vanilla')}/>);
-  await aggregations.framedBy(movedColumns);
+const opensVanillaPart = async (part: 'column' | 'menu' | 'row', exhibit: string): Promise<void> => {
+  render(<TestApp at={demosAt(`tables/${part}`, '?demos-world=vanilla')} time={stoppedTime}/>);
+  await aggregations.framedBy(exhibit);
 };
 
 const opensColumnPart = async (): Promise<void> => {
@@ -39,13 +40,13 @@ describe('what the table tells under it on the part Move a column', () => {
   });
 
   test('in the vanilla world, holds the columns in their first order before the frame tells', async () => {
-    await opensVanillaColumnPart();
+    await opensVanillaPart('column', movedColumns);
 
     expect(aggregations.told(movedColumns, arrangementLine)).toBe('lookback, trades, buys, sells, volume, vwap, change');
   });
 
   test('in the vanilla world, tells what was measured at a grab on the table that stands in for the frame', async () => {
-    await opensVanillaColumnPart();
+    await opensVanillaPart('column', movedColumns);
 
     await aggregations.mouseButtonOn('trades').press();
 
@@ -53,7 +54,7 @@ describe('what the table tells under it on the part Move a column', () => {
   });
 
   test('in the vanilla world, tells the report of a move on the table that stands in for the frame', async () => {
-    await opensVanillaColumnPart();
+    await opensVanillaPart('column', movedColumns);
 
     await aggregations.moveColumnByKey('trades', '{ArrowRight}');
 
@@ -118,8 +119,8 @@ describe('what the table tells under it on the part Move a column', () => {
 
 const handedLine = 'The order the read hands the table:';
 
-const opensOrderedPart = async (world = 'react'): Promise<void> => {
-  render(<TestApp at={demosAt('tables/menu', `?demos-world=${world}`)}/>);
+const opensOrderedPart = async (): Promise<void> => {
+  render(<TestApp at={demosAt('tables/menu', '?demos-world=react')}/>);
   await aggregations.framedBy(orderedRows);
 };
 
@@ -166,15 +167,16 @@ describe('what the table tells under it on the part Order the rows by a measure'
   });
 
   test('in the vanilla world, holds the trader’s rows before the frame tells', async () => {
-    await opensOrderedPart('vanilla');
+    await opensVanillaPart('menu', orderedRows);
 
-    expect(aggregations.told(orderedRows, arrangementLine)).toMatch(/\. Rows: .+\. Ordered by: no measure\.$/);
+    expect(aggregations.told(orderedRows, arrangementLine))
+      .toMatch(/\. Rows: this minute, last 5 minutes, last 15 minutes, this hour, session\. Ordered by: no measure\.$/);
   });
 });
 
 describe('what the table tells under it on the part Move a row', () => {
-  const opensRowPart = async (world: 'react' | 'vanilla' = 'react'): Promise<void> => {
-    render(<TestApp at={demosAt('tables/row', `?demos-world=${world}`)}/>);
+  const opensRowPart = async (): Promise<void> => {
+    render(<TestApp at={demosAt('tables/row', '?demos-world=react')}/>);
     await aggregations.framedBy(movedRows);
   };
 
@@ -228,7 +230,7 @@ describe('what the table tells under it on the part Move a row', () => {
   });
 
   test('in the vanilla world, reports where a row moved on the table that stands in for the frame', async () => {
-    await opensRowPart('vanilla');
+    await opensVanillaPart('row', movedRows);
 
     await aggregations.moveRowByKey(5, '{ArrowUp}{ArrowUp}{ArrowUp}{ArrowUp}');
 
