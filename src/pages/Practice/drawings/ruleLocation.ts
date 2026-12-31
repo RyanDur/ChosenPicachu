@@ -1,4 +1,3 @@
-// vite.config.cjs reads this, and Vite says it will come to load its config through Node, which wants a file's ending
 import {type Box, type Drawing, drawing, type Point} from './drawing.ts';
 
 const boxLook = {outline: 'hollow drawn drawn-line', sheet: 'sheet-box hollow drawn'} as const;

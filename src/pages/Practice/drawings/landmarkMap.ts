@@ -1,5 +1,4 @@
 import {has} from '@ryandur/sand';
-// vite.config.cjs reads this, and Vite says it will come to load its config through Node, which wants a file's ending
 import {type Box, type Drawing, drawing} from './drawing.ts';
 
 const boxLook = {
