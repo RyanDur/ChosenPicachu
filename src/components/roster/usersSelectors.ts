@@ -18,7 +18,7 @@ const sortKeyOf = (users: readonly User[], today: CalendarDay) => {
 };
 
 type UsersSelectors = {
-  users: (today: CalendarDay) => (state: UsersState) => readonly User[];
+  arranged: (today: CalendarDay) => (state: UsersState) => readonly User[];
   columns: (state: UsersState) => readonly TableColumn<ColumnLabel>[];
   withId: (id?: string) => (state: UsersState) => Maybe<User>;
   friendsReportOf: (userId: string) => (state: UsersState) => Maybe<FriendChange>;
@@ -28,7 +28,7 @@ type UsersSelectors = {
 };
 
 export const usersSelectors: UsersSelectors = {
-  users: today => ({users, arrangement}) =>
+  arranged: today => ({users, arrangement}) =>
     inOrder(users, arrangements.standingOf(arrangement, sortKeyOf(users, today))),
   columns: ({arrangement}) => arrangement.columns.map(name => ({
     name,

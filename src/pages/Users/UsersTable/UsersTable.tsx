@@ -13,7 +13,7 @@ import {arrangements, tableReports, tableReads} from '@components/DragSortableTa
 export const UsersTable: FC = () => {
   const dispatch = useUsersDispatch();
   const today = usePageTime().today();
-  const users = useUsersSelector(usersSelectors.users(today));
+  const users = useUsersSelector(usersSelectors.arranged(today));
   const columns = useUsersSelector(usersSelectors.columns);
 
   const sortable = useArrangedTable(columns, userColumns.seated(users, today));

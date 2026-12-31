@@ -21,7 +21,7 @@ export type UsersState = {
 const ids = (users: readonly User[]): readonly string[] => users.map(({id}) => id);
 
 const roster = reducers.fromSome<readonly User[], UsersAction>({
-  usersArrived: (_, {users}): readonly User[] => users
+  rosterArrived: (_, {users}): readonly User[] => users
 });
 
 const reporting = reducers.fromSome<FriendsReports, UsersAction>({
@@ -31,24 +31,24 @@ const reporting = reducers.fromSome<FriendsReports, UsersAction>({
 });
 
 const confirming = reducers.fromSome<number, UsersAction>({
-  userAddConfirmed: (count): number => count + 1
+  addConfirmed: (count): number => count + 1
 });
 
 const awaitingAdd = reducers.fromSome<boolean, UsersAction>({
-  userAddSent: (): boolean => true,
-  userAddConfirmed: (): boolean => false,
-  userAddRefused: (): boolean => false
+  addSent: (): boolean => true,
+  addConfirmed: (): boolean => false,
+  addRefused: (): boolean => false
 });
 
 const requesting = reducers.fromSome<RosterRequest, UsersAction>({
   opened: (): RosterRequest => 'waiting',
-  usersArrived: (): RosterRequest => 'arrived',
+  rosterArrived: (): RosterRequest => 'arrived',
   rosterRefused: (): RosterRequest => 'refused',
   serverNotReached: (): RosterRequest => 'unreachable'
 });
 
 const seating = (arrangement: Arrangement, action: UsersAction): Arrangement =>
-  arrangements.reducer(arrangement, action.type === 'usersArrived' ? arrangements.arrived({keys: ids(action.users)}) : action);
+  arrangements.reducer(arrangement, action.type === 'rosterArrived' ? arrangements.arrived({keys: ids(action.users)}) : action);
 
 export const usersSlice: Slice<UsersState, UsersAction> = {
   initial: {

@@ -6,14 +6,14 @@ export type UsersAction =
   | ArrangementAction
   | {readonly type: 'opened'}
   | {readonly type: 'serverNotReached'}
-  | {readonly type: 'usersArrived'; readonly users: readonly User[]}
+  | {readonly type: 'rosterArrived'; readonly users: readonly User[]}
   | {readonly type: 'rosterRefused'}
-  | {readonly type: 'userAdded'; readonly user: NewUser}
-  | {readonly type: 'userAddSent'}
-  | {readonly type: 'userAddConfirmed'}
-  | {readonly type: 'userAddRefused'}
-  | {readonly type: 'userUpdated'; readonly edit: UserEdit}
-  | {readonly type: 'userRemoved'; readonly user: User}
+  | {readonly type: 'added'; readonly user: NewUser}
+  | {readonly type: 'addSent'}
+  | {readonly type: 'addConfirmed'}
+  | {readonly type: 'addRefused'}
+  | {readonly type: 'updated'; readonly edit: UserEdit}
+  | {readonly type: 'removed'; readonly user: User}
   | {readonly type: 'changeSaved'}
   | {readonly type: 'friendAdded'; readonly userId: string; readonly friendId: string}
   | {readonly type: 'friendRemoved'; readonly userId: string; readonly friendId: string};
@@ -23,14 +23,14 @@ const action = actions.creatorsOf<UsersAction>();
 export const usersActions = {
   opened: action('opened'),
   serverNotReached: action('serverNotReached'),
-  usersArrived: action('usersArrived'),
+  rosterArrived: action('rosterArrived'),
   rosterRefused: action('rosterRefused'),
-  userAdded: action('userAdded'),
-  userAddSent: action('userAddSent'),
-  userAddConfirmed: action('userAddConfirmed'),
-  userAddRefused: action('userAddRefused'),
-  userUpdated: ({friends: _friends, ...edit}: User) => action('userUpdated')({edit}),
-  userRemoved: action('userRemoved'),
+  added: action('added'),
+  addSent: action('addSent'),
+  addConfirmed: action('addConfirmed'),
+  addRefused: action('addRefused'),
+  updated: ({friends: _friends, ...edit}: User) => action('updated')({edit}),
+  removed: action('removed'),
   changeSaved: action('changeSaved'),
   friendAdded: action('friendAdded'),
   friendRemoved: action('friendRemoved')
