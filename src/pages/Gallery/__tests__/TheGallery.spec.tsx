@@ -23,7 +23,7 @@ const secondPiece = museumResponses.aic.allArt.data[1];
 
 const aicArtPieceResponse = museumResponses.aic.pieceAnswer(firstPiece);
 
-const readerPauseWaitMilliseconds = 2000;
+const longerThanAnyTypingPauseMilliseconds = 2000;
 
 type LoadingSigns = {whileAsked: number; onceHung: number; onceOtherMuseumAnswers: number};
 
@@ -595,7 +595,7 @@ describe('The gallery.', () => {
     await artGalleryPage.opensSettings();
 
     await artGalleryPage.typePageInSettings('2');
-    await passes(readerPauseWaitMilliseconds);
+    await passes(longerThanAnyTypingPauseMilliseconds);
 
     expect(appAddress.search()).not.toHaveTextContent('gallery-page');
     await appAddress.backWhileTyping();
