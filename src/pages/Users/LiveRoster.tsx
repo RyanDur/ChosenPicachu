@@ -10,7 +10,7 @@ import {Notice, UsersProvider} from '@components/roster';
 export const LiveRoster: FC<PropsWithChildren> = ({children}) => {
   const navigate = useNavigate();
   const dispatchBanner = useBannerDispatch();
-  const {workers} = useEnvironment();
+  const {workers, usersDomain} = useEnvironment();
   const adding = useCarriedAddress().without(openingNames).toward(Paths.users);
   const onSaved = (): void => void navigate(adding.address);
   const noticeOf = (sentence: string): Notice => {
@@ -22,5 +22,5 @@ export const LiveRoster: FC<PropsWithChildren> = ({children}) => {
     };
   };
 
-  return <UsersProvider needs={{workers, onSaved, noticeOf}}>{children}</UsersProvider>;
+  return <UsersProvider needs={{usersDomain, workers, onSaved, noticeOf}}>{children}</UsersProvider>;
 };

@@ -5,7 +5,7 @@ import {
   vamSchema
 } from '@components/museums/vam/vamSchema';
 import {asyncSuccess, has, Maybe, maybe, nothing, some} from '@ryandur/sand';
-import {environment, queryString} from '@transport';
+import {queryString} from '@transport';
 import {AllArt, Art, Availability, SearchOptions} from '@components/museums/answers';
 import {decoded} from '@transport';
 import {http} from '@transport';
@@ -39,59 +39,63 @@ const vamRecordToArt = (record: VAMSearchRecord): Art => ({
 
 const tipuSultan = '2009BY1329';
 
-const worksFound = ({page, search, size}: AllArtQuery) => http
-  .get(`${environment.vamDomain}/objects/search${queryString.from({
-    q: search,
-    page,
-    page_size: size,
-    images_exist: true
-  })}`, {cache: 'force-cache'})
-  .mBind(decoded.by(vamSchema.allArt));
-
 const inQuotationMarks = (words: string): Maybe<string> =>
   words.includes('"') || words.trim() === '' ? nothing() : some(`"${words}"`);
 
-// the V&A counts no works for some of its own titles, such as "Charles Kemble as Romeo", outside quotation marks
-const askedInQuotationMarks = (query: AllArtQuery, noWorks: VAMAllArtResponse) => maybe(query.search)
-  .mBind(inQuotationMarks)
-  .map(search => worksFound({...query, search}).or(() => asyncSuccess(noWorks)))
-  .orElse(asyncSuccess(noWorks));
+export type VAMSettings = {readonly vamDomain: string; readonly vamPictures: string};
 
-export const vam = {
-  allArt: (query: AllArtQuery) => worksFound(query)
-    .mBind(answer => answer.info.record_count === 0 ? askedInQuotationMarks(query, answer) : asyncSuccess(answer))
-    .map(({info, records}: VAMAllArtResponse): AllArt => ({
-      pagination: {
-        total: info.record_count,
-        limit: info.page_size,
-        totalPages: info.pages
-      },
-      pieces: records.map(vamRecordToArt)
-    })),
-
-  open: () => http.get(`${environment.vamPictures}/${tipuSultan}/info.json`, {cache: 'force-cache'}).map((): Availability => 'open'),
-
-  art: (id: string) => http
-    .get(`${environment.vamDomain}/museumobject/${id}`, {cache: 'force-cache'})
-    .mBind(decoded.by(vamSchema.art))
-    .map(({record}: VAMArtResponse): Art => ({
-      id: record.systemNumber,
-      title: nameOfPiece(record),
-      ...maybe(record.images).mBind(images => maybe(images[0]))
-        .map(first => ({picture: {src: iiifImage(`${environment.vamPictures}/${first}/`, 2000)}})).orElse({}),
-      ...maybe(record.artistMakerPerson).mBind(makers => maybe(makers[0]))
-        .map(maker => artFields.attributed(maker.name.text)).orElse({}),
-      altText: nameOfPiece(record)
-    })),
-
-  searchOptions: ({search, count}: SearchOptionsQuery) => http
-    .get(`${environment.vamDomain}/objects/search${queryString.from({
+export const vam = ({vamDomain, vamPictures}: VAMSettings) => {
+  const worksFound = ({page, search, size}: AllArtQuery) => http
+    .get(`${vamDomain}/objects/search${queryString.from({
       q: search,
-      page_size: count,
+      page,
+      page_size: size,
       images_exist: true
     })}`, {cache: 'force-cache'})
-    .mBind(decoded.by(vamSchema.allArt))
-    .map(({records}: VAMAllArtResponse): SearchOptions => records
-      .map(({_primaryTitle}) => plainText(_primaryTitle))
-      .filter(has))
+    .mBind(decoded.by(vamSchema.allArt));
+
+  // the V&A counts no works for some of its own titles, such as "Charles Kemble as Romeo", outside quotation marks
+  const askedInQuotationMarks = (query: AllArtQuery, noWorks: VAMAllArtResponse) => maybe(query.search)
+    .mBind(inQuotationMarks)
+    .map(search => worksFound({...query, search}).or(() => asyncSuccess(noWorks)))
+    .orElse(asyncSuccess(noWorks));
+
+  return {
+    allArt: (query: AllArtQuery) => worksFound(query)
+      .mBind(answer => answer.info.record_count === 0 ? askedInQuotationMarks(query, answer) : asyncSuccess(answer))
+      .map(({info, records}: VAMAllArtResponse): AllArt => ({
+        pagination: {
+          total: info.record_count,
+          limit: info.page_size,
+          totalPages: info.pages
+        },
+        pieces: records.map(vamRecordToArt)
+      })),
+
+    open: () => http.get(`${vamPictures}/${tipuSultan}/info.json`, {cache: 'force-cache'}).map((): Availability => 'open'),
+
+    art: (id: string) => http
+      .get(`${vamDomain}/museumobject/${id}`, {cache: 'force-cache'})
+      .mBind(decoded.by(vamSchema.art))
+      .map(({record}: VAMArtResponse): Art => ({
+        id: record.systemNumber,
+        title: nameOfPiece(record),
+        ...maybe(record.images).mBind(images => maybe(images[0]))
+          .map(first => ({picture: {src: iiifImage(`${vamPictures}/${first}/`, 2000)}})).orElse({}),
+        ...maybe(record.artistMakerPerson).mBind(makers => maybe(makers[0]))
+          .map(maker => artFields.attributed(maker.name.text)).orElse({}),
+        altText: nameOfPiece(record)
+      })),
+
+    searchOptions: ({search, count}: SearchOptionsQuery) => http
+      .get(`${vamDomain}/objects/search${queryString.from({
+        q: search,
+        page_size: count,
+        images_exist: true
+      })}`, {cache: 'force-cache'})
+      .mBind(decoded.by(vamSchema.allArt))
+      .map(({records}: VAMAllArtResponse): SearchOptions => records
+        .map(({_primaryTitle}) => plainText(_primaryTitle))
+        .filter(has))
+  };
 };

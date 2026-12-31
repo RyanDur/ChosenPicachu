@@ -1,1 +1,1 @@
-export {vam} from './vam';
+export {vam, type VAMSettings} from './vam';
