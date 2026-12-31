@@ -1,6 +1,6 @@
 import {maybe, Maybe, not} from '@ryandur/sand';
 import {Rank, Square, squares} from '../squares';
-import {Board, board, Kind, pawn, Piece, pieces, Side} from '../pieces';
+import {Board, board, Kind, OccupiedSquare, pawn, Piece, pieces, Side} from '../pieces';
 import {Castle, castles} from './castles';
 import {Move} from '../move';
 
@@ -11,7 +11,7 @@ export type BoardSquare = {
 
 const backRow: readonly Kind[] = ['rook', 'knight', 'bishop', 'queen', 'king', 'bishop', 'knight', 'rook'];
 
-const lineUp = (side: Side, rank: Rank, kindAt: (at: number) => Kind): readonly (readonly [Square, Piece])[] =>
+const lineUp = (side: Side, rank: Rank, kindAt: (at: number) => Kind): readonly OccupiedSquare[] =>
   squares.onRank(rank).map((square, at) => [square, {side, kind: kindAt(at)}]);
 
 const starting: Board = new Map([
@@ -35,7 +35,7 @@ const promoted = (piece: Piece, {becomes}: Move): Piece =>
 const carried = (placed: Board, move: Move): Board => new Map([
   ...[...placed].filter(([square]) => square !== move.from && square !== move.to),
   ...board.pieceOn(placed, move.from)
-    .map((piece): (readonly [Square, Piece])[] => [[move.to, promoted(piece, move)]])
+    .map((piece): readonly OccupiedSquare[] => [[move.to, promoted(piece, move)]])
     .orElse([])
 ]);
 
