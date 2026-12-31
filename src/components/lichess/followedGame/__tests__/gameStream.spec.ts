@@ -554,6 +554,21 @@ describe('following a game on Lichess', () => {
     await vi.waitFor(() => expect(news).toEqual([{type: 'unreadable'}]));
   });
 
+  test('should keep the last position it read when a later line holds a move it cannot read', async () => {
+    const streams = lichessGame.streamsAt(lichess);
+    const {news} = follows();
+    const stream = await streams.opens(1);
+    stream.sends(lichessGame.full('e2e4'));
+
+    stream.sends(lichessGame.state('e2e4 e7e5k'));
+    stream.sends(lichessGame.state('e2e4 e7e5'));
+
+    await vi.waitFor(() => expect(news.map(told => told.type === 'position' && told.moves)).toEqual([
+      [{from: 'e2', to: 'e4'}],
+      [{from: 'e2', to: 'e4'}, {from: 'e7', to: 'e5'}]
+    ]));
+  });
+
   test('should open no stream again once nobody follows while it waits to reopen', async () => {
     const streams = lichessGame.streamsAt(lichess);
     const {news, stops, passes} = follows();
