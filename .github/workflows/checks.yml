@@ -124,8 +124,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3]
-    name: test (${{ matrix.shard }}/3)
+        shard: [1, 2, 3, 4, 5]
+    name: test (${{ matrix.shard }}/5)
     steps:
       # GitHub checks out its temporary merge commit by default, so the head is asked for, the tree the build job builds
       - uses: actions/checkout@v5
@@ -154,7 +154,7 @@ jobs:
               only=(--changed "$started" --passWithNoTests)
             fi
           fi
-          npx vitest run "${only[@]}" --shard=${{ matrix.shard }}/3
+          npx vitest run "${only[@]}" --shard=${{ matrix.shard }}/5
 
   journeys:
     needs: [changes, build]
@@ -228,7 +228,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [1/1]
+        shard: [1/2, 2/2]
     steps:
       - uses: actions/checkout@v5
         with:
