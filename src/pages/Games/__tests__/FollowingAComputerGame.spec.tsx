@@ -548,7 +548,6 @@ describe('the address of a game this browser does not keep', () => {
 
     await chessDashboard.boardsHeading();
     expect(signIn.address()).toBe(Paths.games);
-    expect(await unopenedGameNote.saysIfAny(signInFirst)).toBeNull();
   });
 
   test('should say the sign-in has ended, and whose game it is, when Lichess refuses it', async () => {

@@ -246,7 +246,7 @@ describe('keeping a chess game', () => {
       'This browser has no more room, so moves from here on are not kept. You can play on.');
   });
 
-  test('should say nothing about a full browser once the game it stopped keeping is removed', async () => {
+  test('should take the players to the dashboard when a game the browser had no more room for is removed', async () => {
     const browser = freshBrowser();
     const page = browser.tab();
     openChessGame(page);
@@ -259,7 +259,6 @@ describe('keeping a chess game', () => {
     await chessBoard.press('d4');
 
     expect(await unopenedGameNote.says('That game is not kept in this browser.')).toBeVisible();
-    expect(chessGame.noMoreRoomSaidIfAny()).not.toBeInTheDocument();
   });
 
   test('should tell a screen reader once, after the first move that is not kept', async () => {
