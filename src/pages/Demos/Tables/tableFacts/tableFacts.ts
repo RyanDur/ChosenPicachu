@@ -1,4 +1,5 @@
 import {is, maybe, Maybe, nothing, some} from '@ryandur/sand';
+import {maybes} from '@components/maybes';
 import {Carry, ColumnWidths, Drag, survey, TableState, tableReports} from '@components/DragSortableTable/model';
 import {unions} from '@components/unions';
 
@@ -28,7 +29,7 @@ const measureOf = (drag: Drag): GrabMeasure => unions.caseOf(drag, {
 });
 
 const sharesOf = (arrangement: readonly string[], widths: ColumnWidths): readonly ColumnShare[] =>
-  arrangement.flatMap(column => maybe(widths[column]).map(share => [{column, share}]).orElse([]));
+  maybes.valuesIn(arrangement.map(column => maybe(widths[column]).map(share => ({column, share}))));
 
 const of = (arrangement: readonly string[], {drag, report, widths}: TableState): TableFacts => ({
   arrangement,

@@ -1,4 +1,5 @@
 import {attempt, maybe, Maybe, not, Result, tryCatch} from '@ryandur/sand';
+import {maybes} from '@components/maybes';
 import * as schema from 'schemawax';
 import {jsonText, StorageRefusal, storageRefusal} from '@transport';
 import {SignIn} from './account';
@@ -34,8 +35,7 @@ const signInOn = (shelf: () => Shelf): Maybe<SignIn> => attempt(() => shelf().ge
 const textOf = ({isChildAccount: isAChilds, ...signIn}: SignIn): string => JSON.stringify({...signIn, isAChilds});
 
 const allIn = (browser: Shelves): readonly SignIn[] =>
-  [signInOn(() => browser.sessionStorage), signInOn(() => browser.localStorage)]
-    .flatMap(found => found.map(signIn => [signIn]).orElse([]));
+  maybes.valuesIn([signInOn(() => browser.sessionStorage), signInOn(() => browser.localStorage)]);
 
 const tokensIn = (browser: Shelves): readonly string[] => allIn(browser).map(({token}) => token);
 

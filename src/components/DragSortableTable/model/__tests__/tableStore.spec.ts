@@ -1,4 +1,5 @@
 import {Maybe, maybe, nothing, some} from '@ryandur/sand';
+import {maybes} from '@components/maybes';
 import {TableMiddleware, tableStore} from '../store';
 import {threeColumnShares} from '../../__test_support';
 import {tableActions} from '../actions';
@@ -646,12 +647,11 @@ describe('a held row carried past its neighbors', () => {
 });
 
 describe('a resize by hand and by key', () => {
-  const toldOver = (...steps: Step[]): readonly unknown[] => steps
+  const toldOver = (...steps: Step[]): readonly unknown[] => maybes.valuesIn(steps
     .map((step, at) => {
       const before = after(...steps.slice(0, at));
       return columnResizes.finished(before, tableReducer(before, step));
-    })
-    .flatMap(told => told.map(resized => [resized]).orElse([]));
+    }));
 
   test('a drag stops a column at the floor an arrow stops it at', () => {
     const measured = tableActions.measured({widths: {trades: 30, buys: 30, sells: 40}, floors: {buys: 19}});

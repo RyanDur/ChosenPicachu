@@ -1,4 +1,5 @@
 import {asyncFailure, maybe, Result} from '@ryandur/sand';
+import {maybes} from '@components/maybes';
 import * as schema from 'schemawax';
 import {decoded, http, HTTPError} from '@transport';
 import {lichessIds} from '../lichessIds';
@@ -38,9 +39,9 @@ const see = (
     {signal: timeouts.signalAfter(waitLengths.answerMilliseconds, leaving)}
   ))
     .mBind(decoded.by(around))
-    .map((answered): FriendPresences => new Map(names.flatMap(name =>
+    .map((answered): FriendPresences => new Map(maybes.valuesIn(names.map(name =>
       maybe(answered.find(({id}) => id === lichessIds.of(name)))
-        .map((friend): readonly (readonly [string, Presence])[] => [[name, presenceIn(friend)]]).orElse([]))))
+        .map((friend): readonly [string, Presence] => [name, presenceIn(friend)])))))
     .or(error => asyncFailure<PresenceFailure, FriendPresences>(presenceFailure(error)));
 };
 

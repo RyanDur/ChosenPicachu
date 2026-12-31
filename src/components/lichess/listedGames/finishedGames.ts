@@ -1,4 +1,5 @@
 import {has, maybe, Maybe, Result} from '@ryandur/sand';
+import {maybes} from '@components/maybes';
 import * as schema from 'schemawax';
 import {store} from '@components/store';
 import {unions} from '@components/unions';
@@ -72,7 +73,7 @@ const list = (
     headers: {...tokenHeader.with(token), accept: 'application/x-ndjson'},
     signal: timeouts.signalAfter(waitLengths.answerMilliseconds, leaving)
   }).mBind(bodyLines.each(taken.dispatch)))
-    .map(() => listedGame.readable(taken.state.map(line => finishedIn(line, name))));
+    .map(() => maybes.valuesIn(taken.state.map(line => finishedIn(line, name))));
 };
 
 export const finishedGames = {list};
