@@ -1,3 +1,4 @@
+import type {Maybe} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {CellOffset} from './cellOffset';
 import {Carry} from './drags';
@@ -17,7 +18,7 @@ export type Trace<Shove> = {
   readonly shoved?: Shove;
 };
 
-export type CellMotion = Trace<ColumnShove | RowShove> & {readonly carriedAt?: CellOffset};
+export type CellMotion = Trace<ColumnShove | RowShove> & {readonly carriedAt: Maybe<CellOffset>};
 
 export type Traces = {
   readonly columnTraces: Readonly<Record<string, Trace<ColumnShove>>>;

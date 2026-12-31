@@ -42,7 +42,6 @@ export const DraggableColumn: FC<ComponentProps<'th'> & {column: string}> = ({
   const width = useTableRead(tableReads.widthOfColumn(column));
   const motion = useTableRead(tableReads.motionOfColumn(column));
   const drag = useTableRead(tableReads.columnDrag(column));
-  const offset = useTableRead(tableReads.columnOffsetIn(column, order));
   const travels = useTableRead(tableReads.columnTravels(column));
   const movable = useHydration() && travels;
   const {measured} = useTableMeasures();
@@ -71,7 +70,9 @@ export const DraggableColumn: FC<ComponentProps<'th'> & {column: string}> = ({
   };
   const release = (): void => {
     drags.ofColumn(tableNow(), column).mBind(drags.landing).map(landed);
-    offset.map(from => dispatch(tableActions.dropped({carry: {type: 'column', held: column}, from, landing: {name: column, order}})));
+    motion.carriedAt.map(from => dispatch(tableActions.dropped({
+      carry: {type: 'column', held: column}, from, landing: {name: column, order}
+    })));
   };
 
   return <th {...th} ref={measuredHeader}
