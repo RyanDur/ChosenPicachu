@@ -1,7 +1,7 @@
 import {arrangements} from '@components/DragSortableTable/model';
 import {MarketStore} from '@components/market';
 import {chosenRows, rowOrder, rowsMovedMessage} from '../../rowOrder';
-import {framesPage} from './framesPage';
+import {framesPage} from '../../framesPage';
 
 const connectsToPage = (framed: Window, table: HTMLTableElement, market: MarketStore): void => {
   table.addEventListener('row-landed', () => {

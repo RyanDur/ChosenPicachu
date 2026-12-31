@@ -1,6 +1,6 @@
 import {tableEvents} from './tableBehavior';
 import {chosenShares, columnShares, columnsResizedMessage, sharesForgottenMessage} from '../../columnShares';
-import {framesPage} from './framesPage';
+import {framesPage} from '../../framesPage';
 
 const connectsToPage = (framed: Window, table: HTMLTableElement): void => {
   framed.addEventListener('message', heard => {

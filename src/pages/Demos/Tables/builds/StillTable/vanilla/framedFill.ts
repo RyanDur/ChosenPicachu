@@ -3,6 +3,7 @@ import {Store, store} from '@components/store';
 import {FeedSettings} from '@components/market';
 import {ReaderChoices, choicesMessage, choicesAppliedMessage} from '../../../readerChoices';
 import {numberPressedMessage, numberSaidMessage, CellPress} from '../../../pressedNumber';
+import {framesPage} from '../../../framesPage';
 import {marketRefusal} from '../../marketRefusal';
 import {TableSnapshot} from '../tableSnapshotContext';
 import {marketFill} from './marketFill';
@@ -30,9 +31,6 @@ const pressing = ({framed}: FramedTable, shown: NumbersStore) => (): CellPress =
   }
 });
 
-const fromItsPage = ({framed}: FramedTable, {source, origin}: MessageEvent): boolean =>
-  source === framed.parent && origin === framed.origin;
-
 const obey = ({framed, table}: FramedTable, shown: NumbersStore, {widths, numbers}: ReaderChoices): void => {
   table.classList.toggle('columns-sized-by-content', widths === 'sized');
   shown.dispatch(shownNumbers.readerChose({numbers}));
@@ -40,7 +38,7 @@ const obey = ({framed, table}: FramedTable, shown: NumbersStore, {widths, number
 };
 
 const hearing = (framing: FramedTable, shown: NumbersStore) => (heard: MessageEvent): void => {
-  if (fromItsPage(framing, heard)) {
+  if (framesPage.sent(framing.framed, heard)) {
     choicesMessage.heard(heard.data).map(choices => obey(framing, shown, choices));
     numberPressedMessage.heard(heard.data).map(pressed =>
       shown.dispatch(shownNumbers.numberPressed({pressed: pressed.orElse(undefined)})));
