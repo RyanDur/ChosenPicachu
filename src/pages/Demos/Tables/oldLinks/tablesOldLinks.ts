@@ -2,10 +2,9 @@ import {Path} from 'react-router';
 import {empty, Maybe, maybe, nothing, some} from '@ryandur/sand';
 import type {OldLinks} from '../../oldLinks';
 import type {DecodedChoices} from '@navigation/searchParams';
-import {stations} from '../../headings';
 import {demoTab, Tabs} from '../../tab';
 import {RetiredTableChoices, retiredTableChoices} from './retiredTableChoices';
-import {TablePart, Tutorial, tableParts, tableTutorials, tablesBook} from '../partPages';
+import {TablePart, Tutorial, tableTutorials, tablesBook} from '../partPages';
 import {retiredStories} from './retiredStories';
 
 const tellers = new Map<string, TablePart>([
@@ -21,10 +20,15 @@ type StationPlace = Omit<Path, 'search'>;
 const slicesHeading: StationPlace =
   {pathname: tablesBook.addressOf('the-slices'), hash: `#${tablesBook.headingIdOf('the-slices')}`};
 
+const topOf = (part: TablePart): StationPlace => ({pathname: tablesBook.addressOf(part), hash: ''});
+
 const stationed = new Map<string, StationPlace>([
-  ...tableParts.all.map((part): [string, StationPlace] =>
-    [`#${stations.idOf(tablesBook.ordinalOf(part))}`, {pathname: tablesBook.addressOf(part), hash: ''}]),
-  [`#${stations.idOf(tableParts.all.length + 1)}`, slicesHeading],
+  ['#station-1', topOf('the-need-and-its-clues')],
+  ['#station-2', topOf('the-sketch')],
+  ['#station-3', topOf('the-slices')],
+  ['#station-4', topOf('the-still-table')],
+  ['#station-5', topOf('the-live-table-and-the-store')],
+  ['#station-6', slicesHeading],
   ['#features-asked-for', slicesHeading]
 ]);
 
