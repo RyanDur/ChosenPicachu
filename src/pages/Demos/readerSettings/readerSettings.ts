@@ -12,7 +12,7 @@ export type Connection = 'open' | 'closed';
 export type CheckWay = typeof settingValues.checkWays[number];
 export type Past = 'fetched' | 'not-fetched';
 export type RequestWay = typeof settingValues.requestWays[number];
-export type Widths = 'sized' | 'dealt';
+export type Widths = typeof settingValues.widths[number];
 export type NumberSet = 'market' | 'set-1' | 'set-2' | 'set-3';
 export type Position = typeof settingValues.positions[number];
 export type ParentPosition = typeof settingValues.parentPositions[number];
@@ -49,7 +49,7 @@ const decoders: {[K in keyof Address]: schema.Decoder<Address[K]>} = {
   'demos-checks': schema.literalUnion(...settingValues.checkWays),
   'demos-past': schema.literalUnion('fetched', 'not-fetched'),
   'demos-request': schema.literalUnion(...settingValues.requestWays),
-  'demos-widths': schema.literalUnion('sized', 'dealt'),
+  'demos-widths': schema.literalUnion(...settingValues.widths),
   'demos-numbers': schema.literalUnion('market', 'set-1', 'set-2', 'set-3')
 };
 

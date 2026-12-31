@@ -5,5 +5,6 @@ export const settingValues = {
   requestWays: ['async-result', 'typescript-alone'],
   contextTriggers: ['nothing', 'z-index', 'opacity', 'transform', 'isolation'],
   positions: ['static', 'relative', 'absolute', 'fixed', 'sticky'],
-  parentPositions: ['positioned', 'not-positioned']
+  parentPositions: ['positioned', 'not-positioned'],
+  widths: ['sized', 'dealt']
 } as const;
