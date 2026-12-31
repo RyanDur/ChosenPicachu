@@ -3,6 +3,8 @@ import {Paths} from '@navigation';
 import {environment} from '@transport';
 import {GameFields, lichessGame, listedGames} from '@components/lichess/__test_support';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
+import {chessClub} from '../Chess/ChessClub/__test_support/chessClub';
+import {gameMenu} from '../Chess/gameMenu/GameMenu/__test_support/gameMenu';
 import {chessDashboard} from '../Chess/ChessClub/ChessDashboard/__test_support/chessDashboard';
 import {keptGames} from '../Chess/keptGames';
 import {signIn} from '../Chess/seat/__test_support/signIn';
@@ -30,7 +32,7 @@ describe('a game against a person', () => {
   test('should say in the club’s header who plays', async () => {
     await opensBoard('');
 
-    expect(await chessGame.clubSays('You against iris_mori')).toBeVisible();
+    expect(await chessClub.says('You against iris_mori')).toBeVisible();
   });
 
   test('should name the person at their side of the board', async () => {
@@ -90,7 +92,7 @@ describe('a game against a person', () => {
   test('should send the player’s resignation to Lichess', async () => {
     const {resigning} = await opensBoard(oneMoveEach);
 
-    await chessGame.chooseFromMenu('Resign');
+    await gameMenu.choose('Resign');
 
     await waitFor(() => expect(resigning.sent).toEqual(['Xe0KZgVJ']));
   });
@@ -99,7 +101,7 @@ describe('a game against a person', () => {
     await opensBoard(oneMoveEach, {status: 'resign', winner: 'white'});
 
     expect(await chessGame.resultSaid('iris_mori resigned. You win.')).toBeVisible();
-    expect(await chessGame.menuOffers()).toEqual(['Back to the dashboard']);
+    expect(await gameMenu.offers()).toEqual(['Back to the dashboard']);
   });
 
   test('should say how it ended among the player’s boards while Lichess has yet to list it', async () => {
@@ -108,7 +110,7 @@ describe('a game against a person', () => {
     stream.sends(lichessGame.state(oneMoveEach, 'resign', 'black'));
     await chessGame.resultSaid('You resigned. iris_mori wins.');
 
-    await chessGame.followFromMenu('Back to the dashboard');
+    await gameMenu.follow('Back to the dashboard');
 
     const card = await chessDashboard.firstOf('Your boards');
     await chessDashboard.removeOffered(card);
@@ -131,7 +133,7 @@ describe('a game against a person without an account', () => {
   test('should call them another player in the header', async () => {
     await opensBoard('', nobodyNamed);
 
-    expect(await chessGame.clubSays('You against another player')).toBeVisible();
+    expect(await chessClub.says('You against another player')).toBeVisible();
   });
 
   test('should call them another player in the game’s name', async () => {

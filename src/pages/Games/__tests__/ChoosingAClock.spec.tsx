@@ -6,6 +6,7 @@ import {FreshBrowser} from '@__test_support/freshBrowser';
 import {playersTime} from '../Chess/__test_support/playersTime';
 import {typingPauseWaitMilliseconds} from '../Chess/__test_support/typingPauseWaitMilliseconds';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
+import {gameMenu} from '../Chess/gameMenu/GameMenu/__test_support/gameMenu';
 import {chessDashboard} from '../Chess/ChessClub/ChessDashboard/__test_support/chessDashboard';
 import {clockChoice} from '../Chess/newGame/NewGame/ClockChoice/__test_support/clockChoice';
 import {newGame} from '../Chess/newGame/NewGame/__test_support/newGame';
@@ -529,9 +530,9 @@ describe('the clock of a game for two players here', () => {
     await newGame.startsHere();
     await chessGame.gameFound();
     await chessGame.whitePlays();
-    await chessGame.chooseFromMenu('Black resigns');
+    await gameMenu.choose('Black resigns');
 
-    await chessGame.followFromMenu('Play again');
+    await gameMenu.follow('Play again');
     await waitFor(async () => expect(await chessGame.nameOf('e2')).toBe('e2, white pawn'));
     await chessGame.whitePlays();
 
@@ -577,7 +578,7 @@ describe('the clock of a game against the computer', () => {
     signIn.gamesAt(`${gamesWith('games-board=Xe0KZgVJ')}#chess-game`, signIn.asItIs, browser);
     await chessGame.gameFound();
 
-    await chessGame.chooseFromMenu('Play again');
+    await gameMenu.choose('Play again');
 
     await waitFor(() => expect(asked).toEqual([{level: '3', color: 'white', days: '5'}]));
   });

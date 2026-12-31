@@ -4,6 +4,7 @@ import {FreshBrowser} from '@__test_support/freshBrowser';
 import {followedPlayers} from '@components/lichess/__test_support';
 import {newGame} from '../__test_support/newGame';
 import {chessGame} from '../../../ChessGame/__test_support/chessGame';
+import {gameMenu} from '../../../gameMenu/GameMenu/__test_support/gameMenu';
 import {keptGames} from '../../../keptGames';
 import {signIn} from '../../../seat/__test_support/signIn';
 
@@ -185,7 +186,7 @@ describe('starting a game against the computer', () => {
     await newGame.starts();
     await waitFor(() => expect(signIn.address()).toContain('games-board=Xe0KZgVJ'));
 
-    await chessGame.followFromMenu('Back to the dashboard');
+    await gameMenu.follow('Back to the dashboard');
     await newGame.forOnePlayer();
 
     expect(await newGame.says('The game is kept in this browser and on Lichess.')).toBeVisible();

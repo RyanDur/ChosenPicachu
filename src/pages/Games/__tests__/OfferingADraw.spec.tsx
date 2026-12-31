@@ -6,6 +6,8 @@ import {outdatedTab} from '@__test_support/outdatedTab';
 import type {PageTime} from '@page/pageTime';
 import {GameFields, lichessGame} from '@components/lichess/__test_support';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
+import {moveList} from '../Chess/ChessGame/MovesCard/MoveList/__test_support/moveList';
+import {gameMenu} from '../Chess/gameMenu/GameMenu/__test_support/gameMenu';
 import {drawOffer} from '../Chess/ChessGame/DrawOffer/__test_support/drawOffer';
 import {lichessWaitMilliseconds} from '../Chess/__test_support/lichessWaitMilliseconds';
 import {playersTime} from '../Chess/__test_support/playersTime';
@@ -53,7 +55,7 @@ const opensBoard = async (moves = oneMoveEach, seated: GameFields = {}, time?: P
 
 const offersDraw = async (seated: GameFields = {}, time?: PageTime) => {
   const opened = await opensBoard(oneMoveEach, seated, time);
-  await chessGame.chooseFromMenu('Offer a draw');
+  await gameMenu.choose('Offer a draw');
   return opened;
 };
 
@@ -69,25 +71,25 @@ describe('the menu of a game against a person', () => {
   test('should offer a draw before it offers to resign', async () => {
     await opensBoard();
 
-    expect(await chessGame.menuOffers()).toEqual(['Offer a draw', 'Resign', 'Back to the dashboard']);
+    expect(await gameMenu.offers()).toEqual(['Offer a draw', 'Resign', 'Back to the dashboard']);
   });
 
   test('should offer no draw until both sides have moved', async () => {
     await opensBoard('e2e4');
 
-    expect(await chessGame.menuOffers()).toEqual(['Resign', 'Back to the dashboard']);
+    expect(await gameMenu.offers()).toEqual(['Resign', 'Back to the dashboard']);
   });
 
   test('should offer no draw against the computer', async () => {
     await opensBoard(oneMoveEach, {opponent: {aiLevel: 3}});
 
-    expect(await chessGame.menuOffers()).toEqual(['Resign', 'Back to the dashboard']);
+    expect(await gameMenu.offers()).toEqual(['Resign', 'Back to the dashboard']);
   });
 
   test('should offer no draw while the other player offers one', async () => {
     await opensBoard(oneMoveEach, {drawOfferedBy: 'black'});
 
-    await waitFor(async () => expect(await chessGame.menuOffers()).toEqual(['Resign', 'Back to the dashboard']));
+    await waitFor(async () => expect(await gameMenu.offers()).toEqual(['Resign', 'Back to the dashboard']));
   });
 
   test('should offer no draw in a second tab, which would not hear the answer', async () => {
@@ -98,14 +100,14 @@ describe('the menu of a game against a person', () => {
     const streams = lichessGame.streamsAt(lichess);
     const first = opensTab();
     (await streams.live()).sends(lichessGame.full(oneMoveEach, {opponent: lichessGame.person}));
-    await waitFor(async () => expect(await chessGame.menuOffers()).toContain('Offer a draw'));
+    await waitFor(async () => expect(await gameMenu.offers()).toContain('Offer a draw'));
     first.goesToBackground();
 
     opensTab();
 
     await waitFor(async () =>
       expect(await chessGame.found()).toHaveAccessibleDescription(/Enter picks up a piece/));
-    expect(await chessGame.menuOffers()).toEqual(['Resign', 'Back to the dashboard']);
+    expect(await gameMenu.offers()).toEqual(['Resign', 'Back to the dashboard']);
   });
 
   test('should let the player move while a tab open since before the site was published follows the game', async () => {
@@ -123,7 +125,7 @@ describe('the menu of a game against a person', () => {
   test('should offer no draw while the player waits for an answer', async () => {
     await waitsForThem();
 
-    expect(await chessGame.menuOffers()).toEqual(['Resign', 'Back to the dashboard']);
+    expect(await gameMenu.offers()).toEqual(['Resign', 'Back to the dashboard']);
   });
 
   test('should offer no draw ten moves each after the player’s last offer', async () => {
@@ -131,8 +133,8 @@ describe('the menu of a game against a person', () => {
 
     stream.sends(lichessGame.state(`${oneMoveEach} ${tenMovesEach}`));
 
-    await waitFor(async () => expect(await chessGame.movesHeard()).toHaveLength(11));
-    expect(await chessGame.menuOffers()).toEqual(['Resign', 'Back to the dashboard']);
+    await waitFor(async () => expect(await moveList.heard()).toHaveLength(11));
+    expect(await gameMenu.offers()).toEqual(['Resign', 'Back to the dashboard']);
   });
 
   test('should offer a draw again after one more move', async () => {
@@ -141,7 +143,7 @@ describe('the menu of a game against a person', () => {
     stream.sends(lichessGame.state(`${oneMoveEach} ${tenMovesEach} g1f3`));
 
     await waitFor(async () =>
-      expect(await chessGame.menuOffers()).toEqual(['Offer a draw', 'Resign', 'Back to the dashboard']));
+      expect(await gameMenu.offers()).toEqual(['Offer a draw', 'Resign', 'Back to the dashboard']));
   });
 });
 
@@ -224,7 +226,7 @@ describe('a draw offer Lichess took and does not show', () => {
     const {time, passes, waitStarts} = playersTime.stepped();
     const {answering} = await opensBoard(oneMoveEach, {}, time);
     await passes(6 * millisecondsInSecond);
-    await chessGame.chooseFromMenu('Offer a draw');
+    await gameMenu.choose('Offer a draw');
     await answering.takes();
     await waitStarts(lichessWaitMilliseconds);
 

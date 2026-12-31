@@ -4,6 +4,7 @@ import {environment} from '@transport';
 import {appAddress} from '@__test_support/appAddress';
 import {lichessGame} from '@components/lichess/__test_support';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
+import {gameMenu} from '../Chess/gameMenu/GameMenu/__test_support/gameMenu';
 import {chessDashboard} from '../Chess/ChessClub/ChessDashboard/__test_support/chessDashboard';
 import {removalQuestion} from '../Chess/boards/KeptBoards/RemovalQuestion/__test_support/removalQuestion';
 import {signIn} from '../Chess/seat/__test_support/signIn';
@@ -241,7 +242,7 @@ describe('the board of a game against the computer', () => {
   test('should offer resigning and the way back to the dashboard from its menu', async () => {
     opensBoardWith(asWhite);
 
-    expect(await chessGame.menuOffers()).toEqual(['Resign', 'Back to the dashboard']);
+    expect(await gameMenu.offers()).toEqual(['Resign', 'Back to the dashboard']);
   });
 
   test('should offer no claim of a draw when a position comes up a third time', async () => {

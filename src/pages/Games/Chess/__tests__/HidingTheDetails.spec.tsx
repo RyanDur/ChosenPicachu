@@ -4,6 +4,8 @@ import {freshBrowser} from '@__test_support/freshBrowser';
 import {TestApp} from '@__test_support/TestApp';
 import {appAddress} from '@__test_support/appAddress';
 import {chessGame} from '../ChessGame/__test_support/chessGame';
+import {movesCard} from '../ChessGame/MovesCard/__test_support/movesCard';
+import {gameMenu} from '../gameMenu/GameMenu/__test_support/gameMenu';
 import {chessDashboard} from '../ChessClub/ChessDashboard/__test_support/chessDashboard';
 import {movesCardFold} from '../ChessClub/__test_support/movesCardFold';
 import {chessReplay} from '../ChessGame/MovesCard/__test_support/chessReplay';
@@ -32,7 +34,7 @@ describe('hiding the details of a chess game', () => {
   test('should say the button controls what holds the Moves card', async () => {
     open('?games-board=new');
 
-    expect(await movesCardFold.panelControlled()).toContainElement(await chessGame.movesCard());
+    expect(await movesCardFold.panelControlled()).toContainElement(await movesCard.found());
   });
 
   test('should offer to show the details, with the focus still there, once they are hidden', async () => {
@@ -53,14 +55,14 @@ describe('hiding the details of a chess game', () => {
 
   test('should close an open Game menu when they are hidden from the keyboard', async () => {
     open('?games-board=new');
-    await chessGame.opensMenu();
-    expect(chessGame.menuChoiceOnShow('Agree a draw')).toBeVisible();
+    await gameMenu.open();
+    expect(gameMenu.choiceOnShow('Agree a draw')).toBeVisible();
 
     await movesCardFold.hidesByKeyboard();
     await movesCardFold.showsByKeyboard();
 
     expect(await movesCardFold.hideButton()).toBeVisible();
-    expect(chessGame.menuChoiceOnShowIfAny('Agree a draw')).toBeNull();
+    expect(gameMenu.choiceOnShowIfAny('Agree a draw')).toBeNull();
   });
 
   test('should write the choice to the address', async () => {
@@ -149,7 +151,7 @@ describe('the result of a game whose details are hidden', () => {
   test('should stand beside the side that did not resign', async () => {
     open('?games-board=new');
     await chessGame.whitePlays();
-    await chessGame.chooseFromMenu('Black resigns');
+    await gameMenu.choose('Black resigns');
 
     await movesCardFold.hides();
 
@@ -158,7 +160,7 @@ describe('the result of a game whose details are hidden', () => {
 
   test('should stand beside both sides after a draw the players agreed', async () => {
     open('?games-board=new');
-    await chessGame.chooseFromMenu('Agree a draw');
+    await gameMenu.choose('Agree a draw');
 
     await movesCardFold.hides();
 
@@ -168,7 +170,7 @@ describe('the result of a game whose details are hidden', () => {
   test('should stand beside both sides after a draw a player claimed', async () => {
     open('?games-board=new');
     await chessGame.bringPositionUpThreeTimes();
-    await chessGame.chooseFromMenu('Claim a draw');
+    await gameMenu.choose('Claim a draw');
 
     await movesCardFold.hides();
 
@@ -186,7 +188,7 @@ describe('the result of a game whose details are hidden', () => {
   test('should leave the names alone while the card says it', async () => {
     open('?games-board=new');
 
-    await chessGame.chooseFromMenu('Agree a draw');
+    await gameMenu.choose('Agree a draw');
 
     expect(await chessGame.sidesRead()).toEqual(['White', 'Black']);
   });

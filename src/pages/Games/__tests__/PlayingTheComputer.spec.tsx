@@ -4,6 +4,8 @@ import {environment} from '@transport';
 import {FreshBrowser} from '@__test_support/freshBrowser';
 import {lichessGame, playersAccess} from '@components/lichess/__test_support';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
+import {moveList} from '../Chess/ChessGame/MovesCard/MoveList/__test_support/moveList';
+import {promotionChoice} from '../Chess/ChessGame/PromotionChoice/__test_support/promotionChoice';
 import {KeptGame, keptGames} from '../Chess/keptGames';
 import {signIn} from '../Chess/seat/__test_support/signIn';
 
@@ -84,12 +86,12 @@ describe('playing a move against the computer', () => {
   test('should leave the player on the move they were reading when the computer answers', async () => {
     const {stream} = await opensBoard();
     await chessGame.whitePlays();
-    await chessGame.pressMove('pawn to e4, e4');
+    await moveList.press('pawn to e4, e4');
 
     stream.sends(lichessGame.state('e2e4 g8f6'));
 
     await shows('f6, black knight');
-    expect(await chessGame.playedMove('pawn to e4, e4')).toHaveFocus();
+    expect(await moveList.move('pawn to e4, e4')).toHaveFocus();
   });
 
   test('should show where a picked up piece can go', async () => {
@@ -150,15 +152,15 @@ describe('a pawn that reaches the last row against the computer', () => {
   test('should ask the player what it becomes, and send only the piece they choose', async () => {
     const {sending} = await bringsPawn();
 
-    expect(chessGame.promotionOffers()).toEqual(['Queen', 'Rook', 'Bishop', 'Knight']);
-    await chessGame.become('Knight');
+    expect(promotionChoice.offers()).toEqual(['Queen', 'Rook', 'Bishop', 'Knight']);
+    await promotionChoice.become('Knight');
     expect(await sending.sentInAll(1)).toEqual(['b7a8n']);
   });
 
   test('should stand as the piece the player chose', async () => {
     await bringsPawn();
 
-    await chessGame.become('Knight');
+    await promotionChoice.become('Knight');
 
     expect(await chessGame.nameOf('a8')).toBe('a8, white knight');
     expect(await chessGame.heard())
@@ -168,7 +170,7 @@ describe('a pawn that reaches the last row against the computer', () => {
   test('should go back when the player takes the move back, and send nothing', async () => {
     const {sending} = await bringsPawn();
 
-    await chessGame.takeMoveBack();
+    await promotionChoice.takeMoveBack();
 
     expect(await chessGame.nameOf('b7')).toBe('b7, white pawn');
     await chessGame.pressInTurn('d2', 'd4');
@@ -177,7 +179,7 @@ describe('a pawn that reaches the last row against the computer', () => {
 
   test('should go back when Lichess does not allow the piece the player chose', async () => {
     const {sending} = await bringsPawn();
-    await chessGame.become('Queen');
+    await promotionChoice.become('Queen');
 
     await sending.refuses();
 
@@ -191,7 +193,7 @@ describe('a pawn that reaches the last row against the computer', () => {
     stream.sends(lichessGame.state(`${pawnAboutToArrive} d2d4 g8f6`));
 
     await shows('d4, white pawn');
-    expect(chessGame.promotionIfAny()).toBeNull();
+    expect(promotionChoice.ifAny()).toBeNull();
     await chessGame.pressInTurn('c2', 'c4');
     expect(await sending.sentInAll(1)).toEqual(['c2c4']);
   });

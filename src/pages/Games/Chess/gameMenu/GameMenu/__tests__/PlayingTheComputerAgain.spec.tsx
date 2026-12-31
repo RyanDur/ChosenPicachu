@@ -4,6 +4,7 @@ import {environment} from '@transport';
 import {appAddress} from '@__test_support/appAddress';
 import {lichessGame} from '@components/lichess/__test_support';
 import {chessGame} from '../../../ChessGame/__test_support/chessGame';
+import {gameMenu} from '../__test_support/gameMenu';
 import {movesCardFold} from '../../../ChessClub/__test_support/movesCardFold';
 import {newGame} from '../../../newGame/NewGame/__test_support/newGame';
 import {gameStepper} from '../../../ChessGame/GameStepper/__test_support/gameStepper';
@@ -32,7 +33,7 @@ describe('playing the computer again', () => {
     const asked = newGame.lichessStarts('aNewGame');
     await opensBoardOf(finished);
 
-    await chessGame.chooseFromMenu('Play again');
+    await gameMenu.choose('Play again');
 
     await waitFor(() => expect(asked).toEqual([{level: '6', color: 'black'}]));
   });
@@ -41,7 +42,7 @@ describe('playing the computer again', () => {
     newGame.lichessStarts('aNewGame');
     await opensBoardOf(finished);
 
-    await chessGame.chooseFromMenu('Play again');
+    await gameMenu.choose('Play again');
 
     await waitFor(() => expect(signIn.address()).toBe(boardOf('aNewGame')));
     expect(chessGame.saidIfAny('You resigned. The computer wins.')).toBeNull();
@@ -52,7 +53,7 @@ describe('playing the computer again', () => {
     newGame.lichessStarts('aNewGame');
     const {streams} = await opensBoardOf(finished);
     const finishedOne = await streams.live();
-    await chessGame.chooseFromMenu('Play again');
+    await gameMenu.choose('Play again');
     await signIn.reaches(boardOf('aNewGame'));
     await waitFor(async () => expect(await streams.live()).not.toBe(finishedOne));
 
@@ -65,7 +66,7 @@ describe('playing the computer again', () => {
     newGame.lichessStarts('aNewGame');
     const {browser} = await opensBoardOf(finished);
 
-    await chessGame.chooseFromMenu('Play again');
+    await gameMenu.choose('Play again');
 
     await waitFor(() => expect(keptGames.readFrom(browser.tab()).map(({games}) => games.map(({id}) => id)).orElse([]))
       .toEqual(expect.arrayContaining(['Xe0KZgVJ', 'aNewGame'])));
@@ -74,7 +75,7 @@ describe('playing the computer again', () => {
   test('should leave the finished game one step back', async () => {
     newGame.lichessStarts('aNewGame');
     await opensBoardOf(finished);
-    await chessGame.chooseFromMenu('Play again');
+    await gameMenu.choose('Play again');
     await signIn.reaches(boardOf('aNewGame'));
 
     await appAddress.back();
@@ -86,14 +87,14 @@ describe('playing the computer again', () => {
   test('should not be offered while the game is on', async () => {
     await opensBoardOf({...finished, ending: undefined});
 
-    expect(await chessGame.menuOffers()).not.toContain('Play again');
+    expect(await gameMenu.offers()).not.toContain('Play again');
   });
 
   test('should say why, and leave the result in place, when Lichess does not start one', async () => {
     newGame.lichessAnswers(429);
     await opensBoardOf(finished);
 
-    await chessGame.chooseFromMenu('Play again');
+    await gameMenu.choose('Play again');
 
     expect(await chessGame.resultSaid('Lichess is busy. Try again in a minute.')).toBeVisible();
     expect(await chessGame.resultSaid('You resigned. The computer wins.')).toBeVisible();
@@ -103,7 +104,7 @@ describe('playing the computer again', () => {
     newGame.lichessIsOutOfReach();
     await opensBoardOf(finished);
 
-    await chessGame.chooseFromMenu('Play again');
+    await gameMenu.choose('Play again');
 
     await waitFor(async () => expect(await chessGame.heard())
       .toBe('Lichess did not answer, so no game opened here. Try again in a minute.'));
@@ -113,7 +114,7 @@ describe('playing the computer again', () => {
     const busy = 'Lichess is busy. Try again in a minute.';
     newGame.lichessAnswers(429);
     await opensBoardOf(finished);
-    await chessGame.chooseFromMenu('Play again');
+    await gameMenu.choose('Play again');
     await waitFor(async () => expect(await chessGame.heard()).toBe(busy));
     await gameStepper.presses('Back one move');
     await waitFor(async () => expect(await chessGame.heard()).not.toBe(busy));
@@ -129,7 +130,7 @@ describe('playing the computer again', () => {
     newGame.lichessHoldsItsAnswer();
     await opensBoardOf(finished);
 
-    await chessGame.chooseFromMenu('Play again');
+    await gameMenu.choose('Play again');
 
     expect(await chessGame.resultSaid('Asking Lichess for a game.')).toBeVisible();
     await waitFor(async () => expect(await chessGame.heard()).toBe('Asking Lichess for a game.'));
@@ -141,15 +142,15 @@ describe('playing the computer again', () => {
     signIn.gamesAt(boardOf(finished.id), signIn.asItIs, browser);
     await chessGame.gameFound();
 
-    expect(await chessGame.menuOffers()).toEqual(['Back to the dashboard']);
+    expect(await gameMenu.offers()).toEqual(['Back to the dashboard']);
   });
 
   test('should ask Lichess once, however often the player chooses it', async () => {
     const {asked, starts} = newGame.lichessHoldsItsAnswer();
     await opensBoardOf(finished);
-    await chessGame.chooseFromMenu('Play again');
+    await gameMenu.choose('Play again');
 
-    await chessGame.chooseFromMenu('Play again');
+    await gameMenu.choose('Play again');
 
     starts('aNewGame');
     await waitFor(() => expect(signIn.address()).toBe(boardOf('aNewGame')));

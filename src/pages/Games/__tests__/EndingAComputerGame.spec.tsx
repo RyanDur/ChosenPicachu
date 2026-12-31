@@ -5,6 +5,7 @@ import {environment} from '@transport';
 import {FreshBrowser} from '@__test_support/freshBrowser';
 import {lichessGame} from '@components/lichess/__test_support';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
+import {gameMenu} from '../Chess/gameMenu/GameMenu/__test_support/gameMenu';
 import {KeptGame, keptGames} from '../Chess/keptGames';
 import {playersTime} from '../Chess/__test_support/playersTime';
 import {signIn} from '../Chess/seat/__test_support/signIn';
@@ -231,7 +232,7 @@ describe('resigning a game against the computer', () => {
   test('should tell Lichess, and say so once Lichess ends the game', async () => {
     const {stream, resigning} = await opensBoard(oneMoveEach);
 
-    await chessGame.chooseFromMenu('Resign');
+    await gameMenu.choose('Resign');
     await resigning.takes();
     expect(await chessGame.resultSaid('Your move. You play white.')).toBeVisible();
     stream.sends(lichessGame.state(oneMoveEach, 'resign', 'black'));
@@ -243,11 +244,11 @@ describe('resigning a game against the computer', () => {
   test('should not be offered again while Lichess has yet to end the game', async () => {
     const {resigning} = await opensBoard(oneMoveEach);
 
-    await chessGame.chooseFromMenu('Resign');
-    expect(await chessGame.menuOffers()).not.toContain('Resign');
+    await gameMenu.choose('Resign');
+    expect(await gameMenu.offers()).not.toContain('Resign');
     await resigning.takes();
 
-    expect(await chessGame.menuOffers()).not.toContain('Resign');
+    expect(await gameMenu.offers()).not.toContain('Resign');
     expect(resigning.sent).toEqual(['Xe0KZgVJ']);
   });
 
@@ -257,12 +258,12 @@ describe('resigning a game against the computer', () => {
     stream.sends(lichessGame.state(oneMoveEach, 'resign', 'black'));
     expect(await chessGame.resultSaid('You resigned. The computer wins.')).toBeVisible();
 
-    expect(await chessGame.menuOffers()).not.toContain('Resign');
+    expect(await gameMenu.offers()).not.toContain('Resign');
   });
 
   test('should leave the result to Lichess when the computer gives checkmate first', async () => {
     const {stream, resigning} = await opensBoard(movesBeforeComputerMates);
-    await chessGame.chooseFromMenu('Resign');
+    await gameMenu.choose('Resign');
 
     stream.sends(lichessGame.state(`${movesBeforeComputerMates} d8h4`, 'mate', 'black'));
     expect(await chessGame.resultSaid('Checkmate. The computer wins.')).toBeVisible();
@@ -274,7 +275,7 @@ describe('resigning a game against the computer', () => {
 
   test('should leave the result to Lichess when it refuses before it says the computer gave checkmate', async () => {
     const {stream, resigning} = await opensBoard(movesBeforeComputerMates);
-    await chessGame.chooseFromMenu('Resign');
+    await gameMenu.choose('Resign');
     await resigning.refuses();
     expect(await chessGame.resultSaid(notTaken)).toBeVisible();
 
@@ -282,12 +283,12 @@ describe('resigning a game against the computer', () => {
 
     expect(await chessGame.resultSaid('Checkmate. The computer wins.')).toBeVisible();
     expect(chessGame.saidIfAny(notTaken)).toBeNull();
-    expect(await chessGame.menuOffers()).not.toContain('Resign');
+    expect(await gameMenu.offers()).not.toContain('Resign');
   });
 
   test('should say it may not have got through when Lichess does not answer', async () => {
     const {resigning} = await opensBoard(oneMoveEach);
-    await chessGame.chooseFromMenu('Resign');
+    await gameMenu.choose('Resign');
 
     await resigning.goesSilent();
 
@@ -297,7 +298,7 @@ describe('resigning a game against the computer', () => {
 
   test('should say Lichess did not take it when Lichess refuses it', async () => {
     const {resigning} = await opensBoard(oneMoveEach);
-    await chessGame.chooseFromMenu('Resign');
+    await gameMenu.choose('Resign');
 
     await resigning.refuses();
 
@@ -306,7 +307,7 @@ describe('resigning a game against the computer', () => {
 
   test('should say Lichess is busy when it asks for a wait', async () => {
     const {resigning} = await opensBoard(oneMoveEach);
-    await chessGame.chooseFromMenu('Resign');
+    await gameMenu.choose('Resign');
 
     await resigning.refuses(429);
 
@@ -315,7 +316,7 @@ describe('resigning a game against the computer', () => {
 
   test('should say the sign-in changed when the player has signed in again since', async () => {
     const {resigning, browser} = await opensBoard(oneMoveEach);
-    await chessGame.chooseFromMenu('Resign');
+    await gameMenu.choose('Resign');
     await waitFor(() => expect(resigning.sent).toHaveLength(1));
     signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_newer');
 
@@ -327,11 +328,11 @@ describe('resigning a game against the computer', () => {
 
   test('should be open to the player again after one that did not get through', async () => {
     const {resigning} = await opensBoard(oneMoveEach);
-    await chessGame.chooseFromMenu('Resign');
+    await gameMenu.choose('Resign');
     await resigning.goesSilent();
     expect(await chessGame.resultSaid(notAnswered)).toBeVisible();
 
-    await chessGame.chooseFromMenu('Resign');
+    await gameMenu.choose('Resign');
 
     await waitFor(() => expect(resigning.sent).toHaveLength(2));
   });
@@ -339,7 +340,7 @@ describe('resigning a game against the computer', () => {
   test('should leave a picked up piece in the player’s hand when it does not get through', async () => {
     const {resigning} = await opensBoard(oneMoveEach);
     await waitFor(async () => expect(await chessGame.heard()).toBe('Your move.'));
-    await chessGame.chooseFromMenu('Resign');
+    await gameMenu.choose('Resign');
     await chessGame.press('g1');
 
     await resigning.goesSilent();

@@ -3,6 +3,10 @@ import {TestApp} from '@__test_support/TestApp';
 import {render, waitFor} from '@testing-library/react';
 import {site} from '@pages/__test_support';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
+import {chessClub} from '../Chess/ChessClub/__test_support/chessClub';
+import {moveList} from '../Chess/ChessGame/MovesCard/MoveList/__test_support/moveList';
+import {promotionChoice} from '../Chess/ChessGame/PromotionChoice/__test_support/promotionChoice';
+import {gameMenu} from '../Chess/gameMenu/GameMenu/__test_support/gameMenu';
 import {openChessGame} from '../Chess/__test_support/openChessGame';
 
 describe('Games', () => {
@@ -21,13 +25,13 @@ describe('Games', () => {
   test('the chess club is headed by its name', async () => {
     render(<TestApp at={Paths.games}/>);
 
-    expect(await chessGame.clubHeading()).toBeInTheDocument();
+    expect(await chessClub.heading()).toBeInTheDocument();
   });
 
   test('the chess club is named by its heading', async () => {
     render(<TestApp at={Paths.games}/>);
 
-    expect(await chessGame.clubFound()).toContainElement(await chessGame.clubHeading());
+    expect(await chessClub.found()).toContainElement(await chessClub.heading());
   });
 
   test('the game names its two sides, White first and Black after', async () => {
@@ -111,7 +115,7 @@ describe('the moves of the game', () => {
   test('should be none before the first move', async () => {
     openChessGame();
 
-    expect(await chessGame.movesHeard()).toEqual([]);
+    expect(await moveList.heard()).toEqual([]);
   });
 
   test('should be read to a screen reader in words, White’s and then Black’s', async () => {
@@ -122,7 +126,7 @@ describe('the moves of the game', () => {
 
     await chessGame.press('e5');
 
-    expect(await chessGame.movesHeard()).toEqual([['1.', 'knight to f3, Nf3', 'pawn to e5, e5']]);
+    expect(await moveList.heard()).toEqual([['1.', 'knight to f3, Nf3', 'pawn to e5, e5']]);
   });
 
   test('should be written in chess notation', async () => {
@@ -130,9 +134,9 @@ describe('the moves of the game', () => {
 
     await chessGame.pressInTurn('g1', 'f3', 'e7', 'e5', 'f3', 'e5');
 
-    expect(await chessGame.wordsOfMove('Nf3')).toBeVisible();
-    expect(await chessGame.wordsOfMove('e5')).toBeVisible();
-    expect(await chessGame.wordsOfMove('Nxe5')).toBeVisible();
+    expect(await moveList.wordsOf('Nf3')).toBeVisible();
+    expect(await moveList.wordsOf('e5')).toBeVisible();
+    expect(await moveList.wordsOf('Nxe5')).toBeVisible();
   });
 
   test('should leave Black’s place empty until Black has moved', async () => {
@@ -141,7 +145,7 @@ describe('the moves of the game', () => {
 
     await chessGame.press('e4');
 
-    expect(await chessGame.movesHeard()).toEqual([['1.', 'pawn to e4, e4']]);
+    expect(await moveList.heard()).toEqual([['1.', 'pawn to e4, e4']]);
   });
 
   test('should tell a screen reader the move shown is the current step while the game goes on', async () => {
@@ -150,7 +154,7 @@ describe('the moves of the game', () => {
 
     await chessGame.press('e4');
 
-    expect(await chessGame.playedMove('pawn to e4, e4')).toHaveAttribute('aria-current', 'step');
+    expect(await moveList.move('pawn to e4, e4')).toHaveAttribute('aria-current', 'step');
   });
 });
 
@@ -158,108 +162,108 @@ describe('the moves from the keyboard', () => {
   const afterThreeMoves = async (): Promise<void> => {
     openChessGame();
     await chessGame.pressInTurn('e2', 'e4', 'e7', 'e5', 'g1', 'f3');
-    await chessGame.tabIntoMoves();
+    await moveList.tabInto();
   };
 
   test('should take Tab to the newest move', async () => {
     await afterThreeMoves();
 
-    expect(await chessGame.playedMove('knight to f3, Nf3')).toHaveFocus();
+    expect(await moveList.move('knight to f3, Nf3')).toHaveFocus();
   });
 
   test('should go to the move before with the left arrow', async () => {
     await afterThreeMoves();
 
-    await chessGame.moveKey('ArrowLeft');
+    await moveList.key('ArrowLeft');
 
-    expect(await chessGame.playedMove('pawn to e5, e5')).toHaveFocus();
+    expect(await moveList.move('pawn to e5, e5')).toHaveFocus();
   });
 
   test('should go to the move after with the right arrow', async () => {
     await afterThreeMoves();
-    await chessGame.moveKey('Home');
+    await moveList.key('Home');
 
-    await chessGame.moveKey('ArrowRight');
+    await moveList.key('ArrowRight');
 
-    expect(await chessGame.playedMove('pawn to e5, e5')).toHaveFocus();
+    expect(await moveList.move('pawn to e5, e5')).toHaveFocus();
   });
 
   test('should go to the same side’s move before with the up arrow', async () => {
     await afterThreeMoves();
 
-    await chessGame.moveKey('ArrowUp');
+    await moveList.key('ArrowUp');
 
-    expect(await chessGame.playedMove('pawn to e4, e4')).toHaveFocus();
+    expect(await moveList.move('pawn to e4, e4')).toHaveFocus();
   });
 
   test('should go to the same side’s move after with the down arrow', async () => {
     await afterThreeMoves();
-    await chessGame.moveKey('Home');
+    await moveList.key('Home');
 
-    await chessGame.moveKey('ArrowDown');
+    await moveList.key('ArrowDown');
 
-    expect(await chessGame.playedMove('knight to f3, Nf3')).toHaveFocus();
+    expect(await moveList.move('knight to f3, Nf3')).toHaveFocus();
   });
 
   test('should go to the first move with Home', async () => {
     await afterThreeMoves();
 
-    await chessGame.moveKey('Home');
+    await moveList.key('Home');
 
-    expect(await chessGame.playedMove('pawn to e4, e4')).toHaveFocus();
+    expect(await moveList.move('pawn to e4, e4')).toHaveFocus();
   });
 
   test('should go to the newest move with End', async () => {
     await afterThreeMoves();
-    await chessGame.moveKey('Home');
+    await moveList.key('Home');
 
-    await chessGame.moveKey('End');
+    await moveList.key('End');
 
-    expect(await chessGame.playedMove('knight to f3, Nf3')).toHaveFocus();
+    expect(await moveList.move('knight to f3, Nf3')).toHaveFocus();
   });
 
   test('should take Tab out of the list from a move the arrows reached', async () => {
     await afterThreeMoves();
-    await chessGame.moveKey('Home');
+    await moveList.key('Home');
 
     await chessGame.tabOut();
 
-    expect(await chessGame.isFocusInMoves()).toBe(false);
+    expect(await moveList.hasFocus()).toBe(false);
   });
 
   test('should take Tab back to the move the arrows reached', async () => {
     await afterThreeMoves();
-    await chessGame.moveKey('Home');
+    await moveList.key('Home');
     await chessGame.tabBack();
 
     await chessGame.tabOut();
 
-    expect(await chessGame.playedMove('pawn to e4, e4')).toHaveFocus();
+    expect(await moveList.move('pawn to e4, e4')).toHaveFocus();
   });
 
   test('should take Tab to the newest move again once another is played', async () => {
     await afterThreeMoves();
-    await chessGame.moveKey('Home');
+    await moveList.key('Home');
     await chessGame.press('d7');
     await chessGame.press('d6');
 
-    await chessGame.tabIntoMoves();
+    await moveList.tabInto();
 
-    expect(await chessGame.playedMove('pawn to d6, d6')).toHaveFocus();
+    expect(await moveList.move('pawn to d6, d6')).toHaveFocus();
   });
 
   test('should stay on a move with no move after it on the same side', async () => {
     await afterThreeMoves();
-    await chessGame.moveKey('ArrowLeft');
+    await moveList.key('ArrowLeft');
 
-    await chessGame.moveKey('ArrowDown');
+    await moveList.key('ArrowDown');
 
-    expect(await chessGame.playedMove('pawn to e5, e5')).toHaveFocus();
+    expect(await moveList.move('pawn to e5, e5')).toHaveFocus();
   });
 
   test('should leave the focus on the board when a move is made after an arrow key in the moves', async () => {
     await afterThreeMoves();
-    await chessGame.moveKey('ArrowLeft');
+    await moveList.key('ArrowLeft');
 
     await chessGame.pressInTurn('b8', 'c6');
 
@@ -278,25 +282,25 @@ describe('a move in words', () => {
   test('should stay hidden until a player asks', async () => {
     await opensAfterKnightMove();
 
-    expect(await chessGame.wordsOfMove(inWords)).not.toBeVisible();
+    expect(await moveList.wordsOf(inWords)).not.toBeVisible();
   });
 
   test('should show while the mouse rests on the move', async () => {
     await opensAfterKnightMove();
 
-    await chessGame.pointAtMove('knight to f3, Nf3');
+    await moveList.pointAt('knight to f3, Nf3');
 
-    const words = await chessGame.wordsOfMove(inWords);
+    const words = await moveList.wordsOf(inWords);
     await waitFor(() => expect(words).toBeVisible());
   });
 
   test('should hide once the mouse leaves the move', async () => {
     await opensAfterKnightMove();
-    await chessGame.pointAtMove('knight to f3, Nf3');
-    const words = await chessGame.wordsOfMove(inWords);
+    await moveList.pointAt('knight to f3, Nf3');
+    const words = await moveList.wordsOf(inWords);
     await waitFor(() => expect(words).toBeVisible());
 
-    await chessGame.pointAwayFromMove('knight to f3, Nf3');
+    await moveList.pointAwayFrom('knight to f3, Nf3');
 
     expect(words).not.toBeVisible();
   });
@@ -304,17 +308,17 @@ describe('a move in words', () => {
   test('should show when the keyboard reaches the move', async () => {
     await opensAfterKnightMove();
 
-    await chessGame.tabIntoMoves();
+    await moveList.tabInto();
 
-    expect(await chessGame.wordsOfMove(inWords)).toBeVisible();
+    expect(await moveList.wordsOf(inWords)).toBeVisible();
   });
 
   test('should show when the move is pressed', async () => {
     await opensAfterKnightMove();
 
-    await chessGame.pressMove('knight to f3, Nf3');
+    await moveList.press('knight to f3, Nf3');
 
-    expect(await chessGame.wordsOfMove(inWords)).toBeVisible();
+    expect(await moveList.wordsOf(inWords)).toBeVisible();
   });
 });
 
@@ -442,14 +446,14 @@ describe('the chess board', () => {
 
     await chessGame.bringPawnToLastRow();
 
-    expect(chessGame.promotionOffers()).toEqual(['Queen', 'Rook', 'Bishop', 'Knight']);
+    expect(promotionChoice.offers()).toEqual(['Queen', 'Rook', 'Bishop', 'Knight']);
   });
 
   test('should stand the piece the player chose on the last row', async () => {
     openChessGame();
     await chessGame.bringPawnToLastRow();
 
-    await chessGame.become('Knight');
+    await promotionChoice.become('Knight');
 
     expect(await chessGame.nameOf('b8')).toBe('b8, white knight');
   });
@@ -458,16 +462,16 @@ describe('the chess board', () => {
     openChessGame();
     await chessGame.bringPawnToLastRow();
 
-    await chessGame.become('Queen');
+    await promotionChoice.become('Queen');
 
-    expect(chessGame.promotionIfAny()).not.toBeInTheDocument();
+    expect(promotionChoice.ifAny()).not.toBeInTheDocument();
   });
 
   test('should say the move and what the pawn became', async () => {
     openChessGame();
     await chessGame.bringPawnToLastRow();
 
-    await chessGame.become('Queen');
+    await promotionChoice.become('Queen');
 
     expect(await chessGame.nameOf('b8')).toBe('b8, white queen');
     expect(await chessGame.heard()).toBe('White pawn, b7 to b8, becoming a queen. Black to move');
@@ -477,7 +481,7 @@ describe('the chess board', () => {
     openChessGame();
     await chessGame.bringPawnToLastRow();
 
-    await chessGame.takeMoveBack();
+    await promotionChoice.takeMoveBack();
 
     await waitFor(async () => expect(await chessGame.square('b7')).toHaveFocus());
     expect(await chessGame.nameOf('b7')).toBe('b7, white pawn');
@@ -565,7 +569,7 @@ describe('the chess board', () => {
     await chessGame.press('h4');
 
     expect(await chessGame.resultSaid('Checkmate. Black wins.')).toBeVisible();
-    expect(await chessGame.menuOffers()).toEqual(['Play again', 'Back to the dashboard']);
+    expect(await gameMenu.offers()).toEqual(['Play again', 'Back to the dashboard']);
   });
 
   test('should say that a draw can be claimed the third time a position comes up', async () => {
@@ -576,7 +580,7 @@ describe('the chess board', () => {
     expect(chessGame.claimIfAny()).toHaveTextContent(
       'This position has come up three times. Either player can claim a draw from the Game menu.'
     );
-    expect(await chessGame.menuOffers()).toEqual([
+    expect(await gameMenu.offers()).toEqual([
       'Claim a draw', 'Agree a draw', 'White resigns', 'Back to the dashboard'
     ]);
   });
@@ -585,7 +589,7 @@ describe('the chess board', () => {
     openChessGame();
     await chessGame.bringPositionUpThreeTimes();
 
-    await chessGame.chooseFromMenu('Claim a draw');
+    await gameMenu.choose('Claim a draw');
 
     expect(await chessGame.resultSaid('The same position came up three times, and a draw was claimed.')).toBeVisible();
     expect(chessGame.claimIfAny()).not.toBeInTheDocument();
@@ -600,7 +604,7 @@ describe('the chess board', () => {
     await chessGame.pressInTurn('e2', 'e4');
 
     expect(chessGame.claimIfAny()).not.toBeInTheDocument();
-    expect(await chessGame.menuOffers()).toEqual(['Agree a draw', 'Black resigns', 'Back to the dashboard']);
+    expect(await gameMenu.offers()).toEqual(['Agree a draw', 'Black resigns', 'Back to the dashboard']);
   });
 
   test('should say why a press was turned away in the claim’s place until a piece is picked up', async () => {
@@ -649,7 +653,7 @@ describe('the chess board', () => {
   test('should offer a draw and White’s resigning on White’s move', async () => {
     openChessGame();
 
-    expect(await chessGame.menuOffers()).toEqual(['Agree a draw', 'White resigns', 'Back to the dashboard']);
+    expect(await gameMenu.offers()).toEqual(['Agree a draw', 'White resigns', 'Back to the dashboard']);
   });
 
   test('should say why a press on the other side’s piece was turned away', async () => {
@@ -687,7 +691,7 @@ describe('the chess board', () => {
 
   test('should say why a press was turned away once the game has ended', async () => {
     openChessGame();
-    await chessGame.chooseFromMenu('Agree a draw');
+    await gameMenu.choose('Agree a draw');
 
     await chessGame.press('e2');
 
@@ -699,7 +703,7 @@ describe('the chess board', () => {
     await chessGame.press('e2');
     await chessGame.press('e4');
 
-    expect(await chessGame.menuOffers()).toEqual(['Agree a draw', 'Black resigns', 'Back to the dashboard']);
+    expect(await gameMenu.offers()).toEqual(['Agree a draw', 'Black resigns', 'Back to the dashboard']);
   });
 
   test('should say who resigned and who wins', async () => {
@@ -707,7 +711,7 @@ describe('the chess board', () => {
     await chessGame.press('e2');
     await chessGame.press('e4');
 
-    await chessGame.chooseFromMenu('Black resigns');
+    await gameMenu.choose('Black resigns');
 
     expect(await chessGame.resultSaid('Black resigned. White wins.')).toBeVisible();
   });
@@ -715,7 +719,7 @@ describe('the chess board', () => {
   test('should say that the players agreed a draw', async () => {
     openChessGame();
 
-    await chessGame.chooseFromMenu('Agree a draw');
+    await gameMenu.choose('Agree a draw');
 
     expect(await chessGame.resultSaid('The players agreed a draw.')).toBeVisible();
   });
@@ -725,7 +729,7 @@ describe('the chess board', () => {
     await chessGame.press('e2');
     await chessGame.press('e4');
 
-    await chessGame.chooseFromMenu('Black resigns');
+    await gameMenu.choose('Black resigns');
 
     expect(await chessGame.heard()).toBe('Black resigned. White wins.');
   });
@@ -733,14 +737,14 @@ describe('the chess board', () => {
   test('should mark neither side to move once the game has ended', async () => {
     openChessGame();
 
-    await chessGame.chooseFromMenu('White resigns');
+    await gameMenu.choose('White resigns');
 
     expect(await chessGame.sidesMarkedToMove()).toEqual([]);
   });
 
   test('should pick nothing up once the game has ended', async () => {
     openChessGame();
-    await chessGame.chooseFromMenu('White resigns');
+    await gameMenu.choose('White resigns');
 
     await chessGame.press('e2');
 
@@ -750,7 +754,7 @@ describe('the chess board', () => {
   test('should say that a square does nothing once the game has ended', async () => {
     openChessGame();
 
-    await chessGame.chooseFromMenu('White resigns');
+    await gameMenu.choose('White resigns');
 
     expect(await chessGame.square('e2')).toHaveAttribute('aria-disabled', 'true');
   });
@@ -763,7 +767,7 @@ describe('the chess board', () => {
 
   test('should still step between squares once the game has ended', async () => {
     openChessGame();
-    await chessGame.chooseFromMenu('White resigns');
+    await gameMenu.choose('White resigns');
     await chessGame.press('e2');
 
     await chessGame.step('ArrowRight');
@@ -774,9 +778,9 @@ describe('the chess board', () => {
   test('should offer neither a draw nor resigning once the game has ended', async () => {
     openChessGame();
 
-    await chessGame.chooseFromMenu('Agree a draw');
+    await gameMenu.choose('Agree a draw');
 
-    expect(await chessGame.menuOffers()).toEqual(['Play again', 'Back to the dashboard']);
+    expect(await gameMenu.offers()).toEqual(['Play again', 'Back to the dashboard']);
   });
 
   test('should keep the tab stop on the square the reader moved to', async () => {

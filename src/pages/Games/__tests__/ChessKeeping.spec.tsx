@@ -9,6 +9,9 @@ import {TestApp} from '@__test_support/TestApp';
 import {site} from '@pages/__test_support/site';
 import {secondTab} from '../Chess/__test_support/secondTab';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
+import {moveList} from '../Chess/ChessGame/MovesCard/MoveList/__test_support/moveList';
+import {promotionChoice} from '../Chess/ChessGame/PromotionChoice/__test_support/promotionChoice';
+import {gameMenu} from '../Chess/gameMenu/GameMenu/__test_support/gameMenu';
 import {chessDashboard} from '../Chess/ChessClub/ChessDashboard/__test_support/chessDashboard';
 import {chessReplay} from '../Chess/ChessGame/MovesCard/__test_support/chessReplay';
 import {openChessGame} from '../Chess/__test_support/openChessGame';
@@ -31,7 +34,7 @@ const goBackInUnkeptGame = async (): Promise<void> => {
   await chessDashboard.starts();
   await chessGame.whitePlays();
   await blackAnswers();
-  await chessGame.chooseFromMenu('White resigns');
+  await gameMenu.choose('White resigns');
   await chessReplay.presses('Back one move');
   await waitFor(() => expect(chessReplay.address()).toBe('?games-board=new&games-move=1'));
 };
@@ -91,7 +94,7 @@ describe('keeping a chess game', () => {
     openChessGame(page);
     await chessGame.whitePlays();
 
-    await chessGame.chooseFromMenu('Black resigns');
+    await gameMenu.choose('Black resigns');
 
     expect(keptIn(page).map(({ending}) => ending)).toEqual([{type: 'resigned', side: 'black'}]);
   });
@@ -100,7 +103,7 @@ describe('keeping a chess game', () => {
     openChessGame();
     await chessGame.whitePlays();
 
-    await chessGame.followFromMenu('Back to the dashboard');
+    await gameMenu.follow('Back to the dashboard');
 
     expect(await chessDashboard.diagrams()).toEqual(['The board after 1 move']);
   });
@@ -108,7 +111,7 @@ describe('keeping a chess game', () => {
   test('should put a player who continues a game from the keyboard one Tab from its board', async () => {
     openChessGame();
     await chessGame.whitePlays();
-    await chessGame.followFromMenu('Back to the dashboard');
+    await gameMenu.follow('Back to the dashboard');
     await waitFor(() => expect(chessDashboard.playHeading()).toHaveFocus());
 
     await chessDashboard.continuesFirstByKeyboard();
@@ -123,10 +126,10 @@ describe('keeping a chess game', () => {
     const {time, movesTo} = readerTime.heldIn('UTC', '2026-12-19T12:00:00Z');
     openChessGame(page, time);
     await chessGame.whitePlays();
-    await chessGame.chooseFromMenu('Black resigns');
+    await gameMenu.choose('Black resigns');
 
     movesTo('2026-12-19T12:01:00Z');
-    await chessGame.followFromMenu('Play again');
+    await gameMenu.follow('Play again');
     await chessGame.whitePlays();
 
     expect(keptIn(page).map(({ending}) => ending?.type)).toEqual([undefined, 'resigned']);
@@ -135,9 +138,9 @@ describe('keeping a chess game', () => {
   test('should set the board up again when the players play again and nothing is kept', async () => {
     openWithStorageBlocked();
     await chessGame.whitePlays();
-    await chessGame.chooseFromMenu('Black resigns');
+    await gameMenu.choose('Black resigns');
 
-    await chessGame.followFromMenu('Play again');
+    await gameMenu.follow('Play again');
 
     expect(await chessGame.turnSaid()).toBe('White to move');
     expect(await chessGame.nameOf('e2')).toBe('e2, white pawn');
@@ -146,12 +149,12 @@ describe('keeping a chess game', () => {
   test('should set the board up again each time the players play again and nothing is kept', async () => {
     openWithStorageBlocked(Paths.games);
     await chessDashboard.starts();
-    await chessGame.chooseFromMenu('White resigns');
-    await chessGame.followFromMenu('Play again');
+    await gameMenu.choose('White resigns');
+    await gameMenu.follow('Play again');
     await chessGame.whitePlays();
-    await chessGame.chooseFromMenu('Black resigns');
+    await gameMenu.choose('Black resigns');
 
-    await chessGame.followFromMenu('Play again');
+    await gameMenu.follow('Play again');
 
     expect(await chessGame.turnSaid()).toBe('White to move');
   });
@@ -186,7 +189,7 @@ describe('keeping a chess game', () => {
   test('should set the board up again when the players play again after going back and nothing is kept', async () => {
     await goBackInUnkeptGame();
 
-    await chessGame.followFromMenu('Play again');
+    await gameMenu.follow('Play again');
 
     expect(await chessGame.turnSaid()).toBe('White to move');
     expect(await chessGame.nameOf('e2')).toBe('e2, white pawn');
@@ -234,7 +237,7 @@ describe('keeping a chess game', () => {
     await chessGame.whitePlays();
     browser.fillsUp();
 
-    await chessGame.chooseFromMenu('Black resigns');
+    await gameMenu.choose('Black resigns');
 
     expect(await chessGame.heard()).toBe('Black resigned. White wins. ' +
       'This browser has no more room, so moves from here on are not kept. You can play on.');
@@ -322,7 +325,7 @@ describe('a chess game the players come back to with Back', () => {
     render(<TestApp cameFrom={Paths.home} at={Paths.games} page={freshBrowser().tab()}/>);
     await chessDashboard.starts();
     await chessGame.whitePlays();
-    await chessGame.followFromMenu('Back to the dashboard');
+    await gameMenu.follow('Back to the dashboard');
     await chessDashboard.starts();
     await chessGame.press('d2');
     await chessGame.press('d4');
@@ -371,26 +374,26 @@ describe('a chess game changed in another tab', () => {
     openChessGame(browser.tab());
     await chessGame.whitePlays();
     await blackAnswers();
-    await chessGame.tabIntoMoves();
-    await chessGame.moveKey('Home');
+    await moveList.tabInto();
+    await moveList.key('Home');
 
     secondTab.changesGame(browser, game => ({...game, moves: [...game.moves, {from: 'g1', to: 'f3'}]}));
 
-    expect(await chessGame.playedMoveOnceListed('knight to f3, Nf3')).toBeVisible();
-    expect(await chessGame.playedMove('pawn to e4, e4')).toHaveFocus();
-    await chessGame.moveKey('ArrowRight');
-    expect(await chessGame.playedMove('pawn to e5, e5')).toHaveFocus();
+    expect(await moveList.moveOnceListed('knight to f3, Nf3')).toBeVisible();
+    expect(await moveList.move('pawn to e4, e4')).toHaveFocus();
+    await moveList.key('ArrowRight');
+    expect(await moveList.move('pawn to e5, e5')).toHaveFocus();
   });
 
   test('should no longer ask what a pawn becomes once it has ended', async () => {
     const browser = freshBrowser();
     openChessGame(browser.tab());
     await chessGame.bringPawnToLastRow();
-    expect(chessGame.promotionOffers()).toContain('Queen');
+    expect(promotionChoice.offers()).toContain('Queen');
 
     secondTab.changesGame(browser, game => ({...game, ending: {type: 'resigned', side: 'white'}}));
 
     expect(await chessGame.resultSaid('White resigned. Black wins.')).toBeVisible();
-    expect(chessGame.promotionIfAny()).toBeNull();
+    expect(promotionChoice.ifAny()).toBeNull();
   });
 });

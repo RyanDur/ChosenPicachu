@@ -8,6 +8,7 @@ import {Move} from '@components/chess';
 import {TimeLeft} from '@components/chess/clock';
 import {lichessGame} from '@components/lichess/__test_support';
 import {chessGame} from '../../__test_support/chessGame';
+import {gameMenu} from '../../../gameMenu/GameMenu/__test_support/gameMenu';
 import {chessDashboard} from '../../../ChessClub/ChessDashboard/__test_support/chessDashboard';
 import {openKeptGame} from '../../../__test_support/openKeptGame';
 import {KeptGame, keptGames} from '../../../keptGames';
@@ -139,7 +140,7 @@ describe('the clocks beside the names', () => {
     await chessGame.found();
     await passes(5 * millisecondsInSecond);
 
-    await chessGame.followFromMenu('Back to the dashboard');
+    await gameMenu.follow('Back to the dashboard');
 
     await waitFor(() => expect(keptGames.readFrom(page).map(({games}) => games[0].timeLeft?.white).orElse(0))
       .toBe(595_000));
