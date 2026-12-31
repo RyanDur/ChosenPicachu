@@ -3,9 +3,9 @@ import {classes} from '@components';
 import {Side} from '@components/chess/pieces';
 import {useOpenGame} from '../../../game/openGame';
 import {gameWords} from '../../../gameWords';
-import {Standing, useSideClock} from './useSideClock';
+import {ClockStanding, useSideClock} from './useSideClock';
 
-const clockLook: Readonly<Record<Standing, string>> = {
+const clockLook: Readonly<Record<ClockStanding, string>> = {
   waiting: 'card club-outlined muted-ink',
   running: 'clock-running bold',
   low: 'clock-running clock-low bold',
