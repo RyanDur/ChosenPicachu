@@ -13,6 +13,7 @@ import {movesCardFold} from '../ChessClub/__test_support/movesCardFold';
 import {chessReplay} from '../ChessGame/MovesCard/__test_support/chessReplay';
 import {stepPauseWaitMilliseconds} from '../ChessGame/MovesCard/__test_support/stepPauseWaitMilliseconds';
 import {openWithStorageBlocked} from '../__test_support/openWithStorageBlocked';
+import {newGame} from '../newGame/NewGame/__test_support/newGame';
 
 const open = (query: string, page = freshBrowser().tab()): void => {
   render(<TestApp at={`${Paths.games}${query}`} page={page}/>);
@@ -126,7 +127,7 @@ describe('hiding the details of a chess game', () => {
   test('should not offer to hide anything on the dashboard', async () => {
     open('?games-details=hidden');
 
-    await chessDashboard.says('Both players share this screen. The game is kept as an anonymous board. ' +
+    await newGame.says('Both players share this screen. The game is kept as an anonymous board. ' +
       'Sign in first to keep it as yours.');
 
     expect(movesCardFold.offered()).toEqual([]);

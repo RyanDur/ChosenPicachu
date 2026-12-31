@@ -11,6 +11,7 @@ import {unopenedGameNote} from '../../../boards/KeptBoards/__test_support/unopen
 import {KeptGame, keptGames} from '../../../keptGames';
 import {keptBoards} from '../../../boards/KeptBoards/__test_support/keptBoards';
 import {anonymousBoards} from '../../../boards/KeptBoards/__test_support/anonymousBoards';
+import {newGame} from '../../../newGame/NewGame/__test_support/newGame';
 
 const oneMoveGame: KeptGame = {type: 'local', id: 'one', lastPlayed: 1, moves: [{from: 'e2', to: 'e4'}]};
 
@@ -46,7 +47,7 @@ describe('the chess dashboard', () => {
   test('should say before a game that it is kept as an anonymous board while signed out', async () => {
     open(tabHolding());
 
-    expect(await chessDashboard.says('Both players share this screen. The game is kept as an anonymous board. ' +
+    expect(await newGame.says('Both players share this screen. The game is kept as an anonymous board. ' +
       'Sign in first to keep it as yours.')).toBeVisible();
   });
 
@@ -54,7 +55,7 @@ describe('the chess dashboard', () => {
     openWithStorageBlocked(Paths.games);
     await chessDashboard.boardsHeading();
 
-    expect(chessDashboard.saysIfAny(/The game is kept/)).toBeNull();
+    expect(await newGame.saysIfAny(/The game is kept/)).toBeNull();
   });
 
   test('should say when no games are kept', async () => {
