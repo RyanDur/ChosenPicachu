@@ -1,4 +1,4 @@
-import {Maybe, maybe, not} from '@ryandur/sand';
+import {Maybe, maybe, not, nothing, some} from '@ryandur/sand';
 import {actions, reducers} from '@components/store';
 import type {DeclineReason, IncomingChallenge, AnswerFailure, ChallengeStreamNews} from '@components/lichess/challenges';
 
@@ -21,7 +21,7 @@ export type ChallengeInbox = {
   readonly asked: readonly SentAnswer[];
   readonly answered: readonly string[];
   readonly opened: string;
-  readonly outcome?: AnswerOutcome;
+  readonly outcome: Maybe<AnswerOutcome>;
 };
 
 type PlayerChallenge = {readonly player?: string; readonly challenge: IncomingChallenge};
@@ -37,7 +37,8 @@ export type ChallengeInboxChange =
 const none: IncomingChallenge = {id: '', color: 'either', isRated: false};
 
 const initial = (player?: string): ChallengeInbox => ({
-  player, isHeardInAnotherTab: false, challenges: [], triesFailed: 0, asked: [], answered: [], opened: ''
+  player, isHeardInAnotherTab: false, challenges: [], triesFailed: 0, asked: [], answered: [], opened: '',
+  outcome: nothing()
 });
 
 const about = (held: ChallengeInbox, player?: string): ChallengeInbox =>
@@ -87,7 +88,7 @@ const isNotAnswered = (
   const stands: Record<AnswerFailure, () => ChallengeInbox> = {
     busy: () => asks(inbox, {...asked, standing: 'busy'}),
     silent: () => asks(inbox, {...asked, standing: 'silent'}),
-    gone: () => ({...without(inbox, id), outcome: {type: 'gone', challenge}}),
+    gone: () => ({...without(inbox, id), outcome: some<AnswerOutcome>({type: 'gone', challenge})}),
     signInEnded: () => stopsAsking(inbox, id),
     signedOut: () => stopsAsking(inbox, id)
   };
@@ -98,10 +99,10 @@ const changed = reducers.from<ChallengeInbox, ChallengeInboxChange>({
   told: (inbox, {news}): ChallengeInbox => hears(inbox, news),
   playerGone: (): ChallengeInbox => initial(),
   asked: (inbox, {challenge: {id}, answer}): ChallengeInbox =>
-    ({...asks(inbox, {id, answer, standing: 'asking'}), outcome: undefined}),
+    ({...asks(inbox, {id, answer, standing: 'asking'}), outcome: nothing()}),
   accepted: (inbox, {challenge}): ChallengeInbox => opens(inbox, challenge.id),
   declined: (inbox, {challenge, reason}): ChallengeInbox =>
-    ({...without(inbox, challenge.id), outcome: {type: 'declined', challenge, reason}}),
+    ({...without(inbox, challenge.id), outcome: some<AnswerOutcome>({type: 'declined', challenge, reason})}),
   notAnswered: (inbox, {challenge, why}): ChallengeInbox => askedOf(inbox, challenge.id)
     .map(asked => isNotAnswered(inbox, asked, challenge, why)).orElse(inbox)
 });
