@@ -1,7 +1,8 @@
 import {asyncFailure, asyncSuccess, has, maybe, not, Result} from '@ryandur/sand';
 import {unions} from '@components/unions';
+import type {LichessTime} from '../lichessTime';
 import type {PlayerAccess} from '../playerAccess';
-import type {PlayerRequest} from '../playerRequest';
+import type {LichessRequest} from '../playerRequest';
 import type {ReadFailure} from '../readFailure';
 import type {Rest} from '../requestQueue';
 import {account, type HeldSignIn} from '../signIn';
@@ -24,10 +25,11 @@ export type FollowedGameActs = {
   readonly readsWaitingChat: (chat: WaitingChat, tell: (news: GameNews) => void) => () => void;
 };
 
-type FollowedGameNeeds = Omit<PlayerRequest, 'token'> & {
+type FollowedGameNeeds = LichessRequest & {
   readonly access: Pick<PlayerAccess, 'signedIn' | 'reads' | 'follows'>;
   readonly learned: HeldSignIn['learned'];
   readonly rest: Rest;
+  readonly after: LichessTime['after'];
 };
 
 const isLast = (news: GameNews): boolean => unions.caseOf(news, {
@@ -45,12 +47,12 @@ const isLast = (news: GameNews): boolean => unions.caseOf(news, {
 });
 
 export const followedGameActs = (
-  {access, learned, rest, lichess, lichessRequests}: FollowedGameNeeds
+  {access, learned, rest, after, ...request}: FollowedGameNeeds
 ): FollowedGameActs => {
   const isChildAccount = (): Result.Async<boolean, ReadFailure | 'signedOut'> =>
     access.reads<boolean, ReadFailure>(({token, isChildAccount: known}) => maybe(known).either(
       answer => asyncSuccess<boolean, ReadFailure>(answer),
-      () => account.isChild({lichessRequests, lichess, token})
+      () => account.isChild({...request, token})
         .onSuccess(answer => learned({token, isChildAccount: answer}))
     ));
 
@@ -64,7 +66,7 @@ export const followedGameActs = (
     .mBind(isChild => isChild
       ? asyncFailure<ChatReadFailure | 'withheld', readonly NamedLine[]>('withheld')
       : access.reads<readonly NamedLine[], ReadFailure>(({token}) =>
-        gameChat.read({lichessRequests, lichess, token, id, leaving})));
+        gameChat.read({...request, token, id, leaving})));
 
   const readsChatOnce = ({id, tell, leaving}: ChatFollower, names: Names): void => followedChat({
     reads: () => readsChat({id, tell, leaving}),
@@ -78,7 +80,7 @@ export const followedGameActs = (
       turnOf: () => `chess-game:${shownGame.id}`,
       inTab: tab => tell({type: 'followedBy', tab}),
       listens: ({token, name}, hears) => gameStream.listen({
-        ...shownGame, lichess, token, player: name, rest,
+        ...shownGame, lichess: request.lichess, token, player: name, rest, timeouts: request.timeouts, after,
         readsChat: leaving => readsChat({id: shownGame.id, tell: hears, leaving})
       }, hears),
       isLast,

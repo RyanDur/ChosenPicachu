@@ -2,6 +2,7 @@ import {has, maybe, Maybe, Result} from '@ryandur/sand';
 import {reducers, store} from '@components/store';
 import {unions} from '@components/unions';
 import type {LichessBrowser} from '../lichessBrowser';
+import type {RequestTimeouts} from '../requestQueue';
 import {account, SignIn} from './account';
 import {KeptSignIn, keptSignIn} from './keptSignIn';
 import {SignInChange, signInChange} from './signInChange';
@@ -96,10 +97,11 @@ type HeldSignInNeeds = {
   readonly browser: LichessBrowser;
   readonly hearsOfStorage: (tell: () => void) => () => void;
   readonly now: () => number;
+  readonly timeouts: RequestTimeouts;
   readonly lichess: string;
 };
 
-export const heldSignIn = ({browser, hearsOfStorage, now, lichess}: HeldSignInNeeds): HeldSignIn => {
+export const heldSignIn = ({browser, hearsOfStorage, now, timeouts, lichess}: HeldSignInNeeds): HeldSignIn => {
   const read = (): Maybe<KeptSignIn> => keptSignIn.readFrom(browser, now());
   const player = store<Player, SignInChange>({slice: {
     initial: {signInState: signInStateFrom(read(), signedOut)}, reduce: playerAfter
@@ -167,8 +169,8 @@ export const heldSignIn = ({browser, hearsOfStorage, now, lichess}: HeldSignInNe
       browser.dispatchEvent(new Event(lichessAnswered));
     },
     signsOut: () => {
-      account.signOut(lichess, tokensForgotten());
+      account.signOut({lichess, timeouts}, tokensForgotten());
     },
-    signsOutToLeave: () => account.signOutToLeave(lichess, tokensForgotten())
+    signsOutToLeave: () => account.signOutToLeave({lichess, timeouts}, tokensForgotten())
   };
 };

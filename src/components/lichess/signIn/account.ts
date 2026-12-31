@@ -5,7 +5,7 @@ import {decoded, http, HTTPError} from '@transport';
 import {tokenHeader} from '../tokenHeader';
 import {clientId} from './clientId';
 import {PlayerRequest} from '../playerRequest';
-import {requestTimeouts} from '../requestQueue';
+import {type RequestTimeouts, waitLengths} from '../requestQueue';
 import {ReadFailure, readFailure} from '../readFailure';
 
 export type SignIn = {
@@ -18,8 +18,9 @@ export type SignIn = {
 
 export type AccountFailure = 'busy' | 'silent' | 'refused';
 
-type Approval = {
-  readonly lichess: string;
+type AccountRequest = {readonly lichess: string; readonly timeouts: RequestTimeouts};
+
+type Approval = AccountRequest & {
   readonly code: string;
   readonly secret: string;
   readonly returnTo: string;
@@ -55,42 +56,44 @@ const oneAfterAnother = (
 ): Result.Async<void, never> =>
   tokens.reduce((before, token) => before.mBind(() => takeBack(token)), asyncSuccess<void, never>(undefined));
 
-const signOut = (lichess: string, tokens: readonly string[]): Result.Async<void, never> =>
+const signOut = ({lichess, timeouts}: AccountRequest, tokens: readonly string[]): Result.Async<void, never> =>
   oneAfterAnother(tokens, token =>
-    takenBack(lichess, token, requestTimeouts.after(requestTimeouts.stayingMilliseconds)));
+    takenBack(lichess, token, timeouts.signalAfter(waitLengths.answerMilliseconds)));
 
-const signOutToLeave = (lichess: string, tokens: readonly string[]): Result.Async<void, never> =>
+const signOutToLeave = ({lichess, timeouts}: AccountRequest, tokens: readonly string[]): Result.Async<void, never> =>
   oneAfterAnother(tokens, token =>
-    takenBack(lichess, token, requestTimeouts.after(requestTimeouts.leavingMilliseconds)));
+    takenBack(lichess, token, timeouts.signalAfter(waitLengths.leavingMilliseconds)));
 
 const accountOf = (lichess: string, token: string, signal: AbortSignal): Result.Async<unknown, HTTPError> =>
   http.get<unknown>(`${lichess}/api/account`, {headers: tokenHeader.with(token), signal});
 
-const isChild = ({lichessRequests, lichess, token}: PlayerRequest): Result.Async<boolean, ReadFailure> =>
+const isChild = ({lichessRequests, timeouts, lichess, token}: PlayerRequest): Result.Async<boolean, ReadFailure> =>
   lichessRequests
     .askGivingWay(cutInto =>
-      accountOf(lichess, token, requestTimeouts.after(requestTimeouts.stayingMilliseconds, cutInto)))
+      accountOf(lichess, token, timeouts.signalAfter(waitLengths.answerMilliseconds, cutInto)))
     .mBind(decoded.by(childs))
     .or(error => asyncFailure(readFailure.from(error)));
 
-const nameOf = (lichess: string, token: string, signal: AbortSignal): Result.Async<AccountHolder, HTTPError> =>
+const nameOf = (
+  {lichess, timeouts}: AccountRequest, token: string, signal: AbortSignal
+): Result.Async<AccountHolder, HTTPError> =>
   accountOf(lichess, token, signal)
     .mBind(answer => decoded.by(player)(answer).map(({username: name}): AccountHolder =>
       ({name, isChildAccount: maybe(childs.decode(answer)).orElse(undefined)})))
     .or(error => {
-      signOut(lichess, [token]);
+      signOut({lichess, timeouts}, [token]);
       return asyncFailure<HTTPError, AccountHolder>(error);
     });
 
 const signIn = (
-  {lichess, code, secret, returnTo, permissions, now}: Approval
+  {lichess, timeouts, code, secret, returnTo, permissions, now}: Approval
 ): Result.Async<SignIn, AccountFailure> => {
-  const signal = requestTimeouts.after(requestTimeouts.stayingMilliseconds);
+  const signal = timeouts.signalAfter(waitLengths.answerMilliseconds);
   return http.postForm<unknown>(`${lichess}/api/token`, {
     grant_type: 'authorization_code', code, code_verifier: secret, redirect_uri: returnTo, client_id: clientId
   }, {signal})
     .mBind(decoded.by(tokenGiven))
-    .mBind(({access_token: token, expires_in: seconds}) => nameOf(lichess, token, signal)
+    .mBind(({access_token: token, expires_in: seconds}) => nameOf({lichess, timeouts}, token, signal)
       .map((holder): SignIn => ({
         token, ...holder, ends: now + seconds * millisecondsInSecond, permissions
       })))

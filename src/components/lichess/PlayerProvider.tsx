@@ -2,19 +2,12 @@ import {FC, PropsWithChildren, ReactNode, useEffect, useEffectEvent, useMemo, us
 import {Maybe, not} from '@ryandur/sand';
 import {useHydration} from '@components';
 import {unions} from '@components/unions';
-import type {LichessBrowser} from './lichessBrowser';
-import type {LichessTime} from './lichessTime';
-import {playerSession} from './playerSession';
+import {playerSession, type SessionNeeds} from './playerSession';
 import {friendsPermission, type SignInState, type TripFailure} from './signIn';
 import {PlayerActsContext} from './playerActsContext';
 import {LichessPlayer, PlayerContext} from './playerContext';
 
-type LichessNeeds = {
-  readonly browser: LichessBrowser;
-  readonly hearsOfStorage: (tell: () => void) => () => void;
-  readonly time: LichessTime;
-  readonly lichess: string;
-  readonly returnTo: string;
+type LichessNeeds = SessionNeeds & {
   readonly from: string;
   readonly search: string;
   readonly goesBackTo: (from?: string) => void;

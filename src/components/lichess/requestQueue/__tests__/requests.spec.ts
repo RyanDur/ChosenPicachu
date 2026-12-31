@@ -1,9 +1,7 @@
 import {asyncFailure, asyncResult, asyncSuccess, Result} from '@ryandur/sand';
 import {millisecondsInMinute} from 'date-fns/constants';
 import {HTTPError} from '@transport';
-import {heldClock} from '@__test_support/heldClock';
-import {minuteOfRest} from '../minuteOfRest';
-import {requests} from '../requests';
+import {steppedLichess} from '../../__test_support/steppedLichess';
 
 const outcomeOf = async (asked: Result.Async<string, HTTPError>): Promise<string> =>
   (await asked.value).either(answer => answer, error => error);
@@ -11,12 +9,8 @@ const outcomeOf = async (asked: Result.Async<string, HTTPError>): Promise<string
 const refusedForBeingTooMany = (): Result.Async<string, HTTPError> => asyncFailure(HTTPError.TOO_MANY_REQUESTS);
 
 describe('the requests made of Lichess', () => {
-  afterEach(() => {
-    vi.useRealTimers();
-  });
-
   test('should wait for the one before to be answered', async () => {
-    const lichessRequests = requests(minuteOfRest());
+    const {lichessRequests} = steppedLichess().request;
     const sent: string[] = [];
     const answers: ((answer: string) => void)[] = [];
     lichessRequests.ask(() => {
@@ -36,15 +30,14 @@ describe('the requests made of Lichess', () => {
   });
 
   test('should go on after one that failed', async () => {
-    const lichessRequests = requests(minuteOfRest());
+    const {lichessRequests} = steppedLichess().request;
     lichessRequests.ask(() => asyncFailure<HTTPError, string>(HTTPError.NETWORK_ERROR));
 
     expect(await outcomeOf(lichessRequests.ask(() => asyncSuccess('answered')))).toBe('answered');
   });
 
   test('should be answered at once, and not sent, for the minute after Lichess says there are too many', async () => {
-    heldClock.hold();
-    const lichessRequests = requests(minuteOfRest());
+    const {lichessRequests} = steppedLichess().request;
     const sent: string[] = [];
     await lichessRequests.ask(refusedForBeingTooMany).value;
 
@@ -58,26 +51,28 @@ describe('the requests made of Lichess', () => {
   });
 
   test('should be sent again once that minute is over', async () => {
-    heldClock.hold();
-    const lichessRequests = requests(minuteOfRest());
+    const {request: {lichessRequests}, passes} = steppedLichess();
+    const outcome = (): Promise<string> => outcomeOf(lichessRequests.ask(() => asyncSuccess('answered')));
     await lichessRequests.ask(refusedForBeingTooMany).value;
 
-    await heldClock.moves(millisecondsInMinute);
+    await passes(millisecondsInMinute - 1);
 
-    expect(await outcomeOf(lichessRequests.ask(() => asyncSuccess('answered')))).toBe('answered');
+    expect(await outcome()).toBe(HTTPError.TOO_MANY_REQUESTS);
+    await passes(1);
+    expect(await outcome()).toBe('answered');
   });
 });
 
 describe('a request made of Lichess without resting', () => {
   test('should leave the others to be sent when Lichess says there are too many', async () => {
-    const lichessRequests = requests(minuteOfRest());
+    const {lichessRequests} = steppedLichess().request;
     await lichessRequests.askWithoutResting(refusedForBeingTooMany).value;
 
     expect(await outcomeOf(lichessRequests.ask(() => asyncSuccess('answered')))).toBe('answered');
   });
 
   test('should not be sent while the others rest', async () => {
-    const lichessRequests = requests(minuteOfRest());
+    const {lichessRequests} = steppedLichess().request;
     const sent: string[] = [];
     await lichessRequests.ask(refusedForBeingTooMany).value;
 
@@ -108,7 +103,7 @@ describe('a request that cuts in', () => {
   };
 
   test('should stop one that gives way, which is sent again after it', async () => {
-    const lichessRequests = requests(minuteOfRest());
+    const {lichessRequests} = steppedLichess().request;
     const sent: string[] = [];
     const chat = lichessRequests.askGivingWay(answersSecondTime(sent));
     await vi.waitFor(() => expect(sent).toEqual(['chat']));
@@ -120,7 +115,7 @@ describe('a request that cuts in', () => {
   });
 
   test('should go before one that gives way and has not been sent', async () => {
-    const lichessRequests = requests(minuteOfRest());
+    const {lichessRequests} = steppedLichess().request;
     const sent: string[] = [];
     const answers: ((answer: string) => void)[] = [];
     lichessRequests.ask(() => asyncResult<string, HTTPError>(new Promise(resolve => answers.push(resolve))));
@@ -138,7 +133,7 @@ describe('a request that cuts in', () => {
   });
 
   test('should wait for one that does not give way', async () => {
-    const lichessRequests = requests(minuteOfRest());
+    const {lichessRequests} = steppedLichess().request;
     const sent: string[] = [];
     const answers: ((answer: string) => void)[] = [];
     lichessRequests.ask(() => asyncResult<string, HTTPError>(new Promise(resolve => answers.push(answer => {
@@ -155,7 +150,7 @@ describe('a request that cuts in', () => {
   });
 
   test('should leave one that gives way to fail once when nothing cut in', async () => {
-    const lichessRequests = requests(minuteOfRest());
+    const {lichessRequests} = steppedLichess().request;
     const sent: string[] = [];
 
     const chat = lichessRequests.askGivingWay(() => {

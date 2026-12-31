@@ -1,10 +1,12 @@
-import {Requests} from './requestQueue';
+import type {Requests, RequestTimeouts} from './requestQueue';
 
-export type PlayerRequest = {
+export type LichessRequest = {
   readonly lichessRequests: Requests;
+  readonly timeouts: RequestTimeouts;
   readonly lichess: string;
-  readonly token: string;
 };
+
+export type PlayerRequest = LichessRequest & {readonly token: string};
 
 export type GameRequest = PlayerRequest & {readonly id: string};
 

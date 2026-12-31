@@ -1,4 +1,14 @@
 import {store} from '@components/store';
+import type {LichessTime} from '../lichessTime';
+
+type LineListener = (line: string) => void;
+
+type SilenceTimer = {readonly signal: AbortSignal; readonly whileListening: (takes: LineListener) => LineListener};
+
+export type RequestTimeouts = {
+  readonly signalAfter: (milliseconds: number, leaving?: AbortSignal) => AbortSignal;
+  readonly signalAfterSilence: (milliseconds: number, leaving: AbortSignal) => SilenceTimer;
+};
 
 const untilLeaving = (leaving: AbortSignal): AbortController => {
   const waiting = new AbortController();
@@ -9,38 +19,24 @@ const untilLeaving = (leaving: AbortSignal): AbortController => {
 
 const neverLeaving = new AbortController().signal;
 
-// `AbortSignal.timeout` runs out too, but vitest's fake clock cannot move it, and the specs hold the clock
-const after = (milliseconds: number, leaving = neverLeaving): AbortSignal => {
-  const waiting = untilLeaving(leaving);
-  setTimeout(() => waiting.abort(), milliseconds);
-  return waiting.signal;
-};
-
-type LineListener = (line: string) => void;
-
-type SilenceTimer = {readonly signal: AbortSignal; readonly whileListening: (takes: LineListener) => LineListener};
-
-const afterSilence = (milliseconds: number, leaving: AbortSignal): SilenceTimer => {
-  const waiting = untilLeaving(leaving);
-  const waitsBegun = store<number, number>({slice: {initial: 0, reduce: (begun, more) => begun + more}});
-  const waits = (): void => {
-    const begunSoFar = waitsBegun.state;
-    setTimeout(() => {
-      if (waitsBegun.state === begunSoFar) waiting.abort();
-    }, milliseconds);
-  };
-  waits();
-  return {
-    signal: waiting.signal,
-    whileListening: takes => line => {
-      if (waiting.signal.aborted) return;
-      waitsBegun.dispatch(1);
-      waits();
-      takes(line);
-    }
-  };
-};
-
-export const requestTimeouts = {
-  stayingMilliseconds: 10_000, chatLineMilliseconds: 5000, leavingMilliseconds: 2000, after, afterSilence
-};
+export const requestTimeouts = (after: LichessTime['after']): RequestTimeouts => ({
+  signalAfter: (milliseconds, leaving = neverLeaving) => {
+    const waiting = untilLeaving(leaving);
+    after(milliseconds, () => waiting.abort());
+    return waiting.signal;
+  },
+  signalAfterSilence: (milliseconds, leaving) => {
+    const waiting = untilLeaving(leaving);
+    const waits = (): (() => void) => after(milliseconds, () => waiting.abort());
+    const stopsWaiting = store<() => void, () => void>({slice: {initial: waits(), reduce: (_, next) => next}});
+    return {
+      signal: waiting.signal,
+      whileListening: takes => line => {
+        if (waiting.signal.aborted) return;
+        stopsWaiting.state();
+        stopsWaiting.dispatch(waits());
+        takes(line);
+      }
+    };
+  }
+});

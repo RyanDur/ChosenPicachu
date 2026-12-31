@@ -10,7 +10,7 @@ import {missingGamesReasons, MissingGamesReason, GameListFailure} from './missin
 import {lichessClock} from '../clocks';
 import {Opponent, pairing, Pairing} from '../pairing';
 import {PlayerRequest} from '../playerRequest';
-import {requestTimeouts} from '../requestQueue';
+import {waitLengths} from '../requestQueue';
 import {reportedEnding} from '../reportedEnding';
 
 export type LichessGame = Pairing & {readonly id: string; readonly position: Position};
@@ -122,11 +122,11 @@ const finishedIn = (line: string, player: string): Maybe<FinishedGame> =>
           }))));
 
 const ongoingGames = (
-  {lichessRequests, lichess, token, leaving}: GameListRequest
+  {lichessRequests, timeouts, lichess, token, leaving}: GameListRequest
 ): Result.Async<OngoingGames, HTTPError> =>
   lichessRequests.ask(() => http.get<unknown>(
     `${lichess}/api/account/playing?nb=${newest}`,
-    {headers: tokenHeader.with(token), signal: requestTimeouts.after(requestTimeouts.stayingMilliseconds, leaving)}
+    {headers: tokenHeader.with(token), signal: timeouts.signalAfter(waitLengths.answerMilliseconds, leaving)}
   ))
     .mBind(decoded.by(playingNow))
     .map(({nowPlaying}): OngoingGames =>
@@ -143,12 +143,12 @@ const finishedOnes = new URLSearchParams({
 }).toString();
 
 const finished = (
-  {lichessRequests, lichess, token, name, leaving}: GameListRequest
+  {lichessRequests, timeouts, lichess, token, name, leaving}: GameListRequest
 ): Result.Async<readonly FinishedGame[], HTTPError> => {
   const taken = store<readonly string[], string>({slice: {initial: [], reduce: (before, line) => [...before, line]}});
   return lichessRequests.ask(() => http.body(`${lichess}/api/games/user/${name}?${finishedOnes}`, {
     headers: {...tokenHeader.with(token), accept: 'application/x-ndjson'},
-    signal: requestTimeouts.after(requestTimeouts.stayingMilliseconds, leaving)
+    signal: timeouts.signalAfter(waitLengths.answerMilliseconds, leaving)
   }).mBind(bodyLines.each(taken.dispatch))).map(() => readable(taken.state.map(line => finishedIn(line, name))));
 };
 

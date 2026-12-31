@@ -5,7 +5,7 @@ import type {LichessBrowser} from './lichessBrowser';
 import {GameList, GameListFailure, lichessGames} from './listedGames';
 import {GameActionFailure, onlineGame, StartedGame, StartFailure} from './onlineGame';
 import type {PlayerAccess} from './playerAccess';
-import type {PlayerRequest} from './playerRequest';
+import type {LichessRequest} from './playerRequest';
 import {ColorChoice, sideToPlay} from './sideToPlay';
 
 export type ComputerGameTerms = {readonly level: number; readonly color: ColorChoice; readonly clock?: Clock};
@@ -26,26 +26,26 @@ export type GameActs = {
   readonly listsGames: (leaving: AbortSignal) => Result.Async<GameList, GameListFailure>;
 };
 
-type GameNeeds = Omit<PlayerRequest, 'token'> & {
+type GameNeeds = LichessRequest & {
   readonly access: Pick<PlayerAccess, 'sends' | 'reads'>;
   readonly crypto: LichessBrowser['crypto'];
 };
 
-export const gameActs = ({access, crypto, lichess, lichessRequests}: GameNeeds): GameActs => ({
+export const gameActs = ({access, crypto, ...request}: GameNeeds): GameActs => ({
   startsComputerGame: ({color, ...terms}) => access.sends<PlayersGame, StartFailure>(({token, name}) =>
     onlineGame.startAgainstComputer({
-      ...terms, side: sideToPlay.from(color, crypto), lichess, lichessRequests, token
+      ...terms, side: sideToPlay.from(color, crypto), ...request, token
     }).map((started): PlayersGame => ({...started, player: name}))),
   playsMove: move => access.sends<void, GameActionFailure>(({token}) =>
-    onlineGame.play({...move, lichess, lichessRequests, token})),
+    onlineGame.play({...move, ...request, token})),
   resignsGame: id => access.sends<void, GameActionFailure>(({token}) =>
-    onlineGame.resign({id, lichess, lichessRequests, token})),
+    onlineGame.resign({id, ...request, token})),
   agreesToDraw: id => access.sends<void, GameActionFailure>(({token}) =>
-    onlineGame.agreesToDraw({id, lichess, lichessRequests, token})),
+    onlineGame.agreesToDraw({id, ...request, token})),
   declinesDraw: id => access.sends<void, GameActionFailure>(({token}) =>
-    onlineGame.declinesDraw({id, lichess, lichessRequests, token})),
+    onlineGame.declinesDraw({id, ...request, token})),
   saysInGame: line => access.sends<void, GameActionFailure>(({token}) =>
-    onlineGame.say({...line, lichess, lichessRequests, token})),
+    onlineGame.say({...line, ...request, token})),
   listsGames: leaving => access.reads<GameList, GameListFailure>(({token, name}) =>
-    lichessGames.list({leaving, lichess, lichessRequests, token, name}))
+    lichessGames.list({leaving, ...request, token, name}))
 });

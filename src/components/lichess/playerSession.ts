@@ -4,11 +4,11 @@ import {heldSignIn, HeldSignIn, signInReturn, SignInReturn} from './signIn';
 import {challengeActs, ChallengeActs} from './challenges';
 import {followedGameActs, FollowedGameActs} from './followedGame';
 import {otherPlayerActs, OtherPlayerActs} from './otherPlayers';
-import {minuteOfRest, requests} from './requestQueue';
+import {minuteOfRest, requests, requestTimeouts} from './requestQueue';
 import {gameActs, GameActs} from './gameActs';
 import {playerAccess} from './playerAccess';
 
-type SessionNeeds = {
+export type SessionNeeds = {
   readonly browser: LichessBrowser;
   readonly hearsOfStorage: (tell: () => void) => () => void;
   readonly time: LichessTime;
@@ -23,9 +23,11 @@ export type PlayerSession = SignInReturn & Pick<
 > & {readonly acts: PlayerActs};
 
 export const playerSession = ({browser, hearsOfStorage, time, lichess, returnTo}: SessionNeeds): PlayerSession => {
-  const rest = minuteOfRest();
-  const lichessRequests = requests(rest);
-  const held = heldSignIn({browser, hearsOfStorage, now: time.now, lichess});
+  const {now, after} = time;
+  const rest = minuteOfRest(after);
+  const timeouts = requestTimeouts(after);
+  const request = {lichessRequests: requests(rest), timeouts, lichess};
+  const held = heldSignIn({browser, hearsOfStorage, now, timeouts, lichess});
   const access = playerAccess({held, locks: browser.navigator.locks});
 
   return {
@@ -34,14 +36,14 @@ export const playerSession = ({browser, hearsOfStorage, time, lichess, returnTo}
     onSignInEnded: held.onSignInEnded,
     readsAgain: held.readsAgain,
     now: held.now,
-    ...signInReturn({held, browser, now: time.now, lichess, returnTo}),
+    ...signInReturn({held, browser, now, timeouts, lichess, returnTo}),
     signsOut: held.signsOut,
     signsOutToLeave: held.signsOutToLeave,
     acts: {
-      ...gameActs({access, crypto: browser.crypto, lichess, lichessRequests}),
-      ...followedGameActs({access, learned: held.learned, rest, lichess, lichessRequests}),
-      ...challengeActs({access, crypto: browser.crypto, rest, lichess, lichessRequests}),
-      ...otherPlayerActs({access, lichess, lichessRequests})
+      ...gameActs({access, crypto: browser.crypto, ...request}),
+      ...followedGameActs({access, learned: held.learned, rest, after, ...request}),
+      ...challengeActs({access, crypto: browser.crypto, rest, after, ...request}),
+      ...otherPlayerActs({access, ...request})
     }
   };
 };

@@ -2,8 +2,7 @@ import {not} from '@ryandur/sand';
 import {reducers, store} from '@components/store';
 import {HTTPError} from '@transport';
 import {challengeLines, IncomingChallenge, ChallengeLine} from './challengeLines';
-import {Rest} from '../requestQueue';
-import {LineVerdict, openStream, LagReason} from '../openStream';
+import {LineVerdict, openStream, LagReason, StreamWaits} from '../openStream';
 import {IncomingChallengeChange, incomingChallengeChange} from './incomingChallengeChange';
 
 type ChallengesListed = {
@@ -19,11 +18,10 @@ type SignInEnded = {readonly type: 'signInEnded'};
 
 export type ChallengeListNews = ChallengesListed | FellBehind | SignInEnded;
 
-type ChallengeStreamRequest = {
+type ChallengeStreamRequest = StreamWaits & {
   readonly lichess: string;
   readonly token: string;
   readonly player: string;
-  readonly rest: Rest;
 };
 
 type Listing = 'first' | 'again' | 'whole';
@@ -58,7 +56,7 @@ const reduce = reducers.from<ChallengeList, IncomingChallengeChange>({
 const refusals: Partial<Record<HTTPError, SignInEnded>> = {[HTTPError.UNAUTHORIZED]: {type: 'signInEnded'}};
 
 const listen = (
-  {lichess, token, player, rest}: ChallengeStreamRequest, tell: (news: ChallengeListNews) => void
+  {lichess, token, player, rest, timeouts, after}: ChallengeStreamRequest, tell: (news: ChallengeListNews) => void
 ): () => void => {
   const waiting = store<ChallengeList, IncomingChallengeChange>({slice: {initial, reduce}});
 
@@ -91,7 +89,7 @@ const listen = (
   };
 
   const stream = openStream.listen<SignInEnded>(
-    {address: `${lichess}/api/stream/event`, token, rest, refusals},
+    {address: `${lichess}/api/stream/event`, token, rest, timeouts, after, refusals},
     {
       hears,
       behind: why => {

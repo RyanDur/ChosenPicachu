@@ -4,12 +4,13 @@ import {reducers, store} from '@components/store';
 import {bodyLines, http, HTTPError, jsonText} from '@transport';
 import {Clock} from '@components/chess/clock';
 import {Side} from '@components/chess/pieces';
+import type {LichessTime} from '../lichessTime';
 import {tokenHeader} from '../tokenHeader';
 import {ChallengeAttemptChange, challengeAttemptChange} from './challengeAttemptChange';
 import {lichessClock} from '../clocks';
 import {StartFailure} from '../onlineGame';
 import {PlayerRequest} from '../playerRequest';
-import {requestTimeouts} from '../requestQueue';
+import {waitLengths} from '../requestQueue';
 
 type Waiting = {readonly type: 'waiting'; readonly id: string};
 
@@ -24,6 +25,7 @@ type NotSent = {readonly type: 'notSent'; readonly why: ChallengeFailure};
 export type ChallengeNews = Waiting | Accepted | Ended | NotSent;
 
 type ChallengeAttemptRequest = PlayerRequest & {
+  readonly after: LichessTime['after'];
   readonly friend: string;
   readonly isListed: boolean;
   readonly side: Side;
@@ -64,7 +66,7 @@ const notLookedUp: Partial<Record<HTTPError, ChallengeFailure>> = {
 const silenceInMilliseconds = 75_000;
 
 const send = (
-  {lichessRequests, lichess, token, friend, isListed, side, clock}: ChallengeAttemptRequest,
+  {lichessRequests, timeouts, after, lichess, token, friend, isListed, side, clock}: ChallengeAttemptRequest,
   tell: (news: ChallengeNews) => void
 ): () => void => {
   const attempt = store<ChallengeAttempt, ChallengeAttemptChange>({slice: {initial, reduce}});
@@ -83,9 +85,9 @@ const send = (
 
   // Lichess makes the challenge only once its answer starts, so one never answered was never sent
   const waitsForAnswer = (): void => {
-    setTimeout(() => {
+    after(waitLengths.answerMilliseconds, () => {
       if (not(attempt.state.isAnswered)) connection.abort();
-    }, requestTimeouts.stayingMilliseconds);
+    });
   };
 
   const isAnswered = (): void => attempt.dispatch(challengeAttemptChange.answered());
@@ -104,7 +106,8 @@ const send = (
   // Lichess refuses a name nobody has and a friend who takes no challenges with the same 400
   const looksUpPlayer = (): void => {
     lichessRequests.ask(() => http.get<unknown>(
-      `${lichess}/api/user/${encodeURIComponent(friend)}`, {signal: requestTimeouts.after(requestTimeouts.stayingMilliseconds, connection.signal)}
+      `${lichess}/api/user/${encodeURIComponent(friend)}`,
+      {signal: timeouts.signalAfter(waitLengths.answerMilliseconds, connection.signal)}
     ))
       .onSuccess(() => isNotSent('refused'))
       .onFailure(error => isNotSent(maybe(notLookedUp[error]).orElse('silent')));
@@ -118,7 +121,7 @@ const send = (
 
   lichessRequests.ask(() => {
     waitsForAnswer();
-    const {signal, whileListening} = requestTimeouts.afterSilence(silenceInMilliseconds, connection.signal);
+    const {signal, whileListening} = timeouts.signalAfterSilence(silenceInMilliseconds, connection.signal);
     return http.postFormForBody(
       `${lichess}/api/challenge/${encodeURIComponent(friend)}`,
       {rated: 'false', color: side, keepAliveStream: 'true', ...lichessClock.fields(clock)},
