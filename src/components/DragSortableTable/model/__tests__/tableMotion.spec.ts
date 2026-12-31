@@ -1,4 +1,5 @@
 import {arrangements} from '../arrangements';
+import {arrows} from '../arrows';
 import {tableActions} from '../actions';
 import {tableReads} from '../reads';
 import {tableReducer} from '../reducer';
@@ -119,6 +120,18 @@ describe('a move by an arrow', () => {
   test('should settle a row moved up from the place it left', () => {
     expect(rowTraces('hour', after(rowWalked('hour', 0))).settlingFrom)
       .toEqual({seat: {x: 0, y: 40}, drift: {x: 0, y: 0}});
+  });
+
+  test('should go on settling when the arrow is pressed again with no place left to go', () => {
+    const steps: Step[] = [rowWalked('hour', 0)];
+    const pressed = arrows.row('hour', () => ['hour', 'minute', 'session'], () => heights,
+      ({to}) => steps.push(tableActions.rowWalkedTo({
+        row: 'hour', label: 'hour', to, heights, standing: ['hour', 'minute', 'session']
+      })));
+
+    pressed(new KeyboardEvent('keydown', {key: 'ArrowUp'}));
+
+    expect(rowTraces('hour', after(...steps)).settlingFrom).toEqual({seat: {x: 0, y: 40}, drift: {x: 0, y: 0}});
   });
 });
 
