@@ -1,6 +1,8 @@
 import {is} from '@ryandur/sand';
 import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import {requestLog} from '@__test_support/requestLog';
+import {environment} from '@transport';
 
 const framesAppear = (): Promise<HTMLElement[]> => screen.findAllByRole('figure');
 const loadingSign = {name: 'loading gallery'};
@@ -12,6 +14,8 @@ const frameTitled = async (title: string): Promise<HTMLElement> => {
 };
 
 export const artGallery = {
+  wallsAsked: (): readonly string[] =>
+    requestLog.asked(({href}) => href.startsWith(`${environment.aicDomain}/search`) ? href : null),
   framesAppear,
   openPiece: async (title: string): Promise<void> => userEvent.click(within(await frameTitled(title)).getByRole('img')),
   pieceAppears: (title: string): Promise<HTMLElement> => screen.findByRole('link', {name: title}),

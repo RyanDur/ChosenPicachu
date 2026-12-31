@@ -1,5 +1,5 @@
 import {TestApp} from '@__test_support/TestApp';
-import {render} from '@testing-library/react';
+import {render, waitFor} from '@testing-library/react';
 import {museumResponses, standInMuseums} from '@components/museums/__test_support';
 import {Paths} from '@navigation';
 import {artGallery} from '@pages/Gallery/ArtGallery/__test_support';
@@ -121,9 +121,12 @@ describe('Gallery Navigation', () => {
       new RegExp(`^first page previous page Page 2 of ${lastPage} next page last page$`));
   });
 
-  test('before any page has arrived, no count is said', () => {
+  test('before any page has arrived, no count is said', async () => {
+    const wallsAsked = artGallery.wallsAsked();
     standInMuseums.aic.holdsAllArt(museumResponses.aic.allArt);
     render(<TestApp at={Paths.artGallery}/>);
+
+    await waitFor(() => expect(wallsAsked).not.toHaveLength(0));
 
     expect(galleryNav.pagination()).not.toHaveTextContent('of');
   });
@@ -154,9 +157,11 @@ describe('Gallery Navigation', () => {
   });
 
   test('until the museum says where the end is, there is no way forward', async () => {
+    const wallsAsked = artGallery.wallsAsked();
     const artArrives = standInMuseums.aic.holdsAllArt(museumResponses.aic.allArt);
     render(<TestApp at={Paths.artGallery}/>);
 
+    await waitFor(() => expect(wallsAsked).not.toHaveLength(0));
     expect(galleryNav.wayIfAny('next page')).not.toBeInTheDocument();
     expect(galleryNav.wayIfAny('last page')).not.toBeInTheDocument();
 

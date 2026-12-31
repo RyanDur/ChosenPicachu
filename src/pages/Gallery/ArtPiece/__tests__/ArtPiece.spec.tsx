@@ -40,12 +40,16 @@ describe('viewing a piece', () => {
 
   test('a reset of the header’s search over words never sent keeps the page the reader came from', async () => {
     standInMuseums.aic.answersPiece(pieceResponse, pieceResponse.data.id);
-    render(<TestApp at={`${Paths.artGallery}${pieceResponse.data.id}?gallery-tab=${Museum.AIC}&gallery-page=40`}/>);
+    const piece = `${Paths.artGallery}${pieceResponse.data.id}?gallery-tab=${Museum.AIC}&gallery-page=40`;
+    render(<TestApp cameFrom={Paths.home} at={piece}/>);
     await search.bar.type('lil');
 
     await search.bar.reset();
 
-    expect(appAddress.search()).toHaveTextContent('gallery-page=40');
+    await appAddress.back();
+    await waitFor(() => expect(appAddress.path()).toHaveTextContent(/^\/$/));
+    await appAddress.forward();
+    await waitFor(() => expect(appAddress.shown()).toBe(piece));
   });
 
   test('Enter in the header’s search with nothing to clear keeps the reader on the piece', async () => {

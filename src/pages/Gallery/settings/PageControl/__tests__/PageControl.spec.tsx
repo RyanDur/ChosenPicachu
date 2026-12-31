@@ -61,15 +61,15 @@ describe('The page controls', () => {
 
     test('a page typed and then rubbed out leaves the page where the URL has it', async () => {
       standInMuseums.aic.answersEveryPage(museumResponses.aic.allArt);
-      render(<TestApp at={`${Paths.artGallery}?gallery-page=4`}/>);
+      const onPageFour = `${Paths.artGallery}?gallery-tab=aic&gallery-page=4`;
+      render(<TestApp at={onPageFour}/>);
       await artGallery.framesAppear();
 
       await pageControl.typePage('7');
       await pageControl.rubOutPage();
       await pageControl.go();
 
-      await waitFor(() => expect(appAddress.search()).toHaveTextContent('gallery-page=4'));
-      expect(appAddress.search()).not.toHaveTextContent('gallery-page=7');
+      expect(await appAddress.movedOnFrom(onPageFour)).toBe(`${onPageFour}&gallery-size=${limits.record}`);
     });
   });
 

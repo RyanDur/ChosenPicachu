@@ -690,7 +690,8 @@ describe('The gallery.', () => {
 
   test('a page past the last goes back to the page shown once the reader leaves the field in the gallery settings', async () => {
     standInMuseums.aic.answersEveryPage(museumResponses.aic.allArt);
-    render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&gallery-page=3`} pageHasFocus={() => true}/>);
+    const onPageThree = `${Paths.artGallery}?gallery-tab=aic&gallery-page=3`;
+    render(<TestApp cameFrom={Paths.home} at={onPageThree} pageHasFocus={() => true}/>);
     await artGallery.framesAppear();
     await artGalleryPage.opensSettings();
     await artGalleryPage.typePageInSettings('999999');
@@ -698,7 +699,10 @@ describe('The gallery.', () => {
     await artGalleryPage.leavesField();
 
     expect(artGalleryPage.pageInSettings()).toHaveValue(3);
-    expect(appAddress.search()).toHaveTextContent(/(^|[?&])gallery-page=3(&|$)/);
+    await appAddress.back();
+    await waitFor(() => expect(appAddress.path()).toHaveTextContent(/^\/$/));
+    await appAddress.forward();
+    await waitFor(() => expect(appAddress.shown()).toBe(onPageThree));
   });
 
   test('a page past the last goes back to the last page once the reader leaves the field in the gallery settings, when the museum answered while they were in it', async () => {
@@ -720,7 +724,8 @@ describe('The gallery.', () => {
 
   test('a page refused on Enter in the gallery settings stays in the field, with the gallery where it was', async () => {
     standInMuseums.aic.answersEveryPage(museumResponses.aic.allArt);
-    render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&gallery-page=3`}/>);
+    const onPageThree = `${Paths.artGallery}?gallery-tab=aic&gallery-page=3`;
+    render(<TestApp cameFrom={Paths.home} at={onPageThree}/>);
     await artGallery.framesAppear();
     await artGalleryPage.opensSettings();
 
@@ -728,7 +733,10 @@ describe('The gallery.', () => {
 
     expect(artGalleryPage.pageInSettings()).toHaveValue(0);
     expect(artGalleryPage.pageInSettings()).toHaveFocus();
-    expect(appAddress.search()).toHaveTextContent(/(^|[?&])gallery-page=3(&|$)/);
+    await appAddress.back();
+    await waitFor(() => expect(appAddress.path()).toHaveTextContent(/^\/$/));
+    await appAddress.forward();
+    await waitFor(() => expect(appAddress.shown()).toBe(onPageThree));
   });
 
   test('a museum whose pictures are refused is not offered in the gallery settings', async () => {
