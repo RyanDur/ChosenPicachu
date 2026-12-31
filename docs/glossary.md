@@ -20,6 +20,7 @@ A word goes here when someone has mistaken it, or when a rename retires it. The 
 | candle | Market | The trades of one bucket, folded into an opening, high, low and closing price and a volume. |
 | desk | Charts | The charts a reader has chosen for the workspace, in their order, each with its period where it has one. The address keeps it. |
 | lookback | Market | How far back from the newest trade a table's row counts. The `session` lookback counts every trade. |
+| still | Tables, Chess, Chess club | Shown as it stands, and not moving on: a table whose numbers are filled once and don't follow the trades, or a game on a card, which can't be played there. |
 | needs | Market, Roster, Lichess | What a domain is handed by the page that uses it, so that it imports nothing from the page. |
 | wall | Gallery | The works one page of the Gallery shows, or where the asking for them stands. |
 | piece | Gallery | One work, and the page that shows it. |
@@ -42,6 +43,7 @@ A word goes here when someone has mistaken it, or when a rename retires it. The 
 | gone back | Chess, Chess club | `replay point`, for the move a game is replayed to. |
 | reached | Chess club | `replay point`, for the move a game is replayed to. |
 | report | Tables | `facts`, for what is known of the vanilla frame and of its trades. A report there is the move report, which a screen reader announces. |
+| still | Shell | `stopped`, for a time that never passes. |
 | let go | Chess | `released`, for a piece picked up and put back where it stood. The page still says “let go” to the reader. |
 | placement | Chess | `board`, for what stands where. The `placement` module keeps the word, for what stands where at the start and after a move. |
 | in passing | Chess | `enPassant`, for the capture. The page still says “in passing” to the reader. |

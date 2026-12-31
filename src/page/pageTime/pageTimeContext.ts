@@ -1,5 +1,5 @@
 import {createContext} from 'react';
 import {PageTime} from './pageTime';
-import {stillTime} from './stillTime';
+import {stoppedTime} from './stoppedTime';
 
-export const PageTimeContext = createContext<PageTime>(stillTime);
+export const PageTimeContext = createContext<PageTime>(stoppedTime);
