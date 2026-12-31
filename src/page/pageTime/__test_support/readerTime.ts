@@ -1,3 +1,4 @@
+import {zoneNamed} from '@components/dates/__test_support';
 import {is, not, tryCatch} from '@ryandur/sand';
 import {waitFor} from '@testing-library/react';
 import {browserClock} from '../browserClock';
@@ -8,7 +9,7 @@ type HeldTime = {readonly time: PageTime; readonly movesTo: (moment: string) => 
 const heldIn = (timeZone: string, opened: string): HeldTime => {
   let now = Date.parse(opened);
   return {
-    time: pageTime.from({clock: {...browserClock, now: () => now}, timeZone}),
+    time: pageTime.from({clock: {...browserClock, now: () => now}, timeZone: zoneNamed(timeZone)}),
     movesTo: moment => {
       now = Date.parse(moment);
     }
@@ -65,7 +66,7 @@ const stepped = (): SteppedTime => {
 };
 
 export const readerTime = {
-  in: (timeZone: string): PageTime => pageTime.from({clock: browserClock, timeZone}),
+  in: (timeZone: string): PageTime => pageTime.from({clock: browserClock, timeZone: zoneNamed(timeZone)}),
   heldIn,
   stepped
 };

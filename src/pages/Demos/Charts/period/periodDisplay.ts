@@ -1,5 +1,5 @@
 import {empty} from '@ryandur/sand';
-import {timeLengths} from '@components/dates';
+import {timeLengths, TimeZone} from '@components/dates';
 import {Stretch, zonedSteps, zonedTime} from '@components/dates/zonedTime';
 import {Period, periods} from '@components/market/candles';
 
@@ -16,9 +16,9 @@ const bucketLabel: Record<Period, string> = {
   [Period.week]: bucketLabelOf(Period.week)
 };
 
-type Ticks = (times: readonly number[], timeZone: string) => readonly number[];
+type Ticks = (times: readonly number[], timeZone: TimeZone) => readonly number[];
 
-type Steps = (shown: Stretch, timeZone: string) => readonly number[];
+type Steps = (shown: Stretch, timeZone: TimeZone) => readonly number[];
 
 const ticksAt = (steps: Steps): Ticks => (times, timeZone) => empty(times)
   ? []
@@ -32,7 +32,7 @@ const ticks: Record<Period, Ticks> = {
   [Period.week]: ticksAt(zonedSteps.everyOtherDay)
 };
 
-const timeText: Record<Period, (moment: number, timeZone: string) => string> = {
+const timeText: Record<Period, (moment: number, timeZone: TimeZone) => string> = {
   [Period.hour]: zonedTime.hourAndMinute,
   [Period.day]: zonedTime.hourAndMinute,
   [Period.week]: zonedTime.monthAndDay

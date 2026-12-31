@@ -1,4 +1,5 @@
 import {calendarDay} from '../calendarDay';
+import {zoneNamed} from '../__test_support';
 import {machineZone} from '@__test_support/machineZone';
 
 describe('a calendar day', () => {
@@ -35,10 +36,10 @@ describe('a calendar day', () => {
   });
 
   test('should be the day before for a zone where midnight has not come', () => {
-    expect(calendarDay.of(Date.parse('2026-12-20T03:00:00Z'), 'America/Chicago')).toBe('2026-12-19');
+    expect(calendarDay.of(Date.parse('2026-12-20T03:00:00Z'), zoneNamed('America/Chicago'))).toBe('2026-12-19');
   });
 
   test('should be the day after for a zone where midnight has passed', () => {
-    expect(calendarDay.of(Date.parse('2026-12-20T20:00:00Z'), 'Asia/Kathmandu')).toBe('2026-12-21');
+    expect(calendarDay.of(Date.parse('2026-12-20T20:00:00Z'), zoneNamed('Asia/Kathmandu'))).toBe('2026-12-21');
   });
 });
