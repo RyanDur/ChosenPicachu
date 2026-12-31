@@ -1,5 +1,4 @@
-import {joins} from './joins.mjs';
-import {typeWrappers} from './typeWrappers.mjs';
+import {joins, typeWrappers} from '../syntax/index.mjs';
 
 const partsByType = {
   LogicalExpression: ({operator, left, right}) => operator === '&&' ? [right] : [left, right],

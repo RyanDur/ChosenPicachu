@@ -1,8 +1,5 @@
 import {empty} from '@ryandur/sand';
-import {joins} from './joins.mjs';
-import {texts} from './texts.mjs';
-import {typeWrappers} from './typeWrappers.mjs';
-import {variables} from './variables.mjs';
+import {joins, texts, typeWrappers, variables} from '../syntax/index.mjs';
 
 const longer = (one, other) => texts.words(one).length < texts.words(other).length ? other : one;
 

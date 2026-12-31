@@ -1,7 +1,7 @@
 import {has, maybe, not} from '@ryandur/sand';
+import {texts} from '../syntax/index.mjs';
 import {classPositions} from './classPositions.mjs';
 import {looks} from './looks.mjs';
-import {texts} from './texts.mjs';
 
 /**
  * @param {any} node a template, whose word that runs into a value is only the start of a class

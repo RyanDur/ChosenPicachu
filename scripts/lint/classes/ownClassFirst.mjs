@@ -1,7 +1,6 @@
 import {is, not} from '@ryandur/sand';
+import {joins, texts} from '../syntax/index.mjs';
 import {classPositions} from './classPositions.mjs';
-import {joins} from './joins.mjs';
-import {texts} from './texts.mjs';
 
 const wornInOrder = given => is(given.length) && given[0].type === 'Literal'
   ? given.filter(texts.holds).flatMap(({value}) => texts.words(value)) : [];
