@@ -64,7 +64,8 @@ export const AccordionsTab: FC = () => {
         language each job needed and why. The accordion on this page is HTML alone. Nothing here leans on another
         tab.</p>
     </header>
-    <Exhibit name={accordionParts.nameOf('html-alone')} heading="html-alone-heading" writtenIn={['html']}>
+    <Exhibit name={accordionParts.nameOf('html-alone')} heading={accordionParts.headingIdOf('html-alone')}
+      writtenIn={['html']}>
       <figure className="snapping">
         {matchFoldType(foldType, {
           inclusive: (): ReactElement => <InclusiveDetails/>,

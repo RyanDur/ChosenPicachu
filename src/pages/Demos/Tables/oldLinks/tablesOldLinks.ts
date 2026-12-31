@@ -19,7 +19,7 @@ const arrivingAt = (hash: string) => (pathname: string): Path => ({pathname, sea
 type StationPlace = Omit<Path, 'search'>;
 
 const slicesHeading: StationPlace =
-  {pathname: tablesBook.addressOf('the-slices'), hash: `#${tablesBook.currentPart('the-slices').headingId}`};
+  {pathname: tablesBook.addressOf('the-slices'), hash: `#${tablesBook.headingIdOf('the-slices')}`};
 
 const stationed = new Map<string, StationPlace>([
   ...tableParts.all.map((part): [string, StationPlace] =>

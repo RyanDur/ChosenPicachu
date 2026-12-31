@@ -79,9 +79,8 @@ const dragSourceAsSaved = (decoded: DecodedChoices): Maybe<Path> =>
 
 const successorPath = (hash: string): Maybe<Path> => maybe(successorParts.get(hash)).map(pageTop);
 
-const {headingId} = dragSortBook.currentPart('a-list-item-that-drags');
-
-const namesPlaceStillHere = (hash: string): boolean => hash === `#${headingId}`;
+const namesPlaceStillHere = (hash: string): boolean =>
+  hash === `#${dragSortBook.headingIdOf('a-list-item-that-drags')}`;
 
 const dialDestination = (decoded: DecodedChoices): Maybe<Path> =>
   lazyDropReorderPath(decoded).or(() => staticMotionPath(decoded)).or(() => dragSourceAsSaved(decoded));
