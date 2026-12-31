@@ -1,6 +1,6 @@
 import {recordListing} from './recordListing';
 import type {Listing} from '@page';
-import {numberWords} from './moments';
+import {numberWords} from './numberWords';
 
 const ofRecord = (count: number): Listing => ({
   title: recordListing.title,
