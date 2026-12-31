@@ -1,7 +1,8 @@
 import {not} from '@ryandur/sand';
 import {Rank, RowAndColumn, Square, squares, Way} from '../squares';
+import {Board} from './board';
 import {openSquares} from './openSquares';
-import {Placement, Side} from './piece';
+import {Side} from './piece';
 import {PieceProfile} from './pieceProfile';
 
 const forward: Readonly<Record<Side, Way>> = {white: 'right', black: 'left'};
@@ -20,7 +21,7 @@ const promotesOn = (side: Side, square: Square): boolean => squares.onRank(lastR
 
 const longestStep = (side: Side, from: Square): number => squares.onRank(startingRank(side)).includes(from) ? 2 : 1;
 
-const squaresAhead = (placed: Placement, from: Square, side: Side): readonly Square[] =>
+const squaresAhead = (placed: Board, from: Square, side: Side): readonly Square[] =>
   openSquares.alongWays(placed, from, side, [forward[side]])
     .slice(0, longestStep(side, from))
     .filter(square => not(placed.has(square)));
@@ -30,7 +31,7 @@ const forwardDiagonals = (side: Side): readonly RowAndColumn[] => {
   return [{row: -1, column}, {row: 1, column}];
 };
 
-const squaresToTake = (placed: Placement, from: Square, side: Side): readonly Square[] =>
+const squaresToTake = (placed: Board, from: Square, side: Side): readonly Square[] =>
   openSquares.atDistances(placed, from, side, forwardDiagonals(side)).filter(square => placed.has(square));
 
 const profile: PieceProfile = {

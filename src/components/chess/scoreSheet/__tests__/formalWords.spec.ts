@@ -1,4 +1,4 @@
-import {Placement} from '../../pieces';
+import {Board} from '../../pieces';
 import {formally} from '../__test_support/formally';
 
 describe('a move in the formal wording', () => {
@@ -13,7 +13,7 @@ describe('a move in the formal wording', () => {
   });
 
   test('should name the piece taken in place of the square', () => {
-    const placed: Placement = new Map([
+    const placed: Board = new Map([
       ['f3', {side: 'white', kind: 'knight'}],
       ['e5', {side: 'black', kind: 'pawn'}]
     ]);
@@ -22,7 +22,7 @@ describe('a move in the formal wording', () => {
   });
 
   test('should end with check', () => {
-    const placed: Placement = new Map([
+    const placed: Board = new Map([
       ['a1', {side: 'white', kind: 'rook'}],
       ['e8', {side: 'black', kind: 'king'}]
     ]);
@@ -31,7 +31,7 @@ describe('a move in the formal wording', () => {
   });
 
   test('should end with checkmate', () => {
-    const placed: Placement = new Map([
+    const placed: Board = new Map([
       ['a1', {side: 'white', kind: 'rook'}],
       ['h8', {side: 'black', kind: 'king'}],
       ['g7', {side: 'black', kind: 'pawn'}],
@@ -42,13 +42,13 @@ describe('a move in the formal wording', () => {
   });
 
   test('should name the King’s side when the king castles there', () => {
-    const placed: Placement = new Map([['e1', {side: 'white', kind: 'king'}], ['h1', {side: 'white', kind: 'rook'}]]);
+    const placed: Board = new Map([['e1', {side: 'white', kind: 'king'}], ['h1', {side: 'white', kind: 'rook'}]]);
 
     expect(formally(placed, {from: 'e1', to: 'g1'})).toBe('Castles on the King’s side');
   });
 
   test('should name the Queen’s side when the king castles there', () => {
-    const placed: Placement = new Map([['e8', {side: 'black', kind: 'king'}], ['a8', {side: 'black', kind: 'rook'}]]);
+    const placed: Board = new Map([['e8', {side: 'black', kind: 'king'}], ['a8', {side: 'black', kind: 'rook'}]]);
 
     expect(formally(placed, {from: 'e8', to: 'c8'})).toBe('Castles on the Queen’s side');
   });
@@ -64,13 +64,13 @@ describe('a move in the formal wording', () => {
   });
 
   test('should name the piece a pawn becomes after the piece it takes', () => {
-    const placed: Placement = new Map([['b7', {side: 'white', kind: 'pawn'}], ['c8', {side: 'black', kind: 'bishop'}]]);
+    const placed: Board = new Map([['b7', {side: 'white', kind: 'pawn'}], ['c8', {side: 'black', kind: 'bishop'}]]);
 
     expect(formally(placed, {from: 'b7', to: 'c8', becomes: 'rook'})).toBe('Pawn takes Bishop, becoming a Rook');
   });
 
   test('should say that a pawn takes in passing', () => {
-    const placed: Placement = new Map([['e5', {side: 'white', kind: 'pawn'}], ['d5', {side: 'black', kind: 'pawn'}]]);
+    const placed: Board = new Map([['e5', {side: 'white', kind: 'pawn'}], ['d5', {side: 'black', kind: 'pawn'}]]);
 
     expect(formally(placed, {from: 'e5', to: 'd6'})).toBe('Pawn takes Pawn in passing');
   });

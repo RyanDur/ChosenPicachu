@@ -1,8 +1,8 @@
-import {Placement} from '../../pieces';
+import {Board} from '../../pieces';
 import {scoreSheet} from '../scoreSheet';
 
 describe('a move in notation', () => {
-  const pawns: Placement = new Map([
+  const pawns: Board = new Map([
     ['e4', {side: 'white', kind: 'pawn'}],
     ['d5', {side: 'black', kind: 'pawn'}]
   ]);
@@ -42,11 +42,11 @@ describe('a move in notation', () => {
 });
 
 describe('a move that a like piece could also make', () => {
-  const onOneRank: Placement = new Map([
+  const onOneRank: Board = new Map([
     ['a1', {side: 'white', kind: 'rook'}],
     ['h1', {side: 'white', kind: 'rook'}]
   ]);
-  const onOneFile: Placement = new Map([
+  const onOneFile: Board = new Map([
     ['a1', {side: 'white', kind: 'rook'}],
     ['a5', {side: 'white', kind: 'rook'}]
   ]);
@@ -60,7 +60,7 @@ describe('a move that a like piece could also make', () => {
   });
 
   test('should name the whole square when neither the file nor the rank is enough', () => {
-    const threeQueens: Placement = new Map([
+    const threeQueens: Board = new Map([
       ['e4', {side: 'white', kind: 'queen'}],
       ['h4', {side: 'white', kind: 'queen'}],
       ['h1', {side: 'white', kind: 'queen'}]
@@ -70,7 +70,7 @@ describe('a move that a like piece could also make', () => {
   });
 
   test('should name the file before the x when it takes', () => {
-    const placementWithPawnToTake: Placement = new Map([...onOneRank, ['d1', {side: 'black', kind: 'pawn'}]]);
+    const placementWithPawnToTake: Board = new Map([...onOneRank, ['d1', {side: 'black', kind: 'pawn'}]]);
 
     expect(scoreSheet.written(placementWithPawnToTake, {from: 'a1', to: 'd1'}).notation).toBe('Raxd1');
   });
@@ -80,13 +80,13 @@ describe('a move that a like piece could also make', () => {
   });
 
   test('should name neither when the like piece is blocked', () => {
-    const blocked: Placement = new Map([...onOneRank, ['f1', {side: 'white', kind: 'bishop'}]]);
+    const blocked: Board = new Map([...onOneRank, ['f1', {side: 'white', kind: 'bishop'}]]);
 
     expect(scoreSheet.written(blocked, {from: 'a1', to: 'd1'}).notation).toBe('Rd1');
   });
 
   test('should name neither when the like piece is the other side’s', () => {
-    const otherSides: Placement = new Map([
+    const otherSides: Board = new Map([
       ['a1', {side: 'white', kind: 'rook'}],
       ['h1', {side: 'black', kind: 'rook'}]
     ]);
@@ -95,7 +95,7 @@ describe('a move that a like piece could also make', () => {
   });
 
   test('should name neither when the like piece is pinned to its king', () => {
-    const pinned: Placement = new Map([
+    const pinned: Board = new Map([
       ['e1', {side: 'white', kind: 'king'}],
       ['g1', {side: 'white', kind: 'knight'}],
       ['d2', {side: 'white', kind: 'knight'}],
@@ -107,11 +107,11 @@ describe('a move that a like piece could also make', () => {
 });
 
 describe('a move that attacks the other king', () => {
-  const open: Placement = new Map([
+  const open: Board = new Map([
     ['a1', {side: 'white', kind: 'rook'}],
     ['e8', {side: 'black', kind: 'king'}]
   ]);
-  const shutIn: Placement = new Map([
+  const shutIn: Board = new Map([
     ['a1', {side: 'white', kind: 'rook'}],
     ['h8', {side: 'black', kind: 'king'}],
     ['g7', {side: 'black', kind: 'pawn'}],

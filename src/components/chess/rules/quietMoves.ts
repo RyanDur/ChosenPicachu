@@ -1,13 +1,13 @@
 import {not} from '@ryandur/sand';
 import {Move} from '../move';
-import {Placement} from '../pieces';
+import {Board} from '../pieces';
 import {placement} from './placement';
 
-type QuietCount = {readonly placed: Placement; readonly quiet: number};
+type QuietCount = {readonly placed: Board; readonly quiet: number};
 
 const bothSidesFifty = 100;
 
-const isQuiet = (placed: Placement, {from, to}: Move): boolean =>
+const isQuiet = (placed: Board, {from, to}: Move): boolean =>
   not(placement.isPawn(placed, from)) && not(placed.has(to));
 
 const countAfter = ({placed, quiet}: QuietCount, move: Move): QuietCount =>

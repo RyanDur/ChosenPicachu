@@ -1,5 +1,5 @@
 import {Move} from '../../move';
-import {Placement} from '../../pieces';
+import {Board} from '../../pieces';
 import {scoreSheet} from '../scoreSheet';
 
 const twoMoves: readonly Move[] = [{from: 'g1', to: 'f3'}, {from: 'e7', to: 'e5'}];
@@ -39,7 +39,7 @@ describe('the rows of the score sheet', () => {
 });
 
 describe('a pawn’s move to the last row', () => {
-  const placed: Placement = new Map([['b7', {side: 'white', kind: 'pawn'}], ['c8', {side: 'black', kind: 'rook'}]]);
+  const placed: Board = new Map([['b7', {side: 'white', kind: 'pawn'}], ['c8', {side: 'black', kind: 'rook'}]]);
 
   test('should end with an equals sign and the letter of the piece it became', () => {
     expect(scoreSheet.written(placed, {from: 'b7', to: 'b8', becomes: 'queen'}).notation).toBe('b8=Q');
@@ -55,7 +55,7 @@ describe('a pawn’s move to the last row', () => {
   });
 
   test('should name what it became before the check it gives', () => {
-    const placementWithKing: Placement =
+    const placementWithKing: Board =
       new Map([['b7', {side: 'white', kind: 'pawn'}], ['e8', {side: 'black', kind: 'king'}]]);
 
     expect(scoreSheet.written(placementWithKing, {from: 'b7', to: 'b8', becomes: 'queen'}))
@@ -68,7 +68,7 @@ describe('a pawn’s move to the last row', () => {
 });
 
 describe('taking in passing', () => {
-  const placed: Placement = new Map([['e5', {side: 'white', kind: 'pawn'}], ['d5', {side: 'black', kind: 'pawn'}]]);
+  const placed: Board = new Map([['e5', {side: 'white', kind: 'pawn'}], ['d5', {side: 'black', kind: 'pawn'}]]);
 
   test('should be written as any other take', () => {
     expect(scoreSheet.written(placed, {from: 'e5', to: 'd6'}).notation).toBe('exd6');
@@ -79,7 +79,7 @@ describe('taking in passing', () => {
   });
 
   test('should keep a move from being checkmate when it is the only answer', () => {
-    const cornered: Placement = new Map([
+    const cornered: Board = new Map([
       ['c4', {side: 'white', kind: 'king'}], ['e5', {side: 'white', kind: 'pawn'}],
       ['d7', {side: 'black', kind: 'pawn'}], ['e6', {side: 'black', kind: 'pawn'}],
       ['b1', {side: 'black', kind: 'rook'}], ['h3', {side: 'black', kind: 'rook'}],
@@ -91,7 +91,7 @@ describe('taking in passing', () => {
 });
 
 describe('castling', () => {
-  const placed: Placement = new Map([
+  const placed: Board = new Map([
     ['e1', {side: 'white', kind: 'king'}], ['h1', {side: 'white', kind: 'rook'}], ['a1', {side: 'white', kind: 'rook'}]
   ]);
 

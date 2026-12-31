@@ -1,6 +1,6 @@
 import {maybe, Maybe} from '@ryandur/sand';
 import {Move} from '../move';
-import {pieces, Placement} from '../pieces';
+import {pieces, Board} from '../pieces';
 import {Castle, placement} from '../rules';
 import {formalWords} from './formalWords';
 import {MoveReading, moveReading} from './moveReading';
@@ -23,7 +23,7 @@ export type ScoreSheet = {
   readonly after: (moveCount: number) => MoveAnnouncement;
 };
 
-type Sheet = {readonly placed: Placement; readonly written: readonly WrittenMove[]};
+type Sheet = {readonly placed: Board; readonly written: readonly WrittenMove[]};
 
 const writtenCastle = (castle: Castle, threat: Maybe<Threat>): WrittenMove => ({
   notation: notation.castled(castle, threat),
@@ -34,7 +34,7 @@ const writtenCastle = (castle: Castle, threat: Maybe<Threat>): WrittenMove => ({
 const writtenPieceMove = (reading: MoveReading): WrittenMove =>
   ({notation: notation.of(reading), words: plainWords.of(reading), formal: formalWords.of(reading)});
 
-const written = (placed: Placement, move: Move): WrittenMove => placement.pieceOn(placed, move.from)
+const written = (placed: Board, move: Move): WrittenMove => placement.pieceOn(placed, move.from)
   .map(piece => placement.castleMadeBy(placed, move)
     .map(castle => writtenCastle(castle, threats.after(placed, piece, move)))
     .orElse(writtenPieceMove(moveReading.of(placed, piece, move))))

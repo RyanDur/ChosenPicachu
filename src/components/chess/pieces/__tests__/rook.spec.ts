@@ -1,9 +1,9 @@
 import {sortedReach} from '../__test_support/sortedReach';
-import {Placement} from '../piece';
+import {Board} from '../board';
 
 describe('the reach of a rook', () => {
   test('should be its whole row and column when nothing is in the way', () => {
-    const placed: Placement = new Map([['d4', {side: 'white', kind: 'rook'}]]);
+    const placed: Board = new Map([['d4', {side: 'white', kind: 'rook'}]]);
 
     expect(sortedReach(placed, 'd4')).toEqual([
       'a4', 'b4', 'c4', 'd1', 'd2', 'd3', 'd5', 'd6', 'd7', 'd8', 'e4', 'f4', 'g4', 'h4'
@@ -11,7 +11,7 @@ describe('the reach of a rook', () => {
   });
 
   test('should stop before a piece of its own side', () => {
-    const placed: Placement = new Map([
+    const placed: Board = new Map([
       ['a1', {side: 'white', kind: 'rook'}],
       ['a4', {side: 'white', kind: 'pawn'}],
       ['b1', {side: 'white', kind: 'knight'}]
@@ -21,7 +21,7 @@ describe('the reach of a rook', () => {
   });
 
   test('should take in the first piece of the other side, and nothing past it', () => {
-    const placed: Placement = new Map([
+    const placed: Board = new Map([
       ['a1', {side: 'white', kind: 'rook'}],
       ['a3', {side: 'black', kind: 'pawn'}],
       ['a5', {side: 'black', kind: 'pawn'}],
@@ -32,7 +32,7 @@ describe('the reach of a rook', () => {
   });
 
   test('should be no square at all when its own side hems it in', () => {
-    const placed: Placement = new Map([
+    const placed: Board = new Map([
       ['a1', {side: 'white', kind: 'rook'}],
       ['a2', {side: 'white', kind: 'pawn'}],
       ['b1', {side: 'white', kind: 'knight'}]

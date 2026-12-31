@@ -1,6 +1,6 @@
 import {arbiter} from '../arbiter';
 import {endings} from '../../endings';
-import {Piece, Placement} from '../../pieces';
+import {Piece, Board} from '../../pieces';
 import {Square} from '../../squares';
 
 const kings: readonly (readonly [Square, Piece])[] = [
@@ -8,7 +8,7 @@ const kings: readonly (readonly [Square, Piece])[] = [
 ];
 
 const endingWith = (...others: readonly (readonly [Square, Piece])[]): string => {
-  const placed: Placement = new Map([...kings, ...others]);
+  const placed: Board = new Map([...kings, ...others]);
   return arbiter.endingOf({placed, moves: [], turn: 'white'}).map(endings.said).orElse('The game goes on');
 };
 
@@ -60,7 +60,7 @@ describe('too few pieces to give checkmate', () => {
   });
 
   test('should be said as a stalemate when the side to move has no move', () => {
-    const placed: Placement = new Map<Square, Piece>([
+    const placed: Board = new Map<Square, Piece>([
       ['a8', {side: 'black', kind: 'king'}], ['b6', {side: 'white', kind: 'king'}], ['e5', {side: 'white', kind: 'bishop'}]
     ]);
 

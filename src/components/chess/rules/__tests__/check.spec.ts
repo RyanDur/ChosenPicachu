@@ -1,9 +1,9 @@
 import {check} from '../check';
-import {Placement} from '../../pieces';
+import {Board} from '../../pieces';
 
 describe('check', () => {
   test('should be on a side whose king a piece of the other side reaches', () => {
-    const placed: Placement = new Map([
+    const placed: Board = new Map([
       ['e1', {side: 'white', kind: 'king'}],
       ['e8', {side: 'black', kind: 'rook'}]
     ]);
@@ -12,7 +12,7 @@ describe('check', () => {
   });
 
   test('should be on Black as well as White', () => {
-    const placed: Placement = new Map([
+    const placed: Board = new Map([
       ['e8', {side: 'black', kind: 'king'}],
       ['b5', {side: 'white', kind: 'bishop'}]
     ]);
@@ -21,7 +21,7 @@ describe('check', () => {
   });
 
   test('should not be on a side whose king is shielded', () => {
-    const placed: Placement = new Map([
+    const placed: Board = new Map([
       ['e1', {side: 'white', kind: 'king'}],
       ['e2', {side: 'white', kind: 'bishop'}],
       ['e8', {side: 'black', kind: 'rook'}]
@@ -31,7 +31,7 @@ describe('check', () => {
   });
 
   test('should not be on a side for its own pieces', () => {
-    const placed: Placement = new Map([
+    const placed: Board = new Map([
       ['e1', {side: 'white', kind: 'king'}],
       ['e8', {side: 'white', kind: 'rook'}]
     ]);
@@ -40,7 +40,7 @@ describe('check', () => {
   });
 
   test('should not be on the side whose piece gives it', () => {
-    const placed: Placement = new Map([
+    const placed: Board = new Map([
       ['a1', {side: 'white', kind: 'king'}],
       ['e1', {side: 'white', kind: 'rook'}],
       ['e8', {side: 'black', kind: 'king'}]
@@ -50,7 +50,7 @@ describe('check', () => {
   });
 
   test('should come from a pawn on its diagonal', () => {
-    const placed: Placement = new Map([
+    const placed: Board = new Map([
       ['e4', {side: 'white', kind: 'king'}],
       ['d5', {side: 'black', kind: 'pawn'}]
     ]);
@@ -59,7 +59,7 @@ describe('check', () => {
   });
 
   test('should not come from a pawn straight ahead', () => {
-    const placed: Placement = new Map([
+    const placed: Board = new Map([
       ['e4', {side: 'white', kind: 'king'}],
       ['e5', {side: 'black', kind: 'pawn'}]
     ]);
@@ -68,7 +68,7 @@ describe('check', () => {
   });
 
   test('should come from a piece that can’t leave its own king', () => {
-    const placed: Placement = new Map([
+    const placed: Board = new Map([
       ['e1', {side: 'white', kind: 'king'}],
       ['a1', {side: 'white', kind: 'rook'}],
       ['a5', {side: 'black', kind: 'bishop'}],
