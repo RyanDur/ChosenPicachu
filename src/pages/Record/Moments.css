@@ -67,7 +67,7 @@
   }
 
   @media (--phone-width) {
-    .record .moments-of-a-year & {
+    :where(.moments-of-a-year) & {
       grid-template-columns: minmax(0, 1fr);
       column-gap: 0;
 
@@ -78,6 +78,7 @@
       }
 
       .month {
+        grid-row: auto;
         justify-self: start;
       }
 
