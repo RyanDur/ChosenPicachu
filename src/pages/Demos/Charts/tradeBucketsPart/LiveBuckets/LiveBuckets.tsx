@@ -29,8 +29,9 @@ const TradeCountLine: FC = () => {
     + 'Each trade changes the newest bucket, and the shapes follow.'}</p>;
 };
 
-const cssUnchanged = 'the rules from part 1, unchanged.';
-const priceLineCssNote = 'the rules from part 1, with the lines’ strokes moved to shared classes and the dot’s translate moved into its style attribute.';
+const drawingRules = `the rules from part ${chartsBook.ordinalOf(drawingPart)}`;
+const cssUnchanged = `${drawingRules}, unchanged.`;
+const priceLineCssNote = `${drawingRules}, with the lines’ strokes moved to shared classes and the dot’s translate moved into its style attribute.`;
 
 export const LiveBuckets: FC = () => {
   const chosenChart = useChosenChart();

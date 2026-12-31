@@ -6,6 +6,7 @@ import {useEnvironment} from '@environment';
 import {CarriedLink} from '@navigation/carriedLink';
 import {ChartKind, chartKinds} from '../chartKinds';
 import {drawingPartAddress} from '../chosenChart';
+import {chartsBook} from '../partPages';
 import {feedStatus} from './feedStatus';
 import {classes, useHydration} from '@components';
 import {marketReads} from '@components/market';
@@ -25,11 +26,13 @@ import {DemoButton} from '@pages/Demos/DemoButton';
 // for a key pressed after a mouse press, Firefox draws no focus ring unless it is asked to
 const focusOptions: Record<HandOffCause, FocusOptions> = {key: {focusVisible: true}, press: {}};
 
+const drawnIn = `in part ${chartsBook.ordinalOf('draw-the-chart')}`;
+
 const doorwayNames: Record<ChartKind, string> = {
-  price: 'Draw the price line in part 1',
-  candles: 'Draw the candles in part 1',
-  pressure: 'Draw the pressure in part 1',
-  pie: 'Draw the pie in part 1'
+  price: `Draw the price line ${drawnIn}`,
+  candles: `Draw the candles ${drawnIn}`,
+  pressure: `Draw the pressure ${drawnIn}`,
+  pie: `Draw the pie ${drawnIn}`
 };
 
 export const ChartDesk: FC = () => {

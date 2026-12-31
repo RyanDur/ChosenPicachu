@@ -7,15 +7,18 @@ import {PartLink} from '@pages/Demos/ZIndex/partLinks';
 import {LiveExhibit} from './LiveExhibit';
 import {LiveTableBuild} from '../builds/LiveTable/LiveTableBuild';
 import {LiveTableListings} from './LiveTableListings';
+import {tablesBook} from '../partPages';
 
+const stillPart = 'the-still-table';
 const socketPart = 'open-a-socket';
 
 const opening = <>
-  <p className="paragraph">Part 4 filled the table once, from one call to the exchange for its last thousand trades.
-    The store’s first load is that same call. What this part adds is the feed: the trades that keep arriving after it,
-    from the same feed the charts draw. <DemoLink to={chartsBook.addressOf(socketPart)}>Charts
-      part {chartsBook.ordinalOf(socketPart)}</DemoLink> opens the socket and checks each message, so this part
-    does not build it again.</p>
+  <p className="paragraph">Part {tablesBook.ordinalOf(stillPart)} filled the table once, from one call to the exchange
+    for its last thousand trades. The store’s first load is that same call. What this part adds is the feed: the trades
+    that keep arriving after it, from the same feed the charts
+    draw. <DemoLink to={chartsBook.addressOf(socketPart)}>Charts
+      part {chartsBook.ordinalOf(socketPart)}</DemoLink> opens the socket and checks each message, so this part does not
+    build it again.</p>
   <p className="paragraph">What is new here is where a trade goes once it has passed its checks. State is the values a
     page holds and draws from, as taught in the z-index part <PartLink part="why-the-popover-wins"/>. This page keeps
     its state in a <Term word="store">store</Term>: one plain object that holds the state and answers when asked.
