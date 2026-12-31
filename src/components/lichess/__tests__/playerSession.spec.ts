@@ -42,6 +42,15 @@ describe('playing a move with nobody signed in', () => {
   });
 });
 
+describe('opening a tab after the sign-in kept for it has run out', () => {
+  test('should have nobody signed in from the start', async () => {
+    const browser = freshBrowser();
+    await playersAccess.ranOutSinceLastVisit({browser});
+
+    expect(tabPlayerSession(browser.tab()).now()).toEqual({type: 'signedOut'});
+  });
+});
+
 describe('saying a line in a game', () => {
   const line = {id: 'Xe0KZgVJ', words: 'good luck'};
 

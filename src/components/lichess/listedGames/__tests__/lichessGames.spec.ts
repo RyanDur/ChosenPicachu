@@ -1,9 +1,9 @@
-import {delay, http, HttpResponse} from 'msw';
-import {heldClock} from '@__test_support/heldClock';
+import {http, HttpResponse} from 'msw';
 import {server} from '@__test_support/server';
 import {lichessGames, GameList} from '../lichessGames';
 import {minuteOfRest, requests} from '../../requestQueue';
 import {listedGames} from '../../__test_support/listedGames';
+import {silentLichess} from '../../__test_support/silentLichess';
 
 const lichess = 'https://lichess.test';
 const playing = `${lichess}/api/account/playing`;
@@ -17,10 +17,6 @@ const outcome = async (): Promise<string> =>
   (await lichessGames.list(asked()).value).either(() => 'listed', why => why);
 
 describe('the games a player has on Lichess', () => {
-  afterEach(() => {
-    vi.useRealTimers();
-  });
-
   test('should list a game still going against the computer, as it stands', async () => {
     listedGames.areAt(lichess, {going: [listedGames.going({id: 'Qw8FX7qv', level: 6, side: 'black'})]});
 
@@ -252,19 +248,38 @@ describe('the games a player has on Lichess', () => {
     expect(await outcome()).toBe('signInEnded');
   });
 
-  test('should say Lichess is silent when it has not answered in ten seconds', async () => {
-    const heard: string[] = [];
-    server.use(http.get(playing, async () => {
-      heard.push('asked');
-      await delay('infinite');
-      return new HttpResponse(null);
-    }));
-    heldClock.hold();
+  test('should be given up on after ten seconds without an answer', async () => {
+    const silence = silentLichess.at(playing);
 
     const why = outcome();
-    await vi.waitFor(() => expect(heard).toEqual(['asked']));
-    await heldClock.moves(10_000);
 
+    expect(await silence.secondsUntil(why)).toBe(10);
     expect(await why).toBe('silent');
+  });
+
+  describe('when Lichess never sends the finished ones', () => {
+    const finishedSilence = () => {
+      listedGames.areAt(lichess, {going: [listedGames.going({id: 'Qw8FX7qv'})]});
+      return silentLichess.at(`${lichess}/api/games/user/:name`);
+    };
+
+    test('should list the games still going after ten seconds', async () => {
+      const silence = finishedSilence();
+
+      const list = listed();
+
+      expect(await silence.secondsUntil(list)).toBe(10);
+      expect(await list).toMatchObject({going: [{id: 'Qw8FX7qv'}], type: 'onlyGoing', why: 'silent'});
+    });
+
+    test('should not hold up a move once the player leaves', async () => {
+      const silence = finishedSilence();
+      const leaving = new AbortController();
+      const {lichessRequests, ...rest} = asked(leaving);
+
+      lichessGames.list({lichessRequests, ...rest});
+
+      expect(await silence.moveAfterLeaving(lichessRequests, leaving)).toBe('played');
+    });
   });
 });

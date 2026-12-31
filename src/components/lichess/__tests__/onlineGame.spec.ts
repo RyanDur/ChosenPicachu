@@ -1,7 +1,7 @@
-import {delay, http, HttpResponse} from 'msw';
-import {heldClock} from '@__test_support/heldClock';
+import {http, HttpResponse} from 'msw';
 import {server} from '@__test_support/server';
 import {lichessChat} from '../__test_support/lichessChat';
+import {silentLichess} from '../__test_support/silentLichess';
 import {gameChat} from '../followedGame/gameChat';
 import {minuteOfRest, requests} from '../requestQueue';
 import {onlineGame} from '../onlineGame';
@@ -16,10 +16,6 @@ const outcome = async (): Promise<string> =>
   (await onlineGame.startAgainstComputer(asked()).value).either(() => 'started', why => why);
 
 describe('starting a game against Lichess’s computer', () => {
-  afterEach(() => {
-    vi.useRealTimers();
-  });
-
   test('should give the side the player asked for, whoever Lichess says is to move', async () => {
     server.use(http.post(start, () => HttpResponse.json({id: 'Xe0KZgVJ', player: 'white'}, {status: 201})));
 
@@ -61,19 +57,12 @@ describe('starting a game against Lichess’s computer', () => {
     expect(await outcome()).toBe('silent');
   });
 
-  test('should say Lichess is silent when it has not answered in ten seconds', async () => {
-    const heard: string[] = [];
-    server.use(http.post(start, async () => {
-      heard.push('asked');
-      await delay('infinite');
-      return new HttpResponse(null);
-    }));
-    heldClock.hold();
+  test('should be given up on after ten seconds without an answer', async () => {
+    const silence = silentLichess.at(start);
 
     const why = outcome();
-    await vi.waitFor(() => expect(heard).toEqual(['asked']));
-    await heldClock.moves(10_000);
 
+    expect(await silence.secondsUntil(why)).toBe(10);
     expect(await why).toBe('silent');
   });
 
@@ -132,10 +121,6 @@ describe('answering about a draw in a game on Lichess', () => {
 });
 
 describe('saying a line in a game on Lichess', () => {
-  afterEach(() => {
-    vi.useRealTimers();
-  });
-
   const chat = `${lichess}/api/board/game/:id/chat`;
 
   const said = async (): Promise<string> => (await onlineGame.say({
@@ -162,18 +147,12 @@ describe('saying a line in a game on Lichess', () => {
     expect(await said()).toBe('refused');
   });
 
-  test('should say Lichess is silent after five seconds, since a move may be waiting behind it', async () => {
-    const heard: string[] = [];
-    server.use(http.post(chat, () => {
-      heard.push('asked');
-      return new Promise<Response>(() => undefined);
-    }));
-    heldClock.hold();
+  test('should be given up on after five seconds, since a move may be waiting behind it', async () => {
+    const silence = silentLichess.at(chat);
 
     const why = said();
-    await vi.waitFor(() => expect(heard).toEqual(['asked']));
-    await heldClock.moves(5000);
 
+    expect(await silence.secondsUntil(why)).toBe(5);
     expect(await why).toBe('silent');
   });
 });
@@ -222,6 +201,15 @@ describe('playing a move in a game on Lichess', () => {
     server.use(http.post(moves, () => HttpResponse.error()));
 
     expect(await played()).toBe('silent');
+  });
+
+  test('should be given up on after ten seconds without an answer', async () => {
+    const silence = silentLichess.at(moves);
+
+    const why = played();
+
+    expect(await silence.secondsUntil(why)).toBe(10);
+    expect(await why).toBe('silent');
   });
 });
 

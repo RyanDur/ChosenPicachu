@@ -172,6 +172,20 @@ describe('following a game on Lichess', () => {
     await vi.waitFor(() => expect(asked).toHaveLength(3));
   });
 
+  test('should try again within a minute, however often the stream has not opened', async () => {
+    const asked = lichessGame.answersWith(lichess, 502);
+    follows();
+    await vi.waitFor(() => expect(asked).toHaveLength(1));
+    for (const [tried, seconds] of [1, 2, 4, 8, 16, 32].entries()) {
+      await heldClock.moves(seconds * millisecondsInSecond);
+      await vi.waitFor(() => expect(asked).toHaveLength(tried + 2));
+    }
+
+    await heldClock.moves(60 * millisecondsInSecond);
+
+    await vi.waitFor(() => expect(asked).toHaveLength(8));
+  });
+
   test('should wait longer each time the stream closes as soon as it has opened', async () => {
     const streams = lichessGame.streamsAt(lichess);
     follows();
