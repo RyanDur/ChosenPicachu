@@ -2,7 +2,6 @@ export type {TableAction} from './actions';
 export {tableActions} from './actions';
 export type {Arrangement, ArrangementAction} from './arrangements';
 export {arrangements} from './arrangements';
-export type {RowNudge} from './arrows';
 export {arrows} from './arrows';
 export type {Resized} from './columnResizes';
 export {columnResizes} from './columnResizes';

@@ -1,6 +1,6 @@
 import {maybe} from '@ryandur/sand';
 import {looks, tableReads, TableState, TableView} from '@components/DragSortableTable/model';
-import {MountedTable, mountedTable} from './mountedTable';
+import {MountedTable, mountedTable} from '../tableBehavior';
 
 type CellLook = {
   readonly states: ReturnType<typeof looks.motionStates>;
