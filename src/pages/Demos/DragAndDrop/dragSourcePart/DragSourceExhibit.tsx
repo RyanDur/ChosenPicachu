@@ -12,6 +12,7 @@ import {ChoiceExplanation} from '../choiceExplanation';
 import {dragSamples} from '../dragSamples';
 import {KeyboardNote} from '../KeyboardNote';
 import sortableItemPath from '../SortableList/items/SortableItem/SortableItem.tsx?path';
+import dragSortPath from '../dragSort/dragSort.ts?path';
 import leftBehindItemPath from '../LeftBehindItem.css?path';
 import {DragSourceFading, dragSourceSetting} from './dragSourceSetting';
 
@@ -74,7 +75,7 @@ const optionalAnswerFrom = <Answer,>(answers: Record<DragSourceFading, Maybe<Ans
 
 const codeBehind = optionalAnswerFrom<readonly string[]>({
   stays: nothing(),
-  fades: some([sortableItemPath, leftBehindItemPath])
+  fades: some([sortableItemPath, dragSortPath, leftBehindItemPath])
 });
 
 const fadingReason = optionalAnswerFrom<string>({

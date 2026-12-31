@@ -119,4 +119,10 @@ const reduce = reducers.from<DragSort, DragSortChange>({
 
 const accepts = (held: Maybe<HeldItem>): boolean => not(held.isNothing);
 
-export const dragSort = {initial, reduce, accepts};
+const isGripped = ({gripped}: DragSort, item: string): boolean =>
+  gripped.map(pressed => pressed === item).orElse(false);
+
+const isLeftBehind = ({held}: DragSort, item: string): boolean =>
+  held.map(lift => lift.pictureTaken && lift.item === item).orElse(false);
+
+export const dragSort = {initial, reduce, accepts, isGripped, isLeftBehind};

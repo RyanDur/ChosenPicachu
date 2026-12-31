@@ -69,6 +69,22 @@ describe('a drop', () => {
   });
 });
 
+describe('a grip', () => {
+  const gripped = dragSort.reduce(dragSort.initial({items: ['A', 'B', 'C']}), dragSortChange.gripped({item: 'A'}));
+
+  it('is on the item the reader pressed', () => {
+    expect(dragSort.isGripped(gripped, 'A')).toBe(true);
+  });
+
+  it('is on no other item', () => {
+    expect(dragSort.isGripped(gripped, 'B')).toBe(false);
+  });
+
+  it('is gone once the press ends', () => {
+    expect(dragSort.isGripped(dragSort.reduce(gripped, dragSortChange.gripEnded()), 'A')).toBe(false);
+  });
+});
+
 describe('a keyboard step', () => {
   const resting = dragSort.initial({items: ['A', 'B', 'C']});
 
@@ -168,16 +184,16 @@ describe('a crossing', () => {
 describe('the item left behind', () => {
   const resting = dragSort.initial({items: ['A', 'B', 'C']});
 
-  it('should leave the lifted item faded once the picture is taken', () => {
+  it('should leave only the lifted item faded once the picture is taken', () => {
     const pictured = [dragSortChange.lifted({item: 'A'}), dragSortChange.pictureTaken()].reduce(dragSort.reduce, resting);
 
-    expect(pictured.held.orNull()).toEqual({item: 'A', pictureTaken: true});
+    expect(['A', 'B', 'C'].filter(item => dragSort.isLeftBehind(pictured, item))).toEqual(['A']);
   });
 
   it('should fade nothing on a new lift until its picture is taken, even after a drag that never ended', () => {
     const relifted = [dragSortChange.lifted({item: 'A'}), dragSortChange.pictureTaken(), dragSortChange.lifted({item: 'B'})]
       .reduce(dragSort.reduce, resting);
 
-    expect(relifted.held.orNull()).toEqual({item: 'B', pictureTaken: false});
+    expect(['A', 'B', 'C'].filter(item => dragSort.isLeftBehind(relifted, item))).toEqual([]);
   });
 });

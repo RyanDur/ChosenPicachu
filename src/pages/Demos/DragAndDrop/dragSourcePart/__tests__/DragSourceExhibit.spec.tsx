@@ -139,6 +139,7 @@ describe('the item we lifted', () => {
 
     expect(await dragSourceExhibit.workingCode()).toEqual([
       ['SortableItem/SortableItem.tsx', repository.file('src/pages/Demos/DragAndDrop/SortableList/items/SortableItem/SortableItem.tsx')],
+      ['DragAndDrop/dragSort/dragSort.ts', repository.file('src/pages/Demos/DragAndDrop/dragSort/dragSort.ts')],
       ['DragAndDrop/LeftBehindItem.css', repository.file('src/pages/Demos/DragAndDrop/LeftBehindItem.css')]
     ]);
   });

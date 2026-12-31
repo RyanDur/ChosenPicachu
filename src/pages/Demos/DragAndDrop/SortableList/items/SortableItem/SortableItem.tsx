@@ -14,15 +14,13 @@ type Props = Omit<ComponentProps<'li'>, 'onDragOver'> & {
 };
 
 export const SortableItem: FC<Props> = ({item, className, onDragOver, ...li}) => {
-  const {held, gripped} = useDragSort();
+  const sort = useDragSort();
   const dispatch = useDragSortDispatch();
   const paints = usePagePaints();
-  const grippedHere = gripped.map(pressed => pressed === item).orElse(false);
-  const isLeftBehind = held.map(lifted => lifted.pictureTaken && lifted.item === item).orElse(false);
 
   return <li {...li}
     className={classes.of('draggable', 'soft-cornered', 'field', 'hairline-outline', 'handle-raised',
-      isLeftBehind && 'left-behind', className)}
+      dragSort.isLeftBehind(sort, item) && 'left-behind', className)}
     onDragStart={event => {
       if (event.target === event.currentTarget) {
         // Safari on a phone ends a drag that carries no data
@@ -33,15 +31,15 @@ export const SortableItem: FC<Props> = ({item, className, onDragOver, ...li}) =>
       }
     }}
     onDragOver={event => {
-      if (dragSort.accepts(held)) {
+      if (dragSort.accepts(sort.held)) {
         event.preventDefault();
         event.dataTransfer.dropEffect = 'move';
         onDragOver?.(event);
       }
     }}
-    onDrop={dropTarget.acceptsHeldItem(held)}
+    onDrop={dropTarget.acceptsHeldItem(sort.held)}
     onDragEnd={() => dispatch(dragSortChange.released())}
-    draggable={grippedHere}>
+    draggable={dragSort.isGripped(sort, item)}>
     <Grip item={item}/>
     <span className="value display-figure">{item}</span>
   </li>;
