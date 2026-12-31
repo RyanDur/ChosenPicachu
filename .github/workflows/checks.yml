@@ -459,6 +459,9 @@ jobs:
                 | {resolved: .isResolved, file: .path, line: (.line // .originalLine), finding: .first.nodes[0].body,
                    comments: [.latest.nodes[] | select((.author.__typename == "Bot" or (.authorAssociation | IN("OWNER", "MEMBER", "COLLABORATOR")))) | {author: .author.login, body}]}]' \
             > earlier-findings.json
+      # The code-review skill follows REVIEW.md from origin's default branch, and a checkout doesn't record which that is
+      - name: Name the default branch, so the review follows its REVIEW.md
+        run: git remote set-head origin "${{ github.event.repository.default_branch }}"
       - name: Note when the review began and the shape of its answer
         run: |
           {
@@ -473,8 +476,9 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           use_sticky_comment: true
           prompt: >-
-            Read REVIEW.md whole, then review as it says: call the Skill tool with skill "code-review"
-            and args "high --comment ${{ github.event.pull_request.number }} --max-findings all".
+            Call the Skill tool with skill "code-review" and args
+            "high --comment ${{ github.event.pull_request.number }} --max-findings all",
+            and answer with every finding in the structured output, an empty list when there are none.
           claude_args: |
             --model ${{ vars.REVIEW_MODEL || 'claude-fable-5-1' }}
             --max-turns 80
