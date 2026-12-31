@@ -14,9 +14,10 @@ export const PlayAgainItem: FC = () => {
       <CarriedLink className="choosable" to={chessPlaces.toNewGame(clock)}
         leaving={chessPlaces.namesDroppedAtBoard} replace={false}>Play again</CarriedLink>
     </li>,
-    online: ({opponent}): ReactNode => unions.someCaseOf(opponent, {
+    online: ({opponent}): ReactNode => unions.caseOf(opponent, {
       computer: (): ReactNode => whenSignedIn(() =>
-        <MenuPickItem pick={{type: 'playsAgain'}}>Play again</MenuPickItem>)
-    }).orElse('')
+        <MenuPickItem pick={{type: 'playsAgain'}}>Play again</MenuPickItem>),
+      person: (): ReactNode => null
+    })
   });
 };
