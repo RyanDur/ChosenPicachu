@@ -1,7 +1,6 @@
 import {FC} from 'react';
 import {has, not} from '@ryandur/sand';
 import {classes} from '@components';
-import {unions} from '@components/unions';
 import {timeLeftText} from '@components/chess/clock';
 import {Side} from '@components/chess/pieces';
 import {useGameReading} from '../../game/gameReading';
@@ -32,9 +31,6 @@ export const SideClock: FC<{side: Side}> = ({side}) => {
   };
   return has(clock) && <span role="timer" aria-label={gameWords.clockNamed(kind, side)}
     className={classes.of('side-clock rounded-corners steady-figures', clockLook[standing()])}>
-    {unions.caseOf(clock, {
-      wholeGame: (): string => timeLeftText.ofGame(millisecondsLeft),
-      eachMove: ({days}): string => timeLeftText.ofDays(days)
-    })}
+    {timeLeftText.onClock(clock, millisecondsLeft)}
   </span>;
 };
