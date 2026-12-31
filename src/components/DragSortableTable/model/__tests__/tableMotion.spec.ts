@@ -164,8 +164,8 @@ describe('a cell that is settling', () => {
     const settling = after(columnWalked('trades', 2));
     const from = columnTraces('trades', settling).settlingFrom;
 
-    const shoved = tableReducer(settling, tableActions.shovedColumns({
-      names: ['trades'], shove: {toward: 'end', by: 70}
+    const shoved = tableReducer(settling, tableActions.columnWalkedTo({
+      name: 'sells', to: 2, widths, order: arrangements.movedTo(order, 'trades', 2)
     }));
 
     expect(columnTraces('trades', shoved)).toEqual({settlingFrom: from, shoved: {toward: 'end', by: 70}});
