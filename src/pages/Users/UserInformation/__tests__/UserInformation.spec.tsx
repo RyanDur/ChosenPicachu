@@ -59,6 +59,7 @@ describe('a user form', () => {
     it('an empty form adds nobody', async () => {
       const {form, adds} = added();
       render(form);
+      await waitFor(() => expect(userInformation.addButton()).not.toHaveAttribute('aria-disabled', 'true'));
 
       await userInformation.add();
       await userInformation.fillOut(filledIn);
