@@ -59,14 +59,17 @@ const Draft: FC<PropsWithClassName> = ({className}) => {
     onSubmit={event => {
       event.preventDefault();
 
-      if (open.type === 'editing') {
-        usersDispatch(usersActions.updated({...open.user, ...user}));
-        return;
-      }
-
-      if (addWaits) return;
-      dispatch(draftActions.addSent({confirmedAdds}));
-      usersDispatch(usersActions.added({user}));
+      unions.caseOf(open, {
+        adding: (): void => {
+          if (addWaits) return;
+          dispatch(draftActions.addSent({confirmedAdds}));
+          usersDispatch(usersActions.added({user}));
+        },
+        viewing: (): void => undefined,
+        editing: ({user: opened}): void => {
+          usersDispatch(usersActions.updated({...opened, ...user}));
+        }
+      });
     }}
     onReset={() => reset()}>
     <h2 id="form-title" className="form-title title bold">User Information</h2>
