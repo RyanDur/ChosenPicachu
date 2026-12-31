@@ -1,7 +1,5 @@
 .search {
   display: grid;
-  inline-size: 100%;
-  block-size: 100%;
   column-gap: var(--base);
   grid-template-columns: auto var(--base-x-8) var(--base-x-8);
   grid-template-rows: 40% 1fr;
