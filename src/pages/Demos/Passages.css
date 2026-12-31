@@ -1,5 +1,6 @@
 .passages {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: var(--base-x-4);
 }
 

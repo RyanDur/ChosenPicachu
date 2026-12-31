@@ -2,8 +2,8 @@
   --drawn-width: 480px;
   --largest-drawn-words: 22px;
 
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  display: flex;
+  flex-direction: column;
   gap: var(--base);
   container-type: inline-size;
 

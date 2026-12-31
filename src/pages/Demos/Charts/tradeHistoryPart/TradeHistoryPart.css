@@ -1,6 +1,6 @@
 .trade-history-part {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  display: flex;
+  flex-direction: column;
   row-gap: var(--base-x-2);
   padding: var(--base-x-2);
 }

@@ -1,9 +1,9 @@
 .fuller-story {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  display: flex;
+  flex-direction: column;
 
   .fold-bar {
-    justify-self: start;
+    align-self: start;
   }
 
   .paragraph {

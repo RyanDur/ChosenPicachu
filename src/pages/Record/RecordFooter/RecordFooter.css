@@ -1,5 +1,6 @@
 .record-footer {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: var(--base-x-1_5);
 
   .sub-title {

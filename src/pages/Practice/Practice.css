@@ -25,8 +25,8 @@
   }
 
   .practice-list {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
+    display: flex;
+    flex-direction: column;
     gap: var(--base-x-0_5);
     padding-inline-start: var(--base-x-3);
     overflow-wrap: break-word;
