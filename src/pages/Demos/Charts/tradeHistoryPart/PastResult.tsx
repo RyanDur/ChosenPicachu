@@ -6,12 +6,11 @@ import {RequestWay} from '../../readerSettings';
 import {pastMinutes} from './pastMinutes';
 
 const fetchedSays = (arrived: number, requestWay: RequestWay): string => {
-  const {fetchedCount, liveCount, meetAt} = pastMinutes.joined('fetched', requestWay, arrived);
+  const {fetchedCount, liveCount, meetingSaid} = pastMinutes.joined('fetched', requestWay, arrived);
   const fetchedCandles = fetchedCount === 1 ? '1 fetched candle' : `${fetchedCount} fetched candles`;
   return fetchedCount === 0
     ? `The fetched candles have all left the drawing. All ${pastMinutes.shown} candles are live.`
-    : `${fetchedCandles}, then ${liveCount} live ones.${meetAt
-      .map(openedAt => ` They meet at ${pastMinutes.clockTime(openedAt)}.`).orElse('')}`;
+    : `${fetchedCandles}, then ${liveCount} live ones.${meetingSaid}`;
 };
 
 const notFetchedSays = (arrived: number, requestWay: RequestWay): string =>

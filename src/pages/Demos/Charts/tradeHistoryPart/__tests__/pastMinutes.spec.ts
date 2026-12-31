@@ -1,5 +1,6 @@
 import {pastMinutes} from '../pastMinutes';
 
+const nothingArrived = 0;
 const threeMessagesArrived = 3;
 const thirtyMessagesArrived = 30;
 
@@ -12,5 +13,9 @@ describe('the join of the past to the live trades', () => {
     const {minutes} = pastMinutes.joined('fetched', 'async-result', thirtyMessagesArrived);
 
     expect(minutes.filter(({kind}) => kind === 'dropped')).toEqual([]);
+  });
+
+  test('says no meeting while there is no live candle to meet', () => {
+    expect(pastMinutes.joined('fetched', 'async-result', nothingArrived).meetingSaid).toBe('');
   });
 });
