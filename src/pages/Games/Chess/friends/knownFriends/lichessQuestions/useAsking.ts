@@ -21,7 +21,7 @@ export const useAsking = ({question, tells, asks}: Asking): void => {
   useEffect(
     () => maybe(asked)
       .map(asking => stoppableRequest.untilLeaving(leaving => asksUntilLeaving(leaving, asking)))
-      .orElse(undefined),
+      .orElse(() => undefined),
     [player, asked]
   );
 };
