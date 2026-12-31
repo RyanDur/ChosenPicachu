@@ -17,23 +17,15 @@ export const RowHeader: FC<ComponentProps<'th'> & {column: string; row: string; 
   const tableNow = useTableNow();
   const {onRowMoved, onRowLanded, onRowCarriedHome} = useBodyEvents();
   const order = useTableRead(tableReads.order);
-  const columnCarried = useTableRead(tableReads.columnHeld(column));
-  const carried = useTableRead(tableReads.rowHeld(row));
-  const {settlingFrom, shoved} = useTableRead(tableReads.rowTraces(row));
+  const motion = useTableRead(tableReads.motionOfCell(column, row));
   const standing = useTableRead(tableReads.standing);
   const position = useTableRead(tableReads.positionOfRow(row));
   const drag = useTableRead(tableReads.rowDrag(row));
-  const columnSeat = useTableRead(tableReads.seatOfColumn(column));
-  const rowSeat = useTableRead(tableReads.seatOfRow(row));
-  const columnDrift = useTableRead(tableReads.driftOfColumn(column));
-  const rowDrift = useTableRead(tableReads.driftOfRow(row));
   const offset = useTableRead(tableReads.rowOffsetIn(row, standing));
   const {measured} = useTableMeasures();
   const cellKey = useMemo(() => ({column, row}), [column, row]);
   const measuredCell = useMeasuringRef(selfMeasures.rowHeader, cellKey);
   const measuredGrip = useMeasuringRef(selfMeasures.rowGrip, column);
-  const seat = columnSeat.or(() => rowSeat);
-  const drift = columnDrift.or(() => rowDrift);
 
   const landed = (landing: readonly string[]): void => {
     maybe(onRowLanded).map(tellLanded => tellLanded({row, standing: landing}));
@@ -66,10 +58,8 @@ export const RowHeader: FC<ComponentProps<'th'> & {column: string; row: string; 
 
   return <th {...th} ref={measuredCell} scope="row" aria-label={label}
     onAnimationEnd={() => dispatch(tableActions.settled({carry: {type: 'row', held: row}}))}
-    className={classes.of(
-      className, 'row-header cell ruled-cell',
-      ...looks.motionStates(columnCarried || carried, settlingFrom, shoved))}
-    style={looks.placement({seat, drift, settlingFrom, shove: shoved})}>
+    className={classes.of(className, 'row-header cell ruled-cell', ...looks.motionStates(motion))}
+    style={looks.placement(motion)}>
     <RowGrip position={position} ref={measuredGrip}
       onPointerDown={event => maybe(measured().table).map(box => pointerLift.row(row, () => standing,
         () => measures.surveyed(box, measured(), order, standing), lift)(event))}

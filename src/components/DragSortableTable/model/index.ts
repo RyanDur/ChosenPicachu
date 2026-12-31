@@ -27,5 +27,6 @@ export type {PixelSizes, Survey, TableBox} from './survey';
 export {survey} from './survey';
 export type {ColumnLabel, TableRow, TableColumn, TableState, TableView} from './tableState';
 export {tableState} from './tableState';
+export type {CellMotion} from './traces';
 export type {PointerPosition} from './travel';
 export {travel} from './travel';

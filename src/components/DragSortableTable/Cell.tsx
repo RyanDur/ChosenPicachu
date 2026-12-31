@@ -5,22 +5,11 @@ import {tableReads, looks} from './model';
 import './Motion.css';
 
 export const Cell: FC<ComponentProps<'td'> & {column: string; row: string}> = ({column, row, className, children, ...td}) => {
-  const {settlingFrom: columnFrom, shoved: columnShove} = useTableRead(tableReads.columnTraces(column));
-  const {settlingFrom: rowFrom, shoved: rowShove} = useTableRead(tableReads.rowTraces(row));
-  const columnCarried = useTableRead(tableReads.columnHeld(column));
-  const rowCarried = useTableRead(tableReads.rowHeld(row));
-  const columnSeat = useTableRead(tableReads.seatOfColumn(column));
-  const rowSeat = useTableRead(tableReads.seatOfRow(row));
-  const columnDrift = useTableRead(tableReads.driftOfColumn(column));
-  const rowDrift = useTableRead(tableReads.driftOfRow(row));
-  const seat = columnSeat.or(() => rowSeat);
-  const drift = columnDrift.or(() => rowDrift);
-  const from = columnFrom ?? rowFrom;
-  const shove = columnShove ?? rowShove;
+  const motion = useTableRead(tableReads.motionOfCell(column, row));
 
   return <td {...td}
-    className={classes.of('cell', className, 'ruled-cell', ...looks.motionStates(columnCarried || rowCarried, from, shove))}
-    style={looks.placement({seat, drift, settlingFrom: from, shove})}>
+    className={classes.of('cell', className, 'ruled-cell', ...looks.motionStates(motion))}
+    style={looks.placement(motion)}>
     {children}
   </td>;
 };
