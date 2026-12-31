@@ -27,7 +27,7 @@ export type PartBook<Part extends string> = {
 };
 
 const of = <Part extends string>({tab, parts, entryOf}: BookContents<Part>): PartBook<Part> => {
-  const isPart = (name: string): name is Part => name in parts;
+  const isPart = (name: string): name is Part => Object.keys(parts).includes(name);
   const written = Object.keys(parts).filter(isPart);
   const groups = [...new Set(written.map(part => parts[part].group))]
     .map(label => ({label, held: written.filter(part => parts[part].group === label)}));
