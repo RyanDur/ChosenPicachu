@@ -37,9 +37,7 @@ const readFailureChanges: Record<ReadFailure | 'signedOut', (friend: string) => 
 
 export const FriendsProvider: FC<PropsWithChildren> = ({children}) => {
   const {signedInAs, friendsPermission} = usePlayer();
-  const {
-    listsFriends, seesFriends, lastPlayedWith, findsPlayers, ratesPlayers, followsPlayer
-  } = useOtherPlayerActs();
+  const {listsFriends, seesFriends, lastPlayedWith, findsPlayers, ratesPlayers, followsPlayer} = useOtherPlayerActs();
   const {isShown, page: pageAsked, search: written} = useFriendsPlace();
   const isPhone = useIsPhone();
   const {keep, without} = useDecodedSearchParams(chessPlaces.friendsParams);
