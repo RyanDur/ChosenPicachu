@@ -30,12 +30,7 @@
       place-items: end center;
     }
 
-    .scrim {
-      width: auto;
-      height: auto;
-
-      &::before { inset: calc(var(--rise) * -1) 0 var(--rise); }
-    }
+    .scrim::before { inset: calc(var(--rise) * -1) 0 var(--rise); }
 
     .piece {
       display: block;

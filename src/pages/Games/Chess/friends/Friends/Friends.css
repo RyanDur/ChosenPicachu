@@ -13,14 +13,14 @@
     padding: var(--base-x-1_75) var(--base-x-2);
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
     gap: var(--base);
 
     @media (--phone) { max-block-size: none; }
+
+    > .approval-go { align-self: start; }
   }
 
   .friends-top {
-    align-self: stretch;
     display: grid;
     grid-template-columns: max-content minmax(0, 42rem);
     align-items: center;
@@ -30,14 +30,17 @@
     @container games-room (width < 48rem) { grid-template-columns: minmax(0, 42rem); }
   }
 
+  .friend-search {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .friend-search-field {
-    inline-size: 100%;
     block-size: 4rem;
     padding-inline: var(--base-x-1_25);
   }
 
   .friends-rows {
-    align-self: stretch;
     min-block-size: 0;
     overflow: auto;
 
@@ -92,7 +95,6 @@
   }
 
   .friends-foot {
-    align-self: stretch;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;

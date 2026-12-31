@@ -1,17 +1,17 @@
 .clock-choice {
   min-inline-size: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
 
   .clock-caption { margin-block-end: var(--base); }
 }
 
 .clock-opener {
-  inline-size: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--base);
   min-block-size: var(--base-x-5);
-  min-inline-size: 0;
   padding: var(--base-x-0_5) var(--base-x-1_5);
   text-align: start;
 

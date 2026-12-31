@@ -3,64 +3,42 @@
 }
 
 .page-control {
+  --label-row: calc(var(--page-control-row) * 0.4);
+  --field-row: calc(var(--page-control-row) * 0.6);
+
   position: sticky;
   bottom: 0;
   display: grid;
-  gap: var(--base);
-  inline-size: 100%;
-  grid-template-rows: repeat(3, var(--page-control-row));
-  grid-template-areas:
-    'go-to'
-    'per-page'
-    'submit';
+  column-gap: var(--base);
+  grid-template:
+    'go-to-label' var(--label-row)
+    'go-to' var(--field-row)
+    '.' var(--base)
+    'per-page-label' var(--label-row)
+    'per-page' var(--field-row)
+    '.' var(--base)
+    'submit' var(--page-control-row)
+    / minmax(0, 1fr);
 
-  .go-to-label {
-    grid-area: go-to;
-    align-self: flex-start;
-  }
+  .go-to-label { grid-area: go-to-label; }
 
-  .go-to {
-    grid-area: go-to;
-    align-self: flex-end;
-  }
+  .go-to { grid-area: go-to; }
 
-  .per-page-label {
-    grid-area: per-page;
-    align-self: flex-start;
-  }
+  .per-page-label { grid-area: per-page-label; }
 
-  .per-page {
-    grid-area: per-page;
-    align-self: flex-end;
-  }
+  .per-page { grid-area: per-page; }
 
-  .submit-page {
-    grid-area: submit;
-    height: 100%;
-  }
-
-  .control {
-    width: 100%;
-  }
-
-  .control-label {
-    width: 100%;
-    display: block;
-  }
+  .submit-page { grid-area: submit; }
 
   .go-to-label,
   .per-page-label {
-    padding: 0 0 0 var(--base);
-    height: 40%;
     display: flex;
     align-items: center;
+    padding-inline-start: var(--base);
   }
 
   .go-to,
-  .per-page {
-    height: 60%;
-    padding: 0 0 0 var(--base);
-  }
+  .per-page { padding: 0 0 0 var(--base); }
 }
 
 @media (--narrow-window) {
@@ -75,19 +53,13 @@
   }
 
   .page-control {
-    grid-template-rows: repeat(2, var(--page-control-row));
-    grid-template-columns: 1fr 1fr;
-    grid-template-areas:
-      'go-to per-page'
-      'submit submit';
-
-    .control {
-      height: var(--base-x-4);
-      margin: 0 var(--base) 0 0;
-
-      &:last-child {
-        margin: 0;
-      }
-    }
+    grid-template:
+      'go-to-label per-page-label' var(--label-row)
+      '. .' calc(var(--page-control-row) * 0.1)
+      'go-to per-page' var(--base-x-4)
+      '. .' var(--base)
+      'submit submit' var(--base-x-4)
+      '. .' var(--base-x-4)
+      / minmax(0, 1fr) minmax(0, 1fr);
   }
 }

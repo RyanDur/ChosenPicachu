@@ -4,8 +4,9 @@
 
 #root .filter {
   grid-area: filter;
-  display: flex;
-  align-items: flex-end;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: end;
 }
 
 #root .app-footer {
@@ -60,7 +61,6 @@
 @media not (pointer: coarse) {
   @media not (--narrow-window) {
     #root .filter {
-      align-self: start;
       block-size: 100dvh;
     }
   }
