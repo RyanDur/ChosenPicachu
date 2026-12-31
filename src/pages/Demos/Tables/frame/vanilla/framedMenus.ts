@@ -1,5 +1,5 @@
 import {historyTraversedMessage} from '../historyTraversedMessage';
-import {framesPage} from './framesPage';
+import {framesPage} from '../../framesPage';
 
 const connectsToPage = (framed: Window, table: HTMLTableElement): void => {
   framed.addEventListener('message', heard => {

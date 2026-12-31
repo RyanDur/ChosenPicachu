@@ -10,6 +10,7 @@ import marketFillPath from '../../builds/StillTable/vanilla/marketFill.ts?path';
 import stillScriptPath from '../../builds/StillTable/vanilla/still.main.ts?path';
 import pressedCellsPath from '../../builds/StillTable/vanilla/pressedCells.ts?path';
 import framedFillPath from '../../builds/StillTable/vanilla/framedFill.ts?path';
+import framesPagePath from '../../framesPage.ts?path';
 import shownNumbersPath from '../../builds/StillTable/vanilla/shownNumbers.ts?path';
 import numberSetsPath from '../../builds/StillTable/numberSets.ts?path';
 import numberCellsPath from '../../pressedNumber/numberCells.ts?path';
@@ -54,9 +55,10 @@ export const workingCode: Record<World, readonly string[]> = {
     ...numberNoteCode, snapshotHookPath, ...fetchCode, numberSetsPath, stillTableBuildPath, marketRefusalPath,
     columnWidthsChoicePath, numbersChoicePath, readerChoicesContextPath, chosenStillTablePath, useReaderChoicesPath,
     tableBuildCssPath, tableRoomCssPath, tableSizingCssPath, surfaceCssPath],
-  vanilla: [stillHtmlPath, stillScriptPath, stillTableAssemblyPath, marketFillPath, framedFillPath, pressedCellsPath,
-    numberCellsPath, pressedNumberPath, numberPressedMessagePath, numberSaidMessagePath, frameMessagesPath,
-    frameNumberNotePath, usePressedNumberPath, ...numberNoteCode, marketRefusalPath, shownNumbersPath, storePath,
+  vanilla: [stillHtmlPath, stillScriptPath, stillTableAssemblyPath, marketFillPath, framedFillPath, framesPagePath,
+    pressedCellsPath, numberCellsPath, pressedNumberPath, numberPressedMessagePath, numberSaidMessagePath,
+    frameMessagesPath, frameNumberNotePath, usePressedNumberPath, ...numberNoteCode, marketRefusalPath,
+    shownNumbersPath, storePath,
     columnWidthsChoicePath, numbersChoicePath, readerChoicesContextPath, chosenStillTablePath, useReaderChoicesPath,
     tableFramePath, frameHearingPath, frameTellingPath, choicesMessagePath, choicesAppliedMessagePath,
     readerSettingsPath, ...fetchCode, numberSetsPath, tableSnapshotContextPath, tableBuildCssPath, tableRoomCssPath,

@@ -2,7 +2,7 @@ import {arrangements} from '@components/DragSortableTable/model';
 import {MarketStore} from '@components/market';
 import {choicesAppliedMessage} from '../../readerChoices';
 import {chosenColumns, columnOrder, columnsMovedMessage} from '../../columnOrder';
-import {framesPage} from './framesPage';
+import {framesPage} from '../../framesPage';
 
 const connectsToPage = (framed: Window, table: HTMLTableElement, market: MarketStore): void => {
   framed.addEventListener('message', heard => {

@@ -5,6 +5,7 @@ import {
 } from '@components/market';
 import {cells, Measures} from '@components/market/lookbacks';
 import {marketTrouble} from './marketTrouble';
+import {framesPage} from '../../../framesPage';
 import {numberCell} from '../../../frame/vanilla/tableBehavior';
 import {tradesFacts, tradesHeldMessage, tradesAskedMessage} from '../../../tradesFacts';
 
@@ -19,10 +20,8 @@ const tellPageOfChange = (previous: MarketState, state: MarketState): void => {
   if (not(tradesFacts.alike(tradesFacts.of(previous), tradesFacts.of(state)))) tellPage(state);
 };
 
-const fromItsPage = ({source, origin}: MessageEvent): boolean => source === window.parent && origin === window.origin;
-
 const answersPage = (market: MarketStore) => (heard: MessageEvent): void => {
-  if (fromItsPage(heard) && tradesAskedMessage.heard(heard.data)) tellPage(market.state);
+  if (framesPage.sent(window, heard) && tradesAskedMessage.heard(heard.data)) tellPage(market.state);
 };
 
 const tableIn = (document: Document): Maybe<HTMLTableElement> =>

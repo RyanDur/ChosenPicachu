@@ -2,7 +2,7 @@ import {maybe, Maybe, not} from '@ryandur/sand';
 import {Sort} from '@components/DragSortableTable/model';
 import {MarketStore} from '@components/market';
 import {choicesMessage} from '../../../readerChoices';
-import {framesPage} from '../framesPage';
+import {framesPage} from '../../../framesPage';
 import {columnSort, columnSortMessage} from '../../../ordering';
 import {rowOrder, rowsMovedMessage} from '../../../rowOrder';
 
