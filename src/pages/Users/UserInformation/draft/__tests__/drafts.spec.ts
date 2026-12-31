@@ -29,3 +29,27 @@ describe('a draft and the adds it sends', () => {
     expect(drafts.sentAddConfirmed(fresh, 4)).toBe(false);
   });
 });
+
+describe('who a draft starts from', () => {
+  const someone = aUser();
+  const noAvatar = (): string => {
+    throw new Error('an avatar was drawn for a user who has one');
+  };
+
+  test('someone being edited starts as they are, with no avatar drawn', () => {
+    expect(drafts.startingFrom({type: 'editing', user: someone}, noAvatar)).toEqual(someone);
+  });
+
+  test('a copy starts from the one it copies, with no avatar drawn', () => {
+    expect(drafts.startingFrom({type: 'adding', copying: someone}, noAvatar)).toEqual(someone);
+  });
+
+  test('someone new starts with nothing written and the avatar drawn for them', () => {
+    expect(drafts.startingFrom({type: 'adding'}, () => 'a-face.svg')).toEqual({
+      person: {firstName: '', lastName: '', email: ''},
+      homeAddress: {streetAddress: '', city: '', state: '', zip: ''},
+      friends: [],
+      avatar: 'a-face.svg'
+    });
+  });
+});

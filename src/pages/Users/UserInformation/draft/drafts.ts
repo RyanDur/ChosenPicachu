@@ -1,6 +1,7 @@
 import {Address, NewUser, User} from '@components/roster';
-import {maybe} from '@ryandur/sand';
+import {Maybe, maybe, some} from '@ryandur/sand';
 import {reducers} from '@components/store';
+import {Opening} from '../../openings';
 import {AddressName, DraftAction} from './draftActions';
 
 type DistributiveOmit<T, K extends keyof T> = T extends unknown ? Omit<T, K> : never;
@@ -17,6 +18,8 @@ type Drafts = {
   of: (user: NewUser | User) => Draft;
   userIn: (draft: Draft) => NewUser | User;
   newUser: (avatar: string) => NewUser;
+  keyOf: (open: Opening) => string;
+  startingFrom: (open: Opening, drawsAvatar: () => string) => NewUser | User;
   followsHome: (draft: Draft, name: AddressName) => boolean;
   addressFor: (draft: Draft, name: AddressName) => Address;
   avatarReport: (draft: Draft) => string;
@@ -34,6 +37,11 @@ const of = ({work, ...user}: NewUser | User): Draft => ({
   ...(work === 'home' ? {} : maybe(work).map(typedWork => ({typedWork})).orElse({})),
   avatarsDrawn: 0
 });
+
+const newUser = (avatar: string): NewUser =>
+  ({person: {firstName: '', lastName: '', email: ''}, friends: [], homeAddress: unwritten, avatar});
+
+const shown = (open: Opening): Maybe<User> => open.type === 'adding' ? maybe(open.copying) : some(open.user);
 
 const edited = (draft: Draft, user: Draft['user']): Draft => ({...draft, user});
 
@@ -61,7 +69,9 @@ const reduce = reducers.from<Draft, DraftAction>({
 export const drafts: Drafts = {
   of,
   userIn: ({user, sameAsHome, typedWork}) => ({...user, work: sameAsHome ? 'home' : typedWork}),
-  newUser: avatar => ({person: {firstName: '', lastName: '', email: ''}, friends: [], homeAddress: unwritten, avatar}),
+  newUser,
+  keyOf: open => `${open.type}:${shown(open).map(({id}) => id).orElse('')}`,
+  startingFrom: (open, drawsAvatar) => shown(open).either((user): NewUser | User => user, () => newUser(drawsAvatar())),
   followsHome,
   addressFor: (draft, name) =>
     maybe(name === 'home' || followsHome(draft, name) ? draft.user.homeAddress : draft.typedWork).orElse(unwritten),

@@ -7,9 +7,9 @@ import {AddressFields} from './AddressFields';
 import {avatars} from './avatars';
 import {CarriedLink} from '@navigation/carriedLink';
 import {calendarDay} from '@components/dates';
-import {Maybe, maybe, not, some} from '@ryandur/sand';
-import {Opening, openings} from '../openings';
-import {User, useUsersDispatch, usersActions, useUsersSelector, usersSelectors} from '@components/roster';
+import {not} from '@ryandur/sand';
+import {openings} from '../openings';
+import {useUsersDispatch, usersActions, useUsersSelector, usersSelectors} from '@components/roster';
 import {useOpening} from '../useOpening';
 import './UserInformation.css';
 
@@ -34,12 +34,8 @@ const FormButtons: FC = () => {
   });
 };
 
-const shown = (open: Opening): Maybe<User> => open.type === 'adding' ? maybe(open.copying) : some(open.user);
-
-const draftKey = (open: Opening): string => `${open.type}:${shown(open).map(({id}) => id).orElse('')}`;
-
 export const UserInformation: FC<PropsWithClassName> = ({className}) =>
-  <Draft key={draftKey(useOpening())} className={className}/>;
+  <Draft key={drafts.keyOf(useOpening())} className={className}/>;
 
 const Draft: FC<PropsWithClassName> = ({className}) => {
   const open = useOpening();
@@ -47,16 +43,14 @@ const Draft: FC<PropsWithClassName> = ({className}) => {
   const hydrated = useHydration();
   const confirmedAdds = useUsersSelector(usersSelectors.confirmedAdds);
   const addWaits = useUsersSelector(usersSelectors.addWaits);
-  const [draft, dispatch] = useReducer(drafts.reduce, shown(open),
-    started => drafts.of(started.either(user => user, () => drafts.newUser(avatars.first))));
+  const [draft, dispatch] = useReducer(drafts.reduce, open,
+    started => drafts.of(drafts.startingFrom(started, () => avatars.first)));
   const user = drafts.userIn(draft);
   const readOnly = open.type === 'viewing';
   const required = not(readOnly);
 
   const reset = () =>
-    dispatch(draftActions.restarted({
-      user: shown(open).either(user => user, () => drafts.newUser(avatars.drawn()))
-    }));
+    dispatch(draftActions.restarted({user: drafts.startingFrom(open, avatars.drawn)}));
 
   if (drafts.sentAddConfirmed(draft, confirmedAdds)) reset();
 
