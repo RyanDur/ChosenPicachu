@@ -93,6 +93,9 @@ export const TestApp: FC<Props> = ({
   time = timeInUTC, children
 }) => {
   const [page] = useState(() => openedAt(maybe(given).orElse(freshBrowser().tab()), at));
+  const [settings] = useState(() => Object.defineProperties(
+    {...environment, ...(has(feed) ? {tradeFeed: feed.url} : {})},
+    Object.getOwnPropertyDescriptors(overrides)));
   const backable = has(cameFrom);
   const [memory] = useState(() => createMemoryRouter([{
     id: 'probes',
@@ -109,9 +112,7 @@ export const TestApp: FC<Props> = ({
 
   return <ReportedErrorsContext.Provider value={reported}>
     <StrictMode>
-      <SiteProviders environment={Object.defineProperties(
-        {...environment, ...(has(feed) ? {tradeFeed: feed.url} : {})},
-        Object.getOwnPropertyDescriptors(overrides))}>
+      <SiteProviders environment={settings}>
         <ArrivalContext.Provider value={arrived}>
           <PageFocusContext.Provider value={pageHasFocus}>
             <PagePaintsContext.Provider value={window}>

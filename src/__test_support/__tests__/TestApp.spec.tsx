@@ -1,8 +1,10 @@
-import {FC, useState} from 'react';
+import {FC, useEffect, useState} from 'react';
 import {render, waitFor} from '@testing-library/react';
 import {Route} from 'react-router';
 import * as schema from 'schemawax';
 import {CarriedLink} from '@navigation/carriedLink';
+import {useEnvironment} from '@environment';
+import {Environment} from '@transport';
 import {useDecodedSearchParams} from '@navigation/searchParams';
 import {appAddress} from '@__test_support/appAddress';
 import {appErrors} from '@__test_support/appErrors';
@@ -65,6 +67,20 @@ describe('the test app', () => {
     await appAddress.back();
 
     await waitFor(() => expect(page.location.search).toBe('?tab=first'));
+  });
+
+  test('the page is handed the same settings when the app draws again', () => {
+    const handed = new Set<Environment>();
+    const Reader: FC = () => {
+      const settings = useEnvironment();
+      useEffect(() => void handed.add(settings), [settings]);
+      return null;
+    };
+    const {rerender} = render(<TestApp environment={{aicDomain: 'https://a-museum.test'}}><Reader/></TestApp>);
+
+    rerender(<TestApp environment={{aicDomain: 'https://a-museum.test'}}><Reader/></TestApp>);
+
+    expect([...handed].map(({aicDomain}) => aicDomain)).toEqual(['https://a-museum.test']);
   });
 
   test('the probes outlive an error no page catches', async () => {
