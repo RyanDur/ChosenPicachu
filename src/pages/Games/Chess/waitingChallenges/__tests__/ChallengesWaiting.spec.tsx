@@ -34,6 +34,12 @@ const openedAgain = async ({streams, passes, waitStarts}: Opened, after: number)
   return streams.live();
 };
 
+const graceTakesSeat = async ({streams, visit}: Pick<Opened, 'streams' | 'visit'>): Promise<void> => {
+  signIn.keptByAnotherTab(visit, 'Grace', 'lio_another');
+  await signIn.player('Grace');
+  (await streams.opens(2)).sends(sentChallenges.waiting({id: 'bbbbbbbb', from: 'iris_mori', to: 'Grace'}));
+};
+
 describe('a challenge waiting for the player', () => {
   test('should say who sent it and the game they propose', async () => {
     const {stream} = await opens();
@@ -116,9 +122,7 @@ describe('a challenge waiting for the player', () => {
     stream.sends(sentChallenges.waiting());
     await waitingChallenge.found();
 
-    signIn.keptByAnotherTab(visit, 'Grace', 'lio_another');
-    await signIn.player('Grace');
-    (await streams.opens(2)).sends(sentChallenges.waiting({id: 'bbbbbbbb', from: 'iris_mori', to: 'Grace'}));
+    await graceTakesSeat({streams, visit});
 
     expect(await waitingChallengeList.names()).toEqual(['iris_mori challenges you']);
     expect(streams.tokens).toEqual(['Bearer lio_madeUp', 'Bearer lio_another']);
@@ -131,11 +135,9 @@ describe('a challenge waiting for the player', () => {
     signIn.signsOutInAnotherTab(visit);
     await signIn.opener();
 
-    signIn.keptByAnotherTab(visit, 'Grace', 'lio_another');
-    await signIn.player('Grace');
-    await streams.opens(2);
+    await graceTakesSeat({streams, visit});
 
-    expect(waitingChallengeList.areNone()).toBe(true);
+    expect(await waitingChallengeList.names()).toEqual(['iris_mori challenges you']);
     expect(streams.tokens).toEqual(['Bearer lio_madeUp', 'Bearer lio_another']);
   });
 });

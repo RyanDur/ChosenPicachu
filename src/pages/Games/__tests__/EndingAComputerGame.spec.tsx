@@ -244,11 +244,12 @@ describe('resigning a game against the computer', () => {
   });
 
   test('should not be offered again while Lichess has yet to end the game', async () => {
-    const {resigning} = await opensBoard(oneMoveEach);
+    const {resigning, passes} = await opensBoard(oneMoveEach);
 
     await gameMenu.choose('Resign');
     expect(await gameMenu.offers()).not.toContain('Resign');
     await resigning.takes();
+    await passes(1);
 
     expect(await gameMenu.offers()).not.toContain('Resign');
     expect(resigning.sent).toEqual(['Xe0KZgVJ']);

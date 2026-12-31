@@ -8,6 +8,7 @@ import {waitingChallengeList} from '../WaitingChallengeList/__test_support/waiti
 import {waitingChallenge} from '../WaitingChallengeList/WaitingChallenge/__test_support/waitingChallenge';
 import {gameMenu} from '../../gameMenu/GameMenu/__test_support/gameMenu';
 import {chessDashboard} from '../../ChessClub/ChessDashboard/__test_support/chessDashboard';
+import {playersTime} from '../../__test_support/playersTime';
 import {signIn} from '../../seat/__test_support/signIn';
 import {movesCard} from '../../ChessGame/MovesCard/__test_support/movesCard';
 
@@ -18,16 +19,17 @@ const marcosGame = 'games-board=Xe0KZgVJ';
 const gone = 'marco_egret’s challenge is no longer there.';
 
 const isChallenged = async (sent: Parameters<typeof sentChallenges.waiting>[0] = {}) => {
+  const {time, passes} = playersTime.stepped();
   const streams = sentChallenges.streamsAt(lichess);
   const accepting = sentChallenges.acceptsAt(lichess);
   const games = lichessGame.streamsAt(lichess);
   const browser = signIn.siteBrowser();
   signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_madeUp');
-  const {page} = signIn.gamesAt(Paths.games, signIn.asItIs, browser);
+  const {page} = signIn.gamesAt(Paths.games, signIn.asItIs, browser, time);
   const stream = await streams.live();
   stream.sends(sentChallenges.waiting(sent));
   await waitingChallenge.found();
-  return {streams, stream, accepting, games, browser, page};
+  return {streams, stream, accepting, games, browser, page, passes};
 };
 
 const accepts = async () => {
@@ -82,15 +84,16 @@ describe('accepting a challenge', () => {
   });
 
   test('should open the game as soon as it starts, and not again when Lichess answers', async () => {
-    const {stream, accepting, games} = await accepts();
+    const {stream, accepting, games, passes} = await accepts();
 
     stream.sends(sentChallenges.gameStarts('Xe0KZgVJ'));
     await isInGame();
     (await games.live()).sends(lichessGame.full('', {side: 'black'}));
     await goesBack();
     await accepting.takes();
+    await passes(1);
 
-    await waitFor(() => expect(waitingChallengeList.areNone()).toBe(true));
+    expect(waitingChallengeList.areNone()).toBe(true);
     expect(signIn.address()).not.toContain(marcosGame);
   });
 

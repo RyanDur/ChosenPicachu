@@ -1,6 +1,8 @@
 import {Paths} from '@navigation';
 import {TestApp} from '@__test_support/TestApp';
 import {render, waitFor} from '@testing-library/react';
+import {timeLengths} from '@components/dates';
+import type {PageTime} from '@page/pageTime';
 import {site} from '@pages/__test_support';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
 import {chessBoard} from '../Chess/ChessGame/ChessBoard/__test_support/chessBoard';
@@ -12,6 +14,7 @@ import {moveList} from '../Chess/ChessGame/MovesCard/MoveList/__test_support/mov
 import {promotionChoice} from '../Chess/ChessGame/PromotionChoice/__test_support/promotionChoice';
 import {gameMenu} from '../Chess/gameMenu/GameMenu/__test_support/gameMenu';
 import {openChessGame} from '../Chess/__test_support/openChessGame';
+import {playersTime} from '../Chess/__test_support/playersTime';
 
 describe('Games', () => {
   test('the games page is named Games', async () => {
@@ -278,13 +281,16 @@ describe('the moves from the keyboard', () => {
 describe('a move in words', () => {
   const inWords = 'Knight to King’s Bishop three';
 
-  const opensAfterKnightMove = async (): Promise<void> => {
-    openChessGame();
+  const opensAfterKnightMove = async (time?: PageTime): Promise<void> => {
+    openChessGame(undefined, time);
     await chessBoard.pressInTurn('g1', 'f3');
   };
 
   test('should stay hidden until a player asks', async () => {
-    await opensAfterKnightMove();
+    const {time, passes} = playersTime.stepped();
+    await opensAfterKnightMove(time);
+
+    await passes(timeLengths.millisecondsInSecond);
 
     expect(await moveList.wordsOf(inWords)).not.toBeVisible();
   });

@@ -933,6 +933,7 @@ describe('asking Lichess for leave to follow players', () => {
   });
 
   test('should bring the player back to their search, to press Follow again', async () => {
+    const {time, passes} = playersTime.stepped();
     const asked = lichessSearch.letsPlayerFollow();
     lichessSignIn.answers();
     playersAccess.taken();
@@ -943,9 +944,10 @@ describe('asking Lichess for leave to follow players', () => {
     const address = new URL(leftFor()[0]);
     closes();
 
-    signIn.comesBack({address, browser, page}, {code: 'given'});
+    signIn.comesBack({address, browser, page}, {code: 'given'}, signIn.asItIs, time);
 
     await friends.followButton('iris_moreau');
+    await passes(1);
     expect(address.searchParams.get('scope')).toBe('board:play follow:read follow:write');
     expect(appAddress.shown()).toBe(searchedFor('iris'));
     expect(asked).toEqual([]);
