@@ -1,29 +1,12 @@
 import {Line, lines} from '@components/samples';
+import {dragSamples} from '../dragSamples';
 import {ReorderTiming} from './reorderTimingSetting';
-
-const orderLines: Line[] = [
-  lines.plain('const list = document.querySelector(\'ol\');'),
-  lines.plain('let order = [\'A\', \'B\', \'C\'];')
-];
 
 const liftedLines: Line[] = [lines.plain('let lifted;')];
 
-const moveLines: Line[] = [
-  lines.blank,
-  lines.plain('const move = (lifted, onto) => {'),
-  lines.plain('  if (!order.includes(lifted)) return;'),
-  lines.plain('  const rest = order.filter(name => name !== lifted);'),
-  lines.plain('  order = [...rest.slice(0, order.indexOf(onto)), lifted, ...rest.slice(order.indexOf(onto))];'),
-  lines.plain('  draw();'),
-  lines.plain('};')
-];
-
 const itemsOpeningLines: Line[] = [
   lines.blank,
-  lines.plain('const itemFor = Object.fromEntries(order.map(name => {'),
-  lines.plain('  const item = document.createElement(\'li\');'),
-  lines.plain('  item.draggable = true;'),
-  lines.plain('  item.textContent = name;')
+  lines.plain('const itemFor = Object.fromEntries(order.map(name => {')
 ];
 
 const liftLines: Line[] = [
@@ -60,11 +43,6 @@ const restoringReleaseLines: Line[] = [
   lines.plain('  };')
 ];
 
-const hoverOpeningLines: Line[] = [
-  lines.plain('  item.ondragover = (event) => {'),
-  lines.plain('    event.preventDefault();')
-];
-
 const placeTradeLines: Line[] = [
   lines.plain('    if (item.textContent === lifted) return;'),
   lines.plain('    const box = item.getBoundingClientRect();'),
@@ -76,16 +54,7 @@ const placeTradeLines: Line[] = [
   lines.plain('    if (past) move(lifted, item.textContent);')
 ];
 
-const hoverClosingLines: Line[] = [lines.plain('  };')];
-
-const dropOpeningLines: Line[] = [
-  lines.plain('  item.ondrop = (event) => {'),
-  lines.plain('    event.preventDefault();')
-];
-
 const dropMoveLines: Line[] = [lines.plain('    move(lifted, item.textContent);')];
-
-const dropClosingLines: Line[] = [lines.plain('  };')];
 
 const listDropLines: Line[] = [
   lines.blank,
@@ -111,14 +80,16 @@ const drawingLines: Line[] = [
 
 export const reorderScripts: Record<ReorderTiming, Line[]> = {
   drop: [
-    ...orderLines, ...liftedLines, ...moveLines, ...itemsOpeningLines, ...liftLines, ...releaseLines,
-    ...hoverOpeningLines, ...hoverClosingLines,
-    ...lines.marked([...dropOpeningLines, ...dropMoveLines, ...dropClosingLines]), ...itemsClosingLines, ...drawingLines
+    ...dragSamples.order, ...liftedLines, lines.blank, ...dragSamples.move, ...itemsOpeningLines,
+    ...dragSamples.newItem, ...liftLines, ...releaseLines, ...dragSamples.hoverOpening, ...dragSamples.handlerClosing,
+    ...lines.marked([...dragSamples.dropOpening, ...dropMoveLines, ...dragSamples.handlerClosing]),
+    ...itemsClosingLines, ...drawingLines
   ],
   hover: [
-    ...orderLines, ...lines.marked(dragStateLines), ...moveLines, ...itemsOpeningLines,
-    ...lines.marked([...rememberingLiftLines, ...restoringReleaseLines]), ...hoverOpeningLines,
-    ...lines.marked(placeTradeLines), ...hoverClosingLines, ...dropOpeningLines, ...dropClosingLines,
-    ...itemsClosingLines, ...drawingLines, ...lines.marked(listDropLines)
+    ...dragSamples.order, ...lines.marked(dragStateLines), lines.blank, ...dragSamples.move, ...itemsOpeningLines,
+    ...dragSamples.newItem, ...lines.marked([...rememberingLiftLines, ...restoringReleaseLines]),
+    ...dragSamples.hoverOpening, ...lines.marked(placeTradeLines), ...dragSamples.handlerClosing,
+    ...dragSamples.dropOpening, ...dragSamples.handlerClosing, ...itemsClosingLines, ...drawingLines,
+    ...lines.marked(listDropLines)
   ]
 };
