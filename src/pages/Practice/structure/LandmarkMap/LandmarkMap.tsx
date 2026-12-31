@@ -3,7 +3,7 @@ import wideFrame from '../../landmark-map-wide.svg?url&no-inline';
 import stackedFrame from '../../landmark-map-stacked.svg?url&no-inline';
 import phoneFrame from '../../landmark-map-phone.svg?url&no-inline';
 import {phoneQuery, windowQueries} from '@page/pageWindow';
-import {practiceDrawings} from '../../practiceDrawings';
+import {practiceDrawings} from '../../drawings';
 import '../../PracticeDrawing.css';
 
 const {wide, stacked, phone} = practiceDrawings.byName['landmark-map'].sizes;
