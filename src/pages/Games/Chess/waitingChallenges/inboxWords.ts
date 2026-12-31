@@ -20,12 +20,10 @@ const declinedSaid = (challenge: IncomingChallenge, reason?: DeclineReason): str
   return `You declined ${nameOf(challenge, 'another player')}’s challenge${told}.`;
 };
 
-const outcomeSaid = (held: AnswerOutcome): string => unions.caseOf(held, {
+const outcome = (answerOutcome: AnswerOutcome): string => unions.caseOf(answerOutcome, {
   declined: ({challenge, reason}): string => declinedSaid(challenge, reason),
   gone: ({challenge}): string => `${nameOf(challenge, 'Another player')}’s challenge is no longer there.`
 });
-
-const outcome = (held?: AnswerOutcome): string => maybe(held).map(outcomeSaid).orElse('');
 
 const standingSaid: Readonly<Record<Standing, string>> = {
   asking: '',
@@ -33,6 +31,6 @@ const standingSaid: Readonly<Record<Standing, string>> = {
   silent: 'Lichess did not answer. Try again.'
 };
 
-const standing = (held: Standing): string => standingSaid[held];
+const standing = (answerStanding: Standing): string => standingSaid[answerStanding];
 
 export const inboxWords = {sentBy, counted, outcome, standing};
