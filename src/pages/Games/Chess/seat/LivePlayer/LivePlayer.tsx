@@ -28,7 +28,7 @@ export const LivePlayer: FC<PropsWithChildren> = ({children}) => {
     from: `${pathname}${search}${hash}`,
     search,
     goesBackTo: from => void navigate(maybe(from).orElse(Paths.games), {replace: true}),
-    onTripFailed: failed => failedTrip.said(failed).map(say),
+    onTripFailed: failed => failedTrip.tells(failed, say),
     onSignInEnded: () => say('Your Lichess sign-in has ended. Sign in again.')
   }}>{children}</PlayerProvider>;
 };

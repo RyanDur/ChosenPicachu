@@ -40,4 +40,8 @@ const stillSignedOutAfter = (why: ApprovalFailure): Maybe<string> =>
 const said = (failed: FailedTrip): Maybe<string> =>
   failed.isSignedIn ? besideSomeone(failed) : stillSignedOutAfter(failed.why);
 
-export const failedTrip = {said};
+export const failedTrip = {
+  tells: (failed: FailedTrip, say: (sentence: string) => void): void => {
+    said(failed).map(say);
+  }
+};
