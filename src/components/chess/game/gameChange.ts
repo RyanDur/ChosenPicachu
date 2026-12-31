@@ -1,52 +1,12 @@
 import {has, maybe, not} from '@ryandur/sand';
-import {actions, reducers} from '@components/store';
+import {reducers} from '@components/store';
 import {unions} from '@components/unions';
-import {ToldEnding} from '../endings';
-import {Move} from '../move';
-import {pieces, Promoted} from '../pieces';
-import {material} from '../rules';
 import {Square} from '../squares';
 import {Game, game, GameRecord} from './game';
-import {Released, PlaceMoved, press, PressOutcome} from './press';
+import {GameAction, gameActions, PressOutcome} from './gameActions';
+import {press} from './press';
 
-type Pressed = {readonly type: 'pressed'; readonly square: Square};
-type Became = {readonly type: 'became'; readonly kind: Promoted};
-type Ended = {readonly type: 'ended'; readonly ending: ToldEnding};
-type PlayedElsewhere = {readonly type: 'playedElsewhere'; readonly record: GameRecord};
-type PlayedOn = {readonly type: 'playedOn'; readonly record: GameRecord};
-type SentBack = {readonly type: 'sentBack'; readonly moves: readonly Move[]; readonly because: string};
-type Explained = {readonly type: 'explained'; readonly because: string};
-type StandingTold = {readonly type: 'standingTold'};
-type Slid = {readonly type: 'slid'};
-
-export type GameAction =
-  PlaceMoved | Pressed | Became | Released | Ended | PlayedElsewhere | PlayedOn | SentBack | Explained | StandingTold
-  | Slid;
-
-type Change = Exclude<GameAction, Pressed | Became> | PressOutcome;
-
-const change = actions.creatorsOf<GameAction>();
-
-const placeMoved = change('placeMoved');
-const pressed = change('pressed');
-const became = change('became');
-const released = change('released');
-const playedElsewhere = change('playedElsewhere');
-const playedOn = change('playedOn');
-const ended = change('ended');
-const explained = change('explained');
-const standingTold = change('standingTold');
-const slid = change('slid');
-const sentBack = change('sentBack');
-
-const resigned = (played: Game): Ended => ended({ending: {type: 'resigned', side: game.turn(played)}});
-const ranOutOfTime = (played: Game): Ended => {
-  const side = game.turn(played);
-  const isDrawn = not(material.canGiveCheckmate(game.placement(played), pieces.otherSide(side)));
-  return ended({ending: {type: 'ranOutOfTime', side, isDrawn}});
-};
-const drawAgreed = (): Ended => ended({ending: {type: 'drawn'}});
-const drawClaimed = (): Ended => ended({ending: {type: 'drawClaimed'}});
+type Change = Exclude<GameAction, {readonly type: 'pressed' | 'became'}> | PressOutcome;
 
 const broughtTo = ({place, judge}: Game, record: GameRecord): Game => ({...game.comeBackTo({...record, judge}), place});
 
@@ -118,6 +78,20 @@ const reduce = (played: Game, action: GameAction): Game =>
   isClaim(action) && not(game.canClaimDraw(played)) ? played : changed(played, actionChange(played, action));
 
 export const gameChange = {
-  reduce, placeMoved, pressed, became, released, slid, resigned, ranOutOfTime, drawAgreed, drawClaimed, ended,
-  playedElsewhere, playedOn, sentBack, explained, standingTold
+  reduce,
+  placeMoved: gameActions.placeMoved,
+  pressed: gameActions.pressed,
+  became: gameActions.became,
+  released: gameActions.released,
+  slid: gameActions.slid,
+  resigned: gameActions.resigned,
+  ranOutOfTime: gameActions.ranOutOfTime,
+  drawAgreed: gameActions.drawAgreed,
+  drawClaimed: gameActions.drawClaimed,
+  ended: gameActions.ended,
+  playedElsewhere: gameActions.playedElsewhere,
+  playedOn: gameActions.playedOn,
+  sentBack: gameActions.sentBack,
+  explained: gameActions.explained,
+  standingTold: gameActions.standingTold
 };
