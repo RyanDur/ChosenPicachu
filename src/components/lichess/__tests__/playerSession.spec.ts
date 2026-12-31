@@ -1,8 +1,9 @@
 import {http, HttpResponse} from 'msw';
-import {freshBrowser, FreshBrowser} from '@__test_support/freshBrowser';
-import {heldClock} from '@__test_support/heldClock';
+import {millisecondsInHour} from 'date-fns/constants';
+import {freshBrowser} from '@__test_support/freshBrowser';
 import {heldLocks} from '@__test_support/heldLocks';
 import {server} from '@__test_support/server';
+import {steppedClock} from '@__test_support/steppedClock';
 import {tabPlayerSession} from '../__test_support/tabPlayerSession';
 import {chatLines} from '../__test_support/chatLines';
 import {lichessChat} from '../__test_support/lichessChat';
@@ -128,31 +129,31 @@ describe('signing out while a line is on its way', () => {
 });
 
 describe('a sign-in that runs out while the page is open', () => {
-  beforeEach(heldClock.holdWithDate);
-
-  afterEach(() => {
-    vi.useRealTimers();
-  });
-
-  const opensTab = (browser: FreshBrowser, tab = browser.tab()) => {
-    const session = tabPlayerSession(tab);
-    const told: string[] = [];
-    session.subscribe(() => undefined);
-    session.onSignInEnded(() => told.push('ended'));
-    return {session, told};
+  const timedBrowser = () => {
+    const browser = freshBrowser();
+    const {clock, passes} = steppedClock();
+    const opensTab = (tab = browser.tab()) => {
+      const session = tabPlayerSession(tab, clock);
+      const told: string[] = [];
+      session.subscribe(() => undefined);
+      session.onSignInEnded(() => told.push('ended'));
+      return {session, told};
+    };
+    return {browser, now: clock.now, opensTab, signInRunsOut: () => passes(millisecondsInHour)};
   };
 
   // a tab hears of a write a moment after it, so a tab opened after this one does not
-  const signedInBrowser = async (): Promise<FreshBrowser> => {
-    const browser = freshBrowser();
-    playersAccess.keptByAnotherTab({browser}, 'Ryan_D', 'lio_old');
+  const signedInBrowser = async () => {
+    const timed = timedBrowser();
+    playersAccess.keptByAnotherTab(timed, 'Ryan_D', 'lio_old');
     await Promise.resolve();
-    return browser;
+    return timed;
   };
 
   test('should be told once, however often the tab reads what is kept', async () => {
-    const {session, told} = opensTab(await signedInBrowser());
-    playersAccess.runsOut();
+    const {opensTab, signInRunsOut} = await signedInBrowser();
+    const {session, told} = opensTab();
+    await signInRunsOut();
 
     session.readsAgain();
     session.readsAgain();
@@ -162,10 +163,10 @@ describe('a sign-in that runs out while the page is open', () => {
   });
 
   test('should be told in this tab when another tab was first to find it', async () => {
-    const browser = await signedInBrowser();
-    const {session, told} = opensTab(browser);
-    const another = opensTab(browser);
-    playersAccess.runsOut();
+    const {opensTab, signInRunsOut} = await signedInBrowser();
+    const {session, told} = opensTab();
+    const another = opensTab();
+    await signInRunsOut();
 
     another.session.readsAgain();
 
@@ -174,32 +175,32 @@ describe('a sign-in that runs out while the page is open', () => {
   });
 
   test('should not be told when the player had signed out in another tab in time', async () => {
-    const browser = await signedInBrowser();
-    const {session, told} = opensTab(browser);
+    const {opensTab, signInRunsOut} = await signedInBrowser();
+    const {session, told} = opensTab();
     playersAccess.taken();
 
-    tabPlayerSession(browser.tab()).signsOut();
+    opensTab().session.signsOut();
 
     await vi.waitFor(() => expect(session.now()).toEqual({type: 'signedOut'}));
-    playersAccess.runsOut();
+    await signInRunsOut();
     session.readsAgain();
     expect(told).toEqual([]);
   });
 
   test('should not be told of an older one while the one the tab holds is in time', async () => {
-    const browser = await signedInBrowser();
-    const {session, told} = opensTab(browser);
-    await playersAccess.ranOutSinceLastVisit({browser});
+    const timed = await signedInBrowser();
+    const {session, told} = timed.opensTab();
+    await playersAccess.ranOutSinceLastVisit(timed);
 
     await vi.waitFor(() => expect(session.now()).toEqual({type: 'signedOut'}));
     expect(told).toEqual([]);
   });
 
   test('should give way to the one another tab has kept since, and not be told', async () => {
-    const browser = await signedInBrowser();
-    const {session, told} = opensTab(browser);
-    playersAccess.runsOut();
-    playersAccess.keptByAnotherTab({browser}, 'Ryan_D', 'lio_new');
+    const timed = await signedInBrowser();
+    const {session, told} = timed.opensTab();
+    await timed.signInRunsOut();
+    playersAccess.keptByAnotherTab(timed, 'Ryan_D', 'lio_new');
 
     session.readsAgain();
 
@@ -208,12 +209,12 @@ describe('a sign-in that runs out while the page is open', () => {
   });
 
   test('should give way to the one kept for every tab, when it was kept for this tab alone', async () => {
-    const browser = freshBrowser();
-    const tab = browser.tab();
-    playersAccess.keptForOneTab(tab, 'lio_tab');
-    const {session, told} = opensTab(browser, tab);
-    playersAccess.runsOut();
-    playersAccess.keptByAnotherTab({browser}, 'Ryan_D', 'lio_new');
+    const timed = timedBrowser();
+    const tab = timed.browser.tab();
+    playersAccess.keptForOneTab(tab, 'lio_tab', timed.now);
+    const {session, told} = timed.opensTab(tab);
+    await timed.signInRunsOut();
+    playersAccess.keptByAnotherTab(timed, 'Ryan_D', 'lio_new');
 
     session.readsAgain();
 
@@ -222,11 +223,11 @@ describe('a sign-in that runs out while the page is open', () => {
   });
 
   test('should not be told again after the tab has said Lichess no longer takes the one it held', async () => {
-    const browser = freshBrowser();
-    await playersAccess.ranOutSinceLastVisit({browser});
-    const tab = browser.tab();
-    playersAccess.keptForOneTab(tab, 'lio_tab');
-    const {session, told} = opensTab(browser, tab);
+    const timed = timedBrowser();
+    await playersAccess.ranOutSinceLastVisit(timed);
+    const tab = timed.browser.tab();
+    playersAccess.keptForOneTab(tab, 'lio_tab', timed.now);
+    const {session, told} = timed.opensTab(tab);
     server.use(http.get(`${lichess}/api/account/playing`, () => new HttpResponse(null, {status: 401})));
     await session.acts.listsGames(new AbortController().signal).value;
 
@@ -235,10 +236,10 @@ describe('a sign-in that runs out while the page is open', () => {
     expect(told).toEqual(['ended']);
   });
 
-  const comesBackFrom = async (session: PlayerSession, whileAway: () => void = () => undefined) => {
+  const comesBackFrom = async (session: PlayerSession, whileAway: () => Promise<void> = () => Promise.resolve()) => {
     const address = await session.leaves({from: '/games', keep: true}).value;
     const state = address.either(to => new URL(to).searchParams.get('state'), why => why);
-    whileAway();
+    await whileAway();
     const back = await session.comesBack(`?code=given&state=${state}`).map(({signIn}) => signIn.value).orNull();
     return back?.either(({name}) => name, ({why}) => why);
   };
@@ -246,15 +247,15 @@ describe('a sign-in that runs out while the page is open', () => {
   const refusesAccess = () => server.use(http.post(`${lichess}/api/token`, () => new HttpResponse(null, {status: 400})));
 
   test('should let an approval on its way sign the player in again', async () => {
-    const browser = await signedInBrowser();
+    const {opensTab, signInRunsOut} = await signedInBrowser();
     server.use(
       http.post(`${lichess}/api/token`, () =>
         HttpResponse.json({token_type: 'Bearer', access_token: 'lio_given', expires_in: 3600})),
       http.get(`${lichess}/api/account`, () => HttpResponse.json({username: 'Ryan_D'}))
     );
-    const {session, told} = opensTab(browser);
+    const {session, told} = opensTab();
 
-    expect(await comesBackFrom(session, playersAccess.runsOut)).toBe('Ryan_D');
+    expect(await comesBackFrom(session, signInRunsOut)).toBe('Ryan_D');
 
     expect(session.now()).toMatchObject({type: 'signedIn', who: {token: 'lio_given'}});
     expect(told).toEqual([]);
@@ -262,9 +263,10 @@ describe('a sign-in that runs out while the page is open', () => {
 
   test('should be told once an approval on its way has failed', async () => {
     refusesAccess();
-    const {session, told} = opensTab(await signedInBrowser());
+    const {opensTab, signInRunsOut} = await signedInBrowser();
+    const {session, told} = opensTab();
 
-    expect(await comesBackFrom(session, playersAccess.runsOut)).toBe('refused');
+    expect(await comesBackFrom(session, signInRunsOut)).toBe('refused');
 
     expect(session.now()).toEqual({type: 'signedOut'});
     expect(told).toEqual(['ended']);
@@ -272,10 +274,11 @@ describe('a sign-in that runs out while the page is open', () => {
 
   test('should not be told again when an approval fails after the tab has said it', async () => {
     refusesAccess();
-    const {session, told} = opensTab(await signedInBrowser());
+    const {opensTab, signInRunsOut} = await signedInBrowser();
+    const {session, told} = opensTab();
 
-    await comesBackFrom(session, () => {
-      playersAccess.runsOut();
+    await comesBackFrom(session, async () => {
+      await signInRunsOut();
       session.readsAgain();
     });
 
@@ -284,8 +287,9 @@ describe('a sign-in that runs out while the page is open', () => {
 
   test('should not be told again when signing in after it fails', async () => {
     refusesAccess();
-    const {session, told} = opensTab(await signedInBrowser());
-    playersAccess.runsOut();
+    const {opensTab, signInRunsOut} = await signedInBrowser();
+    const {session, told} = opensTab();
+    await signInRunsOut();
     session.readsAgain();
 
     expect(await comesBackFrom(session)).toBe('refused');

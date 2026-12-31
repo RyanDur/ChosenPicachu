@@ -2,28 +2,27 @@ import {millisecondsInHour} from 'date-fns/constants';
 import {http, HttpResponse} from 'msw';
 import {environment} from '@transport';
 import type {FreshBrowser, Tab} from '@__test_support/freshBrowser';
-import {heldClock} from '@__test_support/heldClock';
 import {server} from '@__test_support/server';
 
+type TimedBrowser = {readonly browser: FreshBrowser; readonly now?: () => number};
+
 const keptByAnotherTab = (
-  {browser}: {readonly browser: FreshBrowser}, name: string, token: string, permissions?: readonly string[]
+  {browser, now = Date.now}: TimedBrowser, name: string, token: string, permissions?: readonly string[]
 ): void => browser.tab().localStorage.setItem(
-  'lichess-sign-in', JSON.stringify({token, name, permissions, ends: Date.now() + millisecondsInHour})
+  'lichess-sign-in', JSON.stringify({token, name, permissions, ends: now() + millisecondsInHour})
 );
 
-const keptForOneTab = (tab: Tab, token: string): void => tab.sessionStorage.setItem(
-  'lichess-sign-in', JSON.stringify({token, name: 'Ryan_D', ends: Date.now() + millisecondsInHour})
+const keptForOneTab = (tab: Tab, token: string, now: () => number): void => tab.sessionStorage.setItem(
+  'lichess-sign-in', JSON.stringify({token, name: 'Ryan_D', ends: now() + millisecondsInHour})
 );
 
 // a tab hears of a write a moment after it, so a page opened after this one does not
-const ranOutSinceLastVisit = async ({browser}: {readonly browser: FreshBrowser}): Promise<void> => {
+const ranOutSinceLastVisit = async ({browser, now = Date.now}: TimedBrowser): Promise<void> => {
   browser.tab().localStorage.setItem('lichess-sign-in', JSON.stringify({
-    token: 'lio_older', name: 'Ryan_D', permissions: ['board:play', 'follow:read', 'follow:write'], ends: Date.now() - 1
+    token: 'lio_older', name: 'Ryan_D', permissions: ['board:play', 'follow:read', 'follow:write'], ends: now() - 1
   }));
   await Promise.resolve();
 };
-
-const runsOut = (): void => heldClock.passesBeforeAnyTimer(millisecondsInHour);
 
 const taken = (): string[] => {
   const tokens: string[] = [];
@@ -34,4 +33,4 @@ const taken = (): string[] => {
   return tokens;
 };
 
-export const playersAccess = {keptByAnotherTab, keptForOneTab, ranOutSinceLastVisit, runsOut, taken};
+export const playersAccess = {keptByAnotherTab, keptForOneTab, ranOutSinceLastVisit, taken};

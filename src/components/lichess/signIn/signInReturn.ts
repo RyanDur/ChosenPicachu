@@ -35,6 +35,7 @@ type SignInReturnNeeds = {
     HeldSignIn, 'now' | 'readsAgain' | 'hasAnswered' | 'answers' | 'startsAnswering' | 'settles'
   >;
   readonly browser: LichessBrowser;
+  readonly now: () => number;
   readonly lichess: string;
   readonly returnTo: string;
 };
@@ -52,7 +53,7 @@ const approvalRefusal = (signInState: SignInState, {name}: SignIn): Maybe<Approv
     justSignedOut: (): Maybe<ApprovalRefusal> => some<ApprovalRefusal>('signedOutMeanwhile')
   });
 
-export const signInReturn = ({held, browser, lichess, returnTo}: SignInReturnNeeds): SignInReturn => {
+export const signInReturn = ({held, browser, now, lichess, returnTo}: SignInReturnNeeds): SignInReturn => {
   const givesBack = <Why>(signIn: SignIn, why: Why): Result.Async<SignIn, Why> => {
     account.signOut(lichess, [signIn.token]);
     return asyncFailure<Why, SignIn>(why);
@@ -80,7 +81,7 @@ export const signInReturn = ({held, browser, lichess, returnTo}: SignInReturnNee
   ): Result.Async<SignIn, Refusal | SignInFailure> => unions.caseOf(answer, {
     approved: ({code, secret, keep, permissions}): Result.Async<SignIn, Refusal | SignInFailure> => {
       held.startsAnswering(answer.wasSignedIn);
-      return account.signIn({lichess, code, secret, returnTo, permissions, now: Date.now()})
+      return account.signIn({lichess, code, secret, returnTo, permissions, now: now()})
         .or(why => asyncFailure<Refusal | SignInFailure, SignIn>(signInFailureFrom(why)))
         .mBind((signIn): Result.Async<SignIn, Refusal | SignInFailure> => {
           held.readsAgain();

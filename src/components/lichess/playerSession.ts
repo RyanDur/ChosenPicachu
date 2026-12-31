@@ -1,4 +1,5 @@
 import type {LichessBrowser} from './lichessBrowser';
+import type {LichessTime} from './lichessTime';
 import {heldSignIn, HeldSignIn, signInReturn, SignInReturn} from './signIn';
 import {challengeActs, ChallengeActs} from './challenges';
 import {followedGameActs, FollowedGameActs} from './followedGame';
@@ -7,7 +8,13 @@ import {minuteOfRest, requests} from './requestQueue';
 import {gameActs, GameActs} from './gameActs';
 import {playerAccess} from './playerAccess';
 
-type LichessAddresses = {readonly lichess: string; readonly returnTo: string};
+type SessionNeeds = {
+  readonly browser: LichessBrowser;
+  readonly hearsOfStorage: (tell: () => void) => () => void;
+  readonly time: LichessTime;
+  readonly lichess: string;
+  readonly returnTo: string;
+};
 
 export type PlayerActs = GameActs & FollowedGameActs & ChallengeActs & OtherPlayerActs;
 
@@ -15,12 +22,10 @@ export type PlayerSession = SignInReturn & Pick<
   HeldSignIn, 'subscribe' | 'onSignedOut' | 'onSignInEnded' | 'readsAgain' | 'now' | 'signsOut' | 'signsOutToLeave'
 > & {readonly acts: PlayerActs};
 
-export const playerSession = (
-  browser: LichessBrowser, hearsOfStorage: (tell: () => void) => () => void, {lichess, returnTo}: LichessAddresses
-): PlayerSession => {
+export const playerSession = ({browser, hearsOfStorage, time, lichess, returnTo}: SessionNeeds): PlayerSession => {
   const rest = minuteOfRest();
   const lichessRequests = requests(rest);
-  const held = heldSignIn(browser, hearsOfStorage, lichess);
+  const held = heldSignIn({browser, hearsOfStorage, now: time.now, lichess});
   const access = playerAccess({held, locks: browser.navigator.locks});
 
   return {
@@ -29,7 +34,7 @@ export const playerSession = (
     onSignInEnded: held.onSignInEnded,
     readsAgain: held.readsAgain,
     now: held.now,
-    ...signInReturn({held, browser, lichess, returnTo}),
+    ...signInReturn({held, browser, now: time.now, lichess, returnTo}),
     signsOut: held.signsOut,
     signsOutToLeave: held.signsOutToLeave,
     acts: {
