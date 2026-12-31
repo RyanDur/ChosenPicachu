@@ -1,5 +1,6 @@
 .record-page {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   gap: var(--base-x-3);
   padding: var(--base-x-3) var(--page-inset);
 

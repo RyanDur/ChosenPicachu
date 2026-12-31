@@ -1,14 +1,14 @@
 .build-steps {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  display: flex;
+  flex-direction: column;
   gap: var(--base-x-3);
 
   .steps {
     counter-reset: tutorial-step;
     margin: 0;
     padding: 0;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
+    display: flex;
+    flex-direction: column;
     gap: var(--base-x-3);
   }
 
@@ -36,16 +36,16 @@
   .step-words {
     flex: 1 1 var(--measure-floor);
     min-width: 0;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
+    display: flex;
+    flex-direction: column;
     gap: var(--base);
   }
 
   .step-code {
     flex: 1 1 52ch;
     min-width: 0;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
+    display: flex;
+    flex-direction: column;
     gap: var(--base);
   }
 
@@ -82,8 +82,8 @@
   .arcs {
     margin: 0;
     padding: 0;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
+    display: flex;
+    flex-direction: column;
     gap: var(--base-x-5);
   }
 
