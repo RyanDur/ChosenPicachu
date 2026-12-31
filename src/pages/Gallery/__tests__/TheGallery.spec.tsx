@@ -17,6 +17,7 @@ import {site} from '@pages/__test_support';
 import {artPiece} from '@pages/Gallery/ArtPiece/__test_support';
 import {search} from '@pages/Gallery/settings/Search/__test_support';
 import {artGallery} from '@pages/Gallery/ArtGallery/__test_support';
+import {galleryNav} from '@pages/Gallery/GalleryNav/__test_support';
 
 const firstPiece = museumResponses.aic.allArt.data[0];
 const secondPiece = museumResponses.aic.allArt.data[1];
@@ -277,14 +278,19 @@ describe('The gallery.', () => {
     expect(appAddress.search()).toHaveTextContent(/(^|[?&])gallery-page=1(&|$)/);
   });
 
-  test('the tab of the museum shown keeps the reader on their page', async () => {
+  test('the tab of the museum shown takes nobody anywhere, so Back leads to the page before', async () => {
     standInMuseums.aic.answersEveryPage(museumResponses.aic.allArt);
-    render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&gallery-page=40`}/>);
+    render(<TestApp cameFrom={Paths.home} at={Paths.artGallery}/>);
     await artGallery.framesAppear();
-
+    const onFirstPage = appAddress.shown();
+    await galleryNav.go('next page');
+    await appAddress.movedOnFrom(onFirstPage);
+    await artGallery.framesAppear();
     await artGalleryPage.enter('The Art Institute of Chicago');
 
-    expect(appAddress.search()).toHaveTextContent(/(^|[?&])gallery-page=40(&|$)/);
+    await appAddress.back();
+
+    await waitFor(() => expect(appAddress.shown()).toBe(onFirstPage));
   });
 
   test('a search made in the gallery settings opens on its first page', async () => {

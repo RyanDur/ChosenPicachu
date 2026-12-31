@@ -43,4 +43,24 @@ describe('a carried link', () => {
 
     await waitFor(() => expect(appAddress.search()).toHaveTextContent(/^\?games-details=hidden$/));
   });
+
+  test('should set a choice in the place it has in the address', async () => {
+    render(<TestApp at={`${Paths.games}?games-tab=friends&games-details=hidden`}>
+      <CarriedLink to={`${Paths.games}?games-tab=chess`}>Chess</CarriedLink>
+    </TestApp>);
+
+    await carriedLink.follow('Chess');
+
+    await waitFor(() => expect(appAddress.search()).toHaveTextContent(/^\?games-tab=chess&games-details=hidden$/));
+  });
+
+  test('should keep the place of a choice it is told to leave behind and sets again', async () => {
+    render(<TestApp at={`${Paths.games}?games-tab=friends&games-friends-page=2&games-details=hidden`}>
+      <CarriedLink to={`${Paths.games}?games-tab=chess`} leaving={['games-tab', 'games-friends-page']}>Chess</CarriedLink>
+    </TestApp>);
+
+    await carriedLink.follow('Chess');
+
+    await waitFor(() => expect(appAddress.search()).toHaveTextContent(/^\?games-tab=chess&games-details=hidden$/));
+  });
 });
