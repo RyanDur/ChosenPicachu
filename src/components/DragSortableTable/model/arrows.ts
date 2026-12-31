@@ -10,7 +10,6 @@ type ArrowKey = ModifierKeys & {
 type ArrowListener = (event: ArrowKey) => void;
 type ColumnNudge = {from: number; to: number; widths: PixelSizes};
 export type RowNudge = {from: number; to: number; heights: PixelSizes};
-type RowMoves = {nudged: (nudge: RowNudge) => void; moved: (nudge: RowNudge) => void};
 
 type Steps = Readonly<Record<string, 1 | -1>>;
 
@@ -20,7 +19,9 @@ type Arrows = {
   column: (
     held: string, order: () => readonly string[], widths: () => PixelSizes, arrange: (nudge: ColumnNudge) => void
   ) => ArrowListener;
-  row: (held: string, standing: () => readonly string[], heights: () => PixelSizes, moves: RowMoves) => ArrowListener;
+  row: (
+    held: string, standing: () => readonly string[], heights: () => PixelSizes, arrange: (nudge: RowNudge) => void
+  ) => ArrowListener;
 };
 
 const columnSteps: Steps = {ArrowRight: 1, ArrowLeft: -1};
@@ -44,14 +45,12 @@ const column: Arrows['column'] = (held, order, widths, arrange) => event => {
   });
 };
 
-const row: Arrows['row'] = (held, standing, heights, {nudged, moved}) => event => {
+const row: Arrows['row'] = (held, standing, heights, arrange) => event => {
   stepOf(rowSteps, event).map(toward => {
     event.preventDefault();
     const {from, to} = survey.nudgedRow(standing(), held, toward);
-    const nudge = {from, to, heights: heights()};
-    nudged(nudge);
     if (to !== from) {
-      moved(nudge);
+      arrange({from, to, heights: heights()});
     }
   });
 };

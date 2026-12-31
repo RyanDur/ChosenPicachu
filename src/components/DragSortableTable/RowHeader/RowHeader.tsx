@@ -38,9 +38,8 @@ export const RowHeader: FC<ComponentProps<'th'> & {column: string; row: string; 
   const carriedHome = (): void => {
     maybe(onRowCarriedHome).map(tellCarriedHome => tellCarriedHome({row, standing}));
   };
-  const nudged = (to: number, heights: PixelSizes): void =>
+  const walkedTo = (to: number, heights: PixelSizes): void => {
     dispatch(tableActions.rowWalkedTo({row, label, to, heights, standing}));
-  const arrived = (to: number): void => {
     maybe(onRowMoved).map(tellMoved => tellMoved({row, to, standing}));
     landed(arrangements.movedTo(standing, row, to));
   };
@@ -70,10 +69,8 @@ export const RowHeader: FC<ComponentProps<'th'> & {column: string; row: string; 
       onPointerDown={event => maybe(measured().table).map(box => pointerLift.row(row, () => standing,
         () => measures.surveyed(box, measured(), order, standing), lift)(event))}
       {...travel.whileHeld(drag, moved, release)}
-      onKeyDown={arrows.row(row, () => standing, () => measures.rowHeights(measured(), standing), {
-        nudged: ({to, heights}) => nudged(to, heights),
-        moved: ({to}) => arrived(to)
-      })}/>
+      onKeyDown={arrows.row(row, () => standing, () => measures.rowHeights(measured(), standing),
+        ({to, heights}) => walkedTo(to, heights))}/>
     {label}
   </th>;
 };

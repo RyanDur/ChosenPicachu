@@ -186,8 +186,7 @@ const scriptPieces: Record<World, ReactNode> = {
       <pre className="snippet listing"><code><InkedLines label="TS" lines={[
         ...carve.unit(rowHeaderSource, 'const landed = (landing'), lines.blank,
         ...carve.unit(rowHeaderSource, 'const carriedHome = ()'), lines.blank,
-        ...carve.unit(rowHeaderSource, 'const nudged = (to'), lines.blank,
-        ...carve.unit(rowHeaderSource, 'const arrived = (to'), lines.blank,
+        ...carve.unit(rowHeaderSource, 'const walkedTo = (to'), lines.blank,
         ...carve.unit(rowHeaderSource, 'const beside = (neighbor'), lines.blank,
         ...carve.unit(rowHeaderSource, 'const lift = (grab'), lines.blank,
         ...carve.unit(rowHeaderSource, 'const moved = (held'), lines.blank,
