@@ -11,7 +11,7 @@ const {modules} = require('./scripts/lint/modules.mjs');
 const {components} = require('./scripts/lint/components/index.mjs');
 const {prose} = require('./scripts/lint/prose/index.mjs');
 const {elements} = require('./scripts/lint/elements/index.mjs');
-const {tests} = require('./scripts/lint/tests.mjs');
+const {tests} = require('./scripts/lint/tests/index.mjs');
 const {unions} = require('./scripts/lint/unions.mjs');
 
 const lookMessage = 'a journey tests what a reader does and meets (.claude/rules/journeys.md), and a computed style is a look, which the lead measures (.claude/rules/tests.md); e2e/looks reads looks';
