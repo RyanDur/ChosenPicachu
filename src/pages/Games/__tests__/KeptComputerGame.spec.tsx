@@ -4,6 +4,7 @@ import {environment} from '@transport';
 import {appAddress} from '@__test_support/appAddress';
 import {lichessGame} from '@components/lichess/__test_support';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
+import {chessNote} from '../Chess/ChessGame/ChessNote/__test_support/chessNote';
 import {chessSides} from '../Chess/ChessGame/ChessSides/__test_support/chessSides';
 import {gameMenu} from '../Chess/gameMenu/GameMenu/__test_support/gameMenu';
 import {chessDashboard} from '../Chess/ChessClub/ChessDashboard/__test_support/chessDashboard';
@@ -253,6 +254,6 @@ describe('the board of a game against the computer', () => {
     ]});
     await chessGame.gameFound();
 
-    expect(chessGame.claimIfAny()).toBeNull();
+    expect(chessNote.drawClaimIfAny()).toBeNull();
   });
 });
