@@ -69,8 +69,7 @@ const maskedText = text => {
 
 const unreadableFrame = Buffer.from([0x8f, 0x00]);
 
-const siteWithUsersPage = () => {
-  const site = mkdtempSync(join(tmpdir(), 'stage-site-'));
+const siteWithUsersPage = (site = mkdtempSync(join(tmpdir(), 'stage-site-'))) => {
   mkdirSync(join(site, 'users'));
   writeFileSync(join(site, 'users', 'index.html'), '<title>users</title>');
   writeFileSync(join(site, 'index.html'), '<title>root</title>');
@@ -99,6 +98,16 @@ describe('the stub stage answers a page address as GitHub Pages does', () => {
 
     expect(answer).toMatch(/^HTTP\/1\.1 200/);
     expect(answer).toContain('<title>users</title>');
+  });
+
+  test('should serve the home page of a site whose folder has a dot in its name', async () => {
+    const {stage, port} = await stageUp({STAGE_SITE: siteWithUsersPage(mkdtempSync(join(tmpdir(), 'stage-site.v')))});
+
+    const answer = await answerTo(port, get('/ChosenPicachu/'));
+    stage.kill();
+
+    expect(answer).toMatch(/^HTTP\/1\.1 200/);
+    expect(answer).toContain('<title>root</title>');
   });
 
   test('should answer an address with no page of its own with 404.html', async () => {
