@@ -58,8 +58,9 @@ describe('going back through a finished game', () => {
   test('should wait until the game is over', async () => {
     chessReplay.opensUnfinished();
 
-    await chessBoard.found();
+    await chessBoard.pressInTurn('f1', 'c4');
 
+    expect(await chessBoard.nameOf('c4')).toBe('c4, white bishop');
     expect(chessReplay.controlsIfAny()).toBeNull();
   });
 
@@ -433,16 +434,16 @@ describe('playing a finished game through', () => {
   test('should wait until the game is over', async () => {
     chessReplay.opensUnfinished();
 
-    await chessBoard.found();
+    await chessBoard.pressInTurn('f1', 'c4');
 
+    expect(await chessBoard.nameOf('c4')).toBe('c4, white bishop');
     expect(await chessReplay.playThroughIfAny()).toBeNull();
   });
 
   test('should not be offered for a game that ended before any move', async () => {
     chessReplay.opensEndedBeforeAnyMove();
 
-    await chessBoard.found();
-
+    expect(await chessGame.said('The players agreed a draw.')).toBeVisible();
     expect(await chessReplay.playThroughIfAny()).toBeNull();
   });
 

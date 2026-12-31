@@ -250,12 +250,11 @@ describe('the board of a game against the computer', () => {
   });
 
   test('should offer no claim of a draw when a position comes up a third time', async () => {
-    opensBoardWith({...asWhite, moves: [
-      {from: 'g1', to: 'f3'}, {from: 'g8', to: 'f6'}, {from: 'f3', to: 'g1'}, {from: 'f6', to: 'g8'},
-      {from: 'g1', to: 'f3'}, {from: 'g8', to: 'f6'}, {from: 'f3', to: 'g1'}, {from: 'f6', to: 'g8'}
-    ]});
-    await chessGame.found();
+    const streams = opensBoardWith({...asWhite, moves: [...knightsOutAndBack, ...knightsOutAndBack]});
 
+    (await streams.live()).sends(lichessGame.full('g1f3 g8f6 f3g1 f6g8 g1f3 g8f6 f3g1 f6g8'));
+
+    await waitFor(async () => expect(await chessBoard.found()).toHaveAccessibleDescription(/Enter picks up a piece/));
     expect(chessNote.drawClaimIfAny()).toBeNull();
   });
 });

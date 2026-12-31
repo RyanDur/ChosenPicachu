@@ -30,8 +30,9 @@ describe('the steps under the board', () => {
   test('should wait until the game is over', async () => {
     chessReplay.opensUnfinished();
 
-    await chessBoard.found();
+    await chessBoard.pressInTurn('f1', 'c4');
 
+    expect(await chessBoard.nameOf('c4')).toBe('c4, white bishop');
     expect(gameStepper.ifAny()).toBeNull();
   });
 
