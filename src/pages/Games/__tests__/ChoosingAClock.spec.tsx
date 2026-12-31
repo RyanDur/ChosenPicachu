@@ -10,6 +10,7 @@ import {clockChoice} from '../Chess/newGame/NewGame/ClockChoice/__test_support/c
 import {newGame} from '../Chess/newGame/NewGame/__test_support/newGame';
 import {KeptGame, keptGames} from '../Chess/keptGames';
 import {signIn} from '../Chess/seat/__test_support/signIn';
+import {stillnessMilliseconds} from '../Chess/stillnessMilliseconds';
 
 const tenPlusFive = 'games-clock=whole&games-time=10&games-added=5';
 
@@ -38,7 +39,7 @@ const opensOnSteppedTime = (at: string, {cameFrom}: {readonly cameFrom?: string}
     before => signIn.gamesAfter(before, at, signIn.siteBrowser(), time),
     () => signIn.gamesAt(at, signIn.asItIs, signIn.siteBrowser(), time)
   );
-  return {typingPauses: () => passes(typingPauseWaitMilliseconds)};
+  return {passes, typingPauses: () => passes(typingPauseWaitMilliseconds)};
 };
 
 describe('choosing a clock', () => {
@@ -238,6 +239,18 @@ describe('a time still being typed', () => {
     await clockChoice.startingWith('20');
 
     expect(await clockChoice.opener()).toHaveTextContent('20 minutes each');
+    expect(signIn.address()).toBe(tenMinutes);
+  });
+
+  test('should stay out of the address when the player types on before the pause is over', async () => {
+    const {passes} = opensOnSteppedTime(tenMinutes);
+    const mostOfThePause = stillnessMilliseconds - 50;
+    await clockChoice.startingWith('2');
+    await passes(mostOfThePause);
+    await clockChoice.typesOn('0');
+
+    await passes(mostOfThePause);
+
     expect(signIn.address()).toBe(tenMinutes);
   });
 
