@@ -1,4 +1,3 @@
-import {Menu} from '@components/Menu';
 import {FC, useId, useReducer} from 'react';
 import {createPath} from 'react-router';
 import {maybe, has, not} from '@ryandur/sand';
@@ -8,20 +7,20 @@ import {ChartKind, chartKinds} from '../chartKinds';
 import {drawingPartAddress} from '../chosenChart';
 import {chartsBook} from '../partPages';
 import {feedStatus} from './feedStatus';
-import {classes, useHydration} from '@components';
+import {classes} from '@components';
 import {marketReads} from '@components/market';
 import {useMarketRead} from '@components/market/Trading';
 import {useDesk, desk} from '../desk';
 import {useDeskReport} from '../deskReport';
 import {HandOffCause, ChartHandOff, nextFocus} from './nextFocus';
 import {useChartTravel} from './useChartTravel';
+import {AddMenu} from './AddMenu';
 import {Grip} from './Grip';
 import {PriceChart} from '../PriceChart';
 import {Candles} from '../Candles';
 import {Pressure} from '../Pressure';
 import {Pie} from '../Pie';
 import './ChartDesk.css';
-import {DemoButton} from '@pages/Demos/DemoButton';
 
 // for a key pressed after a mouse press, Firefox draws no focus ring unless it is asked to
 const focusOptions: Record<HandOffCause, FocusOptions> = {key: {focusVisible: true}, press: {}};
@@ -41,7 +40,6 @@ export const ChartDesk: FC = () => {
   const {seats, charts, absentKinds, add, remove, reorder} = useDesk();
   const {said, reported} = useDeskReport();
   const reportLabel = useId();
-  const hydrated = useHydration();
   const [{handOff}, dispatch] = useReducer(nextFocus.reduce, nextFocus.initial);
   const takesFocus = ({cause}: ChartHandOff) => (doorway: HTMLAnchorElement | null): void => {
     maybe(doorway).map(drawn => {
@@ -81,22 +79,7 @@ export const ChartDesk: FC = () => {
     <header className="desk-controls veiled-rule-below">
       <p className="paragraph bold ink">{`Bitcoin, live: every ${tradeProduct} trade on Coinbase`}</p>
       <output className={classes.of('status', 'muted-ink', 'tracked', feedStatus.lampLook[status])} aria-label="feed">{feedStatus.words[status]}</output>
-      {has(absentKinds) &&
-          <>
-            <DemoButton type="button" className="add-chart rounded-corners button secondary circular round-glyph"
-              popoverTarget="add-chart" disabled={not(hydrated)}
-              aria-label="Add a chart">+
-            </DemoButton>
-            <Menu id="add-chart" tabIndex={-1} popover="auto" className="raised-card sub-title"
-              aria-label="charts to add">
-              {chartKinds.all.map(kind =>
-                <li key={kind} hidden={not(absentKinds.includes(kind))}>
-                  <button type="button" className="choosable"
-                    popoverTarget="add-chart" popoverTargetAction="hide"
-                    onClick={() => added(kind)}>{chartKinds.names[kind]}</button>
-                </li>)}
-            </Menu>
-          </>}
+      <AddMenu onChosen={added}/>
     </header>
     <ol className="chart-list reorderable" aria-label="charts">{arranged(seats).map(({kind}, at) => {
       const dismissal = plural && <button type="button" className="remove-chart borderless unfilled glyph-icon muted-ink"
