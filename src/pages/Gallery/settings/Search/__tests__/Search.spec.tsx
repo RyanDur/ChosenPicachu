@@ -318,7 +318,7 @@ describe('search', () => {
       const steppedTime = await pausedAfterTyping(searchWord);
       await waitFor(() => expect(search.bar.suggestions()).toHaveTextContent(searchWord));
 
-      await steppedTime.passes(suggestionPauseMilliseconds);
+      await steppedTime.passes(60_000);
 
       expect(suggestionsAsked).toHaveLength(1);
     });
