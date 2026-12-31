@@ -1,4 +1,4 @@
-import {has, maybe, not} from '@ryandur/sand';
+import {is, maybe, not} from '@ryandur/sand';
 
 export const breakThenWord = /^[ \t]*\n\s*[([“‘]*[\p{L}\p{N}]/u;
 export const wordThenBreak = /[\p{L}\p{N}.,:;?!…%)\]”’]["']*[ \t]*\n\s*$/u;
@@ -85,18 +85,32 @@ export const wordsBesideElements = context => {
     .map(({type, expression}) => type === 'JSXExpressionContainer'
       && expression.type === 'Literal' && expression.value === ' ')
     .orElse(false);
+  /**
+   * @param {any} text
+   * @param {any} before
+   * @returns {boolean}
+   */
+  const breaksBeforeClosingTag = ({parent, range}, before) => {
+    const written = source.text.slice(...range);
+    const onlyBreaksAfterHeldSpace = heldSpace(before) && leadingBreak.test(written) && whitespaceOnly.test(written);
+    return trailingBreak.test(written) && not(onlyBreaksAfterHeldSpace)
+      && parent.type === 'JSXElement' && startsInline(parent) && proseCarriesOnPast(parent);
+  };
+  /**
+   * @param {string} words
+   * @param {any} before
+   * @param {any} next
+   * @returns {boolean}
+   */
+  const losesSpace = (words, before, next) =>
+    ((showsWords(before) || selfClosingComponent(before)) && breakThenWord.test(words))
+    || (showsWords(next) && wordThenBreak.test(words));
   return text => {
     const siblings = text.parent.children;
     const at = siblings.indexOf(text);
-    const written = source.text.slice(...text.range);
-    const closingBreak = written.match(trailingBreak);
-    const closesBeforeProseCarriesOn = at === siblings.length - 1 && has(closingBreak)
-      && text.parent.type === 'JSXElement' && startsInline(text.parent)
-      && not(heldSpace(siblings[at - 1]) && leadingBreak.test(written) && whitespaceOnly.test(written));
-    if (closesBeforeProseCarriesOn && proseCarriesOnPast(text.parent)) context.report({node: text, messageId: 'beside'});
-    const joinedAfter = (showsWords(siblings[at - 1]) || selfClosingComponent(siblings[at - 1]))
-      && breakThenWord.test(text.value);
-    const joinedBefore = showsWords(siblings[at + 1]) && wordThenBreak.test(text.value);
-    if (joinedAfter || joinedBefore) context.report({node: text, messageId: 'joined'});
+    const before = siblings[at - 1];
+    const next = siblings[at + 1];
+    if (not(is(next)) && breaksBeforeClosingTag(text, before)) context.report({node: text, messageId: 'beside'});
+    if (losesSpace(text.value, before, next)) context.report({node: text, messageId: 'joined'});
   };
 };
