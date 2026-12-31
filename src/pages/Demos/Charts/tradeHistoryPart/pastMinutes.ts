@@ -1,4 +1,4 @@
-import {Maybe, maybe} from '@ryandur/sand';
+import {maybe} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {zonedTime} from '@components/dates/zonedTime';
 import {coinbaseHistory} from '@components/market';
@@ -16,7 +16,7 @@ type JoinedHistory = {
   minutes: readonly Minute[];
   fetchedCount: number;
   liveCount: number;
-  meetAt: Maybe<number>;
+  meetingSaid: string;
 };
 
 const historyPeriod = Period.hour;
@@ -61,6 +61,8 @@ const joinWith: Record<RequestWay, typeof candles.mergeLive> = {
   'typescript-alone': plainHistory.mergeLive
 };
 
+const clockTime = (openedAt: number): string => zonedTime.hourAndMinute(openedAt, 'UTC');
+
 const joined = (past: Past, requestWay: RequestWay, arrived: number): JoinedHistory => {
   const seed = seeds[requestWay][past];
   const liveCandles = liveCandlesFrom(arrived);
@@ -75,10 +77,8 @@ const joined = (past: Past, requestWay: RequestWay, arrived: number): JoinedHist
     minutes: [...kept.map(minuteOf), ...dropped.map((candle): Minute => ({candle, kind: 'dropped'}))],
     fetchedCount: kept.filter(candle => seed.includes(candle)).length,
     liveCount: kept.filter(candle => liveCandles.includes(candle)).length,
-    meetAt
+    meetingSaid: meetAt.map(openedAt => ` They meet at ${clockTime(openedAt)}.`).orElse('')
   };
 };
-
-const clockTime = (openedAt: number): string => zonedTime.hourAndMinute(openedAt, 'UTC');
 
 export const pastMinutes = {seeds, shown, joined, clockTime};
