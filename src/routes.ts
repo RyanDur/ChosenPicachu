@@ -1,8 +1,8 @@
 import {FC} from 'react';
 import {NonIndexRouteObject, RouteObject} from 'react-router';
 import {Paths} from '@navigation';
+import {partListings} from '@pages/Demos';
 import {demoTabListings} from '@pages/Demos/tab';
-import {dragSortPartListings} from '@pages/Demos/DragAndDrop/partPages';
 import {GalleryPaths} from '@pages/Gallery';
 import {ErrorBoundary, Root} from './root';
 import {ClosedRoom} from '@page/closedRoom/ClosedRoom';
@@ -24,21 +24,25 @@ export const lazily = (opened: (file: string) => void = () => undefined): Opener
   }
 });
 
-const demoTabs: Record<keyof typeof demoTabListings, string> = {
-  accordions: 'pages/Demos/Accordions/tab.tsx',
-  'z-index': 'pages/Demos/ZIndex/tab.tsx',
-  'drag-and-drop': 'pages/Demos/DragAndDrop/tab.tsx',
-  charts: 'pages/Demos/Charts/tab.tsx',
-  tables: 'pages/Demos/Tables/tab.tsx'
-};
-
-const dragSortParts: Record<keyof typeof dragSortPartListings, string> = {
+const dragSortParts: Record<keyof typeof partListings['drag-and-drop'], string> = {
   'where-it-may-land': 'pages/Demos/DragAndDrop/dropAcceptancePart/route.tsx',
   'the-order-changes': 'pages/Demos/DragAndDrop/dropReorderPart/route.tsx',
   'making-room': 'pages/Demos/DragAndDrop/reorderTimingPart/route.tsx',
   'the-item-left-behind': 'pages/Demos/DragAndDrop/dragSourcePart/route.tsx',
   'sliding-the-neighbors': 'pages/Demos/DragAndDrop/reorderAnimationPart/route.tsx',
   'the-same-moves-from-the-keyboard': 'pages/Demos/DragAndDrop/keyboardReorderPart/route.tsx'
+};
+
+type TabFiles = {readonly tab: string; readonly parts: Readonly<Record<string, string>>};
+
+const oneFile = (file: string): TabFiles => ({tab: file, parts: {':part': file}});
+
+const demoTabs: Record<keyof typeof demoTabListings, TabFiles> = {
+  accordions: oneFile('pages/Demos/Accordions/tab.tsx'),
+  'z-index': oneFile('pages/Demos/ZIndex/tab.tsx'),
+  'drag-and-drop': {tab: 'pages/Demos/DragAndDrop/tab.tsx', parts: dragSortParts},
+  charts: oneFile('pages/Demos/Charts/tab.tsx'),
+  tables: oneFile('pages/Demos/Tables/tab.tsx')
 };
 
 export const siteHolding = (rooms: RouteObject[]): NonIndexRouteObject => ({
@@ -54,15 +58,10 @@ export const roomsOpenedBy = (open: Opener): RouteObject[] => [
   {path: Paths.demos, ...open('pages/Demos/SavedTab/route.tsx')},
   {
     ...open('pages/Demos/route.tsx'),
-    children: [
-      ...Object.entries(demoTabs).map(([tab, file]) => ({path: `${Paths.demos}${tab}/`, ...open(file)})),
-      {path: `${Paths.demos}accordions/:part/`, ...open(demoTabs.accordions)},
-      {path: `${Paths.demos}z-index/:part/`, ...open(demoTabs['z-index'])},
-      ...Object.entries(dragSortParts)
-        .map(([page, file]) => ({path: `${Paths.demos}drag-and-drop/${page}/`, ...open(file)})),
-      {path: `${Paths.demos}tables/:page/`, ...open(demoTabs.tables)},
-      {path: Paths.chartTutorial, ...open(demoTabs.charts)}
-    ]
+    children: Object.entries(demoTabs).flatMap(([slug, {tab, parts}]) => [
+      {path: `${Paths.demos}${slug}/`, ...open(tab)},
+      ...Object.entries(parts).map(([part, file]) => ({path: `${Paths.demos}${slug}/${part}/`, ...open(file)}))
+    ])
   },
   {path: Paths.users, ...open('pages/Users/route.tsx')},
   {path: `${Paths.artGallery}${GalleryPaths.home}`, ...open('pages/Gallery/route.tsx')},

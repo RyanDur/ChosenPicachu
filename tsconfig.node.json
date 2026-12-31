@@ -18,6 +18,6 @@
     "e2e/**/*.ts",
     "playwright.config.cjs", "playwright.smoke.config.cjs", "playwright.looks.config.cjs", "playwright.media.config.cjs", "vite.config.cjs",
     "src/components/roster/usersServer/usersServer.ts", "src/pages/Practice/drawings/*.ts", "scripts/cssForSiteBrowsers.cjs", "scripts/customMedia.mjs",
-    "src/pages/**/*?Listing.ts", "src/pages/**/*?Listings.ts", "src/pages/Demos/DragAndDrop/itemSlide/slideLook.ts",
+    "src/pages/**/*?Listing.ts", "src/pages/**/*?Listings.ts", "src/pages/Demos/tab/tabs.ts", "src/pages/Demos/DragAndDrop/itemSlide/slideLook.ts",
     "src/pages/Demos/Tables/readerChoices/choicesAppliedMessage.ts", "src/components/dates/timeLengths.ts"]
 }

@@ -1,4 +1,3 @@
-export {chartPartListings} from './chartPartListings';
 export {chartsBook} from './chartsBook';
 export type {ChartPage} from './chartsBook';
 export {chartsPartsIndex} from './chartsPartsIndex';

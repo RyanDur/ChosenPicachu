@@ -2,14 +2,11 @@ import {ReactNode} from 'react';
 import {renderToReadableStream} from 'react-dom/server';
 import {createStaticHandler, createStaticRouter, RouteObject, StaticRouterProvider} from 'react-router';
 import {Paths} from '@navigation';
-import {accordionPartListings} from '@pages/Demos/Accordions/partPages';
+import {partListings} from '@pages/Demos';
 import {oldChartPages} from '@pages/Demos/Charts/chosenChart';
-import {chartPartListings} from '@pages/Demos/Charts/partPages';
 import {demoTabListings} from '@pages/Demos/tab';
-import {dragSortPartListings} from '@pages/Demos/DragAndDrop/partPages';
 import {practiceTabListings} from '@pages/Practice';
-import {tablePartListings, tableTutorialListings, tableTutorials} from '@pages/Demos/Tables/partPages';
-import {zIndexPartListings} from '@pages/Demos/ZIndex/partPages';
+import {tableTutorials} from '@pages/Demos/Tables/partPages';
 import {FallbackPage} from './FallbackPage';
 import {Site} from './Site';
 import {is, not} from '@ryandur/sand';
@@ -24,14 +21,9 @@ const tabsOf = (page: string, listings: object): string[] => Object.keys(listing
 const pages = [
   ...fixed,
   ...tabsOf(Paths.demos, demoTabListings),
-  ...tabsOf(`${Paths.demos}accordions/`, accordionPartListings),
-  ...tabsOf(`${Paths.demos}z-index/`, zIndexPartListings),
-  ...tabsOf(`${Paths.demos}drag-and-drop/`, dragSortPartListings),
-  ...tabsOf(`${Paths.demos}charts/`, chartPartListings),
+  ...Object.entries(partListings).flatMap(([tab, listings]) => tabsOf(`${Paths.demos}${tab}/`, listings)),
   ...oldChartPages.all,
-  ...tabsOf(`${Paths.demos}tables/`, tableTutorialListings),
   ...[...tableTutorials.retired.keys()].map(slug => `${Paths.demos}tables/${slug}/`),
-  ...tabsOf(`${Paths.demos}tables/`, tablePartListings),
   ...tabsOf(Paths.practice, practiceTabListings)
 ];
 

@@ -1,6 +1,7 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
-import {accordionPartListings, accordionParts} from '@pages/Demos/Accordions/partPages';
+import {accordionParts} from '@pages/Demos/Accordions/partPages';
+import {accordionPartListings} from '@pages/Demos/Accordions/partPages/accordionPartListings';
 import {appAddress} from '@__test_support/appAddress';
 import {demosPage, demosAt} from '@pages/Demos/__test_support';
 import {readingOrder} from '@__test_support/readingOrder';

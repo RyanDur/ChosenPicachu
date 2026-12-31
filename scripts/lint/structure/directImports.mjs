@@ -1,4 +1,4 @@
-// each is left out of the index beside it, for the reason above it
+// each is read from its own file, never through the index beside it, for the reason above it
 const readDirectly = new Set([
   // the plain-script tables read these two, and the components' index would bring React into their frames
   'src/components/modifierKeys.ts',
@@ -28,7 +28,16 @@ const readDirectly = new Set([
   'src/pages/Demos/Tables/frame/siteStyleSheets.ts',
   // the Demos' route reads these, and the index.ts beside each one loads on every page
   'src/pages/Demos/DragAndDrop/partPages/dragSortPartsIndex.ts',
-  'src/pages/Demos/Tables/partPages/tablesPartsIndex.ts'
+  'src/pages/Demos/Tables/partPages/tablesPartsIndex.ts',
+  // the names journey reads these through partListings, and the index.ts beside each one brings paths Playwright's type
+  // check doesn't have
+  'src/pages/Demos/tab/tabs.ts',
+  'src/pages/Demos/Accordions/partPages/accordionPartListings.ts',
+  'src/pages/Demos/ZIndex/partPages/zIndexPartListings.ts',
+  'src/pages/Demos/DragAndDrop/partPages/dragSortPartListings.ts',
+  'src/pages/Demos/Charts/partPages/chartPartListings.ts',
+  'src/pages/Demos/Tables/partPages/tablePartListings.ts',
+  'src/pages/Demos/Tables/partPages/tableTutorialListings.ts'
 ]);
 
 const backendDirectImports = new Set([

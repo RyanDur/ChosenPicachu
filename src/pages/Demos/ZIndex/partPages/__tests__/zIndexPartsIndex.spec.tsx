@@ -1,6 +1,6 @@
 import {render} from '@testing-library/react';
 import {TestApp} from '@__test_support/TestApp';
-import {zIndexPartListings} from '@pages/Demos/ZIndex/partPages';
+import {zIndexPartListings} from '../zIndexPartListings';
 import {readingOrder} from '@__test_support/readingOrder';
 import {demosAt} from '@pages/Demos/__test_support';
 import {partsPanel} from '@pages/Demos/PartsLayout/PartsPanel/__test_support/partsPanel';
