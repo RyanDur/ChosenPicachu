@@ -1,7 +1,6 @@
 import {appAddress} from '@__test_support/appAddress';
 import {freshBrowser} from '@__test_support/freshBrowser';
 import {requestLog} from '@__test_support/requestLog';
-import {settling} from '@__test_support/settling';
 import {siteLinks} from '@__test_support/siteLinks';
 import {TestApp} from '@__test_support/TestApp';
 import {museumResponses, museumArt, standInMuseums} from '@components/museums/__test_support';
@@ -596,7 +595,7 @@ describe('The gallery.', () => {
     await artGalleryPage.opensSettings();
 
     await artGalleryPage.typePageInSettings('2');
-    await settling.after(passes)(readerPauseWaitMilliseconds);
+    await passes(readerPauseWaitMilliseconds);
 
     expect(appAddress.search()).not.toHaveTextContent('gallery-page');
     await appAddress.backWhileTyping();
