@@ -932,7 +932,7 @@ describe('asking Lichess for leave to follow players', () => {
     expect(await friends.approval()).toBeVisible();
   });
 
-  test('should bring the player back to their search, to press Follow again', async () => {
+  const comesBackFromLichess = async () => {
     const {time, passes} = playersTime.stepped();
     const asked = lichessSearch.letsPlayerFollow();
     lichessSignIn.answers();
@@ -945,13 +945,25 @@ describe('asking Lichess for leave to follow players', () => {
     closes();
 
     signIn.comesBack({address, browser, page}, {code: 'given'}, signIn.asItIs, time);
-
     await friends.followButton('iris_moreau');
+    return {address, asked, passes};
+  };
+
+  test('should bring the player back to their search, with nobody followed yet', async () => {
+    const {address, asked, passes} = await comesBackFromLichess();
+
     await passes(1);
+
     expect(address.searchParams.get('scope')).toBe('board:play follow:read follow:write');
     expect(appAddress.shown()).toBe(searchedFor('iris'));
     expect(asked).toEqual([]);
+  });
+
+  test('should let the player press Follow again once they are back', async () => {
+    await comesBackFromLichess();
+
     await friends.follows('iris_moreau');
+
     expect(await friends.announces('You now follow iris_moreau.')).toBeVisible();
   });
 });
