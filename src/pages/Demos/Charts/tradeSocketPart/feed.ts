@@ -63,7 +63,11 @@ const said = ({arrived, kept}: Counts, connection: Connection): string =>
   `${arrived} messages so far: ${kept} kept as trades, ${arrived - kept} dropped.` +
   (connection === 'closed' ? ' The connection is closed, so nothing more arrives by itself.' : '');
 
+const announced = ({announcement}: Feed): string => announcement
+  .mBind(({connection, counts}) => maybe(counts).map(counted => said(counted, connection)))
+  .orElse('');
+
 export const feed = {
-  nothingArrived, startingWith, reduce, messageArrived, messageBrought, connectionChanged, said,
+  nothingArrived, startingWith, reduce, messageArrived, messageBrought, connectionChanged, said, announced,
   arrivesEveryMilliseconds: 1500
 };
