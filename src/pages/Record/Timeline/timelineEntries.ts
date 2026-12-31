@@ -37,7 +37,7 @@ type TimelineEntry =
     readonly moments: readonly MomentKey[];
   };
 
-const entriesOf = (moments: readonly MomentKey[]): readonly TimelineEntry[] =>
+const of = (moments: readonly MomentKey[]): readonly TimelineEntry[] =>
   moments.reduce<readonly TimelineEntry[]>((entries, key) => {
     const {date} = calendar.headings[key];
     if (date.type === 'year') return [...entries, {type: 'moment', key}];
@@ -52,4 +52,4 @@ const entriesOf = (moments: readonly MomentKey[]): readonly TimelineEntry[] =>
       }];
   }, []);
 
-export const sharedYears = {entriesOf};
+export const timelineEntries = {of};
