@@ -54,7 +54,9 @@ const Draft: FC<PropsWithClassName> = ({className}) => {
   const required = not(readOnly);
 
   const reset = () =>
-    dispatch(draftActions.formReset({user: shown(open).either(user => user, () => drafts.newUser(avatars.drawn()))}));
+    dispatch(draftActions.draftRestarted({
+      user: shown(open).either(user => user, () => drafts.newUser(avatars.drawn()))
+    }));
 
   if (drafts.sentAddConfirmed(draft, confirmedAdds)) reset();
 

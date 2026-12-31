@@ -55,7 +55,7 @@ const reduce = reducers.from<Draft, DraftAction>({
     ({...draft, user: {...draft.user, avatar}, avatarsDrawn: draft.avatarsDrawn + 1}),
   sameAsHomeChosen: (draft, {sameAsHome}): Draft => ({...draft, sameAsHome}),
   addSent: (draft, {confirmedAdds}): Draft => ({...draft, confirmedAddsAtSending: confirmedAdds}),
-  formReset: (_, {user: reset}): Draft => of(reset)
+  draftRestarted: (_, {user: reset}): Draft => of(reset)
 });
 
 export const drafts: Drafts = {

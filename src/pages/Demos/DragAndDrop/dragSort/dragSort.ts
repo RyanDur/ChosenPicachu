@@ -114,7 +114,7 @@ const reduce = reducers.from<DragSort, DragSortChange>({
   stepped: (sort, {item, step}): DragSort => stepped(sort, item, step),
   slid: (sort, {item}): DragSort => ({...sort, slideStarts: slideStarts.ended(sort.slideStarts, item)}),
   gripped: (sort, {item}): DragSort => ({...sort, gripped: some(item)}),
-  letGo: (sort): DragSort => ({...sort, gripped: nothing()})
+  gripEnded: (sort): DragSort => ({...sort, gripped: nothing()})
 });
 
 const accepts = (held: Maybe<HeldItem>): boolean => not(held.isNothing);

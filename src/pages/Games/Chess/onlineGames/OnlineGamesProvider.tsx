@@ -27,7 +27,7 @@ export const OnlineGamesProvider: FC<PropsWithChildren> = ({children}) => {
       });
   };
   const asks = useEffectEvent((leaving: AbortSignal): void =>
-    maybe(player).either(signedIn => asksFor(signedIn, leaving), () => dispatch(onlineGames.playerLeft())));
+    maybe(player).either(signedIn => asksFor(signedIn, leaving), () => dispatch(onlineGames.playerForgotten())));
   useEffect(() => stoppableRequest.untilLeaving(asks), [player, hydrated]);
   return <OnlineGamesContext.Provider value={onlineGames.about(online, player)}>
     {children}

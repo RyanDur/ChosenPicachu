@@ -416,9 +416,9 @@ describe('a resize', () => {
       tableActions.tradedBy({column: 'lookback', neighbor: 'trades', delta: 2}),
       tableActions.arrowLifted({column: 'lookback'}));
 
-    const leftAfter = tableReducer(ended, tableActions.handleLeft({column: 'lookback'}));
+    const blurredAfter = tableReducer(ended, tableActions.handleBlurred({column: 'lookback'}));
 
-    expect(columnResizes.finished(ended, leftAfter).isNothing).toBe(true);
+    expect(columnResizes.finished(ended, blurredAfter).isNothing).toBe(true);
   });
 
   test('a lifted arrow leaves a pointer drag of the same column under way', () => {
@@ -519,7 +519,7 @@ describe('a resize', () => {
     const dragged = after(
       tableActions.measured({widths: {lookback: 13, trades: 40, buys: 47}, floors: noFloors}),
       tableActions.gripped({column: 'lookback', grip: {fromX: 100, pxPerShare: 10}, pointerId: 1}),
-      tableActions.handleLeft({column: 'lookback'}),
+      tableActions.handleBlurred({column: 'lookback'}),
       tableActions.handleDragged({column: 'lookback', neighbor: 'trades', pointer: {clientX: 120, pointerId: 1}}));
 
     expect(heldWidths.of(dragged).mBind(({lookback}) => maybe(lookback)).orNull()).toBe(15);
@@ -710,7 +710,7 @@ describe('a resize by hand and by key', () => {
       tableActions.handleDragged({column: 'lookback', neighbor: 'trades', pointer: {clientX: 120, pointerId: 1}}),
       tableActions.handleReleased({column: 'lookback', pointerId: 1}),
       tableActions.handleReleased({column: 'lookback', pointerId: 1}),
-      tableActions.handleLeft({column: 'lookback'}));
+      tableActions.handleBlurred({column: 'lookback'}));
 
     expect(told).toEqual([{column: 'lookback', shares: {lookback: 15, trades: 38, buys: 47}}]);
   });

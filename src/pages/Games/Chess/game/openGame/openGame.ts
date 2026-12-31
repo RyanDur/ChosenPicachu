@@ -216,7 +216,7 @@ const reducedWith = (
   drawUnheard: (open): OpenGame => drawUnheard(open),
   timePassed: (open, {at}): OpenGame => readAt(open, at),
   pageHidden: (open, {at}): OpenGame => readAt(open, at),
-  pageLeft: (open, {at}): OpenGame => withClock(readAt(open, at), {readAt: undefined}),
+  clockPaused: (open, {at}): OpenGame => withClock(readAt(open, at), {readAt: undefined}),
   clockResumed: (open, {at}): OpenGame =>
     withClock(open, {readAt: maybe(open.clock).mBind(({readAt}) => maybe(readAt)).orElse(at)}),
   timeTold: (open, {left, at}): OpenGame => withClock(open, {left, readAt: at}),
@@ -242,14 +242,14 @@ const worthKeeping = (before: OpenGame, after: OpenGame, action: OpenGameAction)
   return unions.someCaseOf(action, {
     followed: (): boolean => changed || not(before.everKept),
     pageHidden: (): boolean => changed || isTimedHere(after),
-    pageLeft: (): boolean => changed || isTimedHere(after)
+    clockPaused: (): boolean => changed || isTimedHere(after)
   }).orElse(madeHere(action) && has(settledMoves(after)) && changed);
 };
 
 const bringsItsOwnTime = (action: OpenGameAction): boolean => unions.someCaseOf(action, {
   timePassed: (): boolean => true,
   pageHidden: (): boolean => true,
-  pageLeft: (): boolean => true,
+  clockPaused: (): boolean => true,
   clockResumed: (): boolean => true,
   timeTold: (): boolean => true,
   followed: (): boolean => true,

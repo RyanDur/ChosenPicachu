@@ -64,7 +64,8 @@ const playerAfter = reducers.from<Player, SignInChange>({
   approvalStarted: ({answered, signInState}): Player => ({answered, signInState: approving(signInState)}),
   settled: (held, {signIn}): Player => ({...held, signInState: signInStateFrom(signIn, signedOut)}),
   signedOut: left,
-  reread: (held, {signIn}): Player => ({...held, signInState: reread(held.signInState, signIn, signedOut)}),
+  keptSignInChecked: (held, {signIn}): Player =>
+    ({...held, signInState: reread(held.signInState, signIn, signedOut)}),
   ended: (held, {signIn, refusedToken}): Player => ({
     ...held,
     signInState: reread(held.signInState, signIn, signingIn),
@@ -111,7 +112,7 @@ export const heldSignIn = (
     keptSignIn.forgetRunOutIn(browser, now);
     const signIn = keptSignIn.readFrom(browser, now);
     player.dispatch(runOut.map(({token}): SignInChange => signInChange.ranOut({signIn, token}))
-      .orElse(signInChange.reread({signIn})));
+      .orElse(signInChange.keptSignInChecked({signIn})));
   };
 
   const tokensForgotten = (): readonly string[] => {

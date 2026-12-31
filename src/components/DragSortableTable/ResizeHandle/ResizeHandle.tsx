@@ -62,7 +62,7 @@ export const ResizeHandle: FC<{column: string}> = ({column}) => {
     onFocus={() => awakened()}
     onKeyDown={shares.resizeArrows(traded)}
     onKeyUp={shares.resizeArrowLifted(() => dispatch(tableActions.arrowLifted({column})))}
-    onBlur={() => dispatch(tableActions.handleLeft({column}))}
+    onBlur={() => dispatch(tableActions.handleBlurred({column}))}
     onMouseDown={event => event.stopPropagation()}
     onPointerDown={(event: PointerEvent<HTMLElement>) => {
       event.stopPropagation();

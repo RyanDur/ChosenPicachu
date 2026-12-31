@@ -54,7 +54,7 @@ export const useApproachPopover = (): ApproachPopover => {
       },
       onPointerLeave: ({pointerType}) => {
         if (pointerType !== 'mouse') return;
-        dispatch(approach.mouseLeft());
+        dispatch(approach.mouseExited());
         hide();
       },
       onFocus: showAtOnce,
