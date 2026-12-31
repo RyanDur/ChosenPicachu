@@ -380,8 +380,9 @@ describe('a move Lichess does not take', () => {
   });
 
   test('should stay where it is, and let the next move go out, when the board has already shown it played', async () => {
-    const {sending} = await opensOnMoveShownPlayed();
+    const {sending, passes} = await opensOnMoveShownPlayed();
     await sending.goesSilent();
+    await passes(1);
 
     await chessBoard.pressInTurn('d2', 'd4');
 
