@@ -1,0 +1,390 @@
+diff --git a/node_modules/jsdom/lib/generated/idl/Element.js b/node_modules/jsdom/lib/generated/idl/Element.js
+index d940344..9a906c9 100644
+--- a/node_modules/jsdom/lib/generated/idl/Element.js
++++ b/node_modules/jsdom/lib/generated/idl/Element.js
+@@ -28,6 +28,7 @@ const $enumerablePrototypeMembers = [
+   "setAttributeNodeNS",
+   "removeAttributeNode",
+   "attachShadow",
++  "checkVisibility",
+   "closest",
+   "matches",
+   "webkitMatchesSelector",
+@@ -640,6 +641,11 @@ exports.install = (globalObject, globalNames) => {
+       return $webidl2js.tryWrapperForImpl($impl.attachShadow(...args));
+     }
+ 
++    checkVisibility() {
++      const $impl = $requireImpl(this ?? globalObject, globalObject, "checkVisibility");
++      return $impl.checkVisibility();
++    }
++
+     closest(selectors) {
+       const $impl = $requireImpl(this ?? globalObject, globalObject, "closest");
+       if (arguments.length < 1) {
+diff --git a/node_modules/jsdom/lib/generated/idl/HTMLButtonElement.js b/node_modules/jsdom/lib/generated/idl/HTMLButtonElement.js
+index 79a05a8..db78e05 100644
+--- a/node_modules/jsdom/lib/generated/idl/HTMLButtonElement.js
++++ b/node_modules/jsdom/lib/generated/idl/HTMLButtonElement.js
+@@ -25,6 +25,7 @@ const $enumerablePrototypeMembers = [
+   "validity",
+   "validationMessage",
+   "labels",
++  "popoverTargetElement",
+ ];
+ const ctorRegistrySymbol = $webidl2js.ctorRegistrySymbol;
+ const HTMLElement = require("./HTMLElement.js");
+@@ -223,6 +224,11 @@ exports.install = (globalObject, globalNames) => {
+       }
+     }
+ 
++    get popoverTargetElement() {
++      const $impl = $requireImpl(this ?? globalObject, globalObject, "get popoverTargetElement");
++      return $webidl2js.tryWrapperForImpl($impl["popoverTargetElement"]);
++    }
++
+     get form() {
+       const $impl = $requireImpl(this ?? globalObject, globalObject, "get form");
+       return $webidl2js.tryWrapperForImpl($impl["form"]);
+diff --git a/node_modules/jsdom/lib/generated/idl/HTMLDialogElement.js b/node_modules/jsdom/lib/generated/idl/HTMLDialogElement.js
+index 6ed0e5c..13cdf69 100644
+--- a/node_modules/jsdom/lib/generated/idl/HTMLDialogElement.js
++++ b/node_modules/jsdom/lib/generated/idl/HTMLDialogElement.js
+@@ -9,7 +9,7 @@ const ceReactionsPreSteps_jsdom_living_helpers_custom_elements =
+   require("../../jsdom/living/helpers/custom-elements.js").ceReactionsPreSteps;
+ const ceReactionsPostSteps_jsdom_living_helpers_custom_elements =
+   require("../../jsdom/living/helpers/custom-elements.js").ceReactionsPostSteps;
+-const $enumerablePrototypeMembers = ["open"];
++const $enumerablePrototypeMembers = ["show", "showModal", "close", "open"];
+ const ctorRegistrySymbol = $webidl2js.ctorRegistrySymbol;
+ const HTMLElement = require("./HTMLElement.js");
+ 
+@@ -116,6 +116,21 @@ exports.install = (globalObject, globalNames) => {
+       );
+     }
+ 
++    show() {
++      const $impl = $requireImpl(this ?? globalObject, globalObject, "show");
++      return $impl.show();
++    }
++
++    showModal() {
++      const $impl = $requireImpl(this ?? globalObject, globalObject, "showModal");
++      return $impl.showModal();
++    }
++
++    close() {
++      const $impl = $requireImpl(this ?? globalObject, globalObject, "close");
++      return $impl.close();
++    }
++
+     get open() {
+       const $impl = $requireImpl(this ?? globalObject, globalObject, "get open");
+ 
+diff --git a/node_modules/jsdom/lib/generated/idl/HTMLElement.js b/node_modules/jsdom/lib/generated/idl/HTMLElement.js
+index 9a96a86..003b3fb 100644
+--- a/node_modules/jsdom/lib/generated/idl/HTMLElement.js
++++ b/node_modules/jsdom/lib/generated/idl/HTMLElement.js
+@@ -15,6 +15,9 @@ const EventHandlerNonNull = require("./EventHandlerNonNull.js");
+ const OnErrorEventHandlerNonNull = require("./OnErrorEventHandlerNonNull.js");
+ const $enumerablePrototypeMembers = [
+   "click",
++  "showPopover",
++  "hidePopover",
++  "togglePopover",
+   "attachInternals",
+   "focus",
+   "blur",
+@@ -233,6 +236,21 @@ exports.install = (globalObject, globalNames) => {
+       );
+     }
+ 
++    showPopover() {
++      const $impl = $requireImpl(this ?? globalObject, globalObject, "showPopover");
++      return $impl.showPopover();
++    }
++
++    hidePopover() {
++      const $impl = $requireImpl(this ?? globalObject, globalObject, "hidePopover");
++      return $impl.hidePopover();
++    }
++
++    togglePopover(force) {
++      const $impl = $requireImpl(this ?? globalObject, globalObject, "togglePopover");
++      return $impl.togglePopover(force);
++    }
++
+     click() {
+       const $impl = $requireImpl(this ?? globalObject, globalObject, "click");
+       return $impl.click();
+diff --git a/node_modules/jsdom/lib/jsdom/living/css/match/selector.js b/node_modules/jsdom/lib/jsdom/living/css/match/selector.js
+index 028c6f1..d43ecf2 100644
+--- a/node_modules/jsdom/lib/jsdom/living/css/match/selector.js
++++ b/node_modules/jsdom/lib/jsdom/living/css/match/selector.js
+@@ -1066,6 +1066,8 @@ function matchPseudoClassSelector(element, { name, value }, context, options) {
+       return isPlaying(element);
+     case "picture-in-picture":
+       return isPictureInPicture(element);
++    case "popover-open":
++      return element._popoverShowing === true;
+     case "read-only":
+       return isReadOnly(element);
+     case "read-write":
+diff --git a/node_modules/jsdom/lib/jsdom/living/helpers/create-element.js b/node_modules/jsdom/lib/jsdom/living/helpers/create-element.js
+index c9a31ec..16cd565 100644
+--- a/node_modules/jsdom/lib/jsdom/living/helpers/create-element.js
++++ b/node_modules/jsdom/lib/jsdom/living/helpers/create-element.js
+@@ -52,6 +52,7 @@ const INTERFACE_TAG_MAPPING = {
+       "ruby",
+       "s",
+       "samp",
++      "search",
+       "section",
+       "small",
+       "strong",
+diff --git a/node_modules/jsdom/lib/jsdom/living/nodes/Element-impl.js b/node_modules/jsdom/lib/jsdom/living/nodes/Element-impl.js
+index 096f462..526a6ff 100644
+--- a/node_modules/jsdom/lib/jsdom/living/nodes/Element-impl.js
++++ b/node_modules/jsdom/lib/jsdom/living/nodes/Element-impl.js
+@@ -380,6 +380,11 @@ class ElementImpl extends NodeImpl {
+     return 0;
+   }
+ 
++  // jsdom lays nothing out, so an element is visible when it is in the document
++  checkVisibility() {
++    return this.isConnected;
++  }
++
+   // jsdom models one connected mouse with its buttons always up. `dispatchEvent()` does not change device state.
+   // If jsdom gains mouse button input, these methods must share pending and current capture targets with the
+   // input code that chooses where to deliver pointer events.
+diff --git a/node_modules/jsdom/lib/jsdom/living/nodes/HTMLButtonElement-impl.js b/node_modules/jsdom/lib/jsdom/living/nodes/HTMLButtonElement-impl.js
+index 940b5ef..eeed679 100644
+--- a/node_modules/jsdom/lib/jsdom/living/nodes/HTMLButtonElement-impl.js
++++ b/node_modules/jsdom/lib/jsdom/living/nodes/HTMLButtonElement-impl.js
+@@ -5,6 +5,7 @@ const DefaultConstraintValidationImpl =
+ const { mixin } = require("../../utils");
+ const { isDisabled, formOwner, getLabelsForLabelable } = require("../helpers/form-controls");
+ const { asciiLowercase } = require("../helpers/strings");
++const NODE_TYPE = require("../node-type");
+ 
+ class HTMLButtonElementImpl extends HTMLElementImpl {
+   constructor(globalObject, args, privateData) {
+@@ -26,6 +27,69 @@ class HTMLButtonElementImpl extends HTMLElementImpl {
+         form._doReset();
+       }
+     }
++    if (this.type === "button" && !isDisabled(this)) {
++      this._runTheCommandSteps();
++    } else if (!(form && this.type === "submit") && !isDisabled(this)) {
++      this._runThePopoverTargetSteps();
++    }
++  }
++
++  _runTheCommandSteps() {
++    const command = asciiLowercase(this.getAttributeNS(null, "command") || "");
++    const target = this._elementNamedBy("commandfor");
++    if (target === null) {
++      this._runThePopoverTargetSteps();
++      return;
++    }
++    if (target.hasAttributeNS(null, "popover")) {
++      this._invokePopover(target, { "show-popover": "show", "hide-popover": "hide", "toggle-popover": "toggle" }[command]);
++      return;
++    }
++    if (target.localName !== "dialog") {
++      return;
++    }
++    const open = target.hasAttributeNS(null, "open");
++    if (command === "show-modal" && !open) {
++      target.showModal();
++    }
++    if ((command === "close" || command === "request-close") && open) {
++      target.close();
++    }
++  }
++
++  // https://html.spec.whatwg.org/multipage/popover.html#dom-popoverinvokerelement-popovertargetelement
++  get popoverTargetElement() {
++    return this._elementNamedBy("popovertarget");
++  }
++
++  _elementNamedBy(attribute) {
++    const id = this.getAttributeNS(null, attribute);
++    // an empty id names no element: https://dom.spec.whatwg.org/#concept-id
++    for (const node of id ? this.getRootNode({})._inclusiveDescendants() : []) {
++      if (node.nodeType === NODE_TYPE.ELEMENT_NODE && node.getAttributeNS(null, "id") === id) {
++        return node;
++      }
++    }
++    return null;
++  }
++
++  // https://html.spec.whatwg.org/multipage/popover.html#popover-target-attribute-activation-behavior
++  _runThePopoverTargetSteps() {
++    const target = this.popoverTargetElement;
++    if (target === null || !target.hasAttributeNS(null, "popover")) {
++      return;
++    }
++    const action = asciiLowercase(this.getAttributeNS(null, "popovertargetaction") || "");
++    this._invokePopover(target, ["show", "hide"].includes(action) ? action : "toggle");
++  }
++
++  _invokePopover(target, action) {
++    const showing = target._popoverShowing;
++    if ((action === "show" || action === "toggle") && !showing && target.isConnected) {
++      target.showPopover();
++    } else if ((action === "hide" || action === "toggle") && showing) {
++      target.hidePopover();
++    }
+   }
+ 
+   _getValue() {
+diff --git a/node_modules/jsdom/lib/jsdom/living/nodes/HTMLDialogElement-impl.js b/node_modules/jsdom/lib/jsdom/living/nodes/HTMLDialogElement-impl.js
+index 8b1274e..9b54721 100644
+--- a/node_modules/jsdom/lib/jsdom/living/nodes/HTMLDialogElement-impl.js
++++ b/node_modules/jsdom/lib/jsdom/living/nodes/HTMLDialogElement-impl.js
+@@ -1,8 +1,26 @@
+ "use strict";
+ 
++const { fireAnEvent } = require("../helpers/events");
++
+ const HTMLElementImpl = require("./HTMLElement-impl").implementation;
+ 
+-class HTMLDialogElementImpl extends HTMLElementImpl {}
++class HTMLDialogElementImpl extends HTMLElementImpl {
++  show() {
++    this._reflectSetTheContentAttribute("open", "");
++  }
++
++  showModal() {
++    this._reflectSetTheContentAttribute("open", "");
++  }
++
++  close() {
++    if (this._reflectGetTheContentAttribute("open") === null) {
++      return;
++    }
++    this._reflectDeleteTheContentAttribute("open");
++    fireAnEvent("close", this);
++  }
++}
+ 
+ module.exports = {
+   implementation: HTMLDialogElementImpl,
+diff --git a/node_modules/jsdom/lib/jsdom/living/nodes/HTMLElement-impl.js b/node_modules/jsdom/lib/jsdom/living/nodes/HTMLElement-impl.js
+index 4a7f0cd..f365fdc 100644
+--- a/node_modules/jsdom/lib/jsdom/living/nodes/HTMLElement-impl.js
++++ b/node_modules/jsdom/lib/jsdom/living/nodes/HTMLElement-impl.js
+@@ -3,6 +3,7 @@ const { mixin } = require("../../utils");
+ const ElementImpl = require("./Element-impl").implementation;
+ const DOMException = require("../../../generated/idl/DOMException");
+ const PointerEvent = require("../../../generated/idl/PointerEvent");
++const ToggleEvent = require("../../../generated/idl/ToggleEvent");
+ const ElementInternals = require("../../../generated/idl/ElementInternals");
+ const ElementCSSInlineStyleImpl = require("../css/ElementCSSInlineStyle-impl").implementation;
+ const GlobalEventHandlersImpl = require("./GlobalEventHandlers-impl").implementation;
+@@ -20,6 +21,8 @@ class HTMLElementImpl extends ElementImpl {
+     this._initGlobalEvents();
+ 
+     this._clickInProgress = false;
++    this._popoverShowing = false;
++    this._popoverToggleTaskTracker = null;
+ 
+     // <summary> uses HTMLElement and has activation behavior
+     this._hasActivationBehavior = this._localName === "summary";
+@@ -65,6 +68,80 @@ class HTMLElementImpl extends ElementImpl {
+     }
+   }
+ 
++  showPopover() {
++    this._checkPopoverValidity("showPopover");
++    this._setPopoverShowing(true);
++  }
++
++  hidePopover() {
++    if (!this.hasAttributeNS(null, "popover")) {
++      throw DOMException.create(this._globalObject, [
++        "Failed to execute 'hidePopover': the element is not a popover.",
++        "NotSupportedError",
++      ]);
++    }
++    this._setPopoverShowing(false);
++  }
++
++  togglePopover(force) {
++    if (typeof force !== "boolean") {
++      throw new TypeError("togglePopover is patched in for a forced toggle only");
++    }
++    this._checkPopoverValidity("togglePopover");
++    this._setPopoverShowing(force);
++    return this._popoverShowing;
++  }
++
++  // https://html.spec.whatwg.org/multipage/popover.html#check-popover-validity
++  _checkPopoverValidity(method) {
++    if (!this.hasAttributeNS(null, "popover")) {
++      throw DOMException.create(this._globalObject, [
++        `Failed to execute '${method}': the element is not a popover.`,
++        "NotSupportedError",
++      ]);
++    }
++    if (!this.isConnected) {
++      throw DOMException.create(this._globalObject, [
++        `Failed to execute '${method}': the popover is not in the document.`,
++        "InvalidStateError",
++      ]);
++    }
++  }
++
++  // https://html.spec.whatwg.org/multipage/popover.html#queue-a-popover-toggle-event-task
++  _queueAPopoverToggleEventTask(oldState, newState) {
++    if (this._popoverToggleTaskTracker !== null) {
++      oldState = this._popoverToggleTaskTracker.oldState;
++      this._popoverToggleTaskTracker.controller.abort();
++    }
++    const controller = new AbortController();
++    this._popoverToggleTaskTracker = { controller, oldState };
++    this._globalObject._document._queueATask(
++      () => {
++        this._popoverToggleTaskTracker = null;
++        fireAnEvent("toggle", this, ToggleEvent, { oldState, newState });
++      },
++      { signal: controller.signal },
++    );
++  }
++
++  // https://html.spec.whatwg.org/multipage/popover.html#show-popover fires beforetoggle before the state changes,
++  // and only opening can be canceled
++  _setPopoverShowing(showing) {
++    if (this._popoverShowing === showing) {
++      return;
++    }
++    const oldState = showing ? "closed" : "open";
++    const newState = showing ? "open" : "closed";
++    const goesOn = fireAnEvent("beforetoggle", this, ToggleEvent, { oldState, newState, cancelable: showing });
++    if (showing && !goesOn) {
++      return;
++    }
++    this._queueAPopoverToggleEventTask(oldState, newState);
++    this._popoverShowing = showing;
++    this._ownerDocument._clearStyleCache();
++  }
++
+   click() {
+     // https://html.spec.whatwg.org/multipage/interaction.html#dom-click
+     // https://html.spec.whatwg.org/multipage/webappapis.html#fire-a-synthetic-pointer-event
+diff --git a/node_modules/jsdom/lib/jsdom/living/nodes/HTMLFrameElement-impl.js b/node_modules/jsdom/lib/jsdom/living/nodes/HTMLFrameElement-impl.js
+index d3f7353..4c81873 100644
+--- a/node_modules/jsdom/lib/jsdom/living/nodes/HTMLFrameElement-impl.js
++++ b/node_modules/jsdom/lib/jsdom/living/nodes/HTMLFrameElement-impl.js
+@@ -158,7 +158,8 @@ function loadFrame(frame, initialInsertion = false) {
+ 
+   refreshAccessors(parentDoc);
+ 
+-  if (initialInsertion && isAboutBlank) {
++  // jsdom shows no srcdoc, and a browser loads one in a later task, never while its frame is being inserted
++  if (initialInsertion && isAboutBlank && !frame.hasAttributeNS(null, "srcdoc")) {
+     // https://html.spec.whatwg.org/multipage/document-lifecycle.html#populate-with-html/head/body
+     const html = createElement(contentDoc, "html", HTML_NS);
+     const head = createElement(contentDoc, "head", HTML_NS);

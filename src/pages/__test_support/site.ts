@@ -1,6 +1,7 @@
 import {not} from '@ryandur/sand';
 import {screen, within} from '@testing-library/react';
 import {computeAccessibleName} from 'dom-accessibility-api';
+import {onTestFinished} from 'vitest';
 import userEvent from '@testing-library/user-event';
 
 const room = (): HTMLElement => screen.getByRole('main');
@@ -12,6 +13,13 @@ const siteNav = (): Promise<HTMLElement> => screen.findByRole('navigation', name
 
 export const site = {
   room,
+  // a wide window's style sheet shows the rail, and no style sheet of ours reaches a spec
+  putsRailOnShow: (): void => {
+    const sheet = document.createElement('style');
+    sheet.textContent = '#side-nav { display: flex; }';
+    document.head.append(sheet);
+    onTestFinished(() => sheet.remove());
+  },
   roomSays: (words: string): Promise<HTMLElement> => within(room()).findByText(words),
   roomLinks: (): HTMLElement[] => within(room()).queryAllByRole('link'),
   pageTitle: (): HTMLElement => screen.getByRole('heading', {level: 1}),

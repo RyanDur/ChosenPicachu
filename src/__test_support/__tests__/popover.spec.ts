@@ -24,7 +24,12 @@ const togglesHeard = (popover: HTMLElement): string[] => {
   return heard;
 };
 
-const nextTask = (): Promise<void> => new Promise(resolve => setTimeout(resolve, 0));
+const togglesSoFarAreSent = async (): Promise<void> => {
+  const later = aPopover();
+  const sent = new Promise(resolve => later.addEventListener('toggle', resolve));
+  later.showPopover();
+  await sent;
+};
 
 const beforeTogglesHeard = (popover: HTMLElement): string[] => {
   const heard: string[] = [];
@@ -213,12 +218,12 @@ describe('a popover in the test page', () => {
   test('should tell of its hiding in a toggle event after the hiding', async () => {
     const popover = aPopover();
     popover.showPopover();
-    await nextTask();
+    await togglesSoFarAreSent();
     const heard = togglesHeard(popover);
 
     popover.hidePopover();
     expect(heard).toEqual([]);
-    await nextTask();
+    await togglesSoFarAreSent();
 
     expect(heard).toEqual(['open to closed']);
   });
@@ -229,7 +234,7 @@ describe('a popover in the test page', () => {
 
     popover.showPopover();
     popover.hidePopover();
-    await nextTask();
+    await togglesSoFarAreSent();
 
     expect(heard).toEqual(['closed to closed']);
   });
@@ -239,7 +244,7 @@ describe('a popover in the test page', () => {
     const heard = togglesHeard(popover);
 
     popover.hidePopover();
-    await nextTask();
+    await togglesSoFarAreSent();
 
     expect(heard).toEqual([]);
   });

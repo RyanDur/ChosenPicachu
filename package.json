@@ -55,7 +55,7 @@
     "eslint-plugin-playwright": "^2.12.3",
     "eslint-plugin-testing-library": "^7.16.4",
     "html-validate": "^11.30.0",
-    "jsdom": "^29.1.1",
+    "jsdom": "^31.3.0",
     "lightningcss": "^1.33.0",
     "msw": "^2.15.0",
     "oxlint": "^1.100.0",
