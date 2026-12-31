@@ -14,7 +14,7 @@ const heard = async (): Promise<string | null> =>
 
 const saidWhenFirstShown = (words: string): Promise<HTMLElement | null> => waitFor(() => {
   chessBoard.shown();
-  return roleText.ifAny(document.body, 'paragraph', words);
+  return maybe(screen.queryAllByRole('paragraph').find(({textContent}) => textContent === words)).orNull();
 });
 
 const whitePlays = async (): Promise<void> => {
@@ -35,14 +35,13 @@ const givesMateAsBlack = async (): Promise<void> => {
 
 const said = (words: string): Promise<HTMLElement> => roleText.find(document.body, 'paragraph', words);
 
-const saidIfAny = (words: string): HTMLElement | null =>
-  roleText.ifAny(document.body, 'paragraph', words);
+const saidIfAny = (words: string): HTMLElement | null => roleText.ifAny(document.body, words);
 
 const noMoreRoom = /This browser has no more room/;
 
 const noMoreRoomSaid = (): Promise<HTMLElement> => roleText.find(document.body, 'paragraph', noMoreRoom);
 
-const noMoreRoomSaidIfAny = (): HTMLElement | null => roleText.ifAny(document.body, 'paragraph', noMoreRoom);
+const noMoreRoomSaidIfAny = (): HTMLElement | null => roleText.ifAny(document.body, noMoreRoom);
 
 const bringPawnToLastRow = (): Promise<void> => chessBoard.pressInTurn(
   'a2', 'a4', 'b7', 'b5', 'a4', 'b5', 'a7', 'a6', 'b5', 'a6', 'c8', 'b7', 'a6', 'b7', 'b8', 'c6', 'b7', 'b8'
