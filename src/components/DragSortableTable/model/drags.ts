@@ -1,6 +1,7 @@
 import {has, maybe, Maybe, nothing, some} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {arrangements} from './arrangements';
+import {CellOffset} from './cellOffset';
 import {Grab} from './pointerLift';
 import {Survey, survey} from './survey';
 import {Drift, PointerPosition, travel} from './travel';
@@ -8,11 +9,6 @@ import {Drift, PointerPosition, travel} from './travel';
 export type Carry =
   | {readonly type: 'column'; readonly held: string}
   | {readonly type: 'row'; readonly held: string};
-
-export type CellOffset = {
-  readonly seat: Drift;
-  readonly drift: Drift;
-};
 
 type Flight = {
   readonly survey: Survey;
@@ -45,7 +41,7 @@ const columnDragOf = (held: string, grab: Grab): ColumnDrag =>
 
 const rowDragOf = (held: string, grab: Grab): RowDrag => ({type: 'row', held, ...flying(grab)});
 
-const of = (carry: Carry, grab: Grab): Drag => unions.caseOf(carry, {
+const fromGrab = (carry: Carry, grab: Grab): Drag => unions.caseOf(carry, {
   column: ({held}): Drag => columnDragOf(held, grab),
   row: ({held}): Drag => rowDragOf(held, grab)
 });
@@ -62,6 +58,9 @@ type Destination = (orderInHand: readonly string[]) => number;
 
 const ofColumn = (state: CurrentDrag, name: string): Maybe<ColumnDrag> =>
   maybe(state.drag).mBind(drag => drag.type === 'column' && drag.held === name ? some(drag) : nothing());
+
+const ofRow = (state: CurrentDrag, key: string): Maybe<RowDrag> =>
+  maybe(state.drag).mBind(drag => drag.type === 'row' && drag.held === key ? some(drag) : nothing());
 
 const carriedTo = (drag: ColumnDrag, to: Destination): ColumnDrag =>
   ({...drag, orderInHand: arrangements.movedTo(drag.orderInHand, drag.held, to(drag.orderInHand))});
@@ -100,13 +99,12 @@ const carriedOffset = (state: CurrentDrag, order: readonly string[], standing: r
     drift: maybe(state.drag).map(drag => drag.drift).orElse(travel.still)
   });
 
-const offsetWithoutDrift = (seat: Drift): CellOffset => ({seat, drift: travel.still});
-
 export const drags = {
-  of,
+  fromGrab,
   drift,
   orderAtLift,
   ofColumn,
+  ofRow,
   placeInHand,
   carried,
   landing,
@@ -114,6 +112,5 @@ export const drags = {
   givenUnderHand,
   ground,
   seatOffset,
-  carriedOffset,
-  offsetWithoutDrift
+  carriedOffset
 };

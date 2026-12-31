@@ -1,7 +1,8 @@
+import {CellOffset} from './cellOffset';
 import {columnResizes} from './columnResizes';
-import {CellOffset, ColumnDrag, RowDrag, drags} from './drags';
+import {ColumnDrag, RowDrag, drags} from './drags';
 import {Report} from './report';
-import {maybe, Maybe, not, nothing, some} from '@ryandur/sand';
+import {maybe, Maybe, not, nothing} from '@ryandur/sand';
 import {shares} from './shares';
 import {TableColumn, ColumnLabel, TableView} from './tableState';
 import {survey} from './survey';
@@ -42,8 +43,7 @@ const neighborOfColumn = (name: string) => (view: TableView): string => shares.n
 
 const columnDrag = (name: string) => ({state}: TableView): Maybe<ColumnDrag> => drags.ofColumn(state, name);
 
-const rowDrag = (key: string) => ({state}: TableView): Maybe<RowDrag> =>
-  maybe(state.drag).mBind(drag => drag.type === 'row' && drag.held === key ? some(drag) : nothing());
+const rowDrag = (key: string) => ({state}: TableView): Maybe<RowDrag> => drags.ofRow(state, key);
 
 const columnHeld = (name: string) => (view: TableView): boolean => not(columnDrag(name)(view).isNothing);
 

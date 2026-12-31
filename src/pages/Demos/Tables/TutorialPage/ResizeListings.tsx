@@ -151,10 +151,10 @@ const SharedPieces: FC = () => {
         measurement. <code className="monospaced">measure</code> puts the shares and the floors, how narrow each
         column may go, into the table’s own small store, the one that holds a drag. <code
         className="monospaced">State</code> is the type of whatever state <code className="monospaced">measure</code> is
-        given. <code className="monospaced">{'<State extends HeldWidths>'}</code> says that state must hold the shares
-        and the floors, so those are all <code className="monospaced">measure</code> can read. It answers with a copy
-        that holds the new ones, and the rest as it came. {awakenCalled[world]} When the store already has shares it
-        keeps them and takes only the new floors, so a second press does not measure over the widths the trader has
+        given. <code className="monospaced">{'<State extends HeldWidths>'}</code> says that state must hold the floors
+        and may hold the shares, so those are all <code className="monospaced">measure</code> can read. It answers with
+        a copy that holds the new ones, and the rest as it came. {awakenCalled[world]} When the store already has shares
+        it keeps them and takes only the new floors, so a second press does not measure over the widths the trader has
         set.</PieceNote>
     </li>
     <li className="piece muted-rule-above">
