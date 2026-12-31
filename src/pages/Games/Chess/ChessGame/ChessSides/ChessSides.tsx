@@ -3,11 +3,10 @@ import {has} from '@ryandur/sand';
 import {classes} from '@components';
 import {unions} from '@components/unions';
 import {Side} from '@components/chess/pieces';
-import {usePlayer} from '@components/lichess';
 import {useGameReading} from '../../game/gameReading';
 import {useOpenGame} from '../../game/openGame';
 import {SideClock} from './SideClock';
-import {gameWords} from '../../gameWords';
+import {useSeats} from './useSeats';
 import {useMovesCard} from '../../chessAddress';
 import '../../ChessStanding.css';
 import './ChessSides.css';
@@ -17,7 +16,7 @@ const toMove = 'to move';
 export const ChessSides: FC = () => {
   const {kind} = useOpenGame();
   const reading = useGameReading();
-  const {signedInAs} = usePlayer();
+  const seats = useSeats();
   const {shown} = useMovesCard();
   const nameNote = (side: Side): string => {
     if (reading.isToMove(side)) return toMove;
@@ -26,7 +25,7 @@ export const ChessSides: FC = () => {
     return reading.isDrawn() ? 'draw' : '';
   };
   return <ul className="chess-sides" aria-label="The two sides">
-    {gameWords.seats(kind, signedInAs().orElse('You')).map(({side, name, color}) => {
+    {seats.map(({side, name, color}) => {
       const beside = nameNote(side);
       const standing = has(beside) && <> <span
         className={classes.of('chess-standing club-marked caption', reading.hasEnded() && 'card-stand-in')}>{beside}</span></>;
