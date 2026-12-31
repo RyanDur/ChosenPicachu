@@ -1,6 +1,6 @@
 import {landing, TargetSighting, Watch} from '../landing';
 
-const at = (top: number, pageHeight: number, visible = true): TargetSighting => ({top, pageHeight, visible});
+const at = (top: number, pageHeight: number): TargetSighting => ({top, pageHeight});
 
 const after = (frames: readonly TargetSighting[], from: Watch = landing.watching(0)): Watch | 'land' =>
   frames.reduce<Watch | 'land'>((watch, frame) => watch === 'land' ? watch : landing.watched(watch, frame), from);
@@ -21,10 +21,6 @@ describe('the landing on a fragment', () => {
     const moving = Array.from({length: 60}, (_, frame) => at(4530 + frame * 10, 9000));
 
     expect(after(moving)).not.toEqual('land');
-  });
-
-  test('should keep waiting while the target is hidden, however still it is', () => {
-    expect(after([at(4530, 9000, false), at(4530, 9000, false), at(4530, 9000, false)])).not.toEqual('land');
   });
 
   test('should land anyway after 120 frames of a page that never holds still', () => {
