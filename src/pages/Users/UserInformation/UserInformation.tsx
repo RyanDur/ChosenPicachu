@@ -54,7 +54,7 @@ const Draft: FC<PropsWithClassName> = ({className}) => {
   const required = not(readOnly);
 
   const reset = () =>
-    dispatch(draftActions.draftRestarted({
+    dispatch(draftActions.restarted({
       user: shown(open).either(user => user, () => drafts.newUser(avatars.drawn()))
     }));
 
