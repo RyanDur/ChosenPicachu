@@ -944,6 +944,30 @@ describe('a link saved to a story when it was on the tables tab', () => {
     expect(appAddress.fragment()).toBe('');
   });
 
+  test('should open the need and its clues when it points to station 1', async () => {
+    const old = demosAt('tables');
+    render(<TestApp at={`${old}#station-1`}/>);
+
+    expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/the-need-and-its-clues'));
+    expect(appAddress.fragment()).toBe('');
+  });
+
+  test('should open the slices when it points to station 3', async () => {
+    const old = demosAt('tables');
+    render(<TestApp at={`${old}#station-3`}/>);
+
+    expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/the-slices'));
+    expect(appAddress.fragment()).toBe('');
+  });
+
+  test('should open the still table when it points to station 4', async () => {
+    const old = demosAt('tables');
+    render(<TestApp at={`${old}#station-4`}/>);
+
+    expect(await appAddress.movedOnFrom(old)).toBe(demosAt('tables/the-still-table'));
+    expect(appAddress.fragment()).toBe('');
+  });
+
   test('should open the page of the story its place points to, when it names stories on two pages', async () => {
     const old = demosAt('tables', '?living=flow%2Cstill');
     render(<TestApp at={`${old}#living-still-story`}/>);
