@@ -4,7 +4,7 @@ import {useDecodedSearchParams} from '@navigation/searchParams';
 import {Square} from '@components/chess';
 import {scoreSheet} from '@components/chess/scoreSheet';
 import {gameChange, gameReading, GameRecord} from '@components/chess/game';
-import {LagReason, usePlayer} from '@components/lichess';
+import {LagReason, useGameActs} from '@components/lichess';
 import {addressClock, useClockSetting, chessPlaces} from '../chessAddress';
 import {recordedGame} from '../recordedGame';
 import {useKeptGames} from '../keptGames';
@@ -29,7 +29,7 @@ export const ChessGameProvider: FC<PropsWithChildren<{id: string}>> = ({id, chil
   const {gameOn, isKept, keep, onPlayedElsewhere} = useKeptGames();
   const {position, behind, isFollowedInAnotherTab} = useFollowedGame();
   const {kindOr} = useGameKind(id);
-  const {playsMove, resignsGame, agreesToDraw, declinesDraw} = usePlayer();
+  const {playsMove, resignsGame, agreesToDraw, declinesDraw} = useGameActs();
   const keptSoFar = isKept(id);
   const {'games-board': asked, keep: keepInAddress} = useDecodedSearchParams(chessPlaces.boardParam);
   const {clock} = useClockSetting();
