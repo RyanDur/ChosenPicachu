@@ -95,11 +95,11 @@ const statusOf = ({presences: {seen, failure}}: FriendBook, name: string): Maybe
 const lastGameWith = ({lastGames: {heard, stopReason}}: FriendBook, name: string): Maybe<LastGameAnswer> =>
   maybe<LastGameAnswer>(heard.get(name)).or(() => stopReason.map((): LastGameAnswer => ({type: 'notKnown'})));
 
-const missingAnswers = (known: FriendBook, shown: readonly FriendsQuestion[]): Maybe<MissingAnswers> => {
+const missingAnswers = (known: FriendBook, questionsShown: readonly FriendsQuestion[]): Maybe<MissingAnswers> => {
   const reasons: Record<FriendsQuestion, Maybe<MissingAnswers['why']>> = {
     presence: known.presences.failure, ratings: known.ratings.failure, lastPlayed: known.lastGames.stopReason
   };
-  const questions = shown.filter(question => not(reasons[question].isNothing));
+  const questions = questionsShown.filter(question => not(reasons[question].isNothing));
   return maybe([...known.unanswered].reverse().find(question => questions.includes(question)))
     .mBind(latest => reasons[latest]).map(why => ({questions, why}));
 };
