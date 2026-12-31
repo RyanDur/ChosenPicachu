@@ -1,6 +1,6 @@
 import {waitFor} from '@testing-library/react';
-import {millisecondsInSecond} from 'date-fns/constants';
 import {Paths} from '@navigation';
+import {timeLengths} from '@components/dates';
 import {environment} from '@transport';
 import {heldClock} from '@__test_support/heldClock';
 import {outdatedTab} from '@__test_support/outdatedTab';
@@ -9,6 +9,8 @@ import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
 import {drawOffer} from '../Chess/ChessGame/DrawOffer/__test_support/drawOffer';
 import {signIn} from '../Chess/seat/__test_support/signIn';
 import {KeptGame, keptGames} from '../Chess/keptGames';
+
+const {millisecondsInSecond} = timeLengths;
 
 // jsdom has no locks, and Node's are the same Web Locks a browser has
 const {locks} = await vi.importActual<{locks: LockManager}>('node:worker_threads');

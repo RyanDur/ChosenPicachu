@@ -1,12 +1,14 @@
 import {asyncSuccess} from '@ryandur/sand';
 import {delay, http, HttpResponse} from 'msw';
-import {millisecondsInSecond} from 'date-fns/constants';
+import {timeLengths} from '@components/dates';
 import {HTTPError} from '@transport';
 import {server} from '@__test_support/server';
 import {lichessChallenge} from '../../__test_support';
 import {challenge, ChallengeNews} from '../challenge';
 import {silentLichess} from '../../__test_support/silentLichess';
 import {steppedLichess, SteppedRequest} from '../../__test_support/steppedLichess';
+
+const {millisecondsInSecond} = timeLengths;
 
 const lichess = 'https://lichess.test';
 

@@ -1,8 +1,10 @@
-import {millisecondsInHour} from 'date-fns/constants';
 import {http, HttpResponse} from 'msw';
+import {timeLengths} from '@components/dates';
 import {environment} from '@transport';
 import type {FreshBrowser, Tab} from '@__test_support/freshBrowser';
 import {server} from '@__test_support/server';
+
+const {millisecondsInHour} = timeLengths;
 
 type TimedBrowser = {readonly browser: FreshBrowser; readonly now?: () => number};
 

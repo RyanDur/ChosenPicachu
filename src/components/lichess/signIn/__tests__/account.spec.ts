@@ -1,9 +1,11 @@
 import {delay, http, HttpResponse} from 'msw';
-import {secondsInHour} from 'date-fns/constants';
+import {timeLengths} from '@components/dates';
 import {server} from '@__test_support/server';
 import {silentLichess} from '../../__test_support/silentLichess';
 import {steppedLichess} from '../../__test_support/steppedLichess';
 import {account} from '../account';
+
+const {secondsInHour} = timeLengths;
 
 const lichess = 'https://lichess.test';
 const noon = Date.UTC(2026, 11, 19, 12);

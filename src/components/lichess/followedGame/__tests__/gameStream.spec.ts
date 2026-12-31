@@ -1,5 +1,5 @@
 import {asyncFailure, asyncResult, asyncSuccess, Result} from '@ryandur/sand';
-import {millisecondsInSecond} from 'date-fns/constants';
+import {timeLengths} from '@components/dates';
 import {HTTPError} from '@transport';
 import {Clock} from '@components/chess/clock';
 import {chatLines} from '../../__test_support/chatLines';
@@ -8,6 +8,8 @@ import {GameFields, lichessGame} from '../../__test_support/lichessGame';
 import {gameStream, GameNews} from '../gameStream';
 import {NamedLine} from '../gameChat';
 import {steppedLichess} from '../../__test_support/steppedLichess';
+
+const {millisecondsInSecond} = timeLengths;
 
 const lichess = 'https://lichess.test';
 
