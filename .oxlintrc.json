@@ -11,6 +11,7 @@
   ],
   "rules": {
     "import/default": "off",
+    "react/preserve-manual-memoization": "off",
     "import/no-cycle": [
       "error",
       {
