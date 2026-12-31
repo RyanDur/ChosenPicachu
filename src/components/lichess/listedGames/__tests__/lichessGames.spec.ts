@@ -278,8 +278,11 @@ describe('the games a player has on Lichess', () => {
       const leaving = new AbortController();
 
       lichessGames.list(asked(leaving, silence.request));
+      const moves = await silence.asksToMove();
 
-      expect(await silence.moveAfterLeaving(leaving)).toBe('played');
+      leaving.abort();
+
+      await vi.waitFor(() => expect(moves).toEqual(['played']));
     });
   });
 });

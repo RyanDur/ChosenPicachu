@@ -26,14 +26,14 @@ const at = (address: string) => {
     return secondsFrom(0);
   };
 
-  const moveAfterLeaving = async (leaving: AbortController): Promise<string | null> => {
+  const asksToMove = async (): Promise<readonly string[]> => {
     await arrival;
-    const move = request.lichessRequests.ask(() => asyncSuccess('played'));
-    leaving.abort();
-    return move.orNull();
+    const answers: string[] = [];
+    request.lichessRequests.ask(() => asyncSuccess('played')).onSuccess(answer => void answers.push(answer));
+    return answers;
   };
 
-  return {request, passes, secondsUntilLetGo, moveAfterLeaving};
+  return {request, passes, secondsUntilLetGo, asksToMove};
 };
 
 export const silentLichess = {at};
