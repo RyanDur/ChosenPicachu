@@ -35,7 +35,7 @@ export const usePopoverClosing = ({closesPastPhone = false, leavesBehind}: Closi
       page.removeEventListener('popstate', close);
       stopsHearingLayout();
     };
-  }).orElse(undefined), [open, page, closesPastPhone]);
+  }).orElse(() => undefined), [open, page, closesPastPhone]);
   useEffect(() => {
     popoverStanding.elementFoundOpen(popover).map(element => dispatch(closesPastPhone && not(phoneLayout(page).isOn())
       ? popoverStanding.sentAway({element})
