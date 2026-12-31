@@ -19,6 +19,7 @@ export const DraggableColumnPiece: FC = () => <li className="piece muted-rule-ab
     ...carve.unit(draggableColumnSource, 'const release = ()'), lines.blank,
     ...carve.between(draggableColumnSource, 'tabIndex={movable', 'walkedTo(to, widths)) : undefined}'), lines.blank,
     ...carve.unit(travelSource, 'const pointer = ('), lines.blank,
+    ...carve.unit(arrowsSource, 'const nudgedColumn = ('), lines.blank,
     ...carve.unit(arrowsSource, 'const column: Arrows')
   ]}/></code></pre>
   <PieceNote when={'The store is built once, when the table first appears. The rest runs on pointerdown, on each '
