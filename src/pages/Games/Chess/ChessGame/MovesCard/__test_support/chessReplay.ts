@@ -31,11 +31,11 @@ const fourMoves: KeptGame = {
 };
 
 // a press moves the router at once and React draws it later, so the steps become still in between
-const duringPressOf = (words: string, room: HTMLElement, happens: () => void): void => {
+const duringPressOf = (words: string, drawnPage: HTMLElement, happens: () => void): void => {
   const pressed = ({target}: MouseEvent): void => {
     if (target instanceof Element && target.textContent === words) happens();
   };
-  room.addEventListener('click', pressed);
+  drawnPage.addEventListener('click', pressed);
 };
 
 const opens = (
