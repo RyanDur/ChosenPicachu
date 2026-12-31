@@ -1,6 +1,6 @@
 import {Maybe, maybe} from '@ryandur/sand';
 import {lichessIds} from '@components/lichess';
-import {KeptGame} from './keptGames';
+import {KeptGame} from './keptGame';
 
 export const ownership = {
   letsSee: (signedInAs: Maybe<string>) => ({owner}: KeptGame): boolean =>
