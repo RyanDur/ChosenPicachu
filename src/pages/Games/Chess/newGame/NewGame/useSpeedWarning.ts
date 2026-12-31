@@ -1,4 +1,4 @@
-import {maybe, Maybe, nothing} from '@ryandur/sand';
+import {maybe, Maybe, not, nothing} from '@ryandur/sand';
 import {counted, WholeGame} from '@components/chess/clock';
 import {unions} from '@components/unions';
 import {fastestGame} from '@components/lichess/clocks';
@@ -23,7 +23,7 @@ export const useSpeedWarning = (): SpeedWarning => {
     eachMove: (): Maybe<WholeGame> => nothing()
   }));
   return {
-    isTooFast: enough.map(() => true).orElse(false),
+    isTooFast: not(enough.isNothing),
     tooFastSaid,
     enoughSaid: enough
       .map(({amount, unit, secondsAdded}) => `${tooFastSaid} Lichess takes ${shortestSaid} each or more here, ` +

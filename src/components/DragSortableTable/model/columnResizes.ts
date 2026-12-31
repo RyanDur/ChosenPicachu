@@ -1,4 +1,4 @@
-import {maybe, Maybe, nothing, some} from '@ryandur/sand';
+import {maybe, Maybe, not, nothing, some} from '@ryandur/sand';
 import {HeldWidths, heldWidths} from './heldWidths';
 import {CurrentReport} from './report';
 import {ColumnWidths, Grip, shares} from './shares';
@@ -89,7 +89,7 @@ const pointerHolder = (state: ResizableColumns): Maybe<PointerResize> =>
   maybe(state.columnResize).mBind(pointerColumnResize);
 
 const pointerHolds = (state: ResizableColumns, column: string): boolean =>
-  ownColumnResize(state, column).mBind(pointerColumnResize).map(() => true).orElse(false);
+  not(ownColumnResize(state, column).mBind(pointerColumnResize).isNothing);
 
 const dragHandle = <State extends ResizableColumns>(
   state: State, column: string, neighbor: string, {clientX, pointerId}: GripPointer

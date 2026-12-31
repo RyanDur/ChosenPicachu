@@ -21,7 +21,7 @@ export const useGameChat = (): GameChatRead => {
   const {chat, isFollowedInAnotherTab} = useFollowedGame();
   const read = maybe(chat).and(gameKind.personAcross(kind));
   return {
-    canBeRead: read.map(() => true).orElse(false),
+    canBeRead: not(read.isNothing),
     hasField: not(isFollowedInAnotherTab || reading.hasEnded()),
     isFollowedInAnotherTab,
     whenItCanBeRead: show =>

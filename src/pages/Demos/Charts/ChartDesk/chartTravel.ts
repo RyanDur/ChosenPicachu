@@ -50,10 +50,10 @@ const stillLanding = ({landing}: ChartTravelState, charts: string): Maybe<Move> 
   landing.mBind(({onCharts, ...move}) => onCharts === charts ? some(move) : nothing());
 
 const isLanding = (travel: ChartTravelState, charts: string): boolean =>
-  stillLanding(travel, charts).map(() => true).orElse(false);
+  not(stillLanding(travel, charts).isNothing);
 
 const inMotion = (travel: ChartTravelState, charts: string): boolean =>
-  heldAt(travel, charts).map(() => true).orElse(false) || isLanding(travel, charts);
+  not(heldAt(travel, charts).isNothing) || isLanding(travel, charts);
 
 const arranged = <Item>(items: readonly Item[], travel: ChartTravelState, charts: string): readonly Item[] =>
   moveOf(travel, charts).or(() => stillLanding(travel, charts))

@@ -87,12 +87,12 @@ const of = (played: Game, replayPoint?: ReplayPoint): Reading => {
   const shown = maybe(replayPoint).map(to => asItStood(played, to)).orElse(played);
   const state = game.state(played);
   const ending = gameState.endingIn(state);
-  const hasEnded = ending.map(() => true).orElse(false);
+  const hasEnded = not(ending.isNothing);
   const standing = playedMoves.standing(shown.moves);
   const {turn} = standing;
   const winner = ending.mBind(endings.winner);
   const attackedKing = arbiter.attackedKing(standing);
-  const isCheck = attackedKing.map(() => true).orElse(false);
+  const isCheck = not(attackedKing.isNothing);
   const shownBoard: ShownBoard = {standing, picked: played.picked, attackedKing, movedHere: piecesMovedHere(shown)};
   const said = ending.map(endings.said).orElse(spokenGame.turnSaid(turn, isCheck));
   const canClaimDraw = gameState.canClaimDraw(state);

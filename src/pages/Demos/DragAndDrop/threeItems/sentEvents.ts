@@ -18,7 +18,7 @@ const fromOutside: SentEvents = {started: 'outside', ended: false};
 const startedOn = (item: string): SentEvents => ({started: {on: item, pictureTaken: false}, ended: false});
 
 const underWay = ({started, droppedOn: dropped, ended: isEnded}: SentEvents): boolean => maybe(started)
-  .map(start => not(isEnded) && (start !== 'outside' || maybe(dropped).map(() => false).orElse(true)))
+  .map(start => not(isEnded) && (start !== 'outside' || maybe(dropped).isNothing))
   .orElse(false);
 
 const going = (sent: SentEvents): SentEvents => underWay(sent) ? sent : fromOutside;
@@ -60,7 +60,7 @@ const itemHeld = (sent: SentEvents): Maybe<string> => liftUnderWay(sent).map(({o
 const itemPictured = (sent: SentEvents): Maybe<string> =>
   liftUnderWay(sent).mBind(({on, pictureTaken: taken}) => taken ? some(on) : nothing());
 
-const isItemHeld = (sent: SentEvents): boolean => itemHeld(sent).map(() => true).orElse(false);
+const isItemHeld = (sent: SentEvents): boolean => not(itemHeld(sent).isNothing);
 
 export const sentEvents = {
   none, startedOn, overOn, droppedOn, ended, listExited, pictureTaken, itemHeld, itemPictured, isItemHeld, toldOf

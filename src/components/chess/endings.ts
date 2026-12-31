@@ -49,6 +49,6 @@ const winner = (ending: Ending): Maybe<Side> => unions.someCaseOf(ending, {
 const isDraw = (ending: Ending): boolean => unions.someCaseOf(ending, {
   calledOff: (): boolean => false,
   over: (): boolean => false
-}).orElse(winner(ending).map(() => false).orElse(true));
+}).orElse(winner(ending).isNothing);
 
 export const endings = {said, saidOf, winner, isDraw};

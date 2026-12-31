@@ -1,4 +1,4 @@
-import {asyncFailure, asyncSuccess, attempt, has, maybe, Maybe, nothing, Result, some, tryCatch} from '@ryandur/sand';
+import {asyncFailure, asyncSuccess, attempt, has, maybe, Maybe, not, nothing, Result, some, tryCatch} from '@ryandur/sand';
 import * as schema from 'schemawax';
 import {jsonText, StorageRefusal} from '@transport';
 import type {LichessBrowser} from '../lichessBrowser';
@@ -52,7 +52,7 @@ const leavingFrom = (
 ): Result.Async<string, DepartureFailure> => {
   const departure: DepartureRecord = {
     secret: proofKey.secret(browser.crypto), state: proofKey.secret(browser.crypto), from, keep,
-    wasSignedIn: player.either(() => true, () => false), permissions: permissions.asked
+    wasSignedIn: not(player.isNothing), permissions: permissions.asked
   };
   return proofKey.challengeFor(browser.crypto, departure.secret).mBind(challenge => {
     const address = `${lichess}/oauth?${new URLSearchParams({

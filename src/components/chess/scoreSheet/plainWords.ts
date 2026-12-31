@@ -1,4 +1,4 @@
-import {is, maybe, Maybe} from '@ryandur/sand';
+import {is, maybe, Maybe, not} from '@ryandur/sand';
 import {Castle} from '../rules';
 import {MoveReading} from './moveReading';
 import {Threat, threats} from './threats';
@@ -8,7 +8,7 @@ const castled = ({wing}: Castle, threat: Maybe<Threat>): string =>
 
 const of = ({kind, cameFrom, taken, enPassant, from, to, becomes, threat}: MoveReading): string => [
   kind,
-  is(cameFrom) || taken.map(() => true).orElse(false) ? ` on ${from}` : '',
+  is(cameFrom) || not(taken.isNothing) ? ` on ${from}` : '',
   taken.map(() => ' takes on ').orElse(' to '),
   to,
   enPassant ? ' in passing' : '',

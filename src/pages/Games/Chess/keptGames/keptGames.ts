@@ -1,4 +1,4 @@
-import {maybe, Maybe, Result, tryCatch} from '@ryandur/sand';
+import {maybe, Maybe, not, Result, tryCatch} from '@ryandur/sand';
 import {maybes} from '@components/maybes';
 import {StorageRefusal, storageRefusal} from '@transport';
 import {KeptGame, keptGame} from './keptGame';
@@ -24,7 +24,7 @@ const entriesIn = ({localStorage}: Browser): readonly Entry[] =>
 const shelved = (entries: readonly Entry[]): Shelf => ({
   games: [...maybes.valuesIn(entries.map(({game}) => game))]
     .sort((one, other) => other.lastPlayed - one.lastPlayed),
-  unreadable: entries.filter(({game}) => game.map(() => false).orElse(true)).map(({id}) => id)
+  unreadable: entries.filter(({game}) => game.isNothing).map(({id}) => id)
 });
 
 const readFrom = (browser: Browser): Result<Shelf, StorageRefusal> =>
@@ -34,7 +34,7 @@ const keptText = (browser: Browser, id: string): Result<Maybe<string>, StorageRe
   tryCatch(() => maybe(browser.localStorage.getItem(keyOf(id))), (): StorageRefusal => 'blocked');
 
 const holds = (browser: Browser, id: string): Result<boolean, StorageRefusal> =>
-  keptText(browser, id).map(text => text.map(() => true).orElse(false));
+  keptText(browser, id).map(text => not(text.isNothing));
 
 const oneFrom = (browser: Browser, id: string): Result<Maybe<KeptGame>, StorageRefusal> =>
   keptText(browser, id).map(kept => kept.mBind(text => keptGame.readFrom(id, text)));

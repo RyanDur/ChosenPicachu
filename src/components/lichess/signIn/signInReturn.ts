@@ -109,12 +109,11 @@ export const signInReturn = ({held, browser, now, timeouts, lichess, returnTo}: 
       .mBind(newSearch => roundTrip.answerIn(browser, newSearch))
       .map(answer => {
         held.answers(search);
-        const fromThisTab = maybe(answer.from).map((): boolean => true).orElse(false);
+        const failed = (failure: TripFailure): Result.Async<SignIn, TripFailure> =>
+          asyncFailure(maybe(answer.from).map(() => failure).orElse({type: 'notFromThisTab', why: failure.why}));
         const signIn = answer.wasSignedIn
-          ? answered(answer, approvalRefusal).or(why => asyncFailure<TripFailure, SignIn>(
-            fromThisTab ? {type: 'approval', why} : {type: 'notFromThisTab', why}))
-          : answered(answer, signInRefusal).or(why => asyncFailure<TripFailure, SignIn>(
-            fromThisTab ? {type: 'signIn', why} : {type: 'notFromThisTab', why}));
+          ? answered(answer, approvalRefusal).or(why => failed({type: 'approval', why}))
+          : answered(answer, signInRefusal).or(why => failed({type: 'signIn', why}));
         return {from: answer.from, signIn};
       })
   };

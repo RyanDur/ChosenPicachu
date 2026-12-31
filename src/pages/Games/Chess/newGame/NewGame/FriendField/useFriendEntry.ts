@@ -12,7 +12,7 @@ export const useFriendEntry = (): FriendEntry => {
   const against = useOpponentChoice();
   const {signedInAs} = usePlayer();
   const isHydrated = useHydration();
-  const isSignedIn = isHydrated && signedInAs().map(() => true).orElse(false);
+  const isSignedIn = isHydrated && not(signedInAs().isNothing);
   const isSignedOut = isHydrated && not(isSignedIn);
   return {
     isOpen: players === '2' && (isSignedIn || has(friend)),

@@ -44,7 +44,7 @@ export const ShownMoveProvider: FC<PropsWithChildren> = ({children}) => {
   const addressed = at === last ? undefined : at;
   const unwritten = ended && asked !== addressed;
   const nextMoveMilliseconds = visits.nextMoveMilliseconds(visit, moves).orElse(undefined);
-  const playing = maybe(nextMoveMilliseconds).map(() => true).orElse(false);
+  const playing = not(maybe(nextMoveMilliseconds).isNothing);
 
   const playOn = useEffectEvent(() => dispatch(visits.playedOn({moves, during: lastHappening})));
 

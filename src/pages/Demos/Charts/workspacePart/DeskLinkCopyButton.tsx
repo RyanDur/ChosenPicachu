@@ -27,7 +27,7 @@ export const DeskLinkCopyButton: FC = () => {
   };
   return <>
     <DemoButton type="button" className="button primary reachable"
-      disabled={deskLink.either(() => false, () => true)}
+      disabled={deskLink.isNothing}
       onClick={() => deskLink.map(copies)}>{offer}</DemoButton>
     <output>{outcomesSaid[outcome]}</output>
   </>;
