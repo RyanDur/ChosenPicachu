@@ -26,13 +26,13 @@ const isChallenged = async (sent: Parameters<typeof sentChallenges.waiting>[0] =
   const {page} = signIn.gamesAt(Paths.games, signIn.asItIs, browser);
   const stream = await streams.live();
   stream.sends(sentChallenges.waiting(sent));
-  await waitingChallengeList.card();
+  await waitingChallenge.found();
   return {streams, stream, accepting, games, browser, page};
 };
 
 const accepts = async () => {
   const challenged = await isChallenged();
-  await waitingChallengeList.presses('Accept');
+  await waitingChallenge.presses('Accept');
   await challenged.accepting.sentInAll(1);
   return challenged;
 };
@@ -61,9 +61,9 @@ describe('accepting a challenge', () => {
   test('should be asked only once while Lichess answers', async () => {
     const {accepting, games} = await accepts();
 
-    await waitingChallengeList.presses('Accept');
+    await waitingChallenge.presses('Accept');
 
-    expect(await waitingChallengeList.button('Accept')).toHaveAttribute('aria-disabled', 'true');
+    expect(await waitingChallenge.button('Accept')).toHaveAttribute('aria-disabled', 'true');
     await accepting.takes();
     await games.live();
     expect(accepting.sent).toHaveLength(1);
@@ -72,9 +72,9 @@ describe('accepting a challenge', () => {
   test('should leave every other Accept unpressable while Lichess answers one', async () => {
     const {stream, accepting, games} = await accepts();
     stream.sends(sentChallenges.waiting({id: 'f1sT2aVr', from: 'iris_mori'}));
-    expect(await waitingChallengeList.button('Accept', 'iris_mori')).toHaveAttribute('aria-disabled', 'true');
+    expect(await waitingChallenge.button('Accept', 'iris_mori')).toHaveAttribute('aria-disabled', 'true');
 
-    await waitingChallengeList.presses('Accept', 'iris_mori');
+    await waitingChallenge.presses('Accept', 'iris_mori');
 
     await accepting.takes();
     await games.live();
@@ -121,7 +121,7 @@ describe('accepting a challenge', () => {
     await signIn.player('Ryan_D');
 
     (await streams.opens(2)).sends(sentChallenges.waiting({id: 'f1sT2aVr', from: 'iris_mori'}));
-    expect(await waitingChallengeList.card('iris_mori')).toBeVisible();
+    expect(await waitingChallenge.found('iris_mori')).toBeVisible();
     expect(signIn.address()).not.toContain(marcosGame);
   });
 
@@ -147,14 +147,14 @@ describe('accepting a challenge', () => {
 
     await accepting.refuses(429);
 
-    expect(await waitingChallengeList.announces('Lichess is busy. Try again in a minute.')).toBeVisible();
-    expect(await waitingChallengeList.button('Accept')).not.toHaveAttribute('aria-disabled', 'true');
+    expect(await waitingChallenge.announces('Lichess is busy. Try again in a minute.')).toBeVisible();
+    expect(await waitingChallenge.button('Accept')).not.toHaveAttribute('aria-disabled', 'true');
   });
 
   test('should open the game that starts though Lichess did not answer', async () => {
     const {stream, accepting} = await accepts();
     await accepting.goesSilent();
-    expect(await waitingChallengeList.announces('Lichess did not answer. Try again.')).toBeVisible();
+    expect(await waitingChallenge.announces('Lichess did not answer. Try again.')).toBeVisible();
 
     stream.sends(sentChallenges.gameStarts('Xe0KZgVJ'));
 
@@ -177,7 +177,7 @@ describe('a challenge this site can’t play', () => {
 
     expect(await waitingChallenge.says('This game is too fast to play here. You can accept it on Lichess.'))
       .toBeVisible();
-    expect(await waitingChallengeList.buttonNames()).not.toContain('Accept');
+    expect(await waitingChallenge.buttonNames()).not.toContain('Accept');
   });
 
   test('should say a game that is not standard chess can’t be played here', async () => {
@@ -185,7 +185,7 @@ describe('a challenge this site can’t play', () => {
 
     expect(await waitingChallenge.says('This game is not standard chess, so it can’t be played here.'))
       .toBeVisible();
-    expect(await waitingChallengeList.buttonNames()).not.toContain('Accept');
+    expect(await waitingChallenge.buttonNames()).not.toContain('Accept');
   });
 });
 
@@ -193,11 +193,11 @@ describe('the focus when a challenge leaves', () => {
   test('should go to the next challenge', async () => {
     const {stream, accepting} = await accepts();
     stream.sends(sentChallenges.waiting({id: 'bbbbbbbb', from: 'iris_mori'}));
-    await waitingChallengeList.card('iris_mori');
+    await waitingChallenge.found('iris_mori');
 
     await accepting.refuses(404);
 
-    await waitFor(async () => expect(await waitingChallengeList.button('Accept', 'iris_mori')).toHaveFocus());
+    await waitFor(async () => expect(await waitingChallenge.button('Accept', 'iris_mori')).toHaveFocus());
   });
 
   test('should go to the Play heading when there is no other', async () => {
@@ -211,49 +211,49 @@ describe('the focus when a challenge leaves', () => {
   test('should go to the next challenge when the one that has it is taken back', async () => {
     const {stream} = await isChallenged();
     stream.sends(sentChallenges.waiting({id: 'bbbbbbbb', from: 'iris_mori'}));
-    await waitingChallengeList.card('iris_mori');
-    await tabKey.to(await waitingChallengeList.button('Accept'));
+    await waitingChallenge.found('iris_mori');
+    await tabKey.to(await waitingChallenge.button('Accept'));
 
     stream.sends(sentChallenges.canceled());
 
-    await waitFor(async () => expect(await waitingChallengeList.button('Accept', 'iris_mori')).toHaveFocus());
+    await waitFor(async () => expect(await waitingChallenge.button('Accept', 'iris_mori')).toHaveFocus());
     expect(await waitingChallengeList.names()).toEqual(['iris_mori challenges you']);
   });
 
   test('should go to the next challenge for a player who has gone to another window', async () => {
     const {stream, page} = await isChallenged();
     stream.sends(sentChallenges.waiting({id: 'bbbbbbbb', from: 'iris_mori'}));
-    await waitingChallengeList.card('iris_mori');
-    await tabKey.to(await waitingChallengeList.button('Accept'));
+    await waitingChallenge.found('iris_mori');
+    await tabKey.to(await waitingChallenge.button('Accept'));
     page.losesReaderToAnotherWindow();
 
     stream.sends(sentChallenges.canceled());
 
-    await waitFor(async () => expect(await waitingChallengeList.button('Accept', 'iris_mori')).toHaveFocus());
+    await waitFor(async () => expect(await waitingChallenge.button('Accept', 'iris_mori')).toHaveFocus());
   });
 
   test('should go on again when the next challenge leaves too, for a player still in another window', async () => {
     const {stream, page} = await isChallenged();
     stream.sends(sentChallenges.waiting({id: 'bbbbbbbb', from: 'iris_mori'}));
     stream.sends(sentChallenges.waiting({id: 'cccccccc', from: 'tom_vale'}));
-    await waitingChallengeList.card('tom_vale');
-    await tabKey.to(await waitingChallengeList.button('Accept'));
+    await waitingChallenge.found('tom_vale');
+    await tabKey.to(await waitingChallenge.button('Accept'));
     page.losesReaderToAnotherWindow();
     stream.sends(sentChallenges.canceled());
-    await waitFor(async () => expect(await waitingChallengeList.button('Accept', 'iris_mori')).toHaveFocus());
+    await waitFor(async () => expect(await waitingChallenge.button('Accept', 'iris_mori')).toHaveFocus());
 
     stream.sends(sentChallenges.canceled({id: 'bbbbbbbb'}));
 
-    await waitFor(async () => expect(await waitingChallengeList.button('Accept', 'tom_vale')).toHaveFocus());
+    await waitFor(async () => expect(await waitingChallenge.button('Accept', 'tom_vale')).toHaveFocus());
   });
 
   test('should stay where the player took it when the next challenge leaves too', async () => {
     const {stream, accepting} = await accepts();
     stream.sends(sentChallenges.waiting({id: 'bbbbbbbb', from: 'iris_mori'}));
     stream.sends(sentChallenges.waiting({id: 'cccccccc', from: 'tom_vale'}));
-    await waitingChallengeList.card('tom_vale');
+    await waitingChallenge.found('tom_vale');
     await accepting.refuses(404);
-    await waitFor(async () => expect(await waitingChallengeList.button('Accept', 'iris_mori')).toHaveFocus());
+    await waitFor(async () => expect(await waitingChallenge.button('Accept', 'iris_mori')).toHaveFocus());
     await signIn.opensAccount();
 
     stream.sends(sentChallenges.canceled({id: 'bbbbbbbb'}));
