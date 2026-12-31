@@ -2,6 +2,8 @@ import {waitFor} from '@testing-library/react';
 import {Paths} from '@navigation';
 import {environment} from '@transport';
 import {appAddress} from '@__test_support/appAddress';
+import type {SteppedClock} from '@__test_support/steppedClock';
+import type {PageTime} from '@page/pageTime';
 import {followedPlayers, lichessChallenge, lichessGame, lichessSearch, playersAccess} from '@components/lichess/__test_support';
 import {banners} from '@banners/Banners/__test_support/banners';
 import {playersTime} from '../Chess/__test_support/playersTime';
@@ -31,9 +33,9 @@ const signedInWhileFollowing = async (friend: string, ...others: readonly string
   await friends.opens('Games');
 };
 
-const isWaitingFor = async (friend = 'iris_mori') => {
+const isWaitingFor = async (friend = 'iris_mori', time?: PageTime) => {
   const answer = lichessChallenge.answersAt(lichess);
-  const visit = await signIn.succeeds(true);
+  const visit = await signIn.succeeds(true, time);
   await newGame.forFriend(friend);
   await newGame.challenges();
   const body = await answer();
@@ -42,12 +44,14 @@ const isWaitingFor = async (friend = 'iris_mori') => {
   return {answer, body, visit};
 };
 
-const friendsAskedBeforeTom = async (asked: readonly {friend: string}[]): Promise<readonly string[]> => {
+const friendsAskedOnceTomIs = async (
+  asked: readonly {friend: string}[], passes: SteppedClock['passes']
+): Promise<readonly string[]> => {
   await newGame.forFriend('tom_vale');
   await newGame.challenges();
   await waitFor(() => expect(asked.map(({friend}) => friend)).toContain('tom_vale'));
-  const friends = asked.map(({friend}) => friend);
-  return friends.slice(0, friends.indexOf('tom_vale'));
+  await passes(1);
+  return asked.map(({friend}) => friend);
 };
 
 beforeEach(() => followedPlayers.areAt([
@@ -652,14 +656,15 @@ describe('a challenge that waits for a friend', () => {
   });
 
   test('should say so, and send nothing more, when the same friend is challenged again', async () => {
-    const {body} = await isWaitingFor();
-    const asked = lichessChallenge.refusedAt(lichess, 429);
+    const {time, passes} = playersTime.stepped();
+    const {body} = await isWaitingFor('iris_mori', time);
+    const asked = lichessChallenge.refusedAt(lichess, 500);
 
     await newGame.challenges();
 
     expect(await newGame.says('Your challenge to iris_mori is still waiting.')).toBeVisible();
     expect(body.isLetGo()).toBe(false);
-    expect(await friendsAskedBeforeTom(asked)).toEqual([]);
+    expect(await friendsAskedOnceTomIs(asked, passes)).toEqual(['tom_vale']);
   });
 
   test('should be let go for a challenge to another friend, whose news the card then follows', async () => {
