@@ -6,8 +6,6 @@ import {tableTutorials} from '../../partPages';
 import arrangedRowsTableSource from '../../builds/ArrangedRowsTable/ArrangedRowsTable.tsx?sample';
 import keptRowsSource from '../../keptArrangement/useKeptRows.ts?sample';
 
-const columnPart = tableTutorials.ordinalOf('column');
-
 export const KeptRowsPiece: FC = () => <li className="piece muted-rule-above">
   <pre className="snippet listing"><code><InkedLines label="TS" lines={[
     ...carve.elided(carve.between(arrangedRowsTableSource, '<Body onRowMoved', '</Body>'),
@@ -20,5 +18,5 @@ export const KeptRowsPiece: FC = () => <li className="piece muted-rule-above">
       className="monospaced">Row</code> has its lookback’s key as its React key, so when the order changes React
     moves the rows that are already on the page and makes no new ones. When the table says a row moved, the page
     dispatches the action above to the store that holds the trades. When the move lands, the page writes the new
-    order into the address, as it did for the columns in part {columnPart}.</PieceNote>
+    order into the address, as it did for the columns in part {tableTutorials.ordinalOf('column')}.</PieceNote>
 </li>;

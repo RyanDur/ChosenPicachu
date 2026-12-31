@@ -8,8 +8,6 @@ import marketReadsSource from '@components/market/marketReads.ts?sample';
 import arrangedViewSource from '@components/market/lookbacks/arrangedView.ts?sample';
 
 const livePart = tableParts.overviewOf('the-live-table-and-the-store').ordinal;
-const columnPart = tableTutorials.ordinalOf('column');
-const sortMenuPart = tableTutorials.ordinalOf('menu');
 
 export const ArrangementPieces: FC = () => <>
   <li className="piece muted-rule-above">
@@ -29,9 +27,9 @@ export const ArrangementPieces: FC = () => <>
       'rows: movedTo(standing, row, to)')}/></code></pre>
     <PieceNote when="Runs each time a row changes places.">The reducer’s answer. It takes the order the rows stood in
       and puts the row at its new place with <code className="monospaced">movedTo</code>, the function that moved a
-      column in part {columnPart}. That becomes the arrangement’s rows. The columns and the trades stay as they
-      were. <code className="monospaced">sortEnded</code> belongs to part {sortMenuPart} and changes nothing until
-      then.</PieceNote>
+      column in part {tableTutorials.ordinalOf('column')}. That becomes the arrangement’s rows. The columns and the
+      trades stay as they were. <code className="monospaced">sortEnded</code> belongs to
+      part {tableTutorials.ordinalOf('menu')} and changes nothing until then.</PieceNote>
   </li>
   <li className="piece muted-rule-above">
     <pre className="snippet listing"><code><InkedLines label="TS" lines={[
@@ -43,7 +41,8 @@ export const ArrangementPieces: FC = () => <>
       follow. <code className="monospaced">markedAgainstLastShown</code> works the totals out from the trades, as
       before. <code className="monospaced">rowsOf</code> files each lookback’s totals under its key, then walks the
       arrangement’s rows and hands the totals back in that order. A new trade changes the totals and leaves the order
-      alone. <code className="monospaced">unsorted</code> leaves out the ordering part {sortMenuPart} adds. With no
+      alone. <code className="monospaced">unsorted</code> leaves out the ordering
+      part {tableTutorials.ordinalOf('menu')} adds. With no
       ordering, <code className="monospaced">standingOf</code> gives back the arrangement’s rows as they are. It never
       calls <code className="monospaced">sortKeyOf</code>, which finds the value an ordering goes by.</PieceNote>
   </li>

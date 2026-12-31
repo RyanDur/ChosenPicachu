@@ -13,9 +13,6 @@ import tableSource from '@components/DragSortableTable/Table.tsx?sample';
 import namedSizesSource from '../../frame/vanilla/tableBehavior/namedSizes.ts?sample';
 import surveyedTableSource from '../../frame/vanilla/tableBehavior/surveyedTable.ts?sample';
 
-const rowPart = tableTutorials.ordinalOf('row');
-const widthPart = tableTutorials.ordinalOf('resize');
-
 const surveyTaken: Record<World, ReactNode> = {
   react: <li className="piece muted-rule-above">
     <pre className="snippet listing"><code><InkedLines label="TS" lines={[
@@ -33,8 +30,8 @@ const surveyTaken: Record<World, ReactNode> = {
         className="monospaced">getBoundingClientRect</code> asks the browser where a box is and how big it is, which
       makes the browser finish its layout first. Each header measures its own width when it is drawn, and again each
       time its size changes, and sends it to the same store, so <code className="monospaced">columnWidths</code> only
-      gathers the widths, in the order the columns stand. Part {widthPart} shows how. The rows’ heights come in
-      part {rowPart}. The answer is kept with the drag.</PieceNote>
+      gathers the widths, in the order the columns stand. Part {tableTutorials.ordinalOf('resize')} shows how. The rows’
+      heights come in part {tableTutorials.ordinalOf('row')}. The answer is kept with the drag.</PieceNote>
   </li>,
   vanilla: <li className="piece muted-rule-above">
     <pre className="snippet listing"><code><InkedLines label="TS" lines={[
@@ -52,7 +49,7 @@ const surveyTaken: Record<World, ReactNode> = {
       to. <code className="monospaced">maybe</code> wraps each part in a <DemoLink
         to={maybeDefinitionAddress}>Maybe</DemoLink>, a value that holds one thing or nothing, and <code
         className="monospaced">some</code> makes one that holds the size. A name with no part or no size is left out.
-      Part {rowPart} puts the heights to use. The answer is kept with the drag.</PieceNote>
+      Part {tableTutorials.ordinalOf('row')} puts the heights to use. The answer is kept with the drag.</PieceNote>
   </li>
 };
 

@@ -8,8 +8,6 @@ import arrowsSource from '@components/DragSortableTable/model/arrows.ts?sample';
 import arrangedTableSource from '@components/DragSortableTable/sortableTable/useArrangedTable.ts?sample';
 import draggableColumnSource from '@components/DragSortableTable/DraggableColumn.tsx?sample';
 
-const widthPart = tableTutorials.ordinalOf('resize');
-
 export const DraggableColumnPiece: FC = () => <li className="piece muted-rule-above">
   <pre className="snippet listing"><code><InkedLines label="TS" lines={[
     ...carve.between(arrangedTableSource, 'const [hand] = useState(', 'const [hand] = useState('), lines.blank,
@@ -32,13 +30,13 @@ export const DraggableColumnPiece: FC = () => <li className="piece muted-rule-ab
     neighbor gives way, <code className="monospaced">beside</code> records the move and tells the page
     through <code className="monospaced">onColumnMoved</code>. The table keeps the drag in a small store of its
     own, <code className="monospaced">hand</code>, and that is where these dispatches go. It holds only what the
-    trader does to the table, and part {widthPart} shows its reducer. The trades, and the order the page shows, stay
-    in the page’s store. Each move takes the pointer’s capture again, and once more just after it, because a cell
-    that moves in the page loses the capture it held. A lost capture is read as one more move, so the drag ends only
-    when the button is up. The header takes the keyboard’s focus only when it can move, and an arrow key walks it
-    one place. Its keydown claims only the left and right arrows, with preventDefault, so the page does not scroll
-    and every other key keeps its use. An anchored column does not walk, a walk stops short of the anchors, and the
-    column and the one it passes both slide into their new seats. A key walk or a release hands the new order
+    trader does to the table, and part {tableTutorials.ordinalOf('resize')} shows its reducer. The trades, and the order
+    the page shows, stay in the page’s store. Each move takes the pointer’s capture again, and once more just after it,
+    because a cell that moves in the page loses the capture it held. A lost capture is read as one more move, so the
+    drag ends only when the button is up. The header takes the keyboard’s focus only when it can move, and an arrow key
+    walks it one place. Its keydown claims only the left and right arrows, with preventDefault, so the page does not
+    scroll and every other key keeps its use. An anchored column does not walk, a walk stops short of the anchors, and
+    the column and the one it passes both slide into their new seats. A key walk or a release hands the new order
     to <code
       className="monospaced">onColumnLanded</code>, but only when it differs from the order the move began with. If
     the page’s order changes while the column is held, as on a Back, the table lets the column go and the release

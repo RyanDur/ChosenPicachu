@@ -5,8 +5,6 @@ import {PieceNote} from '@pages/Demos/tutorial/AnnotatedListing';
 import {tableTutorials} from '../../partPages';
 import surveySource from '@components/DragSortableTable/model/survey.ts?sample';
 
-const columnPart = tableTutorials.ordinalOf('column');
-
 export const CrossingPiece: FC = () => <li className="piece muted-rule-above">
   <pre className="snippet listing"><code><InkedLines label="TS" lines={[
     ...carve.unit(surveySource, 'const laidFrom = <'), lines.blank,
@@ -17,5 +15,5 @@ export const CrossingPiece: FC = () => <li className="piece muted-rule-above">
     className="monospaced">laidFrom</code> lays the rows out from the
     measurements, starting
     at <code className="monospaced">rowsTop</code>. <code className="monospaced">struckPast</code> is the test from
-    part {columnPart} with the same margin, now run against the pointer’s y.</PieceNote>
+    part {tableTutorials.ordinalOf('column')} with the same margin, now run against the pointer’s y.</PieceNote>
 </li>;

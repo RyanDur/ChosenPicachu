@@ -8,7 +8,6 @@ import {PieceNote} from '@pages/Demos/tutorial/AnnotatedListing';
 import {tableTutorials} from '../../partPages';
 import sortMenuSource from '@components/DragSortableTable/SortMenu.tsx?sample';
 
-const resizePart = tableTutorials.ordinalOf('resize');
 const sharedMenuPart = chartsBook.ordinalOf(chartsBook.workspacePart);
 
 export const SortMenuPiece: FC = () => <li className="piece muted-rule-above">
@@ -20,7 +19,7 @@ export const SortMenuPiece: FC = () => <li className="piece muted-rule-above">
     and <code className="monospaced">choosable</code> is the class that gives its choices one look. Each
     choice is an li holding a button, and what the button does when pressed is the sort
     menu’s own. The button’s ref measures how wide the button is, so that
-    in <DemoLink to={tableTutorials.addressOf('resize')}>part {resizePart}</DemoLink>, {tableTutorials.nameOf('resize')},
+    in <DemoLink to={tableTutorials.addressOf('resize')}>part {tableTutorials.ordinalOf('resize')}</DemoLink>, {tableTutorials.nameOf('resize')},
     the trader can’t narrow a column past it. The button names the menu with <code
     className="monospaced">popoverTarget</code> and the menu has <code
     className="monospaced">popover="auto"</code>, so the browser opens it and closes it. The z-index

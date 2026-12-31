@@ -12,7 +12,6 @@ import cellsSource from '@components/market/lookbacks/cells.ts?sample';
 import arrangedViewSource from '@components/market/lookbacks/arrangedView.ts?sample';
 
 const livePart = tableParts.overviewOf('the-live-table-and-the-store').ordinal;
-const rowPart = tableTutorials.ordinalOf('row');
 const maybePart = chartsBook.ordinalOf(chartsBook.tradeSocketPart);
 
 export const OrderingPieces: FC = () => <>
@@ -83,10 +82,10 @@ export const OrderingPieces: FC = () => <>
       ...carve.unit(arrangementsSource, 'const sortEnded = ('), lines.blank,
       ...carve.between(arrangementsSource, 'rowMoved: (arrangement, {row, to, standing})', 'rows: movedTo(standing, row, to)')
     ]}/></code></pre>
-    <PieceNote when="Runs each time a row changes places.">Part {rowPart}’s row move, with the half we left for
-      now. <code className="monospaced">standing</code> is the order on the page, which is the order by the measure when
-      there is one. <code className="monospaced">sortEnded</code> takes the ordering out and keeps the order on the page
-      as the trader’s rows. Then <code className="monospaced">movedTo</code> moves the row within it. So a row moved by
-      hand ends the ordering, and the rest stay where the trader last saw them.</PieceNote>
+    <PieceNote when="Runs each time a row changes places.">Part {tableTutorials.ordinalOf('row')}’s row move, with the
+      half we left for now. <code className="monospaced">standing</code> is the order on the page, which is the order by
+      the measure when there is one. <code className="monospaced">sortEnded</code> takes the ordering out and keeps the
+      order on the page as the trader’s rows. Then <code className="monospaced">movedTo</code> moves the row within it.
+      So a row moved by hand ends the ordering, and the rest stay where the trader last saw them.</PieceNote>
   </li>
 </>;
