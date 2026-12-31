@@ -11,20 +11,20 @@ type MotionState = typeof motions[number];
 
 const pixels = (length: number): `${number}px` => `${length}px`;
 
-const pixelsAlong = (place: Maybe<Drift>, axis: keyof Drift): `${number}px` | undefined =>
-  place.map(at => pixels(at[axis])).orElse(undefined);
+const pixelsAlong = (place: Maybe<Drift>, axis: keyof Drift): Maybe<`${number}px`> =>
+  place.map(at => pixels(at[axis]));
 
 const placement = ({carriedAt, settlingFrom, shoved}: CellMotion): CSSProperties => {
   const settling = maybe(settlingFrom);
   return {
-    '--seat-x': pixelsAlong(carriedAt.map(at => at.seat), 'x'),
-    '--seat-y': pixelsAlong(carriedAt.map(at => at.seat), 'y'),
-    '--drift-x': pixelsAlong(carriedAt.map(at => at.drift), 'x'),
-    '--drift-y': pixelsAlong(carriedAt.map(at => at.drift), 'y'),
-    '--settle-x': pixelsAlong(settling.map(from => from.seat), 'x'),
-    '--settle-y': pixelsAlong(settling.map(from => from.seat), 'y'),
-    '--settle-drift-x': pixelsAlong(settling.map(from => from.drift), 'x'),
-    '--settle-drift-y': pixelsAlong(settling.map(from => from.drift), 'y'),
+    '--seat-x': pixelsAlong(carriedAt.map(at => at.seat), 'x').orElse(undefined),
+    '--seat-y': pixelsAlong(carriedAt.map(at => at.seat), 'y').orElse(undefined),
+    '--drift-x': pixelsAlong(carriedAt.map(at => at.drift), 'x').orElse(undefined),
+    '--drift-y': pixelsAlong(carriedAt.map(at => at.drift), 'y').orElse(undefined),
+    '--settle-x': pixelsAlong(settling.map(from => from.seat), 'x').orElse(undefined),
+    '--settle-y': pixelsAlong(settling.map(from => from.seat), 'y').orElse(undefined),
+    '--settle-drift-x': pixelsAlong(settling.map(from => from.drift), 'x').orElse(undefined),
+    '--settle-drift-y': pixelsAlong(settling.map(from => from.drift), 'y').orElse(undefined),
     '--shoved-by': maybe(shoved).map(({by}) => pixels(by)).orElse(undefined)
   };
 };
