@@ -44,6 +44,8 @@ import focusKeeperPath from '../../frame/vanilla/tableBehavior/focusKeeper.ts?pa
 import lookbackKeyPath from '../../frame/vanilla/lookbackKey.ts?path';
 import framedRowOrderPath from '../../frame/vanilla/framedRowOrder.ts?path';
 import framedRowsPath from '../../frame/vanilla/framedRows.ts?path';
+import rowsFactsPath from '../../tableFacts/rowsFacts.ts?path';
+import rowsFactsMessagePath from '../../tableFacts/rowsFactsMessage.ts?path';
 import tableFramePath from '../../frame/TableFrame/TableFrame.tsx?path';
 import frameHearingPath from '../../frame/TableFrame/useFrameHearing.ts?path';
 import frameTellingPath from '../../frame/TableFrame/useFrameTelling.ts?path';
@@ -62,7 +64,8 @@ export const workingCode: Record<World, readonly string[]> = {
     sortableTableCssPath],
   vanilla: [...sharedCode, ownSizesPath, namedSizesPath, surveyedTablePath, frameRowGripPath, carryPath, rowMovesPath,
     cellMotionPath, dragSortablePath, bootPath, lookbackKeyPath, frameRowsPath, focusKeeperPath, framedRowOrderPath,
-    framedRowsPath, framesPagePath, chosenRowsPath, rowsMovedPath, tableBuildPath, tableFramePath, frameHearingPath,
-    frameTellingPath, frameMessagesPath, rowOrderHookPath, landedEntryPath, rowTraversalPath, addressedChoicesPath,
-    rowOrderPath, reportPath, rowGripCssPath, sortableTableCssPath, frameHtmlPath]
+    framedRowsPath, rowsFactsPath, rowsFactsMessagePath, framesPagePath, chosenRowsPath, rowsMovedPath, tableBuildPath,
+    tableFramePath, frameHearingPath, frameTellingPath, frameMessagesPath, rowOrderHookPath, landedEntryPath,
+    rowTraversalPath, addressedChoicesPath, rowOrderPath, reportPath, rowGripCssPath, sortableTableCssPath,
+    frameHtmlPath]
 };
