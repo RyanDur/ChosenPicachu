@@ -5,7 +5,7 @@ import {modifierKeys} from '@components/modifierKeys';
 import {Square, squares} from '@components/chess';
 import {gameChange, Offer} from '@components/chess/game';
 import {pieces, Side} from '@components/chess/pieces';
-import {useFollowedGame} from '../../game/followedGame';
+import {useHasCaughtUp} from '../../game';
 import {useGameReading} from '../../game/gameReading';
 import {useOpenGame} from '../../game/openGame';
 import {useShownMove} from '../../game/shownMove';
@@ -26,14 +26,14 @@ const offerLook: Readonly<Record<Offer, string>> = {
 const turnedLook: Readonly<Record<Side, string>> = {white: 'white-at-the-bottom', black: 'black-at-the-bottom'};
 
 export const ChessBoard: FC = () => {
-  const {kind, played, hasHeardFromLichess, dispatch} = useOpenGame();
-  const {isFollowedInAnotherTab} = useFollowedGame();
+  const {kind, played, dispatch} = useOpenGame();
+  const hasCaughtUp = useHasCaughtUp();
   const {pieceSlid} = useShownMove();
   const reading = useGameReading();
   const {focusOnBoard} = useGameFocus();
   const {place} = played;
   const playedHere = gameKind.isPlayedHere(kind);
-  const mayMove = gameKind.mayMove(kind, reading, hasHeardFromLichess || isFollowedInAnotherTab);
+  const mayMove = gameKind.mayMove(kind, reading, hasCaughtUp);
   const takesPress = playedHere || mayMove;
   const placeMoved = (to: Square): void => dispatch(gameChange.placeMoved({to}));
   const keyPressed = (event: KeyboardEvent<HTMLFieldSetElement>): void => {

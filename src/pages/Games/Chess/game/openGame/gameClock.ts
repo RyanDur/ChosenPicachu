@@ -12,9 +12,9 @@ export type GameClock = {
 
 const untimedMoveCount = 2;
 
-const runsAfter = ({moves}: Pick<Game, 'moves'>): boolean => moves.length >= untimedMoveCount;
+const hasStarted = ({moves}: Pick<Game, 'moves'>): boolean => moves.length >= untimedMoveCount;
 
-const isRunning = (played: Game): boolean => runsAfter(played) && not(game.hasEnded(played));
+const isRunning = (played: Game): boolean => hasStarted(played) && not(game.hasEnded(played));
 
 const from = (clock?: Clock, left?: TimeLeft): Maybe<GameClock> => maybe(clock)
   .mBind(chosen => unions.someCaseOf(chosen, {
@@ -37,10 +37,10 @@ const readAgain = (clock: GameClock, played: Game, at: number): GameClock => may
   }))
   .orElse(clock);
 
-const afterMove = (clock: GameClock, before: Game): GameClock => runsAfter(before)
+const afterMove = (clock: GameClock, before: Game): GameClock => hasStarted(before)
   ? {...clock, left: timeLeft.added(clock.left, game.turn(before), clock.secondsAdded)}
   : clock;
 
 const hasRunOut = ({left}: GameClock, played: Game): boolean => isRunning(played) && left[game.turn(played)] === 0;
 
-export const gameClock = {from, isRunning, nextSecondMilliseconds, readAgain, afterMove, hasRunOut};
+export const gameClock = {from, hasStarted, isRunning, nextSecondMilliseconds, readAgain, afterMove, hasRunOut};
