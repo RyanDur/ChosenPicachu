@@ -15,15 +15,15 @@ export const RetiredAddressRedirect: FC = () => {
   const written = useDecodedSearchParams(allRetiredChoices.asWritten);
   const carried = useCarriedAddress().without(allRetiredChoices.names);
   const hydrated = useHydration();
-  const moved = tabOldLinks
+  const destination = movedAddress(tabOldLinks
     .reduce((first: Maybe<string>, oldLinks) =>
       first.or(() => oldLinks.movedFrom(pathname, decoded, hash, namesAsWritten).map(createPath)), nothing())
-    .map(place => carried.toward(place).address);
+    .map(place => carried.toward(place).address));
   const hasRetiredName = allRetiredChoices.names.some(name => not(maybe(written[name]).isNothing));
-  const settling = hydrated && moved.isNothing && hasRetiredName;
+  const settling = hydrated && destination.stays && hasRetiredName;
   const {correctedWithout} = decodedRetiredChoices;
   useEffect(() => {
     if (settling) correctedWithout(allRetiredChoices.names);
   }, [settling, correctedWithout]);
-  return hydrated && movedAddress(moved).whenMoved(address => <Navigate replace to={address}/>);
+  return hydrated && destination.whenLeaving(address => <Navigate replace to={address}/>);
 };

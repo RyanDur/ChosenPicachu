@@ -2,9 +2,11 @@ import {ReactElement} from 'react';
 import {Maybe} from '@ryandur/sand';
 
 export type MovedAddress = {
-  readonly whenMoved: (show: (address: string) => ReactElement) => ReactElement | null;
+  readonly stays: boolean;
+  readonly whenLeaving: (show: (address: string) => ReactElement) => ReactElement | null;
 };
 
 export const movedAddress = (address: Maybe<string>): MovedAddress => ({
-  whenMoved: show => address.map(show).orNull()
+  stays: address.isNothing,
+  whenLeaving: show => address.map(show).orNull()
 });
