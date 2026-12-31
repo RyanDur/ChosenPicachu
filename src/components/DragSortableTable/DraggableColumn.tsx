@@ -16,7 +16,6 @@ import {
   measures,
   PointerPosition,
   PixelSizes,
-  shares,
   Survey,
   survey,
   tableActions,
@@ -88,10 +87,7 @@ export const DraggableColumn: FC<ComponentProps<'th'> & {column: string}> = ({
     onKeyDown={movable ? arrows.column(column, () => order, () => measures.columnWidths(measured(), order),
       ({to, widths}) => walkedTo(to, widths)) : undefined}
     onAnimationEnd={() => dispatch(tableActions.settled({carry: {type: 'column', held: column}}))}
-    style={{
-      '--share': width.map(shares.width).orElse(undefined),
-      ...looks.placement(motion)
-    }}>
+    style={{...looks.share(width), ...looks.placement(motion)}}>
     <span className="ellipsis">{data.label}</span>
     {children}
   </th>;

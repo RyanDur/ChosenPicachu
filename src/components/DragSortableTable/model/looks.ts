@@ -1,5 +1,6 @@
 import {CSSProperties} from 'react';
 import {has, maybe, Maybe, not} from '@ryandur/sand';
+import {shares} from './shares';
 import {CellMotion} from './traces';
 import {Drift} from './travel';
 
@@ -29,6 +30,9 @@ const placement = ({carriedAt, settlingFrom, shoved}: CellMotion): CSSProperties
   };
 };
 
+const share = (width: Maybe<number>): CSSProperties =>
+  ({'--share': width.map(shares.width).orElse(undefined)});
+
 const headerNeeds = (movable: boolean, width: Maybe<number>): readonly (string | false)[] => [
   'ruled-heading',
   'focus-ringed',
@@ -49,6 +53,7 @@ const motionStates = ({carriedAt, settlingFrom, shoved}: CellMotion): readonly (
 export const looks = {
   motions,
   placement,
+  share,
   headerNeeds,
   motionStates
 };

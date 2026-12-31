@@ -2,7 +2,7 @@ import {ComponentProps, FC} from 'react';
 import {classes} from '@components';
 import {useTableRead, useMeasuringRef} from './sortableTable';
 import {selfMeasures} from './measurement';
-import {looks, shares, tableReads} from './model';
+import {looks, tableReads} from './model';
 import './ColumnHeader.css';
 
 export const Column: FC<ComponentProps<'th'> & {column: string}> = ({column, className, children, ...th}) => {
@@ -16,7 +16,7 @@ export const Column: FC<ComponentProps<'th'> & {column: string}> = ({column, cla
     scope="col"
     aria-label={data.label}
     aria-sort={sorted}
-    style={{'--share': width.map(shares.width).orElse(undefined)}}>
+    style={looks.share(width)}>
     <span className="ellipsis">{data.label}</span>
     {children}
   </th>;
