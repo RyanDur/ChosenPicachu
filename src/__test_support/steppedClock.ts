@@ -13,6 +13,7 @@ type ScheduledRun = {
 export type SteppedClock = {
   readonly clock: Clock;
   readonly passes: (milliseconds: number) => Promise<void>;
+  readonly passesBeforeAnyTimer: (milliseconds: number) => void;
   readonly waitStarts: (milliseconds: number) => Promise<void>;
 };
 
@@ -43,7 +44,7 @@ export const steppedClock = (): SteppedClock => {
       now = moment;
       return;
     }
-    now = next.dueAt;
+    now = Math.max(now, next.dueAt);
     schedule = schedule.flatMap(scheduled => scheduled === next ? nextOf(scheduled) : [scheduled]);
     await runAndDrawn(next.run);
     await passesTo(moment);
@@ -51,6 +52,10 @@ export const steppedClock = (): SteppedClock => {
   return {
     clock: {now: () => now, after: scheduling(false), every: scheduling(true)},
     passes: milliseconds => passesTo(now + milliseconds),
+    // a browser holds back the timers of a tab in the background, while the date goes on
+    passesBeforeAnyTimer: milliseconds => {
+      now += milliseconds;
+    },
     waitStarts: milliseconds => waitFor(() =>
       expect(schedule.map(({dueAt}) => dueAt - now)).toContain(milliseconds))
   };
