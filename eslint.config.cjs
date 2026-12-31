@@ -287,12 +287,8 @@ const longWithReason = [
   'src/pages/Demos/Accordions/rememberedFoldPart/RememberedFoldPart.tsx',
   // a tutorial part's prose and its listings
   'src/pages/Demos/Charts/chartDrawingPart/ChartDrawingPart.tsx',
-  // the pie's listing, with a note on each piece
-  'src/pages/Demos/Charts/chartDrawingPart/DrawnPie/DrawnPie.tsx',
   // the live charts' listing, with a note on each piece
-  'src/pages/Demos/Charts/tradeBucketsPart/LiveBuckets/BucketsListing.tsx',
-  // the lines of the reorder listing, in both timings
-  'src/pages/Demos/DragAndDrop/reorderTimingPart/ReorderTimingExhibit.tsx'
+  'src/pages/Demos/Charts/tradeBucketsPart/LiveBuckets/BucketsListing.tsx'
 ];
 
 const runnerStorage = ['localStorage', 'sessionStorage'].map(name => ({
