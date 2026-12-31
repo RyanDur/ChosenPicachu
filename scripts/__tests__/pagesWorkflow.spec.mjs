@@ -82,7 +82,7 @@ describe('what a pull request changes', () => {
   test('should run the tests and no journey for a lint', () =>
     expect(decidedFor(['scripts/lint/page.mjs'])).toEqual({site: 'true', browsed: 'false'}));
   test('should run the tests and no journey for the review', () =>
-    expect(decidedFor(['scripts/review/ask.mjs'])).toEqual({site: 'true', browsed: 'false'}));
+    expect(decidedFor(['scripts/review/report.mjs'])).toEqual({site: 'true', browsed: 'false'}));
   test('should run the tests and no journey for a git hook', () =>
     expect(decidedFor(['.githooks/pre-push'])).toEqual({site: 'true', browsed: 'false'}));
   test('should run the tests and no journey for a session’s hook', () =>
