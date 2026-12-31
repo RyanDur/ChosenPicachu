@@ -4,10 +4,8 @@
   --card-border: var(--hairline);
 
   .board-cards {
-    --per-row: 1;
-
     display: grid;
-    grid-template-columns: repeat(var(--per-row), minmax(0, 1fr));
+    grid-template-columns: repeat(var(--per-row, 1), minmax(0, 1fr));
     gap: var(--between-cards);
   }
 
@@ -23,7 +21,7 @@
     --beside-moves-below: "board title" max-content "board tags" max-content "board standing" max-content
       "board ." auto "moves moves" 1fr "ways ways" max-content / auto minmax(0, 1fr);
     /* WebKit sizes a grid's rows before a grid item's own container queries apply */
-    --board-side-in-card: calc((100cqw - (var(--per-row) - 1) * var(--between-cards)) / var(--per-row)
+    --board-side-in-card: calc((100cqw - (var(--per-row, 1) - 1) * var(--between-cards)) / var(--per-row, 1)
       - 2 * (var(--card-padding) + var(--card-border)));
 
     display: grid;
