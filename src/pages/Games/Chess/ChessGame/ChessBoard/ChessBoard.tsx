@@ -3,14 +3,14 @@ import {not} from '@ryandur/sand';
 import {classes} from '@components';
 import {Square, squares} from '@components/chess';
 import {gameChange, Offer} from '@components/chess/game';
-import {pieces, Side} from '@components/chess/pieces';
+import {pieces} from '@components/chess/pieces';
 import {useHasCaughtUp} from '../../game';
 import {useGameReading} from '../../game/gameReading';
 import {useOpenGame} from '../../game/openGame';
 import {useShownMove} from '../../game/shownMove';
 import {useGameFocus} from '../../game/gameFocus';
 import {arrowSteps} from './arrowSteps';
-import {gameKind} from '../../gameKind';
+import {BottomSide, gameKind} from '../../gameKind';
 import {pieceLook, squareLook} from '../../boardLook';
 import {pieceSlide} from './pieceSlide';
 import {promotionId} from '../promotionId';
@@ -22,7 +22,11 @@ const offerLook: Readonly<Record<Offer, string>> = {
   none: ''
 };
 
-const turnedLook: Readonly<Record<Side, string>> = {white: 'white-at-the-bottom', black: 'black-at-the-bottom'};
+const turnedLook: Readonly<Record<BottomSide, string>> = {
+  white: 'white-at-the-bottom',
+  black: 'black-at-the-bottom',
+  neither: ''
+};
 
 export const ChessBoard: FC = () => {
   const {kind, played, dispatch} = useOpenGame();
@@ -46,7 +50,7 @@ export const ChessBoard: FC = () => {
   };
   return <fieldset onKeyDown={keyPressed} onFocus={focusOnBoard.cameIn} aria-describedby="chess-board-keys"
     className={classes.of('chess-board wood-framed rounded-corners borderless',
-      gameKind.playersSide(kind).map(side => turnedLook[side]).orElse(undefined))}>
+      turnedLook[gameKind.bottomSide(kind)])}>
     <legend className="off-screen">The board</legend>
     <p className="off-screen" id="chess-board-keys">
       {mayMove
