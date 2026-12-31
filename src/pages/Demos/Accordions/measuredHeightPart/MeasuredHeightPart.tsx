@@ -82,7 +82,7 @@ export const MeasuredHeightPart: FC = () => {
         <p className="paragraph">On a press that moves the panel, the script first pins where the slide starts. It
           writes the panel’s current height. It puts on a second
           class, <code className="monospaced">unmoving</code>, which turns off the
-          height’s transition. It reads the panel’s height once and throws the number away; the read makes the
+          height’s transition. It measures the panel once and throws the answer away; measuring makes the
           browser apply the pinned start before it draws. Then it
           takes <code className="monospaced">unmoving</code> off and sets the end, and the
           style sheet slides between the two.</p>
