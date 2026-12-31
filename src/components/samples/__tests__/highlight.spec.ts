@@ -37,6 +37,13 @@ describe('the code voice', () => {
     expect(kinds('TS', 'a?.of(b);').of).toBe('call');
   });
 
+  it('reads the words in a fragment as no code, and the code after it as code', () => {
+    const inFragment = kinds('TS', 'go(<>of this</>, new Set());');
+
+    expect(inFragment.of).toBeUndefined();
+    expect(inFragment.new).toBe('keyword');
+  });
+
   it('reads an object key spelled like a keyword after a brace as no keyword', () => {
     expect(kinds('TS', "go({type: 'moved'});").type).toBeUndefined();
   });
