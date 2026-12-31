@@ -111,8 +111,10 @@ describe('the socket, written with TypeScript alone', () => {
   });
 
   test('should tell nothing when the page closes the connection before it opens', async () => {
+    const connected: Client[] = [];
     const hungUp: Client[] = [];
     server.use(coinbase.addEventListener('connection', ({client}) => {
+      connected.push(client);
       client.addEventListener('close', () => hungUp.push(client));
     }));
     const stopped = aStream();
@@ -121,8 +123,9 @@ describe('the socket, written with TypeScript alone', () => {
 
     const later = aStream();
     await vi.waitFor(() => expect(later.types()).toContain('feedOpened'));
+    const [latersClient] = connected.slice(-1);
     later.stop();
-    await vi.waitFor(() => expect(hungUp).toHaveLength(1));
+    await vi.waitFor(() => expect(hungUp).toContain(latersClient));
     expect(stopped.told).toEqual([]);
     expect(stopped.types()).toEqual([]);
   });
