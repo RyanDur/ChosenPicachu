@@ -6,6 +6,7 @@ import {pieces, Promoted} from '../pieces';
 import {material, Refusal} from '../rules';
 import {Square} from '../squares';
 import {Game, game, GameRecord} from './game';
+import {playedMoves} from './playedMoves';
 
 type PlaceMoved = {readonly type: 'placeMoved'; readonly to: Square};
 type Released = {readonly type: 'released'};
@@ -36,7 +37,7 @@ const ended = happened('ended');
 const resigned = (played: Game): Ended => ended({ending: {type: 'resigned', side: game.turn(played)}});
 const ranOutOfTime = (played: Game): Ended => {
   const side = game.turn(played);
-  const isDrawn = not(material.canGiveCheckmate(game.placement(played), pieces.otherSide(side)));
+  const isDrawn = not(material.canGiveCheckmate(playedMoves.placement(played.moves), pieces.otherSide(side)));
   return ended({ending: {type: 'ranOutOfTime', side, isDrawn}});
 };
 const drawAgreed = (): Ended => ended({ending: {type: 'drawn'}});

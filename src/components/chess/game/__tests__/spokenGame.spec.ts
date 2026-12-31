@@ -1,9 +1,9 @@
 import {placement} from '../../rules';
+import {placementOf} from '../__test_support/placementOf';
 import {pressedIn} from '../__test_support/pressedIn';
 import {game} from '../game';
 import {gameChange} from '../gameChange';
 import {gameReading} from '../gameReading';
-import {spokenGame} from '../spokenGame';
 
 describe('what is heard', () => {
   test('should be whose move it is before the first move', () => {
@@ -60,7 +60,7 @@ describe('a press that is turned away', () => {
   const turnedAway = pressedIn(game.start, 'e7');
 
   test('should give its reason', () => {
-    expect(spokenGame.reason(turnedAway)).toBe(reason);
+    expect(gameReading.of(turnedAway).refusalSaid()).toBe(reason);
   });
 
   test('should be heard as what was pressed and then its reason', () => {
@@ -81,19 +81,19 @@ describe('a press that is turned away', () => {
   });
 
   test('should leave the board as it was', () => {
-    expect(game.placement(turnedAway)).toEqual(placement.starting);
+    expect(placementOf(turnedAway)).toEqual(placement.starting);
   });
 
   test('should keep its reason while the reader moves about', () => {
-    expect(spokenGame.reason(gameChange.reduce(turnedAway, gameChange.placeMoved({to: 'e6'})))).toBe(reason);
+    expect(gameReading.of(gameChange.reduce(turnedAway, gameChange.placeMoved({to: 'e6'}))).refusalSaid()).toBe(reason);
   });
 
   test('should keep its reason when an empty square is pressed with nothing picked', () => {
-    expect(spokenGame.reason(pressedIn(turnedAway, 'e4'))).toBe(reason);
+    expect(gameReading.of(pressedIn(turnedAway, 'e4')).refusalSaid()).toBe(reason);
   });
 
   test('should have no reason left once a piece is picked up', () => {
-    expect(spokenGame.reason(pressedIn(turnedAway, 'e2'))).toBe('');
+    expect(gameReading.of(pressedIn(turnedAway, 'e2')).refusalSaid()).toBe('');
   });
 
   test('should give way to the piece picked up next', () => {
@@ -105,11 +105,11 @@ describe('a press that is turned away', () => {
   });
 
   test('should have no reason left once the player lets go', () => {
-    expect(spokenGame.reason(gameChange.reduce(turnedAway, gameChange.released()))).toBe('');
+    expect(gameReading.of(gameChange.reduce(turnedAway, gameChange.released())).refusalSaid()).toBe('');
   });
 
   test('should have no reason left once the game ends', () => {
-    expect(spokenGame.reason(gameChange.reduce(turnedAway, gameChange.drawAgreed()))).toBe('');
+    expect(gameReading.of(gameChange.reduce(turnedAway, gameChange.drawAgreed())).refusalSaid()).toBe('');
   });
 
   test('should give way to the next move', () => {

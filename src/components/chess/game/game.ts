@@ -1,10 +1,11 @@
-import {maybe, Maybe, not, nothing} from '@ryandur/sand';
+import {maybe, Maybe, nothing} from '@ryandur/sand';
 import {Ending, ToldEnding} from '../endings';
 import {Position} from '../fen';
 import {Move} from '../move';
-import {Placement, Side} from '../pieces';
-import {arbiter, placement, positions, Refusal, Standing} from '../rules';
+import {Side} from '../pieces';
+import {arbiter, Refusal} from '../rules';
 import {Square} from '../squares';
+import {playedMoves} from './playedMoves';
 
 type Happening =
   | {readonly type: 'started'}
@@ -38,13 +39,9 @@ type JudgedRecord = GameRecord & Pick<Game, 'judge'>;
 const start: Game = {place: 'e2', moves: [], lastHappening: {type: 'started'}};
 
 const comeBackTo = ({moves, ending, judge}: JudgedRecord): Game => {
-  const place = maybe(moves[moves.length - 1]).map(({to}) => to).orElse(start.place);
+  const place = playedMoves.last(moves).map(({to}) => to).orElse(start.place);
   return {...start, place, moves, ending, judge};
 };
-
-const placementAfter = (moves: readonly Move[]): Placement => moves.reduce(placement.moved, placement.starting);
-
-const placementOf = (played: Game): Placement => placementAfter(played.moves);
 
 const isSameMove = (one: Move, other: Move): boolean =>
   one.from === other.from && one.to === other.to && one.becomes === other.becomes;
@@ -52,31 +49,19 @@ const isSameMove = (one: Move, other: Move): boolean =>
 const areSameMoves = (some: readonly Move[], others: readonly Move[]): boolean =>
   some.length === others.length && some.every((move, at) => isSameMove(move, others[at]));
 
-const turn = (played: Game): Side => played.moves.length % 2 === 0 ? 'white' : 'black';
-
-const standing = (played: Game): Standing =>
-  ({placed: placementOf(played), moves: played.moves, turn: turn(played)});
+const turn = (played: Game): Side => playedMoves.turn(played.moves);
 
 const endingOf = (played: Game): Maybe<Ending> =>
   maybe<Ending>(played.ending)
-    .or(() => played.judge === 'server' ? nothing() : arbiter.endingOf(standing(played)));
+    .or(() => played.judge === 'server' ? nothing() : arbiter.endingOf(playedMoves.standing(played.moves)));
 
 const hasEnded = (played: Game): boolean => endingOf(played).map(() => true).orElse(false);
 
-const canClaimDraw = (played: Game): boolean => not(hasEnded(played)) && positions.timesSeen(played.moves) >= 3;
-
-const hasMove = (played: Game): boolean => arbiter.hasMove(standing(played));
+const hasMove = (played: Game): boolean => arbiter.hasMove(playedMoves.standing(played.moves));
 
 const still = (played: Game): StillBoard => ({
-  position: {placed: placementOf(played), turn: turn(played), movesPlayed: played.moves.length},
+  position: {placed: playedMoves.placement(played.moves), turn: turn(played), movesPlayed: played.moves.length},
   ended: endingOf(played)
 });
 
-const lastMove = (played: Game): Maybe<Move> => maybe(played.moves[played.moves.length - 1]);
-
-const placementBeforeLastMove = (played: Game): Placement => placementAfter(played.moves.slice(0, -1));
-
-export const game = {
-  start, comeBackTo, areSameMoves, placement: placementOf, lastMove, placementBeforeLastMove,
-  standing, turn, ending: endingOf, hasEnded, hasMove, canClaimDraw, still
-};
+export const game = {start, comeBackTo, areSameMoves, turn, hasEnded, hasMove, still};
