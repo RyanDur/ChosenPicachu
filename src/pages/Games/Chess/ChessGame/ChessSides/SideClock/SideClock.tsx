@@ -1,8 +1,8 @@
 import {FC} from 'react';
 import {classes} from '@components';
 import {Side} from '@components/chess/pieces';
-import {useOpenGame} from '../../game/openGame';
-import {gameWords} from '../../gameWords';
+import {useOpenGame} from '../../../game/openGame';
+import {gameWords} from '../../../gameWords';
 import {Standing, useSideClock} from './useSideClock';
 
 const clockLook: Readonly<Record<Standing, string>> = {
