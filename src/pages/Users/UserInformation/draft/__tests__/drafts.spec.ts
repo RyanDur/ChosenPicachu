@@ -24,7 +24,7 @@ describe('a draft and the adds it sends', () => {
   test('a reset draft has sent nothing', () => {
     const sent = drafts.reduce(typing, draftActions.addSent({confirmedAdds: 3}));
 
-    const fresh = drafts.reduce(sent, draftActions.draftRestarted({user: aUser()}));
+    const fresh = drafts.reduce(sent, draftActions.restarted({user: aUser()}));
 
     expect(drafts.sentAddConfirmed(fresh, 4)).toBe(false);
   });

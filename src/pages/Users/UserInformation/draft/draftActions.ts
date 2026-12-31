@@ -14,7 +14,7 @@ export type DraftAction =
   | {readonly type: 'avatarDrawn'; readonly avatar: string}
   | {readonly type: 'sameAsHomeChosen'; readonly sameAsHome: boolean}
   | {readonly type: 'addSent'; readonly confirmedAdds: number}
-  | {readonly type: 'draftRestarted'; readonly user: NewUser | User};
+  | {readonly type: 'restarted'; readonly user: NewUser | User};
 
 const action = actions.creatorsOf<DraftAction>();
 
@@ -28,5 +28,5 @@ export const draftActions = {
   avatarDrawn: action('avatarDrawn'),
   sameAsHomeChosen: action('sameAsHomeChosen'),
   addSent: action('addSent'),
-  draftRestarted: action('draftRestarted')
+  restarted: action('restarted')
 };
