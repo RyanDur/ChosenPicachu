@@ -1,6 +1,5 @@
 import {FC, PropsWithChildren} from 'react';
 import {useHref, useLocation, useNavigate} from 'react-router';
-import {maybe} from '@ryandur/sand';
 import {bannerChange, useBannerDispatch} from '@banners';
 import {useEnvironment} from '@environment';
 import {Paths} from '@navigation';
@@ -27,7 +26,7 @@ export const LivePlayer: FC<PropsWithChildren> = ({children}) => {
     returnTo,
     from: `${pathname}${search}${hash}`,
     search,
-    goesBackTo: from => void navigate(maybe(from).orElse(Paths.games), {replace: true}),
+    goesBackTo: (from = Paths.games) => void navigate(from, {replace: true}),
     onTripFailed: failed => failedTrip.tells(failed, say),
     onSignInEnded: () => say('Your Lichess sign-in has ended. Sign in again.')
   }}>{children}</PlayerProvider>;
