@@ -1,6 +1,7 @@
 import {FC, ReactElement, useId} from 'react';
 import {Choice, PillGlider} from '@components/PillGlider';
 import {ColorChoice} from '@components/lichess';
+import {Side} from '@components/chess/pieces';
 import {CarriedLink} from '@navigation/carriedLink';
 import {BoardDiagram} from '../../BoardDiagram';
 import {useChallenge} from '../../friendChallenge';
@@ -11,7 +12,8 @@ import {FriendField} from './FriendField';
 import {useListedFriends} from '../../friends/knownFriends';
 import {NewGameNote} from './NewGameNote';
 import {useNewGameClock} from '../newGameClock';
-import {matchOpponent, useOpponentChoice, useNewGameFriend} from '../newGameFriend';
+import {matchOpponent, OpponentChoice, useOpponentChoice, useNewGameFriend} from '../newGameFriend';
+import {BottomSide} from '../../gameKind';
 import {ComputerGameButton} from './ComputerGameButton';
 import {useSpeedWarning} from './useSpeedWarning';
 import './NewGame.css';
@@ -23,6 +25,8 @@ const levels = (['1', '2', '3', '4', '5', '6', '7', '8'] as const).map(level => 
 const colors: readonly Choice<ColorChoice>[] = [
   {words: 'white', value: 'white'}, {words: 'either', value: 'either'}, {words: 'black', value: 'black'}
 ];
+
+const sideShown: Readonly<Record<ColorChoice, Side>> = {white: 'white', either: 'white', black: 'black'};
 
 export const NewGame: FC = () => {
   const {players, level, color, forPlayers, atLevel, playing} = useNewGame();
@@ -44,10 +48,14 @@ export const NewGame: FC = () => {
     choosesAnotherGame();
   };
 
-  const colorShown = color === 'black' ? 'black' : 'white';
+  const bottomSides: Readonly<Record<OpponentChoice, BottomSide>> = {
+    computer: sideShown[color],
+    friend: sideShown[color],
+    someoneHere: 'neither'
+  };
 
   return <section className="new-game card club-outlined club-choices rounded-corners" aria-label="New game">
-    <BoardDiagram bottomSide={against === 'someoneHere' ? 'neither' : colorShown}/>
+    <BoardDiagram bottomSide={bottomSides[against]}/>
     <fieldset className="new-game-choice new-game-players">
       <legend className="new-game-caption caption">Players</legend>
       <PillGlider name="players"
