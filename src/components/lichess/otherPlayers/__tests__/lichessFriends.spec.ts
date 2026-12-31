@@ -2,7 +2,9 @@ import {http, HttpResponse} from 'msw';
 import {server} from '@__test_support/server';
 import {lichessStreams} from '../../__test_support/lichessStreams';
 import {silentLichess} from '../../__test_support/silentLichess';
+import {lichessFollows} from '../lichessFollows';
 import {FriendList, lichessFriends} from '../lichessFriends';
+import {lichessPresences} from '../lichessPresences';
 import {steppedLichess, SteppedRequest} from '../../__test_support/steppedLichess';
 
 const lichess = 'https://lichess.test';
@@ -137,7 +139,7 @@ describe('which players are around', () => {
   const around = async (
     names: readonly string[], request?: SteppedRequest
   ): Promise<readonly (readonly [string, string])[] | string> =>
-    (await lichessFriends.see({...asked(undefined, request), names}).value).either(seen => [...seen], why => why);
+    (await lichessPresences.see({...asked(undefined, request), names}).value).either(seen => [...seen], why => why);
 
   test('should be matched to the names asked about, whatever their capitals or order', async () => {
     server.use(http.get(status, ({request}) =>
@@ -184,7 +186,7 @@ describe('which players are around', () => {
     const silence = silentLichess.at(status);
     const leaving = new AbortController();
 
-    lichessFriends.see({...asked(leaving, silence.request), names: ['ana']});
+    lichessPresences.see({...asked(leaving, silence.request), names: ['ana']});
     const moves = await silence.asksToMove();
 
     leaving.abort();
@@ -240,7 +242,7 @@ describe('following a player on Lichess', () => {
   const theirPage = `${lichess}/api/user/iris_moreau`;
 
   const follow = async (request = steppedLichess().request): Promise<string> =>
-    (await lichessFriends.follow({...request, token: 'lio_madeUp', name: 'iris_moreau'}).value)
+    (await lichessFollows.send({...request, token: 'lio_madeUp', name: 'iris_moreau'}).value)
       .either(() => 'followed', why => why);
 
   const isRefused = (status: number): void =>

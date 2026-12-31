@@ -2,10 +2,10 @@ import {Maybe, Result} from '@ryandur/sand';
 import type {PlayerAccess} from '../playerAccess';
 import type {LichessRequest} from '../playerRequest';
 import type {ReadFailure} from '../readFailure';
-import {
-  FollowFailure, FriendList, FriendListFailure, FriendPresences, lichessFriends, PresenceFailure
-} from './lichessFriends';
+import {FollowFailure, lichessFollows} from './lichessFollows';
+import {FriendList, FriendListFailure, lichessFriends} from './lichessFriends';
 import {lichessPlayers, RatedPlayers, SearchFailure} from './lichessPlayers';
+import {FriendPresences, lichessPresences, PresenceFailure} from './lichessPresences';
 
 export type OtherPlayerActs = {
   readonly listsFriends: (leaving: AbortSignal) => Result.Async<FriendList, FriendListFailure | 'signedOut'>;
@@ -29,9 +29,9 @@ export const otherPlayerActs = ({access, ...request}: OtherPlayerNeeds): OtherPl
     lichessFriends.list({leaving, ...request, token})),
   lastPlayedWith: (friend, leaving) => access.reads<Maybe<number>, ReadFailure>(({token, name}) =>
     lichessFriends.lastPlayedWith({friend, leaving, ...request, token, name})),
-  seesFriends: (names, leaving) => lichessFriends.see({names, leaving, ...request}),
+  seesFriends: (names, leaving) => lichessPresences.see({names, leaving, ...request}),
   findsPlayers: (term, leaving) => lichessPlayers.find({term, leaving, ...request}),
   ratesPlayers: (names, leaving) => lichessPlayers.rate({names, leaving, ...request}),
   followsPlayer: name => access.sends<void, FollowFailure>(({token}) =>
-    lichessFriends.follow({name, ...request, token}))
+    lichessFollows.send({name, ...request, token}))
 });
