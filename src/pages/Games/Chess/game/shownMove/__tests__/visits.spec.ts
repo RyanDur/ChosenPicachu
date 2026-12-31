@@ -1,4 +1,4 @@
-import {Game} from '@components/chess/game';
+import {Game, gameReading} from '@components/chess/game';
 import {Visit, visits} from '../visits';
 
 const played: Game = {
@@ -7,9 +7,17 @@ const played: Game = {
 
 const {moves, lastHappening} = played;
 
-const visitAtFirstMove = visits.reduce({key: 'first'}, visits.wentTo({upTo: 1, saidBySlider: false, moves, during: lastHappening}));
+const steppedTo = (visit: Visit, upTo: number): Visit =>
+  visits.reduce(visit, visits.wentTo({upTo, saidBySlider: false, moves, during: lastHappening}));
+
+const visitAtFirstMove = steppedTo({key: 'first'}, 1);
+
+const steppedForward = steppedTo(steppedTo({key: 'first'}, 0), 1);
 
 const shownIn = (visit: Visit): number => visits.moveShown(visit, moves);
+
+const slidFrom = (visit: Visit): string | null =>
+  gameReading.of(played, visit.replayPoint).on('e4').cameFrom().orNull();
 
 describe('a visit to a finished game', () => {
   test('should keep the move shown when only the address is new', () => {
@@ -28,5 +36,13 @@ describe('a visit to a finished game', () => {
     const playing = visits.reduce(visitAtFirstMove, visits.started({moves, during: lastHappening}));
 
     expect(visits.nextMoveMilliseconds(playing, [...moves]).orNull()).toBeNull();
+  });
+
+  test('should slide the piece from where it stood when the player steps forward', () => {
+    expect(slidFrom(steppedForward)).toBe('e2');
+  });
+
+  test('should not slide a piece again once it has slid', () => {
+    expect(slidFrom(visits.reduce(steppedForward, visits.slid()))).toBeNull();
   });
 });
