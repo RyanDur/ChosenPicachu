@@ -21,6 +21,26 @@ describe('the prose rule\'s patterns', () => {
       expect(prose.patterns.breakThenWord.test(' that matches')).toBe(false);
     });
 
+    it('should find a word behind an opening bracket', () => {
+      expect(prose.patterns.breakThenWord.test('\n    (that')).toBe(true);
+    });
+
+    it('should find a word behind an opening square bracket', () => {
+      expect(prose.patterns.breakThenWord.test('\n    [that')).toBe(true);
+    });
+
+    it('should find a word behind an opening curly quotation mark', () => {
+      expect(prose.patterns.breakThenWord.test('\n    “that')).toBe(true);
+    });
+
+    it('should find a word behind an opening single curly quotation mark', () => {
+      expect(prose.patterns.breakThenWord.test('\n    ‘that')).toBe(true);
+    });
+
+    it('should refuse a straight apostrophe, which belongs to the element before the break', () => {
+      expect(prose.patterns.breakThenWord.test('\n    \'s own')).toBe(false);
+    });
+
     it('should refuse punctuation on the line after a break', () => {
       expect(prose.patterns.breakThenWord.test('\n    , then')).toBe(false);
     });
@@ -35,8 +55,88 @@ describe('the prose rule\'s patterns', () => {
       expect(prose.patterns.wordThenBreak.test('  read the ')).toBe(false);
     });
 
-    it('should refuse punctuation before a break', () => {
+    it('should find a full stop that ends a word', () => {
+      expect(prose.patterns.wordThenBreak.test('  the record.\n  ')).toBe(true);
+    });
+
+    it('should find a comma that ends a word', () => {
+      expect(prose.patterns.wordThenBreak.test('  the record,\n  ')).toBe(true);
+    });
+
+    it('should find a colon that ends a word', () => {
+      expect(prose.patterns.wordThenBreak.test('  the record:\n  ')).toBe(true);
+    });
+
+    it('should find a semicolon that ends a word', () => {
+      expect(prose.patterns.wordThenBreak.test('  the record;\n  ')).toBe(true);
+    });
+
+    it('should find a question mark that ends a word', () => {
+      expect(prose.patterns.wordThenBreak.test('  the record?\n  ')).toBe(true);
+    });
+
+    it('should find an exclamation mark that ends a word', () => {
+      expect(prose.patterns.wordThenBreak.test('  the record!\n  ')).toBe(true);
+    });
+
+    it('should find an ellipsis that ends a word', () => {
+      expect(prose.patterns.wordThenBreak.test('  the record…\n  ')).toBe(true);
+    });
+
+    it('should find a percent sign that ends a word', () => {
+      expect(prose.patterns.wordThenBreak.test('  the record%\n  ')).toBe(true);
+    });
+
+    it('should find a closing bracket that ends a word', () => {
+      expect(prose.patterns.wordThenBreak.test('  the record)\n  ')).toBe(true);
+    });
+
+    it('should find a closing square bracket that ends a word', () => {
+      expect(prose.patterns.wordThenBreak.test('  the record]\n  ')).toBe(true);
+    });
+
+    it('should find a closing curly quotation mark that ends a word', () => {
+      expect(prose.patterns.wordThenBreak.test('  the record”\n  ')).toBe(true);
+    });
+
+    it('should find a closing single curly quotation mark that ends a word', () => {
+      expect(prose.patterns.wordThenBreak.test('  the record’\n  ')).toBe(true);
+    });
+
+    it('should find a mark that stands alone before a break, as one after an element does', () => {
+      expect(prose.patterns.wordThenBreak.test(',\n  ')).toBe(true);
+    });
+
+    it('should find a straight quotation mark that closes a sentence', () => {
+      expect(prose.patterns.wordThenBreak.test('  "read it."\n  ')).toBe(true);
+    });
+
+    it('should find a single straight quotation mark that closes a sentence', () => {
+      expect(prose.patterns.wordThenBreak.test('  \'read it.\'\n  ')).toBe(true);
+    });
+
+    it('should refuse an opening bracket', () => {
+      expect(prose.patterns.wordThenBreak.test('  read (\n  ')).toBe(false);
+    });
+
+    it('should refuse an opening square bracket', () => {
+      expect(prose.patterns.wordThenBreak.test('  read [\n  ')).toBe(false);
+    });
+
+    it('should refuse an opening curly quotation mark', () => {
       expect(prose.patterns.wordThenBreak.test('  read “\n  ')).toBe(false);
+    });
+
+    it('should refuse an opening single curly quotation mark', () => {
+      expect(prose.patterns.wordThenBreak.test('  read ‘\n  ')).toBe(false);
+    });
+
+    it('should refuse an opening straight quotation mark', () => {
+      expect(prose.patterns.wordThenBreak.test('  read "\n  ')).toBe(false);
+    });
+
+    it('should refuse an opening single straight quotation mark', () => {
+      expect(prose.patterns.wordThenBreak.test('  read \'\n  ')).toBe(false);
     });
   });
 
