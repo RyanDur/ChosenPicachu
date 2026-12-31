@@ -1,5 +1,5 @@
 export {board} from './board';
-export type {Board} from './board';
+export type {Board, OccupiedSquare} from './board';
 export type {Kind} from './kinds';
 export {pawn} from './pawn';
 export type {Promoted} from './pawn';

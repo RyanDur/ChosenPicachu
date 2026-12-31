@@ -4,6 +4,8 @@ import {Piece, Side} from './piece';
 
 export type Board = ReadonlyMap<Square, Piece>;
 
+export type OccupiedSquare = readonly [Square, Piece];
+
 type PlacedPiece = Piece & {readonly square: Square};
 
 const pieceOn = (placed: Board, square: Square): Maybe<Piece> => maybe(placed.get(square));

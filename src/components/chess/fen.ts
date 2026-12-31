@@ -1,12 +1,10 @@
 import {maybe, Maybe} from '@ryandur/sand';
-import {Piece, pieces, Board, Side} from './pieces';
-import {Rank, Square, squares} from './squares';
+import {Piece, pieces, Board, OccupiedSquare, Side} from './pieces';
+import {Rank, squares} from './squares';
 
 export type Position = {readonly placed: Board; readonly turn: Side; readonly movesPlayed: number};
 
 type Row = {readonly rank: Rank; readonly written: string};
-
-type BoardEntry = readonly [Square, Piece];
 
 const ranksAsWritten = [8, 7, 6, 5, 4, 3, 2, 1] as const;
 
@@ -22,10 +20,10 @@ const pieceWritten = (letter: string): Maybe<Piece> => {
 const squareBySquare = (written: string): string =>
   written.replace(/[1-8]/g, count => emptySquare.repeat(Number(count)));
 
-const piecesOn = ({rank, written}: Row): readonly BoardEntry[] => {
+const piecesOn = ({rank, written}: Row): readonly OccupiedSquare[] => {
   const along = squareBySquare(written);
   return squares.onRank(rank).flatMap((square, at) =>
-    pieceWritten(along[at]).map((piece): readonly BoardEntry[] => [[square, piece]]).orElse([]));
+    pieceWritten(along[at]).map((piece): readonly OccupiedSquare[] => [[square, piece]]).orElse([]));
 };
 
 const rowsIn = (written: string): Maybe<readonly Row[]> => {

@@ -1,13 +1,13 @@
 import {arbiter} from '../arbiter';
 import {endings} from '../../endings';
-import {Piece, Board} from '../../pieces';
+import {Piece, Board, OccupiedSquare} from '../../pieces';
 import {Square} from '../../squares';
 
-const kings: readonly (readonly [Square, Piece])[] = [
+const kings: readonly OccupiedSquare[] = [
   ['e1', {side: 'white', kind: 'king'}], ['e8', {side: 'black', kind: 'king'}]
 ];
 
-const endingWith = (...others: readonly (readonly [Square, Piece])[]): string => {
+const endingWith = (...others: readonly OccupiedSquare[]): string => {
   const placed: Board = new Map([...kings, ...others]);
   return arbiter.endingOf({placed, moves: [], turn: 'white'}).map(endings.said).orElse('The game goes on');
 };

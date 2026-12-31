@@ -1,7 +1,7 @@
 import {Result} from '@ryandur/sand';
 import {arbiter, Refusal} from '../arbiter';
 import {GameStanding, Standing} from '../standing';
-import {Piece, Board} from '../../pieces';
+import {Piece, Board, OccupiedSquare} from '../../pieces';
 import {Move} from '../../move';
 import {placement} from '../placement';
 import {Square, squares} from '../../squares';
@@ -357,7 +357,7 @@ describe('a pawn’s move', () => {
 });
 
 describe('taking in passing', () => {
-  const whiteOnE5: readonly (readonly [Square, Piece])[] = [
+  const whiteOnE5: readonly OccupiedSquare[] = [
     ['e1', {side: 'white', kind: 'king'}],
     ['e5', {side: 'white', kind: 'pawn'}],
     ['h8', {side: 'black', kind: 'king'}]
