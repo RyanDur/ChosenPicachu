@@ -33,12 +33,16 @@ const signInOn = (shelf: () => Shelf): Maybe<SignIn> => attempt(() => shelf().ge
 
 const textOf = ({isChildAccount: isAChilds, ...signIn}: SignIn): string => JSON.stringify({...signIn, isAChilds});
 
-const tokensIn = (browser: Shelves): readonly string[] =>
+const signInsIn = (browser: Shelves): readonly SignIn[] =>
   [signInOn(() => browser.sessionStorage), signInOn(() => browser.localStorage)]
-    .flatMap(found => found.map(({token}) => [token]).orElse([]));
+    .flatMap(found => found.map(signIn => [signIn]).orElse([]));
+
+const tokensIn = (browser: Shelves): readonly string[] => signInsIn(browser).map(({token}) => token);
+
+const hasRunOut = ({ends}: Pick<SignIn, 'ends'>, now: number): boolean => ends <= now;
 
 const readFrom = (browser: Shelves, now: number): Maybe<KeptSignIn> => {
-  const stillGood = (signIn: SignIn): Maybe<SignIn> => maybe(signIn.ends > now ? signIn : undefined);
+  const stillGood = (signIn: SignIn): Maybe<SignIn> => maybe(hasRunOut(signIn, now) ? undefined : signIn);
   return signInOn(() => browser.sessionStorage).mBind(stillGood)
     .map((signIn): KeptSignIn => ({...signIn, kept: false}))
     .or(() => signInOn(() => browser.localStorage).mBind(stillGood)
@@ -57,6 +61,9 @@ const forgetTokenIn = (browser: Shelves, token: string): void => {
   forgetOn(() => browser.sessionStorage);
   forgetOn(() => browser.localStorage);
 };
+
+const forgetRunOutIn = (browser: Shelves, now: number): void =>
+  signInsIn(browser).filter(signIn => hasRunOut(signIn, now)).forEach(({token}) => forgetTokenIn(browser, token));
 
 const learnIn = (browser: Shelves, {token, isChildAccount}: Pick<SignIn, 'token' | 'isChildAccount'>): void => {
   const learnOn = (shelf: () => Shelf): void => {
@@ -84,4 +91,7 @@ const writeTo = (browser: Shelves, signIn: SignIn, keep: boolean): Result<void, 
   attempt(() => otherIn(browser, keep).removeItem(storageKey));
 });
 
-export const keptSignIn = {storageKey, readFrom, tokensIn, hasRoomIn, writeTo, learnIn, forgetIn, forgetTokenIn};
+export const keptSignIn = {
+  storageKey, readFrom, signInsIn, tokensIn, hasRunOut, hasRoomIn, writeTo, learnIn, forgetIn, forgetTokenIn,
+  forgetRunOutIn
+};

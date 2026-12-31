@@ -47,6 +47,8 @@ export const PlayerProvider: FC<PlayerProviderProps> = ({needs, children}) => {
 
   useEffect(() => comeBack(), [search]);
 
+  useEffect(() => session.readsAgain(), [session]);
+
   const lichessPlayer = useMemo((): LichessPlayer => ({
     ...session.acts,
     signedInAs: () => unions.someCaseOf(session.now(), {signedIn: ({who}): string => who.name}),

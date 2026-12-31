@@ -12,7 +12,7 @@ type LichessAddresses = {readonly lichess: string; readonly returnTo: string};
 export type PlayerActs = GameActs & FollowedGameActs & ChallengeActs & OtherPlayerActs;
 
 export type PlayerSession = SignInReturn & Pick<
-  HeldSignIn, 'subscribe' | 'onSignedOut' | 'onSignInEnded' | 'now' | 'signsOut' | 'signsOutToLeave'
+  HeldSignIn, 'subscribe' | 'onSignedOut' | 'onSignInEnded' | 'readsAgain' | 'now' | 'signsOut' | 'signsOutToLeave'
 > & {readonly acts: PlayerActs};
 
 export const playerSession = (
@@ -27,6 +27,7 @@ export const playerSession = (
     subscribe: held.subscribe,
     onSignedOut: held.onSignedOut,
     onSignInEnded: held.onSignInEnded,
+    readsAgain: held.readsAgain,
     now: held.now,
     ...signInReturn({held, browser, lichess, returnTo}),
     signsOut: held.signsOut,

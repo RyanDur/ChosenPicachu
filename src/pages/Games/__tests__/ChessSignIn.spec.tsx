@@ -469,6 +469,65 @@ describe('signing in with Lichess', () => {
   });
 });
 
+describe('a sign-in that ran out since the last visit', () => {
+  const ended = 'Your Lichess sign-in has ended. Sign in again.';
+
+  test('should be said when the page opens, and the player can sign in again', async () => {
+    const browser = signIn.siteBrowser();
+    await signIn.ranOutSinceLastVisit({browser});
+
+    signIn.gamesAt(Paths.games, signIn.asItIs, browser);
+
+    expect(await signIn.says(ended)).toBeVisible();
+    expect(await signIn.opener()).toBeVisible();
+  });
+
+  test('should not be said again on the next visit', async () => {
+    const browser = signIn.siteBrowser();
+    await signIn.ranOutSinceLastVisit({browser});
+    const visit = signIn.gamesAt(Paths.games, signIn.asItIs, browser);
+    await signIn.says(ended);
+    visit.closes();
+
+    visit.visitsInNewTab(Paths.games);
+
+    await signIn.opener();
+    expect(signIn.saysIfAny(ended)).toBeNull();
+  });
+
+  test('should not be said to a player back from signing in again', async () => {
+    signIn.answers();
+    const trip = await signIn.leaves(Paths.games, true);
+    await signIn.ranOutSinceLastVisit(trip);
+
+    signIn.comesBack(trip, {code: 'given'});
+
+    expect(await signIn.player('Ryan_D')).toBeVisible();
+    expect(signIn.saysIfAny(ended)).toBeNull();
+  });
+
+  test('should be said beside the player’s no, when they declined to sign in again', async () => {
+    const trip = await signIn.leaves(Paths.games, true);
+    await signIn.ranOutSinceLastVisit(trip);
+
+    signIn.comesBack(trip, {error: 'access_denied'});
+
+    expect(await signIn.says(ended)).toBeVisible();
+    expect(await signIn.says('You said no on Lichess, so you are still signed out.')).toBeVisible();
+  });
+
+  test('should be said beside the reason, when Lichess could not sign the player in again', async () => {
+    const trip = await signIn.leaves(Paths.games, true);
+    signIn.answersWith(429);
+    await signIn.ranOutSinceLastVisit(trip);
+
+    signIn.comesBack(trip, {code: 'given'});
+
+    expect(await signIn.says('Lichess is busy, so you are still signed out. Try again in a minute.')).toBeVisible();
+    expect(await signIn.says(ended)).toBeVisible();
+  });
+});
+
 describe('leaving the Games page', () => {
   test('should listen only while the player is there', async () => {
     const {page} = signIn.gamesAt(Paths.home);
