@@ -1,5 +1,4 @@
 import {AriaAttributes, FC} from 'react';
-import {maybe} from '@ryandur/sand';
 import {classes} from '@components';
 import {squares} from '@components/chess';
 import {pieces} from '@components/chess/pieces';
@@ -20,11 +19,12 @@ const turnedLook: Readonly<Record<BottomSide, string>> = {
 const boardSaid = (movesPlayed: number): string =>
   movesPlayed === 0 ? 'A board set up for a new game' : `The board after ${moveCount.said(movesPlayed)}`;
 
-export const BoardDiagram: FC<BoardDiagramProps> = ({bottomSide, 'aria-label': named}) => {
+export const BoardDiagram: FC<BoardDiagramProps> = ({bottomSide, ...given}) => {
   const {movesPlayed, on} = useStillGame();
+  const {'aria-label': name = boardSaid(movesPlayed)} = given;
   return <span role="img"
     className={classes.of('board-diagram wood-edged', turnedLook[bottomSide])}
-    aria-label={maybe(named).orElse(boardSaid(movesPlayed))}>
+    aria-label={name}>
     {squares.inOrder.map(square =>
       <span key={square} className={classes.of('diagrammed-square', squareLook.on(square))}>
         {on(square).whenOccupied(({side, kind}) =>
