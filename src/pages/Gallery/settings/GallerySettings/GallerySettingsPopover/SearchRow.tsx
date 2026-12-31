@@ -1,5 +1,4 @@
 import {FC, useId} from 'react';
-import {maybe} from '@ryandur/sand';
 import {useGallery} from '@pages/Gallery/wall';
 import {useSuggestions} from '@pages/Gallery/settings/Search';
 import {openingChoices} from '@pages/Gallery/openingChoices';
@@ -10,10 +9,9 @@ import {useFieldDeparture} from './useFieldDeparture';
 import {useGalleryAddress} from './useGalleryAddress';
 
 export const SearchRow: FC = () => {
-  const {'gallery-tab': museum, 'gallery-search': search} = useGallery();
+  const {'gallery-tab': museum, searchBoxText} = useGallery();
   const whenLeft = useFieldDeparture();
   const address = useGalleryAddress();
-  const searched = maybe(search).orElse('');
   const isOnGallery = useGalleryPresence();
   const {suggestions, typed: suggestFor} = useSuggestions(museum);
   const fieldId = useId();
@@ -26,19 +24,19 @@ export const SearchRow: FC = () => {
   };
 
   const searchedFor = (input: HTMLInputElement) => {
-    if (input.value === searched && isOnGallery) return;
+    if (input.value === searchBoxText && isOnGallery) return;
     sent(input);
   };
 
   const leave = (input: HTMLInputElement) => {
-    if (input.value === '') input.value = searched;
-    else if (input.value !== searched) sent(input);
+    if (input.value === '') input.value = searchBoxText;
+    else if (input.value !== searchBoxText) sent(input);
   };
 
   return <>
     <label className="settings-label field bold" htmlFor={fieldId}>Search</label>
     <input type="search" id={fieldId} list={options} autoComplete="off" enterKeyHint="search"
-      className="settings-field bare card borderless" defaultValue={searched}
+      className="settings-field bare card borderless" defaultValue={searchBoxText}
       onInput={event => suggestFor(event.currentTarget.value)}
       onKeyDown={enterKey.sends(searchedFor)} onBlur={whenLeft(leave)}/>
     <datalist id={options}>

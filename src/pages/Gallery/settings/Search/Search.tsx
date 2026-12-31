@@ -1,5 +1,5 @@
 import {FC, SubmitEvent, useId} from 'react';
-import {has, maybe} from '@ryandur/sand';
+import {has} from '@ryandur/sand';
 import {useGalleryLinks, useGalleryPresence} from '@pages/Gallery/galleryLinks';
 import {classes, PropsWithClassName} from '@components';
 import {useGallery} from '@pages/Gallery/wall';
@@ -17,9 +17,8 @@ const wordsIn = (form: HTMLFormElement): string => {
 
 export const Search: FC<PropsWithClassName> = ({className}) => {
   const {gallery} = useGalleryLinks();
-  const {'gallery-tab': museum, 'gallery-search': search, keep, without} = useGallery();
+  const {'gallery-tab': museum, searchBoxText, keep, without} = useGallery();
   const {suggestions, typed, cleared} = useSuggestions(museum);
-  const searched = maybe(search).orElse('');
   const query = useId();
   const options = useId();
   const isOnGallery = useGalleryPresence();
@@ -27,21 +26,21 @@ export const Search: FC<PropsWithClassName> = ({className}) => {
   const submitted = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
     const words = wordsIn(event.currentTarget);
-    if (words === searched && (isOnGallery || words === '')) return;
+    if (words === searchBoxText && (isOnGallery || words === '')) return;
     if (words === '') without(['gallery-search', 'gallery-page'], {to: gallery});
     else keep({'gallery-search': words, 'gallery-page': openingChoices.page}, {to: gallery});
   };
 
   const reset = () => {
     cleared();
-    if (has(search)) without(['gallery-search', 'gallery-page']);
+    if (has(searchBoxText)) without(['gallery-search', 'gallery-page']);
   };
 
   return <search className={classes.of('search', 'backdrop', className)}>
     <form className="search-form" onSubmit={submitted}>
       <label className="query-label field next-approached ellipsis bold" htmlFor={query}>Search</label>
       <input type="search" name="gallery-search" autoComplete="off" list={options} id={query}
-        ref={useAddressFieldRef(searched)} defaultValue={searched}
+        ref={useAddressFieldRef(searchBoxText)} defaultValue={searchBoxText}
         className="query bare card borderless"
         onInput={event => typed(event.currentTarget.value)}/>
       <button className="reset-query button icon-button borderless field attentive reachable" type="reset"
