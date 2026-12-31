@@ -2,14 +2,15 @@ import {screen, within} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {not} from '@ryandur/sand';
 import {chessGame} from '../../__test_support/chessGame';
+import {movesCard} from '../../MovesCard/__test_support/movesCard';
 
 const offersIn = (place: HTMLElement): HTMLElement[] =>
   within(place).queryAllByRole('alert').filter(({textContent}) => textContent?.includes('offers a draw'));
 
-const offersOnCard = async (): Promise<HTMLElement[]> => offersIn(await chessGame.movesCard());
+const offersOnCard = async (): Promise<HTMLElement[]> => offersIn(await movesCard.found());
 
 const offersUnderBoard = async (): Promise<HTMLElement[]> => {
-  const card = await chessGame.movesCard();
+  const card = await movesCard.found();
   return offersIn(await chessGame.gameFound()).filter(offer => not(card.contains(offer)));
 };
 
@@ -20,10 +21,10 @@ const saidUnderBoard = async (): Promise<(string | null)[]> =>
   (await offersUnderBoard()).map(({textContent}) => textContent);
 
 const answers = async (answer: 'Accept' | 'Decline'): Promise<void> =>
-  userEvent.click(await within(await chessGame.movesCard()).findByRole('button', {name: answer}));
+  userEvent.click(await within(await movesCard.found()).findByRole('button', {name: answer}));
 
 const answersUnderBoard = async (answer: 'Accept' | 'Decline'): Promise<void> => {
-  const card = await chessGame.movesCard();
+  const card = await movesCard.found();
   const offered = (await screen.findAllByRole('button', {name: answer})).filter(button => not(card.contains(button)));
   await userEvent.click(offered[0]);
 };

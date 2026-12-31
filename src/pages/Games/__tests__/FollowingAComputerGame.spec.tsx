@@ -6,6 +6,8 @@ import {FreshBrowser} from '@__test_support/freshBrowser';
 import type {PageTime} from '@page/pageTime';
 import {lichessGame, playersAccess} from '@components/lichess/__test_support';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
+import {promotionChoice} from '../Chess/ChessGame/PromotionChoice/__test_support/promotionChoice';
+import {gameMenu} from '../Chess/gameMenu/GameMenu/__test_support/gameMenu';
 import {chessDashboard} from '../Chess/ChessClub/ChessDashboard/__test_support/chessDashboard';
 import {newGame} from '../Chess/newGame/NewGame/__test_support/newGame';
 import {playersTime} from '../Chess/__test_support/playersTime';
@@ -272,7 +274,7 @@ describe('two tabs on the same game', () => {
     await chessGame.pressInTurn('d2', 'd4');
 
     expect(await chessGame.nameOf('d2')).toBe('d2, white pawn');
-    await chessGame.chooseFromMenu('Play again');
+    await gameMenu.choose('Play again');
     await waitFor(() => expect(askedToStart).toHaveLength(1));
     expect(sending.sent).toEqual([]);
   });
@@ -315,7 +317,7 @@ describe('two tabs on the same game', () => {
 
     await chessGame.press('a8');
 
-    expect(chessGame.promotionIfAny()).toBeNull();
+    expect(promotionChoice.ifAny()).toBeNull();
     expect(await chessGame.nameOf('b7')).toBe('b7, white pawn, picked up');
   });
 

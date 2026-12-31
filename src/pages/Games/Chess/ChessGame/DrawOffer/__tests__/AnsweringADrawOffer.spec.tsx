@@ -5,6 +5,7 @@ import {environment} from '@transport';
 import type {PageTime} from '@page/pageTime';
 import {GameFields, lichessGame} from '@components/lichess/__test_support';
 import {chessGame} from '../../__test_support/chessGame';
+import {gameMenu} from '../../../gameMenu/GameMenu/__test_support/gameMenu';
 import {drawOffer} from '../__test_support/drawOffer';
 import {lichessWaitMilliseconds} from '../../../__test_support/lichessWaitMilliseconds';
 import {playersTime} from '../../../__test_support/playersTime';
@@ -239,7 +240,7 @@ describe('an accepted draw that Lichess took and has not ended the game for', ()
   test('should say nothing of it when the player has declined the offer in another place', async () => {
     const {stream, passes} = await isAccepted();
     stream.sends(lichessGame.declinesDraw('white'));
-    await waitFor(async () => expect(await chessGame.menuOffers()).toContain('Offer a draw'));
+    await waitFor(async () => expect(await gameMenu.offers()).toContain('Offer a draw'));
 
     await passes(6 * millisecondsInSecond);
 

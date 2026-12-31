@@ -13,6 +13,7 @@ import {banners} from '@banners/Banners/__test_support/banners';
 import {followedPlayers, lichessGame, lichessSignIn, listedGames, playersAccess} from '@components/lichess/__test_support';
 import {Room} from '../../../../route';
 import {chessGame} from '../../../ChessGame/__test_support/chessGame';
+import {gameMenu} from '../../../gameMenu/GameMenu/__test_support/gameMenu';
 import {chessDashboard} from '../../../ChessClub/ChessDashboard/__test_support/chessDashboard';
 import {friends} from '../__test_support/friends';
 import {signIn} from '../../../seat/__test_support/signIn';
@@ -758,7 +759,7 @@ describe('leaving the players someone follows before Lichess has answered', () =
     const moves = lichessGame.movesAt(lichess);
     signIn.gamesAfter(Paths.home, `${Paths.games}?games-board=Xe0KZgVJ#chess-game`, browserOf(both));
     (await streams.live()).sends(lichessGame.full(''));
-    await chessGame.followFromMenu('Back to the dashboard');
+    await gameMenu.follow('Back to the dashboard');
     await friends.opens('Friends');
     const list = await held.next(3);
 

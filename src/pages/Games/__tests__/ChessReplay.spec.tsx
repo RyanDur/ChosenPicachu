@@ -10,6 +10,8 @@ import {ChessClub} from '../Chess/ChessClub';
 import {stillnessMilliseconds} from '../Chess/stillnessMilliseconds';
 import {secondTab} from '../Chess/__test_support/secondTab';
 import {chessGame} from '../Chess/ChessGame/__test_support/chessGame';
+import {moveList} from '../Chess/ChessGame/MovesCard/MoveList/__test_support/moveList';
+import {gameMenu} from '../Chess/gameMenu/GameMenu/__test_support/gameMenu';
 import {chessDashboard} from '../Chess/ChessClub/ChessDashboard/__test_support/chessDashboard';
 import {chessReplay} from '../Chess/ChessGame/MovesCard/__test_support/chessReplay';
 import {playMilliseconds} from '../Chess/ChessGame/MovesCard/__test_support/playMilliseconds';
@@ -141,7 +143,7 @@ describe('going back through a finished game', () => {
   test('should go to a move pressed in the list', async () => {
     chessReplay.opensFinished();
 
-    await chessReplay.pressesMove('Go to move 2, pawn to e5, e5');
+    await moveList.press('Go to move 2, pawn to e5, e5');
 
     expect(await chessReplay.heading()).toBe('Moves 2 of 4');
   });
@@ -149,7 +151,7 @@ describe('going back through a finished game', () => {
   test('should mark the move shown in the list', async () => {
     chessReplay.opensFinished();
 
-    await chessReplay.pressesMove('Go to move 2, pawn to e5, e5');
+    await moveList.press('Go to move 2, pawn to e5, e5');
 
     expect(await chessReplay.marked()).toEqual(['e5']);
   });
@@ -218,7 +220,7 @@ describe('the address of a move', () => {
   test('should not take effect when an unfinished game ends', async () => {
     chessReplay.opensUnfinished('&games-move=1');
 
-    await chessGame.chooseFromMenu('White resigns');
+    await gameMenu.choose('White resigns');
 
     expect(await chessReplay.heading()).toBe('Moves 4 of 4');
   });
@@ -263,7 +265,7 @@ describe('the address of a move', () => {
     const {passes} = chessReplay.opensFinished();
     await chessReplay.presses('Back one move');
 
-    await chessGame.followFromMenu('Back to the dashboard');
+    await gameMenu.follow('Back to the dashboard');
     await chessDashboard.part('Play');
     await passes(stepPauseWaitMilliseconds);
 
@@ -290,7 +292,7 @@ describe('the address of a move', () => {
     await chessReplay.presses('Back one move');
     holdsStepsStillDuringPressOf('Back to the dashboard');
 
-    await chessGame.followFromMenu('Back to the dashboard');
+    await gameMenu.follow('Back to the dashboard');
 
     expect(await chessDashboard.part('Play')).toBeVisible();
     expect(chessReplay.address()).toBe('');
@@ -407,7 +409,7 @@ describe('the address of a move', () => {
     chessReplay.opensFinished('&games-move=1');
 
     await chessGame.found();
-    await chessGame.followFromMenu('Play again');
+    await gameMenu.follow('Play again');
 
     await waitFor(() => expect(chessReplay.address()).toBe('?games-board=new&games-clock=none'));
   });
@@ -537,13 +539,13 @@ describe('playing a finished game through', () => {
   test('should bring the focus to the last move with End once the moves have played on past the one focused', async () => {
     const {passes, firstMovePlays} = chessReplay.opensFinished('&games-move=2');
     await chessReplay.pressesPlayThrough('Play it through from here');
-    await chessGame.tabIntoMoves();
+    await moveList.tabInto();
     await firstMovePlays();
     await passes(playMilliseconds.betweenMoves);
 
-    await chessGame.moveKey('End');
+    await moveList.key('End');
 
-    expect(await chessGame.playedMove('Go to move 4, knight to c6, Nc6')).toHaveFocus();
+    expect(await moveList.move('Go to move 4, knight to c6, Nc6')).toHaveFocus();
   });
 
   test('should stop when a player presses an arrow', async () => {
@@ -577,7 +579,7 @@ describe('playing a finished game through', () => {
   test('should stop when a player presses a move in the list', async () => {
     const {passes} = chessReplay.opensFinished('&games-move=2');
     await chessReplay.pressesPlayThrough('Play it through from here');
-    await chessReplay.pressesMove('Go to move 1, pawn to e4, e4');
+    await moveList.press('Go to move 1, pawn to e4, e4');
 
     await passes(playMilliseconds.betweenMoves);
 
@@ -687,7 +689,7 @@ describe('playing a finished game through', () => {
     const {passes, firstMovePlays} = chessReplay.opensFinished('&games-move=1');
     await chessReplay.pressesPlayThrough('Play it through from here');
     await firstMovePlays();
-    await chessGame.followFromMenu('Back to the dashboard');
+    await gameMenu.follow('Back to the dashboard');
 
     await passes(playMilliseconds.betweenMoves);
 

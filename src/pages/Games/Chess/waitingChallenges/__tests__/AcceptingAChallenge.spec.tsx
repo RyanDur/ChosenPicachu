@@ -4,7 +4,7 @@ import {tabKey} from '@__test_support/tabKey';
 import {environment} from '@transport';
 import {lichessGame, sentChallenges} from '@components/lichess/__test_support';
 import {waitingChallengeList} from '../WaitingChallengeList/__test_support/waitingChallengeList';
-import {chessGame} from '../../ChessGame/__test_support/chessGame';
+import {gameMenu} from '../../gameMenu/GameMenu/__test_support/gameMenu';
 import {chessDashboard} from '../../ChessClub/ChessDashboard/__test_support/chessDashboard';
 import {signIn} from '../../seat/__test_support/signIn';
 
@@ -37,7 +37,7 @@ const accepts = async () => {
 const isInGame = () => waitFor(() => expect(signIn.address()).toContain(marcosGame));
 
 const goesBack = async () => {
-  await chessGame.followFromMenu('Back to the dashboard');
+  await gameMenu.follow('Back to the dashboard');
   await waitFor(() => expect(signIn.address()).not.toContain(marcosGame));
 };
 

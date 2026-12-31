@@ -7,6 +7,7 @@ import {freshBrowser} from '@__test_support/freshBrowser';
 import {TestApp} from '@__test_support/TestApp';
 import {playersTime} from '../../../__test_support/playersTime';
 import {keptGames, KeptGame} from '../../../keptGames';
+import {movesCard} from './movesCard';
 import {playMilliseconds} from './playMilliseconds';
 import {stepPauseWaitMilliseconds} from './stepPauseWaitMilliseconds';
 
@@ -85,32 +86,27 @@ const opensBeforeFifthRepetition = (address = ''): void => {
 
 const opensEndedBeforeAnyMove = (): OpenedReplay => opens('', {...fourMoves, moves: [], ending: {type: 'drawn'}});
 
-const card = async (): Promise<HTMLElement> => screen.findByRole('region', {name: 'Moves'});
-
 const heading = async (): Promise<string | null> =>
-  within(await card()).getByRole('heading', {level: 3}).textContent;
+  within(await movesCard.found()).getByRole('heading', {level: 3}).textContent;
 
-const arrow = async (name: Arrow): Promise<HTMLElement> => within(await card()).getByRole('button', {name});
+const arrow = async (name: Arrow): Promise<HTMLElement> => within(await movesCard.found()).getByRole('button', {name});
 
 const presses = async (name: Arrow): Promise<void> => userEvent.click(await arrow(name));
 
-const pressesMove = async (name: string): Promise<void> =>
-  userEvent.click(within(await card()).getByRole('button', {name}));
-
 const playThrough = async (name: PlayThrough): Promise<HTMLElement> =>
-  within(await card()).findByRole('button', {name});
+  within(await movesCard.found()).findByRole('button', {name});
 
 const playThroughIfAny = async (): Promise<HTMLElement | null> =>
-  within(await card()).queryByRole('button', {name: /^Play it through|^Stop$/});
+  within(await movesCard.found()).queryByRole('button', {name: /^Play it through|^Stop$/});
 
 const pressesPlayThrough = async (name: PlayThrough): Promise<void> => userEvent.click(await playThrough(name));
 
 const marked = async (): Promise<(string | null)[]> =>
-  within(await card()).getAllByRole('button', {current: 'step'}).map(move => move.textContent);
+  within(await movesCard.found()).getAllByRole('button', {current: 'step'}).map(move => move.textContent);
 
-const says = async (words: string): Promise<HTMLElement> => within(await card()).findByText(words);
+const says = async (words: string): Promise<HTMLElement> => within(await movesCard.found()).findByText(words);
 
-const slider = async (): Promise<HTMLElement> => within(await card()).findByRole('slider', {name: 'Move shown'});
+const slider = async (): Promise<HTMLElement> => within(await movesCard.found()).findByRole('slider', {name: 'Move shown'});
 
 const controlsIfAny = (): HTMLElement | null => screen.queryByRole('group', {name: 'Go back through the game'});
 
@@ -126,6 +122,6 @@ const followsLinkToBoard = async (): Promise<void> =>
 export const chessReplay = {
   opensFinished, opensFinishedAmong, opensUnfinished, opensEndedBeforeAnyMove, opensBeforeFifthRepetition,
   replacesAddressInPlace, followsLinkToFirstMove, followsLinkToBoard,
-  heading, arrow, presses, pressesMove, playThrough, playThroughIfAny, pressesPlayThrough, marked, says, slider,
+  heading, arrow, presses, playThrough, playThroughIfAny, pressesPlayThrough, marked, says, slider,
   controlsIfAny, address: addressNow
 };

@@ -4,6 +4,7 @@ import {computeAccessibleName} from 'dom-accessibility-api';
 import {is, maybe, not} from '@ryandur/sand';
 import {onTestFinished} from 'vitest';
 import {tabKey} from '@__test_support/tabKey';
+import {movesCard} from '../MovesCard/__test_support/movesCard';
 
 const squaresPerEdge = 8;
 
@@ -11,12 +12,6 @@ const found = (): Promise<HTMLElement> => screen.findByRole('group', {name: 'The
 
 const gameFound = (): Promise<HTMLElement> =>
   screen.findByRole('region', {name: /^A game of chess/});
-
-const clubFound = (): Promise<HTMLElement> => screen.findByRole('article', {name: 'Chess club'});
-
-const clubSays = async (words: string): Promise<HTMLElement> => within(await clubFound()).getByText(words);
-
-const clubHeading = (): Promise<HTMLElement> => screen.findByRole('heading', {level: 2, name: 'Chess club'});
 
 const squareNames = async (): Promise<string[]> =>
   within(await found()).getAllByRole('button').map(square => computeAccessibleName(square));
@@ -122,31 +117,6 @@ const pressAndSlideOff = async (name: string): Promise<void> => {
   await userEvent.pointer({keys: '[/MouseLeft]', target: await found()});
 };
 
-const opensMenu = async (): Promise<void> =>
-  userEvent.click(within(await gameFound()).getByRole('button', {name: 'Game'}));
-
-const gameMenuIfOpen = (): HTMLElement | null => screen.queryByRole('list', {name: 'Game'});
-
-const gameMenu = async (): Promise<HTMLElement> => {
-  if (not(gameMenuIfOpen())) await opensMenu();
-  return screen.getByRole('list', {name: 'Game'});
-};
-
-const menuOffers = async (): Promise<(string | null)[]> =>
-  within(await gameMenu()).getAllByRole('listitem').map(entry => entry.textContent);
-
-const menuChoiceOnShow = (choice: string): HTMLElement => screen.getByRole('button', {name: choice});
-
-const menuChoiceOnShowIfAny = (choice: string): HTMLElement | null => screen.queryByRole('button', {name: choice});
-
-const chooseFromMenu = async (choice: string): Promise<void> => {
-  await userEvent.click(within(await gameMenu()).getByRole('button', {name: choice}));
-};
-
-const followFromMenu = async (choice: string): Promise<void> => {
-  await userEvent.click(within(await gameMenu()).getByRole('link', {name: choice}));
-};
-
 const resultSaid = async (words: string): Promise<HTMLElement> => screen.findByText(words, {selector: 'p'});
 
 const saidIfAny = (words: string): HTMLElement | null => screen.queryByText(words, {selector: 'p'});
@@ -155,54 +125,6 @@ const noMoreRoomSaidIfAny = (): HTMLElement | null => screen.queryByText(/This b
 
 const reasonIfAny = (): HTMLElement | null =>
   screen.queryByText(/^(That piece is|The game is over)/, {selector: 'p'});
-
-const movesCard = async (): Promise<HTMLElement> => screen.findByRole('region', {name: 'Moves'});
-
-const movesHeard = async (): Promise<string[][]> =>
-  within(await movesCard()).getAllByRole('row').slice(1).map(row => [
-    ...within(row).getAllByRole('rowheader').map(number => computeAccessibleName(number)),
-    ...within(row).getAllByRole('button').map(move => computeAccessibleName(move))
-  ]);
-
-const playedMove = async (name: string): Promise<HTMLElement> =>
-  within(await movesCard()).getByRole('button', {name});
-
-const playedMoveOnceListed = async (name: string): Promise<HTMLElement> =>
-  within(await movesCard()).findByRole('button', {name});
-
-const tabIntoMoves = async (): Promise<void> => {
-  within(await movesCard()).getByRole('button', {name: 'Game'}).focus();
-  await userEvent.tab();
-};
-
-const pointAtMove = async (name: string): Promise<void> => userEvent.hover(await playedMove(name));
-
-const pointAwayFromMove = async (name: string): Promise<void> => userEvent.unhover(await playedMove(name));
-
-const pressMove = async (name: string): Promise<void> => userEvent.click(await playedMove(name));
-
-const wordsOfMove = async (words: string): Promise<HTMLElement> => within(await movesCard()).getByText(words);
-
-const isFocusInMoves = async (): Promise<boolean> =>
-  within(await movesCard()).getByRole('region', {name: 'Moves so far'}).contains(document.activeElement);
-
-const moveKey = async (key: 'ArrowLeft' | 'ArrowRight' | 'ArrowUp' | 'ArrowDown' | 'Home' | 'End'): Promise<void> => {
-  await userEvent.keyboard(`{${key}}`);
-};
-
-const promotionIfAny = (): HTMLElement | null => screen.queryByRole('dialog', {name: 'The pawn becomes a'});
-
-const promotion = (): HTMLElement => screen.getByRole('dialog', {name: 'The pawn becomes a'});
-
-const promotionOffers = (): (string | null)[] =>
-  within(within(promotion()).getByRole('group', {name: 'The pawn becomes a'})).getAllByRole('button')
-    .map(choice => computeAccessibleName(choice));
-
-const become = async (kind: 'Queen' | 'Rook' | 'Bishop' | 'Knight'): Promise<void> =>
-  userEvent.click(within(promotion()).getByRole('button', {name: kind}));
-
-const takeMoveBack = async (): Promise<void> =>
-  userEvent.click(within(promotion()).getByRole('button', {name: 'Take the move back'}));
 
 const pressInTurn = (...names: readonly string[]): Promise<void> =>
   names.reduce((pressed, name) => pressed.then(() => press(name)), Promise.resolve());
@@ -223,7 +145,7 @@ const claimIfAny = (): HTMLElement | null =>
 
 const saidUnderBoard = async (): Promise<(string | null)[]> => {
   const board = await found();
-  const card = await movesCard();
+  const card = await movesCard.found();
   return within(await gameFound()).getAllByRole('paragraph')
     .filter(said => not(board.contains(said) || card.contains(said)))
     .map(said => said.textContent);
@@ -234,13 +156,9 @@ const tabOut = (): Promise<void> => userEvent.tab();
 const tabBack = (): Promise<void> => userEvent.tab({shift: true});
 
 export const chessGame = {
-  found, gameFound, clubFound, clubSays, clubHeading, squareNames, sidesNamed, turnSaid, sidesMarkedToMove, sidesRead,
+  found, gameFound, squareNames, sidesNamed, turnSaid, sidesMarkedToMove, sidesRead,
   clock, clocksIfAny, whitePlays, givesMateAsBlack, heard, square, holdsFocus, nameOf, nameWhenFirstShown,
-  saidWhenFirstShown, menuOffers, opensMenu, menuChoiceOnShow, menuChoiceOnShowIfAny,
-  chooseFromMenu, followFromMenu,
-  resultSaid, saidIfAny, noMoreRoomSaidIfAny, reasonIfAny, promotionIfAny, promotionOffers, become, takeMoveBack,
-  bringPawnToLastRow, makeRoomToCastle, movesHeard, bringPositionUpThreeTimes, claimIfAny, saidUnderBoard,
-  movesCard, playedMove, playedMoveOnceListed, isFocusInMoves, tabIntoMoves, moveKey, pointAtMove,
-  pointAwayFromMove, pressMove, wordsOfMove, tabInto, focusesHeard, step, stepToEdge, stepHolding, enter,
+  saidWhenFirstShown, resultSaid, saidIfAny, noMoreRoomSaidIfAny, reasonIfAny, bringPawnToLastRow, makeRoomToCastle,
+  bringPositionUpThreeTimes, claimIfAny, saidUnderBoard, tabInto, focusesHeard, step, stepToEdge, stepHolding, enter,
   escape, press, pressInTurn, pressAndSlideOff, tabOut, tabBack
 };

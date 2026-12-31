@@ -6,6 +6,7 @@ import {heldLocks} from '@__test_support/heldLocks';
 import {server} from '@__test_support/server';
 import {lichessChat, GameFields, lichessGame} from '@components/lichess/__test_support';
 import {chessGame} from '../../../ChessGame/__test_support/chessGame';
+import {chessClub} from '../../../ChessClub/__test_support/chessClub';
 import {gameChat} from '../__test_support/gameChat';
 import {movesCardFold} from '../../../ChessClub/__test_support/movesCardFold';
 import {KeptGame, keptGames} from '../../../keptGames';
@@ -273,7 +274,7 @@ describe('reading the chat in a second tab', () => {
     const streams = lichessGame.streamsAt(lichess);
     const {locks, letGo} = heldLocks();
     signIn.gamesAt(board, page => ({...page, navigator: {locks}}), browser);
-    await chessGame.clubFound();
+    await chessClub.found();
     return {chat, streams, letGo, browser};
   };
 
