@@ -37,8 +37,7 @@ export const DraggableColumn: FC<ComponentProps<'th'> & {column: string}> = ({
   const {onColumnMoved, onColumnLanded} = useHeaderEvents();
   const order = useTableRead(tableReads.order);
   const standing = useTableRead(tableReads.standing);
-  const {sorted, data} = useTableRead(tableReads.columnNamed(column))
-    .orElse(tableReads.unknownColumn(column));
+  const {sorted, data} = useTableRead(tableReads.columnNamed(column));
   const width = useTableRead(tableReads.widthOfColumn(column));
   const motion = useTableRead(tableReads.motionOfColumn(column));
   const drag = useTableRead(tableReads.columnDrag(column));
