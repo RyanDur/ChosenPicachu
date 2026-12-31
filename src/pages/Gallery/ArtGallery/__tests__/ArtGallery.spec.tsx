@@ -43,10 +43,12 @@ describe('The gallery.', () => {
   });
 
   test('the loading sign stands until the art arrives, and no frame before it', async () => {
+    const wallsAsked = artGallery.wallsAsked();
     const artArrives = standInMuseums.aic.holdsAllArt(museumResponses.aic.allArt);
     render(<TestApp at={Paths.artGallery}/>);
 
-    await artGallery.loadingSignAppears();
+    await waitFor(() => expect(wallsAsked).not.toHaveLength(0));
+    expect(artGallery.loadingSign()).toBeInTheDocument();
     expect(artGallery.frames()).toEqual([]);
 
     artArrives();

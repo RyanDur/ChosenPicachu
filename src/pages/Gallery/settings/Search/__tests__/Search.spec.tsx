@@ -66,12 +66,16 @@ describe('search', () => {
   });
 
   it('sending the search already shown keeps the reader on their page', async () => {
-    render(<TestApp at={`${Paths.artGallery}?gallery-tab=${Museum.AIC}&gallery-search=cats&gallery-page=5`}/>);
+    const catsOnPageFive = `${Paths.artGallery}?gallery-tab=${Museum.AIC}&gallery-search=cats&gallery-page=5`;
+    render(<TestApp cameFrom={Paths.home} at={catsOnPageFive}/>);
     await waitFor(() => expect(search.bar.query()).toHaveValue('cats'));
 
     await search.bar.submit();
 
-    expect(appAddress.search()).toHaveTextContent(/[?&]gallery-page=5(&|$)/);
+    await appAddress.back();
+    await waitFor(() => expect(appAddress.path()).toHaveTextContent(/^\/$/));
+    await appAddress.forward();
+    await waitFor(() => expect(appAddress.shown()).toBe(catsOnPageFive));
   });
 
   it('a word added to the searched word searches for both', async () => {
@@ -100,6 +104,7 @@ describe('search', () => {
     await search.bar.type('a');
     await search.bar.submit();
 
+    await waitFor(() => expect(appAddress.search()).toHaveTextContent('gallery-search=a'));
     expect(appAddress.search()).toHaveTextContent('gallery-tab=aic');
   });
 
@@ -123,12 +128,16 @@ describe('search', () => {
   });
 
   it('a reset over words never sent keeps the reader on their page', async () => {
-    render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&gallery-page=40`}/>);
+    const onPageForty = `${Paths.artGallery}?gallery-tab=aic&gallery-page=40`;
+    render(<TestApp cameFrom={Paths.home} at={onPageForty}/>);
     await search.bar.type('lil');
 
     await search.bar.reset();
 
-    expect(appAddress.search()).toHaveTextContent('gallery-page=40');
+    await appAddress.back();
+    await waitFor(() => expect(appAddress.path()).toHaveTextContent(/^\/$/));
+    await appAddress.forward();
+    await waitFor(() => expect(appAddress.shown()).toBe(onPageForty));
   });
 
   it('a reset empties the box', async () => {
@@ -212,38 +221,19 @@ describe('search', () => {
       expect(search.bar.resetButton()).toHaveFocus();
     });
 
-    test('one Back leaves the gallery after a reset over words never sent', async () => {
-      standInMuseums.aic.answersEveryPage(museumResponses.aic.allArt);
-      render(<TestApp cameFrom={Paths.home} at={`${Paths.artGallery}?gallery-tab=aic&gallery-page=2`}/>);
-      await artGallery.framesAppear();
-      await search.bar.type('lil');
-      await search.bar.reset();
-
-      await appAddress.back();
-
-      await waitFor(() => expect(appAddress.path()).toHaveTextContent(/^\/$/));
-    });
-
-    test('one Back leaves the gallery after Enter in a search with nothing to clear', async () => {
-      standInMuseums.aic.answersEveryPage(museumResponses.aic.allArt);
-      render(<TestApp cameFrom={Paths.home} at={`${Paths.artGallery}?gallery-tab=aic&gallery-page=3`}/>);
-      await artGallery.framesAppear();
-      await search.bar.sendWithEnter();
-
-      await appAddress.back();
-
-      await waitFor(() => expect(appAddress.path()).toHaveTextContent(/^\/$/));
-    });
-
     test('Enter in a search with nothing to clear keeps the reader on their page', async () => {
       standInMuseums.aic.answersEveryPage(museumResponses.aic.allArt);
-      render(<TestApp at={`${Paths.artGallery}?gallery-tab=aic&gallery-page=3`}/>);
+      const onPageThree = `${Paths.artGallery}?gallery-tab=aic&gallery-page=3`;
+      render(<TestApp cameFrom={Paths.home} at={onPageThree}/>);
       await artGallery.framesAppear();
 
       await search.bar.sendWithEnter();
 
-      expect(appAddress.search()).toHaveTextContent(/[?&]gallery-page=3(&|$)/);
       expect(galleryNav.pagination()).toHaveTextContent('Page 3 of');
+      await appAddress.back();
+      await waitFor(() => expect(appAddress.path()).toHaveTextContent(/^\/$/));
+      await appAddress.forward();
+      await waitFor(() => expect(appAddress.shown()).toBe(onPageThree));
     });
 
     test('the search shows the address\'s words on Back and then Forward from a search sent with Enter', async () => {
