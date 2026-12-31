@@ -32,14 +32,14 @@ import {FullerStory} from '../moments/FullerStory';
 import {MomentKey, calendar} from '../calendar';
 import {concerns} from '../concerns';
 import {numberWords} from '../numberWords';
-import {sharedYears} from './sharedYears';
+import {timelineEntries} from './timelineEntries';
 import '../Record.css';
 import '../Moments.css';
 import './Timeline.css';
 
 const matchMoment = matchOn([...calendar.inOrder]);
 
-const entries = sharedYears.entriesOf(calendar.inOrder);
+const entries = timelineEntries.of(calendar.inOrder);
 
 const TimelineMoment: FC<{moment: MomentKey}> = ({moment}) =>
   matchMoment(moment, {
