@@ -85,6 +85,7 @@ describe('the code of the part Move a column', () => {
       ['DragSortableTable/model/traces.ts', `${onGitHub}/components/DragSortableTable/model/traces.ts`],
       ['DragSortableTable/model/tableState.ts', `${onGitHub}/components/DragSortableTable/model/tableState.ts`],
       ['DragSortableTable/model/reducer.ts', `${onGitHub}/components/DragSortableTable/model/reducer.ts`],
+      ['DragSortableTable/model/moves.ts', `${onGitHub}/components/DragSortableTable/model/moves.ts`],
       ['ArrangedColumnsTable/ArrangedColumnsTable.tsx', `${onGitHub}/pages/Demos/Tables/builds/ArrangedColumnsTable/ArrangedColumnsTable.tsx`],
       ['ArrangedColumnsTable/ArrangedColumnsTableBuild.tsx', `${onGitHub}/pages/Demos/Tables/builds/ArrangedColumnsTable/ArrangedColumnsTableBuild.tsx`],
       ['Tables/keptArrangement/useKeptColumns.ts', `${onGitHub}/pages/Demos/Tables/keptArrangement/useKeptColumns.ts`],
