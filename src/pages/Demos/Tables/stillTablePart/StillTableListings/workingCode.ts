@@ -36,6 +36,8 @@ import useReaderChoicesPath from '../../frame/useReaderChoices.ts?path';
 import readerChoicesContextPath from '../../frame/readerChoicesContext.ts?path';
 import chosenStillTablePath from '../ChosenStillTable.tsx?path';
 import tableFramePath from '../../frame/TableFrame/TableFrame.tsx?path';
+import frameHearingPath from '../../frame/TableFrame/useFrameHearing.ts?path';
+import frameTellingPath from '../../frame/TableFrame/useFrameTelling.ts?path';
 import stillTableAssemblyPath from '../../builds/StillTable/vanilla/stillTableAssembly.ts?path';
 import tableSnapshotContextPath from '../../builds/StillTable/tableSnapshotContext.ts?path';
 import snapshotHookPath from '../../builds/StillTable/StillTableBuild/useMarketSnapshot.ts?path';
@@ -56,6 +58,7 @@ export const workingCode: Record<World, readonly string[]> = {
     numberCellsPath, pressedNumberPath, numberPressedMessagePath, numberSaidMessagePath, frameMessagesPath,
     frameNumberNotePath, usePressedNumberPath, ...numberNoteCode, marketRefusalPath, shownNumbersPath, storePath,
     columnWidthsChoicePath, numbersChoicePath, readerChoicesContextPath, chosenStillTablePath, useReaderChoicesPath,
-    tableFramePath, choicesMessagePath, choicesAppliedMessagePath, readerSettingsPath, ...fetchCode, numberSetsPath,
-    tableSnapshotContextPath, tableBuildCssPath, tableRoomCssPath, tableSizingCssPath, surfaceCssPath]
+    tableFramePath, frameHearingPath, frameTellingPath, choicesMessagePath, choicesAppliedMessagePath,
+    readerSettingsPath, ...fetchCode, numberSetsPath, tableSnapshotContextPath, tableBuildCssPath, tableRoomCssPath,
+    tableSizingCssPath, surfaceCssPath]
 };
