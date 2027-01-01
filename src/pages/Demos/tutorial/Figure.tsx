@@ -1,8 +1,8 @@
-import {FC, PropsWithChildren, ReactNode} from 'react';
+import {FC, PropsWithChildren} from 'react';
 import './Figure.css';
 import {classes, PropsWithClassName} from '@components';
 
-type Props = PropsWithChildren<PropsWithClassName<{viewBox: string; lead: string; says: ReactNode}>>;
+type Props = PropsWithChildren<PropsWithClassName<{viewBox: string; lead: string; says: string}>>;
 
 export const Figure: FC<Props> = ({viewBox, lead, says, className, children}) =>
   <figure className={classes.of('tutorial-figure', className)}>

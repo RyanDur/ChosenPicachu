@@ -1,8 +1,8 @@
-import {FC, PropsWithChildren, ReactNode} from 'react';
+import {FC, PropsWithChildren} from 'react';
 import {useApproachPopover} from '@components';
 import './DefinedTerm.css';
 
-type Props = PropsWithChildren<{term: string; definition: ReactNode}>;
+type Props = PropsWithChildren<{term: string; definition: string}>;
 
 export const DefinedTerm: FC<Props> = ({term, definition, children}) => {
   const {opener, shown} = useApproachPopover();

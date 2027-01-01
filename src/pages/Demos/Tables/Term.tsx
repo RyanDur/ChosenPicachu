@@ -1,11 +1,11 @@
-import {FC, PropsWithChildren, ReactNode} from 'react';
+import {FC, PropsWithChildren} from 'react';
 import {DefinedTerm} from '@pages/Demos/tutorial/DefinedTerm';
 
 export type Word =
   | 'store' | 'slice' | 'action' | 'reducer' | 'read' | 'middleware'
   | 'provider' | 'hook' | 'effect';
 
-const definitions: Record<Word, ReactNode> = {
+const definitions: Record<Word, string> = {
   store: 'one object that holds the state. You read the state from it, send it an action with dispatch to change it, and subscribe to be told when it has changed',
   slice: 'a reducer together with the state it starts from. A store holds one slice. When the state has several parts, the slice’s reduce hands each part to its own reducer',
   action: 'a plain record of something that happened: a type that names it, and the facts about it. dispatch passes it to the reducer',
