@@ -58,9 +58,24 @@ tester.run('no-element-props', components.rules['no-element-props'], {
     {name: 'should refuse a function that answers with an element', filename: 'src/Panel.tsx', code: 'const Panel: FC<{title: () => ReactNode}> = () => null;', errors: refused('title')},
     {name: 'should refuse a method that answers with an element', filename: 'src/Panel.tsx', code: 'const Panel: FC<{title(): ReactNode}> = () => null;', errors: refused('title')},
     {
-      name: 'should refuse a prop typed by a name, beside children', filename: 'src/Panel.tsx',
-      code: 'const Panel: FC<PropsWithChildren<Shape>> = () => null;\ntype Shape = Named & {title: Drawn};\ntype Named = {name: string};\ntype Drawn = ReactNode;',
-      errors: refused('title')
+      name: 'should refuse a prop in a type the component names', filename: 'src/Panel.tsx',
+      code: 'type Shape = {title: ReactNode};\nconst Panel: FC<Shape> = () => null;', errors: refused('title')
+    },
+    {
+      name: 'should refuse a prop in a type written further down', filename: 'src/Panel.tsx',
+      code: 'const Panel: FC<Shape> = () => null;\ntype Shape = {title: ReactNode};', errors: refused('title')
+    },
+    {
+      name: 'should refuse a prop beside children', filename: 'src/Panel.tsx',
+      code: 'const Panel: FC<PropsWithChildren<{title: ReactNode}>> = () => null;', errors: refused('title')
+    },
+    {
+      name: 'should refuse a prop in one part of a joined type', filename: 'src/Panel.tsx',
+      code: 'const Panel: FC<{name: string} & {title: ReactNode}> = () => null;', errors: refused('title')
+    },
+    {
+      name: 'should refuse a prop typed by another name for an element', filename: 'src/Panel.tsx',
+      code: 'type Drawn = ReactNode;\nconst Panel: FC<{title: Drawn}> = () => null;', errors: refused('title')
     },
     {
       name: 'should refuse props that are a record of elements', filename: 'src/Panel.tsx',
