@@ -21,8 +21,8 @@ const heardSaid = ({friend, news, isAskedAgain}: Heard): string => unions.caseOf
   accepted: (): string => `Sent to ${friend}. They accepted.`,
   declined: (): string => `Sent to ${friend}. They declined.`,
   canceled: (): string => `Sent to ${friend}. You canceled it on Lichess.`,
-  lost: (): string =>
-    `The connection to Lichess dropped, and that ends a challenge. Challenge ${friend} again to send another.`,
+  lost: (): string => `The connection to Lichess dropped, so this page won’t hear ${friend}’s answer. `
+    + 'They may still accept. Reload the page to look for the game in Boards.',
   notSent: ({why}): string => notSentSaid(why, friend)
 });
 
