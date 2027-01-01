@@ -436,6 +436,19 @@ describe('a draw that nobody agreed', () => {
     expect(await chessGame.said('The game is a draw.')).toBeVisible();
   });
 
+  test('should not be said to be agreed when the player who offered repeated the position a third time', async () => {
+    const seenTwice = `${oneMoveEach} d2d4 b8c6 f1e2 c6b8 e2f1 b8c6 f1e2 c6b8`;
+    const {stream} = await opensBoard();
+    stream.sends(lichessGame.offersDraw(seenTwice, 'white'));
+    await chessGame.said('You offered a draw. Waiting for them. Your move. You play white.');
+    stream.sends(lichessGame.offersDraw(`${seenTwice} e2f1`, 'white'));
+    await chessGame.said('You offered a draw. Waiting for them. iris_mori to move. You play white.');
+
+    stream.sends(lichessGame.state(`${seenTwice} e2f1`, 'draw'));
+
+    expect(await chessGame.said('The game is a draw.')).toBeVisible();
+  });
+
   test('should not be said to be agreed when the page is opened after the end', async () => {
     await opensBoard({status: 'draw'});
 
