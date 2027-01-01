@@ -1,6 +1,7 @@
-import {has, maybe, Result} from '@ryandur/sand';
+import {has, maybe, not, Result} from '@ryandur/sand';
 import {Listener} from '@components/store';
 import {game, gameChange, GameRecord} from '@components/chess/game';
+import {gameState} from '@components/chess/rules';
 import {GameActionFailure} from '@components/lichess';
 import {DrawReport, DrawRequest, Draws, draws, UnheardRequest} from '../draws';
 import {drawFailures} from './drawFailures';
@@ -19,11 +20,17 @@ const withDraws = (before: OpenGame, open: OpenGame, told: Draws): OpenGame => {
 const heardFrom = (before: OpenGame, open: OpenGame, {offered, moves}: Omit<DrawReport, 'shown'>): OpenGame =>
   withDraws(before, open, draws.heardFrom(open.draws, {offered, moves, shown: open.played.moves}));
 
+// Lichess ends the game on a third repetition when the player who repeated has offered a draw, and looks for one
+// before it takes an accepted offer (Drawer.scala, lichess-org/lila), so a draw there was never agreed
+const isRepeated = (moves: GameRecord['moves']): boolean =>
+  gameState.canClaimDraw(game.state(game.comeBackTo({moves, decider: 'server'})));
+
 // Lichess ends every draw the same way and clears the offer as it does (finishUnsets in GameRepo.scala,
 // lichess-org/lila), so the offer that stood before, with no move after it, says which were agreed
 const endedAsAgreed = (open: OpenGame, {moves, ending}: GameRecord): GameRecord => {
   const isDrawn = maybe(ending).map(({type}) => type === 'drawnWithNoReason').orElse(false);
-  const isAgreed = isDrawn && draws.stands(open.draws) && game.areSameMoves(openGame.settledMoves(open), moves);
+  const isAgreed = isDrawn && draws.stands(open.draws) && game.areSameMoves(openGame.settledMoves(open), moves)
+    && not(isRepeated(moves));
   return isAgreed ? {moves, ending: {type: 'drawn'}} : {moves, ending};
 };
 
