@@ -50,8 +50,12 @@ const answered = (
 const taken = (held: ChatComposer, line: OutgoingLine): ChatComposer =>
   answered(held, line, sent => saidIfNewLineCame(held, sent, {type: 'taken'}));
 
+const mayStillArrive: Readonly<Record<UnsaidReason, boolean>> = {
+  silent: true, unheard: true, busy: false, refused: false, signedOut: false, signInEnded: false
+};
+
 const notTaken = (held: ChatComposer, line: OutgoingLine, why: GameActionFailure): ChatComposer =>
-  answered(held, line, sent => why === 'silent'
+  answered(held, line, sent => mayStillArrive[why]
     ? saidIfNewLineCame(held, sent, {type: 'notSaid', why})
     : standingAs(held, sent, {type: 'notSaid', why}));
 
@@ -64,12 +68,9 @@ const unheard = (held: ChatComposer): ChatComposer => maybe(isWaitedFor(held) ? 
 // Lichess's whole answer can hold lines the player said before the page knew of them, so the count starts again there
 const isFirstWhole = (chat: Chat, {saidBefore}: SentLine): boolean => saidBefore.isInPart && not(isInPart(chat));
 
-const mayStillArrive: Readonly<Record<UnsaidReason, boolean>> = {
-  silent: true, unheard: true, busy: false, refused: false, signedOut: false, signInEnded: false
-};
-
 // Lichess changes the words of some lines, such as by leaving out their emoji (ChatApi.scala, lichess-org/lila), and
-// says ok to a line it drops, so a line is said once Lichess has taken it and a new line of the player's has come
+// says ok to a line it drops, so a line is said once Lichess has taken it and a new line of the player's has come. One
+// it never answered for may have gone through, so that counts as said too once a new line comes
 const heard = (held: ChatComposer, chat: Chat): ChatComposer => maybe(held.sent).map((sent): ChatComposer => {
   const now = playersLinesIn(chat);
   if (isFirstWhole(chat, sent)) return {...held, sent: {...sent, saidBefore: now}};
