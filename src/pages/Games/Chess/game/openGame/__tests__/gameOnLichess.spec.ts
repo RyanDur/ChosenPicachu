@@ -53,7 +53,7 @@ describe('the end of a game on Lichess', () => {
     const open = onLichess();
     const offered = {by: 'white', isPlayers: false} as const;
     open.dispatch(openGameChange.followed({record: {moves: [kingsPawn]}, offered}));
-    open.dispatch(openGameChange.followed({record: {moves: [kingsPawn], ending: {type: 'drawnWithNoReason'}}, offered}));
+    open.dispatch(openGameChange.followed({record: {moves: [kingsPawn], ending: {type: 'drawnWithNoReason'}}}));
 
     open.dispatch(openGameChange.followed({record: {moves: [kingsPawn], ending: {type: 'drawnWithNoReason'}}}));
 

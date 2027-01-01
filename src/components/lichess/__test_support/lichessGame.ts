@@ -18,11 +18,11 @@ const state = (moves: string, status = 'started', winner?: 'white' | 'black'): L
   type: 'gameState', moves, status, winner, wtime: 2147483647, btime: 2147483647, winc: 0, binc: 0
 });
 
-// Lichess leaves the field out when that side offers no draw
+// Lichess leaves the field out when that side offers no draw, and clears it as a game ends (finishUnsets in
+// GameRepo.scala, lichess-org/lila), so the line that ends a game never holds an offer
 const offering = (side: 'white' | 'black'): Line => side === 'white' ? {wdraw: true} : {bdraw: true};
 
-const offersDraw = (moves: string, side: 'white' | 'black', status = 'started'): Line =>
-  ({...state(moves, status), ...offering(side)});
+const offersDraw = (moves: string, side: 'white' | 'black'): Line => ({...state(moves), ...offering(side)});
 
 const sideNamed = {white: 'White', black: 'Black'};
 

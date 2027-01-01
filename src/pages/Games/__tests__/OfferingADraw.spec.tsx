@@ -380,7 +380,7 @@ describe('the other player’s answer to a draw', () => {
   test('should be a draw agreed when they accept', async () => {
     const {stream} = await waitsForThem();
 
-    stream.sends(lichessGame.offersDraw(oneMoveEach, 'white', 'draw'));
+    stream.sends(lichessGame.state(oneMoveEach, 'draw'));
 
     expect(await chessGame.said('Draw agreed.')).toBeVisible();
   });

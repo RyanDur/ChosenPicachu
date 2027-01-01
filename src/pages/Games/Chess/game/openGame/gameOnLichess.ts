@@ -47,10 +47,9 @@ const caughtUpWith = (found: OpenGame, record: GameRecord): OpenGame => {
   return {...(isFirst && changes ? openedAt(open, record) : broughtUpTo(open, record)), hasHeardFromLichess: true};
 };
 
-const followed = (found: OpenGame, heard: Followed): OpenGame => {
-  const {record: {moves}, offered} = heard;
-  return drawRequests.heardFrom(found, caughtUpWith(found, drawRequests.endedAsAgreed(found, heard)), {offered, moves});
-};
+const followed = (found: OpenGame, {record, offered}: Followed): OpenGame => drawRequests.heardFrom(
+  found, caughtUpWith(found, drawRequests.endedAsAgreed(found, record)), {offered, moves: record.moves}
+);
 
 const notPlayed = (open: OpenGame, {out, why}: NotPlayed): OpenGame => open.out === out
   ? {
