@@ -20,7 +20,9 @@ const someone = ({name, rapid}: FollowedPlayer): object => ({
 });
 
 const lastGameWith = ({daysAgo}: FollowedPlayer): readonly object[] =>
-  maybe(daysAgo).map(days => [{id: 'iet0Heir', lastMoveAt: Date.now() - days * timeLengths.millisecondsInDay}]).orElse([]);
+  maybe(daysAgo).map(days => [
+    {id: 'iet0Heir', status: 'mate', lastMoveAt: Date.now() - days * timeLengths.millisecondsInDay}
+  ]).orElse([]);
 
 const follows = async (context: BrowserContext, followed: readonly FollowedPlayer[]): Promise<void> => {
   await context.route('**/lichess/api/rel/following', route => route.fulfill(lined(followed.map(someone))));

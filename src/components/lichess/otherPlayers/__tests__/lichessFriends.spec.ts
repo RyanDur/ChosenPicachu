@@ -1,4 +1,5 @@
 import {http, HttpResponse} from 'msw';
+import {maybe} from '@ryandur/sand';
 import {server} from '@__test_support/server';
 import {lichessStreams} from '../../__test_support/lichessStreams';
 import {silentLichess} from '../../__test_support/silentLichess';
@@ -128,14 +129,58 @@ describe('the players someone follows on Lichess', () => {
 });
 
 describe('when someone last played a player they follow', () => {
-  test('should be when the newest game between them had its last move', async () => {
+  type GamesBetween = Partial<Record<'finished' | 'going' | 'aborted', number>>;
+
+  // Lichess sends the newest first, as many as max says, and leaves out a game still going and an aborted one
+  // unless ongoing=true (exportByUser in GameApiV2.scala, lichess-org/lila)
+  const havePlayed = ({finished, going, aborted}: GamesBetween): void => {
+    const always = maybe(finished).map(lastMoveAt => [{status: 'mate', lastMoveAt}]).orElse([]);
+    const ifAskedFor = [
+      ...maybe(aborted).map(lastMoveAt => [{status: 'aborted', lastMoveAt}]).orElse([]),
+      ...maybe(going).map(lastMoveAt => [{status: 'started', lastMoveAt}]).orElse([])
+    ];
     server.use(http.get(games, ({request}) => {
       const {searchParams} = new URL(request.url);
-      return new HttpResponse(searchParams.get('vs') === 'iris_mori' && searchParams.get('max') === '1'
-        ? lined([{id: 'iet0Heir', createdAt: 1, lastMoveAt: 99}]) : '');
+      if (searchParams.get('vs') !== 'iris_mori') return new HttpResponse('');
+      const all = searchParams.get('ongoing') === 'true' ? [...ifAskedFor, ...always] : always;
+      return new HttpResponse(lined(all.slice(0, Number(searchParams.get('max')))));
     }));
+  };
+
+  test('should be when the last game between them had its last move', async () => {
+    havePlayed({finished: 99});
 
     expect(await lastPlayed()).toBe(99);
+  });
+
+  test('should be the last move of a game still going when they have finished none', async () => {
+    havePlayed({going: 99});
+
+    expect(await lastPlayed()).toBe(99);
+  });
+
+  test('should be the last move of a game still going when they finished one before', async () => {
+    havePlayed({finished: 1, going: 99});
+
+    expect(await lastPlayed()).toBe(99);
+  });
+
+  test('should be the last move of an older game when the newest has stood still since', async () => {
+    havePlayed({finished: 99, going: 1});
+
+    expect(await lastPlayed()).toBe(99);
+  });
+
+  test('should not be a game that was aborted', async () => {
+    havePlayed({finished: 1, aborted: 99});
+
+    expect(await lastPlayed()).toBe(1);
+  });
+
+  test('should be never when their only game was aborted', async () => {
+    havePlayed({aborted: 99});
+
+    expect(await lastPlayed()).toBe('never');
   });
 
   test('should be never when Lichess answers with no game', async () => {
@@ -152,6 +197,12 @@ describe('when someone last played a player they follow', () => {
 
   test('should not be never when the game cannot be read', async () => {
     answersAt(games, lined([{id: 'iet0Heir'}]));
+
+    expect(await lastPlayed()).toBe('unreadable');
+  });
+
+  test('should not be told from an older game when the newest cannot be read', async () => {
+    answersAt(games, lined([{id: 'iet0Heir'}, {status: 'mate', lastMoveAt: 1}]));
 
     expect(await lastPlayed()).toBe('unreadable');
   });

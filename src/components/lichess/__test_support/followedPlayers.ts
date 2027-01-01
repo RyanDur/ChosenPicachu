@@ -80,7 +80,7 @@ const playedAt = (times: Readonly<Record<string, number>>): string[] => {
   server.use(http.get(playersGames, ({request}) => {
     const friend = friendAsked(request);
     if (friend) asked.push(friend);
-    return linesOf(maybe(times[friend]).map(lastMoveAt => [{id: 'iet0Heir', lastMoveAt}]).orElse([]));
+    return linesOf(maybe(times[friend]).map(lastMoveAt => [{id: 'iet0Heir', status: 'mate', lastMoveAt}]).orElse([]));
   }));
   return asked;
 };

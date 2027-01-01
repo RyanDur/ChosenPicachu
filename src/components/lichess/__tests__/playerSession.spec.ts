@@ -374,7 +374,7 @@ describe('asking about friends when Lichess refuses a sign-in and another tab ha
 
   test('should say when the two last played', async () => {
     server.use(http.get(`${lichess}/api/games/user/:name`, answersNewSignIn(() =>
-      followedPlayers.linesOf([{id: 'iet0Heir', lastMoveAt: 1700000000000}]))));
+      followedPlayers.linesOf([{id: 'iet0Heir', status: 'mate', lastMoveAt: 1700000000000}]))));
 
     const played = await signedInAgainElsewhere()
       .acts.lastPlayedWith('marco_egret', new AbortController().signal).value;
