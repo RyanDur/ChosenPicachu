@@ -91,6 +91,22 @@ describe('a game against a person', () => {
     expect(await chessGame.said('Checkmate. iris_mori wins.')).toBeVisible();
   });
 
+  test('should be a draw when the person leaves and the player claims one', async () => {
+    const {stream} = await opensBoard(oneMoveEach);
+
+    stream.sends(lichessGame.state(oneMoveEach, 'timeout'));
+
+    expect(await chessGame.said('The game is a draw.')).toBeVisible();
+  });
+
+  test('should be won by the player when the person leaves and the player claims the win', async () => {
+    const {stream} = await opensBoard(oneMoveEach);
+
+    stream.sends(lichessGame.state(oneMoveEach, 'timeout', 'white'));
+
+    expect(await chessGame.said('The game is over. You win.')).toBeVisible();
+  });
+
   test('should send the player’s resignation to Lichess', async () => {
     const {resigning} = await opensBoard(oneMoveEach);
 

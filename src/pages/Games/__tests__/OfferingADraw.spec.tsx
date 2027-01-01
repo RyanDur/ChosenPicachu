@@ -377,6 +377,22 @@ describe('the other player’s answer to a draw', () => {
     expect(await chessGame.said(theyDeclined)).toBeVisible();
   });
 
+  test('should not be a draw agreed when they leave without answering and the player claims a draw', async () => {
+    const {stream} = await waitsForThem();
+
+    stream.sends(lichessGame.state(oneMoveEach, 'timeout'));
+
+    expect(await chessGame.said('The game is a draw.')).toBeVisible();
+  });
+
+  test('should not be a draw agreed when the player then resigns to someone who cannot win', async () => {
+    const {stream} = await waitsForThem();
+
+    stream.sends(lichessGame.state(oneMoveEach, 'insufficientMaterialClaim'));
+
+    expect(await chessGame.said('The game is a draw.')).toBeVisible();
+  });
+
   test('should be a draw agreed when they accept', async () => {
     const {stream} = await waitsForThem();
 

@@ -127,6 +127,15 @@ describe('the games kept in a browser', () => {
     expect(shelfIn(page).games).toEqual([claimed]);
   });
 
+  test('should hold a draw that nobody agreed to', () => {
+    const page = freshBrowser().tab();
+    const notAgreed: KeptGame = {...oneMoveGame, ending: {type: 'drawnWithoutAgreement'}};
+
+    keptGames.writeTo(page, notAgreed);
+
+    expect(shelfIn(page).games).toEqual([notAgreed]);
+  });
+
   test('should hold a game once, as it was last written', () => {
     const page = freshBrowser().tab();
     const twoMoveGame: KeptGame = {...oneMoveGame, moves: [...oneMoveGame.moves, {from: 'e7', to: 'e5'}]};

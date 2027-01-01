@@ -16,11 +16,14 @@ export type RanOutOfTime = {readonly type: 'ranOutOfTime'; readonly side: Side; 
 
 type DrawnWithNoReason = {readonly type: 'drawnWithNoReason'};
 
+type DrawnWithoutAgreement = {readonly type: 'drawnWithoutAgreement'};
+
 type CalledOff = {readonly type: 'calledOff'};
 
 type Over = {readonly type: 'over'; readonly winner?: Side};
 
 export type ToldEnding =
-  | Resigned | Drawn | DrawClaimed | Checkmated | Stalemated | RanOutOfTime | DrawnWithNoReason | CalledOff | Over;
+  | Resigned | Drawn | DrawClaimed | Checkmated | Stalemated | RanOutOfTime | DrawnWithNoReason
+  | DrawnWithoutAgreement | CalledOff | Over;
 
 export type Ending = ToldEnding | BoardEnding;
