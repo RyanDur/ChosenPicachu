@@ -133,7 +133,8 @@ describe('challenging a friend on Lichess', () => {
     expect(await told(2)).toEqual([{type: 'waiting', id: 'Xe0KZgVJ'}, {type: 'lost'}]);
   });
 
-  // Lichess ends a challenge about twenty seconds after its stream closes (ChallengeApi.sweep), so silence keeps it
+  // Lichess takes a challenge with a clock off the friend's list twenty seconds after its stream closes
+  // (ChallengeApi.sweep, lichess-org/lila), so silence keeps it
   test('should go on waiting through a minute without a line', async () => {
     const {told, body, passes} = await isWaiting();
     await passes(60 * millisecondsInSecond);

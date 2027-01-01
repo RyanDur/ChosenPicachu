@@ -32,9 +32,10 @@ describe('a challenge to a friend', () => {
     expect(challengeWords.of(after({type: 'canceled'}))).toBe('Sent to iris_mori. You canceled it on Lichess.');
   });
 
-  test('should say the challenge ended when the connection to Lichess drops while it waits', () => {
+  test('should say they may still accept when the connection to Lichess drops while it waits', () => {
     expect(challengeWords.of(after({type: 'lost'}))).toBe(
-      'The connection to Lichess dropped, and that ends a challenge. Challenge iris_mori again to send another.'
+      'The connection to Lichess dropped, so this page won’t hear iris_mori’s answer. They may still accept. ' +
+      'Reload the page to look for the game in Boards.'
     );
   });
 
