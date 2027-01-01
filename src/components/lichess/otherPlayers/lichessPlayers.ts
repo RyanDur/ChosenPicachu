@@ -24,6 +24,9 @@ const player = schema.object({required: {username: schema.string}, optional: {di
 // Lichess's autocomplete answers three letters with an exact name only (Cached.scala:83-85, lichess-org/lila)
 const lettersToSearch = 4;
 
+// the most names Lichess's autocomplete sends (Cached.scala:78, lichess-org/lila)
+const mostFound = 12;
+
 // the shortest and longest names on Lichess (historicalRegex, userId.scala:63), and none starts with a dash or an
 // underscore
 const shortestName = 2;
@@ -66,4 +69,4 @@ const rate = (
     .map((players): RatedPlayers => new Map(players.map(writtenPlayer.read).map(player => [player.name, player])))
     .or(failedSearch<RatedPlayers>);
 
-export const lichessPlayers = {lettersToSearch, shortestName, longestName, canBeSearchedFor, find, rate};
+export const lichessPlayers = {lettersToSearch, mostFound, shortestName, longestName, canBeSearchedFor, find, rate};

@@ -1,7 +1,7 @@
 import {has, maybe, Maybe, not} from '@ryandur/sand';
 import {unions} from '@components/unions';
 import {lichessIds} from '@components/lichess';
-import type {Friend, FriendList, PresenceFailure} from '@components/lichess/otherPlayers';
+import {Friend, FriendList, lichessPlayers, PresenceFailure} from '@components/lichess/otherPlayers';
 import {FollowAttempt, followAttempt} from './followAttempt';
 import {friendList, Listing} from './friendList';
 import type {Finding, FriendsChange, StopReason} from './friendsChange';
@@ -114,6 +114,9 @@ const namesFound = ({finding}: FriendBook, search: string): readonly string[] =>
 
 const isAnyoneFound = (known: FriendBook, search: string): boolean => has(namesFound(known, search));
 
+const mayFindMore = (known: FriendBook, search: string): boolean =>
+  namesFound(known, search).length >= lichessPlayers.mostFound;
+
 const isOwnNameFound = (known: FriendBook, search: string): boolean =>
   namesFound(known, search).some(name => isOwnName(known, name));
 
@@ -148,7 +151,7 @@ export const friendBook = {
   atFirst, about, told, reduce,
   hasList, listed, matching, named,
   statusOf, lastGameWith, ratingOf,
-  searchAnswer, isAnyoneFound, isOwnNameFound, isOnlyOwnNameFound, notFollowedYet,
+  searchAnswer, isAnyoneFound, mayFindMore, isOwnNameFound, isOnlyOwnNameFound, notFollowedYet,
   missingAnswers,
   yetToSee, yetToRate, nextWithoutLastGame
 };
