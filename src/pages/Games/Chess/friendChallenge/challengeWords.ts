@@ -4,7 +4,7 @@ import type {Challenge, ChallengeState, Heard, NameRejection} from './challenges
 
 const notSentSaid = (why: ChallengeFailure, friend: string): string => {
   const sentences: Record<ChallengeFailure, string> = {
-    busy: 'Lichess is busy. Try again in a minute.',
+    busy: 'Lichess is limiting requests from you, and your challenge was not sent. Try again later.',
     silent: `Lichess did not answer, so your challenge to ${friend} was not sent. Try again.`,
     refused: `${friend} is not accepting challenges.`,
     noSuchPlayer: `Lichess has no player named ${friend}.`,
