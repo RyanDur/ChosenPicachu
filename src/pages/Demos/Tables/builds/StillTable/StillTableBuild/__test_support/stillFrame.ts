@@ -1,13 +1,15 @@
-import {ReaderChoices, choicesMessage} from '../../../../readerChoices';
+import {not} from '@ryandur/sand';
+import {choicesMessage} from '../../../../readerChoices';
+import {framedMessages} from '../../../../frame/__test_support/framedMessages';
 import {titledFrame} from '../../../../frame/__test_support/titledFrame';
 
-const found = (): Promise<HTMLIFrameElement> => titledFrame.found('the still table, in vanilla');
+const title = 'the still table, in vanilla';
 
-const choicesHeardBy = (frame: HTMLIFrameElement): ReaderChoices[] => {
-  const heard: ReaderChoices[] = [];
-  frame.contentWindow?.addEventListener('message', ({data}) =>
-    choicesMessage.heard(data).map(choices => heard.push(choices)));
-  return heard;
+const found = (): Promise<HTMLIFrameElement> => titledFrame.found(title);
+
+const choicesHeard = (): (() => number) => {
+  const heard = framedMessages.heardFromLoad(title);
+  return () => heard.filter(message => not(choicesMessage.heard(message).isNothing)).length;
 };
 
-export const stillFrame = {found, choicesHeardBy};
+export const stillFrame = {found, choicesHeard};
