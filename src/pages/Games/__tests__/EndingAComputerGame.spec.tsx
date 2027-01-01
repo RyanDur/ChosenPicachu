@@ -121,6 +121,14 @@ describe('how a game against the computer ended', () => {
     expect(await chessGame.said('The game is a draw.')).toBeVisible();
   });
 
+  test('should be a draw when a player ends it against a side that cannot win', async () => {
+    const {stream} = await opensBoard(oneMoveEach);
+
+    stream.sends(lichessGame.state(oneMoveEach, 'insufficientMaterialClaim'));
+
+    expect(await chessGame.said('The game is a draw.')).toBeVisible();
+  });
+
   test('should be that the game was called off', async () => {
     const {stream} = await opensBoard('');
 
