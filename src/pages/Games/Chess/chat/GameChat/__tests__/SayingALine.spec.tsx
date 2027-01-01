@@ -21,7 +21,8 @@ const lichess = environment.lichessDomain;
 
 const board = `${Paths.games}?games-board=Xe0KZgVJ#chess-game`;
 
-const notPassedOn = 'Lichess may not have passed on your message. It leaves out one much like your last two.';
+const notPassedOn = 'Lichess took your message but hasn’t shown it. It leaves out some messages, such as ones that are ' +
+  'only emoji, are much like your last two, or are sent too quickly.';
 
 const busy = 'Lichess is busy. Try again in a minute.';
 
@@ -100,16 +101,30 @@ describe('saying a line to the opponent', () => {
     expect(await gameChat.field()).toHaveValue('');
   });
 
-  test('should empty the field when Lichess has lowered its capitals', async () => {
-    const {stream} = await says('GOOD LUCK');
+  // Lichess leaves the emoji out of a line (StringOps.scala, lichess-org/scalalib)
+  test('should empty the field when Lichess has left out its emoji', async () => {
+    const {lines, stream} = await says('good luck 🍀');
+    await lines.takes();
 
     stream.sends(lichessChat.said('Ryan_D', 'good luck'));
 
     await waitFor(async () => expect(await gameChat.field()).toHaveValue(''));
   });
 
+  test('should empty the field when it is shown before Lichess says ok', async () => {
+    const {lines, stream} = await says('good luck');
+    stream.sends(lichessChat.said('Ryan_D', 'good luck'));
+    await waitFor(async () => expect(await gameChat.linesSaid()).toEqual([['iris_mori', 'hi'], ['you', 'good luck']]));
+    expect(await gameChat.field()).toHaveValue('good luck');
+
+    await lines.takes();
+
+    await waitFor(async () => expect(await gameChat.field()).toHaveValue(''));
+  });
+
   test('should leave the player in the field, ready for the next', async () => {
-    const {stream} = await says('good luck');
+    const {lines, stream} = await says('good luck');
+    await lines.takes();
 
     stream.sends(lichessChat.said('Ryan_D', 'good luck'));
 
@@ -436,15 +451,21 @@ describe('a line that is out when another line of the player’s arrives', () =>
     expect(await gameChat.send()).toHaveAttribute('aria-disabled', 'true');
   });
 
-  test('should be said to be missing when Lichess never shows it', async () => {
-    const {stream, passes} = await isSaidOkTo('good luck');
-    stream.sends(lichessChat.said('Ryan_D', 'hello from my phone'));
-    await gameChat.says('hello from my phone');
-
+  test('should stay to be sent again when Lichess refuses it after an earlier one came late', async () => {
+    const {lines, moves, stream, passes} = await isSaidOkTo('gg');
+    await moves.takes();
     await passes(lichessWaitMilliseconds);
+    await gameChat.says(notPassedOn);
+    await gameChat.typesInstead('are you there?');
+    await gameChat.pressesEnter();
+    await lines.sentInAll(2);
+    stream.sends(lichessChat.said('Ryan_D', 'gg'));
+    await gameChat.says('gg');
 
-    expect(await gameChat.says(notPassedOn)).toBeVisible();
-    expect(await gameChat.field()).toHaveValue('good luck');
+    await lines.refuses(429);
+
+    expect(await gameChat.says(busy)).toBeVisible();
+    expect(await gameChat.field()).toHaveValue('are you there?');
   });
 });
 
