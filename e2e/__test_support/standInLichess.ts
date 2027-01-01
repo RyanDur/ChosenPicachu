@@ -17,7 +17,7 @@ const asksPlayer = (request: Request): string => {
 export const standInLichess = {
   answersFor: async (context: BrowserContext, username: string): Promise<void> => {
     await context.route('**/lichess/oauth?*', (route: Route) => route.fulfill(html(asksPlayer(route.request()))));
-    await context.route('**/lichess/logout', route => route.fulfill(html('<h1>Log out of Lichess?</h1>')));
+    await context.route('**/lichess/logout', route => route.fulfill(html('<h1>Sign out of Lichess?</h1>')));
     await context.route('**/lichess/api/account', route => route.fulfill({json: {id: username.toLowerCase(), username}}));
     await context.route('**/lichess/api/account/playing?*', route => route.fulfill({json: {nowPlaying: []}}));
     await context.route('**/lichess/api/games/user/*', route =>
