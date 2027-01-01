@@ -16,18 +16,9 @@ Hold the change to these as well as to correctness.
 
 ## Every finding
 
-- Its severity is one of three. A violation is a bug a reader meets, or a broken rule from `AGENTS.md`, `.claude/rules` or a rubric. The others are a concern and a note.
+- Its severity is one of three. A violation is a bug a reader meets, or a broken rule from `AGENTS.md`, `.claude/rules` or a rubric. The others are a concern and a note. A problem that was there before the change, on a line the change leaves alone, is a note, since that debt may be paid in the next pull request.
 - Its rubric is the file whose rule it answers to, or "correctness".
 - Every finding goes in the structured output, an empty list when there are none.
-
-## On a pull request
-
-- Post an inline comment for a violation or a concern only, and begin it with that severity, "Violation:" or "Concern:", in place of any label the skill would give it. A note goes in the structured output and the summary, never on a line, because every conversation on a line holds the merge until it is resolved.
-- GitHub refuses a comment on a line outside the diff, and its words are lost. Put one about such a line on the nearest line the diff adds or changes, and after the severity name the file and line it is about.
-- Read the pull request's own text with `gh pr view <number>`, since the checkout is on no branch for it to look up. Where it says the change works like another page, it lists what changes on that page and how the build compares (`AGENTS.md`). A missing list is a concern: put it on the first line the diff adds, and say it is about the pull request's text.
-- `earlier-findings.json` holds the conversations earlier reviews of this pull request started, each with its replies and whether it is resolved. A finding one of them already raised gets no new inline comment. Judge it by the code at the head, and keep it in the structured output, resolved or not, except in two cases:
-  - The code no longer has the problem.
-  - The code is unchanged, and the conversation holds either the reviewer's "Agreed." to an argument that the code is right as it stands, or a ruling by the repository's people, a reply that says "Resolved by ruling.". What follows either makes no difference.
 
 ## Reviewers
 
