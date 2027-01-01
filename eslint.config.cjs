@@ -440,6 +440,11 @@ module.exports = [
     rules: {'components/rendered-as-jsx': 'error', 'components/named-where-written': 'error'}
   },
   {
+    files: ['src/**/*.{ts,tsx}'],
+    plugins: {components},
+    rules: {'components/no-element-props': 'error'}
+  },
+  {
     files: ['src/**/*.tsx'],
     ignores: ['**/__tests__/**', '**/__test_support/**'],
     rules: {'components/no-forwarded-props': 'error', 'components/context-through-a-hook': 'error'}
