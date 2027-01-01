@@ -751,7 +751,7 @@ describe('leaving the players someone follows before Lichess has answered', () =
     await games.next();
 
     await friends.turnsTo('Next');
-    (await games.next(2)).lets(followedPlayers.linesOf([{id: 'iet0Heir', lastMoveAt: Date.now()}]));
+    (await games.next(2)).lets(followedPlayers.linesOf([{id: 'iet0Heir', status: 'mate', lastMoveAt: Date.now()}]));
 
     await waitFor(async () => expect(await friends.lastPlayed('friend_9')).toBe('today'));
     expect(await friends.saysIfAny('Lichess did not answer, so when you last played may be missing here. ' +

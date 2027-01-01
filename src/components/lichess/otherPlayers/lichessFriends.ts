@@ -1,4 +1,4 @@
-import {asyncFailure, asyncSuccess, has, maybe, Maybe, not, nothing, Result, some} from '@ryandur/sand';
+import {asyncFailure, asyncSuccess, has, maybe, Maybe, nothing, Result, some} from '@ryandur/sand';
 import {maybes} from '@components/maybes';
 import * as schema from 'schemawax';
 import {store} from '@components/store';
@@ -15,7 +15,7 @@ export type FriendListFailure = 'signInEnded' | 'busy' | 'silent' | 'notPermitte
 
 type SignedInRequest = PlayerRequest & {readonly leaving: AbortSignal};
 
-const played = schema.object({required: {lastMoveAt: schema.number}});
+const datedGame = schema.object({required: {lastMoveAt: schema.number, status: schema.string}});
 
 const friendListFailures: Partial<Record<HTTPError, FriendListFailure>> = {
   [HTTPError.UNAUTHORIZED]: 'signInEnded',
@@ -54,16 +54,22 @@ const list = (request: SignedInRequest): Result.Async<FriendList, FriendListFail
         : asyncFailure<FriendListFailure, FriendList>(maybe(friendListFailures[error]).orElse('silent'));
     });
 
+const lastMoveIn = (games: readonly string[]): Result.Async<Maybe<number>, ReadFailure> => {
+  const readable = maybes.valuesIn(games.map(jsonText.readBy(datedGame)));
+  if (readable.length < games.length) return asyncFailure('unreadable');
+  const played = readable.filter(({status}) => status !== 'aborted').map(({lastMoveAt}) => lastMoveAt);
+  return asyncSuccess(has(played) ? some(Math.max(...played)) : nothing());
+};
+
+// Asked for the games still going as well, Lichess sends aborted ones too (exportByUser in GameApiV2.scala,
+// lichess-org/lila), so the newest alone may be one nobody played
+const newestGames = {max: '10', ongoing: 'true', moves: 'false', tags: 'false'};
+
 const lastPlayedWith = (
   {name, friend, ...request}: SignedInRequest & {readonly name: string; readonly friend: string}
-): Result.Async<Maybe<number>, ReadFailure> => {
-  const newest = new URLSearchParams({vs: friend, max: '1', moves: 'false', tags: 'false'}).toString();
-  return linesAt(`${request.lichess}/api/games/user/${name}?${newest}`, request)
+): Result.Async<Maybe<number>, ReadFailure> =>
+  linesAt(`${request.lichess}/api/games/user/${name}?${new URLSearchParams({vs: friend, ...newestGames}).toString()}`, request)
     .or(({error}) => asyncFailure<ReadFailure, readonly string[]>(readFailure.from(error)))
-    .mBind(([game]) => not(has(game))
-      ? asyncSuccess<Maybe<number>, ReadFailure>(nothing())
-      : jsonText.readBy(played)(game).map(({lastMoveAt}) => asyncSuccess<Maybe<number>, ReadFailure>(some(lastMoveAt)))
-        .orElse(asyncFailure('unreadable')));
-};
+    .mBind(lastMoveIn);
 
 export const lichessFriends = {list, lastPlayedWith};
