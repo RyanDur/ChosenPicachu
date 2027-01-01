@@ -4,6 +4,7 @@ const elementTypes = new Set(['ReactNode', 'ReactElement', 'JSX.Element']);
 const members = new Set(['TSPropertySignature', 'TSMethodSignature']);
 const answer = ['returnType', 'typeAnnotation'];
 const keysRead = {TSFunctionType: answer, TSMethodSignature: answer, TSIndexedAccessType: []};
+const unread = new Set(['Pick', 'Omit', 'Dispatch']);
 
 /** @type {(name: string) => boolean} */
 const namesProps = name => name.endsWith('Props');
@@ -23,12 +24,14 @@ export const noElementProps = {
     const typesByName = new Map();
     const propsTypes = [];
     const nameOf = ({typeName}) => source.getText(typeName).replace(/^React\./, '');
+    const isNamed = ({type}) => type === 'TSTypeReference';
+    const isUnread = type => type.operator === 'keyof' || (isNamed(type) && unread.has(nameOf(type)));
     /**
      * @param {any} type
-     * @returns {readonly any[]} the types it may hold: of a function its answer, of a field read off a type none
+     * @returns {readonly any[]} the types it may hold: of a function its answer, and of an unread one none
      */
     const inside = type => {
-      const keys = keysRead[type.type] ?? source.visitorKeys[type.type] ?? [];
+      const keys = isUnread(type) ? [] : keysRead[type.type] ?? source.visitorKeys[type.type] ?? [];
       return keys.flatMap(key => type[key]).filter(part => typeof part?.type === 'string');
     };
     /**
@@ -38,8 +41,8 @@ export const noElementProps = {
      * @returns {readonly any[]} the members that hold an element
      */
     const holding = (type, member, passed) => {
-      if (type.type === 'TSTypeReference' && elementTypes.has(nameOf(type))) return [member].filter(has);
-      const named = type.type === 'TSTypeReference' ? typesByName.get(nameOf(type)) : undefined;
+      if (isNamed(type) && elementTypes.has(nameOf(type))) return [member].filter(has);
+      const named = isNamed(type) ? typesByName.get(nameOf(type)) : undefined;
       const reached = empty(named) || passed.includes(named) ? [] : holding(named, member, [...passed, named]);
       const nearest = members.has(type.type) ? type : member;
       return [...reached, ...inside(type).flatMap(part => holding(part, nearest, passed))];
