@@ -15,6 +15,9 @@ const follow = `${lichess}/api/rel/follow/:name`;
 
 const theirPage = `${lichess}/api/user/:name`;
 
+// lila sends no more than this (Cached.scala:78, lichess-org/lila)
+const mostSent = 12;
+
 const refusing = (status: number) => () => new HttpResponse(null, {status});
 
 const finds = (ratings: Ratings): string[] => {
@@ -27,7 +30,7 @@ const finds = (ratings: Ratings): string[] => {
       if (term.length < 3) return new HttpResponse('No search term provided', {status: 400});
       const matches = (name: string): boolean =>
         term.length === 3 ? name.toLowerCase() === term : name.toLowerCase().startsWith(term);
-      return HttpResponse.json({result: Object.keys(ratings).filter(matches)
+      return HttpResponse.json({result: Object.keys(ratings).filter(matches).slice(0, mostSent)
         .map(name => ({id: name.toLowerCase(), name}))});
     }),
     http.get(theirPage, ({params}) => maybe(Object.keys(ratings).find(name => name.toLowerCase() === params.name))

@@ -28,6 +28,9 @@ const comesFromHome = (at: string, time?: PageTime) => signIn.gamesAfter(Paths.h
 
 const searchedFor = (words: string): string => `${friends.address}&games-friends-search=${words}`;
 
+const mostSentOf = (start: string): Readonly<Record<string, number>> =>
+  Object.fromEntries(Array.from({length: 12}, (_, at) => [`${start}${at + 1}`, 1500]));
+
 beforeEach(() => {
   lichessSearch.finds({});
   listedGames.areAt(environment.lichessDomain, {});
@@ -297,7 +300,7 @@ describe('searching Lichess', () => {
     expect(await friends.names()).toEqual(
       ['Iris_Mori', 'sol_iris', 'On Lichess, not in your list', 'iris_moreau', 'irisviel']
     );
-    expect(await friends.announces('2 players on Lichess that you do not follow yet.')).toBeVisible();
+    expect(await friends.announces('Lichess found players you don’t follow yet.')).toBeVisible();
     expect(await friends.rapid('iris_moreau')).toBe('1552');
     await waitFor(async () => expect(await friends.now('iris_moreau')).toBe('playing'));
     expect(await friends.lastPlayed('iris_moreau')).toBe('not known');
@@ -330,7 +333,7 @@ describe('searching Lichess', () => {
     await friends.searchesFor('iris');
 
     expect(await friends.announces('Searching Lichess.')).toBeVisible();
-    expect(await friends.announces('1 player on Lichess that you do not follow yet.')).toBeVisible();
+    expect(await friends.announces('Lichess found someone you don’t follow yet.')).toBeVisible();
   });
 
   test('should say it is under way when the player goes back to a search they made before', async () => {
@@ -375,6 +378,18 @@ describe('searching Lichess', () => {
     expect(await friends.announces('Everyone found is already in your list.')).toBeVisible();
   });
 
+  test('should say to type more when everyone is followed out of as many as Lichess sends', async () => {
+    followedPlayers.areAt(followedPlayers.manyOf(12));
+    lichessSearch.finds(mostSentOf('friend_'));
+    opensAs(all);
+
+    await friends.searchesFor('friend');
+
+    expect(await friends.announces(
+      'Everyone Lichess found first is already in your list. Type more of the name to find others.'
+    )).toBeVisible();
+  });
+
   test('should say so when nobody is found', async () => {
     lichessSearch.finds({});
     opensAs(all);
@@ -412,6 +427,19 @@ describe('searching Lichess', () => {
     await friends.searchesFor('ryan');
 
     expect(await friends.announces('Everyone else found is already in your list.')).toBeVisible();
+  });
+
+  test('should say to type more when the player is among as many as Lichess sends', async () => {
+    const others = mostSentOf('ryan_');
+    followedPlayers.areAt(Object.keys(others).map(name => followedPlayers.someone(name)));
+    lichessSearch.finds({Ryan_D: 1400, ...others});
+    opensAs(all);
+
+    await friends.searchesFor('ryan');
+
+    expect(await friends.announces(
+      'Everyone else Lichess found first is already in your list. Type more of the name to find others.'
+    )).toBeVisible();
   });
 
   test('should say so when the player is the only one found, whoever else their list has', async () => {

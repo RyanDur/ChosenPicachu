@@ -40,14 +40,18 @@ const followingSaid = (following: FollowAttempt): string => unions.caseOf(follow
 
 const typeLetters = `Type ${lichessPlayers.lettersToSearch} letters or more`;
 
+const allFollowedSaid = (known: FriendBook, search: string): string => {
+  const everyone = friendBook.isOwnNameFound(known, search) ? 'Everyone else' : 'Everyone';
+  return friendBook.mayFindMore(known, search)
+    ? `${everyone} Lichess found first is already in your list. Type more of the name to find others.`
+    : `${everyone} found is already in your list.`;
+};
+
 const foundSaid = (known: FriendBook, search: string): string => {
-  const found = friendBook.notFollowedYet(known, search);
-  const players = found.length === 1 ? 'player' : 'players';
-  if (has(found)) return `${found.length} ${players} on Lichess that you do not follow yet.`;
+  const toFollow = friendBook.notFollowedYet(known, search);
+  if (has(toFollow)) return `Lichess found ${toFollow.length === 1 ? 'someone' : 'players'} you don’t follow yet.`;
   if (friendBook.isOnlyOwnNameFound(known, search)) return 'The only player found on Lichess is you.';
-  if (friendBook.isAnyoneFound(known, search)) return friendBook.isOwnNameFound(known, search)
-    ? 'Everyone else found is already in your list.'
-    : 'Everyone found is already in your list.';
+  if (friendBook.isAnyoneFound(known, search)) return allFollowedSaid(known, search);
   if (search.length < lichessPlayers.lettersToSearch) {
     return `Nobody on Lichess is named “${search}”. ${typeLetters} to search by how a name starts.`;
   }
