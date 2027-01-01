@@ -1,13 +1,17 @@
 import {Maybe, nothing, some} from '@ryandur/sand';
-import {ReadFailure, useOtherPlayerActs} from '@components/lichess';
-import type {Friend} from '@components/lichess/otherPlayers';
+import {useOtherPlayerActs} from '@components/lichess';
+import type {Friend, LastPlayedFailure} from '@components/lichess/otherPlayers';
 import {useIsPhone} from '@page/pageWindow';
 import {friendBook, FriendsChange, friendsChange, LastGame} from '../friendBook';
 import type {QuestionNeeds} from './questionNeeds';
 import {useAsking} from './useAsking';
 
-const readFailureChanges: Record<ReadFailure | 'signedOut', (friend: string) => Maybe<FriendsChange>> = {
-  unreadable: friend => some(friendsChange.heard({friend, lastPlayed: {type: 'unreadable'}})),
+const notKnown = (friend: string): Maybe<FriendsChange> =>
+  some(friendsChange.heard({friend, lastPlayed: {type: 'notKnown'}}));
+
+const failureChanges: Record<LastPlayedFailure | 'signedOut', (friend: string) => Maybe<FriendsChange>> = {
+  unreadable: notKnown,
+  olderGamesUnseen: notKnown,
   busy: () => some(friendsChange.stoppedAsking({why: 'busy'})),
   silent: () => some(friendsChange.stoppedAsking({why: 'silent'})),
   signInEnded: nothing,
@@ -24,6 +28,6 @@ export const useAskForLastGames = ({known, tells, shown}: LastGamesQuestion): vo
     lastPlayedWith(friend, leaving)
       .onSuccess(played => hears(friendsChange.heard({friend, lastPlayed: played
         .map((at): LastGame => ({type: 'played', at})).orElse({type: 'never'})})))
-      .onFailure(why => readFailureChanges[why](friend).map(hears));
+      .onFailure(why => failureChanges[why](friend).map(hears));
   }});
 };

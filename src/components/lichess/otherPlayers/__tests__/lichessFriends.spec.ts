@@ -129,14 +129,14 @@ describe('the players someone follows on Lichess', () => {
 });
 
 describe('when someone last played a player they follow', () => {
-  type GamesBetween = Partial<Record<'finished' | 'going' | 'aborted', number>>;
+  type GamesBetween = {readonly finished?: number; readonly going?: number; readonly aborted?: readonly number[]};
 
   // Lichess sends the newest first, as many as max says, and leaves out a game still going and an aborted one
   // unless ongoing=true (exportByUser in GameApiV2.scala, lichess-org/lila)
-  const havePlayed = ({finished, going, aborted}: GamesBetween): void => {
+  const havePlayed = ({finished, going, aborted = []}: GamesBetween): void => {
     const always = maybe(finished).map(lastMoveAt => [{status: 'mate', lastMoveAt}]).orElse([]);
     const ifAskedFor = [
-      ...maybe(aborted).map(lastMoveAt => [{status: 'aborted', lastMoveAt}]).orElse([]),
+      ...aborted.map(lastMoveAt => ({status: 'aborted', lastMoveAt})),
       ...maybe(going).map(lastMoveAt => [{status: 'started', lastMoveAt}]).orElse([])
     ];
     server.use(http.get(games, ({request}) => {
@@ -172,13 +172,19 @@ describe('when someone last played a player they follow', () => {
   });
 
   test('should not be a game that was aborted', async () => {
-    havePlayed({finished: 1, aborted: 99});
+    havePlayed({finished: 1, aborted: [99]});
+
+    expect(await lastPlayed()).toBe(1);
+  });
+
+  test('should be the last finished game when the nine since were aborted', async () => {
+    havePlayed({finished: 1, aborted: Array.from({length: 9}, () => 99)});
 
     expect(await lastPlayed()).toBe(1);
   });
 
   test('should be never when their only game was aborted', async () => {
-    havePlayed({aborted: 99});
+    havePlayed({aborted: [99]});
 
     expect(await lastPlayed()).toBe('never');
   });

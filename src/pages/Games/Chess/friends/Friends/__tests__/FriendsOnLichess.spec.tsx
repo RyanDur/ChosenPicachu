@@ -594,6 +594,15 @@ describe('when someone last played a player they follow', () => {
     expect(await friends.lastPlayed('marco_egret')).toBe('yesterday');
   });
 
+  test('should not be known when every game Lichess sent was aborted, since an older one may have been played', async () => {
+    followedPlayers.areAt([followedPlayers.someone('marco_egret')]);
+    followedPlayers.abortedAsManyAsAsked();
+
+    opensAs(both);
+
+    await waitFor(async () => expect(await friends.lastPlayed('marco_egret')).toBe('not known'));
+  });
+
   test('should not be asked about the next player when Lichess is busy', async () => {
     followedPlayers.areAt([followedPlayers.someone('marco_egret'), followedPlayers.someone('iris_mori')]);
     const asked = followedPlayers.gamesRefused(429);

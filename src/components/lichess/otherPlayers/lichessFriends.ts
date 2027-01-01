@@ -13,6 +13,8 @@ export type FriendList = {readonly friends: readonly Friend[]; readonly isWhole:
 
 export type FriendListFailure = 'signInEnded' | 'busy' | 'silent' | 'notPermitted';
 
+export type LastPlayedFailure = ReadFailure | 'olderGamesUnseen';
+
 type SignedInRequest = PlayerRequest & {readonly leaving: AbortSignal};
 
 const datedGame = schema.object({required: {lastMoveAt: schema.number, status: schema.string}});
@@ -54,22 +56,25 @@ const list = (request: SignedInRequest): Result.Async<FriendList, FriendListFail
         : asyncFailure<FriendListFailure, FriendList>(maybe(friendListFailures[error]).orElse('silent'));
     });
 
-const lastMoveIn = (games: readonly string[]): Result.Async<Maybe<number>, ReadFailure> => {
+const gamesAskedFor = 10;
+
+const lastMoveIn = (games: readonly string[]): Result.Async<Maybe<number>, LastPlayedFailure> => {
   const readable = maybes.valuesIn(games.map(jsonText.readBy(datedGame)));
   if (readable.length < games.length) return asyncFailure('unreadable');
   const played = readable.filter(({status}) => status !== 'aborted').map(({lastMoveAt}) => lastMoveAt);
-  return asyncSuccess(has(played) ? some(Math.max(...played)) : nothing());
+  if (has(played)) return asyncSuccess(some(Math.max(...played)));
+  return games.length < gamesAskedFor ? asyncSuccess(nothing()) : asyncFailure('olderGamesUnseen');
 };
 
 // Asked for the games still going as well, Lichess sends aborted ones too (exportByUser in GameApiV2.scala,
 // lichess-org/lila), so the newest alone may be one nobody played
-const newestGames = {max: '10', ongoing: 'true', moves: 'false', tags: 'false'};
+const newestGames = {max: String(gamesAskedFor), ongoing: 'true', moves: 'false', tags: 'false'};
 
 const lastPlayedWith = (
   {name, friend, ...request}: SignedInRequest & {readonly name: string; readonly friend: string}
-): Result.Async<Maybe<number>, ReadFailure> =>
+): Result.Async<Maybe<number>, LastPlayedFailure> =>
   linesAt(`${request.lichess}/api/games/user/${name}?${new URLSearchParams({vs: friend, ...newestGames}).toString()}`, request)
-    .or(({error}) => asyncFailure<ReadFailure, readonly string[]>(readFailure.from(error)))
+    .or(({error}) => asyncFailure<LastPlayedFailure, readonly string[]>(readFailure.from(error)))
     .mBind(lastMoveIn);
 
 export const lichessFriends = {list, lastPlayedWith};

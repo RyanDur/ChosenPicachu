@@ -7,7 +7,7 @@ import type {FriendsPermission} from '@components/lichess/signIn';
 import {useIsPhone} from '@page/pageWindow';
 import {FriendPage, friendPages} from './friendPages';
 import {
-  FriendBook, friendBook, FriendsQuestion, FriendStatus, LastGameAnswer, MissingFriendsReason, StopReason
+  FriendBook, friendBook, FriendsQuestion, FriendStatus, LastGame, MissingFriendsReason, StopReason
 } from './friendBook';
 import {FriendsContext} from './friendsContext';
 
@@ -26,7 +26,7 @@ type FriendsView = {
   readonly found: readonly string[];
   readonly whenRated: (name: string, shown: RatingViews) => ReactNode;
   readonly whenSeen: (name: string, show: (seen: FriendStatus) => ReactNode) => ReactNode;
-  readonly whenHeard: (name: string, show: (heard: LastGameAnswer) => ReactNode) => ReactNode;
+  readonly whenHeard: (name: string, show: (heard: LastGame) => ReactNode) => ReactNode;
 };
 
 const missingSaid: Record<MissingFriendsReason, string> = {
