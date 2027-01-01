@@ -52,8 +52,7 @@ const reasons: Partial<Record<HTTPError, ChallengeFailure>> = {
   [HTTPError.NETWORK_ERROR]: 'silent',
   [HTTPError.SERVER_ERROR]: 'silent',
   [HTTPError.FORBIDDEN]: 'silent',
-  [HTTPError.UNKNOWN]: 'silent',
-  [HTTPError.NOT_FOUND]: 'noSuchPlayer'
+  [HTTPError.UNKNOWN]: 'silent'
 };
 
 const notLookedUp: Partial<Record<HTTPError, ChallengeFailure>> = {

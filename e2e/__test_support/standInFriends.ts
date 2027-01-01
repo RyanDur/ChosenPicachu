@@ -48,7 +48,12 @@ const canFind = async (context: BrowserContext, players: readonly FollowedPlayer
     return route.fulfill({json: players.filter(({name}) => asked.includes(name)).map(someone)});
   });
   await context.route('**/lichess/api/rel/follow/*', route => route.fulfill({json: {ok: true}}));
-  await context.route('**/lichess/api/user/*', route => route.fulfill({json: {following: true}}));
+  await context.route('**/lichess/api/user/*', route => {
+    const asked = new URL(route.request().url()).pathname.split('/').at(-1);
+    return route.fulfill(maybe(players.find(({name}) => name === asked))
+      .map((player): object => ({json: {...someone(player), following: true}}))
+      .orElse({status: 404, json: {error: 'Not found'}}));
+  });
 };
 
 const named = ['marco_egret', 'iris_mori', 'quinn_young', 'vera_petrov', 'ana_lima', 'bjorn_dahl', 'chidi_okoro', 'dara_lynch'];

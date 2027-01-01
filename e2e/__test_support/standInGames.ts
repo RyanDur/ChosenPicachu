@@ -27,9 +27,12 @@ const listed = {
   longNamed: {source: 'friend', opponent: {id: longNamed.id, username: longNamed.name}}
 };
 
+// Lichess sends these times for a game with no clock (BotJsonView.scala:65-69, lichess-org/lila)
+const untimed = {wtime: 2147483647, btime: 2147483647, winc: 0, binc: 0};
+
 const streamed = async (context: BrowserContext, id: string, opponent: Opponent, minutes?: number) => {
   const wholeGame = maybe(minutes).map(each => each * 60_000);
-  const timeLeft = wholeGame.map(each => ({wtime: each, btime: each, winc: 0, binc: 0})).orElse({});
+  const timeLeft = wholeGame.map(each => ({wtime: each, btime: each, winc: 0, binc: 0})).orElse(untimed);
   const clock = wholeGame.map(initial => ({clock: {initial, increment: 0}})).orElse({});
   const played: string[] = [];
   const said: {user: string; text: string}[] = [];
