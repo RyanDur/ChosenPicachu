@@ -226,6 +226,12 @@ describe('a challenge Lichess does not send', () => {
     expect(await challenges().told(1)).toEqual([{type: 'notSent', why: 'silent'}]);
   });
 
+  test('should not blame the friend when Lichess answers in a way it never has', async () => {
+    answeredWith(404);
+
+    expect(await challenges().told(1)).toEqual([{type: 'notSent', why: 'silent'}]);
+  });
+
   test('should be for a silent Lichess when it cannot be reached', async () => {
     server.use(http.post(`${lichess}/api/challenge/:name`, () => HttpResponse.error()));
 

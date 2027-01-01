@@ -49,10 +49,7 @@ const answered = schema.object({required: {done: schema.literalUnion('accepted',
 const reasons: Partial<Record<HTTPError, ChallengeFailure>> = {
   [HTTPError.UNAUTHORIZED]: 'signInEnded',
   [HTTPError.TOO_MANY_REQUESTS]: 'busy',
-  [HTTPError.NETWORK_ERROR]: 'silent',
-  [HTTPError.SERVER_ERROR]: 'silent',
-  [HTTPError.FORBIDDEN]: 'silent',
-  [HTTPError.UNKNOWN]: 'silent'
+  [HTTPError.BAD_REQUEST]: 'refused'
 };
 
 const notLookedUp: Partial<Record<HTTPError, ChallengeFailure>> = {
@@ -114,7 +111,7 @@ const send = (
 
   const isTurnedDown = (error: HTTPError): void => error === HTTPError.BAD_REQUEST && not(isListed)
     ? looksUpPlayer()
-    : isNotSent(maybe(reasons[error]).orElse('refused'));
+    : isNotSent(maybe(reasons[error]).orElse('silent'));
 
   const loses = (): void => ends({type: 'lost'});
 
