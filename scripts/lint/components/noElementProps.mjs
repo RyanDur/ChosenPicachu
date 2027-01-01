@@ -49,7 +49,7 @@ export const noElementProps = {
      * @param {any} type a props type, or a part of one
      * @param {any} member the prop or field it was reached through
      * @param {readonly any[]} passed the named types on the way to it, so one that names itself ends
-     * @returns {readonly any[]} the members that hold an element
+     * @returns {readonly any[]} the props, fields and records that hold an element
      */
     const holding = (type, member, passed) => {
       if (isNamed(type) && elementTypes.has(nameOf(type))) return [member].filter(has);
