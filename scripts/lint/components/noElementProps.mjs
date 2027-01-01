@@ -5,6 +5,7 @@ const members = new Set(['TSPropertySignature', 'TSMethodSignature']);
 const answer = ['returnType', 'typeAnnotation'];
 const keysRead = {TSFunctionType: answer, TSMethodSignature: answer, TSIndexedAccessType: []};
 const unread = new Set(['Pick', 'Omit', 'Dispatch']);
+const recordTypes = new Set(['TSMappedType', 'TSIndexSignature']);
 
 /** @type {(name: string) => boolean} */
 const namesProps = name => name.endsWith('Props');
@@ -25,6 +26,7 @@ export const noElementProps = {
     const propsTypes = [];
     const nameOf = ({typeName}) => source.getText(typeName).replace(/^React\./, '');
     const isNamed = ({type}) => type === 'TSTypeReference';
+    const isRecord = type => recordTypes.has(type.type) || (isNamed(type) && nameOf(type) === 'Record');
     const isUnread = type => type.operator === 'keyof' || (isNamed(type) && unread.has(nameOf(type)));
     /**
      * @param {any} type
@@ -33,6 +35,15 @@ export const noElementProps = {
     const inside = type => {
       const keys = isUnread(type) ? [] : keysRead[type.type] ?? source.visitorKeys[type.type] ?? [];
       return keys.flatMap(key => type[key]).filter(part => typeof part?.type === 'string');
+    };
+    /**
+     * @param {any} type
+     * @param {any} member the prop or field it was reached through
+     * @returns {any} the nearest prop or field, or the record when the props are one
+     */
+    const nearestTo = (type, member) => {
+      if (members.has(type.type)) return type;
+      return empty(member) && isRecord(type) ? type : member;
     };
     /**
      * @param {any} type a props type, or a part of one
@@ -44,9 +55,9 @@ export const noElementProps = {
       if (isNamed(type) && elementTypes.has(nameOf(type))) return [member].filter(has);
       const named = isNamed(type) ? typesByName.get(nameOf(type)) : undefined;
       const reached = empty(named) || passed.includes(named) ? [] : holding(named, member, [...passed, named]);
-      const nearest = members.has(type.type) ? type : member;
-      return [...reached, ...inside(type).flatMap(part => holding(part, nearest, passed))];
+      return [...reached, ...inside(type).flatMap(part => holding(part, nearestTo(type, member), passed))];
     };
+    const said = held => source.getText(members.has(held.type) ? held.key : held);
     return {
       TSTypeAliasDeclaration: ({id, typeAnnotation}) => {
         typesByName.set(id.name, typeAnnotation);
@@ -56,7 +67,7 @@ export const noElementProps = {
         if (nameOf(reference) === 'FC') propsTypes.push(...inside(reference));
       },
       'Program:exit': () => new Set(propsTypes.flatMap(type => holding(type, undefined, [])))
-        .forEach(member => context.report({node: member, messageId: 'held', data: {name: source.getText(member.key)}}))
+        .forEach(held => context.report({node: held, messageId: 'held', data: {name: said(held)}}))
     };
   }
 };
