@@ -1,4 +1,4 @@
-import {FC, ReactNode, useReducer, useState} from 'react';
+import {FC, PropsWithChildren, useReducer, useState} from 'react';
 import {screen} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {usePopoverClosing} from '../usePopoverClosing';
@@ -7,9 +7,9 @@ type Named = {readonly name: string};
 
 const counted = (times: number): number => times + 1;
 
-type Opening = Named & {readonly closes?: () => void; readonly refusesToOpen?: boolean; readonly holds?: ReactNode};
+type Opening = Named & {readonly closes?: () => void; readonly refusesToOpen?: boolean};
 
-const Popover: FC<Opening> = ({name, closes, refusesToOpen = false, holds}) => {
+const Popover: FC<PropsWithChildren<Opening>> = ({name, closes, refusesToOpen = false, children}) => {
   const closing = usePopoverClosing({closesPastPhone: true, leavesBehind: closes});
   return <>
     <button type="button" popoverTarget={name}>Open the {name}</button>
@@ -18,7 +18,7 @@ const Popover: FC<Opening> = ({name, closes, refusesToOpen = false, holds}) => {
       closing.onBeforeToggle(event);
     }}>
       Said in the {name}
-      {holds}
+      {children}
     </section>
   </>;
 };
@@ -42,7 +42,9 @@ export const ClosingPopovers: FC = () => {
   const [isThere, takesOut] = useState(true);
   return <>
     {isThere && <Popover name="popover taken out"/>}
-    <Popover name="popover kept" holds={<Popover name="popover inside"/>}/>
+    <Popover name="popover kept">
+      <Popover name="popover inside"/>
+    </Popover>
     <Popover name="popover refused" closes={refusedClosed} refusesToOpen/>
     <RemovableElementPopover/>
     <button type="button" onClick={() => takesOut(false)}>Take the popover out</button>
