@@ -19,8 +19,9 @@ describe('a frame on a page the reader moves back through', () => {
   test('tells the frame the reader went back', async () => {
     standInTradeHistory.keepsQuiet();
     const tab = freshBrowser().tab();
+    const heard = tableFrame.messagesHeard();
     render(<TestApp at={demosAt('tables/menu', '?demos-world=vanilla&demos-ordered=trades,descending')} page={tab}/>);
-    const heard = tableFrame.heardBy(await tableFrame.found());
+    await tableFrame.found();
     await waitFor(() => expect(heard.choices()).toBe(1));
 
     tab.goesThroughHistoryTo(demosAt('tables/menu', '?demos-world=vanilla'));
@@ -33,8 +34,9 @@ describe('a frame on a page the reader changes around it', () => {
   test('is not told their choices again when they show the parts', async () => {
     standInTradeHistory.keepsQuiet();
     const tab = freshBrowser().tab();
+    const heard = tableFrame.messagesHeard();
     render(<TestApp at={demosAt('tables/menu', '?demos-world=vanilla&demos-parts=hidden')} page={tab}/>);
-    const heard = tableFrame.heardBy(await tableFrame.found());
+    await tableFrame.found();
     await waitFor(() => expect(heard.choices()).toBe(1));
 
     await partsHead.pressShow();

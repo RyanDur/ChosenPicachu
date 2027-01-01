@@ -185,11 +185,10 @@ describe('the numbers', () => {
 
 describe('the frame in Vanilla', () => {
   const tellsFrameChoices = async (time: PageTime) => {
+    const choicesHeard = stillFrame.choicesHeard();
     render(<TestApp at={demosAt('tables/the-still-table', '?demos-world=vanilla&demos-numbers=set-2')} time={time}/>);
-    const frame = await stillFrame.found();
-    expect(frame).toBeInTheDocument();
-    const heard = stillFrame.choicesHeardBy(frame);
-    await waitFor(() => expect(heard).toHaveLength(1));
+    expect(await stillFrame.found()).toBeInTheDocument();
+    await waitFor(() => expect(choicesHeard()).toBe(1));
   };
 
   test('should keep the table it drew in place of the frame until the frame says it has applied the reader’s choices',
