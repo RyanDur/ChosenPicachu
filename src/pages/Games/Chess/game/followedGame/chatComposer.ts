@@ -35,25 +35,31 @@ const sending = (held: ChatComposer, line: OutgoingLine): ChatComposer =>
 
 const said = (typed: string, {line}: SentLine): ChatComposer => ({typed: typed.trim() === line.words ? '' : typed});
 
-// Lichess's answer to one line can come after that line did, when the next is already out
+const standingAs = (held: ChatComposer, sent: SentLine, standing: Standing): ChatComposer =>
+  ({...held, sent: {...sent, standing}});
+
+const saidIfNewLineCame = (held: ChatComposer, sent: SentLine, otherwise: Standing): ChatComposer =>
+  unions.someCaseOf(sent.standing, {newLineCame: (): ChatComposer => said(held.typed, sent)})
+    .orElse(standingAs(held, sent, otherwise));
+
+// Lichess can answer a line after the player has gone to another game, come back and sent the next
 const answered = (
   held: ChatComposer, line: OutgoingLine, after: (sent: SentLine) => ChatComposer
 ): ChatComposer => maybe(held.sent).mBind(sent => maybe(sent.line === line ? sent : undefined)).map(after).orElse(held);
 
-const taken = (held: ChatComposer, line: OutgoingLine): ChatComposer => answered(held, line, sent =>
-  sent.standing.type === 'newLineCame' ? said(held.typed, sent) : {...held, sent: {...sent, standing: {type: 'taken'}}});
+const taken = (held: ChatComposer, line: OutgoingLine): ChatComposer =>
+  answered(held, line, sent => saidIfNewLineCame(held, sent, {type: 'taken'}));
 
 const notTaken = (held: ChatComposer, line: OutgoingLine, why: GameActionFailure): ChatComposer =>
-  answered(held, line, sent => sent.standing.type === 'newLineCame' && why === 'silent'
-    ? said(held.typed, sent)
-    : {...held, sent: {...sent, standing: {type: 'notSaid', why}}});
+  answered(held, line, sent => why === 'silent'
+    ? saidIfNewLineCame(held, sent, {type: 'notSaid', why})
+    : standingAs(held, sent, {type: 'notSaid', why}));
 
 const isWaitedFor = ({sent}: ChatComposer): boolean =>
   maybe(sent).map(({standing}) => standing.type === 'taken').orElse(false);
 
 const unheard = (held: ChatComposer): ChatComposer => maybe(isWaitedFor(held) ? held.sent : undefined)
-  .map((sent): ChatComposer => ({...held, sent: {...sent, standing: {type: 'notSaid', why: 'unheard'}}}))
-  .orElse(held);
+  .map(sent => standingAs(held, sent, {type: 'notSaid', why: 'unheard'})).orElse(held);
 
 // Lichess's whole answer can hold lines the player said before the page knew of them, so the count starts again there
 const isFirstWhole = (chat: Chat, {saidBefore}: SentLine): boolean => saidBefore.isInPart && not(isInPart(chat));
@@ -62,25 +68,18 @@ const mayStillArrive: Readonly<Record<UnsaidReason, boolean>> = {
   silent: true, unheard: true, busy: false, refused: false, signedOut: false, signInEnded: false
 };
 
-const isLookedFor = ({standing}: SentLine): boolean => unions.caseOf(standing, {
-  out: (): boolean => true,
-  newLineCame: (): boolean => false,
-  taken: (): boolean => true,
-  notSaid: ({why}): boolean => mayStillArrive[why]
-});
-
-const lookedFor = ({sent}: ChatComposer): Maybe<SentLine> => maybe(sent)
-  .mBind(line => maybe(isLookedFor(line) ? line : undefined));
-
 // Lichess changes the words of some lines, such as by leaving out their emoji (ChatApi.scala, lichess-org/lila), and
 // says ok to a line it drops, so a line is said once Lichess has taken it and a new line of the player's has come
-const heard = (held: ChatComposer, chat: Chat): ChatComposer => lookedFor(held).map((sent): ChatComposer => {
+const heard = (held: ChatComposer, chat: Chat): ChatComposer => maybe(held.sent).map((sent): ChatComposer => {
   const now = playersLinesIn(chat);
   if (isFirstWhole(chat, sent)) return {...held, sent: {...sent, saidBefore: now}};
   if (now.count <= sent.saidBefore.count) return held;
-  return sent.standing.type === 'out'
-    ? {...held, sent: {...sent, standing: {type: 'newLineCame'}}}
-    : said(held.typed, sent);
+  return unions.caseOf(sent.standing, {
+    out: (): ChatComposer => standingAs(held, sent, {type: 'newLineCame'}),
+    newLineCame: (): ChatComposer => held,
+    taken: (): ChatComposer => said(held.typed, sent),
+    notSaid: ({why}): ChatComposer => mayStillArrive[why] ? said(held.typed, sent) : held
+  });
 }).orElse(held);
 
 const isOut = ({sent}: ChatComposer): boolean =>

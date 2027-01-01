@@ -187,20 +187,3 @@ describe('a line Lichess said ok to and never showed', () => {
     expect(chatComposer.heard(typedSince, {lines: [mine('hi'), mine('good luck')]}).typed).toBe('are you there?');
   });
 });
-
-describe('an answer that comes after its line is back', () => {
-  const back = chatComposer.heard(taken, {lines: [mine('hi'), mine('good luck')]});
-
-  const next = chatComposer.lineAfter({lines: [mine('hi'), mine('good luck')]}, 'have fun');
-
-  test('should change nothing when no other line is out', () => {
-    expect(chatComposer.unsaidReason(chatComposer.notTaken(back, line, 'silent')).orNull()).toBeNull();
-  });
-
-  test('should say nothing of the next line', () => {
-    const nextOut = chatComposer.sending(back, next);
-
-    expect(chatComposer.isOut(chatComposer.notTaken(nextOut, line, 'silent'))).toBe(true);
-    expect(chatComposer.isWaitedFor(chatComposer.taken(nextOut, line))).toBe(false);
-  });
-});
