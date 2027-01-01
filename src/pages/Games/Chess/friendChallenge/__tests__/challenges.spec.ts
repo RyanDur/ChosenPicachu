@@ -44,9 +44,10 @@ describe('a challenge to a friend', () => {
       .toBe('Lichess did not answer, so your challenge to iris_mori was not sent. Try again.');
   });
 
-  test('should say Lichess is busy', () => {
-    expect(challengeWords.of(after({type: 'notSent', why: 'busy'})))
-      .toBe('Lichess is busy. Try again in a minute.');
+  test('should say the challenge was not sent when Lichess limits the player', () => {
+    expect(challengeWords.of(after({type: 'notSent', why: 'busy'}))).toBe(
+      'Lichess is limiting requests from you, and your challenge was not sent. Try again later.'
+    );
   });
 
   test('should say they are not accepting challenges when Lichess refuses it', () => {
