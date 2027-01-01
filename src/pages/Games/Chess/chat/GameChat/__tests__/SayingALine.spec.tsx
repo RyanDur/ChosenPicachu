@@ -3,6 +3,7 @@ import {http, HttpResponse} from 'msw';
 import {Paths} from '@navigation';
 import {timeLengths} from '@components/dates';
 import {environment} from '@transport';
+import {appAddress} from '@__test_support/appAddress';
 import {server} from '@__test_support/server';
 import type {PageTime} from '@page/pageTime';
 import {lichessChat, lichessGame} from '@components/lichess/__test_support';
@@ -466,6 +467,37 @@ describe('a line that is out when another line of the player’s arrives', () =>
 
     expect(await gameChat.says(busy)).toBeVisible();
     expect(await gameChat.field()).toHaveValue('are you there?');
+  });
+});
+
+describe('a line still out when the player goes to another game and comes back', () => {
+  test('should not have its missing answer said of the next line they send', async () => {
+    const browser = signIn.siteBrowser();
+    server.use(http.get(`${lichess}/api/account`, () => HttpResponse.json({username: 'Ryan_D'})));
+    signIn.keptByAnotherTab({browser}, 'Ryan_D', 'lio_madeUp');
+    server.use(http.get(`${lichess}/api/board/game/:id/chat`, () => HttpResponse.json([])));
+    const lines = lichessGame.linesAt(lichess);
+    const streams = lichessGame.streamsAt(lichess);
+    const isShown = async (): Promise<void> => {
+      (await streams.live()).sends(lichessGame.full('', {opponent: lichessGame.person}));
+      await waitFor(async () => expect(await gameChat.field()).toHaveValue(''));
+    };
+    signIn.gamesAfter(`${Paths.games}?games-board=ot0therG#chess-game`, board, browser);
+    await isShown();
+    await gameChat.types('good luck');
+    await gameChat.pressesEnter();
+    await lines.sentInAll(1);
+    await appAddress.back();
+    await isShown();
+    await appAddress.forward();
+    await isShown();
+    await gameChat.types('have fun');
+    await gameChat.pressesEnter();
+
+    await lines.goesSilent();
+
+    expect(await lines.sentInAll(2)).toEqual(['good luck', 'have fun']);
+    expect(await gameChat.saysIfAny(unansweredWords)).toBeNull();
   });
 });
 

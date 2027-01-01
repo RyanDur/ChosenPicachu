@@ -18,7 +18,7 @@ describe('whom to ask Lichess about next', () => {
     expect(next(after(friendsChange.heard({friend: 'marco_egret', lastPlayed: {type: 'never'}})))).toBe('iris_mori');
   });
 
-  test('should pass over one whose answer could not be read', () => {
+  test('should pass over one whose last game is not known', () => {
     expect(next(after(friendsChange.heard({friend: 'marco_egret', lastPlayed: {type: 'notKnown'}}))))
       .toBe('iris_mori');
   });
