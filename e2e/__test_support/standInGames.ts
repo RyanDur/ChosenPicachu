@@ -73,7 +73,9 @@ const streamed = async (context: BrowserContext, id: string, opponent: Opponent,
     says: (text: string): void => hears(person, text),
     hearsPlayer: (text: string): void => hears(player, text),
     chat: () => said,
+    // Lichess clears an offer as the game ends (finishUnsets in GameRepo.scala, lichess-org/lila)
     ends: (status: string, winner?: Side): void => {
+      offers.push(undefined);
       endings.push({status, winner});
       lines.endsWith(state());
     }
