@@ -22,6 +22,7 @@ tester.run('no-element-props', components.rules['no-element-props'], {
       code: 'const Pick: FC<{onPicked: (drawn: ReactNode) => void}> = ({onPicked}) => <button onClick={() => onPicked(null)}/>;'
     },
     {name: 'should accept a method that is told of an element', filename: 'src/Pick.tsx', code: 'const Pick: FC<{picked(drawn: ReactNode): void}> = () => null;'},
+    {name: 'should accept a handler named by its type that is told of an element', filename: 'src/Pick.tsx', code: 'const Pick: FC<{onPicked: Dispatch<ReactNode>}> = () => null;'},
     {
       name: 'should accept a record of elements that no component takes', filename: 'src/Part.tsx',
       code: 'type Writing = {introduction: ReactNode};\nconst writings: Record<string, Writing> = {first: {introduction: <p/>}};\nconst Part: FC<{name: string}> = ({name}) => <div>{writings[name].introduction}</div>;'
@@ -29,6 +30,18 @@ tester.run('no-element-props', components.rules['no-element-props'], {
     {
       name: 'should accept a field read off an element\'s type', filename: 'src/Panel.tsx',
       code: 'const Panel: FC<{cell: ReactElement["props"]}> = () => null;'
+    },
+    {
+      name: 'should accept the fields picked from a record that also holds an element', filename: 'src/Panel.tsx',
+      code: 'type Step = {verdict: string; story: ReactNode};\nconst Panel: FC<Pick<Step, "verdict">> = () => null;'
+    },
+    {
+      name: 'should accept a record with its element left out', filename: 'src/Panel.tsx',
+      code: 'type Step = {verdict: string; story: ReactNode};\nconst Panel: FC<Omit<Step, "story">> = () => null;'
+    },
+    {
+      name: 'should accept the name of a field in a record that holds an element', filename: 'src/Panel.tsx',
+      code: 'type Step = {verdict: string; story: ReactNode};\nconst Panel: FC<{field: keyof Step}> = () => null;'
     },
     {name: 'should accept a function named for the props it draws from', filename: 'src/draws.ts', code: 'type DrawsFromProps = (props: {name: string}) => ReactNode;'},
     {name: 'should accept a type that names itself', filename: 'src/Tree.tsx', code: 'type Branch = {label: string; branches: Branch[]};\nconst Tree: FC<Branch> = ({label}) => <p>{label}</p>;'}
