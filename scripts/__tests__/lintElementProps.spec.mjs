@@ -63,6 +63,22 @@ tester.run('no-element-props', components.rules['no-element-props'], {
       errors: refused('title')
     },
     {
+      name: 'should refuse props that are a record of elements', filename: 'src/Panel.tsx',
+      code: 'const Panel: FC<Record<string, ReactNode>> = () => null;', errors: refused('Record<string, ReactNode>')
+    },
+    {
+      name: 'should refuse props that are a record of elements, in a file of their own', filename: 'src/partsProps.ts',
+      code: 'export type PartsProps = Record<string, ReactNode>;', errors: refused('Record<string, ReactNode>')
+    },
+    {
+      name: 'should refuse props that map each name to an element', filename: 'src/Panel.tsx',
+      code: 'const Panel: FC<{[part in Word]: ReactNode}> = () => null;', errors: refused('{[part in Word]: ReactNode}')
+    },
+    {
+      name: 'should refuse props whose every key holds an element', filename: 'src/Panel.tsx',
+      code: 'const Panel: FC<{[part: string]: ReactNode}> = () => null;', errors: refused('[part: string]: ReactNode')
+    },
+    {
       name: 'should refuse the field that holds the element, in a record a prop takes', filename: 'src/Folds.tsx',
       code: 'type Fold = {heading: string; story: ReactNode};\nconst Folds: FC<{folds: Fold[]}> = () => null;', errors: refused('story')
     },
