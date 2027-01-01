@@ -19,7 +19,7 @@ describe('whom to ask Lichess about next', () => {
   });
 
   test('should pass over one whose answer could not be read', () => {
-    expect(next(after(friendsChange.heard({friend: 'marco_egret', lastPlayed: {type: 'unreadable'}}))))
+    expect(next(after(friendsChange.heard({friend: 'marco_egret', lastPlayed: {type: 'notKnown'}}))))
       .toBe('iris_mori');
   });
 

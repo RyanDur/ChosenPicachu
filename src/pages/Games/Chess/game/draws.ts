@@ -53,7 +53,7 @@ const offerIn = ({offer: known}: Draws, {offered, moves}: DrawReport): Maybe<Dat
 const stands = ({offer}: Draws): boolean => maybe(offer).map(standing => standing.stands).orElse(false);
 
 // Lichess lets nobody take an offer back, so one that goes with no move after it was declined by the other side
-// (Drawer.no in Drawer.scala, lichess-org/lila)
+// (Drawer.no in Drawer.scala, lichess-org/lila), or went as the game ended (finishUnsets in GameRepo.scala there)
 const declinedBy = ({offer: before}: Draws, {moves, shown}: DrawReport): Maybe<DeclinedOffer> => {
   const at = shown.length;
   return maybe(before).mBind(offer => {

@@ -407,6 +407,20 @@ describe('moving instead of answering a draw', () => {
   });
 });
 
+describe('a draw offer left unanswered until the player’s time runs out', () => {
+  // Lichess counts it as accepted (outOfTime in Finisher.scala, lichess-org/lila)
+  test('should be said to be agreed', async () => {
+    const {stream} = await receivesDrawOffer({
+      timed: {type: 'wholeGame', amount: 10, unit: 'minutes', secondsAdded: 0},
+      timeLeft: {white: 600_000, black: 600_000}
+    });
+
+    stream.sends({...lichessGame.state(oneMoveEach, 'draw'), ...lichessGame.timesSent({white: 0, black: 600_000})});
+
+    expect(await chessGame.said('Draw agreed.')).toBeVisible();
+  });
+});
+
 describe('a draw that nobody agreed', () => {
   test('should not be said to be agreed when a move brought it, with an offer standing', async () => {
     const {stream} = await receivesDrawOffer();

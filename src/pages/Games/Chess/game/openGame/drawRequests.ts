@@ -25,8 +25,10 @@ const heardFrom = (before: OpenGame, open: OpenGame, {offered, moves}: Omit<Draw
 const isRepeated = (moves: GameRecord['moves']): boolean =>
   gameState.canClaimDraw(game.state(game.comeBackTo({moves, decider: 'server'})));
 
-// Lichess ends every draw the same way and clears the offer as it does (finishUnsets in GameRepo.scala,
-// lichess-org/lila), so the offer that stood before, with no move after it, says which were agreed
+// Lichess gives an agreed draw the status it gives one by repetition or the fifty-move rule, and clears the offer as
+// the game ends (finishUnsets in GameRepo.scala, lichess-org/lila), so the offer that stood before, with no move after
+// it, says which were agreed. It counts a player whose time runs out under the other's offer as having accepted it
+// (outOfTime in Finisher.scala there), so that draw is said to be agreed too
 const endedAsAgreed = (open: OpenGame, {moves, ending}: GameRecord): GameRecord => {
   const isDrawn = maybe(ending).map(({type}) => type === 'drawnWithNoReason').orElse(false);
   const isAgreed = isDrawn && draws.stands(open.draws) && game.areSameMoves(openGame.settledMoves(open), moves)

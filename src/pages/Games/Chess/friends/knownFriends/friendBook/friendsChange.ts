@@ -11,7 +11,7 @@ export type StopReason = Exclude<ReadFailure, 'unreadable' | 'signInEnded'>;
 export type LastGame =
   | {readonly type: 'played'; readonly at: number}
   | {readonly type: 'never'}
-  | {readonly type: 'unreadable'};
+  | {readonly type: 'notKnown'};
 
 export type Finding =
   | {readonly type: 'found'; readonly term: string; readonly names: readonly string[]}

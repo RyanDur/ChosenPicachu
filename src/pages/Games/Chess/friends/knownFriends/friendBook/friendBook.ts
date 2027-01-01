@@ -4,8 +4,8 @@ import {lichessIds} from '@components/lichess';
 import {Friend, FriendList, lichessPlayers, PresenceFailure} from '@components/lichess/otherPlayers';
 import {FollowAttempt, followAttempt} from './followAttempt';
 import {friendList, Listing} from './friendList';
-import type {Finding, FriendsChange, StopReason} from './friendsChange';
-import {LastGameAnswer, LastGames, lastGames} from './lastGames';
+import type {Finding, FriendsChange, StopReason, LastGame} from './friendsChange';
+import {LastGames, lastGames} from './lastGames';
 import {playerSearch} from './playerSearch';
 import {FriendStatus, Presences, presences} from './presences';
 import {Ratings, ratings} from './ratings';
@@ -91,7 +91,7 @@ const named = ({listing}: FriendBook, name: string): Maybe<Friend> => friendList
 
 const statusOf = (known: FriendBook, name: string): Maybe<FriendStatus> => presences.of(known.presences, name);
 
-const lastGameWith = (known: FriendBook, name: string): Maybe<LastGameAnswer> => lastGames.of(known.lastGames, name);
+const lastGameWith = (known: FriendBook, name: string): Maybe<LastGame> => lastGames.of(known.lastGames, name);
 
 const missingAnswers = (known: FriendBook, questionsShown: readonly FriendsQuestion[]): Maybe<MissingAnswers> => {
   const reasons: Record<FriendsQuestion, Maybe<MissingAnswers['why']>> = {

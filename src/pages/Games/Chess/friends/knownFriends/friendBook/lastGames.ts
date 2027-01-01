@@ -3,8 +3,6 @@ import {reducers} from '@components/store';
 import type {Friend} from '@components/lichess/otherPlayers';
 import type {FriendsChange, LastGame, StopReason} from './friendsChange';
 
-export type LastGameAnswer = LastGame | {readonly type: 'notKnown'};
-
 export type LastGames = {
   readonly heard: ReadonlyMap<string, LastGame>;
   readonly stopReason: Maybe<StopReason>;
@@ -12,8 +10,8 @@ export type LastGames = {
 
 const atFirst: LastGames = {heard: new Map(), stopReason: nothing()};
 
-const of = ({heard, stopReason}: LastGames, name: string): Maybe<LastGameAnswer> =>
-  maybe<LastGameAnswer>(heard.get(name)).or(() => stopReason.map((): LastGameAnswer => ({type: 'notKnown'})));
+const of = ({heard, stopReason}: LastGames, name: string): Maybe<LastGame> =>
+  maybe<LastGame>(heard.get(name)).or(() => stopReason.map((): LastGame => ({type: 'notKnown'})));
 
 const missingReason = ({stopReason}: LastGames): Maybe<StopReason> => stopReason;
 

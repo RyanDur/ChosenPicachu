@@ -4,8 +4,6 @@ import {lastPlayed} from './lastPlayed';
 import {usePageTime} from '@page/pageTime';
 import {useFriends} from '../../knownFriends';
 
-const notKnown = <span className="off-screen">not known</span>;
-
 type LastPlayedCellProps = {readonly friend: string};
 
 export const LastPlayedCell: FC<LastPlayedCellProps> = ({friend}) => {
@@ -15,8 +13,7 @@ export const LastPlayedCell: FC<LastPlayedCellProps> = ({friend}) => {
     {whenHeard(friend, heard => unions.caseOf(heard, {
       played: ({at}): ReactNode => lastPlayed.said(dayOf(at), today()),
       never: (): ReactNode => 'never with you',
-      unreadable: (): ReactNode => notKnown,
-      notKnown: (): ReactNode => notKnown
+      notKnown: (): ReactNode => <span className="off-screen">not known</span>
     }))}
   </td>;
 };

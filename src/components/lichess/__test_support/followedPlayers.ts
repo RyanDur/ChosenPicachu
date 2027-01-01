@@ -85,6 +85,11 @@ const playedAt = (times: Readonly<Record<string, number>>): string[] => {
   return asked;
 };
 
+const abortedAsManyAsAsked = (): void => server.use(http.get(playersGames, ({request}) => {
+  const asked = Number(new URL(request.url).searchParams.get('max'));
+  return linesOf(Array.from({length: asked}, (_, at) => ({id: `aborted${at}`, status: 'aborted', lastMoveAt: 99})));
+}));
+
 const gamesRefused = (status: number): string[] => {
   const asked: string[] = [];
   server.use(http.get(playersGames, ({request}) => {
@@ -115,6 +120,7 @@ const heldAt = (address: string, isHeld: (request: Request) => boolean) => {
 export const followedPlayers = {
   someone, manyOf, linesOf, areAt, areRefused, areCutShort, areAround, areNotSeen, areSeenUnreadably, areSeenAsPage,
   playedAt,
+  abortedAsManyAsAsked,
   gamesRefused,
   areHeld: () => heldAt(following, () => true),
   gamesAreHeld: () => heldAt(playersGames, request => friendAsked(request) !== '')
