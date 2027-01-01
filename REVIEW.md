@@ -16,7 +16,7 @@ Hold the change to these as well as to correctness.
 
 ## Every finding
 
-- Its severity is one of three. A violation is a bug a reader meets, or a broken rule from `AGENTS.md`, `.claude/rules` or a rubric. The others are a concern and a note. A problem that was there before the change, on a line the change leaves alone, is a note, since that debt may be paid in the next pull request.
+- Its severity is one of three. A violation is a bug a reader meets, or a broken rule from `AGENTS.md`, `.claude/rules` or a rubric. The others are a concern and a note. A problem that was there before the change, on a line the change leaves alone, is a note, since that debt may be paid in the next pull request. It keeps its full severity when the change brings it back into use, such as a new call to a broken function, or when its rule is owed by any commit that touches the file.
 - Its rubric is the file whose rule it answers to, or "correctness".
 - Every finding goes in the structured output, an empty list when there are none.
 
