@@ -26,6 +26,13 @@ describe('a line on its way to Lichess', () => {
     expect(chatComposer.isOut(taken)).toBe(true);
   });
 
+  test('should still be out when a second new line comes before Lichess says ok', () => {
+    const shown = chatComposer.heard(sent, {lines: [mine('hi'), mine('gg')]});
+    const shownTwo = chatComposer.heard(shown, {lines: [mine('hi'), mine('gg'), mine('good luck')]});
+
+    expect(chatComposer.isOut(shownTwo)).toBe(true);
+  });
+
   test('should be back once the chat holds it', () => {
     const heard = chatComposer.heard(taken, {lines: [mine('hi'), mine('good luck')]});
 
@@ -33,37 +40,11 @@ describe('a line on its way to Lichess', () => {
     expect(heard.typed).toBe('');
   });
 
-  test('should be back even when Lichess has lowered its capitals', () => {
-    const loud = chatComposer.lineAfter({lines: []}, 'GOOD LUCK');
-
-    expect(chatComposer.isOut(chatComposer.heard(chatComposer.sending(chatComposer.nothingSaid, loud), {lines: [mine('good luck')]}))).toBe(false);
-  });
-
   test('should still be out when the opponent says something meanwhile', () => {
     const heard = chatComposer.heard(taken, {lines: [mine('hi'), theirs('hello')]});
 
     expect(chatComposer.isOut(heard)).toBe(true);
     expect(heard.typed).toBe('good luck');
-  });
-
-  test('should still be out when the player says something else meanwhile', () => {
-    const heard = chatComposer.heard(taken, {lines: [mine('hi'), mine('hello')]});
-
-    expect(chatComposer.isOut(heard)).toBe(true);
-    expect(heard.typed).toBe('good luck');
-  });
-
-  test('should still be out when only an earlier line says the same', () => {
-    const again = chatComposer.lineAfter({lines: [mine('gg')]}, 'gg');
-
-    expect(chatComposer.isOut(chatComposer.heard(chatComposer.sending(chatComposer.nothingSaid, again), {lines: [mine('gg')]}))).toBe(true);
-  });
-
-  test('should be back once a second line says the same as an earlier one', () => {
-    const again = chatComposer.lineAfter({lines: [mine('gg')]}, 'gg');
-
-    expect(chatComposer.isOut(chatComposer.heard(chatComposer.sending(chatComposer.nothingSaid, again), {lines: [mine('gg'), mine('gg')]})))
-      .toBe(false);
   });
 
   test('should hold back no other line once it is back', () => {
@@ -79,31 +60,38 @@ describe('a line sent while earlier lines may be missing', () => {
 
   const out = chatComposer.taken(chatComposer.sending(typed, inPart), inPart);
 
-  const answered = chatComposer.heard(out, {lines: [mine('good luck')]});
+  const answered = chatComposer.heard(out, {lines: [mine('hi')]});
 
-  test('should still be out when an earlier line said the same', () => {
+  test('should still be out when Lichess answers with what the player said before', () => {
     expect(chatComposer.isOut(answered)).toBe(true);
     expect(answered.typed).toBe('good luck');
   });
 
-  test('should be back once one more line says the same after that', () => {
-    expect(chatComposer.isOut(chatComposer.heard(answered, {lines: [mine('good luck'), mine('good luck')]}))).toBe(false);
+  test('should be back once one more line of theirs comes after that', () => {
+    expect(chatComposer.isOut(chatComposer.heard(answered, {lines: [mine('hi'), mine('good luck')]}))).toBe(false);
   });
 
   test('should be back when it arrives before Lichess has answered for the earlier lines', () => {
     expect(chatComposer.isOut(chatComposer.heard(out, {lines: [mine('good luck')], missing: 'silent'}))).toBe(false);
   });
 
+  test('should be back on the ok when it arrived first, and the earlier lines came between', () => {
+    const shown = chatComposer.heard(chatComposer.sending(typed, inPart), {lines: [mine('good luck')], missing: 'silent'});
+    const whole = chatComposer.heard(shown, {lines: [mine('hi'), mine('good luck')]});
+
+    expect(chatComposer.isOut(chatComposer.taken(whole, inPart))).toBe(false);
+  });
+
   test('should come back late, counted from the answer for the earlier lines', () => {
-    const late = chatComposer.heard(chatComposer.unheard(answered), {lines: [mine('good luck'), mine('good luck')]});
+    const late = chatComposer.heard(chatComposer.unheard(answered), {lines: [mine('hi'), mine('good luck')]});
 
     expect(chatComposer.unsaidReason(late).orNull()).toBeNull();
   });
 
   test('should not be back when Lichess says ok after it answered for the earlier lines', () => {
-    const okAfter = chatComposer.taken(chatComposer.heard(chatComposer.sending(typed, inPart), {lines: [mine('good luck')]}), inPart);
+    const okAfter = chatComposer.taken(chatComposer.heard(chatComposer.sending(typed, inPart), {lines: [mine('hi')]}), inPart);
 
-    expect(chatComposer.isOut(chatComposer.heard(okAfter, {lines: [mine('good luck'), theirs('hi')]}))).toBe(true);
+    expect(chatComposer.isOut(chatComposer.heard(okAfter, {lines: [mine('hi'), theirs('hi')]}))).toBe(true);
   });
 });
 
@@ -156,6 +144,14 @@ describe('a line that never went, when the player says the same elsewhere', () =
 });
 
 describe('a line Lichess did not answer for', () => {
+  test('should count as sent when a new line of the player’s had come', () => {
+    const shown = chatComposer.heard(sent, {lines: [mine('hi'), mine('good luck')]});
+    const silent = chatComposer.notTaken(shown, line, 'silent');
+
+    expect(chatComposer.unsaidReason(silent).orNull()).toBeNull();
+    expect(silent.typed).toBe('');
+  });
+
   test('should come back after all when it is late', () => {
     const late = chatComposer.heard(chatComposer.notTaken(sent, line, 'silent'), {lines: [mine('hi'), mine('good luck')]});
 
@@ -192,8 +188,8 @@ describe('a line Lichess said ok to and never showed', () => {
   });
 });
 
-describe('an answer that comes after its line did', () => {
-  const back = chatComposer.heard(sent, {lines: [mine('hi'), mine('good luck')]});
+describe('an answer that comes after its line is back', () => {
+  const back = chatComposer.heard(taken, {lines: [mine('hi'), mine('good luck')]});
 
   const next = chatComposer.lineAfter({lines: [mine('hi'), mine('good luck')]}, 'have fun');
 
